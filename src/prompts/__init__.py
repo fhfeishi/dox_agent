@@ -36,20 +36,25 @@ TASKS: tuple[dict, ...] = (
     {"id": "task1", "name": "精准问答", "description": "基于本地文档回答具体问题，先给结论再逐条引用，不推测。",
      "example": "这批项目采用了哪些关键方法？",
      "output_hint": "结论 + 逐条 [n] 引用 + 资料范围与局限", "has_template": False, "file": "task1_qa.md",
-     "artifacts": {"default": "text", "allowed": ["text"]}, "templates": []},
+     "artifacts": {"default": "text", "allowed": ["text"]}, "templates": [], "thinking": False},
     {"id": "task2", "name": "对比分析", "description": "跨文档、项目或时间做对比，给出对比维度、差异结论与可比性前提。",
      "example": "比较这些项目的研究对象、方法和应用。",
      "output_hint": "对比维度表 + 差异结论 + 可比性前提", "has_template": False, "file": "task2_compare.md",
-     "artifacts": {"default": "text", "allowed": ["text", "table"]}, "templates": []},
+     "artifacts": {"default": "text", "allowed": ["text", "table"]}, "templates": [], "thinking": False},
     {"id": "task3", "name": "技术研判", "description": "研判技术路线的成熟程度与后续工作，事实与研判意见分段并标注样本范围与局限。",
      "example": "这个领域有哪些研究路线，已经实现了哪些工作，还有哪些工作可以做？",
      "output_hint": "事实/研判分段 + 方向性置信度 + 样本局限", "has_template": False, "file": "task3_assess.md",
-     "artifacts": {"default": "text", "allowed": ["text"]}, "templates": []},
+     "artifacts": {"default": "text", "allowed": ["text"]}, "templates": [],
+     # 研判 asks for a defensible judgement over partial evidence, which is exactly where reasoning
+     # paid off in measurement: 9 s / flat answer vs 24 s / sharper one (2026-11-27).
+     "thinking": True},
     {"id": "task4", "name": "专项报告", "description": "按模版生成可保存的结构化报告，走统一报告入口，不在聊天中生成正文。",
      "example": "生成一份面上项目成果报告。",
      "output_hint": "Markdown 报告 + 来源清单 + 局限", "has_template": True, "file": "task4_report.md",
      "intake_file": "task4_intake.md",
-     "artifacts": {"default": "document", "allowed": ["document"]}, "templates": list(ANALYSIS_TEMPLATES)},
+     "artifacts": {"default": "document", "allowed": ["document"]}, "templates": list(ANALYSIS_TEMPLATES),
+     # A report is long output: thinking multiplies the wait on a task already measured in minutes.
+     "thinking": False},
 )
 
 
@@ -136,6 +141,8 @@ def list_tasks() -> list[dict]:
              "example": t["example"],
              "output_hint": t.get("output_hint", ""), "has_template": t["has_template"],
              "artifacts": t["artifacts"], "templates": t["templates"],
+             # What the 深度思考 switch starts as for this task (2026-11-27).
+             "thinking": t.get("thinking", False),
              "outline": default_outline(t), "prompt": _read(t["file"])} for t in TASKS]
 
 

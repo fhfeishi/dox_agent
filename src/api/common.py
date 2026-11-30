@@ -109,6 +109,9 @@ class ChatRequest(BaseModel):
     run_context: RunContext | None = None
     # Absent keeps every existing caller unchanged; present marks the turn as a follow-up.
     reply_to: ReplyTo | None = None
+    # 深度思考 (2026-11-27): absent = the task's own default (技术研判 on, the rest off), which is
+    # what the switch starts as. Present = the person overrode it for this turn.
+    thinking: bool | None = None
 
     @field_validator("corpus_ids")
     @classmethod

@@ -29,7 +29,7 @@ from ..expert_schedule import schedule_review
 from ..knowledge import KnowledgeGroup
 from ..model_choice import current as model_choice_current
 from ..prompt_skills import render_skill
-from ..prompts import list_tasks
+from ..prompts import TASKS, list_tasks
 from ..retrieval import fit_history
 from ..runs import RunConflict, RunNotYours, request_fingerprint
 from .common import (
@@ -402,12 +402,20 @@ def install(app, ctx):
                     # This account's model, resolved from the catalogue; falls back to MODEL_* when
                     # it has no choice or the stored one is gone (2026-11-25).
                     chosen = model_choice_current(settings.state_dir, request.state.user[0])
+                    # 深度思考: the turn's choice, else this task's default. Resolved here because the
+                    # graph only sees the settings copy (2026-11-27).
+                    thinking = payload.thinking
+                    if thinking is None:
+                        # The task's own default, from the same table the interface reads.
+                        thinking = next((bool(task.get("thinking")) for task in TASKS
+                                         if task["id"] == engine_task_id), False)
                     # The graph factory keeps its two-argument shape (many call sites and test
                     # doubles rely on it); the account's model travels on the settings the graph is
                     # built with, so nothing downstream needs a new parameter.
                     graph = graph_factory(frozen_knowledge or chat_knowledge,
                                           settings.model_copy(update={"model_name": chosen[1],
-                                                                      "model_provider_choice": chosen}))
+                                                                      "model_provider_choice": chosen,
+                                                                      "model_thinking": thinking}))
                     # Read off the loop like every other file read on this path.
                     remembered = await asyncio.to_thread(expert_block, settings.state_dir,
                                                          request.state.user[0])
@@ -432,6 +440,7 @@ def install(app, ctx):
                                 # between turns of the same conversation.
                                 "expert_block": remembered,
                                 "model_name": chosen[1],
+                                "thinking": thinking,
                                 "context_window": providers.window(*chosen),
                                 "custom_task": ({**{key: task_definition.get(key, "") for key in (
                                     "background", "category", "goal", "requirements", "outline")},

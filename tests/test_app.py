@@ -1076,3 +1076,41 @@ def test_every_account_can_probe_its_own_model(tmp_path, monkeypatch):
                             json={"provider": "dashscope", "model": "qwen3.8-27b", "base_url": "http://evil"})
         assert extra.status_code == 422
     assert ("dashscope", "qwen3.8-27b") in seen
+
+
+def test_the_thinking_switch_reaches_the_graph_per_task_and_per_turn(tmp_path):
+    """深度思考 (2026-11-27): the graph factory's signature cannot grow, so the choice travels on the
+    settings copy. 技术研判 defaults on; an explicit turn value wins over the default either way."""
+    from src.prompts import TASKS
+
+    def run_once(task_id: str, thinking=None):
+        seen: list = []
+
+        class Graph:
+            async def astream(self, state, **kwargs):
+                yield {"event": "token", "data": {"text": "ok"}}
+                yield {"event": "done", "data": {"ok": True}}
+
+        def factory(_knowledge, settings):
+            seen.append(getattr(settings, "model_thinking", "<unset>"))
+            return Graph()
+
+        app, store = setup(tmp_path / f"case-{task_id}-{thinking}", factory)
+        put_listed(store, Document(title="seed", origin="seed", kind="text", parser="text",
+                                   pages=[Page(number=1, text="seed")]))
+        body = {"messages": [{"role": "user", "content": "问题"}], "task_id": task_id,
+                "run_id": f"think-{task_id}-{thinking}"}
+        if thinking is not None:
+            body["thinking"] = thinking
+        with TestClient(app) as client:
+            assert client.post("/api/chat", json=body).status_code == 200
+        return seen
+
+    # 技术研判 on, 精准问答 off, then each explicit value wins over its task's default.
+    assert run_once("task3") == [True]
+    assert run_once("task1") == [False]
+    assert run_once("task3", thinking=False) == [False]
+    assert run_once("task1", thinking=True) == [True]
+    # The table the interface reads says the same thing, so the switch cannot disagree with the server.
+    defaults = {task["id"]: task["thinking"] for task in TASKS}
+    assert defaults["task3"] is True and defaults["task1"] is False

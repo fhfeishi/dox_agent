@@ -494,6 +494,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       session_key: workspace.active || undefined,
       // P10b: the server validates the run and the quote; the client only names them.
       ...(replyTo ? { reply_to: { run_id: replyTo.runId, index: replyTo.index, quote: replyTo.quote } } : {}),
+      // Absent means "whatever this task defaults to"; only an explicit choice travels.
+      ...(typeof scope.thinking === "boolean" ? { thinking: scope.thinking } : {}),
       run_context: {
         resource_policy: scope.web_snapshot_ids?.length ? "local_plus_urls" : "local_only",
         output_intent: activeTask?.artifacts?.default ?? "text",

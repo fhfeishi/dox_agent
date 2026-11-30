@@ -102,7 +102,7 @@ def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> d
             return {"ok": False, "error": "模型不在目录里"}
         base, model_name = found[0].base_url.rstrip("/"), found[1].name
         api_key = _provider_key(settings, found[0])
-        extra = providers.quiet_body(found[0].id, found[1].name)
+        extra = providers.thinking_body(found[0].id, found[1].name, False)
     if not api_key:
         return {"ok": False, "error": f"未配置 {('DASHSCOPE_API_KEY' if choice and choice[0] == 'dashscope' else 'MODEL_API_KEY')}"}
     started = time.monotonic()
@@ -139,7 +139,8 @@ def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> d
     return {"ok": True, "latency_ms": latency, "model": settings.model_name}
 
 
-def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple[str, str] | None = None):
+def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple[str, str] | None = None,
+              thinking: bool | None = None):
     """A chat model client. Without an explicit timeout it waits as long as an answer may take
     (``answer_timeout``): a question over whole reports can wait over a minute for its first token,
     which the former fixed 60 s cut off as a failed answer (query 2026-1015 1518).
@@ -147,6 +148,11 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
     ``choice`` is ``(provider_id, model_name)`` from the catalogue in ``providers``. Absent — or no
     longer in the catalogue — the configured ``MODEL_*`` is used, so every existing caller keeps its
     behaviour and a removed catalogue entry degrades instead of failing.
+
+    ``thinking`` turns the model's reasoning on. Default off (2026-11-27): extraction, report
+    generation and the other background passes want speed and a stable shape, not deliberation. The
+    chat path is the one that decides per task, and it passes the answer down on the settings copy
+    (``model_thinking``) because the graph factory's signature must not grow.
     """
     base_url, model_name, api_key = settings.model_base_url, settings.model_name, settings.model_api_key
     extra_body: dict = {}
@@ -164,9 +170,10 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
             provider, model = found
             base_url, model_name = provider.base_url, model.name
             api_key = _provider_key(settings, provider)
-            # A reasoning model spends the output budget thinking before it writes anything; on this
-            # project's prompts that produced an empty answer (see providers.Model.quiet).
-            extra_body = providers.quiet_body(provider.id, model.name)
+            # Reasoning is off unless this turn asked for it. Left on by default it spent the output
+            # budget thinking and, before the budget fix, returned an empty answer.
+            wanted = thinking if thinking is not None else bool(getattr(settings, "model_thinking", False))
+            extra_body = providers.thinking_body(provider.id, model.name, wanted)
     budget = providers.max_output(*(choice or (providers.DEFAULT_PROVIDER, settings.model_name)))
     if budget:
         max_tokens = budget

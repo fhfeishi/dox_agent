@@ -48,12 +48,11 @@ class Model:
     # wrong before (a flat 4096 for every model) and that is what made an illustrated report fail
     # with "报告达到模型输出长度上限" — 4096 is 3% of what qwen3.8-27b can write (2026-11-27).
     max_output: int | None = None
-    # 2026-11-25: some hosted models reason before answering and stream that reasoning as a separate
-    # channel. Measured on this project's own report-sized prompt (20k tokens in): thinking on took
-    # 346 s with the first visible character at 267 s and 26k chars of reasoning burned against a
-    # 4096-token output budget, so the answer arrived empty; thinking off took 42 s, first character
-    # at 3.6 s. ``quiet`` marks a model that must be asked not to think by default.
-    quiet: bool = False
+    # Thinking is off unless asked for (2026-11-27). It is worth turning on for judgment tasks and
+    # not for the rest: on one reasoning question, thinking off answered in 9 s and thinking on in
+    # 24 s with a sharper answer, and a 20k-token report prompt once took 346 s with thinking on
+    # against 42 s with it off. The switch itself is spelled per provider (see Provider.thinking),
+    # because the two providers here disagree on the field name.
 
 
 @dataclass(frozen=True)
@@ -62,6 +61,12 @@ class Provider:
     label: str
     base_url: str
     key_env: str
+    # How this provider spells the thinking switch, or ``None`` when it has none.
+    #   "enable_thinking" -> a boolean field
+    #   "thinking.type"   -> {"thinking": {"type": "enabled" | "disabled"}}
+    # Measured 2026-11-27: sending ``enable_thinking: false`` to DeepSeek changes nothing (the
+    # reasoning still arrives), and only ``thinking.type`` actually turns it off.
+    thinking: str | None = None
     models: tuple[Model, ...] = field(default_factory=tuple)
 
     def model(self, name: str) -> Model | None:
@@ -74,6 +79,7 @@ PROVIDERS: tuple[Provider, ...] = (
         label="DeepSeek",
         base_url="https://api.deepseek.com",
         key_env="MODEL_API_KEY",
+        thinking="thinking.type",
         models=(
             # DeepSeek retired the chat/reasoner names on 2026-07-24; the V4 names are current.
             Model("deepseek-v4-flash", "DeepSeek V4 Flash", 1_048_576, max_output=393_216),
@@ -87,13 +93,14 @@ PROVIDERS: tuple[Provider, ...] = (
         # provider only needs a compatible base_url to be usable here.
         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
         key_env="DASHSCOPE_API_KEY",
+        thinking="enable_thinking",
         models=(
             # The 27B entries are the user's baseline candidates (query 2026-1125 1100); the two
             # smaller hosted models are here so a cheaper comparison is one click away.
-            Model("qwen3.8-27b", "Qwen3.8 27B（基线）", 1_000_000, max_output=131_072, quiet=True),
-            Model("qwen3.6-27b", "Qwen3.6 27B", 262_144, max_output=65_536, quiet=True),
-            Model("qwen3.5-27b", "Qwen3.5 27B", 262_144, max_output=65_536, quiet=True),
-            Model("qwen3.8-flash", "Qwen3.8 Flash", 1_000_000, max_output=131_072, quiet=True),
+            Model("qwen3.8-27b", "Qwen3.8 27B（基线）", 1_000_000, max_output=131_072),
+            Model("qwen3.6-27b", "Qwen3.6 27B", 262_144, max_output=65_536),
+            Model("qwen3.5-27b", "Qwen3.5 27B", 262_144, max_output=65_536),
+            Model("qwen3.8-flash", "Qwen3.8 Flash", 1_000_000, max_output=131_072),
         ),
     ),
 )
@@ -148,11 +155,16 @@ def max_output(provider_id: str | None, model_name: str | None) -> int | None:
     return found[1].max_output if found else None
 
 
-def quiet_body(provider_id: str | None, model_name: str | None) -> dict:
-    """Extra request fields that turn a reasoning model's thinking off, or ``{}``.
+def thinking_body(provider_id: str | None, model_name: str | None, thinking: bool) -> dict:
+    """Request fields that set this model's thinking mode, or ``{}`` when it has no switch.
 
-    Kept here rather than in the client so the reason travels with the catalogue entry: a model is
-    marked quiet because of how it behaved on this project's own prompts, not because of its name.
+    The field name is the provider's, not ours: ``enable_thinking`` for dashscope and
+    ``thinking.type`` for DeepSeek. Sending the wrong one is silently ignored — DeepSeek still
+    reasons when handed ``enable_thinking: false`` — so getting the spelling right is the whole job.
     """
     found = resolve(provider_id, model_name)
-    return {"enable_thinking": False} if found and found[1].quiet else {}
+    if found is None or found[0].thinking is None:
+        return {}
+    if found[0].thinking == "thinking.type":
+        return {"thinking": {"type": "enabled" if thinking else "disabled"}}
+    return {"enable_thinking": thinking}

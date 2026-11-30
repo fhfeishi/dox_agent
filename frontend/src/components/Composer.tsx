@@ -186,6 +186,18 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   }, [popOpen, corpusOpen, scopeOpen]);
 
   const problem = scopeProblem(corpusIds, corpora, options, corporaLoaded, corporaError, scopeDocumentsError);
+  // 深度思考 (2026-11-27): starts as the task's own default — on for 技术研判, off elsewhere,
+  // because reasoning sharpened a judgment answer (24 s) but multiplied the wait on long reports.
+  // An explicit toggle in this conversation overrides it; switching task returns to that task's
+  // default rather than carrying a choice made for a different kind of work.
+  const taskThinking = tasks.find((t) => t.id === taskId)?.thinking ?? false;
+  const deepThink = options.thinking ?? taskThinking;
+  const thinkingFor = useRef(taskId);
+  useEffect(() => {
+    if (thinkingFor.current === taskId) return;
+    thinkingFor.current = taskId;
+    setOptions((current) => (current.thinking === undefined ? current : { ...current, thinking: undefined }));
+  }, [taskId, setOptions]);
   const scopeReady = !problem && workspace.saveState === "saved";
   const emptyScopeCorpus = corpora.find((item) => corpusIds.includes(item.id) && item.preparation !== "ready");
   const repairScope = !corpusIds.length || corpusIds.length > 6 ||
@@ -640,6 +652,17 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
                 点选提问
               </button>
             ) : null}
+
+            <button type="button" aria-pressed={deepThink}
+              onClick={() => setOptions((current) => ({ ...current, thinking: !deepThink }))}
+              title={deepThink ? "深度思考：已开启，模型先推理再作答（更慢、更严谨）" : "深度思考：已关闭，直接作答（更快）"}
+              className={`font-app inline-flex h-[30px] items-center gap-[5px] rounded-md px-[9px] text-body transition-colors ${deepThink
+                ? "bg-[var(--primary-soft)] font-medium text-[var(--primary-pressed)]"
+                : "text-[var(--slate)] hover:bg-[var(--surface)]"}`}>
+              <Icon name="forecast" size={15} />
+              深度思考
+              <span aria-hidden="true" className={`size-[6px] rounded-full ${deepThink ? "bg-[var(--primary)]" : "border border-[var(--line-cool-strong)]"}`} />
+            </button>
 
             <span className="flex-1" />
 

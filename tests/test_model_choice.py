@@ -149,3 +149,43 @@ def test_the_budget_follows_the_chosen_model_and_falls_back_for_an_unknown_one(t
     for choice, budget in cases:
         chosen = settings.model_copy(update={"model_provider_choice": choice})
         assert models.model_for(chosen).max_tokens == budget, choice
+
+
+def test_the_thinking_switch_uses_each_providers_own_field_name():
+    """The two providers spell it differently, and the wrong spelling is silently ignored.
+
+    Measured 2026-11-27: DeepSeek still returns ``reasoning_content`` when handed
+    ``enable_thinking: false`` — it only obeys ``thinking: {"type": "disabled"}``. A switch that
+    looks wired but changes nothing is worse than no switch, so the spelling is pinned per provider.
+    """
+    assert providers.thinking_body("deepseek", "deepseek-v4-flash", False) == {"thinking": {"type": "disabled"}}
+    assert providers.thinking_body("deepseek", "deepseek-v4-pro", True) == {"thinking": {"type": "enabled"}}
+    assert providers.thinking_body("dashscope", "qwen3.8-27b", True) == {"enable_thinking": True}
+    assert providers.thinking_body("dashscope", "qwen3.8-27b", False) == {"enable_thinking": False}
+    # Nothing is sent for a model that is not in the catalogue: we cannot know its spelling.
+    assert providers.thinking_body("nowhere", "x", True) == {}
+
+
+def test_thinking_is_off_unless_the_turn_asks_for_it(tmp_path):
+    """Extraction, reports and other background passes must not pay for deliberation."""
+    from pydantic import SecretStr
+
+    from src.agent import models
+    from src.agent.config import Settings
+
+    settings = Settings(_env_file=None, model_api_key=SecretStr("fixture"), state_dir=tmp_path / "state")
+    chosen = settings.model_copy(update={"model_provider_choice": ("dashscope", "qwen3.8-27b")})
+    assert models.model_for(chosen).extra_body == {"enable_thinking": False}
+    assert models.model_for(chosen, thinking=True).extra_body == {"enable_thinking": True}
+    # The chat path cannot widen the factory's signature, so it carries the answer on the settings.
+    on = settings.model_copy(update={"model_provider_choice": ("dashscope", "qwen3.8-27b"), "model_thinking": True})
+    assert models.model_for(on).extra_body == {"enable_thinking": True}
+
+
+def test_each_task_says_what_its_switch_starts_as():
+    """技术研判 asks for a defensible judgement, so it starts with reasoning on; the rest start off.
+    The interface reads these same values, so there is one table, not two (2026-11-27)."""
+    from src.prompts import TASKS
+
+    defaults = {task["id"]: task["thinking"] for task in TASKS}
+    assert defaults == {"task1": False, "task2": False, "task3": True, "task4": False}

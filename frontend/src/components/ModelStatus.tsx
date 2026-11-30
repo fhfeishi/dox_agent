@@ -81,8 +81,11 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
   };
 
   const current = info?.current;
-  const modelName = context?.model ?? current?.model ?? "";
-  const window = context?.window ?? current?.context ?? null;
+  // The window is a property of the model, so the catalogue wins over a value recorded with an
+  // older turn: a session saved before the 2026-11-26 correction would otherwise keep drawing
+  // against 128k forever. ``context`` is only the fallback while /api/model is still in flight.
+  const modelName = current?.model ?? context?.model ?? "";
+  const window = current?.context ?? context?.window ?? null;
   const used = usage?.input_tokens ?? null;
   const ratio = used !== null && window ? Math.min(1, used / window) : null;
   const thousand = (value: number) => `${(value / 1000).toFixed(1)}k`;

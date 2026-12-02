@@ -76,10 +76,13 @@ def test_non_default_corpus_read_and_file_require_corpus_param(tmp_path):
         read = client.get(f"/api/documents/{doc_id}?corpus={corpus_id}")
         assert read.status_code == 200 and read.json()["text"] == "正文"
         file = client.get(f"/api/documents/{doc_id}/file?corpus={corpus_id}")
-        assert file.status_code == 200 and file.text == "报告正文"
+        # 一期：文本资料下载为带水印 PDF（2026-12-02），不再下发 HTML。
+        from tests.helpers import pdf_text
+        assert file.status_code == 200 and file.content[:4] == b"%PDF"
+        assert "报告正文" in pdf_text(file.content)
         from urllib.parse import quote
         header = file.headers["content-disposition"]
-        assert header.startswith("inline") and quote(raw.name) in header
+        assert "inline" in header and quote(raw.stem + ".pdf") in header
         # Unknown corpus is a clear 404, not a silent fallback to the default.
         assert client.get(f"/api/documents/{doc_id}?corpus=missing").status_code == 404
         assert client.get(f"/api/documents/{doc_id}/file?corpus=missing").status_code == 404

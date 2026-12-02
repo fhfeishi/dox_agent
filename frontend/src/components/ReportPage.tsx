@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 import { artifactExportUrl, fetchArtifact } from "../api";
-import { downloadText } from "../exportFormat";
 import { copyToClipboard } from "../clipboard";
 import { useApp } from "../store";
 import { ReportMarkdown } from "./ReportMarkdown";
@@ -41,10 +40,8 @@ export function ReportPage() {
               <button type="button" className={link} onClick={() => void copy()}>
                 {copyState === "copied" ? "已复制" : "复制正文"}
               </button>
-              {copyState === "failed" ? <span role="status" className="text-caption text-[var(--red)]">复制失败，请手动选择正文，或下载 .md</span> : null}
-              {item.figures?.length ? <a className={link} href={artifactExportUrl(item.artifact_id, "zip", item.version)}>下载图文 ZIP</a>
-                : <button type="button" className={link} onClick={() => downloadText(item.markdown, `${item.title}.md`)}>下载 .md</button>}
-              <a className={link} href={artifactExportUrl(item.artifact_id, "docx", item.version)}>导出 .docx</a>
+              {copyState === "failed" ? <span role="status" className="text-caption text-[var(--red)]">复制失败，请手动选择正文，或导出 PDF</span> : null}
+              <a className={link} href={artifactExportUrl(item.artifact_id, "pdf", item.version)}>导出 PDF</a>
             </nav>
           </header>
           {item.status === "generating" ? <p role="status" className="text-body text-[var(--steel)]">报告仍在生成，完成后刷新本页。</p>

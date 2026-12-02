@@ -8,8 +8,9 @@ import { DEFAULTS } from "./QuickAsk";
 import { BranchNote, EmptyState, MessageView } from "./MessageView";
 import { BrandMark, Icon } from "./Icons";
 import { Button, ToolButton } from "./ui";
-import { downloadSessionMarkdown } from "../sessionExport";
-import { downloadTurn } from "../turnExport";
+import { sessionExportName, sessionToMarkdown } from "../sessionExport";
+import { turnExportName, turnToMarkdown } from "../turnExport";
+import { downloadMarkdownPdf } from "../api";
 import { useLayout } from "../layout";
 
 function UserRow({
@@ -246,19 +247,17 @@ export function ChatView() {
             <div className="absolute top-[calc(100%+6px)] right-0 z-[60] w-[230px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-[6px] shadow-[0_16px_48px_-8px_rgba(15,15,15,0.16)]">
               <button
                 type="button"
-                aria-label="导出会话为 Markdown"
+                aria-label="导出会话为 PDF"
                 disabled={!turns.some((turn) => turn.outcome === "completed" && turn.answer)}
                 onClick={() => {
                   setExportOpen(false);
-                  downloadSessionMarkdown(
-                    { title: activeTitle, corpusName: corpusIds.map(id => corpora.find(c => c.id === id)?.name ?? id).join("、"), taskName: activeTask?.name },
-                    turns,
-                  );
-                  showToast("已导出会话 Markdown");
+                  const meta = { title: activeTitle, corpusName: corpusIds.map(id => corpora.find(c => c.id === id)?.name ?? id).join("、"), taskName: activeTask?.name };
+                  void downloadMarkdownPdf(sessionToMarkdown(meta, turns), sessionExportName(meta));
+                  showToast("已导出会话 PDF");
                 }}
                 className="font-app block w-full rounded-md px-[9px] py-[8px] text-left text-body text-[var(--charcoal)] hover:bg-[var(--surface)] disabled:opacity-40"
               >
-                导出会话为 Markdown
+                导出会话为 PDF
               </button>
               <button
                 type="button"
@@ -364,15 +363,10 @@ export function ChatView() {
                       onSaveArtifact={turn.outcome === "completed" ? () => void saveAnswerArtifact(turn.runId, turn.answer) : undefined}
                       onDraft={() => setInput(turn.answer)}
                       onExport={(format) =>
-                        void downloadTurn(
-                          {
-                            question: turn.question,
-                            corpusName: turnCorpusName || undefined,
-                            taskName: activeTask?.name,
-                          },
-                          turn,
-                          format,
-                        )
+                        {
+                          const meta = { question: turn.question, corpusName: turnCorpusName || undefined, taskName: activeTask?.name };
+                          void downloadMarkdownPdf(turnToMarkdown(meta, turn), turnExportName(meta));
+                        }
                       }
                       onOpenSource={handleOpenSource}
                       onReplyTo={connected && ready && turn.outcome === "completed"

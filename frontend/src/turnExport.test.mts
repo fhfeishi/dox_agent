@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { turnToMarkdown, turnWordDocumentHtml } from "./turnExport.ts";
+import { turnToMarkdown } from "./turnExport.ts";
 import type { Attempt } from "./conversation.ts";
 
 const attempt: Attempt = {
@@ -32,14 +32,4 @@ test("user turn markdown includes question, answer, header and source line", () 
 test("user turn markdown omits the sources section when there are none", () => {
   const md = turnToMarkdown({ question: "q", exportedAt: "2026-09-22T00:00:00Z" }, { ...attempt, sources: [] });
   assert.doesNotMatch(md, /## 引用来源/);
-});
-
-test("word document escapes the title and keeps table html", () => {
-  const doc = turnWordDocumentHtml(
-    { question: "<b>x</b>", exportedAt: "2026-09-22T00:00:00Z" },
-    "<table><tr><td>1</td></tr></table>",
-  );
-  assert.match(doc, /&lt;b&gt;x&lt;\/b&gt;/);
-  assert.match(doc, /<table>/);
-  assert.match(doc, /urn:schemas-microsoft-com:office:word/);
 });

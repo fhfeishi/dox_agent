@@ -16,7 +16,7 @@ from src.core.db import connect as closing_connect
 from src.docx_export import markdown_to_docx
 from src.knowledge import Document, Knowledge, Page
 from src.main import create_app
-from tests.helpers import put_listed
+from tests.helpers import pdf_text, put_listed
 
 
 class FakeGraph:
@@ -225,9 +225,11 @@ def test_user_edit_creates_a_persistent_revision_with_versioned_export(tmp_path)
         assert old["markdown"] == "回答" and old["source_verification"] == "verified"
         versions = client.get(f"/api/artifacts/{artifact_id}/versions").json()
         assert [item["version"] for item in versions] == [1, 2]
-        old_export = client.get(f"/api/artifacts/{artifact_id}/export?format=md&version=1")
-        new_export = client.get(f"/api/artifacts/{artifact_id}/export?format=md&version=2")
-        assert old_export.text == "回答" and new_export.text.startswith("# 用户修订")
+        old_export = client.get(f"/api/artifacts/{artifact_id}/export?format=pdf&version=1")
+        new_export = client.get(f"/api/artifacts/{artifact_id}/export?format=pdf&version=2")
+        assert old_export.content[:4] == new_export.content[:4] == b"%PDF"
+        assert "回答" in pdf_text(old_export.content)
+        assert "用户修订" in pdf_text(new_export.content)
         assert client.post(f"/api/artifacts/{artifact_id}/versions", headers={"If-Match": client.get(f"/api/artifacts/{artifact_id}").headers["etag"]}, json={
             "markdown": "invalid", "status": "generating"}).status_code == 422
         assert client.get(f"/api/artifacts/{artifact_id}?version=99").status_code == 404
@@ -407,57 +409,42 @@ def test_docx_export_is_real_ooxml_with_headings_and_tables(tmp_path):
     app, _ = ready_app(tmp_path)
     with TestClient(app) as client:
         app.state.artifacts.create("art-docx", type="report", title="导出", markdown=markdown)
-        exported = client.get("/api/artifacts/art-docx/export?format=docx")
-        markdown_export = client.get("/api/artifacts/art-docx/export?format=md")
-    assert exported.status_code == 200 and exported.content[:2] == b"PK"
-    assert "wordprocessingml" in exported.headers["content-type"]
-    assert markdown_export.text == markdown
+        exported = client.get("/api/artifacts/art-docx/export?format=pdf")
+        gone = client.get("/api/artifacts/art-docx/export?format=docx")
+    assert exported.status_code == 200 and exported.content[:4] == b"%PDF"
+    assert exported.headers["content-type"] == "application/pdf"
+    assert "标题" in pdf_text(exported.content) and "报告 A" in pdf_text(exported.content)
+    # 一期只出 PDF：可编辑格式明确停用，不是静默改格式。
+    assert gone.status_code == 410
 
 
-def test_user_word_export_keeps_chinese_lists_links_and_a_selected_version(tmp_path):
-    # Given a completed Chinese report with a source appendix, list, and link
-    first = "# 研究报告\n\n## 主要发现\n- 已完成成果 [1]\n- 尚待核查\n\n## 来源附录\n[1] [原文](https://example.org/source)"
-    second = "# 用户修订稿\n\n## 主要发现\n1. 更正结论 [1]\n\n## 来源附录\n[1] [原文](https://example.org/source)"
+def test_user_pdf_export_keeps_chinese_and_a_selected_version(tmp_path):
+    first = "# 研究报告\n\n## 主要发现\n- 已完成成果 [1]\n- 尚待核查"
+    second = "# 用户修订稿\n\n## 主要发现\n1. 更正结论 [1]"
     app, _ = ready_app(tmp_path)
     with TestClient(app) as client:
         app.state.artifacts.create("art-word-versions", type="report", title="研究报告", markdown=first)
         app.state.artifacts.add_version("art-word-versions", markdown=second, citations=[], status="completed")
+        old = client.get("/api/artifacts/art-word-versions/export?format=pdf&version=1")
+        new = client.get("/api/artifacts/art-word-versions/export?format=pdf&version=2")
 
-        # When each immutable version is exported to Word
-        old = client.get("/api/artifacts/art-word-versions/export?format=docx&version=1")
-        new = client.get("/api/artifacts/art-word-versions/export?format=docx&version=2")
-
-    # Then content, list structure, and source link match the chosen version
-    old_doc = DocxDocument(io.BytesIO(old.content))
-    new_doc = DocxDocument(io.BytesIO(new.content))
+    old_text, new_text = pdf_text(old.content), pdf_text(new.content)
     assert old.status_code == new.status_code == 200
-    assert "研究报告" in [item.text for item in old_doc.paragraphs]
-    assert "用户修订稿" in [item.text for item in new_doc.paragraphs]
-    assert "用户修订稿" not in [item.text for item in old_doc.paragraphs]
-    assert any(item.style.name == "List Bullet" and "已完成成果 [1]" in item.text for item in old_doc.paragraphs)
-    assert any(item.style.name == "List Number" and "更正结论 [1]" in item.text for item in new_doc.paragraphs)
-    assert "https://example.org/source" in old_doc.part.rels[next(key for key, value in old_doc.part.rels.items()
-                                                                      if value.target_ref == "https://example.org/source")].target_ref
-    assert "PAGE" in old_doc.sections[0].footer._element.xml
-    assert old_doc.sections[0].header.paragraphs[0].text == "研究报告"
-    assert new_doc.sections[0].header.paragraphs[0].text == "用户修订稿"
-    assert "宋体" in old_doc.styles["Normal"]._element.xml
+    assert "研究报告" in old_text and "已完成成果" in old_text
+    assert "用户修订稿" in new_text and "更正结论" in new_text
+    assert "用户修订稿" not in old_text
+    # 水印在每一页：身份文案出现在正文之外。
+    assert "全所-" in old_text or "admin" in old_text
 
 
-def test_user_unsupported_formula_preserves_markdown_and_explains_word_limit(tmp_path):
-    # Given a report version with display math beyond the current Word renderer
+def test_formula_report_still_exports_a_pdf(tmp_path):
     app, _ = ready_app(tmp_path)
     markdown = "# 数据分析\n\n$$E=mc^2$$"
     with TestClient(app) as client:
         app.state.artifacts.create("art-formula", type="report", title="数据分析", markdown=markdown)
+        exported = client.get("/api/artifacts/art-formula/export?format=pdf")
 
-        # When Word export is requested
-        word = client.get("/api/artifacts/art-formula/export?format=docx")
-        source = client.get("/api/artifacts/art-formula/export?format=md")
-
-    # Then the unsupported formula is explicit and the original remains available
-    assert word.status_code == 422 and "公式" in word.json()["detail"]
-    assert source.status_code == 200 and source.text == markdown
+    assert exported.status_code == 200 and exported.content[:4] == b"%PDF"
     assert "公式" in pytest.raises(ValueError, markdown_to_docx, "# 数据分析\n\n内联 $E=mc^2$ 仍需可编辑").value.args[0]
 
 

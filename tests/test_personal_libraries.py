@@ -103,7 +103,9 @@ def test_uploads_belong_to_their_personal_library_and_its_owner(tmp_path):
         docs = client.get("/api/documents", params={"corpus": mine})
         assert docs.status_code == 200 and [d["doc_id"] for d in docs.json()] == [body["doc_id"]]
         preview = client.get(f"/api/documents/{body['doc_id']}/file", params={"corpus": mine})
-        assert preview.status_code == 200 and "联邦学习" in preview.text
+        from tests.helpers import pdf_text
+        assert preview.status_code == 200 and preview.content[:4] == b"%PDF"
+        assert "联邦学习" in pdf_text(preview.content)
         preflight = client.head(f"/api/documents/{body['doc_id']}/file", params={"corpus": mine})
         assert preflight.status_code == 200 and preflight.content == b""
         # Same name again is refused, not replaced; unsupported kinds are refused before saving.
@@ -123,7 +125,8 @@ def test_uploads_belong_to_their_personal_library_and_its_owner(tmp_path):
         assert [r["title"] for r in read["refs"]] == ["调研笔记.md", "逃逸.md", "旧笔记.txt"]
         assert [(u["name"], u["state"], u["error"]) for u in read["uploads"]] == [("空白.md", "failed", "解析结果为空，未入库")]
         gbk = next(r for r in read["refs"] if r["title"] == "旧笔记.txt")
-        assert "国产工具" in client.get(f"/api/documents/{gbk['doc_id']}/file", params={"corpus": mine}).content.decode("gbk")
+        gbk_file = client.get(f"/api/documents/{gbk['doc_id']}/file", params={"corpus": mine})
+        assert gbk_file.content[:4] == b"%PDF" and "国产工具" in pdf_text(gbk_file.content)
         assert client.delete(f"{url}/调研笔记.md").status_code == 404  # only a failed file is removed here
         assert client.delete(f"{url}/空白.md").status_code == 200
         assert client.get(f"/api/personal-libraries/{library['id']}").json()["uploads"] == []

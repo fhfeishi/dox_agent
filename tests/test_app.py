@@ -255,11 +255,10 @@ def test_user_extracts_one_target_and_stale_evidence_is_blocked(tmp_path, monkey
         assert exported["title"].startswith("领域分析 · ") and "## 成熟度分布" in exported["markdown"]
         assert "## 成果列表" in exported["markdown"] and "不等于经济收益" in exported["markdown"]
         assert client.post("/api/domains/no-such-library/report").status_code == 404
-        # 03 机会清单 and 立项建议 download as Word (query 2026-1023 1156): a real .docx with the table in it.
-        from docx import Document as Docx
-        word = client.post("/api/export/docx", json={"markdown": "# 机会清单\n\n| 领域 | 机会 |\n|---|---|\n| 医疗 | 肺癌早筛 |"})
-        assert word.status_code == 200 and word.headers["content-type"].endswith("wordprocessingml.document")
-        assert Docx(BytesIO(word.content)).tables[0].cell(1, 1).text == "肺癌早筛"
+        # 一期：机会清单与立项建议导出为带水印 PDF（2026-12-02，不再提供 Word）。
+        exported_pdf = client.post("/api/export/pdf", json={"markdown": "# 机会清单\n\n| 领域 | 机会 |\n|---|---|\n| 医疗 | 肺癌早筛 |"})
+        assert exported_pdf.status_code == 200 and exported_pdf.content[:4] == b"%PDF"
+        assert exported_pdf.headers["content-type"] == "application/pdf"
         started = client.post(f"/api/corpora/{corpus_id}/target", json={"doc_ids": [saved["doc_id"]]})
         assert started.status_code == 202
         job_id = started.json()["job_id"]
@@ -442,7 +441,13 @@ def test_user_target_extraction_refuses_to_publish_when_the_source_changes(tmp_p
 def test_user_pdf_preview_preflight_distinguishes_stale_version_and_missing_source(tmp_path, method):
     app, store = setup(tmp_path)
     source = tmp_path / ".knowledge" / "fixture" / "source" / "report.pdf"
-    source.write_bytes(b"%PDF-1.4\n%%EOF")
+    # A real one-page PDF: downloads are watermarked now, so the bytes must parse.
+    from reportlab.pdfgen import canvas
+    buffer = BytesIO()
+    pdf = canvas.Canvas(buffer)
+    pdf.drawString(72, 720, "report")
+    pdf.save()
+    source.write_bytes(buffer.getvalue())
     stat = source.stat()  # preview serves the file this corpus's manifest lists (P0-3)
     doc = store.put(Document(title="report.pdf", origin=str(source), kind="pdf", parser="test",
                              pages=[Page(number=1, text="page")]),
@@ -457,7 +462,7 @@ def test_user_pdf_preview_preflight_distinguishes_stale_version_and_missing_sour
         url = f"/api/documents/{doc_id}/file"
         assert request(url, params={"version": version}).status_code == 200
         assert request(url, params={"version": "old-version"}).status_code == 422
-        source.write_bytes(b"%PDF-1.4\nchanged after indexing\n%%EOF")
+        source.write_bytes(b"%PDF-1.4\nchanged after indexing\n%%EOF")  # any change invalidates the version
         assert request(url, params={"version": version}).status_code == 409
         source.unlink()
         missing = request(url, params={"version": version})
@@ -990,7 +995,9 @@ def test_preview_serves_only_the_corpus_manifest_file_not_the_stored_origin(tmp_
         for method in (client.get, client.head):
             stale = method(f"/api/documents/{listed['doc_id']}/file", params={"version": listed["version"]})
             assert stale.status_code == 409
-    assert served.status_code == 200 and served.text == "own file"
+    # 文本资料下载为带水印的 PDF（一期统一 PDF，2026-12-02）。
+    assert served.status_code == 200 and served.content[:4] == b"%PDF"
+    assert "application/pdf" in served.headers["content-type"]
 
 
 def test_expert_memory_is_the_administrators_page_only(tmp_path):

@@ -5,7 +5,7 @@ import { DocumentPanel } from "./DocumentPanel";
 import { PdfViewer } from "./PdfViewer";
 import { documentMeta, isLegacyParser } from "../documentMeta";
 import { loadPreviewText } from "../documentText";
-import { downloadText, openTextInNewTab } from "../exportText";
+import { downloadUrl, openTextInNewTab } from "../exportText";
 import { markdownComponents } from "../markdownComponents";
 import { TargetFocusedText } from "./TargetFocusedText";
 import { Pill } from "./ui";
@@ -111,9 +111,9 @@ export function TextPreview({ doc, corpus, tools = true }: { doc: DocumentInfo |
             <button
               type="button"
               className="text-[var(--link)] hover:underline"
-              onClick={() => downloadText(text, `${(doc?.title || "document").replace(/[\\/:*?"<>|]/g, "_")}.${markdown ? "md" : "txt"}`)}
+              onClick={() => doc && downloadUrl(`/api/documents/${encodeURIComponent(doc.doc_id)}/file${corpus ? `?corpus=${encodeURIComponent(corpus)}` : ""}`)}
             >
-              下载{markdown ? " .md" : " .txt"}
+              下载 PDF（带水印）
             </button>
             <button
               type="button"

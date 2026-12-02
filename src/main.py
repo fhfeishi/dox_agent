@@ -20,6 +20,7 @@ from .agent.corpora import (
 from .agent.graph import build_graph
 from .api import assets as api_assets
 from .api import chat as api_chat
+from .api import document_access as api_document_access
 from .api import domains as api_domains
 from .api import expert_memory as api_expert_memory
 from .api import ingest_workbench as api_ingest_workbench
@@ -180,6 +181,9 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
     @app.exception_handler(IndexPreparing)
     async def index_preparing(request, exc):
         return JSONResponse(status_code=503, content={"detail": str(exc)}, headers={"Retry-After": "5"})
+    from .access.store import AccessStore
+    from .api import access as api_access
+    app.state.access = AccessStore(settings.user_dir)
     from .auth import install_auth
     install_auth(app, settings.user_dir)
 
@@ -242,8 +246,8 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
     ctx = SimpleNamespace(settings=settings, knowledge=knowledge, graph_factory=graph_factory,
                           find_corpus=find_corpus, knowledge_for=knowledge_for, knowledge_for_request=knowledge_for_request)
     app.state.corpus_ctx = ctx  # personal-library uploads are indexed with the same per-library Knowledge
-    for domain in (api_system, api_assets, api_library, api_ingest_workbench, api_expert_memory, api_web, api_chat,
-                   api_structure, api_domains, api_reports):
+    for domain in (api_system, api_assets, api_access, api_library, api_document_access, api_ingest_workbench,
+                   api_expert_memory, api_web, api_chat, api_structure, api_domains, api_reports):
         domain.install(app, ctx)
 
     @app.get("/{asset_path:path}")

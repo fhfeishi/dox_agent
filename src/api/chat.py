@@ -270,6 +270,14 @@ def install(app, ctx):
 
         if not selected_infos and not web_snapshots:
             raise HTTPException(409, "尚无可用资料库，请先新建资料库并添加文档")
+        store = getattr(app.state, "access", None)
+        if store is not None:
+            profile = store.profile(request.state.user[0])
+            if payload.allowed_doc_ids:
+                blocked = [doc_id for doc_id in payload.allowed_doc_ids
+                           if not store.readable(profile, doc_id)]
+                if blocked:
+                    raise HTTPException(403, {"message": "所选资料中没有查阅权限", "documents": blocked})
         if payload.allowed_doc_ids:
             selected_memberships = {doc_id: [] for doc_id in payload.allowed_doc_ids}
             stale_docs = []

@@ -56,7 +56,7 @@ export type CorpusInfo = {
   id: string; name: string; kind: string; domain: string; rel_path: string;
   docs_count: number; preparation: string; is_default: boolean; missing?: boolean;
   source_count?: number; indexed_count?: number; pending_count?: number; failed_count?: number;
-  description?: string;
+  description?: string; department_id?: string | null;
   index_progress: { stage: string; completed: number; total: number } | null;
   job: CorpusJob | null;
 };
@@ -97,10 +97,20 @@ export async function fetchLibraryOverview(signal?: AbortSignal): Promise<Librar
   return jsonOrThrow(await fetch("/api/overview/libraries", { signal }), "资料库概况暂不可读");
 }
 
-/** Markdown written on the page as a real .docx (03 机会清单 and 立项建议, query 2026-1023 1156). */
-export async function markdownToWord(markdown: string): Promise<Blob> {
-  const response = await fetch("/api/export/docx", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ markdown }) });
-  if (!response.ok) await jsonOrThrow(response, "Word 文档未生成");
+/** 把一段 Markdown 以带水印 PDF 下载下来：一次问答、整段会话都走这里。 */
+export async function downloadMarkdownPdf(markdown: string, filename: string): Promise<void> {
+  const url = URL.createObjectURL(await markdownToPdf(markdown));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** 页面上的 Markdown 导出为带水印 PDF（一期不提供可编辑格式，2026-12-02）。 */
+export async function markdownToPdf(markdown: string): Promise<Blob> {
+  const response = await fetch("/api/export/pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ markdown }) });
+  if (!response.ok) await jsonOrThrow(response, "PDF 未生成");
   return response.blob();
 }
 
@@ -136,7 +146,7 @@ export async function ingestCorpus(corpusId: string, force = false): Promise<Cor
 
 
 /** duplicate_of: the earlier file with exactly the same content, if any (query 2026-1016 1814). */
-export type CorpusFile = { rel_path: string; size: number; status: string; doc_id: string | null; reason?: string; duplicate_of?: string };
+export type CorpusFile = { rel_path: string; size: number; status: string; doc_id: string | null; reason?: string; duplicate_of?: string; readable?: boolean | null };
 export type CorpusFileListing = { source_dir: string; files: CorpusFile[]; misplaced_files: string[] };
 
 
@@ -548,7 +558,7 @@ export async function createArtifact(params: {
 }
 
 /** W3-B: direct export URL (real .docx or .md); opening it triggers the download. */
-export function artifactExportUrl(artifactId: string, format: "md" | "docx" | "zip", version?: number): string {
+export function artifactExportUrl(artifactId: string, format: "pdf" = "pdf", version?: number): string {
   return `/api/artifacts/${encodeURIComponent(artifactId)}/export?format=${format}${version === undefined ? "" : `&version=${version}`}`;
 }
 

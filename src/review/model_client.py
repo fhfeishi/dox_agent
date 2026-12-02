@@ -9,7 +9,10 @@ from urllib.parse import urlparse
 import httpx
 from pydantic import SecretStr
 
+from .. import task_models
+from ..agent import providers
 from ..agent.config import get_settings
+from ..agent.models import provider_secret as _provider_secret
 from .research import redact
 
 logger = logging.getLogger(__name__)
@@ -50,11 +53,21 @@ def config():
             value = value.get_secret_value()
         return env.get(name) or value
 
-    key = pick("REVIEW_MODEL_API_KEY", settings.review_model_api_key) or (
-        settings.model_api_key.get_secret_value() if settings.model_api_key else ""
-    )
-    base = (pick("REVIEW_MODEL_BASE_URL", settings.review_model_base_url) or settings.model_base_url).rstrip("/")
-    model = pick("REVIEW_MODEL_NAME", settings.review_model_name) or settings.model_name
+    # 资料审查的型号也由「系统管理 → 模型接入」定（2026-12-02）：三类任务同一处配置，
+    # 不再靠 REVIEW_MODEL_NAME 这种只能改 .env 的隐式开关。显式设了 REVIEW_MODEL_* 仍优先，
+    # 保留给需要单独接一台审查模型的部署。
+    chosen = task_models.choice(settings.state_dir, "review")
+    catalogued = providers.resolve(*chosen)
+    provider_key = ""
+    if catalogued is not None:
+        secret = _provider_secret(settings, catalogued[0])
+        provider_key = secret.get_secret_value() if secret else ""
+    key = (pick("REVIEW_MODEL_API_KEY", settings.review_model_api_key) or provider_key
+           or (settings.model_api_key.get_secret_value() if settings.model_api_key else ""))
+    base = (pick("REVIEW_MODEL_BASE_URL", settings.review_model_base_url)
+            or (catalogued[0].base_url if catalogued else settings.model_base_url)).rstrip("/")
+    model = (pick("REVIEW_MODEL_NAME", settings.review_model_name)
+             or (catalogued[1].name if catalogued else settings.model_name))
     placeholder = not key or any(
         x in key.lower() for x in ("replace", "placeholder", "your_", "example")
     )

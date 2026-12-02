@@ -1,16 +1,20 @@
 import { AnalysisWorkspace } from "./AnalysisWorkspace";
 import { droppedFiles } from "../folderUpload";
 import { useAuth } from "../auth";
-import { AddToPersonal, UploadToPersonal } from "./PersonalLibrary";
 import { useNavigate, useSearchParams } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { deleteCorpusFile, fetchCorpusFiles, fetchParseStages, renameCorpusFile, searchCorpus, uploadCorpusFile, type CorpusFile } from "../api";
 import type { DocumentInfo } from "../useDocuments";
 import { Icon } from "./Icons";
+import { fetchLabels, fetchMetas, patchMeta, saveLabel } from "../access";
+import { IngestDialog } from "./IngestDialog";
+import { SECTION_NAME } from "../accessOrg";
+import { useAccessProfile } from "../useAccessProfile";
+import { LabelDialog } from "./LabelDialog";
+import { RequestAccessDialog } from "./RequestAccessDialog";
 import { fundMetaFromPath } from "../fundMeta";
-import { outputsQuery, projectQuery } from "../projects";
-import { ProjectList } from "./ProjectList";
+import { projectQuery } from "../projects";
 import { loadDocumentMarkdown } from "../documentText";
 import { Button, Pill, Segmented } from "./ui";
 
@@ -63,6 +67,10 @@ export function CorpusFiles({
     retry: false });
   const stageRows = new Map((stagesResult.data?.rows ?? []).map((row) => [row.rel_path, row]));
   const [notice, setNotice] = useState("");
+  const profile = useAccessProfile();
+  const [labeling, setLabeling] = useState<{ docId: string; title: string } | null>(null);
+  const [requesting, setRequesting] = useState<string[] | null>(null);
+  const [pending, setPending] = useState<{ file: File; path: string }[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<{ rel: string; name: string } | null>(null);
   const [params, setParams] = useSearchParams();
@@ -101,39 +109,32 @@ export function CorpusFiles({
   // The workspace opens from a link (?workspace=1), and with &session= on the conversation 会话历史 reopened.
   const [chatOpen, setChatOpen] = useState(() => params.get("workspace") === "1");
   const workspaceTask = params.get("task") ?? "";
-  // 按项目 is the default list (query 2026-1016 1814): a comparison is between projects, not files.
-  const byFile = params.get("by") === "file";
+  // 一个项目只留一份资料（既定设置），列表只按文件呈现；分组由左侧的“时间 / 科室”决定。
   const projectsResult = useQuery({ ...projectQuery(corpusId), enabled: connected });
   const allProjects = projectsResult.data?.projects ?? [];
   // 前端审查 A1/A2: narrow the projects by start year, or to what still needs a look. The funding figures
   // leave out a project for one of three reasons, each its own filter (前端复审 P1-1): no approved amount,
   // an amount in conflict, or no start year.
-  const year = params.get("year") ?? "";
-  const lack = params.get("lack") ?? "";
-  const outputs = useQuery({ ...outputsQuery(corpusId), enabled: connected && !byFile });
-  const identified = allProjects.filter((p) => p.identity_status === "identified");
-  const lacking = {
-    // 2026-11-09: the funding chart's measure is 总经费; this admin todo follows the same measure.
-    funding: identified.filter((p) => !p.funding.some((m) => m.scope === "project_total" && m.amount_yuan !== null)),
-    conflict: identified.filter((p) => p.funding_conflicts.includes("project_total")),
-    year: identified.filter((p) => p.start_year === null),
-    outputs: outputs.data ? identified.filter((p) => !outputs.data.projects[p.project_id]) : [],
-  };
-  const years = [...new Set(allProjects.flatMap((p) => p.start_year ? [p.start_year] : []))].sort((a, b) => b - a);
-  const projects = (lack in lacking ? lacking[lack as keyof typeof lacking] : allProjects)
-    .filter((p) => !year || String(p.start_year) === year);
+  const projects = allProjects;
   const pendingDocs = new Set(allProjects.filter((p) => p.identity_status === "pending").flatMap((p) => p.files.map((f) => f.document.doc_id)));
   const [page, setPage] = useState(0);
+  const [group, setGroup] = useState<"time" | "section">("time");
+  const [yearFilter, setYearFilter] = useState("");
+  const [sectionFilter, setSectionFilter] = useState("");
   const [mode, setMode] = useState("name");
   const [bodyQuery, setBodyQuery] = useState("");
   const [hovered, setHovered] = useState<DocumentInfo | null>(null);
   const [dragging, setDragging] = useState(false);
   const selectedDocs = selectedIds.flatMap((id) => documents.filter((d) => d.doc_id === id));
+  // 只有可读资料能进 LLM 对话；不可读的选中只用于“批量申请查阅”。
+  const chatDocs = selectedDocs.filter((d) => d.readable !== false);
+  const lockedIds = new Set(files.filter((f) => f.readable === false && f.doc_id).map((f) => f.doc_id!));
+  const lockedSelected = selectedIds.filter((id) => lockedIds.has(id) || documents.find((d) => d.doc_id === id)?.readable === false);
   useEffect(() => {
     const timer = window.setTimeout(() => setBodyQuery(search.trim()), 350);
     return () => window.clearTimeout(timer);
   }, [search]);
-  useEffect(() => setPage(0), [search, filter, mode]);
+  useEffect(() => setPage(0), [search, filter, mode, yearFilter, sectionFilter, group]);
   const matches = useQuery({ queryKey: ["library", corpusId, "search", bodyQuery],
     enabled: mode === "content" && bodyQuery.length >= 2,
     queryFn: ({ signal }) => searchCorpus(corpusId, bodyQuery, signal), staleTime: 30000 });
@@ -141,16 +142,32 @@ export function CorpusFiles({
     enabled: !!hovered,
     queryFn: async ({ signal }) => (await loadDocumentMarkdown(hovered!, corpusId, signal)).text
       .replace(/^---[\s\S]*?\n---\s*/, "").replace(/[#*|]/g, "").trim().slice(0, 260), staleTime: 60000 });
-  function toggleMany(ids: string[], on: boolean) {
-    if (!on) { setSelectedIds((old) => old.filter((id) => !ids.includes(id))); return; }
-    const next = [...new Set([...selectedIds, ...ids])];
-    if (next.length > 20) { setNotice("一次最多选择 20 份资料，请先移除部分选择。"); return; }
-    setNotice(""); setSelectedIds(next);
-  }
   function select(id: string) {
     if (selectedIds.includes(id)) setSelectedIds((old) => old.filter((item) => item !== id));
     else if (selectedIds.length >= 20) setNotice("一次最多选择 20 份资料，请先移除部分选择。");
     else setSelectedIds((old) => [...old, id]);
+  }
+  // 整行可点：普通点击=只选它，Ctrl/⌘=加选，Shift=从锚点到这里的整段（按列表从上到下）。
+  const anchor = useRef("");
+  function pickRow(id: string, event: MouseEvent<HTMLLIElement>) {
+    if ((event.target as HTMLElement).closest("button,a,input,label,summary,form")) return;
+    if (event.shiftKey && anchor.current) {
+      const order = searchedRows.flatMap((row) => (row.file.doc_id ? [row.file.doc_id] : row.document ? [row.document.doc_id] : []));
+      const from = order.indexOf(anchor.current), to = order.indexOf(id);
+      if (from >= 0 && to >= 0) {
+        const [low, high] = from < to ? [from, to] : [to, from];
+        setSelectedIds(order.slice(low, high + 1).slice(0, 20));
+        return;
+      }
+    }
+    anchor.current = id;
+    // Windows 习惯：普通点击=只选它；再点一次已选中的唯一一行=取消选择。
+    if (!event.ctrlKey && !event.metaKey) {
+      if (selectedIds.length === 1 && selectedIds[0] === id) setSelectedIds([]);
+      else setSelectedIds([id]);
+      return;
+    }
+    select(id);
   }
   async function load() {
     await client.invalidateQueries({ queryKey: ["library", corpusId] });
@@ -167,7 +184,7 @@ export function CorpusFiles({
       setBusy(false);
     }
   }
-  async function uploadFiles(input: { file: File; path: string }[]) {
+  async function uploadFiles(input: { file: File; path: string }[], meta?: { section: string; classified: boolean }) {
     const selected = input.filter((item) => /\.(md|markdown|txt|pdf|docx)$/i.test(item.file.name));
     if (!selected.length) { setNotice("没有可上传的支持格式文件"); return; }
     setBusy(true);
@@ -190,6 +207,23 @@ export function CorpusFiles({
             setUploads((current) => current.map((item, i) => i === index ? { ...item, state: "parse-error", detail } : item));
           } else {
             setUploads((current) => current.map((item, i) => i === index ? { ...item, state: "indexed" } : item));
+            // 入库即录（P2）：同一次请求里把科室、保密与文件名能给出的字段写进系统。
+            if (meta && profile?.department_id) {
+              try {
+                const after = await fetchCorpusFiles(corpusId);
+                const docId = after.files.find((entry) => entry.rel_path === path)?.doc_id;
+                if (docId) {
+                  await saveLabel({ doc_id: docId, department_id: profile.department_id,
+                                    section_id: meta.section, classified: meta.classified });
+                  const parsed = fundMetaFromPath(path || file.name);
+                  if (parsed) await patchMeta(docId, { title: parsed.title, pi: parsed.pi,
+                                                       project_no: parsed.projectNo,
+                                                       year_from: parsed.yearFrom, year_to: parsed.yearTo });
+                }
+              } catch (cause) {
+                failures.push(`${file.name}：已入库，标记未写入（${(cause as Error).message}）`);
+              }
+            }
           }
         } catch (e) {
           failures.push(`${file.name}：${(e as Error).message}`);
@@ -224,6 +258,24 @@ export function CorpusFiles({
     indexed: rows.filter((row) => row.status === "indexed").length,
     failed: rows.filter((row) => row.status === "error").length,
   };
+  // 科室归属由 doc_labels 提供；整库一次取回，用于分组与「按科室」筛选。
+  const rowDocIds = rows.flatMap((row) => (row.file.doc_id ? [row.file.doc_id] : row.document ? [row.document.doc_id] : []));
+  const labelsResult = useQuery({ queryKey: ["access-labels", corpusId, "all", rowDocIds.length],
+    enabled: rowDocIds.length > 0, queryFn: () => fetchLabels(rowDocIds), staleTime: 60000 });
+  const metasResult = useQuery({ queryKey: ["doc-metas", corpusId, rowDocIds.length],
+    enabled: rowDocIds.length > 0, queryFn: () => fetchMetas(rowDocIds), staleTime: 60000 });
+  const metaOf = (row: (typeof rows)[number]) => {
+    const id = row.file.doc_id ?? row.document?.doc_id ?? "";
+    return metasResult.data?.[id] ?? null;
+  };
+  const yearOf = (row: (typeof rows)[number]) => fundMetaFromPath(row.file.rel_path)?.yearFrom ?? metaOf(row)?.year_from ?? null;
+  const sectionOf = (row: (typeof rows)[number]) => {
+    const id = row.file.doc_id ?? row.document?.doc_id ?? "";
+    const label = labelsResult.data?.[id];
+    return label ? (SECTION_NAME[label.section_id] ?? label.section_id) : "未标注科室";
+  };
+  const years = [...new Set(rows.flatMap((row) => { const year = yearOf(row); return year ? [year] : []; }))].sort((a, b) => b - a);
+  const sections = [...new Set(rows.map(sectionOf))].sort((a, b) => a.localeCompare(b, "zh"));
   const visibleRows = rows.filter((row) => filter === "all" ||
     (filter === "pending" && (row.status === "new" || row.status === "removed")) ||
     (filter === "indexed" && row.status === "indexed") || (filter === "failed" && row.status === "error"));
@@ -231,36 +283,43 @@ export function CorpusFiles({
   const namedRows = needle
     ? visibleRows.filter((row) => `${row.file.rel_path} ${row.document?.title ?? ""}`.toLowerCase().includes(needle))
     : visibleRows;
+  // 「按时间 / 按科室」既是分组，也是筛选：点某一年或某一科室就只看它。
+  const scopedRows = namedRows.filter((row) =>
+    (!yearFilter || String(yearOf(row) ?? "") === yearFilter) && (!sectionFilter || sectionOf(row) === sectionFilter));
   const matchIds = new Set(matches.data?.hits.map((hit) => hit.doc_id) ?? []);
-  // The projects actually listed: filters, then the body search or the name search (ProjectList applies the
-  // same name rule), so the count above the list is the list's own (前端复审 P2-2).
-  const listedProjects = (mode === "content" && needle ? projects.filter((p) => p.files.some((f) => matchIds.has(f.document.doc_id))) : projects)
-    .filter((p) => mode === "content" || !needle || `${p.title} ${p.number} ${p.files.map((f) => f.document.title).join(" ")}`.toLowerCase().includes(needle));
   const searchedRows = mode === "content" && needle
-    ? visibleRows.filter((row) => row.document && matchIds.has(row.document.doc_id)) : namedRows;
+    ? scopedRows.filter((row) => row.document && matchIds.has(row.document.doc_id)) : scopedRows;
   const currentPage = Math.min(page, Math.max(0, Math.ceil(searchedRows.length / 40) - 1));
   const pageRows = searchedRows.slice(currentPage * 40, (currentPage + 1) * 40);
+  const groupOf = (row: (typeof rows)[number]) => group === "time"
+    ? `${yearOf(row) ?? "未知"} 年` : sectionOf(row);
+  const grouped = new Map<string, typeof pageRows>();
+  for (const row of pageRows) {
+    const header = groupOf(row);
+    grouped.set(header, [...(grouped.get(header) ?? []), row]);
+  }
+  const displayRows: Array<{ header: string; count: number } | (typeof pageRows)[number]> =
+    [...grouped].flatMap(([header, rows]) => [{ header, count: rows.length }, ...rows]);
+
   // 前端审查 2026-1030 (版本 B): filters with their counts in a left column, reading on the right; the
   // library's upkeep (status, upload) is the administrator's and sits at the column's foot.
   const facet = (active: boolean) => `flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-body transition-colors duration-[var(--dur-quick)] ${active
     ? "bg-[var(--primary-soft)] font-semibold text-[var(--primary-pressed)]" : "text-[var(--text-2)] hover:bg-[var(--surface)]"}`;
   const railHead = "mb-1.5 px-2 text-caption font-semibold text-[var(--text-3)]";
-  const LACKS: [keyof typeof lacking, string][] = [["funding", "未记录项目总金额"], ["conflict", "项目总金额待核对"], ["year", "立项年待核对"], ["outputs", "未列成果"]];
   return (
     <div className={`relative mt-[14px] grid gap-5 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-start ${dragging ? "rounded-xl outline-2 outline-dashed outline-[var(--primary)]" : ""}`}
       onDragOver={(e) => { if (busy || !connected || !admin) return; e.preventDefault(); setDragging(true); }}
       onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false); }}
       onDrop={(e) => { e.preventDefault(); setDragging(false);
-        if (!busy && connected && admin) void droppedFiles(e.dataTransfer.items, e.dataTransfer.files).then(uploadFiles).catch((error) => setNotice(error.message));
+        if (!busy && connected && admin) void droppedFiles(e.dataTransfer.items, e.dataTransfer.files).then(setPending).catch((error) => setNotice(error.message));
       }}>
       {dragging ? <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 grid place-items-center rounded-xl bg-[var(--primary-soft)]/90 text-body font-medium text-[var(--primary-pressed)]">松开即上传到本资料库</div> : null}
       <aside aria-label="筛选资料" className="flex flex-col gap-5 lg:sticky lg:top-4">
-        {/* 添加资料 (query 2026-1030 1117): one place for every role. A system library is the administrator's
-            (D-20261027-1), so the administrator adds here and every account can take files into its own library. */}
-        <section aria-label="添加资料" className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-soft)] p-3">
-          <h3 className="mb-1 text-body font-semibold text-[var(--ink)]">添加资料</h3>
-          {admin ? <>
-            <p className="mb-2 text-caption text-[var(--text-3)]">上传到本资料库，入库后所有账号可用。</p>
+        {/* 资料入库只属于“科室成员-资料管理”（设计 §2）：系统资料库的写入不再向所有人开放，
+            个人资料库的上传与“从资料库加入”在个人资料库页完成。 */}
+        {profile?.post === "handler" ? <section aria-label="资料入库" className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-soft)] p-3">
+          <h3 className="mb-1 text-body font-semibold text-[var(--ink)]">资料入库</h3>
+          <p className="mb-2 text-caption text-[var(--text-3)]">上传到本资料库；入库后自动带部门、科室与本账户水印。</p>
           <div className="grid grid-cols-2 gap-2">
             <Button variant="primary" icon="upload" className="justify-center" disabled={busy || !connected} onClick={() => inputRef.current?.click()}>上传文件</Button>
             <Button variant="outline" className="justify-center" disabled={busy || !connected} onClick={() => folderRef.current?.click()}>上传文件夹</Button>
@@ -270,49 +329,35 @@ export function CorpusFiles({
             title="打开资料入库工作台，逐页核对刚上传资料的解析结果">审核解析结果 →</button>
           <input ref={folderRef} type="file" aria-label="上传文件夹" multiple {...{ webkitdirectory: "" }} className="sr-only"
             onChange={(e) => { const files = Array.from(e.target.files ?? []); e.target.value = "";
-              void uploadFiles(files.map((file) => ({ file, path: file.webkitRelativePath || file.name }))); }} />
+              setPending(files.map((file) => ({ file, path: file.webkitRelativePath || file.name }))); }} />
           <input ref={inputRef} type="file" aria-label="上传源文件" multiple accept=".md,.markdown,.txt,.pdf,.docx" disabled={busy || !connected} className="sr-only"
             onChange={(e) => {
               const selected = Array.from(e.target.files ?? []);
               e.target.value = "";
-              if (selected.length) void uploadFiles(selected.map((file) => ({ file, path: file.name })));
+              if (selected.length) setPending(selected.map((file) => ({ file, path: file.name })));
             }} />
           <p className="mt-2 px-1 text-caption text-[var(--text-3)]" title="支持 md / markdown / txt / pdf / docx 多选；每个文件独立上传并增量导入，失败项不会阻断后续文件。">也可把文件或文件夹拖到列表上</p>
           {showPath && listing?.source_dir ? <details className="mt-1 break-all px-1 text-caption text-[var(--text-3)]"><summary className="cursor-pointer">本地资料目录</summary><p>
             <code>{listing.source_dir}</code>
             <button type="button" className="ml-[7px] text-[var(--link)] hover:underline" onClick={() => void navigator.clipboard?.writeText(listing.source_dir)}>复制路径</button>
           </p></details> : null}
-            <div className="mt-3 space-y-2 border-t border-[var(--hairline)] pt-3">
-              <p className="text-caption text-[var(--text-3)]">也可放进我的资料库</p>
-              <UploadToPersonal />
-              <AddToPersonal block label={`整库加入我的资料库 · ${documents.length} 份`} refs={documents.map((d) => ({ corpus_id: corpusId, doc_id: d.doc_id, title: (d.rel_path || d.origin || "").split(/[\\/]/).pop() || d.title }))} />
-            </div>
-          </> : <div className="space-y-2">
-            <p className="text-caption text-[var(--text-3)]">本库由管理员维护。你的文件和本库资料可放进自己的资料库，一起提问分析。</p>
-            <UploadToPersonal primary />
-            <AddToPersonal block label={`整库加入我的资料库 · ${documents.length} 份`} refs={documents.map((d) => ({ corpus_id: corpusId, doc_id: d.doc_id, title: (d.rel_path || d.origin || "").split(/[\\/]/).pop() || d.title }))} />
-            <p className="px-1 text-caption text-[var(--text-3)]">只要其中几份：在列表中勾选，再从底部加入。</p>
-          </div>}
-        </section>
-        <div>
-          <h3 className={railHead}>列表方式</h3>
-          <Segmented label="列表方式" value={byFile ? "file" : "project"} onChange={(key) => updateFilter("by", key === "file" ? "file" : "")}
-            options={[["project", "按项目"], ["file", "按文件"]]} />
+        </section> : null}
+        <div role="group" aria-label="分组方式">
+          <h3 className={railHead}>分组</h3>
+          <button type="button" aria-pressed={group === "time"} className={facet(group === "time")} onClick={() => { setGroup("time"); setSectionFilter(""); }}>按时间</button>
+          <button type="button" aria-pressed={group === "section"} className={facet(group === "section")} onClick={() => { setGroup("section"); setYearFilter(""); }}>按科室</button>
+          {group === "time" ? <>
+            <button type="button" aria-pressed={!yearFilter} className={facet(!yearFilter)} onClick={() => setYearFilter("")}>全部<span className="tabular-nums text-[var(--text-3)]">{rows.length}</span></button>
+            {years.map((year) => <button key={year} type="button" aria-pressed={yearFilter === String(year)} className={facet(yearFilter === String(year))}
+              onClick={() => setYearFilter(yearFilter === String(year) ? "" : String(year))}>
+              {year} 年<span className="tabular-nums text-[var(--text-3)]">{rows.filter((row) => yearOf(row) === year).length}</span></button>)}
+          </> : <>
+            <button type="button" aria-pressed={!sectionFilter} className={facet(!sectionFilter)} onClick={() => setSectionFilter("")}>全部<span className="tabular-nums text-[var(--text-3)]">{rows.length}</span></button>
+            {sections.map((name) => <button key={name} type="button" aria-pressed={sectionFilter === name} className={facet(sectionFilter === name)}
+              onClick={() => setSectionFilter(sectionFilter === name ? "" : name)}>
+              {name}<span className="tabular-nums text-[var(--text-3)]">{rows.filter((row) => sectionOf(row) === name).length}</span></button>)}
+          </>}
         </div>
-        {!byFile ? <>
-          <div role="group" aria-label="立项年">
-            <h3 className={railHead}>立项年</h3>
-            <button type="button" aria-pressed={!year} className={facet(!year)} onClick={() => updateFilter("year", "")}>全部<span className="tabular-nums text-[var(--text-3)]">{allProjects.length}</span></button>
-            {years.map((y) => <button key={y} type="button" aria-pressed={year === String(y)} className={facet(year === String(y))} onClick={() => updateFilter("year", String(y))}>
-              {y}<span className="tabular-nums text-[var(--text-3)]">{allProjects.filter((p) => p.start_year === y).length}</span></button>)}
-          </div>
-          <div role="group" aria-label="待核对">
-            <h3 className={railHead}>待核对</h3>
-            {LACKS.map(([key, label]) => <button key={key} type="button" aria-pressed={lack === key} className={facet(lack === key)}
-              onClick={() => updateFilter("lack", lack === key ? "" : key)}>
-              {label}<span className="tabular-nums text-[var(--text-3)]">{key === "outputs" && !outputs.data ? "…" : lacking[key].length}</span></button>)}
-          </div>
-        </> : null}
         {admin ? <div className="border-t border-[var(--hairline)] pt-4">
           <h3 className={railHead}>入库状态</h3>
           <div role="group" aria-label="筛选文档状态" className="flex flex-wrap gap-1 px-1">
@@ -351,29 +396,42 @@ export function CorpusFiles({
             />
             <Segmented label="搜索方式" value={mode} onChange={setMode} options={[["name", "名称"], ["content", "正文"]]} />
           </label>
-          {!chatOpen ? <Button size="lg" variant="primary" icon="chat" iconSize={16} className="!h-auto !w-auto self-stretch px-[18px]" onClick={() => setChatOpen(true)}
-            title={selectedDocs.length ? "用已勾选的资料提问、生成报告" : "就本资料库提问；勾选资料可缩小范围"}>{selectedDocs.length ? `与已选 ${selectedDocs.length} 份资料对话` : "与资料对话"}</Button> : null}
         </div>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span role="status" className="text-caption text-[var(--text-3)]">
-            <b className="mr-1 text-emphasis font-semibold text-[var(--ink)]">{byFile ? searchedRows.length : listedProjects.length}</b>
-            {byFile ? "份资料" : listedProjects.length === allProjects.length ? "个项目" : `个项目符合筛选 / 共 ${allProjects.length} 个`}
+            <b className="mr-1 text-emphasis font-semibold text-[var(--ink)]">{searchedRows.length}</b>份资料
             {mode === "content" ? "（正文检索最多返回 100 份相关资料）" : ""}</span>
           {needle && searchedRows.some((row) => row.document && row.status === "indexed") ? <button type="button" className="text-caption text-[var(--link)]"
-            onClick={() => setSelectedIds([...new Set([...selectedIds, ...searchedRows.flatMap((row) => row.document && row.status === "indexed" ? [row.document.doc_id] : [])])].slice(0, 20))}>
+            onClick={() => setSelectedIds([...new Set([...selectedIds, ...searchedRows.flatMap((row) => row.document && row.status === "indexed" && row.document.readable !== false ? [row.document.doc_id] : [])])].slice(0, 20))}>
             勾选搜索结果（最多 20 份）</button> : null}
           {matches.isFetching && mode === "content" ? <span role="status" className="text-caption">正在检索正文…</span> : null}
           {mode === "content" && matches.error ? <span role="alert" className="text-caption text-[var(--red)]">{matches.error.message}</span> : null}
         </div>
-        {!byFile ? <ProjectList projects={listedProjects}
-          files={files} selectedIds={selectedIds} onToggle={toggleMany} onPreview={onPreview} busy={busy}
-          query={mode === "content" ? "" : search} filtered={Boolean(year || lack)}
-          onDelete={admin ? (rel) => { if (window.confirm(`删除源文件「${rel}」并从索引移除？`)) void run(async () => { await deleteCorpusFile(corpusId, rel); }); } : undefined} /> : <>
+        <>
         <ul aria-label="资料列表" className="space-y-1 rounded-xl border border-[var(--hairline)] p-1">
-          {pageRows.map(({ key, file, document, status }) => (
-            <li key={key} onMouseEnter={() => setHovered(document ?? null)} onMouseLeave={() => setHovered(null)}
-              className={`group relative flex min-h-[58px] flex-wrap items-center gap-3 rounded-lg border border-l-4 px-3 py-2 text-caption transition-[background-color,border-color] duration-150 ${document && selectedIds.includes(document.doc_id) ? "border-[var(--primary)] border-l-[var(--primary)] bg-[var(--primary-soft)]" : "border-transparent hover:border-[var(--hairline)] hover:bg-[var(--surface)]"}`}>
-              <input type="checkbox" aria-label={`选择 ${file.rel_path}`} disabled={!document || status !== "indexed"}
+          {displayRows.map((entry) => {
+            if ("header" in entry) return <li key={"h:" + entry.header}
+              className="flex items-baseline gap-2 px-2 pt-2 pb-1 text-caption font-semibold text-[var(--text-3)]">
+              {entry.header}<span className="font-normal tabular-nums">{entry.count}</span></li>;
+            const { key, file, document, status } = entry;
+            // 可读性以文件行为准：文档列表可能被分页/缓存挡住，文件清单始终完整。
+            const locked = document?.readable === false || file.readable === false;
+            const sectionId = file.doc_id ?? document?.doc_id ?? "";
+            const label = labelsResult.data?.[sectionId];
+            const section = label ? (SECTION_NAME[label.section_id] ?? label.section_id) : "未标注科室";
+            return (
+            <li key={key} onClick={(event) => { const id = file.doc_id ?? document?.doc_id; if (id) pickRow(id, event); }}
+              onMouseDown={(event) => { if (event.shiftKey) event.preventDefault(); }}
+              onMouseEnter={() => setHovered(document ?? null)} onMouseLeave={() => setHovered(null)}
+              className={`group relative flex min-h-[58px] cursor-pointer flex-wrap items-center gap-3 rounded-lg border border-l-4 px-3 py-2 text-caption transition-[background-color,border-color] duration-150 ${locked
+                ? "border-[var(--danger-line)] border-l-[var(--danger-fg)] bg-[var(--danger-bg)]/40"
+                : document && selectedIds.includes(document.doc_id)
+                  ? "border-[var(--primary)] border-l-[var(--primary)] bg-[var(--primary-soft)]"
+                  : "border-transparent border-l-[var(--ok-line)] hover:border-[var(--hairline)] hover:bg-[var(--surface)]"}`}>
+              <input type="checkbox" aria-label={`选择 ${file.rel_path}`}
+                disabled={!document || status !== "indexed"}
+                title={locked ? "无查阅权限：可选中后批量申请" : undefined}
+                className={locked ? "accent-[var(--danger-fg)]" : "accent-[var(--green)]"}
                 checked={!!document && selectedIds.includes(document.doc_id)} onChange={() => document && select(document.doc_id)} />
               {hovered?.doc_id === document?.doc_id && document ? <div role="tooltip" className="pointer-events-none absolute left-9 right-4 top-full z-10 hidden rounded-lg border bg-[var(--canvas)] p-3 leading-6 shadow-lg group-hover:block">
                 <b>原文摘录</b><p>{excerpt.data || excerpt.error?.message || "正在读取…"}</p></div> : null}
@@ -410,6 +468,7 @@ export function CorpusFiles({
                       <span className="block truncate text-body font-medium text-[var(--ink)]">{meta?.title || file.rel_path.split("/").at(-1)}</span>
                       <span className="block truncate text-caption text-[var(--stone)]">
                         {meta ? `${meta.yearFrom}–${meta.yearTo} · ${meta.projectNo} · ${meta.pi}` : file.rel_path.split(".").at(-1)?.toUpperCase()}
+                        {section !== "未标注科室" ? ` · ${section}` : ""}
                         {folder ? ` · ${folder}` : ""}</span>
                     </span>;
                   })()}
@@ -441,8 +500,17 @@ export function CorpusFiles({
                   {file.reason ? <span className="max-w-[220px] truncate text-[var(--red)]" title={file.reason}>{file.reason}</span> : null}
                   {file.duplicate_of ? <span className="shrink-0 rounded bg-[var(--danger-bg)] px-1.5 py-0.5 text-caption text-[var(--danger-fg)]" title={file.duplicate_of}>与 {file.duplicate_of.split("/").at(-1)} 内容相同</span> : null}
                   {document && pendingDocs.has(document.doc_id) ? <span className="shrink-0 rounded bg-[var(--warn-bg)] px-1.5 py-0.5 text-caption text-[var(--warn-fg)]">项目待核对</span> : null}
-                  {status === "indexed" && document && onPreview ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline" onClick={() => onPreview(document)}>预览</button> : null}
-                  {status === "indexed" || status === "error"
+                  {locked && (file.doc_id || document) ? <>
+                    <Pill tone="gray">无查阅权限</Pill>
+                    <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
+                      onClick={() => setRequesting([(file.doc_id ?? document!.doc_id)!])}>
+                      申请查阅
+                    </button>
+                  </> : null}
+                  {status === "indexed" && document && document.readable !== false && onPreview ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline" onClick={() => onPreview(document)}>预览</button> : null}
+                  {profile?.post === "handler" && document && !locked ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
+                    onClick={() => setLabeling({ docId: document.doc_id, title: (file.rel_path || document.title).split("/").at(-1) || document.title })}>标注</button> : null}
+                  {!locked && (status === "indexed" || status === "error")
                     ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
                       onClick={() => reviewParse(file.rel_path)} title={`在资料入库中核对 ${file.rel_path} 的解析结果`}>审核解析</button>
                     : null}
@@ -478,7 +546,8 @@ export function CorpusFiles({
                 </>
               )}
             </li>
-          ))}
+            );
+          })}
           {!searchedRows.length ? <li className="text-caption text-[var(--stone)]">{needle ? "没有匹配的资料。" : "此筛选下没有文档。"}</li> : null}
         </ul>
         <div className="flex items-center justify-between text-caption">
@@ -486,22 +555,40 @@ export function CorpusFiles({
           <span>第 {currentPage + 1} / {Math.max(1, Math.ceil(searchedRows.length / 40))} 页 · 每页 40 份</span>
           <button disabled={(currentPage + 1) * 40 >= searchedRows.length} onClick={() => setPage(currentPage + 1)} className="rounded border px-3 py-2 disabled:opacity-40">下一页</button>
         </div>
-        </>}
-        {chatOpen ? <AnalysisWorkspace corpusId={corpusId} corpusName={corpusName} documents={selectedDocs} onBusy={setChatBusy} projects={projects} task={workspaceTask}
+        </>
+        {chatOpen ? <AnalysisWorkspace corpusId={corpusId} corpusName={corpusName} documents={chatDocs} onBusy={setChatBusy} projects={projects} task={workspaceTask}
           sessionId={params.get("session") ?? undefined} onRestore={(ids) => setSelectedIds(ids.slice(0, 20))}
           onRemove={(ids) => setSelectedIds((old) => old.filter((item) => !ids.includes(item)))} onClear={() => setSelectedIds([])} onClose={() => setChatOpen(false)} />
           // What to do with ticked files is said in one place: this bar.
-          : selectedDocs.length ? <div role="region" aria-label="已选资料" className="fixed bottom-6 left-1/2 z-[55] flex -translate-x-1/2 items-center gap-3 rounded-full border border-[var(--hairline)] bg-[var(--canvas)] py-2 pr-2 pl-5 text-body shadow-[0_16px_40px_-16px_rgba(15,23,42,0.45)]">
-            <span className="whitespace-nowrap text-[var(--slate)]">已选 <b className="text-[var(--ink)]">{selectedDocs.length}</b> 份资料</span>
-            <button type="button" onClick={() => setSelectedIds([])} className="whitespace-nowrap text-body text-[var(--steel)] hover:text-[var(--ink)]">清空</button>
-            <AddToPersonal up refs={selectedDocs.map((d) => ({ corpus_id: corpusId, doc_id: d.doc_id, title: (d.rel_path || d.origin || "").split(/[\\/]/).pop() || d.title }))} />
-            <button type="button" onClick={() => setChatOpen(true)} className="whitespace-nowrap rounded-full bg-[var(--primary)] px-4 py-1.5 font-medium text-white hover:bg-[var(--primary-pressed)]">与这些资料对话</button>
+          : selectedDocs.length ? <div role="region" aria-label="已选资料"
+            className="fixed bottom-6 left-1/2 z-[55] flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--canvas)] py-1.5 pr-1.5 pl-2 text-body shadow-[0_16px_40px_-16px_rgba(15,23,42,0.45)]">
+            {/* 不可读的资料只用于批量申请；对话只吃可读资料。 */}
+            {lockedSelected.length ? <button type="button" onClick={() => setRequesting(lockedSelected)}
+              className="whitespace-nowrap rounded-full px-3 py-1 text-body font-medium text-[var(--danger-fg)] hover:bg-[var(--danger-bg)]">
+              申请查阅 {lockedSelected.length} 份
+            </button> : null}
+            <button type="button" disabled={!chatDocs.length} onClick={() => setChatOpen(true)}
+              title={chatDocs.length ? "用已勾选的可读资料提问" : "所选资料都不可读，请先申请查阅"}
+              className="flex items-center gap-2 rounded-full py-1 pr-3 pl-3 text-body hover:bg-[var(--primary-soft)] disabled:cursor-not-allowed disabled:opacity-50">
+              <span className="whitespace-nowrap text-[var(--slate)]">已选 <b className="text-[var(--ink)]">{selectedDocs.length}</b> 份</span>
+              <span className="whitespace-nowrap font-medium text-[var(--primary)]">与所选对话 ›</span>
+            </button>
+            <button type="button" aria-label="清空已选资料" title="清空"
+              onClick={() => setSelectedIds([])}
+              className="grid size-7 place-items-center rounded-full text-[var(--stone)] hover:bg-[var(--surface)] hover:text-[var(--ink)]">✕</button>
           </div> : null}
         {notice || result.error ? (
           <p role="alert" className="text-caption text-[var(--red)]">
             {notice || result.error?.message}
           </p>
         ) : null}
+        {labeling ? <LabelDialog docId={labeling.docId} title={labeling.title}
+          onClose={() => setLabeling(null)} onSaved={() => { setNotice("已更新资料标签"); void client.invalidateQueries({ queryKey: ["library", corpusId] }); }} /> : null}
+        {pending ? <IngestDialog files={pending} onClose={() => setPending(null)}
+          onConfirm={(meta) => { const files = pending; setPending(null); if (files) void uploadFiles(files, meta); }} /> : null}
+        {requesting ? <RequestAccessDialog docIds={requesting}
+          onClose={() => setRequesting(null)}
+          onDone={(days) => setNotice(`已提交 ${requesting.length} 份资料的查阅申请（${days} 天），等待授权管理员审批`)} /> : null}
       </div>
     </div>
   );

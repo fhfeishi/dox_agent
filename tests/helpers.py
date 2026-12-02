@@ -24,3 +24,20 @@ def put_unlisted(store: Knowledge, doc: Document) -> dict:
     with store.connect() as db:
         db.execute("DELETE FROM files WHERE doc_id=?", (result["doc_id"],))
     return result
+
+
+def strip_watermark(text: str) -> str:
+    """Drop the "> 水印：…" banner an export prepends; the body after it is the source Markdown."""
+    if text.startswith("> 水印："):
+        return text.split("\n\n", 1)[1] if "\n\n" in text else ""
+    return text
+
+
+def pdf_text(data: bytes) -> str:
+    """提取 PDF 文本层：水印与正文都在里面，用来断言导出内容。"""
+    import io
+
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(data))
+    return "\n".join(page.extract_text() or "" for page in reader.pages)

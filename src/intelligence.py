@@ -5,7 +5,6 @@ import re
 import tempfile
 from pathlib import Path
 from typing import Annotated
-from urllib.parse import quote
 from uuid import uuid4
 from zipfile import BadZipFile
 
@@ -15,6 +14,9 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 from pypdf.errors import PdfReadError
 
+from . import task_models
+from .access.request import profile as profile_of
+from .access.request import store as access_store_of
 from .agent.config import Settings
 from .agent.corpora import scan_corpora
 from .agent.evidence import validate_citations
@@ -22,10 +24,11 @@ from .agent.models import model_for
 from .custom_templates import TemplateMissing
 from .expert_memory import block as expert_block
 from .expert_schedule import schedule_review
+from .export import ExportJob, Kind
+from .export import build_async as build_export
 from .hierarchy import read as read_hierarchy
 from .hierarchy import render_section
 from .knowledge import Knowledge, KnowledgeGroup
-from .model_choice import current as model_choice_current
 from .prompts import REPORT_TEMPLATES, report_template
 from .retrieval import assemble_reports, estimate_tokens
 from .review.parser import parse_document
@@ -110,23 +113,30 @@ async def input_body(input_id: str, request: Request):
 
 @router.get("/inputs/{input_id}/file")
 async def input_file(input_id: str, request: Request):
+    """外部材料也走统一出口：带水印 PDF，不再下发可编辑原件（I13）。"""
     store = request.app.state.artifacts
     await asyncio.to_thread(store.get_input, input_id)
     with store.connect() as db:
         row = db.execute("SELECT filename,data FROM artifact_inputs WHERE id=?", (input_id,)).fetchone()
     if not row or row[1] is None:
         raise HTTPException(410, "外部材料已清理")
+    current = access_store_of(request.app)
+    profile = profile_of(request.app, request)
+    if current is None or profile is None:  # pragma: no cover - access is always installed
+        raise HTTPException(503, "权限服务尚未就绪")
     suffix = Path(row[0]).suffix.lower()
-    media = {
-        ".pdf": "application/pdf",
-        ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        ".doc": "application/msword",
-        ".md": "text/markdown; charset=utf-8",
-        ".txt": "text/plain; charset=utf-8",
-    }[suffix]
-    return Response(
-        row[1], media_type=media, headers={"Content-Disposition": "inline; filename*=UTF-8''" + quote(row[0])}
-    )
+    job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=Path(row[0]).stem,
+                    data=row[1], suffix=suffix, template=current.watermark()["template"],
+                    style=current.watermark()["style"],
+                    inline=True,
+                    audit=lambda kind, fmt: current.audit(profile.username, "input_download",
+                                                          "input", input_id, "watermarked",
+                                                          {"format": fmt}))
+    try:
+        result = await build_export(job)
+    except Exception as exc:  # I16: 不加一水印就不给文件
+        raise HTTPException(415, "这份材料无法加水印，已拒绝下载") from exc
+    return Response(result.data, media_type=result.media_type, headers=result.headers)
 
 
 @router.delete("/inputs/{input_id}")
@@ -292,8 +302,8 @@ async def analyze(payload: AnalysisRequest, request: Request):
             + payload.template
         )
         async with asyncio.timeout(settings.answer_timeout):
-            chosen = await asyncio.to_thread(model_choice_current, settings.state_dir,
-                                              request.state.user[0])
+            # 情报分析：按「模型接入」里这一类任务的设置（2026-12-02）。
+            chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence")
             response = await model_for(settings, choice=chosen).ainvoke(
                 [
                     SystemMessage(content=system),

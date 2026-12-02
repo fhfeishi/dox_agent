@@ -60,8 +60,10 @@ def test_stage_report_cli_does_not_initialize_or_migrate_sqlite(tmp_path, schema
               for path in tmp_path.rglob("*") if path.is_file()}
     script = Path(__file__).resolve().parents[1] / "datapipe" / "scripts" / "stage_report.py"
     result = subprocess.run([sys.executable, str(script), *(["--json"] if json_output else [])], cwd=tmp_path,
+                            # CORPORA_ENABLED="[]": 这个夹具自建语料根，不能被部署的在架名单过滤掉。
                             env={**os.environ, "CORPORA_ROOT": str(corpora), "STATE_DIR": str(settings.state_dir),
-                                 "CORPORA": "[]", "EMBEDDING_PATH": "", "DOX_ENV_FILE": ""},
+                                 "CORPORA": "[]", "CORPORA_ENABLED": "[]", "EMBEDDING_PATH": "",
+                                 "DOX_ENV_FILE": ""},
                             capture_output=True, text=True, timeout=30)
     after = {path.relative_to(tmp_path): (path.read_bytes(), path.stat().st_mtime_ns)
              for path in tmp_path.rglob("*") if path.is_file()}

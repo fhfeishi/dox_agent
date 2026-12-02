@@ -206,6 +206,11 @@ def _preparation(count: int, sqlite_exists: bool) -> str:
     return "ready" if count > 0 else ("empty" if sqlite_exists else "uninitialized")
 
 
+def enabled_corpora(settings) -> set[str]:
+    """在架资料库（目录名）。未配置时返回空集，表示“不按名单过滤”。"""
+    return {str(name).strip() for name in (getattr(settings, "corpora_enabled", None) or []) if str(name).strip()}
+
+
 def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
     """List legal direct child directories in stable name order, including empty corpora.
 
@@ -229,12 +234,15 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
             by_rel[rel] = {"id": corpus_id, **entry}
 
     found: dict[str, CorpusInfo] = {}
+    allow = enabled_corpora(settings)
     # A normalized read must still rewrite legacy rel-keyed/name records.
     dirty = raw_persisted != persisted
     if root.is_dir():
         for child in sorted(path for path in root.iterdir() if path.is_dir() and not path.is_symlink()):
             if child.name.startswith(".") or child.name in ROLE_DIRNAMES:
                 continue
+            if allow and child.name not in allow:
+                continue  # 未在架：目录保留，但不进入任何列表、概览或检索
             rel = child.relative_to(root).as_posix()
             persisted_entry = by_rel.get(rel, {})
             config_entry = config.get(rel, {})
@@ -276,6 +284,8 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
         rel = str(entry.get("rel", "")).strip("/")
         if not rel or rel in found or (root / rel).exists():
             continue
+        if allow and Path(rel).name not in allow:
+            continue  # 未在架：目录删了也不报“缺失”，它本来就不该出现
         alias = str(entry.get("alias") or entry.get("name") or "")
         root_dir = root / rel
         found[rel] = CorpusInfo(

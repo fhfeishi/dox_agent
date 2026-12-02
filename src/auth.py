@@ -293,6 +293,9 @@ def install_auth(app, directory):
                 user = accounts.user(token)
                 if not user:
                     return JSONResponse({"detail": "请先登录"}, status_code=401)
+                access = getattr(app.state, "access", None)
+                if access is not None and access.disabled(user[0]):
+                    return JSONResponse({"detail": "该账户已停用，请联系系统管理员"}, status_code=401)
                 request.state.user = user
                 request.state.session_token = token
                 CURRENT_USER.set(user[0])
@@ -328,6 +331,9 @@ def install_auth(app, directory):
     @app.post("/api/auth/login")
     def login(body: Credentials, request: Request):
         accounts.login(body.username, body.password)
+        access = getattr(app.state, "access", None)
+        if access is not None and access.disabled(body.username):
+            raise HTTPException(403, "该账户已停用，请联系系统管理员")
         return response(request, body.username, body.remember)
 
     @app.post("/api/auth/logout")

@@ -10,7 +10,6 @@ import { Button, Card, Pill } from "./ui";
 import { documentMeta } from "../documentMeta";
 import { DocumentCard } from "./DocumentCard";
 import { canDeleteArtifact, changeArtifactLifecycle, retryReport, artifactExportUrl, fetchArtifacts, type ArtifactSummary, changeArtifactFigure, createArtifactVersion, fetchArtifact, fetchArtifactVersions, fetchFigureCandidates, fetchReport, fetchRun, fetchWebSnapshot, type ArtifactInfo, type ArtifactVersion, type ReportInfo, type RunSnapshot, type WebSnapshot } from "../api";
-import { downloadText } from "../exportText";
 import { formatDuration } from "../conversation";
 import Markdown from "react-markdown";
 import { ReviewTemplatePreview } from "./ReviewTemplatePreview";
@@ -373,9 +372,7 @@ export function Inspector() {
               <Card>
                 <div className="mb-[12px] flex gap-[8px]">
                   <Button size="sm" onClick={() => void navigator.clipboard.writeText(report.markdown)}>复制</Button>
-                  {report.figures?.length ? <a href={`/api/reports/${encodeURIComponent(report.report_id)}/export?format=zip`}>下载图文 ZIP</a>
-                    : <Button size="sm" variant="ghost" onClick={() => downloadText(report.markdown, `report-${report.report_id.slice(0, 8)}.md`)}>下载 .md</Button>}
-                  <a href={`/api/reports/${encodeURIComponent(report.report_id)}/export?format=docx`}>导出 .docx</a>
+                  <a href={`/api/reports/${encodeURIComponent(report.report_id)}/export?format=pdf`}>导出 PDF</a>
                 </div>
                 <div className="markdown"><ReportMarkdown sources={report.params?.visible_sources} onOpenSource={handleOpenSource} markdown={report.markdown} figures={report.figures} reportId={report.report_id} /></div>
               </Card>
@@ -443,11 +440,9 @@ export function Inspector() {
                 {artifact.lifecycle !== "trashed" && artifact.status !== "generating" && (artifact.status !== "failed" || artifact.markdown) ? <>
                 <div className="mt-[12px] flex flex-wrap gap-[8px]">
                   <Button size="sm" onClick={() => void navigator.clipboard.writeText(artifact.markdown)}>复制</Button>
-                  {artifact.figures?.length ? <a href={artifactExportUrl(artifact.artifact_id, "zip", artifact.version)}>下载图文 ZIP</a>
-                    : <Button size="sm" variant="ghost" onClick={() => downloadText(artifact.markdown, `artifact-${artifact.artifact_id.slice(0, 8)}-v${artifact.version}.md`)}>下载 .md</Button>}
-                  <a href={artifactExportUrl(artifact.artifact_id, "docx", artifact.version)}
+                  <a href={artifactExportUrl(artifact.artifact_id, "pdf", artifact.version)}
                      className="font-app inline-flex h-[26px] items-center rounded-md px-[8px] text-caption text-[var(--slate)] hover:bg-[var(--surface)]">
-                    导出 .docx
+                    导出 PDF
                   </a>
                   {!artifact.legacy ? <Button size="sm" variant="ghost" onClick={() => {
                     setArtifactDraft(artifact.markdown);

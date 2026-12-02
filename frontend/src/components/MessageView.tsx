@@ -5,7 +5,6 @@ import remarkGfm from "remark-gfm";
 import type { PluggableList } from "unified";
 import { fetchReport, fetchArtifact, createReport, fetchCorpusFiles, fetchReportMetadata, fetchTaskVersion, fetchTemplates, preflightReport, templateArea, templateLabel, type ReportInfo, type ReportMetadataCoverage, type ReportPreflight, type Source, type Step, type TaskInfo, type TemplateSummary, type TraceItem } from "../api";
 import { rehypeCitations } from "../citation";
-import { downloadText } from "../exportText";
 import { markdownComponents } from "../markdownComponents";
 import { formatDuration, type Attempt } from "../conversation";
 import { Icon } from "./Icons";
@@ -681,8 +680,7 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
             <button type="button" onClick={() => void copyReport()} className="text-[var(--primary)] hover:underline">
               复制
             </button>
-            {report.figures?.length ? <a href={`/api/reports/${encodeURIComponent(report.report_id)}/export?format=zip`}>下载图文 ZIP</a>
-              : <button type="button" onClick={() => downloadText(report.markdown, `report-${report.report_id.slice(0, 8)}.md`)} className="text-[var(--primary)] hover:underline">下载 .md</button>}
+            <a href={`/api/reports/${encodeURIComponent(report.report_id)}/export?format=pdf`} className="text-[var(--primary)] hover:underline">导出 PDF</a>
           </div>
         </div>
       ) : null}
@@ -708,7 +706,7 @@ export function MessageView({
   onOpenSource?: (source: Source, n: number) => void;
   onReport?: (report: ReportInfo) => void;
   onDraft?: () => void;
-  onExport?: (format: "md" | "word") => void;
+  onExport?: (format: "pdf") => void;
   onSaveArtifact?: () => void;
   /** P10b: "针对此答追问" — the answer text, or the fragment the reader selected, is handed back. */
   onReplyTo?: (quote: string) => void;
@@ -860,23 +858,13 @@ export function MessageView({
             <>
               <button
                 type="button"
-                aria-label="导出此回答为 Markdown"
+                aria-label="导出此回答为 PDF"
                 disabled={!attempt.answer || running}
-                onClick={() => onExport("md")}
+                onClick={() => onExport("pdf")}
                 className="font-app inline-flex h-[26px] items-center gap-[5px] rounded-md px-[8px] text-caption text-[var(--slate)] transition-colors hover:bg-[var(--surface)] disabled:opacity-40"
               >
                 <Icon name="download" size={13} strokeWidth={1.9} />
-                导出 MD
-              </button>
-              <button
-                type="button"
-                aria-label="导出此回答为 Word"
-                disabled={!attempt.answer || running}
-                onClick={() => onExport("word")}
-                className="font-app inline-flex h-[26px] items-center gap-[5px] rounded-md px-[8px] text-caption text-[var(--slate)] transition-colors hover:bg-[var(--surface)] disabled:opacity-40"
-              >
-                <Icon name="download" size={13} strokeWidth={1.9} />
-                导出 Word
+                导出 PDF
               </button>
             </>
           ) : null}

@@ -1,6 +1,12 @@
 """Existing business journeys run as the administrator, through the real login API."""
+import os
+
 import pytest
 from fastapi.testclient import TestClient
+
+# 部署默认锁死一期两个资料库；测试用自建语料根，必须关掉在架名单（显式 CORPORA_ENABLED=[]）。
+# 需要验证名单行为的用例自己传 corpora_enabled=[...]。
+os.environ.setdefault("CORPORA_ENABLED", "[]")
 
 
 @pytest.fixture(autouse=True)

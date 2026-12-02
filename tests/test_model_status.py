@@ -58,7 +58,10 @@ def test_model_state_is_shared_and_recovers_after_failure(tmp_path, monkeypatch)
         assert "model_verified" not in health
         initial = health["model_status"]
         assert initial["status"] == "connected" and initial["checked_at"] and initial["latency_ms"] is not None
-        assert client.get("/api/review/health").json()["model_status"] == initial
+        # 2026-12-02：资料审查的型号由「模型接入」定（默认 qwen3.8-27b），与主模型不是同一条连接，
+        # 所以它有自己的状态行，而不是共用主模型那一行。
+        review_initial = client.get("/api/review/health").json()["model_status"]
+        assert review_initial["status"] == "untested"
         with connect(workspace, readonly=True) as db:
             assert json.loads(db.execute("SELECT payload FROM records WHERE id='kept-note'").fetchone()[0])["title"] == "保留的笔记"
         with connect(legacy, readonly=True) as db:
@@ -67,12 +70,12 @@ def test_model_state_is_shared_and_recovers_after_failure(tmp_path, monkeypatch)
         failures.add("main.test")
         failed = client.post("/api/model/check").json()
         assert failed["ok"] is False
-        review = client.get("/api/review/health").json()["model_status"]
-        assert review["status"] == "failed" and review["checked_at"] != initial["checked_at"]
-        assert "fixture-main-key" not in json.dumps(failed) + json.dumps(review)
+        # 主模型的失败不影响审查：两条连接各自记状态。
+        assert client.get("/api/review/health").json()["model_status"]["status"] == "untested"
+        assert "fixture-main-key" not in json.dumps(failed)
         failures.clear()
         assert client.post("/api/model/check").json()["ok"]
-        recovered = client.get("/api/review/health").json()["model_status"]
+        recovered = client.get("/api/health").json()["model_status"]
         assert recovered["status"] == "connected" and not recovered["error"]
         assert models.read_model_status(settings) == recovered
 

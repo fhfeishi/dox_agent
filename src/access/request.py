@@ -1,0 +1,60 @@
+"""Request-scoped helpers shared by every route that touches a document."""
+
+import asyncio
+
+from fastapi import HTTPException, Request
+
+from .model import CORPUS_DEPARTMENTS
+
+
+def store(app):
+    return getattr(app.state, "access", None)
+
+
+def profile(app, request: Request):
+    current = store(app)
+    return current.profile(request.state.user[0]) if current else None
+
+
+def require_readable(app, request: Request, doc_id: str) -> None:
+    current = store(app)
+    if current is not None and not current.readable(profile(app, request), doc_id):
+        raise HTTPException(403, "没有这份资料的查阅权限，可在资料库列表申请")
+
+
+async def ensure_upload_rights(app, request: Request, find_corpus) -> None:
+    """上传 / 改名 / 删除系统库文件：管理员，或本科室的资料管理成员（设计 §2）。"""
+    if request.state.user[1] == "admin":  # 旧 admin 账户仍可按管理员口径建库
+        return
+    current, actor = store(app), profile(app, request)
+    if current is None or actor is None or actor.is_admin:
+        return
+    if actor.post != "handler":
+        raise HTTPException(403, "只有本科室的资料管理成员可以维护资料")
+    info = await asyncio.to_thread(find_corpus, request.path_params.get("corpus_id", ""))
+    if info is None:
+        raise HTTPException(404, "资料库不存在")
+    if CORPUS_DEPARTMENTS.get(info.name) != actor.department_id:
+        raise HTTPException(403, "只能维护本科室的资料")
+
+
+def corpus_visible(current, actor, corpus_name: str) -> bool:
+    """在架范围由 CORPORA_ENABLED 在扫描层决定；这里只做部门过滤。"""
+    department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
+    if department is None or actor is None or actor.is_admin or actor.department_id is None:
+        return True  # 没登记部门的库（测试库、临时库）不做部门过滤
+    return department == actor.department_id
+
+
+def ensure_corpus_access(current, actor, corpus_name: str) -> None:
+    """跨部门的资料库整库拒绝：不给条目、不给计数，直接 403（设计 §6.4）。"""
+    department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
+    if actor is not None and not actor.is_admin and department and department != actor.department_id:
+        raise HTTPException(403, "无权访问其他部门的资料库")
+
+
+def upload_rights_dependency(app, find_corpus):
+    """FastAPI dependency form of :func:`ensure_upload_rights`."""
+    async def dependency(request: Request):
+        await ensure_upload_rights(app, request, find_corpus)
+    return dependency

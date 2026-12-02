@@ -1,14 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { fetchCorpusFiles } from "../api";
 import { parserLabel } from "../documentMeta";
-import { useLayout } from "../layout";
 import { libraryColor } from "../libraryColors";
 import { libraryOverviewQuery } from "../libraryQueries";
 import { projectQuery } from "../projects";
 import { useApp } from "../store";
 import type { DocumentInfo } from "../useDocuments";
-import { Button } from "./ui";
 
 const TYPES: Record<string, string> = { pdf: "PDF", docx: "Word", doc: "Word", md: "Markdown", markdown: "Markdown", txt: "纯文本" };
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
@@ -25,9 +22,7 @@ const time = (value: string) => {
  * read it enlarged, download the original.
  */
 export function DocumentCard({ doc, page, corpusId }: { doc: DocumentInfo; page: number | null; corpusId: string }) {
-  const { corpora, startResearch, sessionBusy } = useApp();
-  const { openFullPreview } = useLayout();
-  const [asking, setAsking] = useState("");
+  const { corpora } = useApp();
   const overview = useQuery(libraryOverviewQuery());
   const projects = useQuery({ ...projectQuery(corpusId), enabled: Boolean(corpusId) });
   const files = useQuery({ queryKey: ["library", corpusId, "files"], queryFn: ({ signal }) => fetchCorpusFiles(corpusId, signal), enabled: Boolean(corpusId) });
@@ -42,13 +37,6 @@ export function DocumentCard({ doc, page, corpusId }: { doc: DocumentInfo; page:
   const unit = doc.kind === "pdf" ? "页" : "个文本块";
   const download = `/api/documents/${encodeURIComponent(doc.doc_id)}/file?${new URLSearchParams({ corpus: corpusId, version: doc.version })}`;
 
-  async function ask() {
-    setAsking("");
-    try {
-      await startResearch(corpusId, [doc.doc_id], "task1", "请概括这份资料的研究目标、方法与主要结论，并逐条给出出处。");
-    } catch (cause) { setAsking((cause as Error).message); }
-  }
-
   return <section aria-label="资料信息" className="mb-[14px] space-y-[10px]">
     <p className="flex flex-wrap items-center gap-x-[8px] gap-y-[4px] text-body text-[var(--slate)]">
       <span className="inline-flex items-center gap-[6px] font-medium text-[var(--ink)]">
@@ -61,11 +49,8 @@ export function DocumentCard({ doc, page, corpusId }: { doc: DocumentInfo; page:
     </p>
     {project ? <p className="text-caption text-[var(--steel)]">所属项目：{project.title || "未命名项目"}{project.number ? `（${project.number}）` : ""}{project.identity_status === "pending" ? " · 身份待核对" : ""}</p> : null}
     <div className="flex flex-wrap gap-[8px]">
-      <Button size="sm" variant="primary" disabled={sessionBusy} onClick={() => void ask()}>就此提问</Button>
-      <Button size="sm" variant="outline" onClick={() => openFullPreview(doc, page, corpusId, true)}>放大阅读</Button>
       <a href={download} download className="inline-flex h-[28px] items-center rounded-md border border-[var(--hairline-strong)] px-[10px] text-caption text-[var(--slate)] hover:bg-[var(--surface)]">下载原文</a>
     </div>
-    {asking ? <p role="alert" className="text-caption text-[var(--red)]">{asking}</p> : null}
     <details className="rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-[10px] py-[6px] text-caption text-[var(--steel)]">
       <summary className="cursor-pointer select-none">文件信息</summary>
       <dl className="mt-[6px] grid grid-cols-[5em_minmax(0,1fr)] gap-x-[8px] gap-y-[3px]">

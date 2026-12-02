@@ -11,9 +11,9 @@ import re
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
 from PIL import Image
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
@@ -50,6 +50,46 @@ def _add_text(paragraph, value: str) -> None:
         paragraph._p.append(hyperlink)
         cursor = match.end()
     paragraph.add_run(_plain(value[cursor:]))
+
+
+
+WATERMARK_NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+                'xmlns:v="urn:schemas-microsoft-com:vml" '
+                'xmlns:o="urn:schemas-microsoft-com:office:office"')
+
+WATERMARK_VML = """<w:p {ns}>
+  <w:r><w:rPr><w:noProof/></w:rPr><w:pict>
+    <v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800"
+      path="m@7,l@8,m@5,21600l@6,21600e">
+      <v:formulas><v:f eqn="sum #0 0 10800"/><v:f eqn="prod #0 2 1"/><v:f eqn="sum 21600 0 @1"/>
+      <v:f eqn="sum 0 0 @2"/><v:f eqn="sum 21600 0 @3"/><v:f eqn="if @0 @3 0"/>
+      <v:f eqn="if @0 21600 @1"/><v:f eqn="if @0 0 @2"/><v:f eqn="if @0 @4 21600"/>
+      <v:f eqn="mid @5 @6"/><v:f eqn="mid @8 @5"/><v:f eqn="mid @7 @8"/>
+      <v:f eqn="mid @6 @7"/><v:f eqn="sum @6 0 @5"/></v:formulas>
+      <v:path textpathok="t" o:connecttype="custom"
+        o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>
+      <v:textpath on="t" fitshape="t"/>
+    </v:shapetype>
+    <v:shape id="WaterMark" o:spid="_x0000_s2049" type="#_x0000_t136"
+      style="position:absolute;margin-left:0;margin-top:0;width:430pt;height:96pt;rotation:315;
+      z-index:-251658752;mso-position-horizontal:center;mso-position-horizontal-relative:margin;
+      mso-position-vertical:center;mso-position-vertical-relative:margin"
+      fillcolor="#c9c9c9" stroked="f">
+      <v:fill opacity=".5"/>
+      <v:textpath style="font-family:&quot;宋体&quot;;font-size:1pt" string="{text}"/>
+    </v:shape>
+  </w:pict></w:r>
+</w:p>"""
+
+
+def add_watermark(document, text: str, classified: bool = False) -> None:
+    """Page-header VML mark plus a copyable footer line; the body stays untouched."""
+    header = document.sections[0].header
+    header._element.append(parse_xml(WATERMARK_VML.format(ns=WATERMARK_NS, text=_plain(text))))
+    footer = document.sections[0].footer.paragraphs[0]
+    mark = footer.add_run(("【保密】" if classified else "") + text)
+    mark.font.size = Pt(7.5)
+    mark.font.color.rgb = RGBColor(0xAA, 0xAA, 0xAA)
 
 
 def _styles(document) -> None:
@@ -108,7 +148,8 @@ def _chart_tables(markdown: str) -> str:
 
 
 def markdown_to_docx(markdown: str, images: dict[str, bytes] | None = None,
-                     citations: list[dict] | None = None) -> bytes:
+                     citations: list[dict] | None = None, *, watermark: str = "",
+                     classified: bool = False) -> bytes:
     """Render Markdown headings, lists, tables and paragraphs into a real ``.docx``.
 
     ``citations`` (G10e-D) appends a source appendix so every ``[n]`` stays checkable;
@@ -119,6 +160,8 @@ def markdown_to_docx(markdown: str, images: dict[str, bytes] | None = None,
     markdown = _chart_tables(markdown)
     document = Document()
     _styles(document)
+    if watermark:
+        add_watermark(document, watermark, classified)
     lines = markdown.splitlines()
     title = next((_plain(match.group(2)) for line in lines if (match := _HEADING.match(line))
                   and len(match.group(1)) == 1), "")

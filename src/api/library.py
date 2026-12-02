@@ -7,9 +7,12 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, File, HTTPException, Query, Request, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 
+from ..access.request import corpus_visible, ensure_corpus_access, upload_rights_dependency
+from ..access.request import profile as profile_of_request
+from ..access.request import require_readable as require_doc_readable
+from ..access.request import store as access_store_of
 from ..agent.corpora import (
     DB_DIRNAME,
     PARSED_DIRNAME,
@@ -62,7 +65,6 @@ def install(app, ctx):
 
     def corpus_counts(info: CorpusInfo) -> dict:
         """KM-S2: lightweight file counts for the overview card (read-only, never parses).
-
         ``indexed_count`` is the searchable document count; ``source_count`` is what currently
         sits in ``source/``. A source file is pending when the manifest has not indexed it (new or
         removed); a manifest parse error is counted separately so the card can distinguish the two.
@@ -109,7 +111,7 @@ def install(app, ctx):
             "is_default": info.is_default,
             "alias": info.alias,
             "dir_name": info.dir_name or info.root.name,
-            "description": info.description,
+            "description": info.description, "department_id": (access_store_of(app).department_of_corpus(info.name) if access_store_of(app) else None),
             "missing": info.missing,
             "index_progress": dense.progress if dense else None,
             "job": app.state.jobs.latest("import", info.id),
@@ -124,9 +126,10 @@ def install(app, ctx):
         return await asyncio.to_thread(rank, q, items)
 
     @router.get("/api/corpora")
-    async def corpora():
-        """H1: corpus registry — disk scan + names, read-only; file counts stay off the loop (KM-S2)."""
-        items = await asyncio.to_thread(scan_corpora, settings)
+    async def corpora(request: Request):
+        """H1: corpus registry — disk scan + names, read-only; 不在架的库不返回。"""
+        items = [info for info in await asyncio.to_thread(scan_corpora, settings)
+                 if corpus_visible(access_store_of(app), profile_of_request(app, request), info.name)]
         return await asyncio.to_thread(lambda: [corpus_payload(info) for info in items])
 
     @router.post("/api/corpora", status_code=201, dependencies=ADMIN_ONLY)
@@ -146,7 +149,6 @@ def install(app, ctx):
             overrides = load_corpus_overrides(settings)
             overrides[corpus_id] = {"id": corpus_id, "rel": name, "alias": "", "created": True}
             save_corpus_overrides(settings, overrides)
-
         await asyncio.to_thread(create_dirs)
         items = await asyncio.to_thread(scan_corpora, settings)
         info = next((item for item in items if item.rel_path == name), None)
@@ -175,7 +177,6 @@ def install(app, ctx):
         if request.app.state.jobs.busy("import", corpus_id) or request.app.state.import_lock.locked():
             raise HTTPException(409, "资料库正在上传或导入，暂不能重命名")
         old = info.root
-
         def do_rename():
             if old.name.lower() == name.lower():
                 # Case-only rename: two-step so a case-insensitive FS does not see a conflict (T5).
@@ -205,7 +206,6 @@ def install(app, ctx):
                     rewrite_origins(target / DB_DIRNAME / "knowledge.sqlite3", target, old, [])
                 os.rename(target, old)
                 raise
-
         if request.app.state.import_lock.locked():
             raise HTTPException(409, "资料库正在上传或导入，暂不能重命名")
         await request.app.state.import_lock.acquire()
@@ -227,7 +227,6 @@ def install(app, ctx):
             raise HTTPException(409, "目录缺失的资料库不能编辑说明")
         if request.app.state.import_lock.locked():
             raise HTTPException(409, "资料库正在上传或导入，暂不能修改说明")
-
         def save():
             overrides = load_corpus_overrides(settings)
             entry = {**overrides.get(corpus_id, {}), "id": corpus_id, "rel": info.rel_path}
@@ -238,7 +237,6 @@ def install(app, ctx):
                 entry.pop("description", None)
             overrides[corpus_id] = entry
             save_corpus_overrides(settings, overrides)
-
         await asyncio.to_thread(save)
         items = await asyncio.to_thread(scan_corpora, settings)
         return corpus_payload(next(item for item in items if item.id == corpus_id))
@@ -564,11 +562,10 @@ def install(app, ctx):
         return await asyncio.to_thread(search)
 
     @router.get("/api/corpora/{corpus_id}/files")
-    async def corpus_files(corpus_id: str):
-        """Read source file status without creating an index database."""
+    async def corpus_files(request: Request, corpus_id: str):
+        """Source file status (and per-file readability) without creating an index database."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
-        if info is None:
-            raise HTTPException(404, "资料库不存在")
+        if info is None: raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
         manifest = await asyncio.to_thread(knowledge_for(info).files) if info.sqlite is not None else {}
@@ -576,6 +573,7 @@ def install(app, ctx):
                        if info.sqlite is not None else set())
 
         copies = duplicate_sources(manifest)
+        store, reader = access_store_of(app), profile_of_request(app, request)
 
         def listing():
             on_disk = {path.relative_to(info.source_dir).as_posix(): path
@@ -585,8 +583,9 @@ def install(app, ctx):
                 entry = manifest.get(rel)
                 status = ("pending" if entry and entry["status"] == "indexed"
                           and entry["doc_id"] not in current_ids else entry["status"] if entry else "new")
-                items.append({"rel_path": rel, "size": path.stat().st_size,
-                              "status": status, "doc_id": entry["doc_id"] if entry else None,
+                doc_id = entry["doc_id"] if entry else None
+                items.append({"rel_path": rel, "size": path.stat().st_size, "status": status, "doc_id": doc_id,
+                              "readable": None if store is None or doc_id is None else store.readable(reader, doc_id),
                               "reason": entry["last_error"] if entry and status == "error" else
                               "源文件已变化，请刷新" if status == "pending" else "",
                               "duplicate_of": copies.get(rel, "")})
@@ -601,12 +600,12 @@ def install(app, ctx):
         files, misplaced = await asyncio.to_thread(listing)
         return {"source_dir": str(info.source_dir), "files": files, "misplaced_files": misplaced}
 
-    @router.post("/api/corpora/{corpus_id}/files", status_code=201, dependencies=ADMIN_ONLY)
+    upload_rights = upload_rights_dependency(app, find_corpus)
+    @router.post("/api/corpora/{corpus_id}/files", status_code=201, dependencies=[Depends(upload_rights)])
     async def upload_corpus_file(corpus_id: str, upload: UploadFile = File(...), relative_path: str | None = None):
-        """K7: stream an md/pdf/txt into ``source/`` then import incrementally."""
+        """K7: stream an md/pdf/txt into ``source/`` then import incrementally (资料管理成员或管理员)."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
-        if info is None:
-            raise HTTPException(404, "资料库不存在")
+        if info is None: raise HTTPException(404, "资料库不存在")
         name = safe_file_name(upload.filename or "")
         if relative_path is not None:
             parts = relative_path.replace("\\", "/").split("/")
@@ -665,23 +664,21 @@ def install(app, ctx):
                 "skipped": report["skipped"], "deleted": report["deleted"], "errors": own,
                 "duplicate_of": copies.get(name, "")}
 
-    @router.delete("/api/corpora/{corpus_id}/files", dependencies=ADMIN_ONLY)
+    @router.delete("/api/corpora/{corpus_id}/files", dependencies=[Depends(upload_rights)])
     async def delete_corpus_file(corpus_id: str, rel_path: str):
         """K7: remove a source file and its indexed document."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
-        if info is None:
-            raise HTTPException(404, "资料库不存在")
+        if info is None: raise HTTPException(404, "资料库不存在")
         target = await asyncio.to_thread(source_file, info, rel_path)
         await asyncio.to_thread(target.unlink)
         doc_id = await asyncio.to_thread(forget_source, knowledge_for(info), rel_path, info.root)
         return {"rel_path": rel_path, "doc_id": doc_id}
 
-    @router.patch("/api/corpora/{corpus_id}/files", dependencies=ADMIN_ONLY)
+    @router.patch("/api/corpora/{corpus_id}/files", dependencies=[Depends(upload_rights)])
     async def rename_corpus_file(corpus_id: str, payload: FileRename):
         """K7: rename a source file and re-index under the new path."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
-        if info is None:
-            raise HTTPException(404, "资料库不存在")
+        if info is None: raise HTTPException(404, "资料库不存在")
         old = await asyncio.to_thread(source_file, info, payload.rel_path)
         new_name = safe_file_name(payload.new_name)
         new = (old.parent / new_name).resolve()
@@ -701,22 +698,32 @@ def install(app, ctx):
     async def documents(request: Request, corpus: str | None = None):
         # No query parameter is a legacy alias for the same current first corpus.
         if corpus is None:
-            kn = await knowledge_for_request(None)
+            actor = profile_of_request(app, request)
+            current = access_store_of(app)
+            first = next((info for info in await asyncio.to_thread(scan_corpora, settings)
+                          if corpus_visible(current, actor, info.name)), None)
+            kn = await knowledge_for_request(first.id if first else None)
         else:
             info = await asyncio.to_thread(find_corpus, corpus)
             if info is None:
                 raise HTTPException(404, "资料库不存在")
             if info.missing:
                 raise HTTPException(409, "该资料库目录已缺失")
+            ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
             kn = knowledge_for(info) if info.sqlite is not None else None
             if kn is None:
                 return []  # Read-only listing never creates a database for an empty corpus.
         docs = await asyncio.to_thread(kn.current)
-        # D1: additive fields only. `status` is always "indexed" because this list is the corpus;
-        # `meta` stays empty until stage B adds report metadata (B2/B3), so the frontend tree
-        # can already be built from `rel_path` without a second endpoint.
+        # D1: additive fields only; `status` is "indexed" because this list is the corpus.
+        store, profile = access_store_of(app), profile_of_request(app, request)
         enriched = []
         for doc in docs:
+            readable = True if store is None else store.readable(profile, doc["doc_id"])
+            if not readable:
+                # 不可读：只给名称与条目编号，路径、版本、页数一概不出去（设计 §3）
+                enriched.append({"doc_id": doc["doc_id"], "title": doc.get("title", ""),
+                                 "readable": False, "status": "locked", "meta": {}})
+                continue
             local = local_path_in_roots(doc["origin"], settings)
             enriched.append(
                 {k: v for k, v in doc.items() if k not in ("pages", "page_count")}
@@ -724,6 +731,7 @@ def install(app, ctx):
                     "pages": doc["page_count"],
                     "rel_path": local[1] if local else "",
                     "status": "indexed",
+                    "readable": True,
                     "meta": {},
                 }
             )
@@ -757,21 +765,12 @@ def install(app, ctx):
             raise HTTPException(413, "文件过大，无法在网页内预览")
         return path, media_type
 
-    @router.head("/api/documents/{doc_id}/file")
-    async def document_file_head(request: Request, doc_id: str, version: str | None = None, corpus: str | None = None):
-        """Check preview availability without transferring the source file."""
-        path, media_type = await resolve_document_file(request, doc_id, version, corpus)
-        return Response(status_code=200, headers={"Content-Type": media_type, "Content-Length": str(path.stat().st_size)})
-
-    @router.get("/api/documents/{doc_id}/file")
-    async def document_file(request: Request, doc_id: str, version: str | None = None, corpus: str | None = None):
-        """D2: raw PDF/Markdown/txt for the reader; Range via FileResponse, inline so it renders."""
-        path, media_type = await resolve_document_file(request, doc_id, version, corpus)
-        return FileResponse(path, media_type=media_type, filename=path.name, content_disposition_type="inline")
+    app.state.resolve_document_file = resolve_document_file
 
     @router.get("/api/documents/{doc_id}/markdown")
     async def document_markdown(request: Request, doc_id: str, version: str | None = None, corpus: str | None = None):
         """L1: parsed markdown body for rendering previews — no 300-char line splits or line windows."""
+        require_doc_readable(app, request, doc_id)
         kn = await knowledge_for_request(corpus)
         try:
             doc = await asyncio.to_thread(kn.get, doc_id)
@@ -787,6 +786,7 @@ def install(app, ctx):
         request: Request, doc_id: str, page: int = 1, start_line: int = 1, version: str | None = None,
         section: bool = False, corpus: str | None = None,
     ):
+        require_doc_readable(app, request, doc_id)
         kn = await knowledge_for_request(corpus)
         try:
             return await asyncio.to_thread(

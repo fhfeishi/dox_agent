@@ -16,27 +16,21 @@ export function sanitizeFileName(name: string): string {
   return name.replace(/[\\/:*?"<>|]/g, "_").trim();
 }
 
-/** Download plain/Markdown text as a file. */
+/** 打开服务端生成的文件地址（带水印的 PDF / HTML）：浏览器拿不到未加水印的版本。 */
+export function downloadUrl(url: string) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.rel = "noopener";
+  link.click();
+}
+
+/** Download plain/Markdown text as a file (still used for page-internal exports). */
 export function downloadText(text: string, filename: string) {
   downloadBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), filename);
 }
 
 /** Download a file the page already holds, such as a Word document the server converted. */
 export function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/**
- * Download a fully-composed Word-compatible HTML document as `.doc`.
- * Word/WPS open this natively; real OOXML `.docx` is out of scope (would need a dependency).
- */
-export function downloadWord(documentHtml: string, filename: string) {
-  const blob = new Blob([documentHtml], { type: "application/msword;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

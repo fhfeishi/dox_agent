@@ -6,7 +6,7 @@ import remarkGfm from "remark-gfm";
 import { markdownComponents } from "./markdownComponents";
 import { escapeHtml } from "./exportFormat";
 
-export { downloadText, downloadWord, escapeHtml } from "./exportFormat";
+export { downloadText, downloadUrl, escapeHtml } from "./exportFormat";
 
 /**
  * Render Markdown to an HTML string using the existing React renderer.

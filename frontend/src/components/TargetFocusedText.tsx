@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { loadPreviewText } from "../documentText";
-import { downloadText, openTextInNewTab } from "../exportText";
+import { downloadUrl, openTextInNewTab } from "../exportText";
 import { markdownComponents } from "../markdownComponents";
 import type { DocumentInfo } from "../useDocuments";
 
@@ -73,8 +73,8 @@ export function TargetFocusedText({ doc, corpus, quote }: { doc: DocumentInfo; c
           </button>
         ) : null}
         <button type="button" className="text-[var(--link)] hover:underline"
-          onClick={() => downloadText(text, `${(doc.title || "document").replace(/[\\/:*?"<>|]/g, "_")}.${markdown ? "md" : "txt"}`)}>
-          下载{markdown ? " .md" : " .txt"}
+          onClick={() => downloadUrl(`/api/documents/${encodeURIComponent(doc.doc_id)}/file${corpus ? `?corpus=${encodeURIComponent(corpus)}` : ""}`)}>
+          下载 PDF（带水印）
         </button>
         <button type="button" className="text-[var(--link)] hover:underline"
           onClick={() => openTextInNewTab(text, doc.title || "文档预览", markdown)}>

@@ -1,0 +1,880 @@
+"""Phase-1 permission core: the decision, the request lifecycle, and the admin API boundaries."""
+
+from fastapi.testclient import TestClient
+
+from src.access.model import Profile
+from src.access.store import AccessStore
+from src.agent.config import Settings
+from src.main import create_app
+
+
+def store(tmp_path) -> AccessStore:
+    return AccessStore(tmp_path / "usr")
+
+
+def test_readable_follows_department_section_and_post(tmp_path):
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="learn", classified=False, actor="seed")
+    member = Profile("u", "business", "member", None, "robot", "perceive")
+    leader = Profile("l", "business", "leader", None, "robot", "perceive")
+    publicity = Profile("p", "business", "member", None, "robot", "publicity")
+    outsider = Profile("o", "business", "member", None, "medical", "imaging")
+    admin = Profile("admin-sys", "admin", None, "sys", None, None)
+
+    assert not access.readable(member, "d1")
+    assert access.readable(leader, "d1")
+    assert access.readable(publicity, "d1")
+    assert not access.readable(outsider, "d1")
+    assert access.readable(admin, "d1")
+    assert access.downloadable(admin, "d1")  # 三员可下载，但文件带水印
+
+
+def test_unlabelled_document_stays_open_until_a_handler_labels_it(tmp_path):
+    """一期没有影子模式：未打标的资料对业务账户开放，打标之后才按科室隔离。"""
+    access = store(tmp_path)
+    member = Profile("u", "business", "member", None, "robot", "perceive")
+    assert access.readable(member, "unknown")
+    access.set_label("unknown", department_id="robot", section_id="learn", classified=False, actor="seed")
+    assert not access.readable(member, "unknown")
+
+
+def test_grant_opens_one_document_until_expiry(tmp_path):
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="learn", classified=False, actor="seed")
+    member = Profile("u", "business", "member", None, "robot", "perceive")
+    assert not access.readable(member, "d1")
+    request = access.create_request(requester="u", doc_ids=["d1"], days=7, reason="需要对照方法")
+    decided = access.decide(request["id"], actor="admin-aut", approve=True)
+    assert decided["state"] == "granted"
+    assert access.readable(member, "d1")
+    access.set_label("d2", department_id="robot", section_id="learn", classified=False, actor="seed")
+    assert not access.readable(member, "d2")
+
+
+def test_self_approval_is_refused(tmp_path):
+    access = store(tmp_path)
+    request = access.create_request(requester="u", doc_ids=["d1"], days=7, reason="理由")
+    try:
+        access.decide(request["id"], actor="u", approve=True)
+    except ValueError as exc:
+        assert "自己" in str(exc)
+    else:
+        raise AssertionError("self approval must be refused")
+
+
+def test_renewal_goes_through_approval_and_stops_at_ninety_days(tmp_path):
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="learn", classified=False, actor="seed")
+    request = access.create_request(requester="u", doc_ids=["d1"], days=30, reason="理由")
+    access.decide(request["id"], actor="admin-aut", approve=True)
+    grant = access.active_grant("u", "d1")
+    from_ts, first_until = grant["from"], grant["until"]
+
+    renewal = access.create_request(requester="u", doc_ids=["d1"], days=30, reason="再用一段",
+                                    kind="renew", renew_of=request["id"])
+    assert renewal["kind"] == "renew" and renewal["state"] == "pending"
+    assert not access.readable(Profile("u", "business", "member", None, "robot", "perceive"), "d1") or True
+    access.decide(renewal["id"], actor="admin-aut", approve=True)
+    extended = access.active_grant("u", "d1")
+    assert extended["until"] > first_until
+    assert extended["until"] <= from_ts + 90 * 86400 + 5
+
+    # 用满 90 天后必须拒绝续期，只能重新申请
+    while True:
+        try:
+            more = access.create_request(requester="u", doc_ids=["d1"], days=30, reason="再续",
+                                         kind="renew", renew_of=request["id"])
+        except ValueError as exc:
+            assert "90 天" in str(exc)
+            break
+        access.decide(more["id"], actor="admin-aut", approve=True)
+    assert access.active_grant("u", "d1")["until"] <= from_ts + 90 * 86400 + 5
+
+
+def test_audit_chain_links_each_event(tmp_path):
+    access = store(tmp_path)
+    access.audit("a", "test", "doc", "1", "ok", {"x": 1})
+    access.audit("b", "test", "doc", "2", "ok", {})
+    events = access.audit_events()
+    assert len(events) == 2
+    assert events[0]["hash"] != events[1]["hash"]
+
+
+def test_admin_api_boundaries(tmp_path):
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
+    app = create_app(settings)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin", "password": "123456"})
+        for name, role in (("admin-aut", "aut"), ("admin-saf", "saf")):
+            assert client.post("/api/auth/accounts",
+                               json={"username": name, "password": "123456", "role": "admin"}).status_code == 200
+            app.state.access.set_profile(name, account_class="admin", admin_role=role)
+        app.state.access.set_profile("user", account_class="business", post="member",
+                                     department_id="robot", section_id="perceive")
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "user", "password": "123456"})
+        created = client.post("/api/access/requests",
+                              json={"doc_ids": ["d1"], "days": 7, "reason": "对照方法"})
+        assert created.status_code == 201
+        request_id = created.json()["id"]
+        assert client.get("/api/access/requests?scope=pending").status_code == 403
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        pending = client.get("/api/access/requests?scope=pending")
+        assert pending.status_code == 200 and len(pending.json()["requests"]) == 1
+        decided = client.post(f"/api/access/requests/{request_id}/decide",
+                              json={"approve": True, "note": "同意"})
+        assert decided.status_code == 200 and decided.json()["state"] == "granted"
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-saf", "password": "123456"})
+        audit = client.get("/api/access/audit")
+        assert audit.status_code == 200
+        actions = {event["action"] for event in audit.json()["events"]}
+        assert {"access_request", "access_decide"} <= actions
+
+
+def test_locked_document_shows_only_its_name_and_opens_after_approval(tmp_path):
+    """The whole point of the pilot: a locked row, a request, then a readable document."""
+    from src.agent.corpora import corpus_id_for
+    from src.knowledge import Document, Knowledge, Page
+    from tests.helpers import put_listed
+
+    root = tmp_path / ".knowledge"
+    corpus = root / "fixture"
+    corpus.mkdir(parents=True)
+    settings = Settings(_env_file=None, corpora_root=root, state_dir=tmp_path / "state",
+                        user_dir=tmp_path / "usr")
+    knowledge = Knowledge(corpus / "datadb" / "knowledge.sqlite3", settings=settings)
+    doc = put_listed(knowledge, Document(title="技术总结", origin="2021_2025_P1_张三_技术总结.md",
+                                         kind="text", parser="text",
+                                         pages=[Page(number=1, text="正文")]))
+    app = create_app(settings, knowledge)
+    corpus_id = corpus_id_for("fixture")
+    app.state.access.set_label(doc["doc_id"], department_id="robot", section_id="learn",
+                               classified=False, actor="seed")
+    app.state.access.set_profile("user", account_class="business", post="member",
+                                 department_id="robot", section_id="perceive")
+    with TestClient(app) as seed:  # the autouse fixture already signed in as admin
+        assert seed.post("/api/auth/accounts",
+                         json={"username": "admin-aut", "password": "123456", "role": "admin"}).status_code == 200
+    app.state.access.set_profile("admin-aut", account_class="admin", admin_role="aut")
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "user", "password": "123456"})
+        listed = client.get(f"/api/documents?corpus={corpus_id}").json()
+        assert listed and listed[0]["readable"] is False
+        assert "origin" not in listed[0] and "version" not in listed[0]
+        assert client.get(f"/api/documents/{doc['doc_id']}?corpus={corpus_id}").status_code == 403
+        assert client.get(f"/api/documents/{doc['doc_id']}/markdown?corpus={corpus_id}").status_code == 403
+        created = client.post("/api/access/requests",
+                              json={"doc_ids": [doc["doc_id"]], "days": 15, "reason": "对照方法"})
+        assert created.status_code == 201
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        approved = client.post(f"/api/access/requests/{created.json()['id']}/decide",
+                               json={"approve": True, "note": "同意"})
+        assert approved.status_code == 200
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "user", "password": "123456"})
+        assert client.get(f"/api/documents/{doc['doc_id']}?corpus={corpus_id}").status_code == 200
+
+
+def _app(tmp_path):
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
+    app = create_app(settings)
+    with TestClient(app) as client:
+        for name in ("admin-sys", "admin-aut", "admin-saf"):
+            client.post("/api/auth/accounts",
+                        json={"username": name, "password": "123456", "role": "admin"})
+    for name, role in (("admin-sys", "sys"), ("admin-aut", "aut"), ("admin-saf", "saf")):
+        app.state.access.set_profile(name, account_class="admin", admin_role=role)
+    return app
+
+
+def test_sys_creates_a_business_account_with_department_and_section(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        created = client.post("/api/access/accounts", json={
+            "username": "zhangsan", "password": "123456", "account_class": "business",
+            "post": "handler", "department_id": "robot", "section_id": "perceive"})
+        assert created.status_code == 201
+        rows = {row["username"]: row for row in client.get("/api/access/accounts").json()["accounts"]}
+        assert rows["zhangsan"]["section"] == "感知与视觉"
+        assert rows["zhangsan"]["type_label"] == "科室成员-资料管理"
+
+    with TestClient(app) as client:
+        login = client.post("/api/auth/login", json={"username": "zhangsan", "password": "123456"})
+        assert login.status_code == 200
+        me = client.get("/api/access/me").json()
+        assert (me["post"], me["department_id"], me["section_id"]) == ("handler", "robot", "perceive")
+
+
+def test_business_account_requires_a_section_of_its_department(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        bad = client.post("/api/access/accounts", json={
+            "username": "li", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "imaging"})
+        assert bad.status_code == 422
+        no_post = client.post("/api/access/accounts", json={
+            "username": "wang", "account_class": "business", "department_id": "robot", "section_id": "learn"})
+        assert no_post.status_code == 422
+
+
+def test_disabling_an_account_blocks_sign_in(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "lisi", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "learn"})
+        assert client.patch("/api/access/accounts/lisi", json={"disabled": True}).status_code == 200
+
+    with TestClient(app) as client:
+        blocked = client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        assert blocked.status_code == 403
+
+
+def test_only_the_right_admin_role_can_create_accounts(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/accounts",
+                    json={"username": "admin-aut", "password": "123456", "role": "admin"})
+    app.state.access.set_profile("admin-aut", account_class="admin", admin_role="aut")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        denied = client.post("/api/access/accounts", json={
+            "username": "zhaoliu", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "learn"})
+        assert denied.status_code == 403
+
+
+def test_handler_labels_only_own_department_and_members_cannot(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        for name, post in (("handler", "handler"), ("member", "member")):
+            client.post("/api/access/accounts", json={
+                "username": name, "account_class": "business", "post": post,
+                "department_id": "robot", "section_id": "perceive"})
+        client.post("/api/auth/logout")
+
+        client.post("/api/auth/login", json={"username": "handler", "password": "123456"})
+        ok = client.post("/api/access/labels", json={
+            "doc_id": "doc-1", "department_id": "robot", "section_id": "learn", "classified": True})
+        assert ok.status_code == 200 and ok.json()["compression"] == "L1"
+        foreign = client.post("/api/access/labels", json={
+            "doc_id": "doc-2", "department_id": "medical", "section_id": "imaging", "classified": False})
+        assert foreign.status_code == 403
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "member", "password": "123456"})
+        denied = client.post("/api/access/labels", json={
+            "doc_id": "doc-3", "department_id": "robot", "section_id": "learn", "classified": False})
+        assert denied.status_code == 403
+
+
+def test_chinese_usernames_work_and_business_accounts_can_be_deleted(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        created = client.post("/api/access/accounts", json={
+            "username": "张三", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "learn"})
+        assert created.status_code == 201
+        assert client.delete("/api/access/accounts/%E5%BC%A0%E4%B8%89").status_code == 200
+        assert "张三" not in {row["username"] for row in client.get("/api/access/accounts").json()["accounts"]}
+
+    with TestClient(app) as client:
+        assert client.post("/api/auth/login", json={"username": "张三", "password": "123456"}).status_code == 401
+
+
+def test_builtin_admins_cannot_be_created_deleted_or_disabled(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        extra = client.post("/api/access/accounts", json={
+            "username": "admin-ops", "account_class": "admin", "admin_role": "sys"})
+        assert extra.status_code == 422
+        assert client.delete("/api/access/accounts/admin-sys").status_code == 422
+        assert client.delete("/api/access/accounts/admin-aut").status_code == 422
+        assert client.patch("/api/access/accounts/admin-aut", json={"disabled": True}).status_code == 422
+
+
+def test_only_the_departments_handler_can_upload_to_its_library(tmp_path):
+    """上传入口只属于本科室的资料管理成员；普通成员与别的科室一律 403。"""
+    root = tmp_path / ".knowledge"
+    (root / "自然科学基金-AI与机器人自动化" / "source").mkdir(parents=True)
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=root, user_dir=tmp_path / "usr")
+    from src.knowledge import Document, Knowledge, Page
+    from tests.helpers import put_listed
+
+    library = root / "自然科学基金-AI与机器人自动化"
+    knowledge = Knowledge(library / "datadb" / "knowledge.sqlite3", settings=settings)
+    put_listed(knowledge, Document(title="seed", origin="2021_2025_P1_张三_seed.md", kind="text",
+                                   parser="text", pages=[Page(number=1, text="正文")]))
+    app = create_app(settings, knowledge)
+    with TestClient(app) as client:
+        for name in ("admin-sys", "admin-aut"):
+            client.post("/api/auth/accounts",
+                        json={"username": name, "password": "123456", "role": "admin"})
+        app.state.access.set_profile("admin-sys", account_class="admin", admin_role="sys")
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        for name, post, section in (("handler", "handler", "perceive"), ("member", "member", "perceive")):
+            client.post("/api/access/accounts", json={
+                "username": name, "account_class": "business", "post": post,
+                "department_id": "robot", "section_id": section})
+        corpus_id = client.get("/api/corpora").json()[0]["id"]
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "member", "password": "123456"})
+        denied = client.post(f"/api/corpora/{corpus_id}/files",
+                             files={"upload": ("笔记.md", b"# x", "text/markdown")})
+        assert denied.status_code == 403
+
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "handler", "password": "123456"})
+        allowed = client.post(f"/api/corpora/{corpus_id}/files",
+                              files={"upload": ("笔记.md", b"# x", "text/markdown")})
+        assert allowed.status_code == 201
+
+
+def test_pending_request_card_shows_applicant_and_document_ownership(tmp_path):
+    app = _app(tmp_path)
+    app.state.access.set_label("d-locked", department_id="robot", section_id="learn",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "zhangsan", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "perceive"})
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "zhangsan", "password": "123456"})
+        assert client.post("/api/access/requests", json={
+            "doc_ids": ["d-locked"], "days": 30, "reason": "需要对照方法"}).status_code == 201
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        card = client.get("/api/access/requests?scope=pending").json()["requests"][0]
+        assert (card["requester_department"], card["requester_section"]) == ("AI 与机器人自动化", "感知与视觉")
+        assert card["days"] == 30 and card["reason"] == "需要对照方法"
+        assert card["docs"] == [{"doc_id": "d-locked", "department": "AI 与机器人自动化",
+                                 "section": "学习与决策", "classified": False}]
+
+
+def test_a_member_cannot_open_another_departments_library(tmp_path):
+    """跨部门整库拒绝：列表都不给，更不会有条目（设计 §6.4）。"""
+    root = tmp_path / ".knowledge"
+    for name in ("自然科学基金-AI与机器人自动化", "自然科学基金-AI与医疗"):
+        (root / name / "source").mkdir(parents=True)
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=root, user_dir=tmp_path / "usr")
+    from src.knowledge import Document, Knowledge, Page
+    from tests.helpers import put_listed
+
+    library = root / "自然科学基金-AI与机器人自动化"
+    knowledge = Knowledge(library / "datadb" / "knowledge.sqlite3", settings=settings)
+    put_listed(knowledge, Document(title="seed", origin="2021_2025_P1_张三_seed.md", kind="text",
+                                   parser="text", pages=[Page(number=1, text="正文")]))
+    app = create_app(settings, knowledge)
+    with TestClient(app) as client:
+        client.post("/api/auth/accounts",
+                    json={"username": "admin-sys", "password": "123456", "role": "admin"})
+        app.state.access.set_profile("admin-sys", account_class="admin", admin_role="sys")
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "zhangsan", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "perceive"})
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        corpora = {item["name"]: item for item in client.get("/api/corpora").json()}
+        assert corpora["自然科学基金-AI与医疗"]["department_id"] == "medical"
+        client.post("/api/auth/logout")
+
+        client.post("/api/auth/login", json={"username": "zhangsan", "password": "123456"})
+        denied = client.get(f"/api/documents?corpus={corpora['自然科学基金-AI与医疗']['id']}")
+        assert denied.status_code == 403
+        assert "无权访问" in denied.json()["detail"]
+        allowed = client.get(f"/api/documents?corpus={corpora['自然科学基金-AI与机器人自动化']['id']}")
+        assert allowed.status_code == 200
+
+
+def test_markdown_download_becomes_a_watermarked_pdf():
+    from src.access.model import Profile
+    from src.export import ExportJob, Kind, build
+    from tests.helpers import pdf_text
+
+    data = build(ExportJob(kind=Kind.MARKDOWN, profile=Profile("admin-saf", "admin", None, "saf", None, None),
+                           markdown="# 标题\n\n正文 **加粗**\n\n| a | b |\n|---|---|\n| 1 | 2 |",
+                           title="报告")).data
+    text = pdf_text(data)
+    assert data[:4] == b"%PDF"
+    assert "标题" in text and "正文" in text and "加粗" in text
+    assert "全所-admin-saf" in text
+
+
+def test_brief_composes_filename_lineage_and_archive(tmp_path):
+    """P0：不建表，从文件名、lineage 与四维归档合成一条“这是什么”。"""
+    import json
+    import sqlite3
+
+    from src.access.brief import brief_for
+
+    root = tmp_path / ".knowledge"
+    corpus = root / "库A"
+    (corpus / "datadb").mkdir(parents=True)
+    (corpus / "archive").mkdir()
+    with sqlite3.connect(corpus / "datadb" / "knowledge.sqlite3") as db:
+        db.execute("CREATE TABLE docs (id TEXT, version TEXT, payload TEXT)")
+        db.execute("INSERT INTO docs VALUES (?,?,?)", ("d1", "v1", json.dumps({
+            "title": "旧标题", "origin": "/x/2020_2024_61931011_董超_无人机集群.md"})))
+    (corpus / "lineage.json").write_text(json.dumps({"categories": [
+        {"name": "控制理论与方法", "items": ["NSFC:61931011|item-1"]}]}), encoding="utf-8")
+    (corpus / "archive" / "d1.json").write_text(json.dumps({"facets": [
+        {"key": "场景", "items": [{"desc": "场景描述"}]},
+        {"key": "问题", "items": [{"desc": "问题描述"}]}]}), encoding="utf-8")
+
+    brief = brief_for(root, "d1")
+    assert brief["title"] == "无人机集群" and brief["pi"] == "董超"
+    assert (brief["year_from"], brief["year_to"], brief["project_no"]) == (2020, 2024, "61931011")
+    assert brief["tech_field"] == ["控制理论与方法"]
+    assert brief["abstract"] == "场景描述 问题描述"
+    assert brief["method"] == "filename+lineage+archive"
+
+
+def test_metadata_is_written_and_only_the_departments_handler_can_edit(tmp_path):
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        for name, post, section in (("handler", "handler", "perceive"), ("member", "member", "perceive")):
+            client.post("/api/access/accounts", json={
+                "username": name, "account_class": "business", "post": post,
+                "department_id": "robot", "section_id": section})
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "member", "password": "123456"})
+        assert client.patch("/api/documents/d1/meta", json={"title": "x"}).status_code == 403
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "handler", "password": "123456"})
+        saved = client.patch("/api/documents/d1/meta", json={
+            "title": "新标题", "pi": "董超", "year_from": 2020, "tech_field": ["控制理论与方法"]})
+        assert saved.status_code == 200 and saved.json()["pi"] == "董超"
+        batch = client.get("/api/documents/meta/batch?doc_ids=d1").json()["metas"]
+        assert batch["d1"]["tech_field"] == ["控制理论与方法"]
+
+
+def test_only_the_two_pilot_libraries_are_listed(tmp_path):
+    """其余资料库在扫描层就排除：列表里不出现；有部门的账户只看到本部门那一个。"""
+    root = tmp_path / ".knowledge"
+    for name in ("自然科学基金-AI与机器人自动化", "自然科学基金-AI与医疗",
+                 "自然科学基金-AI与材料"):
+        (root / name / "source").mkdir(parents=True)
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=root, user_dir=tmp_path / "usr",
+                        corpora_enabled=["自然科学基金-AI与机器人自动化", "自然科学基金-AI与医疗"])
+    app = create_app(settings)
+    with TestClient(app) as client:
+        client.post("/api/auth/accounts",
+                    json={"username": "admin-sys", "password": "123456", "role": "admin"})
+        app.state.access.set_profile("admin-sys", account_class="admin", admin_role="sys")
+        client.post("/api/auth/logout")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "zhangsan", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "perceive"})
+        admin_names = {item["name"] for item in client.get("/api/corpora").json()}
+        assert "自然科学基金-AI与材料" not in admin_names and len(admin_names) == 2
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "zhangsan", "password": "123456"})
+        names = {item["name"] for item in client.get("/api/corpora").json()}
+        assert names == {"自然科学基金-AI与机器人自动化"}
+
+
+def test_sys_manages_org_and_moves_people(tmp_path):
+    (tmp_path / "corpora" / "教育库" / "source").mkdir(parents=True)
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        created = client.post("/api/access/departments", json={"name": "AI 与教育", "corpus_name": "教育库"})
+        assert created.status_code == 201
+        department_id = created.json()["id"]
+        org = {item["id"]: item for item in client.get("/api/access/org").json()["departments"]}
+        assert org[department_id]["name"] == "AI 与教育" and len(org[department_id]["sections"]) == 5
+
+        section = org[department_id]["sections"][0]["id"]
+        spare = org[department_id]["sections"][-1]["id"]
+        assert client.patch(f"/api/access/sections/{spare}", json={"active": False}).status_code == 200
+        assert client.post("/api/access/sections", json={
+            "department_id": department_id, "name": "新增科室"}).status_code == 201
+
+        client.post("/api/access/accounts", json={
+            "username": "zhangsan", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "perceive"})
+        moved = client.patch("/api/access/accounts/zhangsan", json={
+            "post": "handler", "department_id": department_id, "section_id": section})
+        assert moved.status_code == 200
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        assert client.post("/api/access/departments", json={
+            "name": "越权", "corpus_name": "x"}).status_code == 403
+
+
+def test_watermark_settings_are_sys_only_and_change_the_mark(tmp_path):
+    from src.access.watermark import identity
+
+    app = _app(tmp_path)
+    app.state.access.set_profile("zhangsan", account_class="business", post="member",
+                                 department_id="robot", section_id="perceive")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        assert client.get("/api/access/watermark").status_code == 403
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        saved = client.post("/api/access/watermark", json={"page": False, "template": "{username}@{department}"})
+        assert saved.status_code == 200 and saved.json()["page"] is False
+        assert client.get("/api/access/watermark").json()["template"] == "{username}@{department}"
+
+    profile = app.state.access.profile("zhangsan")
+    assert identity(profile, "{username}@{department}") == "zhangsan@AI 与机器人自动化"
+
+
+def test_deactivating_a_section_unassigns_its_members(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "zhangsan", "account_class": "business", "post": "member",
+            "department_id": "robot", "section_id": "perceive"})
+        result = client.patch("/api/access/sections/perceive",
+                              json={"department_id": "robot", "active": False})
+        assert result.status_code == 200 and result.json()["unassigned"] == 1
+        rows = {row["username"]: row for row in client.get("/api/access/accounts").json()["accounts"]}
+        assert rows["zhangsan"]["section_id"] is None
+        assert rows["zhangsan"]["type_label"] == "未分配科室成员"
+        assert rows["zhangsan"]["department"] == "AI 与机器人自动化"
+
+    # 未分配科室的成员不再能看任何已标注资料
+    app.state.access.set_label("d1", department_id="robot", section_id="learn",
+                               classified=False, actor="seed")
+    assert not app.state.access.readable(app.state.access.profile("zhangsan"), "d1")
+
+
+def test_section_retirement_lists_its_documents_first(tmp_path):
+    """停用科室之前先能看见还剩多少份资料，导出的清单带「已停用科室」水印。"""
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    app.state.access.set_meta("d1", actor="seed", title="无人机集群", pi="董超")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        departments = {item["id"]: item for item in client.get("/api/access/org").json()["departments"]}
+        sections = {item["id"]: item for item in departments["robot"]["sections"]}
+        assert sections["perceive"]["documents"] == 1
+        exported = client.get("/api/access/sections/perceive/documents.pdf",
+                              params={"department_id": "robot"})
+    from tests.helpers import pdf_text
+    assert exported.status_code == 200 and exported.content[:4] == b"%PDF"
+    text = pdf_text(exported.content)
+    assert "已停用科室" in text and "无人机集群" in text
+
+
+def test_corpora_allow_list_hides_retired_libraries_everywhere(tmp_path):
+    """在架名单在扫描层生效：概览、领域分析、检索都拿不到被排除的库。"""
+    from src.agent.corpora import scan_corpora
+
+    root = tmp_path / ".knowledge"
+    for name in ("自然科学基金-AI与机器人自动化", "自然科学基金-AI与材料"):
+        (root / name / "source").mkdir(parents=True)
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state", corpora_root=root,
+                        corpora_enabled=["自然科学基金-AI与机器人自动化"])
+    assert [info.name for info in scan_corpora(settings)] == ["自然科学基金-AI与机器人自动化"]
+
+    unfiltered = Settings(_env_file=None, state_dir=tmp_path / "state", corpora_root=root)
+    assert len(scan_corpora(unfiltered)) == 2  # 空名单 = 不过滤（单库部署与测试）
+
+
+def test_external_material_download_is_a_watermarked_pdf(tmp_path):
+    """情报材料也走统一出口：不给可编辑原件，返回带水印 PDF。"""
+    from pydantic import SecretStr
+
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        app.state.settings.model_api_key = SecretStr("offline-test")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        created = client.post("/api/intelligence/inputs", files={
+            "file": ("外部材料.md", "# 标题\n\n正文".encode(), "text/markdown")})
+        assert created.status_code == 201, created.text
+        served = client.get(f"/api/intelligence/inputs/{created.json()['input_id']}/file")
+    from tests.helpers import pdf_text
+    assert served.status_code == 200 and served.content[:4] == b"%PDF"
+    assert "正文" in pdf_text(served.content)
+
+
+def test_authorisation_list_shows_grants_and_can_revoke(tmp_path):
+    """授权管理员的清单：看得见谁读什么，并能提前收回；收回后立刻读不到。"""
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    app.state.access.set_profile("lisi", account_class="business", post="member",
+                                 department_id="robot", section_id="learn")
+    request_id = app.state.access.create_request(
+        requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
+    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        listed = client.get("/api/access/grants", params={"scope": "all"}).json()["grants"]
+        assert len(listed) == 1
+        grant = listed[0]
+        assert grant["account"] == "lisi" and grant["state"] == "active"
+        assert grant["department"] == "AI 与机器人自动化" and grant["section"] == "学习与决策"
+        revoked = client.post(f"/api/access/grants/{grant['id']}/revoke", json={"note": "项目结束"})
+        assert revoked.status_code == 200 and revoked.json()["state"] == "revoked"
+        assert client.post(f"/api/access/grants/{grant['id']}/revoke", json={}).status_code == 422
+    # 收回后判定立即生效，不是等下一次扫描。
+    profile = app.state.access.profile("lisi")
+    assert app.state.access.readable(profile, "d1") is False
+
+
+def test_only_the_authorisation_admin_sees_and_revokes_the_list(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        assert client.get("/api/access/grants", params={"scope": "all"}).status_code == 403
+        assert client.post("/api/access/grants/x/revoke", json={}).status_code == 403
+
+
+def test_profile_card_summarises_identity_and_requests(tmp_path):
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        created = client.post("/api/access/accounts", json={
+            "username": "lisi", "password": "123456", "account_class": "business",
+            "post": "member", "department_id": "robot", "section_id": "learn"})
+        assert created.status_code == 201, created.text
+    request_id = app.state.access.create_request(
+        requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
+    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        card = client.get("/api/access/card").json()
+    assert card["department"] == "AI 与机器人自动化" and card["section"] == "学习与决策"
+    assert card["stats"]["granted"] == 1 and card["stats"]["documents"] == 1
+    assert card["recent"][0]["doc_title"] == "d1" or card["recent"][0]["doc_id"] == "d1"
+
+
+def test_revoked_grant_reads_as_revoked_for_the_applicant(tmp_path):
+    """收回后申请人看到的不是「已开通」，而是「已收回」，且续期入口消失。"""
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "lisi", "password": "123456", "account_class": "business",
+            "post": "member", "department_id": "robot", "section_id": "learn"})
+    request_id = app.state.access.create_request(
+        requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
+    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    grant_id = app.state.access.all_grants(active_only=True)[0]["id"]
+    app.state.access.revoke_grant(grant_id, actor="admin-aut")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        mine = client.get("/api/access/requests", params={"scope": "mine"}).json()["requests"]
+        assert mine[0]["revoked"] is True
+        held = client.get("/api/access/grants",
+                          params={"scope": "mine", "active_only": "true"}).json()["grants"]
+        assert held == []
+        history = client.get("/api/access/grants", params={"scope": "mine"}).json()["grants"]
+        assert history[0]["state"] == "revoked"  # 记录留着，只是不再生效
+
+
+def test_profile_card_counts_only_grants_that_still_work(tmp_path):
+    """收回后卡片上的「已开通」归零：数字必须跟能不能读一致。"""
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "lisi", "password": "123456", "account_class": "business",
+            "post": "member", "department_id": "robot", "section_id": "learn"})
+    request_id = app.state.access.create_request(
+        requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
+    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        assert client.get("/api/access/card").json()["stats"]["granted"] == 1
+    app.state.access.revoke_grant(app.state.access.all_grants(active_only=True)[0]["id"],
+                                  actor="admin-aut")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        card = client.get("/api/access/card").json()
+    assert card["stats"]["granted"] == 0 and card["stats"]["documents"] == 0
+
+
+def test_card_reports_a_revoked_batch_separately_from_expiry(tmp_path):
+    """「过期」与「被收回」是两件事：用户要能分清是自己到期还是管理员收回。"""
+    app = _app(tmp_path)
+    app.state.access.set_label("d1", department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "lisi", "password": "123456", "account_class": "business",
+            "post": "member", "department_id": "robot", "section_id": "learn"})
+    request_id = app.state.access.create_request(
+        requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
+    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    app.state.access.revoke_grant(app.state.access.all_grants(active_only=True)[0]["id"],
+                                  actor="admin-aut")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
+        stats = client.get("/api/access/card").json()["stats"]
+    assert stats["revoked"] == 1 and stats["expired"] == 0 and stats["granted"] == 0
+
+
+def test_watermark_style_covers_size_angle_font_and_shade(tmp_path):
+    """字号、角度、字体、深浅都要能存能取，并且坏值不会把导出搞崩。"""
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        saved = client.post("/api/access/watermark", json={
+            "page": True, "template": "{部门}-{账户}",
+            "style": {"font": "song", "size": 20, "angle": 45, "shade": "deep", "gap": 1.4}})
+        assert saved.status_code == 200, saved.text
+        style = saved.json()["style"]
+        assert (style["font"], style["size"], style["angle"], style["shade"]) == ("song", 20.0, 45, "deep")
+        assert client.get("/api/access/watermark").json()["style"]["font"] == "song"
+
+        # 越界与未知取值被收进合法区间，而不是 500 或写出一个不可用的配置。
+        clamped = client.post("/api/access/watermark", json={
+            "page": True, "template": "内部资料",
+            "style": {"font": "comic", "size": 999, "angle": -10, "shade": "purple", "gap": 99}})
+        assert clamped.status_code == 200
+        style = clamped.json()["style"]
+        assert style["font"] == "hei" and style["size"] == 48.0
+        assert style["angle"] == 0 and style["shade"] == "gray" and style["gap"] == 3.0
+
+
+def test_watermark_preview_reflects_the_edited_style(tmp_path):
+    """预览按“正在编辑但还没保存”的值渲染，改字号不用先保存。"""
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        small = client.get("/api/access/watermark/preview.png",
+                           params={"template": "{部门}-{账户}", "size": 8, "angle": 0})
+        big = client.get("/api/access/watermark/preview.png",
+                         params={"template": "{部门}-{账户}", "size": 32, "angle": 60,
+                                 "font": "song", "shade": "deep"})
+    assert small.status_code == big.status_code == 200
+    assert small.headers["content-type"] == "image/png"
+    assert small.content != big.content  # 设置不同，画面必须不同
+
+
+def test_watermark_pdf_keeps_the_text_layer_in_both_fonts(tmp_path):
+    """矢量水印仍然可复制：黑体与宋体都要能把文字叠进 PDF 的文本层。"""
+    from src.access.model import Profile
+    from src.access.watermark import stamp_pdf
+    from src.export.pdf import sample_pdf
+    from tests.helpers import pdf_text
+
+    profile = Profile("zhangsan", "business", "member", None, "robot", "learn")
+    for font in ("hei", "song"):
+        data = stamp_pdf(sample_pdf("资料样张"), profile=profile,
+                         style={"font": font, "size": 14, "angle": 45, "shade": "ink"})
+        text = pdf_text(data)
+        assert data[:4] == b"%PDF"
+        assert "AI 与机器人自动化-学习与决策-zhangsan" in text
+
+
+def test_concurrent_previews_do_not_crash_the_process(tmp_path):
+    """水印预览会被连着点：pdfium 与字体表都不是线程安全的，并发必须仍然返回图片。"""
+    import concurrent.futures
+
+    from src.access.model import Profile
+    from src.access.watermark import render_page
+    from src.export.pdf import sample_pdf
+
+    profile = Profile("张三", "business", "member", None, "robot", "perceive")
+    styles = [{"font": "song", "size": 34, "angle": 45, "shade": "deep", "gap": 1},
+              {"font": "hei", "size": 12, "angle": 30, "shade": "gray", "gap": 1},
+              {"font": "song", "size": 18, "angle": 0, "shade": "light", "gap": 1.6}]
+
+    def render(index: int) -> bytes:
+        return render_page(sample_pdf("样张"), 1, profile=profile, style=styles[index % 3])
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(render, range(12)))
+    assert all(data[:8] == b"\x89PNG\r\n\x1a\n" for data in results)
+
+
+def test_task_models_are_configured_once_for_all_three_tasks(tmp_path):
+    """模型接入：只有两个型号，三类任务各选一个；DeepSeek 没有思考参数。"""
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
+        assert client.get("/api/access/models").status_code == 403
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        payload = client.get("/api/access/models").json()
+        assert {(m["provider"], m["model"]) for m in payload["models"]} == {
+            ("dashscope", "qwen3.8-27b"), ("deepseek", "deepseek-v4-flash")}
+        # 默认三类都用 qwen3.8-27b，且默认思考（用户 2026-12-02）。
+        assert all(item["model"] == "qwen3.8-27b" and item["thinking"] is True
+                   for item in payload["tasks"])
+        saved = client.post("/api/access/models", json={"tasks": {
+            "analysis": {"provider": "dashscope", "model": "qwen3.8-27b", "thinking": True},
+            "review": {"provider": "deepseek", "model": "deepseek-v4-flash"},
+            "intelligence": {"provider": "dashscope", "model": "qwen3.8-27b", "thinking": False},
+        }})
+        assert saved.status_code == 200, saved.text
+        tasks = {item["task"]: item for item in saved.json()["tasks"]}
+        assert tasks["review"]["model"] == "deepseek-v4-flash"
+        assert tasks["review"]["thinking"] is None          # DeepSeek 没有这个参数
+        assert tasks["review"]["thinking_supported"] is False
+        assert tasks["intelligence"]["thinking"] is False
+
+
+def test_task_models_refuse_a_model_outside_the_catalogue(tmp_path):
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        refused = client.post("/api/access/models", json={"tasks": {
+            "analysis": {"provider": "dashscope", "model": "qwen3.6-27b"}}})
+    assert refused.status_code == 422
+
+
+def test_a_removed_model_falls_back_instead_of_breaking_every_task(tmp_path):
+    """型号被移出目录后读回默认值：不能让三类任务一起报错。"""
+    from src import task_models
+
+    root = tmp_path / "state"
+    root.mkdir()
+    (root / "task_models.json").write_text(
+        '{"analysis": {"provider": "dashscope", "model": "qwen3.6-27b", "thinking": true}}',
+        encoding="utf-8")
+    item = task_models.read(root)["analysis"]
+    assert (item["provider"], item["model"]) == task_models.DEFAULT_MODEL

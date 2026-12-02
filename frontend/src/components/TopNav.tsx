@@ -6,6 +6,8 @@ import { useApp } from "../store";
 import { BrandMark, Icon } from "./Icons";
 import { UserMenu } from "./UserMenu";
 import { useLayout } from "../layout";
+import { fetchProfile, type AccessProfile } from "../access";
+import { AccessAdmin } from "./AccessAdmin";
 
 type MenuSection = { to?: string; label: string; children?: { to: string; label: string }[] };
 
@@ -108,6 +110,14 @@ export function TopNav() {
   }, [folded, role]);
   useEffect(() => { setFolded(false); }, [role]);
   const { search } = useLocation();
+  const [access, setAccess] = useState<AccessProfile | null>(null);
+  const [panel, setPanel] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void fetchProfile().then((value) => { if (live) setAccess(value); }, () => undefined);
+    return () => { live = false; };
+  }, [role]);
+  const adminLabel = access?.admin_role === "sys" ? "系统管理" : access?.admin_role === "aut" ? "授权管理" : access?.admin_role === "saf" ? "安全审计" : "";
   const current = (to: string) => isCurrent(to, pathname, search);
   // One entry lit at a time (前端审查 V4). A menu page with a query (/chat?task=task2) lights only
   // when the query matches; its menu still lights through the plain page for the same path (/chat).
@@ -143,7 +153,11 @@ export function TopNav() {
     {role !== "admin" && llmText !== "正常" ? <span title={`分析服务：${llmText}`} aria-label={`分析服务：${llmText}`}
       className="hidden shrink-0 items-center gap-1.5 px-2.5 py-1 text-caption text-[var(--text-2)] sm:flex">
       <span className={`size-2 rounded-full ${llmTone}`} />分析服务{llmText}</span> : null}
+    {adminLabel ? <button type="button" onClick={() => setPanel(true)}
+      className="shrink-0 rounded-md border border-[var(--hairline-strong)] px-2.5 py-1 text-caption text-[var(--primary)] hover:bg-[var(--primary-soft)]"
+      title={`${adminLabel}：${access?.username ?? ""}`}>{adminLabel}</button> : null}
     {role === "admin" ? <button type="button" aria-label="设置" title="设置" onClick={() => setDrawerOpen(true)} className={icon}><Icon name="settings" size={17} /></button> : null}
+    {panel && access ? <AccessAdmin profile={access} onClose={() => setPanel(false)} /> : null}
     <UserMenu />
   </header>;
 }

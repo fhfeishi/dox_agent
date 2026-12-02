@@ -2,18 +2,20 @@
 
 import asyncio
 import hashlib
-import io
 import re
-import zipfile
 from datetime import UTC, datetime
 from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, ValidationError
 
-from .. import expert_memory
+from .. import expert_memory, task_models
+from ..access.report import report_mark
+from ..access.request import profile as profile_of
+from ..access.request import store as access_store_of
+from ..access.watermark import DEFAULT_TEMPLATE
 from ..agent.corpora import (
     default_corpus_info,
     scan_corpora,
@@ -29,10 +31,10 @@ from ..custom_templates import (
     TemplateMissing,
     render_template,
 )
-from ..docx_export import markdown_to_docx
 from ..expert_schedule import schedule_review
+from ..export import ExportJob, Kind
+from ..export import build_async as build_export
 from ..hierarchy import read as read_hierarchy
-from ..model_choice import current as model_choice_current
 from ..prompts import REPORT_TEMPLATES, list_tasks
 from ..report_figures import change_figure, insert_figures, select_figures
 from ..reports import ScopeChanged, generate_markdown, preflight_report
@@ -401,8 +403,9 @@ def install(app, ctx):
         # chosen — the old four-seat model had two seats with no production caller at all.
         # This account's model for the writing pass; the review pass keeps its own fixed model
         # (src/review/model_client.py) so two runs of the same material stay comparable.
-        chosen = await asyncio.to_thread(model_choice_current, settings.state_dir,
-                                         request.state.user[0])
+        # 存量分析用「系统管理 → 模型接入」里为这一类任务定的型号（2026-12-02），
+        # 不再是每个账户自己选：同一份资料两次生成要可比。
+        chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis")
         expert_store = await asyncio.to_thread(
             expert_memory.load, settings.state_dir, request.state.user[0])
         expert_block = await asyncio.to_thread(
@@ -726,11 +729,13 @@ def install(app, ctx):
                                             request=request)
 
     @router.get("/api/artifacts/{artifact_id}/export")
-    async def export_artifact(request: Request, artifact_id: str, format: str = "md",
+    async def export_artifact(request: Request, artifact_id: str, format: str = "pdf",
                               version: int | None = None):
         item = await resolve_artifact(artifact_id, version, request=request)
         artifact_id = item["artifact_id"]
         filename = artifact_id.replace(":", "-")
+        citations = item.get("citations") or []
+        mark, classified = report_mark(app, request, citations)
         images = {}
         for figure in item.get("figures", []):
             extension = "png" if figure["media_type"] == "image/png" else "jpg"
@@ -740,41 +745,22 @@ def install(app, ctx):
             except KeyError as exc:
                 raise HTTPException(409, "报告图片附件缺失") from exc
             images[f"figures/{figure['figure_id']}.{extension}"] = data
-        if format == "md":
-            if images:
-                raise HTTPException(422, "图文报告请下载 Markdown + 图片 ZIP")
-            return Response(item["markdown"], media_type="text/markdown; charset=utf-8",
-                            headers={"Content-Disposition": f'attachment; filename="{filename}.md"'})
-        if format == "docx":
-            try:
-                data = await asyncio.to_thread(markdown_to_docx, item["markdown"], images, item.get("citations") or [])
-            except ValueError as exc:
-                raise HTTPException(422, str(exc)) from exc
-            return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                            headers={"Content-Disposition": f'attachment; filename="{filename}.docx"'})
-        if format == "zip" and images:
-            output = io.BytesIO()
-            with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
-                bundle.writestr("report.md", item["markdown"])
-                for name, data in images.items():
-                    bundle.writestr(name, data)
-            return Response(output.getvalue(), media_type="application/zip",
-                            headers={"Content-Disposition": f'attachment; filename="{filename}.zip"'})
-        raise HTTPException(422, "可导出 md / docx；图文报告还可导出 zip")
-
-    class DocxRequest(BaseModel):
-        markdown: str = Field(min_length=1, max_length=500_000)
-
-    @router.post("/api/export/docx")
-    async def export_docx(payload: DocxRequest):
-        """A page's own Markdown as a Word file (query 2026-1023 1156: 机会清单 and 立项建议 are read in
-        Word, not as CSV or Markdown), through the same converter as report exports."""
+        if format not in ("pdf", "md", "docx", "zip"):
+            raise HTTPException(422, "只支持导出 PDF")
+        if format != "pdf":
+            # 一期：可编辑格式一律不再提供（设计 §6，2026-12-02）。
+            raise HTTPException(410, "一期只提供带水印 PDF 导出，可编辑格式已停用")
+        current = access_store_of(app)
+        job = ExportJob(kind=Kind.MARKDOWN, profile=profile_of(app, request),
+                        markdown=item["markdown"], title=item["title"] or filename,
+                        images=images, classified=classified,
+                        template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
+                        style=current.watermark()["style"] if current else None)
         try:
-            data = await asyncio.to_thread(markdown_to_docx, payload.markdown)
+            result = await build_export(job)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                        headers={"Content-Disposition": 'attachment; filename="export.docx"'})
+        return Response(result.data, media_type=result.media_type, headers=result.headers)
 
     @router.get("/api/artifacts/{artifact_id}/versions/{version}/figures/{figure_id}")
     async def artifact_figure(request: Request, artifact_id: str, version: int, figure_id: str,

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { useNavigate } from "react-router";
-import { markdownToWord } from "../../api";
+import { markdownToPdf } from "../../api";
 import { downloadBlob } from "../../exportFormat";
 import { useApp } from "../../store";
 import type { Domain, DomainsOverview } from "../../domains";
@@ -293,12 +293,12 @@ export function GapBoard({ data, onLocate, onReveal }: {
   const fromPool = pool.length > 0;
   const subject = fromPool ? pool : suggested;
   const proposal = subject.slice(0, MAX_PROPOSAL);
-  // Both previews download as Word (query 2026-1023 1156: the people who read them work in Word).
+  // 一期：导出统一为带水印 PDF（2026-12-02），不再提供可编辑的 Word。
   const [saved, setSaved] = useState("");
   const [saving, setSaving] = useState("");
   async function save(markdown: string, name: string) {
     setSaving(name);
-    try { downloadBlob(await markdownToWord(markdown), name); setSaved(name); window.setTimeout(() => setSaved(""), 2400); }
+    try { downloadBlob(await markdownToPdf(markdown), name); setSaved(name); window.setTimeout(() => setSaved(""), 2400); }
     catch (e) { setSaved(`未生成：${(e as Error).message}`); }
     finally { setSaving(""); }
   }
@@ -418,7 +418,7 @@ export function GapBoard({ data, onLocate, onReveal }: {
         {saved.startsWith("机会清单") ? <span role="status" className="slide-saved">已下载 {saved}</span>
           : saved.startsWith("未生成") ? <span role="alert" className="slide-saved">{saved}</span> : null}
         <button type="button" className="slide-action primary" disabled={!subject.length || Boolean(saving)}
-          onClick={() => void save(asMarkdown(subject), "机会清单.docx")}>{saving ? "正在生成…" : `下载 Word（${subject.length} 项）`}</button>
+          onClick={() => void save(asMarkdown(subject), "机会清单.pdf")}>{saving ? "正在生成…" : `下载 PDF（${subject.length} 项）`}</button>
       </>}>
       {KINDS.map((k) => {
         const items = subject.filter((o) => o.kind === k.key);
@@ -437,7 +437,7 @@ export function GapBoard({ data, onLocate, onReveal }: {
       warn={<>{suggestion ? <>{suggestion}<br /></> : null}“已有基础”由资料库计数得出；“首步验证”是按缺口类型给的起步建议，尚未做可行性与经费评估。{subject.length > MAX_PROPOSAL ? `一次最多 ${MAX_PROPOSAL} 条，其余请下次生成。` : ""}</>}
       footer={<>
         {saved.startsWith("立项建议") ? <span role="status" className="slide-saved">已下载 {saved}</span> : null}
-        <button type="button" className="slide-action" disabled={!proposal.length || Boolean(saving)} onClick={() => void save(proposalMarkdown(proposal), "立项建议-草稿.docx")}>{saving ? "正在生成…" : "导出 Word 草稿"}</button>
+        <button type="button" className="slide-action" disabled={!proposal.length || Boolean(saving)} onClick={() => void save(proposalMarkdown(proposal), "立项建议-草稿.pdf")}>{saving ? "正在生成…" : "导出 PDF 草稿"}</button>
         <button type="button" className="slide-action primary" disabled={!proposal.length} onClick={() => {
           void askInTask("task3", proposalQuestion(proposal, note)).then(() => { setPanel(""); navigate("/chat"); });
         }}>交给对话工作台写完整建议 →</button>

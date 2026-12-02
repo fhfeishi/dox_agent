@@ -44,13 +44,10 @@ def test_the_windows_are_the_measured_ones_not_carried_over_from_an_older_model(
     below has a source: DeepSeek's own ``GET /models`` (``context_window``), and the provider's
     model page (上下文限制) for the Qwen rows.
     """
+    # 2026-12-02：目录收到只剩两个型号（用户定），其余型号不再考虑。
     expected = {
         ("deepseek", "deepseek-v4-flash"): 1_048_576,
-        ("deepseek", "deepseek-v4-pro"): 1_048_576,
         ("dashscope", "qwen3.8-27b"): 1_000_000,
-        ("dashscope", "qwen3.6-27b"): 262_144,
-        ("dashscope", "qwen3.5-27b"): 262_144,
-        ("dashscope", "qwen3.8-flash"): 1_000_000,
     }
     actual = {(p.id, m.name): m.context for p in providers.PROVIDERS for m in p.models}
     assert actual == expected
@@ -111,11 +108,7 @@ def test_the_output_budget_is_the_models_own_maximum_not_a_shared_constant():
     """
     expected = {
         ("deepseek", "deepseek-v4-flash"): 393_216,
-        ("deepseek", "deepseek-v4-pro"): 393_216,
         ("dashscope", "qwen3.8-27b"): 131_072,
-        ("dashscope", "qwen3.6-27b"): 65_536,
-        ("dashscope", "qwen3.5-27b"): 65_536,
-        ("dashscope", "qwen3.8-flash"): 131_072,
     }
     actual = {(p.id, m.name): m.max_output for p in providers.PROVIDERS for m in p.models}
     assert actual == expected
@@ -136,8 +129,7 @@ def test_the_budget_follows_the_chosen_model_and_falls_back_for_an_unknown_one(t
     settings = Settings(_env_file=None, model_api_key=SecretStr("fixture"), state_dir=tmp_path / "state")
     cases = [
         (("dashscope", "qwen3.8-27b"), 131_072),
-        (("dashscope", "qwen3.6-27b"), 65_536),
-        (("deepseek", "deepseek-v4-pro"), 393_216),
+        (("deepseek", "deepseek-v4-flash"), 393_216),
     ]
     from src.agent.config import Settings as S
 
@@ -159,7 +151,7 @@ def test_the_thinking_switch_uses_each_providers_own_field_name():
     looks wired but changes nothing is worse than no switch, so the spelling is pinned per provider.
     """
     assert providers.thinking_body("deepseek", "deepseek-v4-flash", False) == {"thinking": {"type": "disabled"}}
-    assert providers.thinking_body("deepseek", "deepseek-v4-pro", True) == {"thinking": {"type": "enabled"}}
+    assert providers.thinking_body("deepseek", "deepseek-v4-flash", True) == {"thinking": {"type": "enabled"}}
     assert providers.thinking_body("dashscope", "qwen3.8-27b", True) == {"enable_thinking": True}
     assert providers.thinking_body("dashscope", "qwen3.8-27b", False) == {"enable_thinking": False}
     # Nothing is sent for a model that is not in the catalogue: we cannot know its spelling.

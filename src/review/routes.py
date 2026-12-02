@@ -16,11 +16,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from starlette.concurrency import run_in_threadpool
 
+from ..access.request import profile as profile_of
+from ..access.request import store as access_store_of
+from ..access.watermark import DEFAULT_TEMPLATE
 from ..agent.models import read_model_status, record_model_status
 from ..auth import ADMIN_ONLY, CURRENT_USER, visible_owners
+from ..export import ExportJob, Kind, build
 from . import audit, guidelines, metadata, sections, templates
 from . import storage as db
 from .export import export_report
@@ -760,8 +764,21 @@ def download(id: str, kind: str, request: Request):
     output = db.DATA / "reports" / id
     output.mkdir(parents=True, exist_ok=True)
     if kind == "docx":
+        # 一期：审核报告也只出带水印 PDF（2026-12-02）。
         path = export_report(run, output / "report.docx")
-        return FileResponse(path, filename="申请书预审报告.docx")
+        profile = profile_of(request.app, request)
+        current = access_store_of(request.app)
+        job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title="申请书预审报告",
+                        data=path.read_bytes(), suffix=".docx",
+                        template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
+                        style=current.watermark()["style"] if current else None)
+        try:
+            result = build(job)
+        except ValueError as exc:
+            raise HTTPException(415, "审核报告无法转为 PDF，已拒绝导出") from exc
+        if current and profile:
+            current.audit(profile.username, "review_export", "review", id, "pdf")
+        return Response(result.data, media_type=result.media_type, headers=result.headers)
     if kind == "json":
         path = output / "report.json"
         path.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")

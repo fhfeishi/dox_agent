@@ -1,4 +1,6 @@
 import { useAuth } from "../auth";
+import { useAccessProfile } from "../useAccessProfile";
+import { NoAccess } from "./NoAccess";
 import { useNavigate, useSearchParams } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { deleteCorpus, reassociateCorpus, renameCorpus, setCorpusDescription, type CorpusInfo } from "../api";
@@ -21,6 +23,7 @@ const VIEWS: [View, string][] = [["files", "资料管理"], ["target", "技术�
 
 /** Corpus main-area view: 资料管理（增删改查）与技术研判、年度分布、项目关系。 */
 export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose: () => void }) {
+  const profile = useAccessProfile();
   const {
     corpora,
     refreshCorpora,
@@ -56,6 +59,10 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
   }, [corpus?.description]);
 
   if (!corpus) return <p role="status" className="p-6">资料库正在读取或已不可用。<button onClick={onClose}>返回资料库列表</button></p>;
+  // 跨部门整库拒绝：连条目、计数、搜索框都不出现（设计 §6.4）。
+  if (corpus.department_id && profile?.department_id && corpus.department_id !== profile.department_id) {
+    return <NoAccess library={corpus.name} />;
+  }
   const projectView = search.get("projectView") ?? "";
   const view: View = corpusView === "files" ? "files" : projectView === "timeline" || projectView === "relations" ? projectView : "target";
   const showView = (key: View) => {
@@ -118,10 +125,10 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
           {!corpus.missing ? <nav aria-label="库内视图" className="flex items-center gap-[8px]">
             {/* One label for every role (query 2026-1030); what each role may change is decided inside the view. */}
             <Segmented label="库内视图" value={view} onChange={showView} options={VIEWS} />
-            {/* 资料入库工作台 (2026-11-04): a separate page, opened with this corpus preselected. */}
-            <button type="button" onClick={() => void navigate(`/ingest?corpus=${encodeURIComponent(corpusId)}`)}
+            {/* 资料入库只属于“科室成员-资料管理”（设计 §2）：其余账户不渲染这个入口。 */}
+            {profile?.post === "handler" ? <button type="button" onClick={() => void navigate(`/ingest?corpus=${encodeURIComponent(corpusId)}`)}
               title="打开资料入库工作台：上传、解析预览、人工校对后发布"
-              className="rounded-md border border-[var(--hairline-strong)] px-3 py-1.5 text-body hover:bg-[var(--surface)]">资料入库</button>
+              className="rounded-md border border-[var(--hairline-strong)] px-3 py-1.5 text-body hover:bg-[var(--surface)]">资料入库</button> : null}
           </nav> : null}
           {/* After reload the local flag resets, but a server-side import may still be running. */}
           {admin ? <ManageMenu corpus={corpus} busy={busy || ingestBusy || corpus.job?.status === "running"}

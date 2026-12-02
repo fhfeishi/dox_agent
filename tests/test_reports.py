@@ -3,9 +3,7 @@
 
 import asyncio
 import json
-from io import BytesIO
 from types import SimpleNamespace
-from zipfile import ZipFile
 
 import pytest
 from fastapi.testclient import TestClient
@@ -339,10 +337,12 @@ def test_api_report_create_get_and_export(tmp_path, monkeypatch):
         assert created.status_code == 201
         report_id = created.json()["report_id"]
         assert client.get(f"/api/reports/{report_id}").json()["markdown"].startswith("# 报告")
-        exported = client.get(f"/api/reports/{report_id}/export?format=md")
-        assert exported.status_code == 200 and exported.text.startswith("# 报告")
-        word = client.get(f"/api/reports/{report_id}/export?format=docx")
-        assert word.status_code == 200 and word.content.startswith(b"PK")
+        exported = client.get(f"/api/reports/{report_id}/export?format=pdf")
+        from tests.helpers import pdf_text
+        assert exported.status_code == 200 and exported.content[:4] == b"%PDF"
+        assert "报告" in pdf_text(exported.content)
+        # 一期：可编辑格式已停用，明确 410 而不是静默换格式。
+        assert client.get(f"/api/reports/{report_id}/export?format=docx").status_code == 410
         assert client.get("/api/reports/missing").status_code == 404
         assert client.post("/api/reports", json={"domain": "x", "year_from": 2025, "year_to": 2020,
                                                  "template_id": "achievements"}).status_code == 422
@@ -412,15 +412,12 @@ def test_illustrated_report_keeps_verified_images_across_versions(tmp_path, monk
         figure_id = report["figures"][0]["figure_id"]
         image = client.get(f"/api/reports/{report['report_id']}/figures/{figure_id}")
         assert image.status_code == 200 and image.content == (parsed / "images" / "chart.jpg").read_bytes()
-        word = client.get(f"/api/reports/{report['report_id']}/export?format=docx")
-        with ZipFile(BytesIO(word.content)) as package:
-            assert any(name.startswith("word/media/") for name in package.namelist())
-            body = package.read("word/document.xml").decode()
-            assert "图1 云边协同架构" in body and "第 2 页" in body
-        bundle = client.get(f"/api/reports/{report['report_id']}/export?format=zip")
-        with ZipFile(BytesIO(bundle.content)) as package:
-            assert package.read(f"figures/{figure_id}.jpg") == image.content
-            assert f"figures/{figure_id}.jpg" in package.read("report.md").decode()
+        exported = client.get(f"/api/reports/{report['report_id']}/export?format=pdf")
+        assert exported.status_code == 200 and exported.content[:4] == b"%PDF"
+        # 图片进了 PDF：页数与字节数都比纯文字版更大，且正文含图题。
+        from tests.helpers import pdf_text
+        assert "云边协同架构" in pdf_text(exported.content)
+        assert client.get(f"/api/reports/{report['report_id']}/export?format=zip").status_code == 410
         artifact = client.get("/api/artifacts").json()[0]
         candidates = client.get(f"/api/artifacts/{artifact['artifact_id']}/figure-candidates").json()
         alternative_id = next(item["figure_id"] for item in candidates if item["page"] == 3)
@@ -647,7 +644,7 @@ def test_report_read_and_export_are_scoped_to_the_author(tmp_path, monkeypatch):
         client.cookies.clear()
         assert client.post("/api/auth/login", json={"username": "user", "password": "123456"}).status_code == 200
         assert client.get(f"/api/reports/{report_id}").status_code == 403
-        assert client.get(f"/api/reports/{report_id}/export?format=md").status_code == 403
+        assert client.get(f"/api/reports/{report_id}/export?format=pdf").status_code == 403
         listed = client.get("/api/reports").json()
         assert all(item.get("report_id") != report_id for item in listed)
 

@@ -1,5 +1,5 @@
 import type { Turn } from "./conversation";
-import { downloadText, fileStamp, sanitizeFileName } from "./exportFormat.ts";
+import { fileStamp, sanitizeFileName } from "./exportFormat.ts";
 
 export type SessionExportMeta = {
   title?: string;
@@ -30,8 +30,8 @@ export function sessionToMarkdown(meta: SessionExportMeta, turns: Turn[]): strin
   return [header, ...blocks].join("\n\n---\n\n") + "\n";
 }
 
-/** Download the session as Markdown. Browser-only. */
-export function downloadSessionMarkdown(meta: SessionExportMeta, turns: Turn[]) {
+/** 会话导出文件名（内容由服务端渲染成带水印 PDF）。 */
+export function sessionExportName(meta: SessionExportMeta): string {
   const base = sanitizeFileName(meta.title || "") || "dox-session";
-  downloadText(sessionToMarkdown(meta, turns), `${base}-${fileStamp(meta.exportedAt)}.md`);
+  return `${base}-${fileStamp(meta.exportedAt)}.pdf`;
 }

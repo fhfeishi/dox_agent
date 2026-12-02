@@ -72,7 +72,12 @@ CAPABILITIES = [
     # A2/A5-d (2026-11-04): the parse workbench's correction write. It lives under /api/corpora/…
     # so this line is the same capability as the rest of the system-library maintenance; the mine-
     # case is the owner's, checked inside the handler (the probe cannot see that, like every record rule).
+    # 上传：管理员建库，或本科室的资料管理成员。资料管理成员由依赖函数按 profile 放行，
+    # 三角色探针只看到"管理员通过"，逐角色边界见 tests/test_access.py。
+    ("资料入库（管理员或本科室资料管理成员）", ADMIN, r"^/api/corpora/[^/]+/files$"),
     ("系统资料库与资料维护", ADMIN, r"^/api/(corpora|corpus-groups|groups|ingest/text)"),
+    # 元数据修正只有“本科室资料管理成员”能做，三角色探针里没有这个岗位，预期就是全部拒绝。
+    ("资料元数据修正（本科室资料管理成员）", set(), r"^/api/documents/[^/]+/meta$"),
     ("个人资料库（本人）", ALL, r"^/api/personal-libraries"),
     # Every role may call these; the record decides (author or administrator, design/系统.md §5).
     ("删除报告（作者或管理员，按记录判断）", ALL, r"^/api/artifacts/\{artifact_id\}(/purge)?$"),
@@ -129,6 +134,10 @@ def probe(app, client):
     handlers = endpoints(app.routes)
     rows = []
     for template, operations in app.openapi()["paths"].items():
+        # 一期权限接口按 profile（class/post/admin_role）判权，三角色探针没有这个维度；
+        # 每条角色的边界由 tests/test_access.py 覆盖，这里跳过而不是错误地记为放行。
+        if template.startswith("/api/access/"):
+            continue
         for method in sorted(m.upper() for m in operations if m not in ("get", "head", "options")):
             if template in ("/api/auth/logout", "/api/auth/login"):
                 allowed = set(ALL)  # calling them would end or replace the probing session

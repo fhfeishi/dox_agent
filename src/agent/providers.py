@@ -81,9 +81,8 @@ PROVIDERS: tuple[Provider, ...] = (
         key_env="MODEL_API_KEY",
         thinking="thinking.type",
         models=(
-            # DeepSeek retired the chat/reasoner names on 2026-07-24; the V4 names are current.
-            Model("deepseek-v4-flash", "DeepSeek V4 Flash", 1_048_576, max_output=393_216),
-            Model("deepseek-v4-pro", "DeepSeek V4 Pro", 1_048_576, max_output=393_216),
+            # 一期只留一个（用户 2026-12-02 定）：其余型号不考虑，目录越小越不会选错。
+            Model("deepseek-v4-flash", "DeepSeek Flash", 1_048_576, max_output=393_216),
         ),
     ),
     Provider(
@@ -95,12 +94,8 @@ PROVIDERS: tuple[Provider, ...] = (
         key_env="DASHSCOPE_API_KEY",
         thinking="enable_thinking",
         models=(
-            # The 27B entries are the user's baseline candidates (query 2026-1125 1100); the two
-            # smaller hosted models are here so a cheaper comparison is one click away.
-            Model("qwen3.8-27b", "Qwen3.8 27B（基线）", 1_000_000, max_output=131_072),
-            Model("qwen3.6-27b", "Qwen3.6 27B", 262_144, max_output=65_536),
-            Model("qwen3.5-27b", "Qwen3.5 27B", 262_144, max_output=65_536),
-            Model("qwen3.8-flash", "Qwen3.8 Flash", 1_000_000, max_output=131_072),
+            # 一期只留 qwen3.8-27b（用户 2026-12-02 定）；思考模式默认开。
+            Model("qwen3.8-27b", "Qwen3.8 27B", 1_000_000, max_output=131_072),
         ),
     ),
 )

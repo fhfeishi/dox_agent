@@ -13,6 +13,8 @@ DOX_AGENT_ROOT = Path(__file__).resolve().parents[2]
 # 方案 A（每个直接子目录 = 一个自包含资料库）：
 # .knowledge/<corpus>/ 内含 source/（原始文件）、datadb/（sqlite）、vectordb/（向量库）。
 CORPORA_ROOT_DEFAULT = DOX_AGENT_ROOT / ".knowledge"
+# 一期在架的两个资料库（用户 2026-12-02 确认锁死）。其余库目录保留，但系统不读取。
+PILOT_CORPORA = ("自然科学基金-AI与机器人自动化", "自然科学基金-AI与医疗")
 
 
 def env_files() -> tuple[Path, ...]:
@@ -60,6 +62,12 @@ class Settings(BaseSettings):
     # H1: corpus registry. CORPORA is a JSON list overriding id/name/kind/domain
     # per corpus-root-relative path.
     corpora: list[dict] = Field(default_factory=list)
+    # 一期只在架两个资料库（2026-12-02，用户确认锁死）：目录名列表，默认就是这两个。
+    # 扫描层面就排除，所以概览、领域分析、检索、注册表都看不到被排除的库。
+    # 显式传 CORPORA_ENABLED=[] 才关闭过滤（测试夹具与单库部署用）。
+    corpora_enabled: list[str] = Field(
+        default_factory=lambda: list(PILOT_CORPORA),
+        validation_alias=AliasChoices("CORPORA_ENABLED"))
     web_provider: str = "crawl4ai"
     web_sessions_file: Path | None = None
     firecrawl_api_key: SecretStr | None = None

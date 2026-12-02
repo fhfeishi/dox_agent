@@ -62,11 +62,12 @@ def _http_clients():
     return httpx.Client(trust_env=False, timeout=60), httpx.AsyncClient(trust_env=False, timeout=60)
 
 
-def _provider_key(settings: Settings, provider: providers.Provider):
+def provider_secret(settings: Settings, provider: providers.Provider):
     """The configured key for a provider, read from settings only.
 
     The catalogue names an environment variable; nothing about the key ever comes from a request, so
     an account can choose a model but cannot point the server at its own endpoint or credential.
+    Public because the review client resolves its key the same way (2026-12-02).
     """
     if provider.key_env == "MODEL_API_KEY":
         return settings.model_api_key
@@ -101,7 +102,7 @@ def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> d
         if found is None:
             return {"ok": False, "error": "模型不在目录里"}
         base, model_name = found[0].base_url.rstrip("/"), found[1].name
-        api_key = _provider_key(settings, found[0])
+        api_key = provider_secret(settings, found[0])
         extra = providers.thinking_body(found[0].id, found[1].name, False)
     if not api_key:
         return {"ok": False, "error": f"未配置 {('DASHSCOPE_API_KEY' if choice and choice[0] == 'dashscope' else 'MODEL_API_KEY')}"}
@@ -169,7 +170,7 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
         if found is not None:
             provider, model = found
             base_url, model_name = provider.base_url, model.name
-            api_key = _provider_key(settings, provider)
+            api_key = provider_secret(settings, provider)
             # Reasoning is off unless this turn asked for it. Left on by default it spent the output
             # budget thinking and, before the budget fix, returned an empty answer.
             wanted = thinking if thinking is not None else bool(getattr(settings, "model_thinking", False))

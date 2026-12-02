@@ -63,10 +63,29 @@ def test_invalid_or_out_of_range_values_still_fall_back_or_clamp(env_file):
     assert c["max_calls"] == 32 and c["deadline"] == 1800 and c["chunk"] == 12000
 
 
-def test_unset_review_values_reuse_main_model(env_file):
+def test_unset_review_values_follow_the_review_task_model(env_file, tmp_path, monkeypatch):
+    """2026-12-02: 资料审查的型号由「模型接入」定，不再隐式复用 MODEL_*。
+
+    三类任务同一处配置；显式设了 REVIEW_MODEL_* 仍优先（见上一个用例），
+    所以这里断言的是「没设覆盖时，走任务表里为 review 选的那个型号」。
+
+    用隔离的 state 目录：真实部署里这一项是可改的，测试不能依赖本机当前值。
+    """
+    from src import task_models
+
     env_file("MODEL_API_KEY=main-key\nMODEL_NAME=main-model\n")
+    state = tmp_path / "state"
+    settings = Settings(_env_file=None, state_dir=state, model_api_key="main-key")
+    monkeypatch.setattr(model_client, "get_settings", lambda: settings)
     c = model_client.config()
-    assert c["key"] == "main-key" and c["model"] == "main-model" and c["max_calls"] == 32
+    # 未配置时落到默认型号。
+    assert c["model"] == "qwen3.8-27b" and c["max_calls"] == 32
+    assert c["base"] == "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    # 改成 DeepSeek 后立刻跟着走，且不需要改任何 .env。
+    task_models.write(state, {"review": {"provider": "deepseek", "model": "deepseek-v4-flash"}})
+    switched = model_client.config()
+    assert switched["model"] == "deepseek-v4-flash"
+    assert switched["base"] == "https://api.deepseek.com"
 
 
 def test_model_info_reports_review_override_from_env_file(tmp_path, monkeypatch):

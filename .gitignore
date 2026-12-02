@@ -20,7 +20,18 @@ temp/
 !.agents/experts/
 data/
 .workbuddy/*
-# .knowledge：跟踪新 clone 直接可用所需的资料与整理结果（各库 source/parsed/archive/datadb、
+# .knowledge：只跟踪一期在架的两个库（AI 与机器人自动化、AI 与医疗）；其余资料库
+# 2026-12-02 从版本库移除，本地目录保留，靠 CORPORA_ENABLED 决定是否在架。
+.knowledge/自然科学基金-AI与信息智能/
+.knowledge/自然科学基金-AI与农业/
+.knowledge/自然科学基金-AI与大数据/
+.knowledge/自然科学基金-AI与材料/
+.knowledge/自然科学基金-AI与生物医药/
+.knowledge/自然科学基金-AI与生物识别/
+.knowledge/自然科学基金-AI与社会治理/
+.knowledge/自然科学基金-AI与金融经济/
+.knowledge/自然科学基金-AI与隐私保护/
+# 跟踪新 clone 直接可用所需的资料与整理结果（各库 source/parsed/archive/datadb、
 # hierarchy.json、lineage*.json）；运行状态、按机器生成的向量索引与迁移快照不入库。
 # .state 只保留库注册表 corpora.json（稳定 id 与显示名）。
 .knowledge/.state/*

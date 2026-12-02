@@ -117,7 +117,7 @@
   .quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
   textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--hairline-strong);border-radius:var(--radius-lg);padding:9px 10px;font:inherit;color:var(--heading);background:var(--canvas)}
   textarea:focus{outline:2px solid var(--primary-soft);border-color:var(--primary)}
-  .path{display:flex;align-items:center;gap:8px;margin:18px 0;padding:10px 12px;border:1px dashed var(--hairline-strong);border-radius:var(--radius-lg);font-size:12px;color:var(--text-3)}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;padding:10px 12px;border:1px dashed var(--hairline-strong);border-radius:var(--radius-lg);font-size:12px;color:var(--text-3)}
   .path b{color:var(--text-2);font-weight:600}
   .path .dot{width:6px;height:6px;border-radius:50%;background:var(--hairline-strong)}
   .dfoot{border-top:1px solid var(--hairline-soft);padding:12px 20px;display:flex;gap:8px;align-items:center}
@@ -168,7 +168,7 @@
     <section class="main" id="viewUser">
       <div class="wrap">
         <h1>AI 与机器人自动化</h1>
-        <p class="sub">科室资料库 · 4 个技术组 + 1 个宣传管理组。你属于「感知与视觉」组，可读本组资料；其余组只显示登记信息。</p>
+        <p class="sub">部门资料库 · 4 个技术科室 + 1 个宣传管理科。你在「感知与视觉」科室，可读本科室资料；其余科室只显示登记信息。</p>
 
         <div class="counts">
           <div><b id="cTotal">510</b><span>库内资料</span></div>
@@ -178,7 +178,7 @@
           <span class="hint">看不到的资料仍可检索到条目并申请，但摘要、正文、成果都不可见。</span>
         </div>
 
-        <div class="chips" role="group" aria-label="按组筛选">
+        <div class="chips" role="group" aria-label="按科室筛选">
           <button class="chip" aria-pressed="true">全部 <em>510</em></button>
           <button class="chip" aria-pressed="false">感知与视觉 <em>157</em></button>
           <button class="chip" aria-pressed="false">学习与决策 <em>167</em></button>
@@ -205,13 +205,13 @@
     <section class="main admin" id="viewAdmin" hidden>
       <div class="wrap">
         <h1>阅读权限审批</h1>
-        <p class="sub">授权管理员 · 只处理“谁能读哪份资料”，不改资料、不看正文。</p>
+        <p class="sub">授权管理员 · 只处理“谁能读哪份资料”。管理员可全院查阅，但审批只看理由与影响面，不据此改标签。</p>
 
         <div class="rule">
           <b>审批口径</b>
           <ul>
-            <li>只批“资料 + 期限”，不批“整组权限”。单次最多 20 份。</li>
-            <li>同库跨组：科室负责人批即生效；跨库：两个科室负责人 + 授权管理员。</li>
+            <li>只只批“资料 + 期限”，不批“整个科室”。单次最多 20 份。</li>
+            <li>同部门跨科室，统一由授权管理员审批；审批人不参与该资料的业务使用。</li>
             <li>期限默认 30 天，最长 90 天；到期自动回收，不续期即失效。</li>
           </ul>
         </div>
@@ -242,17 +242,15 @@
         <div class="quick">
           <button class="chip" onclick="fill('做技术研判，需要对照该项目的实验方法。')">技术研判</button>
           <button class="chip" onclick="fill('写专项报告，需要引用该项目的结论与数据。')">专项报告</button>
-          <button class="chip" onclick="fill('同一条技术路线，需要看相邻组的实现细节。')">相邻路线</button>
+          <button class="chip" onclick="fill('同一条技术路线，需要看相邻科室的实现细节。')">相邻路线</button>
           <button class="chip" onclick="fill('项目评审，需要核对同领域的对照材料。')">评审对照</button>
         </div>
         <textarea id="reason" placeholder="一句话说明用途、要引用哪部分，便于审批人判断最小范围。"></textarea>
 
         <div class="path">
-          <span class="dot"></span><span>科室负责人 <b>王××</b></span>
+          <span class="dot"></span><span>授权管理员 <b>admin-aut</b></span>
           <span>›</span>
-          <span>批准后立即生效</span>
-          <span class="spacer" style="flex:1"></span>
-          <span>通常 1 个工作日</span>
+          <span>批准后立即生效 · 约 1 个工作日</span>
         </div>
       </div>
       <div class="dfoot">
@@ -280,7 +278,7 @@ const DOCS = [
 const state = {
   view:"user",
   // {id, docId, days, reason, at, status:'pending'|'granted'|'rejected'}
-  requests:[{id:1, docId:6, days:30, reason:"同一条技术路线，需要看相邻组的实现细节。", at:"今天 09:20", status:"pending"}],
+  requests:[{id:1, docId:6, days:30, reason:"同一条技术路线，需要看相邻科室的实现细节。", at:"今天 09:20", status:"pending"}],
   drawerDoc:null,
   days:30,
 };
@@ -351,7 +349,7 @@ function rowClick(id){
   const d = DOCS.find(x => x.id === id);
   const r = statusOf(d);
   if (r && r.status === "granted") return toast("打开正文（原型不展示）");
-  if (r && r.status === "pending") return toast("已提交，等待王××审批");
+  if (r && r.status === "pending") return toast("已提交，等待授权管理员审批");
   openDrawer(id);
 }
 
@@ -364,9 +362,9 @@ function openDrawer(id){
     <dt>批准号</dt><dd>${d.no}</dd>
     <dt>项目年份</dt><dd>${d.year}</dd>
     <dt>依托单位</dt><dd>${d.unit}</dd>
-    <dt>所属组</dt><dd>${d.group}</dd>`;
+    <dt>所属科室</dt><dd>${d.group}</dd>`;
   document.getElementById('dWhy').innerHTML =
-    `这份资料归属 <b>${d.group}</b> 组，你在 <b>感知与视觉</b> 组。同库不同组默认不可读，可申请有时限的阅读权限。`;
+    `这份资料归属 <b>${d.group}</b> 科室，你在 <b>感知与视觉</b> 科室。同部门不同科室默认不可读，可申请有时限的阅读权限。`;
   document.querySelectorAll('.seg2 button').forEach(b => b.setAttribute('aria-pressed', b.dataset.days === "30" ? "true" : "false"));
   document.getElementById('reason').value = "";
 }
@@ -388,15 +386,15 @@ function submitRequest(){
   closeDrawer(); renderRows(); renderQueue();
 const demo = new URLSearchParams(location.search).get("demo");
 if (demo === "admin") { setView("admin"); state.requests.push(
-  {id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻组的实现细节。", at: "今天 09:20", status: "pending"},
+  {id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻科室的实现细节。", at: "今天 09:20", status: "pending"},
   {id: ++seq, docId: 5, days: 14, reason: "写专项报告，需要引用该项目的结论与数据。", at: "昨天 16:05", status: "pending"});
   renderQueue(); renderRows(); }
 if (demo === "drawer") openDrawer(3);
 if (demo === "approved") {
-  state.requests.push({id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻组的实现细节。", at: "今天 11:42", status: "granted"});
+  state.requests.push({id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻科室的实现细节。", at: "今天 11:42", status: "granted"});
   renderRows();
 }
-  toast("已提交，等待王××审批");
+  toast("已提交，等待授权管理员审批");
   document.getElementById('bellN').textContent = "3";
 }
 
@@ -416,7 +414,7 @@ function renderQueue(){
       <p class="why">${r.reason}</p>
       <div class="foot">
         <span class="pill wait">申请 ${r.days} 天</span>
-        <span class="impact">该组另有 12 份同类资料未开放</span>
+        <span class="impact">该科室另有 12 份同类资料未开放</span>
         <span class="spacer"></span>
         <button class="btn sm" onclick="decide(${r.id}, false)">驳回</button>
         <button class="btn sm primary" onclick="decide(${r.id}, true)">通过</button>
@@ -452,12 +450,12 @@ function toast(msg){
 renderRows(); renderQueue();
 const demo = new URLSearchParams(location.search).get("demo");
 if (demo === "admin") { setView("admin"); state.requests.push(
-  {id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻组的实现细节。", at: "今天 09:20", status: "pending"},
+  {id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻科室的实现细节。", at: "今天 09:20", status: "pending"},
   {id: ++seq, docId: 5, days: 14, reason: "写专项报告，需要引用该项目的结论与数据。", at: "昨天 16:05", status: "pending"});
   renderQueue(); renderRows(); }
 if (demo === "drawer") openDrawer(3);
 if (demo === "approved") {
-  state.requests.push({id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻组的实现细节。", at: "今天 11:42", status: "granted"});
+  state.requests.push({id: ++seq, docId: 3, days: 30, reason: "同一条技术路线，需要看相邻科室的实现细节。", at: "今天 11:42", status: "granted"});
   renderRows();
 }
 </script>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检索不差在排序，差在「词」 · dox_agent 检索链路审计</title>
+<meta name="description" content="dox_agent 检索链路审计：2-gram 词项、候选池、覆盖率、装配与多轮补查的实测问题，以及一套小而美的五段式检索方案。">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand"><b>DOX / RETRIEVAL</b><span>检索链路审计</span></div>
+  <div class="spacer"></div>
+  <div class="top-meta">2026-11-27 · 内部草案 v0.1</div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题">◐ 暗色</button>
+  <button class="icon-btn" type="button" onclick="window.print()">打印 / PDF</button>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="目录">
+    <p class="rail-label">CONTENTS</p>
+    <nav>
+      <a href="#s1"><b>01</b><span>一次请求，七层词法</span></a>
+      <a href="#s2"><b>02</b><span>解剖台：两种词法</span></a>
+      <a href="#s3"><b>03</b><span>七个病灶</span></a>
+      <a href="#s4"><b>04</b><span>先进项目怎么解</span></a>
+      <a href="#s5"><b>05</b><span>小而美的五段式</span></a>
+      <a href="#s6"><b>06</b><span>真实问法对照</span></a>
+      <a href="#s7"><b>07</b><span>实施计划</span></a>
+      <a href="#s8"><b>08</b><span>需要你定的三件事</span></a>
+      <a href="#s9"><b>A</b><span>证据与复跑</span></a>
+    </nav>
+    <div class="rail-meta">
+      <strong>实测底数</strong>
+      11 个资料库<br>
+      1,122 篇报告<br>
+      14,540 个 chunk<br>
+      14 组真实问法
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="s0">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">检索链路审计 · 11 个真实资料库</div>
+          <h1><span class="line">检索不差在排序，</span><span class="line">差在<em>「词」</em>。</span></h1>
+          <p class="lead">我们把一次提问从入口追到入模：2-gram 切词、标题最长匹配、DF 净化、BM25、覆盖率、整篇截断。在 1,122 篇报告、14,540 个 chunk 上复跑 14 组问法后，问题不在最后的排序公式，而在最前面的那 14 个“检索词”。</p>
+          <p class="hero-note">只陈述可复跑的事实。原型部分只替换词项层，不等于端到端提升；证据与脚本路径见附录。</p>
+        </div>
+
+        <aside class="specimen" aria-label="样本：多模态问法的检索词">
+          <div class="specimen-head"><span>SPECIMEN 001</span><span>医疗库 · 517 篇</span></div>
+          <p class="specimen-q">哪些项目在做多模态大模型的临床应用</p>
+
+          <div class="specimen-row">
+            <span class="k">2-gram</span>
+            <div class="chips">
+              <span class="chip junk">些项</span><span class="chip junk">目在</span><span class="chip junk">在做</span><span class="chip junk">做多</span><span class="chip frag">多模</span><span class="chip frag">模态</span><span class="chip frag">态大</span><span class="chip frag">大模</span><span class="chip frag">模型</span><span class="chip junk">型的</span><span class="chip junk">的临</span><span class="chip frag">临床</span><span class="chip frag">床应</span><span class="chip frag">应用</span>
+            </div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">主题词</span>
+            <div class="chips"><span class="chip word">多模态</span><span class="chip word">模型</span><span class="chip word">临床应用</span></div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">DF 净化</span>
+            <div class="chips"><span class="chip phrase">临床应用</span><span class="small">其余被判为泛词或不在标题中</span></div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">判定</span>
+            <div class="v"><span class="verdict-line"><b>cover = 1.0</b> · 命中 8 篇 · 候选 516</span></div>
+          </div>
+
+          <p class="small" style="margin:12px 0 0">核心词「多模态大模型」从未成为一个检索单元。</p>
+        </aside>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="n">50<small>%</small></span>
+          <p>检索词跨词边界<span>54 / 108 个词项</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">99.8<small>%</small></span>
+          <p>候选池 = 全库<span>516 / 517 篇</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">35<small>%</small></span>
+          <p>命中片段没进上下文<span>44 / 124 个 chunk</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">0.82<small>s</small></span>
+          <p>每问重复分词与建索引<span>426ms + 397ms</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 ================= -->
+    <section class="section" id="s1">
+      <div class="section-head">
+        <div class="section-no">01</div>
+        <div>
+          <h2>一次请求，七层词法</h2>
+          <p class="dek">现行链路是确定性的：没有模型参与检索。它快、可复现，但每一步都在放大同一个错误——中文被当成字符流，而不是词。</p>
+        </div>
+      </div>
+
+      <div class="trace">
+        <div class="trace-row">
+          <div class="t">入口</div>
+          <div class="v"><b>POST /api/chat</b> → <span class="mono">graph.retrieve</span>，只取最后一条用户消息；上一轮主题不参与。</div>
+          <div class="n">graph.py:261</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">年份过滤</div>
+          <div class="v">只认 <span class="mono">2020—2023</span> 这种区间写法；按项目起止年相交过滤，空窗则退回全量。</div>
+          <div class="n">retrieval.py:313</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">切词</div>
+          <div class="v">14 个 CJK bigram。<b>「多模态大模型」→ 多模 / 模态 / 态大 / 大模 / 模型</b>；「的临床应用」→ 的临 / 临床 / 床应 / 应用。</div>
+          <div class="n">knowledge.py:32</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">报告级召回</div>
+          <div class="v">BM25Plus 打分：标题 + 全部 heading + 项目号 + 年份，取 top-40。</div>
+          <div class="n">retrieval.py:338</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">正文兜底</div>
+          <div class="v">未被召回的报告，只要<b>任一 chunk 与任一 bigram 有交集</b>就全部拉进来：40 → <b>516</b>。</div>
+          <div class="n">retrieval.py:351</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">chunk 精排</div>
+          <div class="v">池内 5,199 个 chunk 现分词、现建 BM25Plus，多查询加权 RRF（k=60，权重 1.0 / 0.8）。</div>
+          <div class="n">retrieval.py:370</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">主题词</div>
+          <div class="v">只在<b>候选库标题串</b>里做最长匹配，得到 多模态 / 模型 / 临床应用；再剥离结尾助词（不含“到 / 了 / 着”）。</div>
+          <div class="n">retrieval.py:257</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">DF 净化</div>
+          <div class="v">文档级 DF ≥ 0.35 判为泛词。多模态、模型被净化，只剩 <b>临床应用</b>。</div>
+          <div class="n">retrieval.py:409</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">选报告</div>
+          <div class="v">逐文档 cover 用“剩下的实词”算；本例 cover = 1.0，task3 取 8 篇，同项目去重。</div>
+          <div class="n">retrieval.py:433</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">装配</div>
+          <div class="v">每篇读整篇 markdown，<b>从第一行开始</b>按行截到 12k tokens；命中 chunk 在 54k 时也不会被带进来。</div>
+          <div class="n">retrieval.py:573</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">核验 / 补查</div>
+          <div class="v">用<b>入模文本</b>算覆盖；缺词则把同一批 specific 词当 <span class="mono">extra_queries</span> 再查一次。</div>
+          <div class="n">graph.py:289</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><b>决定“召回什么”的是第 3、5、7 步；它们共用同一个假设：2-gram 就是词。</b> 后面的 BM25、RRF、覆盖率都只是在这个假设上做算术。假设错了，算得越精致，噪声越稳定。</p>
+      </div>
+
+      <p class="small">补一句边界：现行实现并非“完全没效果”。在 517 篇的库里，它经常能碰到相关文档；问题是碰对的方式不可解释、不可控，核心短语丢失时也无法察觉。这正是“太烂了”的来源：不是零分，是<strong>不可信</strong>。</p>
+
+      <p class="small">同一套词法还出现在另外三个入口：报告生成 <span class="mono">task4</span>（query = domain，focus 作 0.8 权重的第二查询）、情报分析 <span class="mono">task2</span>（外部材料正文拼成 query）、资料库文件搜索（title + chunks 的 BM25）。它们不共享 <span class="mono">select_reports</span> 的全部逻辑，但共享 <span class="mono">tokens()</span> 和同一个假设。改词项层时四处一起受益，也必须一起回归。</p>
+
+      <p class="small">任务模版、任务背景、专家席位也都没有进入检索：报告生成只把 <span class="mono">domain</span> 当 query、<span class="mono">focus</span> 当 0.8 权重的第二查询；对话只取最后一条消息。所谓“按任务检索”，目前只有 <span class="mono">focus</span> 这一条细线。</p>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="section" id="s2">
+      <div class="section-head">
+        <div class="section-no">02</div>
+        <div>
+          <h2>解剖台：同一个问题，两种词法</h2>
+          <p class="dek">左边是现行 <span class="mono">_query_terms</span>（2-gram + 停用词），右边是建议的词项层（领域词典最大匹配 + 疑问壳剥离）。输入任何问题，或点一个真实问法。</p>
+        </div>
+      </div>
+
+      <div class="lab">
+        <div class="lab-controls">
+          <div class="lab-label">
+            <label for="q">输入一个问题</label>
+            <span>演示分析器 · 词典来自医疗 / 机器人库的标题、章节与摘要</span>
+          </div>
+          <div class="lab-input">
+            <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="例如：哪些项目在做多模态大模型的临床应用" aria-label="输入检索问题">
+            <button class="go" id="go" type="button">分析</button>
+          </div>
+          <div class="presets" id="presets"><!--PRESETS--></div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-col old">
+            <div class="lab-col-head">
+              <h3><i></i>现行 · 2-gram</h3>
+              <span class="count" id="oldCount">0 词项</span>
+            </div>
+            <div class="chips" id="oldChips" aria-live="polite"></div>
+            <div class="lab-col-foot" id="oldFoot"></div>
+          </div>
+
+          <div class="lab-col new">
+            <div class="lab-col-head">
+              <h3><i></i>建议 · 领域词项</h3>
+              <span class="count" id="newCount">0 单元</span>
+            </div>
+            <div class="chips" id="newChips" aria-live="polite"></div>
+            <div class="lab-col-foot" id="newFoot"></div>
+          </div>
+        </div>
+
+        <div class="lab-verdict" id="verdict"><b>等待输入。</b></div>
+      </div>
+
+      <p class="preset-note" id="presetNote" hidden></p>
+
+      <div class="legend" aria-label="图例">
+        <span><i style="background:var(--oxide)"></i>跨词边界</span>
+        <span><i style="background:var(--amber)"></i>词内片段 / 未收录</span>
+        <span><i style="background:var(--teal)"></i>完整词</span>
+        <span><i style="background:var(--accent)"></i>短语（内容单元）</span>
+        <span><i style="background:var(--violet)"></i>别名扩展</span>
+        <span><i style="background:var(--line-strong)"></i>疑问壳 / 泛词（剥离）</span>
+      </div>
+
+      <div class="callout neutral" style="margin-top:26px">
+        <p><b>为什么现行词项会烂到这一步？</b>不是缺一个更大的停用词表，而是缺“词”这个单位。下面五个机制，任意一个单独看都像小补丁，叠在一起就系统性地把核心短语挤掉了。</p>
+      </div>
+
+      <div class="dx-list" style="margin-top:16px">
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>2-gram 无词典、无边界</h3><span class="dx-id">M-01</span></div>
+          <p><span class="mono">tokens()</span> 把连续汉字按两个字一刀切。它保证召回，但也保证一半的词项跨在词边界上：<span class="mono">目在 / 在做 / 型的 / 的临</span>。这些碎片与 <span class="mono">应用</span>、<span class="mono">数据</span> 这类高频词一起进 BM25，分数自然由它们主导。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>停用词表是补丁，不是边界</h3><span class="dx-id">M-02</span></div>
+          <p><span class="mono">_QUERY_STOP</span> 收录 49 个词，靠人工枚举挡“什么 / 哪些 / 研究 / 项目”。它挡不住 <span class="mono">些项 / 目在 / 批项 / 用了</span>，因为这些根本不是词；也无法处理“研究报告里提到的”这种整段疑问壳。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>标题最长匹配 ≠ 分词</h3><span class="dx-id">M-03</span></div>
+          <p><span class="mono">_query_topics</span> 拿问句去候选库的<b>标题串</b>里找最长子串。它不知道词边界，于是“数据集”会匹配到标题「…表型组的<b>的数据集</b>成…」里的 <span class="mono">的数据集</span>；反过来，标题里没有的主题（如具身智能）会直接消失，连 DF=0 的诚实判断都拿不到。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>DF 净化会净化掉核心词</h3><span class="dx-id">M-04</span></div>
+          <p>“多模态”在医疗库里 DF 不低，被判泛词；“模型”同理。真正该保留的短语从未作为整体参与 DF，于是被净化的是<b>主题的一部分</b>，留下的是“临床应用”这种更泛的尾巴。阈值 0.35 不是错，错在它净化的是碎片。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>specific 退化，cover 却是 1.0</h3><span class="dx-id">M-05</span></div>
+          <p>覆盖率的分子分母都来自 <span class="mono">specific</span>。当它只剩一个词时，命中这个词就是 100%；一个都不剩时 <span class="mono">broad=True</span>，直接跳过绝对阈值和相对阈值，仍返回 8 篇。系统没有“我不知道”这个状态，只有“覆盖了”和“再查一次”。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="section" id="s3">
+      <div class="section-head">
+        <div class="section-no">03</div>
+        <div>
+          <h2>七个病灶</h2>
+          <p class="dek">按影响排序，不按代码位置。P0 是“现在就会答错”，P1 是“检索对了也答不对”，P2 是“让下一次改进无法验收”。</p>
+        </div>
+      </div>
+
+      <div class="dx-list">
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>词项：一半的检索词不是词</h3><span class="dx-id">R-01</span></div>
+          <p>用领域词典对 10 个真实问法做分词，再把现行 <span class="mono">_query_terms</span> 的 bigram 映射回去：<b>108 个词项里 54 个跨词边界</b>。问法越长、越口语，比例越高；“研究报告里提到的数据集有哪些”10 个词项全部不是完整词（8 个跨词边界、2 个词内片段）。</p>
+          <p>界面顶栏的「检索词」就来自 <span class="mono">result.specific</span>（<span class="mono">MessageView.tsx:90</span>），所以用户看到的正是这些碎片——「的数据集」「诊断中」不是内部指标，是产品表面。</p>
+          <div class="evidence">
+            <blockquote>tokens("研究报告里提到的数据集有哪些")<br>→ 究报 / 告里 / 里提 / 提到 / 到的 / <b>的数</b> / 数据 / 据集 / 集有 / 有哪<br>topics → <b>「的数据集」</b></blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>跨边界</dt><dd>54 / 108</dd></div>
+            <div><dt>多模态问法</dt><dd>14 → 1 单元</dd></div>
+            <div><dt>核心短语</dt><dd>丢失</dd></div>
+          </div>
+          <p class="impact">排序被“应用 / 数据 / 模型”这类碎片主导；用户问的对象越具体，越容易被泛词带偏。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>召回：任一碎片就能把全库拉进来</h3><span class="dx-id">R-02</span></div>
+          <p>正文兜底的条件是“任一 chunk 与任一 bigram 有交集”，不设上限。因为 <span class="mono">应用</span>、<span class="mono">数据</span>、<span class="mono">模型</span> 在每个库都常见，典型问法的候选池直接等于全库：<b>516 / 517</b>。随后 5,199 个 chunk 全量重排。</p>
+          <div class="evidence">
+            <blockquote>未召回报告：<b>any(query_terms ∩ chunk_tokens)</b> → append<br>query_terms = 14 个 bigram，其中 6 个是跨边界碎片</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>候选 / 全库</dt><dd>99.8%</dd></div>
+            <div><dt>重排 chunk</dt><dd>5,199</dd></div>
+            <div><dt>BM25Plus</dt><dd>delta &gt; 0</dd></div>
+          </div>
+          <p class="impact">候选池≈全库时，“召回”不再是筛选，只是把排序问题推给下一层；延迟和噪声一起放大。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>置信：一个泛词就能 cover = 1.0</h3><span class="dx-id">R-03</span></div>
+          <p>“这批项目采用了哪些关键方法？”的 <span class="mono">specific</span> 只剩「关键方法」一个词，8 篇报告 cover 全 1.0；“大模型辅助医生看片子”则一个实词都不剩，走 <span class="mono">broad</span> 分支，跳过所有阈值，仍然返回 8 篇。“具身智能”同理：库标题里没有这个词，<span class="mono">specific=[]</span>，401 个候选全收。</p>
+          <div class="evidence">
+            <blockquote>关键方法 → specific = ['关键方法'] → cover = 1.0 × 8<br>大模型辅助医生看片子 → specific = [] → broad=True → floor=0<br>具身智能 → specific = [] → broad=True → 8 hits</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>1 词 cover</dt><dd>1.00</dd></div>
+            <div><dt>0 词返回</dt><dd>8 篇</dd></div>
+            <div><dt>具身智能候选</dt><dd>401</dd></div>
+          </div>
+          <p class="impact">UI 上显示“已覆盖”，实际只覆盖了一个泛词；缺主题也不阻止作答，用户拿到的是“看起来有依据”的泛化回答。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p1">P1</span><h3>装配：检索到了，但没进上下文</h3><span class="dx-id">R-04</span></div>
+          <p><span class="mono">assemble_reports</span> 读整篇 markdown，<b>从第一行开始</b>按行截到 12k tokens。命中 chunk 如果在文档后半段，就不会出现在模型眼前。实测 124 个命中 chunk 中 <b>44 个（35%）不在入模文本里</b>；江泓那份 80,905 tokens 的报告，命中在 54,729 tokens 处，永远进不了 12k 窗口。</p>
+          <div class="evidence">
+            <blockquote>江泓 2022_2025_82171254 · 80,905 tokens · 命中 54,729<br>具身智能 2021_2024_U2013202 · 64,891 tokens · 命中 28,099–29,857<br>124 个命中 chunk → 80 入模 / 44 未入模</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>未入模</dt><dd>35%</dd></div>
+            <div><dt>单篇预算</dt><dd>12k</dd></div>
+            <div><dt>截断方式</dt><dd>从头按行</dd></div>
+          </div>
+          <p class="impact">模型读不到证据，只能凭前 12k 的页眉、摘要和背景作答；<span class="mono">validate</span> 再判“缺词”，触发同词重查，循环一次仍缺。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p1">P1</span><h3>多轮：追问只带最后一句</h3><span class="dx-id">R-05</span></div>
+          <p><span class="mono">retrieve</span> 的 query 是 <span class="mono">messages[-1]["content"]</span>，不读上一轮主题。“那它的数据集是怎么构建的”会独立检索，主题词仍是「的数据集」，504 个候选，排序由“数据 / 构建”决定；补查的 <span class="mono">extra_queries</span> 又是同一批 specific 词再切一遍，等于同词重跑。</p>
+          <div class="evidence">
+            <blockquote>query = state["messages"][-1]["content"]<br>extra_queries = state.get("missing")  # 与首轮 specific 同一批词</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>追问候选</dt><dd>504</dd></div>
+            <div><dt>补查新词</dt><dd>0</dd></div>
+            <div><dt>主题继承</dt><dd>无</dd></div>
+          </div>
+          <p class="impact">多轮对话退化成“每轮重新猜主题”；用户越追问，越容易漂移到别的项目。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p2">P2</span><h3>索引与分块：每问重算，chunk 从半句开始</h3><span class="dx-id">R-06</span></div>
+          <p>每次检索都把 5,199 个 chunk 重新分词（426ms）并重建 BM25Plus（397ms），占 1.1s 中位延迟的约四分之三；没有持久化倒排或统计。分块按 900 字符窗口、120 重叠硬切，不按句边界：医疗库 <b>787 / 5,199（15%）</b> 的 chunk 以标点或半句开头，65 个 chunk 正文完全重复，12 个 chunk 是纯页眉数字。</p>
+          <div class="evidence">
+            <blockquote>tokenize 5,199 chunks: 426ms<br>BM25Plus rebuild: 397ms<br>median retrieve: 1,121ms<br>bad-start 787 · duplicate 65 · page-number 12</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>重复计算</dt><dd>0.82s</dd></div>
+            <div><dt>半句 chunk</dt><dd>15%</dd></div>
+            <div><dt>重复 chunk</dt><dd>65</dd></div>
+          </div>
+          <p class="impact">单机一问 1.1s，多库 6 库线性叠加；半句 chunk 让 BM25 命中却无法引用，页眉数字还会抢占标题层分数。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p2">P2</span><h3>评测：没有基线，就没有“更专业”</h3><span class="dx-id">R-07</span></div>
+          <p><span class="mono">src/evaluate.py</span> 仍指向 <span class="mono">tests/data/fund_retrieval.jsonl</span>，该目录已不存在；PROJECT 里记录的 recall / MRR = 1.00 来自 15 条样本，且明确标注“样本饱和，待扩样”。今天等于没有检索评测。</p>
+          <div class="evidence">
+            <blockquote>src/evaluate.py → tests/data/fund_retrieval.jsonl（不存在）<br>PROJECT：15 条 · recall/MRR = 1.00 · 样本饱和</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>可用样本</dt><dd>0</dd></div>
+            <div><dt>历史样本</dt><dd>15</dd></div>
+            <div><dt>基线</dt><dd>无</dd></div>
+          </div>
+          <p class="impact">任何阈值、词典、dense 或 LLM 改写的收益都无法验收；“感觉好多了”不是证据，也无法防止下一次回退。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="section" id="s4">
+      <div class="section-head">
+        <div class="section-no">04</div>
+        <div>
+          <h2>先进项目怎么解</h2>
+          <p class="dek">不搬框架，搬它们的“分层”和“验收方式”。下面七条，前四条直接对应我们的病灶。</p>
+        </div>
+      </div>
+
+      <div class="borrow">
+        <div class="borrow-row">
+          <div class="who">Anthropic<span>Contextual Retrieval · 2024</span></div>
+          <div class="what">给每个 chunk 前置一段“它在全文里的位置”，同时建 contextual BM25 与 embedding，再用 rerank。官方报告 top-20 检索失败率：contextual embeddings 降 35%，叠加 contextual BM25 降 49%，再加 rerank 降 67%。并反复强调“always run evals”。</div>
+          <div class="take"><b>借：</b>chunk 前缀 + 混合召回 + 先评测再谈模型。<em>不借：</em>每个 chunk 调一次模型生成前缀——我们的标题、章节、年份、项目号已经够用。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">RAGFlow<span>deep document understanding</span></div>
+          <div class="what">把解析与分块当作检索质量的上游：模板化分块、深度文档理解；检索侧把关键词权重、向量权重、相似度阈值、rerank 候选数都做成可调参数，并明确“质量进、质量出”。</div>
+          <div class="take"><b>借：</b>分块是产品面；权重/阈值要显式、可解释。<em>不借：</em>为此引入 ES / Infinity / 向量库与整套部署。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">LlamaIndex<span>sentence window / auto-merging</span></div>
+          <div class="what">索引小单元（句子），返回时替换为周围窗口；或检索叶子节点后按阈值自动合并到父节点。核心是“索引粒度”和“送给模型的粒度”解耦。</div>
+          <div class="take"><b>借：</b>small-to-big——命中 chunk + 同章节邻居一起入模，保证证据在场。<em>不借：</em>多层节点树与额外 docstore；现有 chunk 表加一个 ordinal 就够。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">Elasticsearch<span>analyzer chain · BM25F</span></div>
+          <div class="what">索引与查询共用一条分析链：tokenizer → lowercase → stop → synonym；同义词可在查询时展开；字段可分别加权，短语/邻近查询单独计分。</div>
+          <div class="take"><b>借：</b>把“词典、停用、别名、字段权重”做成一条可测试的链，而不是散落的 if。<em>不借：</em>ES 本身；我们只需要一条 Python 分析链。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">中文 IR 研究<span>TALIP 2002 · ACL 2002</span></div>
+          <div class="what">bigram 索引在中文检索里是稳健基线；词 + unigram 的组合通常更好；分词准确率与检索效果并非单调——过度切分反而破坏复合词与搭配。</div>
+          <div class="take"><b>借：</b>保留 bigram 兜底，叠加领域短语，不追求“完美分词”。<em>不借：</em>“换一个更强的分词器就能解决”的幻想。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">RAG 最佳实践<span>EMNLP 2024</span></div>
+          <div class="what">在 TREC DL 与多任务上系统比较：混合检索（BM25 + dense）稳健；rerank 必要；query rewriting / decomposition 的收益并不稳定；把更相关的证据放在上下文的“反向”位置最好。</div>
+          <div class="take"><b>借：</b>先混合召回与 rerank 的“笨办法”，把 LLM 改写降级为可选项。<em>不借：</em>默认让模型自由改写查询——没有评测就是在漂移。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">Lost in the Middle<span>TACL 2024</span></div>
+          <div class="what">长上下文里，相关信息在开头或结尾时效果最好，在中间显著下降，呈 U 形；扩大窗口并不自动等于会用。</div>
+          <div class="take"><b>借：</b>上下文要短、要准，最强证据放前面；命中片段必须真的在里面。<em>不借：</em>“窗口够大就全塞进去”。</div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <div class="takeaway">
+          <h4>借词法层</h4>
+          <p>分析链 = 领域词典 + 疑问壳 + 别名 + 字段权重 + 短语邻近。不是换引擎，是给 BM25 一个像样的 analyzer。</p>
+        </div>
+        <div class="takeaway">
+          <h4>借上下文层</h4>
+          <p>索引小、返回大；命中 chunk 与同章节邻居一起入模；装配顺序按证据强度，而不是文档顺序。</p>
+        </div>
+        <div class="takeaway">
+          <h4>借评估层</h4>
+          <p>先有 60–100 条真实问法的基线，再谈 dense、rerank、LLM 改写。没有基线的“优化”一律不做。</p>
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <p><b>明确不借：</b>GraphRAG / LightRAG 的实体图（需要 LLM 抽取，500 篇规模不划算）；自由 agent 的 decide→search→read 循环（不可复现、打破 12 次模型调用与 180s 预算）；dense-first（本地向量模型尚未接入、没有评测）；默认开启的 LLM 查询改写（漂移与延迟）。</p>
+      </div>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section class="section" id="s5">
+      <div class="section-head">
+        <div class="section-no">05</div>
+        <div>
+          <h2>小而美的五段式</h2>
+          <p class="dek">一条离线索引线 + 五段在线链路。没有新引擎、没有新服务；新增两个模块、两张表、一个评测集。</p>
+        </div>
+      </div>
+
+      <div class="flow" aria-label="五段式检索流程">
+        <div class="flow-step">
+          <span class="no">STAGE 01</span>
+          <h3>归一</h3>
+          <p>全半角、大小写、年份区间、项目号、负责人、scope；用上一轮主题补全指代。</p>
+          <span class="out">→ filters + 完整问句</span>
+        </div>
+        <div class="flow-step hot">
+          <span class="no">STAGE 02</span>
+          <h3>词项</h3>
+          <p>领域词典最大匹配 + jieba 兜底 + 疑问壳/功能词剥离 + 别名扩展。</p>
+          <span class="out">→ QueryPlan</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 03</span>
+          <h3>召回</h3>
+          <p>BM25F：标题 3× / 章节 2× / 正文 1×；短语整体加权 + 邻近加分；内容单元门控候选池。</p>
+          <span class="out">→ top-N chunks</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 04</span>
+          <h3>装配</h3>
+          <p>命中 chunk + 同章节前后邻居；按覆盖增益分配预算；最强证据放最前。</p>
+          <span class="out">→ Context（命中必入模）</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 05</span>
+          <h3>核验</h3>
+          <p>逐单元诊断 hit / body_only / df0 / budget_cut；只对 df0 / body_only 做一次别名补查。</p>
+          <span class="out">→ Diagnosis + 答案/缺口</span>
+        </div>
+      </div>
+
+      <div class="pipeline-side">
+        <div class="side-box">
+          <h4>离线索引线 · 三件事</h4>
+          <ul>
+            <li><b>chunk v2</b>：按句边界切窗，heading 做前缀，页眉/页脚剥离，相邻重复去重；保留 ordinal 以便取邻居。</li>
+            <li><b>领域词典</b>：从标题 + 章节 + 摘要挖 closed n-gram（频次 + 边界过滤），叠加人工别名表；jieba 作为通用兜底。</li>
+            <li><b>统计持久化</b>：df、字段长度、chunk 长度在建库时算一次，查询只读；单写入方 + 修订号，遵守现有派生数据约定。</li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <h4>预算与硬约束</h4>
+          <ul>
+            <li><b>查询 P50 &lt; 150ms</b>（词典常驻、统计持久化；当前 1.1s）。</li>
+            <li><b>词典构建 &lt; 20s / 库</b>，离线执行，不占请求路径。</li>
+            <li><b>命中入模 100%</b>：装配后断言每个引用 chunk 都在 prompt 里。</li>
+            <li><b>补查 ≤ 1 次</b>，且必须带来新词；同词重跑不算补查。</li>
+            <li><b>默认 0 次模型调用</b>；LLM 计划器只作为可选开关，超时降级。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contracts">
+        <div class="contract">
+          <h4>查询契约</h4>
+          <pre>QueryPlan = {
+  raw,
+  filters: { year?, project?, pi?, scope? },
+  units: [{ text, type: <b>phrase|word|latin</b>,
+            weight, aliases[] }],
+  frames: [str],
+  trace: { segmented, dropped }
+}</pre>
+        </div>
+        <div class="contract">
+          <h4>诊断契约</h4>
+          <pre>Diagnosis = {
+  unit,
+  held_by: [doc_id],
+  reason: <b>hit | body_only | df0
+           | generic | budget_cut</b>
+}
+
+retry only if reason ∈ {df0, body_only}
+and new_terms ⊄ previous_terms</pre>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><b>为什么这是“小而美”：</b>不新增服务、不换存储、不引入向量库；把“词”做对、把“命中”送进上下文、把“缺什么”说清楚。真正的复杂度集中在两个可测试的纯函数：<span class="mono">analyze(query) → QueryPlan</span> 和 <span class="mono">assemble(plan, hits) → Context</span>。</p>
+      </div>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section class="section" id="s6">
+      <div class="section-head">
+        <div class="section-no">06</div>
+        <div>
+          <h2>真实问法对照</h2>
+          <p class="dek">同一批问题，左边是现行 <span class="mono">Knowledge.retrieve</span> 的真实输出，右边是只替换词项层的原型。看两件事：核心短语有没有留下来，候选池有没有从“全库”回到“主题”。</p>
+        </div>
+      </div>
+
+      <figure class="figure" id="bars">
+        <div class="figure-head">
+          <h3>候选池：现行 vs 原型（文档数，上限 520）</h3>
+          <span>医疗库 517 篇 · 机器人库 510 篇</span>
+        </div>
+        <div class="bars" role="img" aria-label="十个问题的候选文档数对比：现行普遍接近全库，原型显著收窄">
+          <div class="bar-axis"><span></span><span class="ticks"><span>0</span><span>130</span><span>260</span><span>390</span><span>520</span></span><span></span></div>
+          <!--BARS-->
+        </div>
+        <figcaption>橙 = 现行进入评分的报告数；蓝 = 原型中含任一内容单元的文档数。两边口径不同（现行是排序后的候选，原型是未排序的池子），只用于看“池子是否被泛词灌满”，不是召回率对比。</figcaption>
+        <div class="legend">
+          <span><i class="l-old"></i>现行 · 进入评分</span>
+          <span><i class="l-new"></i>原型 · 含内容单元</span>
+        </div>
+      </figure>
+
+      <div class="tbl-wrap" style="margin-top:26px">
+        <table class="data">
+          <caption>表 1 · 10 个真实问法的词项与候选池（实测；前 8 行医疗库 517 篇，后 2 行机器人库 510 篇）</caption>
+          <thead>
+            <tr><th>问题</th><th>现行主题词</th><th>现行候选</th><th>原型内容单元</th><th>原型候选</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="q">哪些项目在做多模态大模型的临床应用</td><td><span class="mono oxide">临床应用</span></td><td class="num">516</td><td><span class="mono">多模态大模型 · 临床应用</span></td><td class="num">134</td></tr>
+            <tr><td class="q">研究报告里提到的数据集有哪些</td><td><span class="mono oxide">的数据集</span></td><td class="num">444</td><td><span class="mono">数据集</span></td><td class="num">103</td></tr>
+            <tr><td class="q">这批项目采用了哪些关键方法？</td><td><span class="mono oxide">关键方法</span></td><td class="num">517</td><td><span class="mono">关键方法</span></td><td class="num">6</td></tr>
+            <tr><td class="q">大模型辅助医生看片子有哪些项目</td><td><span class="mono oxide">（空 → broad）</span></td><td class="num">505</td><td><span class="mono">大模型 · 辅助 · 医生 · 片子</span></td><td class="num">154</td></tr>
+            <tr><td class="q">那它的数据集是怎么构建的</td><td><span class="mono oxide">的数据集</span></td><td class="num">504</td><td><span class="mono">数据集 · 构建</span></td><td class="num">429</td></tr>
+            <tr><td class="q">LLM 在医学影像诊断中的进展</td><td><span class="mono oxide">医学影像 · 诊断中</span></td><td class="num">497</td><td><span class="mono">LLM · 医学影像 · 诊断</span></td><td class="num">275</td></tr>
+            <tr><td class="q">医学影像方向的研究进展如何</td><td><span class="mono">医学影像</span></td><td class="num">486</td><td><span class="mono">医学影像</span></td><td class="num">74</td></tr>
+            <tr><td class="q">联邦学习在医疗数据上怎么用</td><td><span class="mono oxide">联邦学习 · 医疗</span></td><td class="num">487</td><td><span class="mono">联邦学习 · 医疗数据</span></td><td class="num">29</td></tr>
+            <tr><td class="q">手术机器人和康复机器人分别有哪些代表性项目</td><td><span class="mono">手术机器人 · 康复机器人</span></td><td class="num">434</td><td><span class="mono">手术机器人 · 康复机器人</span></td><td class="num">70</td></tr>
+            <tr><td class="q">具身智能有哪些进展</td><td><span class="mono oxide">（空 → broad）</span></td><td class="num">401</td><td><span class="mono">具身智能</span></td><td class="num">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 表格可横向滑动 →</p>
+
+      <div class="meters">
+        <div class="meter-card">
+          <h4>命中片段是否进入上下文</h4>
+          <div class="big">65<small>% 入模</small></div>
+          <div class="meter" role="img" aria-label="124 个命中 chunk，80 个入模，44 个未入模">
+            <span class="s1" style="width:64.5%"></span><span class="s2" style="width:35.5%"></span>
+          </div>
+          <div class="meter-legend"><span><i style="background:var(--chart-new)"></i>入模 80</span><span><i style="background:var(--chart-old)"></i>未入模 44</span></div>
+          <p class="meter-note">12k tokens / 篇，从头按行截断；命中在后半段即丢失。</p>
+        </div>
+        <div class="meter-card">
+          <h4>一次检索的时间花在哪</h4>
+          <div class="big">1.12<small>s / 问</small></div>
+          <div class="meter" role="img" aria-label="分词 426 毫秒，建 BM25 397 毫秒，其他 298 毫秒">
+            <span class="s1" style="width:38%"></span><span class="s4" style="width:35.4%"></span><span class="s3" style="width:26.6%"></span>
+          </div>
+          <div class="meter-legend"><span><i style="background:var(--chart-new)"></i>分词 426ms</span><span><i style="background:color-mix(in srgb, var(--chart-new) 55%, var(--card))"></i>BM25 397ms</span><span><i style="background:var(--line-strong)"></i>其他 298ms</span></div>
+          <p class="meter-note">医疗库 5,199 个 chunk；多库检索线性叠加。</p>
+        </div>
+      </div>
+
+      <div class="callout neutral" style="margin-top:24px">
+        <p><b>这张表能证明什么，不能证明什么：</b>它能证明核心短语不再丢失、候选池从全库回到主题相关；它不能单独证明最终排序更好。端到端提升需要第 2 期把字段权重、短语邻近和装配一起改，再用 80 题评测验收。</p>
+      </div>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section class="section" id="s7">
+      <div class="section-head">
+        <div class="section-no">07</div>
+        <div>
+          <h2>实施计划</h2>
+          <p class="dek">四刀，按依赖顺序。每一刀都有可验收的硬指标；第一刀不碰模型、不碰存储。</p>
+        </div>
+      </div>
+
+      <div class="plan">
+        <article class="plan-item">
+          <div class="plan-head"><h3>01 · 词项层 + 评测骨架</h3><span class="tag hot">P0 · 1–2 天</span><span class="tag">零模型调用</span></div>
+          <p><span class="mono">src/lexicon.py</span> 挖词典（标题 + 章节 + 摘要，closed n-gram + 边界过滤）；<span class="mono">src/query.py</span> 做归一、疑问壳、最大匹配、别名扩展，产出 <span class="mono">QueryPlan</span>；同时落 30 条真实问法的 <span class="mono">tests/data/retrieval_cases.jsonl</span>。</p>
+          <p class="accept">验收：<b>跨词边界词项 &lt; 5%</b>；测试问法的核心短语 100% 保留；现有 <span class="mono">tests/</span> 全绿；<span class="mono">evaluate.py</span> 能跑出基线表。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>02 · 召回层</h3><span class="tag">P0 / P1 · 2–3 天</span><span class="tag">纯确定性</span></div>
+          <p>把 chunk 的 BM25 改为字段化 <span class="mono">BM25F</span>（标题 3× / 章节 2× / 正文 1×）；短语整体加权 + 邻近加分；用内容单元门控候选池；把 df / 字段长度 / chunk 长度持久化，查询只读。</p>
+          <p class="accept">验收：80 题中位候选池 <b>&lt; 30% 全库</b>；recall@3 基线建立；热查询 P50 <b>&lt; 200ms</b>；无评测回退。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>03 · 装配 + 核验</h3><span class="tag">P1 · 1–2 天</span><span class="tag">证据在场</span></div>
+          <p><span class="mono">assemble</span> 改为“命中 chunk + 同章节前后邻居”，按覆盖增益分配预算，最强证据放最前；<span class="mono">validate</span> 输出逐单元诊断；只对 <span class="mono">df0 / body_only</span> 做一次带新词的补查；多轮带上轮主题。</p>
+          <p class="accept">验收：<b>命中入模 100%</b>；引用全部落在入模 chunk；补查必须带来新词；追问候选池不再回到全库。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>04 · 评测与回归</h3><span class="tag">P2 · 1 天</span><span class="tag">可复跑</span></div>
+          <p>扩到 60–100 条真实问法，标注期望文档与必覆盖主题；报告 recall@3 / MRR / 假命中率 / no-match / 命中入模率 / P50；把指标表接进 <span class="mono">scripts/check.sh</span> 或 CI 的慢检。</p>
+          <p class="accept">验收：指标表可复跑；改动前后有对照；PROJECT / DECISIONS 记录基线；阈值只在校准后改。</p>
+        </article>
+      </div>
+
+      <div class="callout teal" style="margin-top:22px">
+        <p><b>可选的第 5 刀（不排期）：</b>dense 混合召回、cross-encoder rerank、LLM 查询计划器。三者都必须排在第 4 刀之后，用同一套 80 题基线证明增益，否则不做。当前 <span class="mono">DenseIndex</span> 只初始化、<span class="mono">dense.search</span> 全仓无调用，属于“死代码”，先删或先接，不能继续挂着。</p>
+      </div>
+    </section>
+
+    <!-- ================= 08 ================= -->
+    <section class="section" id="s8">
+      <div class="section-head">
+        <div class="section-no">08</div>
+        <div>
+          <h2>需要你定的三件事</h2>
+          <p class="dek">这三个选择会改变工作量和风险，先定再动手。我的建议在每张卡片底部。</p>
+        </div>
+      </div>
+
+      <div class="decisions">
+        <article class="decision">
+          <h3>① 这一轮做到哪</h3>
+          <p>是先修“词”，还是连“召回 + 装配”一起？两者的验收成本差一倍。</p>
+          <p class="opts"><b>A.</b> 词项 + 评测骨架（1–2 天）<br><b>B.</b> A + 召回 + 装配（4–6 天）<br><b>C.</b> B + dense / rerank（+2–3 天）</p>
+          <span class="rec">建议 B：只修词不修装配，命中仍然进不了上下文</span>
+        </article>
+
+        <article class="decision">
+          <h3>② 词典在哪建</h3>
+          <p>11 个库要重建 chunk 与词典，位置决定是否违反“请求路径只读”。</p>
+          <p class="opts"><b>A.</b> 入库时构建（迁移 11 库）<br><b>B.</b> 首次查询惰性构建<br><b>C.</b> 独立 CLI 手动触发</p>
+          <span class="rec">建议 A：与现有派生数据约定一致，在线只读</span>
+        </article>
+
+        <article class="decision">
+          <h3>③ 要不要 LLM 计划器</h3>
+          <p>一次低温度结构化调用，把问句 + 任务背景 + 专家席位变成检索计划；超时降级。</p>
+          <p class="opts"><b>A.</b> 先不做，纯规则<br><b>B.</b> 可选开关，默认关<br><b>C.</b> 默认开启</p>
+          <span class="rec">建议 A 或 B：先证明规则基线，再让模型只做“改写候选”</span>
+        </article>
+      </div>
+
+      <div class="callout neutral" style="margin-top:22px">
+        <p><b>我的默认选择：</b>B + A + B。先把词与装配做对、建立基线；词典在入库时构建；LLM 计划器保留为可选开关，只在规则无法产出内容单元时启用，且必须被评测证明“带来的新词不是漂移”。</p>
+      </div>
+    </section>
+
+    <!-- ================= APPENDIX ================= -->
+    <section class="section" id="s9">
+      <div class="section-head">
+        <div class="section-no">A</div>
+        <div>
+          <h2>证据、口径与复跑</h2>
+          <p class="dek">所有数字来自本机 11 个真实资料库；脚本在 <span class="mono">.logsdev/verification/retrieval-audit-20261127/</span>。原型只替换词项层，未改分块、装配与回答契约。</p>
+        </div>
+      </div>
+
+      <details class="appendix" open>
+        <summary>方法与口径</summary>
+        <div class="body">
+          <p><b>底数：</b>11 个资料库、1,122 篇报告、14,540 个 chunk（医疗 517 / 5,199；机器人 510 / 5,519；其余 9 库合计 95 / 3,822）。检索实测集中在医疗、机器人、金融三个库；其余 8 库只参与规模与结构统计。</p>
+          <p><b>问法：</b>14 组（医疗 10、机器人 3、金融 1），覆盖主题+对象、泛问、口语/助词、缩写、同义、指代追问、年份、多主题、英文术语。报告正文只展开其中 10 组。</p>
+          <p><b>现行结果：</b>直接调用 <span class="mono">Knowledge.retrieve(query, task_id="task3")</span>，不改参数。</p>
+          <p><b>跨词边界口径：</b>用“领域词典 + jieba”对问句分词，得到词 span；现行 bigram 若不落在任何一个词 span 内，记为跨词边界；落在词内但短于该词，记为词内片段。</p>
+          <p><b>原型：</b><span class="mono">prototype_v21.py</span> 用 jieba + 挖出的领域词典替换查询与索引 token，保留 BM25 / 候选 / 覆盖率的原结构；<b>不是</b>端到端方案，不用于宣称排序提升。</p>
+          <p><b>上下文口径：</b><span class="mono">assemble_reports(total_tokens=24000, report_tokens=12000)</span>，逐篇检查命中 chunk 文本是否出现在截断后的 markdown 中。</p>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>复跑命令</summary>
+        <div class="body">
+<pre class="cmd">cd /home/mvr/wslcodespace/dox_agent
+
+# 1) 现行词项 / 候选 / 命中
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe.py
+
+# 2) 命中片段是否进入 12k 上下文
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe2.py
+
+# 3) chunk 结构质量（半句 / 重复 / 页眉）
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe3.py
+
+# 4) 原型：只替换词项层
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/prototype_v21.py</pre>
+          <p>词典挖掘脚本：<span class="mono">mine_v3.py</span>（医疗）、<span class="mono">mine_rob.py</span>（机器人）。原始输出：<span class="mono">probe.json</span>、<span class="mono">prototype_v21.json</span>。</p>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>代码位置</summary>
+        <div class="body">
+          <div class="tbl-wrap">
+            <table class="data">
+              <thead><tr><th>位置</th><th>职责</th><th>与本报告的关系</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">src/knowledge.py:32</td><td><span class="mono">tokens()</span></td><td>2-gram 切词，所有噪声的起点</td></tr>
+                <tr><td class="mono">src/retrieval.py:36</td><td><span class="mono">_QUERY_STOP</span></td><td>49 词的人工补丁表</td></tr>
+                <tr><td class="mono">src/retrieval.py:243</td><td><span class="mono">_query_terms</span></td><td>bigram + 停用词 + 去重</td></tr>
+                <tr><td class="mono">src/retrieval.py:257</td><td><span class="mono">_query_topics</span></td><td>标题最长匹配 + 助词剥离</td></tr>
+                <tr><td class="mono">src/retrieval.py:300</td><td><span class="mono">select_reports</span></td><td>召回 / 精排 / 覆盖率 / 选报告</td></tr>
+                <tr><td class="mono">src/retrieval.py:573</td><td><span class="mono">assemble_reports</span></td><td>整篇 markdown 从头截断</td></tr>
+                <tr><td class="mono">src/agent/graph.py:257</td><td><span class="mono">retrieve</span></td><td>只取最后一条消息</td></tr>
+                <tr><td class="mono">src/agent/graph.py:289</td><td><span class="mono">validate</span></td><td>同词补查一次</td></tr>
+                <tr><td class="mono">src/reports.py:291</td><td>task4 检索</td><td>query = domain，focus 作 0.8 权重的第二查询</td></tr>
+                <tr><td class="mono">src/intelligence.py:195</td><td>task2 检索</td><td>外部材料正文拼成 query</td></tr>
+                <tr><td class="mono">src/dense.py</td><td>DenseIndex</td><td>只初始化；<span class="mono">dense.search</span> 无调用</td></tr>
+                <tr><td class="mono">src/evaluate.py</td><td>评测入口</td><td>指向不存在的 15 条样本</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>参考资料</summary>
+        <div class="body">
+          <ol class="sources">
+            <li><b>Anthropic.</b> Introducing Contextual Retrieval. 2024-09-19. <a href="https://www.anthropic.com/research/contextual-retrieval">anthropic.com/research/contextual-retrieval</a></li>
+            <li><b>RAGFlow.</b> Search settings（关键词权重、相似度阈值、rerank 候选数）. <a href="https://ragflow.io/docs/search_settings">ragflow.io/docs/search_settings</a></li>
+            <li><b>RAGFlow.</b> Understand the Core Ingestion Pipeline Components（解析、分块、索引）. <a href="https://ragflow.io/docs/understand_core_ingestion_pipeline_components">ragflow.io/docs/understand_core_ingestion_pipeline_components</a></li>
+            <li><b>RAGFlow.</b> Query Processing and Hybrid Search（查询分析、minimum_should_match、混合检索）. <a href="https://deepwiki.com/infiniflow/ragflow/9.2-query-processing-and-hybrid-search">deepwiki.com/infiniflow/ragflow</a></li>
+            <li><b>LlamaIndex.</b> Auto Merging Retriever. <a href="https://developers.llamaindex.ai/python/framework/integrations/retrievers/auto_merging_retriever/">developers.llamaindex.ai</a></li>
+            <li><b>LlamaIndex.</b> Node Parser Modules（SentenceWindowNodeParser / HierarchicalNodeParser）. <a href="https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/modules/">developers.llamaindex.ai</a></li>
+            <li><b>Liu, N. F. et al.</b> Lost in the Middle: How Language Models Use Long Contexts. TACL 2024. <a href="https://arxiv.org/abs/2307.03172">arxiv.org/abs/2307.03172</a></li>
+            <li><b>Wang, X. et al.</b> Searching for Best Practices in Retrieval-Augmented Generation. EMNLP 2024. <a href="https://arxiv.org/abs/2407.01219">arxiv.org/abs/2407.01219</a></li>
+            <li><b>Luk, R. W. P. &amp; Kwok, K. L.</b> A comparison of Chinese document indexing strategies and retrieval models. ACM TALIP, 2002. <a href="https://dl.acm.org/doi/10.1145/772755.772758">dl.acm.org/doi/10.1145/772755.772758</a></li>
+            <li><b>Peng, F. et al.</b> Investigating the Relationship between Word Segmentation Performance and Retrieval Performance in Chinese IR. ACL 2002. <a href="https://aclanthology.org/C02-1148.pdf">aclanthology.org/C02-1148.pdf</a></li>
+            <li><b>Elastic.</b> Analyzer reference（字符过滤 / 分词 / token filter 链）. <a href="https://www.elastic.co/docs/reference/text-analysis/analyzer-reference">elastic.co/docs/reference/text-analysis/analyzer-reference</a></li>
+            <li><b>Elastic.</b> Configure synonyms in Elasticsearch（查询时同义词展开）. <a href="https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms">elastic.co/docs/solutions/search/full-text/search-with-synonyms</a></li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="callout" style="margin-top:28px">
+        <p><b>限制：</b>14 组问法不是评测集，人工相关性判断只用于说明问题，不用于给方案打分；原型使用 jieba + 挖出的词典，生产实现会换成语料级词典 + 人工别名表，结果可能不同；本报告没有做回答质量评估。下一步的 80 题基线，就是把这些限制变成可验收的数字。</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>dox_agent · 检索链路审计 · 2026-11-27</span>
+  <span>证据可复跑，结论待评测确认</span>
+</footer>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

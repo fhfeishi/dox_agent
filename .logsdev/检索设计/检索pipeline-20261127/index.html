@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检索不差在排序，差在「词」 · dox_agent 检索链路审计</title>
+<meta name="description" content="dox_agent 检索链路审计：2-gram 词项、候选池、覆盖率、装配与多轮补查的实测问题，以及一套小而美的五段式检索方案。">
+<style>
+/* ============================================================
+   dox_agent · 检索链路审计
+   Editorial dossier: cool paper, ink, one oxide accent.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+  --paper: #eef1f4;
+  --paper-2: #e5eaef;
+  --card: #ffffff;
+  --ink: #1f3147;
+  --body: #3d4b5c;
+  --muted: #56677a;
+  --faint: #5f6e80;
+  --line: #d9e1e9;
+  --line-strong: #b4c1d2;
+  --accent: #345a78;
+  --accent-2: #2f6289;
+  --accent-soft: #eaf0f5;
+  --oxide: #b4442a;
+  --oxide-soft: #f7e9e3;
+  --amber: #8a570c;
+  --amber-soft: #f7efdd;
+  --teal: #196a5d;
+  --teal-soft: #e4f1ed;
+  --violet: #5b4b9e;
+  --violet-soft: #eeebf8;
+  --chart-old: #eb6834;
+  --chart-new: #2a78d6;
+  --shadow: 0 1px 2px rgba(31, 49, 71, .04), 0 12px 32px -24px rgba(31, 49, 71, .35);
+  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans CJK SC", "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Noto Sans Mono CJK SC", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --max: 1180px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f151c;
+  --paper-2: #141c25;
+  --card: #171f29;
+  --ink: #e9eff5;
+  --body: #c3ccd6;
+  --muted: #8d9aa8;
+  --faint: #7d8b9a;
+  --line: #28333f;
+  --line-strong: #3a4755;
+  --accent: #8fb4d0;
+  --accent-2: #a7c6de;
+  --accent-soft: #1b2733;
+  --oxide: #e08a6a;
+  --oxide-soft: #2b1c17;
+  --amber: #dfae63;
+  --amber-soft: #2a2213;
+  --teal: #63c2ad;
+  --teal-soft: #132823;
+  --violet: #a99ae8;
+  --violet-soft: #211d33;
+  --chart-old: #d95926;
+  --chart-new: #3987e5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -28px rgba(0, 0, 0, .8);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--accent-soft) 55%, transparent), transparent 70%),
+    var(--paper);
+  color: var(--body);
+  font: 15px/1.78 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+
+a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: var(--card); color: var(--ink); padding: 8px 12px; border: 1px solid var(--line-strong);
+}
+.skip:focus { left: 8px; }
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 18px;
+  height: 54px; padding: 0 clamp(16px, 3vw, 32px);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand b {
+  font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--ink); text-transform: uppercase;
+}
+.brand span { font: 11px/1 var(--mono); color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+
+.topbar .spacer { flex: 1; }
+.top-meta { font: 11px/1 var(--mono); color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+
+.icon-btn {
+  appearance: none; display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--body);
+  font: 11px/1 var(--mono); letter-spacing: .04em;
+  padding: 7px 10px; border-radius: 3px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--ink); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+  background: var(--oxide); z-index: 60; transition: width .1s linear;
+}
+
+/* ---------- shell ---------- */
+
+.shell {
+  display: grid; grid-template-columns: 196px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  max-width: var(--max); margin: 0 auto;
+  padding: 44px clamp(18px, 3vw, 32px) 96px;
+}
+
+.rail { position: sticky; top: 84px; align-self: start; }
+.rail-label { font: 10px/1 var(--mono); letter-spacing: .16em; color: var(--faint); text-transform: uppercase; margin: 0 0 14px; }
+.rail nav { display: grid; gap: 1px; border-left: 1px solid var(--line); }
+.rail nav a {
+  display: flex; gap: 10px; align-items: baseline;
+  padding: 7px 0 7px 12px; margin-left: -1px;
+  border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; font-size: 12.5px; line-height: 1.45;
+  transition: color .15s, border-color .15s;
+}
+.rail nav a b { font: 10px/1 var(--mono); color: var(--faint); font-weight: 500; }
+.rail nav a:hover { color: var(--ink); }
+.rail nav a.is-active { color: var(--ink); border-left-color: var(--oxide); }
+.rail nav a.is-active b { color: var(--oxide); }
+
+.rail-meta {
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+  font: 11px/1.8 var(--mono); color: var(--muted);
+}
+.rail-meta strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+
+main { min-width: 0; }
+
+/* ---------- typography ---------- */
+
+h1, h2, h3, h4 { color: var(--ink); margin: 0; }
+h1 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(40px, 5.2vw, 66px); line-height: 1.06; letter-spacing: -.025em;
+}
+h2 {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; letter-spacing: -.015em;
+}
+h3 { font-size: 17px; line-height: 1.45; font-weight: 600; letter-spacing: -.005em; }
+h4 { font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+p { margin: 0 0 1em; max-width: 74ch; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.72; color: var(--body); max-width: 62ch; }
+.small { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.mono { font-family: var(--mono); font-size: .92em; }
+.nowrap { white-space: nowrap; }
+.ink { color: var(--ink); }
+.oxide { color: var(--oxide); }
+.teal { color: var(--teal); }
+.serif { font-family: var(--serif); }
+
+.kicker {
+  display: flex; align-items: center; gap: 12px;
+  font: 10.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 18px;
+}
+.kicker::before { content: ""; width: 22px; height: 1px; background: var(--oxide); }
+
+.section { scroll-margin-top: 88px; margin-bottom: clamp(64px, 8vw, 104px); }
+.section-head { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 30px; }
+.section-no {
+  font: 500 34px/1 var(--serif); color: var(--line-strong); letter-spacing: -.02em; padding-top: 2px;
+}
+.section-head h2 { margin-bottom: 8px; }
+.section-head .dek { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
+
+hr.rule { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+
+/* ---------- hero ---------- */
+
+.hero { position: relative; margin-bottom: clamp(56px, 7vw, 88px); scroll-margin-top: 78px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: clamp(28px, 4vw, 56px); align-items: end; }
+.hero h1 { margin-bottom: 22px; }
+.hero h1 em { font-style: normal; color: var(--oxide); }
+.hero .lead { margin-bottom: 18px; }
+.hero-note { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--muted); max-width: 54ch; }
+.hero-note::before { content: "※"; color: var(--oxide); font-size: 13px; line-height: 1.5; }
+
+.specimen {
+  position: relative; background: var(--card); border: 1px solid var(--line);
+  box-shadow: var(--shadow); padding: 18px 18px 16px; border-radius: 4px;
+}
+.specimen::before, .specimen::after {
+  content: ""; position: absolute; width: 10px; height: 10px; border-color: var(--line-strong); border-style: solid;
+}
+.specimen::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.specimen::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+.specimen-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.specimen-head span { font: 9.5px/1 var(--mono); letter-spacing: .14em; color: var(--faint); text-transform: uppercase; }
+.specimen-q { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink); margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.specimen-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; padding: 7px 0; border-top: 1px dashed var(--line); }
+.specimen-row:first-of-type { border-top: 0; }
+.specimen-row .k { font: 10px/1.7 var(--mono); color: var(--faint); letter-spacing: .03em; }
+.specimen-row .v { min-width: 0; }
+.verdict-line { display: flex; align-items: center; gap: 8px; font: 11.5px/1.5 var(--mono); color: var(--oxide); }
+.verdict-line b { font-weight: 600; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(34px, 4vw, 52px); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line);
+}
+.stat { padding: 20px 18px 18px 0; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; padding-right: 0; }
+.stat .n {
+  display: block; font: 500 clamp(32px, 3.6vw, 44px)/1 var(--serif); color: var(--ink);
+  letter-spacing: -.03em; margin-bottom: 10px; font-variant-numeric: tabular-nums;
+}
+.stat .n small { font-size: .48em; font-family: var(--sans); letter-spacing: 0; color: var(--muted); margin-left: 2px; }
+.stat p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--body); max-width: 24ch; }
+.stat p span { display: block; margin-top: 4px; font: 10.5px/1.4 var(--mono); color: var(--faint); }
+
+/* ---------- trace / table ---------- */
+
+.trace { border-top: 1px solid var(--line-strong); margin-top: 8px; }
+.trace-row {
+  display: grid; grid-template-columns: 138px minmax(0, 1fr) 168px; gap: 18px;
+  padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start;
+}
+.trace-row .t { font: 10.5px/1.6 var(--mono); color: var(--faint); letter-spacing: .02em; padding-top: 1px; }
+.trace-row .v { font-size: 13px; line-height: 1.65; color: var(--body); }
+.trace-row .v b { color: var(--ink); font-weight: 600; }
+.trace-row .n { font: 11px/1.6 var(--mono); color: var(--muted); text-align: right; }
+.trace-row.is-key { background: linear-gradient(90deg, var(--oxide-soft), transparent 80%); }
+.trace-row.is-key .t { color: var(--oxide); }
+.trace-row.is-key .v b { color: var(--oxide); }
+.trace-note { margin-top: 14px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.55; }
+table.data caption { caption-side: top; text-align: left; font: 10.5px/1.5 var(--mono); color: var(--faint); padding-bottom: 8px; letter-spacing: .04em; }
+table.data th {
+  text-align: left; font: 500 10px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted); padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line-strong); vertical-align: bottom;
+}
+table.data td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--body); }
+table.data td:last-child, table.data th:last-child { padding-right: 0; }
+table.data tr:hover td { background: color-mix(in srgb, var(--accent-soft) 44%, transparent); }
+table.data td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.data td.q { color: var(--ink); font-weight: 500; }
+.tbl-wrap { overflow-x: auto; margin: 4px 0 0; }
+
+/* ---------- chips ---------- */
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 11.5px/1.35 var(--mono); letter-spacing: -.01em;
+  padding: 3px 6px; border: 1px solid var(--line-strong); border-radius: 2px;
+  background: var(--card); color: var(--body); white-space: nowrap;
+}
+.chip.junk { color: var(--oxide); border-color: color-mix(in srgb, var(--oxide) 35%, var(--line)); background: var(--oxide-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chip.frag { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 32%, var(--line)); background: var(--amber-soft); }
+.chip.word { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 32%, var(--line)); background: var(--teal-soft); }
+.chip.phrase { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--accent-soft); font-weight: 600; }
+.chip.frame { color: var(--muted); border-style: dashed; background: transparent; text-decoration: line-through; }
+.chip.exp { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 34%, var(--line)); border-style: dotted; background: var(--violet-soft); }
+.chip.latin { color: var(--violet); border-color: color-mix(in srgb, var(--violet) 30%, var(--line)); background: var(--violet-soft); }
+.chip .x { opacity: .55; font-size: 9px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 8px; height: 8px; border-radius: 1px; display: inline-block; }
+.legend .l-old { background: var(--chart-old); }
+.legend .l-new { background: var(--chart-new); }
+.legend .l-mute { background: var(--line-strong); }
+
+/* ---------- lab ---------- */
+
+.lab { border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--shadow); border-radius: 4px; overflow: hidden; }
+.lab-controls { padding: 18px 20px 16px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent-soft) 45%, var(--card)); }
+.lab-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 9px; }
+.lab-label label { font: 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lab-label span { font: 10px/1 var(--mono); color: var(--faint); }
+.lab-input { display: flex; gap: 8px; }
+.lab-input input {
+  flex: 1; min-width: 0; appearance: none;
+  font: 15px/1.5 var(--sans); color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 3px;
+  padding: 10px 12px;
+}
+.lab-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.lab-input .go {
+  appearance: none; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  font: 12px/1 var(--mono); letter-spacing: .06em; padding: 0 16px; border-radius: 3px; cursor: pointer;
+}
+[data-theme="dark"] .lab-input .go { color: #0f151c; }
+.lab-input .go:hover { background: var(--ink); border-color: var(--ink); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.preset {
+  appearance: none; cursor: pointer;
+  font: 11px/1.35 var(--sans); color: var(--muted);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 9px; transition: color .15s, border-color .15s, background .15s;
+}
+.preset:hover { color: var(--ink); border-color: var(--line-strong); background: var(--card); }
+.preset.is-on { color: var(--ink); border-color: var(--accent); background: var(--accent-soft); }
+
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.lab-col { padding: 18px 20px 20px; min-width: 0; }
+.lab-col.old { border-right: 1px solid var(--line); background: color-mix(in srgb, var(--oxide-soft) 26%, var(--card)); }
+.lab-col.new { background: color-mix(in srgb, var(--accent-soft) 34%, var(--card)); }
+.lab-col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.lab-col-head h3 { font: 600 13px/1.3 var(--sans); display: flex; align-items: center; gap: 7px; }
+.lab-col-head h3 i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.lab-col.old h3 i { background: var(--chart-old); }
+.lab-col.new h3 i { background: var(--chart-new); }
+.lab-col-head .count { font: 10.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.lab-col .chips { min-height: 54px; align-content: flex-start; }
+.lab-col-foot { margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.6; color: var(--muted); min-height: 54px; }
+.lab-col-foot b { color: var(--ink); font-weight: 600; }
+.lab-col-foot .warn { color: var(--oxide); }
+.lab-col-foot .ok { color: var(--teal); }
+
+.lab-verdict {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 12px 20px; border-top: 1px solid var(--line);
+  background: var(--card); font: 11.5px/1.65 var(--mono); color: var(--muted);
+}
+.lab-verdict b { color: var(--ink); font-weight: 600; }
+.lab-verdict .bad { color: var(--oxide); }
+.lab-verdict .good { color: var(--teal); }
+
+.preset-note {
+  margin: 12px 0 0; padding: 12px 14px; border-left: 2px solid var(--oxide);
+  background: var(--oxide-soft); font-size: 12.5px; line-height: 1.7; color: var(--body);
+}
+.preset-note b { color: var(--oxide); }
+
+/* ---------- diagnosis cards ---------- */
+
+.dx-list { display: grid; gap: 14px; }
+.dx {
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+  padding: 20px 22px 18px;
+}
+.dx-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.dx-head h3 { flex: 1; min-width: 0; }
+.dx-id { font: 10px/1 var(--mono); color: var(--faint); letter-spacing: .08em; }
+.sev {
+  font: 600 9.5px/1 var(--mono); letter-spacing: .08em; padding: 4px 5px; border-radius: 2px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.sev.p0 { color: var(--oxide); background: var(--oxide-soft); }
+.sev.p1 { color: var(--amber); background: var(--amber-soft); }
+.sev.p2 { color: var(--muted); background: var(--paper-2); }
+.dx p { font-size: 13.5px; line-height: 1.72; margin-bottom: 10px; max-width: none; }
+.dx p:last-child { margin-bottom: 0; }
+.dx .impact {
+  display: flex; gap: 8px; font-size: 12px; line-height: 1.65; color: var(--muted);
+  border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 12px;
+}
+.dx .impact::before { content: "→"; color: var(--oxide); font-family: var(--mono); }
+.dx .evidence { margin: 12px 0; }
+.dx blockquote {
+  margin: 0; padding: 10px 14px; border-left: 2px solid var(--line-strong);
+  background: var(--paper-2); font: 11.5px/1.75 var(--mono); color: var(--muted);
+}
+.dx blockquote b { color: var(--ink); }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 12px 0; }
+.kv div { background: var(--card); padding: 10px 12px; }
+.kv dt { font: 9.5px/1.3 var(--mono); letter-spacing: .08em; color: var(--faint); text-transform: uppercase; margin-bottom: 4px; }
+.kv dd { margin: 0; font: 500 15px/1.3 var(--mono); color: var(--ink); }
+
+/* ---------- charts ---------- */
+
+.figure { margin: 18px 0 0; }
+.figure-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.figure-head h3 { font-size: 14px; }
+.figure-head span { font: 10px/1.4 var(--mono); color: var(--faint); }
+.figure figcaption { margin-top: 12px; font-size: 11.5px; line-height: 1.65; color: var(--muted); max-width: 76ch; }
+
+.bars { border-top: 1px solid var(--line-strong); padding-top: 10px; }
+.bar-axis { display: grid; grid-template-columns: minmax(122px, 1.15fr) minmax(0, 2.6fr) 66px; gap: 12px; font: 9.5px/1 var(--mono); color: var(--faint); padding-bottom: 6px; }
+.bar-axis .ticks { display: flex; justify-content: space-between; }
+.bar-row { display: grid; grid-template-columns: minmax(122px, 1.15fr) minmax(0, 2.6fr) 66px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.bar-row:last-child { border-bottom: 0; }
+.bar-q { font-size: 11.5px; line-height: 1.45; color: var(--body); }
+.bar-pair { display: grid; gap: 3px; }
+.bar-track { position: relative; height: 8px; background: var(--paper-2); border-radius: 1px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 1px; transition: width .7s cubic-bezier(.16, 1, .3, 1); }
+.bar-fill.old { background: var(--chart-old); }
+.bar-fill.new { background: var(--chart-new); }
+.bar-val { font: 10.5px/1.35 var(--mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.bar-val b { color: var(--ink); font-weight: 600; }
+.bar-val span { color: var(--faint); }
+
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+.meter-card { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; border-radius: 3px; }
+.meter-card h4 { margin-bottom: 10px; }
+.meter-card .big { font: 500 28px/1 var(--serif); color: var(--ink); letter-spacing: -.02em; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.meter-card .big small { font: 11px/1 var(--sans); color: var(--muted); margin-left: 5px; letter-spacing: 0; }
+.meter { display: flex; height: 12px; gap: 2px; border-radius: 1px; overflow: hidden; }
+.meter span { display: block; height: 100%; }
+.meter .s1 { background: var(--chart-new); }
+.meter .s2 { background: var(--chart-old); }
+.meter .s3 { background: var(--line-strong); }
+.meter .s4 { background: color-mix(in srgb, var(--chart-new) 55%, var(--card)); }
+.meter-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 9px; font: 10px/1.4 var(--mono); color: var(--muted); }
+.meter-legend i { width: 7px; height: 7px; display: inline-block; border-radius: 1px; margin-right: 4px; }
+.meter-note { margin-top: 9px; font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- advanced projects ---------- */
+
+.borrow { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+.borrow-row { display: grid; grid-template-columns: 190px minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.borrow-row .who { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+.borrow-row .who span { display: block; margin-top: 3px; font: 10px/1.4 var(--mono); color: var(--faint); font-weight: 400; }
+.borrow-row .what { font-size: 12.5px; line-height: 1.7; color: var(--body); }
+.borrow-row .take { font-size: 12px; line-height: 1.7; color: var(--body); }
+.borrow-row .take b { color: var(--teal); font-weight: 600; }
+.borrow-row .take em { font-style: normal; color: var(--oxide); }
+
+.takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+.takeaway { border-top: 2px solid var(--accent); padding-top: 12px; }
+.takeaway h4 { color: var(--accent); margin-bottom: 6px; }
+.takeaway p { font-size: 12.5px; line-height: 1.65; margin: 0; }
+
+/* ---------- pipeline ---------- */
+
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-strong); background: var(--card); }
+.flow-step { padding: 16px 14px 14px; border-right: 1px solid var(--line); position: relative; }
+.flow-step:last-child { border-right: 0; }
+.flow-step .no { font: 10px/1 var(--mono); color: var(--faint); letter-spacing: .08em; margin-bottom: 10px; display: block; }
+.flow-step h3 { font-size: 14px; margin-bottom: 6px; }
+.flow-step p { font-size: 11.5px; line-height: 1.6; color: var(--muted); margin: 0; }
+.flow-step .out { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font: 9.5px/1.5 var(--mono); color: var(--faint); }
+.flow-step.hot { background: color-mix(in srgb, var(--oxide-soft) 40%, var(--card)); }
+.flow-step.hot .no { color: var(--oxide); }
+
+.contracts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.contract { background: var(--card); border: 1px solid var(--line); padding: 14px 16px; border-radius: 3px; }
+.contract h4 { margin-bottom: 8px; }
+.contract pre { margin: 0; font: 10.5px/1.65 var(--mono); color: var(--body); white-space: pre-wrap; word-break: break-word; }
+.contract pre b { color: var(--accent); font-weight: 600; }
+
+.pipeline-side { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.side-box { background: var(--paper-2); border: 1px solid var(--line); padding: 14px 16px; border-radius: 3px; }
+.side-box h4 { margin-bottom: 8px; }
+.side-box ul { margin: 0; padding-left: 16px; }
+.side-box li { font-size: 12px; line-height: 1.7; margin-bottom: 4px; color: var(--body); }
+.side-box li b { color: var(--ink); font-weight: 600; }
+
+/* ---------- plan ---------- */
+
+.plan { border-left: 2px solid var(--line-strong); margin-left: 9px; }
+.plan-item { position: relative; padding: 0 0 26px 26px; }
+.plan-item:last-child { padding-bottom: 0; }
+.plan-item::before {
+  content: ""; position: absolute; left: -8px; top: 5px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--accent);
+}
+.plan-item:first-child::before { border-color: var(--oxide); background: var(--oxide-soft); }
+.plan-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 5px; }
+.plan-head h3 { font-size: 15px; }
+.plan-head .tag { font: 9.5px/1 var(--mono); letter-spacing: .06em; padding: 3px 5px; border-radius: 2px; background: var(--paper-2); color: var(--muted); }
+.plan-head .tag.hot { background: var(--oxide-soft); color: var(--oxide); }
+.plan-item p { font-size: 12.5px; line-height: 1.7; margin-bottom: 6px; }
+.plan-item .accept { font: 11px/1.65 var(--mono); color: var(--muted); }
+.plan-item .accept b { color: var(--teal); font-weight: 600; }
+
+/* ---------- decisions ---------- */
+
+.decisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.decision { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--oxide); padding: 16px 16px 14px; }
+.decision h3 { font-size: 14px; margin-bottom: 8px; }
+.decision p { font-size: 12px; line-height: 1.65; margin-bottom: 8px; }
+.decision .opts { font: 11px/1.7 var(--mono); color: var(--muted); }
+.decision .opts b { color: var(--ink); }
+.decision .rec { display: inline-block; margin-top: 8px; font: 9.5px/1 var(--mono); letter-spacing: .06em; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--line)); padding: 3px 5px; border-radius: 2px; }
+
+/* ---------- callouts ---------- */
+
+.callout {
+  border: 1px solid var(--line); border-left: 3px solid var(--oxide);
+  background: var(--oxide-soft); padding: 14px 18px; margin: 20px 0;
+  font-size: 13px; line-height: 1.72;
+}
+.callout b { color: var(--oxide); }
+.callout.neutral { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.neutral b { color: var(--accent); }
+.callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+.callout.teal b { color: var(--teal); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* ---------- appendix ---------- */
+
+details.appendix {
+  border-top: 1px solid var(--line-strong); padding: 16px 0 0;
+}
+details.appendix summary {
+  cursor: pointer; font: 600 12px/1.5 var(--mono); letter-spacing: .06em; color: var(--ink);
+  list-style: none; display: flex; align-items: center; gap: 8px;
+}
+details.appendix summary::-webkit-details-marker { display: none; }
+details.appendix summary::before { content: "+"; color: var(--oxide); font-family: var(--mono); width: 12px; }
+details.appendix[open] summary::before { content: "−"; }
+details.appendix .body { padding: 14px 0 0 20px; }
+details.appendix .body p { font-size: 12px; max-width: none; }
+
+pre.cmd {
+  background: var(--paper-2); border: 1px solid var(--line); padding: 12px 14px;
+  overflow-x: auto; font: 11px/1.7 var(--mono); color: var(--body); margin: 8px 0 16px;
+}
+
+.sources { list-style: none; margin: 0; padding: 0; counter-reset: src; }
+.sources li {
+  position: relative; padding: 8px 0 8px 30px; border-bottom: 1px dashed var(--line);
+  font-size: 12px; line-height: 1.6;
+}
+.sources li::before {
+  counter-increment: src; content: "[" counter(src) "]";
+  position: absolute; left: 0; top: 8px; font: 10px/1.6 var(--mono); color: var(--faint);
+}
+.sources li b { color: var(--ink); font-weight: 600; }
+
+/* ---------- footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line-strong); padding: 22px clamp(18px, 3vw, 32px) 40px;
+  max-width: var(--max); margin: 0 auto; display: flex; gap: 24px; justify-content: space-between;
+  font: 10.5px/1.7 var(--mono); color: var(--faint);
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; align-items: start; }
+  .specimen { max-width: 560px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .borrow-row { grid-template-columns: 160px minmax(0, 1fr); }
+  .borrow-row .take { grid-column: 2; }
+  .decisions { grid-template-columns: 1fr; }
+  .takeaways { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .flow-step { border-bottom: 1px solid var(--line); }
+  .flow-step:nth-child(2n) { border-right: 0; }
+}
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; padding-top: 28px; }
+  .rail { display: none; }
+  .section-head { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; }
+  .section-no { font-size: 24px; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 14px; }
+  .top-meta { display: none; }
+  .hero h1 { font-size: clamp(34px, 9vw, 46px); }
+  .stats { grid-template-columns: 1fr; }
+  .stat { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; }
+  .stat:last-child { border-bottom: 0; }
+  .trace-row { grid-template-columns: 1fr; gap: 4px; }
+  .trace-row .n { text-align: left; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-col.old { border-right: 0; border-bottom: 1px solid var(--line); }
+  .meters { grid-template-columns: 1fr; }
+  .contracts { grid-template-columns: 1fr; }
+  .pipeline-side { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow-step { border-right: 0; }
+  .borrow-row { grid-template-columns: 1fr; gap: 6px; }
+  .borrow-row .take { grid-column: auto; }
+  .bar-axis, .bar-row { grid-template-columns: 96px minmax(0, 1fr) 54px; gap: 8px; }
+  .bar-q { font-size: 10.5px; }
+  footer { flex-direction: column; gap: 8px; }
+}
+
+@media print {
+  .topbar, .rail, .progress, .presets, .lab-input .go, .icon-btn { display: none !important; }
+  body { background: #fff; color: #000; font-size: 10pt; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .section { break-inside: avoid; margin-bottom: 28px; }
+  .lab, .dx, .flow, .meter-card { box-shadow: none; }
+  a { color: #000; text-decoration: none; }
+}
+
+/* chart value ink: old stays orange, new stays blue */
+.bar-val b.o { color: var(--chart-old); font-weight: 600; }
+.bar-val b.n { color: var(--chart-new); font-weight: 600; }
+.bar-val b { font-weight: 600; }
+
+.chip-sep {
+  font: 9.5px/1.5 var(--mono); color: var(--faint); letter-spacing: .08em;
+  padding: 0 4px; align-self: center;
+}
+.hero-grid { align-items: center; }
+h1 { font-size: clamp(38px, 4.7vw, 56px); }
+h1 .line { display: block; white-space: nowrap; }
+
+/* mobile chrome: keep the topbar on one line */
+@media (max-width: 720px) {
+  .topbar { height: 50px; gap: 6px; padding: 0 12px; }
+  .brand b { font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
+  .brand span { display: none; }
+  .icon-btn { white-space: nowrap; padding: 6px 8px; font-size: 10px; }
+  .lab-label { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lab-label span { font-size: 9.5px; line-height: 1.55; }
+  .lab-input .go { padding: 0 12px; }
+  .section-head { grid-template-columns: 38px minmax(0, 1fr); }
+  .section-no { font-size: 20px; }
+}
+
+/* kv strips: let the last item grow instead of leaving a hole */
+.kv { display: flex; flex-wrap: wrap; }
+.kv div { flex: 1 1 120px; }
+
+.scroll-hint { display: none; font: 10px/1.5 var(--mono); color: var(--faint); letter-spacing: .04em; margin: 6px 0 0; }
+@media (max-width: 720px) {
+  .tbl-wrap table.data { min-width: 720px; }
+  .scroll-hint { display: block; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand"><b>DOX / RETRIEVAL</b><span>检索链路审计</span></div>
+  <div class="spacer"></div>
+  <div class="top-meta">2026-11-27 · 内部草案 v0.1</div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题">◐ 暗色</button>
+  <button class="icon-btn" type="button" onclick="window.print()">打印 / PDF</button>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="目录">
+    <p class="rail-label">CONTENTS</p>
+    <nav>
+      <a href="#s1"><b>01</b><span>一次请求，七层词法</span></a>
+      <a href="#s2"><b>02</b><span>解剖台：两种词法</span></a>
+      <a href="#s3"><b>03</b><span>七个病灶</span></a>
+      <a href="#s4"><b>04</b><span>先进项目怎么解</span></a>
+      <a href="#s5"><b>05</b><span>小而美的五段式</span></a>
+      <a href="#s6"><b>06</b><span>真实问法对照</span></a>
+      <a href="#s7"><b>07</b><span>实施计划</span></a>
+      <a href="#s8"><b>08</b><span>需要你定的三件事</span></a>
+      <a href="#s9"><b>A</b><span>证据与复跑</span></a>
+    </nav>
+    <div class="rail-meta">
+      <strong>实测底数</strong>
+      11 个资料库<br>
+      1,122 篇报告<br>
+      14,540 个 chunk<br>
+      14 组真实问法
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="s0">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">检索链路审计 · 11 个真实资料库</div>
+          <h1><span class="line">检索不差在排序，</span><span class="line">差在<em>「词」</em>。</span></h1>
+          <p class="lead">我们把一次提问从入口追到入模：2-gram 切词、标题最长匹配、DF 净化、BM25、覆盖率、整篇截断。在 1,122 篇报告、14,540 个 chunk 上复跑 14 组问法后，问题不在最后的排序公式，而在最前面的那 14 个“检索词”。</p>
+          <p class="hero-note">只陈述可复跑的事实。原型部分只替换词项层，不等于端到端提升；证据与脚本路径见附录。</p>
+        </div>
+
+        <aside class="specimen" aria-label="样本：多模态问法的检索词">
+          <div class="specimen-head"><span>SPECIMEN 001</span><span>医疗库 · 517 篇</span></div>
+          <p class="specimen-q">哪些项目在做多模态大模型的临床应用</p>
+
+          <div class="specimen-row">
+            <span class="k">2-gram</span>
+            <div class="chips">
+              <span class="chip junk">些项</span><span class="chip junk">目在</span><span class="chip junk">在做</span><span class="chip junk">做多</span><span class="chip frag">多模</span><span class="chip frag">模态</span><span class="chip frag">态大</span><span class="chip frag">大模</span><span class="chip frag">模型</span><span class="chip junk">型的</span><span class="chip junk">的临</span><span class="chip frag">临床</span><span class="chip frag">床应</span><span class="chip frag">应用</span>
+            </div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">主题词</span>
+            <div class="chips"><span class="chip word">多模态</span><span class="chip word">模型</span><span class="chip word">临床应用</span></div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">DF 净化</span>
+            <div class="chips"><span class="chip phrase">临床应用</span><span class="small">其余被判为泛词或不在标题中</span></div>
+          </div>
+
+          <div class="specimen-row">
+            <span class="k">判定</span>
+            <div class="v"><span class="verdict-line"><b>cover = 1.0</b> · 命中 8 篇 · 候选 516</span></div>
+          </div>
+
+          <p class="small" style="margin:12px 0 0">核心词「多模态大模型」从未成为一个检索单元。</p>
+        </aside>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="n">50<small>%</small></span>
+          <p>检索词跨词边界<span>54 / 108 个词项</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">99.8<small>%</small></span>
+          <p>候选池 = 全库<span>516 / 517 篇</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">35<small>%</small></span>
+          <p>命中片段没进上下文<span>44 / 124 个 chunk</span></p>
+        </div>
+        <div class="stat">
+          <span class="n">0.82<small>s</small></span>
+          <p>每问重复分词与建索引<span>426ms + 397ms</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 ================= -->
+    <section class="section" id="s1">
+      <div class="section-head">
+        <div class="section-no">01</div>
+        <div>
+          <h2>一次请求，七层词法</h2>
+          <p class="dek">现行链路是确定性的：没有模型参与检索。它快、可复现，但每一步都在放大同一个错误——中文被当成字符流，而不是词。</p>
+        </div>
+      </div>
+
+      <div class="trace">
+        <div class="trace-row">
+          <div class="t">入口</div>
+          <div class="v"><b>POST /api/chat</b> → <span class="mono">graph.retrieve</span>，只取最后一条用户消息；上一轮主题不参与。</div>
+          <div class="n">graph.py:261</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">年份过滤</div>
+          <div class="v">只认 <span class="mono">2020—2023</span> 这种区间写法；按项目起止年相交过滤，空窗则退回全量。</div>
+          <div class="n">retrieval.py:313</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">切词</div>
+          <div class="v">14 个 CJK bigram。<b>「多模态大模型」→ 多模 / 模态 / 态大 / 大模 / 模型</b>；「的临床应用」→ 的临 / 临床 / 床应 / 应用。</div>
+          <div class="n">knowledge.py:32</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">报告级召回</div>
+          <div class="v">BM25Plus 打分：标题 + 全部 heading + 项目号 + 年份，取 top-40。</div>
+          <div class="n">retrieval.py:338</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">正文兜底</div>
+          <div class="v">未被召回的报告，只要<b>任一 chunk 与任一 bigram 有交集</b>就全部拉进来：40 → <b>516</b>。</div>
+          <div class="n">retrieval.py:351</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">chunk 精排</div>
+          <div class="v">池内 5,199 个 chunk 现分词、现建 BM25Plus，多查询加权 RRF（k=60，权重 1.0 / 0.8）。</div>
+          <div class="n">retrieval.py:370</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">主题词</div>
+          <div class="v">只在<b>候选库标题串</b>里做最长匹配，得到 多模态 / 模型 / 临床应用；再剥离结尾助词（不含“到 / 了 / 着”）。</div>
+          <div class="n">retrieval.py:257</div>
+        </div>
+        <div class="trace-row is-key">
+          <div class="t">DF 净化</div>
+          <div class="v">文档级 DF ≥ 0.35 判为泛词。多模态、模型被净化，只剩 <b>临床应用</b>。</div>
+          <div class="n">retrieval.py:409</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">选报告</div>
+          <div class="v">逐文档 cover 用“剩下的实词”算；本例 cover = 1.0，task3 取 8 篇，同项目去重。</div>
+          <div class="n">retrieval.py:433</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">装配</div>
+          <div class="v">每篇读整篇 markdown，<b>从第一行开始</b>按行截到 12k tokens；命中 chunk 在 54k 时也不会被带进来。</div>
+          <div class="n">retrieval.py:573</div>
+        </div>
+        <div class="trace-row">
+          <div class="t">核验 / 补查</div>
+          <div class="v">用<b>入模文本</b>算覆盖；缺词则把同一批 specific 词当 <span class="mono">extra_queries</span> 再查一次。</div>
+          <div class="n">graph.py:289</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><b>决定“召回什么”的是第 3、5、7 步；它们共用同一个假设：2-gram 就是词。</b> 后面的 BM25、RRF、覆盖率都只是在这个假设上做算术。假设错了，算得越精致，噪声越稳定。</p>
+      </div>
+
+      <p class="small">补一句边界：现行实现并非“完全没效果”。在 517 篇的库里，它经常能碰到相关文档；问题是碰对的方式不可解释、不可控，核心短语丢失时也无法察觉。这正是“太烂了”的来源：不是零分，是<strong>不可信</strong>。</p>
+
+      <p class="small">同一套词法还出现在另外三个入口：报告生成 <span class="mono">task4</span>（query = domain，focus 作 0.8 权重的第二查询）、情报分析 <span class="mono">task2</span>（外部材料正文拼成 query）、资料库文件搜索（title + chunks 的 BM25）。它们不共享 <span class="mono">select_reports</span> 的全部逻辑，但共享 <span class="mono">tokens()</span> 和同一个假设。改词项层时四处一起受益，也必须一起回归。</p>
+
+      <p class="small">任务模版、任务背景、专家席位也都没有进入检索：报告生成只把 <span class="mono">domain</span> 当 query、<span class="mono">focus</span> 当 0.8 权重的第二查询；对话只取最后一条消息。所谓“按任务检索”，目前只有 <span class="mono">focus</span> 这一条细线。</p>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="section" id="s2">
+      <div class="section-head">
+        <div class="section-no">02</div>
+        <div>
+          <h2>解剖台：同一个问题，两种词法</h2>
+          <p class="dek">左边是现行 <span class="mono">_query_terms</span>（2-gram + 停用词），右边是建议的词项层（领域词典最大匹配 + 疑问壳剥离）。输入任何问题，或点一个真实问法。</p>
+        </div>
+      </div>
+
+      <div class="lab">
+        <div class="lab-controls">
+          <div class="lab-label">
+            <label for="q">输入一个问题</label>
+            <span>演示分析器 · 词典来自医疗 / 机器人库的标题、章节与摘要</span>
+          </div>
+          <div class="lab-input">
+            <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="例如：哪些项目在做多模态大模型的临床应用" aria-label="输入检索问题">
+            <button class="go" id="go" type="button">分析</button>
+          </div>
+          <div class="presets" id="presets"><button class="preset" type="button" data-q="哪些项目在做多模态大模型的临床应用">多模态大模型</button>
+<button class="preset" type="button" data-q="研究报告里提到的数据集有哪些">数据集</button>
+<button class="preset" type="button" data-q="这批项目采用了哪些关键方法？">关键方法</button>
+<button class="preset" type="button" data-q="大模型辅助医生看片子有哪些项目">看片子</button>
+<button class="preset" type="button" data-q="那它的数据集是怎么构建的">指代追问</button>
+<button class="preset" type="button" data-q="LLM 在医学影像诊断中的进展">LLM / 缩写</button>
+<button class="preset" type="button" data-q="手术机器人和康复机器人分别有哪些代表性项目">手术 / 康复机器人</button>
+<button class="preset" type="button" data-q="具身智能有哪些进展">具身智能</button></div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-col old">
+            <div class="lab-col-head">
+              <h3><i></i>现行 · 2-gram</h3>
+              <span class="count" id="oldCount">0 词项</span>
+            </div>
+            <div class="chips" id="oldChips" aria-live="polite"></div>
+            <div class="lab-col-foot" id="oldFoot"></div>
+          </div>
+
+          <div class="lab-col new">
+            <div class="lab-col-head">
+              <h3><i></i>建议 · 领域词项</h3>
+              <span class="count" id="newCount">0 单元</span>
+            </div>
+            <div class="chips" id="newChips" aria-live="polite"></div>
+            <div class="lab-col-foot" id="newFoot"></div>
+          </div>
+        </div>
+
+        <div class="lab-verdict" id="verdict"><b>等待输入。</b></div>
+      </div>
+
+      <p class="preset-note" id="presetNote" hidden></p>
+
+      <div class="legend" aria-label="图例">
+        <span><i style="background:var(--oxide)"></i>跨词边界</span>
+        <span><i style="background:var(--amber)"></i>词内片段 / 未收录</span>
+        <span><i style="background:var(--teal)"></i>完整词</span>
+        <span><i style="background:var(--accent)"></i>短语（内容单元）</span>
+        <span><i style="background:var(--violet)"></i>别名扩展</span>
+        <span><i style="background:var(--line-strong)"></i>疑问壳 / 泛词（剥离）</span>
+      </div>
+
+      <div class="callout neutral" style="margin-top:26px">
+        <p><b>为什么现行词项会烂到这一步？</b>不是缺一个更大的停用词表，而是缺“词”这个单位。下面五个机制，任意一个单独看都像小补丁，叠在一起就系统性地把核心短语挤掉了。</p>
+      </div>
+
+      <div class="dx-list" style="margin-top:16px">
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>2-gram 无词典、无边界</h3><span class="dx-id">M-01</span></div>
+          <p><span class="mono">tokens()</span> 把连续汉字按两个字一刀切。它保证召回，但也保证一半的词项跨在词边界上：<span class="mono">目在 / 在做 / 型的 / 的临</span>。这些碎片与 <span class="mono">应用</span>、<span class="mono">数据</span> 这类高频词一起进 BM25，分数自然由它们主导。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>停用词表是补丁，不是边界</h3><span class="dx-id">M-02</span></div>
+          <p><span class="mono">_QUERY_STOP</span> 收录 49 个词，靠人工枚举挡“什么 / 哪些 / 研究 / 项目”。它挡不住 <span class="mono">些项 / 目在 / 批项 / 用了</span>，因为这些根本不是词；也无法处理“研究报告里提到的”这种整段疑问壳。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>标题最长匹配 ≠ 分词</h3><span class="dx-id">M-03</span></div>
+          <p><span class="mono">_query_topics</span> 拿问句去候选库的<b>标题串</b>里找最长子串。它不知道词边界，于是“数据集”会匹配到标题「…表型组的<b>的数据集</b>成…」里的 <span class="mono">的数据集</span>；反过来，标题里没有的主题（如具身智能）会直接消失，连 DF=0 的诚实判断都拿不到。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>DF 净化会净化掉核心词</h3><span class="dx-id">M-04</span></div>
+          <p>“多模态”在医疗库里 DF 不低，被判泛词；“模型”同理。真正该保留的短语从未作为整体参与 DF，于是被净化的是<b>主题的一部分</b>，留下的是“临床应用”这种更泛的尾巴。阈值 0.35 不是错，错在它净化的是碎片。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">词法</span><h3>specific 退化，cover 却是 1.0</h3><span class="dx-id">M-05</span></div>
+          <p>覆盖率的分子分母都来自 <span class="mono">specific</span>。当它只剩一个词时，命中这个词就是 100%；一个都不剩时 <span class="mono">broad=True</span>，直接跳过绝对阈值和相对阈值，仍返回 8 篇。系统没有“我不知道”这个状态，只有“覆盖了”和“再查一次”。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="section" id="s3">
+      <div class="section-head">
+        <div class="section-no">03</div>
+        <div>
+          <h2>七个病灶</h2>
+          <p class="dek">按影响排序，不按代码位置。P0 是“现在就会答错”，P1 是“检索对了也答不对”，P2 是“让下一次改进无法验收”。</p>
+        </div>
+      </div>
+
+      <div class="dx-list">
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>词项：一半的检索词不是词</h3><span class="dx-id">R-01</span></div>
+          <p>用领域词典对 10 个真实问法做分词，再把现行 <span class="mono">_query_terms</span> 的 bigram 映射回去：<b>108 个词项里 54 个跨词边界</b>。问法越长、越口语，比例越高；“研究报告里提到的数据集有哪些”10 个词项全部不是完整词（8 个跨词边界、2 个词内片段）。</p>
+          <p>界面顶栏的「检索词」就来自 <span class="mono">result.specific</span>（<span class="mono">MessageView.tsx:90</span>），所以用户看到的正是这些碎片——「的数据集」「诊断中」不是内部指标，是产品表面。</p>
+          <div class="evidence">
+            <blockquote>tokens("研究报告里提到的数据集有哪些")<br>→ 究报 / 告里 / 里提 / 提到 / 到的 / <b>的数</b> / 数据 / 据集 / 集有 / 有哪<br>topics → <b>「的数据集」</b></blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>跨边界</dt><dd>54 / 108</dd></div>
+            <div><dt>多模态问法</dt><dd>14 → 1 单元</dd></div>
+            <div><dt>核心短语</dt><dd>丢失</dd></div>
+          </div>
+          <p class="impact">排序被“应用 / 数据 / 模型”这类碎片主导；用户问的对象越具体，越容易被泛词带偏。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>召回：任一碎片就能把全库拉进来</h3><span class="dx-id">R-02</span></div>
+          <p>正文兜底的条件是“任一 chunk 与任一 bigram 有交集”，不设上限。因为 <span class="mono">应用</span>、<span class="mono">数据</span>、<span class="mono">模型</span> 在每个库都常见，典型问法的候选池直接等于全库：<b>516 / 517</b>。随后 5,199 个 chunk 全量重排。</p>
+          <div class="evidence">
+            <blockquote>未召回报告：<b>any(query_terms ∩ chunk_tokens)</b> → append<br>query_terms = 14 个 bigram，其中 6 个是跨边界碎片</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>候选 / 全库</dt><dd>99.8%</dd></div>
+            <div><dt>重排 chunk</dt><dd>5,199</dd></div>
+            <div><dt>BM25Plus</dt><dd>delta &gt; 0</dd></div>
+          </div>
+          <p class="impact">候选池≈全库时，“召回”不再是筛选，只是把排序问题推给下一层；延迟和噪声一起放大。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p0">P0</span><h3>置信：一个泛词就能 cover = 1.0</h3><span class="dx-id">R-03</span></div>
+          <p>“这批项目采用了哪些关键方法？”的 <span class="mono">specific</span> 只剩「关键方法」一个词，8 篇报告 cover 全 1.0；“大模型辅助医生看片子”则一个实词都不剩，走 <span class="mono">broad</span> 分支，跳过所有阈值，仍然返回 8 篇。“具身智能”同理：库标题里没有这个词，<span class="mono">specific=[]</span>，401 个候选全收。</p>
+          <div class="evidence">
+            <blockquote>关键方法 → specific = ['关键方法'] → cover = 1.0 × 8<br>大模型辅助医生看片子 → specific = [] → broad=True → floor=0<br>具身智能 → specific = [] → broad=True → 8 hits</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>1 词 cover</dt><dd>1.00</dd></div>
+            <div><dt>0 词返回</dt><dd>8 篇</dd></div>
+            <div><dt>具身智能候选</dt><dd>401</dd></div>
+          </div>
+          <p class="impact">UI 上显示“已覆盖”，实际只覆盖了一个泛词；缺主题也不阻止作答，用户拿到的是“看起来有依据”的泛化回答。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p1">P1</span><h3>装配：检索到了，但没进上下文</h3><span class="dx-id">R-04</span></div>
+          <p><span class="mono">assemble_reports</span> 读整篇 markdown，<b>从第一行开始</b>按行截到 12k tokens。命中 chunk 如果在文档后半段，就不会出现在模型眼前。实测 124 个命中 chunk 中 <b>44 个（35%）不在入模文本里</b>；江泓那份 80,905 tokens 的报告，命中在 54,729 tokens 处，永远进不了 12k 窗口。</p>
+          <div class="evidence">
+            <blockquote>江泓 2022_2025_82171254 · 80,905 tokens · 命中 54,729<br>具身智能 2021_2024_U2013202 · 64,891 tokens · 命中 28,099–29,857<br>124 个命中 chunk → 80 入模 / 44 未入模</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>未入模</dt><dd>35%</dd></div>
+            <div><dt>单篇预算</dt><dd>12k</dd></div>
+            <div><dt>截断方式</dt><dd>从头按行</dd></div>
+          </div>
+          <p class="impact">模型读不到证据，只能凭前 12k 的页眉、摘要和背景作答；<span class="mono">validate</span> 再判“缺词”，触发同词重查，循环一次仍缺。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p1">P1</span><h3>多轮：追问只带最后一句</h3><span class="dx-id">R-05</span></div>
+          <p><span class="mono">retrieve</span> 的 query 是 <span class="mono">messages[-1]["content"]</span>，不读上一轮主题。“那它的数据集是怎么构建的”会独立检索，主题词仍是「的数据集」，504 个候选，排序由“数据 / 构建”决定；补查的 <span class="mono">extra_queries</span> 又是同一批 specific 词再切一遍，等于同词重跑。</p>
+          <div class="evidence">
+            <blockquote>query = state["messages"][-1]["content"]<br>extra_queries = state.get("missing")  # 与首轮 specific 同一批词</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>追问候选</dt><dd>504</dd></div>
+            <div><dt>补查新词</dt><dd>0</dd></div>
+            <div><dt>主题继承</dt><dd>无</dd></div>
+          </div>
+          <p class="impact">多轮对话退化成“每轮重新猜主题”；用户越追问，越容易漂移到别的项目。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p2">P2</span><h3>索引与分块：每问重算，chunk 从半句开始</h3><span class="dx-id">R-06</span></div>
+          <p>每次检索都把 5,199 个 chunk 重新分词（426ms）并重建 BM25Plus（397ms），占 1.1s 中位延迟的约四分之三；没有持久化倒排或统计。分块按 900 字符窗口、120 重叠硬切，不按句边界：医疗库 <b>787 / 5,199（15%）</b> 的 chunk 以标点或半句开头，65 个 chunk 正文完全重复，12 个 chunk 是纯页眉数字。</p>
+          <div class="evidence">
+            <blockquote>tokenize 5,199 chunks: 426ms<br>BM25Plus rebuild: 397ms<br>median retrieve: 1,121ms<br>bad-start 787 · duplicate 65 · page-number 12</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>重复计算</dt><dd>0.82s</dd></div>
+            <div><dt>半句 chunk</dt><dd>15%</dd></div>
+            <div><dt>重复 chunk</dt><dd>65</dd></div>
+          </div>
+          <p class="impact">单机一问 1.1s，多库 6 库线性叠加；半句 chunk 让 BM25 命中却无法引用，页眉数字还会抢占标题层分数。</p>
+        </article>
+
+        <article class="dx">
+          <div class="dx-head"><span class="sev p2">P2</span><h3>评测：没有基线，就没有“更专业”</h3><span class="dx-id">R-07</span></div>
+          <p><span class="mono">src/evaluate.py</span> 仍指向 <span class="mono">tests/data/fund_retrieval.jsonl</span>，该目录已不存在；PROJECT 里记录的 recall / MRR = 1.00 来自 15 条样本，且明确标注“样本饱和，待扩样”。今天等于没有检索评测。</p>
+          <div class="evidence">
+            <blockquote>src/evaluate.py → tests/data/fund_retrieval.jsonl（不存在）<br>PROJECT：15 条 · recall/MRR = 1.00 · 样本饱和</blockquote>
+          </div>
+          <div class="kv">
+            <div><dt>可用样本</dt><dd>0</dd></div>
+            <div><dt>历史样本</dt><dd>15</dd></div>
+            <div><dt>基线</dt><dd>无</dd></div>
+          </div>
+          <p class="impact">任何阈值、词典、dense 或 LLM 改写的收益都无法验收；“感觉好多了”不是证据，也无法防止下一次回退。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="section" id="s4">
+      <div class="section-head">
+        <div class="section-no">04</div>
+        <div>
+          <h2>先进项目怎么解</h2>
+          <p class="dek">不搬框架，搬它们的“分层”和“验收方式”。下面七条，前四条直接对应我们的病灶。</p>
+        </div>
+      </div>
+
+      <div class="borrow">
+        <div class="borrow-row">
+          <div class="who">Anthropic<span>Contextual Retrieval · 2024</span></div>
+          <div class="what">给每个 chunk 前置一段“它在全文里的位置”，同时建 contextual BM25 与 embedding，再用 rerank。官方报告 top-20 检索失败率：contextual embeddings 降 35%，叠加 contextual BM25 降 49%，再加 rerank 降 67%。并反复强调“always run evals”。</div>
+          <div class="take"><b>借：</b>chunk 前缀 + 混合召回 + 先评测再谈模型。<em>不借：</em>每个 chunk 调一次模型生成前缀——我们的标题、章节、年份、项目号已经够用。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">RAGFlow<span>deep document understanding</span></div>
+          <div class="what">把解析与分块当作检索质量的上游：模板化分块、深度文档理解；检索侧把关键词权重、向量权重、相似度阈值、rerank 候选数都做成可调参数，并明确“质量进、质量出”。</div>
+          <div class="take"><b>借：</b>分块是产品面；权重/阈值要显式、可解释。<em>不借：</em>为此引入 ES / Infinity / 向量库与整套部署。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">LlamaIndex<span>sentence window / auto-merging</span></div>
+          <div class="what">索引小单元（句子），返回时替换为周围窗口；或检索叶子节点后按阈值自动合并到父节点。核心是“索引粒度”和“送给模型的粒度”解耦。</div>
+          <div class="take"><b>借：</b>small-to-big——命中 chunk + 同章节邻居一起入模，保证证据在场。<em>不借：</em>多层节点树与额外 docstore；现有 chunk 表加一个 ordinal 就够。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">Elasticsearch<span>analyzer chain · BM25F</span></div>
+          <div class="what">索引与查询共用一条分析链：tokenizer → lowercase → stop → synonym；同义词可在查询时展开；字段可分别加权，短语/邻近查询单独计分。</div>
+          <div class="take"><b>借：</b>把“词典、停用、别名、字段权重”做成一条可测试的链，而不是散落的 if。<em>不借：</em>ES 本身；我们只需要一条 Python 分析链。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">中文 IR 研究<span>TALIP 2002 · ACL 2002</span></div>
+          <div class="what">bigram 索引在中文检索里是稳健基线；词 + unigram 的组合通常更好；分词准确率与检索效果并非单调——过度切分反而破坏复合词与搭配。</div>
+          <div class="take"><b>借：</b>保留 bigram 兜底，叠加领域短语，不追求“完美分词”。<em>不借：</em>“换一个更强的分词器就能解决”的幻想。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">RAG 最佳实践<span>EMNLP 2024</span></div>
+          <div class="what">在 TREC DL 与多任务上系统比较：混合检索（BM25 + dense）稳健；rerank 必要；query rewriting / decomposition 的收益并不稳定；把更相关的证据放在上下文的“反向”位置最好。</div>
+          <div class="take"><b>借：</b>先混合召回与 rerank 的“笨办法”，把 LLM 改写降级为可选项。<em>不借：</em>默认让模型自由改写查询——没有评测就是在漂移。</div>
+        </div>
+
+        <div class="borrow-row">
+          <div class="who">Lost in the Middle<span>TACL 2024</span></div>
+          <div class="what">长上下文里，相关信息在开头或结尾时效果最好，在中间显著下降，呈 U 形；扩大窗口并不自动等于会用。</div>
+          <div class="take"><b>借：</b>上下文要短、要准，最强证据放前面；命中片段必须真的在里面。<em>不借：</em>“窗口够大就全塞进去”。</div>
+        </div>
+      </div>
+
+      <div class="takeaways">
+        <div class="takeaway">
+          <h4>借词法层</h4>
+          <p>分析链 = 领域词典 + 疑问壳 + 别名 + 字段权重 + 短语邻近。不是换引擎，是给 BM25 一个像样的 analyzer。</p>
+        </div>
+        <div class="takeaway">
+          <h4>借上下文层</h4>
+          <p>索引小、返回大；命中 chunk 与同章节邻居一起入模；装配顺序按证据强度，而不是文档顺序。</p>
+        </div>
+        <div class="takeaway">
+          <h4>借评估层</h4>
+          <p>先有 60–100 条真实问法的基线，再谈 dense、rerank、LLM 改写。没有基线的“优化”一律不做。</p>
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <p><b>明确不借：</b>GraphRAG / LightRAG 的实体图（需要 LLM 抽取，500 篇规模不划算）；自由 agent 的 decide→search→read 循环（不可复现、打破 12 次模型调用与 180s 预算）；dense-first（本地向量模型尚未接入、没有评测）；默认开启的 LLM 查询改写（漂移与延迟）。</p>
+      </div>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section class="section" id="s5">
+      <div class="section-head">
+        <div class="section-no">05</div>
+        <div>
+          <h2>小而美的五段式</h2>
+          <p class="dek">一条离线索引线 + 五段在线链路。没有新引擎、没有新服务；新增两个模块、两张表、一个评测集。</p>
+        </div>
+      </div>
+
+      <div class="flow" aria-label="五段式检索流程">
+        <div class="flow-step">
+          <span class="no">STAGE 01</span>
+          <h3>归一</h3>
+          <p>全半角、大小写、年份区间、项目号、负责人、scope；用上一轮主题补全指代。</p>
+          <span class="out">→ filters + 完整问句</span>
+        </div>
+        <div class="flow-step hot">
+          <span class="no">STAGE 02</span>
+          <h3>词项</h3>
+          <p>领域词典最大匹配 + jieba 兜底 + 疑问壳/功能词剥离 + 别名扩展。</p>
+          <span class="out">→ QueryPlan</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 03</span>
+          <h3>召回</h3>
+          <p>BM25F：标题 3× / 章节 2× / 正文 1×；短语整体加权 + 邻近加分；内容单元门控候选池。</p>
+          <span class="out">→ top-N chunks</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 04</span>
+          <h3>装配</h3>
+          <p>命中 chunk + 同章节前后邻居；按覆盖增益分配预算；最强证据放最前。</p>
+          <span class="out">→ Context（命中必入模）</span>
+        </div>
+        <div class="flow-step">
+          <span class="no">STAGE 05</span>
+          <h3>核验</h3>
+          <p>逐单元诊断 hit / body_only / df0 / budget_cut；只对 df0 / body_only 做一次别名补查。</p>
+          <span class="out">→ Diagnosis + 答案/缺口</span>
+        </div>
+      </div>
+
+      <div class="pipeline-side">
+        <div class="side-box">
+          <h4>离线索引线 · 三件事</h4>
+          <ul>
+            <li><b>chunk v2</b>：按句边界切窗，heading 做前缀，页眉/页脚剥离，相邻重复去重；保留 ordinal 以便取邻居。</li>
+            <li><b>领域词典</b>：从标题 + 章节 + 摘要挖 closed n-gram（频次 + 边界过滤），叠加人工别名表；jieba 作为通用兜底。</li>
+            <li><b>统计持久化</b>：df、字段长度、chunk 长度在建库时算一次，查询只读；单写入方 + 修订号，遵守现有派生数据约定。</li>
+          </ul>
+        </div>
+        <div class="side-box">
+          <h4>预算与硬约束</h4>
+          <ul>
+            <li><b>查询 P50 &lt; 150ms</b>（词典常驻、统计持久化；当前 1.1s）。</li>
+            <li><b>词典构建 &lt; 20s / 库</b>，离线执行，不占请求路径。</li>
+            <li><b>命中入模 100%</b>：装配后断言每个引用 chunk 都在 prompt 里。</li>
+            <li><b>补查 ≤ 1 次</b>，且必须带来新词；同词重跑不算补查。</li>
+            <li><b>默认 0 次模型调用</b>；LLM 计划器只作为可选开关，超时降级。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contracts">
+        <div class="contract">
+          <h4>查询契约</h4>
+          <pre>QueryPlan = {
+  raw,
+  filters: { year?, project?, pi?, scope? },
+  units: [{ text, type: <b>phrase|word|latin</b>,
+            weight, aliases[] }],
+  frames: [str],
+  trace: { segmented, dropped }
+}</pre>
+        </div>
+        <div class="contract">
+          <h4>诊断契约</h4>
+          <pre>Diagnosis = {
+  unit,
+  held_by: [doc_id],
+  reason: <b>hit | body_only | df0
+           | generic | budget_cut</b>
+}
+
+retry only if reason ∈ {df0, body_only}
+and new_terms ⊄ previous_terms</pre>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><b>为什么这是“小而美”：</b>不新增服务、不换存储、不引入向量库；把“词”做对、把“命中”送进上下文、把“缺什么”说清楚。真正的复杂度集中在两个可测试的纯函数：<span class="mono">analyze(query) → QueryPlan</span> 和 <span class="mono">assemble(plan, hits) → Context</span>。</p>
+      </div>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section class="section" id="s6">
+      <div class="section-head">
+        <div class="section-no">06</div>
+        <div>
+          <h2>真实问法对照</h2>
+          <p class="dek">同一批问题，左边是现行 <span class="mono">Knowledge.retrieve</span> 的真实输出，右边是只替换词项层的原型。看两件事：核心短语有没有留下来，候选池有没有从“全库”回到“主题”。</p>
+        </div>
+      </div>
+
+      <figure class="figure" id="bars">
+        <div class="figure-head">
+          <h3>候选池：现行 vs 原型（文档数，上限 520）</h3>
+          <span>医疗库 517 篇 · 机器人库 510 篇</span>
+        </div>
+        <div class="bars" role="img" aria-label="十个问题的候选文档数对比：现行普遍接近全库，原型显著收窄">
+          <div class="bar-axis"><span></span><span class="ticks"><span>0</span><span>130</span><span>260</span><span>390</span><span>520</span></span><span></span></div>
+          <div class="bar-row">
+  <div class="bar-q">多模态大模型</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：516 篇"><div class="bar-fill old" data-w="99.23" style="width:0"></div></div>
+    <div class="bar-track" title="原型：134 篇"><div class="bar-fill new" data-w="25.77" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">516</b><span> → </span><b class="n">134</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">数据集</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：444 篇"><div class="bar-fill old" data-w="85.38" style="width:0"></div></div>
+    <div class="bar-track" title="原型：103 篇"><div class="bar-fill new" data-w="19.81" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">444</b><span> → </span><b class="n">103</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">关键方法</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：517 篇"><div class="bar-fill old" data-w="99.42" style="width:0"></div></div>
+    <div class="bar-track" title="原型：6 篇"><div class="bar-fill new" data-w="1.15" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">517</b><span> → </span><b class="n">6</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">大模型看片</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：505 篇"><div class="bar-fill old" data-w="97.12" style="width:0"></div></div>
+    <div class="bar-track" title="原型：154 篇"><div class="bar-fill new" data-w="29.62" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">505</b><span> → </span><b class="n">154</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">追问数据集</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：504 篇"><div class="bar-fill old" data-w="96.92" style="width:0"></div></div>
+    <div class="bar-track" title="原型：429 篇"><div class="bar-fill new" data-w="82.5" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">504</b><span> → </span><b class="n">429</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">LLM + 医学影像</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：497 篇"><div class="bar-fill old" data-w="95.58" style="width:0"></div></div>
+    <div class="bar-track" title="原型：275 篇"><div class="bar-fill new" data-w="52.88" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">497</b><span> → </span><b class="n">275</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">医学影像</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：486 篇"><div class="bar-fill old" data-w="93.46" style="width:0"></div></div>
+    <div class="bar-track" title="原型：74 篇"><div class="bar-fill new" data-w="14.23" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">486</b><span> → </span><b class="n">74</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">联邦学习</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：487 篇"><div class="bar-fill old" data-w="93.65" style="width:0"></div></div>
+    <div class="bar-track" title="原型：29 篇"><div class="bar-fill new" data-w="5.58" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">487</b><span> → </span><b class="n">29</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">手术 / 康复机器人</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：434 篇"><div class="bar-fill old" data-w="83.46" style="width:0"></div></div>
+    <div class="bar-track" title="原型：70 篇"><div class="bar-fill new" data-w="13.46" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">434</b><span> → </span><b class="n">70</b></div>
+</div>
+<div class="bar-row">
+  <div class="bar-q">具身智能</div>
+  <div class="bar-pair">
+    <div class="bar-track" title="现行：401 篇"><div class="bar-fill old" data-w="77.12" style="width:0"></div></div>
+    <div class="bar-track" title="原型：10 篇"><div class="bar-fill new" data-w="1.92" style="width:0"></div></div>
+  </div>
+  <div class="bar-val"><b class="o">401</b><span> → </span><b class="n">10</b></div>
+</div>
+        </div>
+        <figcaption>橙 = 现行进入评分的报告数；蓝 = 原型中含任一内容单元的文档数。两边口径不同（现行是排序后的候选，原型是未排序的池子），只用于看“池子是否被泛词灌满”，不是召回率对比。</figcaption>
+        <div class="legend">
+          <span><i class="l-old"></i>现行 · 进入评分</span>
+          <span><i class="l-new"></i>原型 · 含内容单元</span>
+        </div>
+      </figure>
+
+      <div class="tbl-wrap" style="margin-top:26px">
+        <table class="data">
+          <caption>表 1 · 10 个真实问法的词项与候选池（实测；前 8 行医疗库 517 篇，后 2 行机器人库 510 篇）</caption>
+          <thead>
+            <tr><th>问题</th><th>现行主题词</th><th>现行候选</th><th>原型内容单元</th><th>原型候选</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="q">哪些项目在做多模态大模型的临床应用</td><td><span class="mono oxide">临床应用</span></td><td class="num">516</td><td><span class="mono">多模态大模型 · 临床应用</span></td><td class="num">134</td></tr>
+            <tr><td class="q">研究报告里提到的数据集有哪些</td><td><span class="mono oxide">的数据集</span></td><td class="num">444</td><td><span class="mono">数据集</span></td><td class="num">103</td></tr>
+            <tr><td class="q">这批项目采用了哪些关键方法？</td><td><span class="mono oxide">关键方法</span></td><td class="num">517</td><td><span class="mono">关键方法</span></td><td class="num">6</td></tr>
+            <tr><td class="q">大模型辅助医生看片子有哪些项目</td><td><span class="mono oxide">（空 → broad）</span></td><td class="num">505</td><td><span class="mono">大模型 · 辅助 · 医生 · 片子</span></td><td class="num">154</td></tr>
+            <tr><td class="q">那它的数据集是怎么构建的</td><td><span class="mono oxide">的数据集</span></td><td class="num">504</td><td><span class="mono">数据集 · 构建</span></td><td class="num">429</td></tr>
+            <tr><td class="q">LLM 在医学影像诊断中的进展</td><td><span class="mono oxide">医学影像 · 诊断中</span></td><td class="num">497</td><td><span class="mono">LLM · 医学影像 · 诊断</span></td><td class="num">275</td></tr>
+            <tr><td class="q">医学影像方向的研究进展如何</td><td><span class="mono">医学影像</span></td><td class="num">486</td><td><span class="mono">医学影像</span></td><td class="num">74</td></tr>
+            <tr><td class="q">联邦学习在医疗数据上怎么用</td><td><span class="mono oxide">联邦学习 · 医疗</span></td><td class="num">487</td><td><span class="mono">联邦学习 · 医疗数据</span></td><td class="num">29</td></tr>
+            <tr><td class="q">手术机器人和康复机器人分别有哪些代表性项目</td><td><span class="mono">手术机器人 · 康复机器人</span></td><td class="num">434</td><td><span class="mono">手术机器人 · 康复机器人</span></td><td class="num">70</td></tr>
+            <tr><td class="q">具身智能有哪些进展</td><td><span class="mono oxide">（空 → broad）</span></td><td class="num">401</td><td><span class="mono">具身智能</span></td><td class="num">10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">← 表格可横向滑动 →</p>
+
+      <div class="meters">
+        <div class="meter-card">
+          <h4>命中片段是否进入上下文</h4>
+          <div class="big">65<small>% 入模</small></div>
+          <div class="meter" role="img" aria-label="124 个命中 chunk，80 个入模，44 个未入模">
+            <span class="s1" style="width:64.5%"></span><span class="s2" style="width:35.5%"></span>
+          </div>
+          <div class="meter-legend"><span><i style="background:var(--chart-new)"></i>入模 80</span><span><i style="background:var(--chart-old)"></i>未入模 44</span></div>
+          <p class="meter-note">12k tokens / 篇，从头按行截断；命中在后半段即丢失。</p>
+        </div>
+        <div class="meter-card">
+          <h4>一次检索的时间花在哪</h4>
+          <div class="big">1.12<small>s / 问</small></div>
+          <div class="meter" role="img" aria-label="分词 426 毫秒，建 BM25 397 毫秒，其他 298 毫秒">
+            <span class="s1" style="width:38%"></span><span class="s4" style="width:35.4%"></span><span class="s3" style="width:26.6%"></span>
+          </div>
+          <div class="meter-legend"><span><i style="background:var(--chart-new)"></i>分词 426ms</span><span><i style="background:color-mix(in srgb, var(--chart-new) 55%, var(--card))"></i>BM25 397ms</span><span><i style="background:var(--line-strong)"></i>其他 298ms</span></div>
+          <p class="meter-note">医疗库 5,199 个 chunk；多库检索线性叠加。</p>
+        </div>
+      </div>
+
+      <div class="callout neutral" style="margin-top:24px">
+        <p><b>这张表能证明什么，不能证明什么：</b>它能证明核心短语不再丢失、候选池从全库回到主题相关；它不能单独证明最终排序更好。端到端提升需要第 2 期把字段权重、短语邻近和装配一起改，再用 80 题评测验收。</p>
+      </div>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section class="section" id="s7">
+      <div class="section-head">
+        <div class="section-no">07</div>
+        <div>
+          <h2>实施计划</h2>
+          <p class="dek">四刀，按依赖顺序。每一刀都有可验收的硬指标；第一刀不碰模型、不碰存储。</p>
+        </div>
+      </div>
+
+      <div class="plan">
+        <article class="plan-item">
+          <div class="plan-head"><h3>01 · 词项层 + 评测骨架</h3><span class="tag hot">P0 · 1–2 天</span><span class="tag">零模型调用</span></div>
+          <p><span class="mono">src/lexicon.py</span> 挖词典（标题 + 章节 + 摘要，closed n-gram + 边界过滤）；<span class="mono">src/query.py</span> 做归一、疑问壳、最大匹配、别名扩展，产出 <span class="mono">QueryPlan</span>；同时落 30 条真实问法的 <span class="mono">tests/data/retrieval_cases.jsonl</span>。</p>
+          <p class="accept">验收：<b>跨词边界词项 &lt; 5%</b>；测试问法的核心短语 100% 保留；现有 <span class="mono">tests/</span> 全绿；<span class="mono">evaluate.py</span> 能跑出基线表。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>02 · 召回层</h3><span class="tag">P0 / P1 · 2–3 天</span><span class="tag">纯确定性</span></div>
+          <p>把 chunk 的 BM25 改为字段化 <span class="mono">BM25F</span>（标题 3× / 章节 2× / 正文 1×）；短语整体加权 + 邻近加分；用内容单元门控候选池；把 df / 字段长度 / chunk 长度持久化，查询只读。</p>
+          <p class="accept">验收：80 题中位候选池 <b>&lt; 30% 全库</b>；recall@3 基线建立；热查询 P50 <b>&lt; 200ms</b>；无评测回退。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>03 · 装配 + 核验</h3><span class="tag">P1 · 1–2 天</span><span class="tag">证据在场</span></div>
+          <p><span class="mono">assemble</span> 改为“命中 chunk + 同章节前后邻居”，按覆盖增益分配预算，最强证据放最前；<span class="mono">validate</span> 输出逐单元诊断；只对 <span class="mono">df0 / body_only</span> 做一次带新词的补查；多轮带上轮主题。</p>
+          <p class="accept">验收：<b>命中入模 100%</b>；引用全部落在入模 chunk；补查必须带来新词；追问候选池不再回到全库。</p>
+        </article>
+
+        <article class="plan-item">
+          <div class="plan-head"><h3>04 · 评测与回归</h3><span class="tag">P2 · 1 天</span><span class="tag">可复跑</span></div>
+          <p>扩到 60–100 条真实问法，标注期望文档与必覆盖主题；报告 recall@3 / MRR / 假命中率 / no-match / 命中入模率 / P50；把指标表接进 <span class="mono">scripts/check.sh</span> 或 CI 的慢检。</p>
+          <p class="accept">验收：指标表可复跑；改动前后有对照；PROJECT / DECISIONS 记录基线；阈值只在校准后改。</p>
+        </article>
+      </div>
+
+      <div class="callout teal" style="margin-top:22px">
+        <p><b>可选的第 5 刀（不排期）：</b>dense 混合召回、cross-encoder rerank、LLM 查询计划器。三者都必须排在第 4 刀之后，用同一套 80 题基线证明增益，否则不做。当前 <span class="mono">DenseIndex</span> 只初始化、<span class="mono">dense.search</span> 全仓无调用，属于“死代码”，先删或先接，不能继续挂着。</p>
+      </div>
+    </section>
+
+    <!-- ================= 08 ================= -->
+    <section class="section" id="s8">
+      <div class="section-head">
+        <div class="section-no">08</div>
+        <div>
+          <h2>需要你定的三件事</h2>
+          <p class="dek">这三个选择会改变工作量和风险，先定再动手。我的建议在每张卡片底部。</p>
+        </div>
+      </div>
+
+      <div class="decisions">
+        <article class="decision">
+          <h3>① 这一轮做到哪</h3>
+          <p>是先修“词”，还是连“召回 + 装配”一起？两者的验收成本差一倍。</p>
+          <p class="opts"><b>A.</b> 词项 + 评测骨架（1–2 天）<br><b>B.</b> A + 召回 + 装配（4–6 天）<br><b>C.</b> B + dense / rerank（+2–3 天）</p>
+          <span class="rec">建议 B：只修词不修装配，命中仍然进不了上下文</span>
+        </article>
+
+        <article class="decision">
+          <h3>② 词典在哪建</h3>
+          <p>11 个库要重建 chunk 与词典，位置决定是否违反“请求路径只读”。</p>
+          <p class="opts"><b>A.</b> 入库时构建（迁移 11 库）<br><b>B.</b> 首次查询惰性构建<br><b>C.</b> 独立 CLI 手动触发</p>
+          <span class="rec">建议 A：与现有派生数据约定一致，在线只读</span>
+        </article>
+
+        <article class="decision">
+          <h3>③ 要不要 LLM 计划器</h3>
+          <p>一次低温度结构化调用，把问句 + 任务背景 + 专家席位变成检索计划；超时降级。</p>
+          <p class="opts"><b>A.</b> 先不做，纯规则<br><b>B.</b> 可选开关，默认关<br><b>C.</b> 默认开启</p>
+          <span class="rec">建议 A 或 B：先证明规则基线，再让模型只做“改写候选”</span>
+        </article>
+      </div>
+
+      <div class="callout neutral" style="margin-top:22px">
+        <p><b>我的默认选择：</b>B + A + B。先把词与装配做对、建立基线；词典在入库时构建；LLM 计划器保留为可选开关，只在规则无法产出内容单元时启用，且必须被评测证明“带来的新词不是漂移”。</p>
+      </div>
+    </section>
+
+    <!-- ================= APPENDIX ================= -->
+    <section class="section" id="s9">
+      <div class="section-head">
+        <div class="section-no">A</div>
+        <div>
+          <h2>证据、口径与复跑</h2>
+          <p class="dek">所有数字来自本机 11 个真实资料库；脚本在 <span class="mono">.logsdev/verification/retrieval-audit-20261127/</span>。原型只替换词项层，未改分块、装配与回答契约。</p>
+        </div>
+      </div>
+
+      <details class="appendix" open>
+        <summary>方法与口径</summary>
+        <div class="body">
+          <p><b>底数：</b>11 个资料库、1,122 篇报告、14,540 个 chunk（医疗 517 / 5,199；机器人 510 / 5,519；其余 9 库合计 95 / 3,822）。检索实测集中在医疗、机器人、金融三个库；其余 8 库只参与规模与结构统计。</p>
+          <p><b>问法：</b>14 组（医疗 10、机器人 3、金融 1），覆盖主题+对象、泛问、口语/助词、缩写、同义、指代追问、年份、多主题、英文术语。报告正文只展开其中 10 组。</p>
+          <p><b>现行结果：</b>直接调用 <span class="mono">Knowledge.retrieve(query, task_id="task3")</span>，不改参数。</p>
+          <p><b>跨词边界口径：</b>用“领域词典 + jieba”对问句分词，得到词 span；现行 bigram 若不落在任何一个词 span 内，记为跨词边界；落在词内但短于该词，记为词内片段。</p>
+          <p><b>原型：</b><span class="mono">prototype_v21.py</span> 用 jieba + 挖出的领域词典替换查询与索引 token，保留 BM25 / 候选 / 覆盖率的原结构；<b>不是</b>端到端方案，不用于宣称排序提升。</p>
+          <p><b>上下文口径：</b><span class="mono">assemble_reports(total_tokens=24000, report_tokens=12000)</span>，逐篇检查命中 chunk 文本是否出现在截断后的 markdown 中。</p>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>复跑命令</summary>
+        <div class="body">
+<pre class="cmd">cd /home/mvr/wslcodespace/dox_agent
+
+# 1) 现行词项 / 候选 / 命中
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe.py
+
+# 2) 命中片段是否进入 12k 上下文
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe2.py
+
+# 3) chunk 结构质量（半句 / 重复 / 页眉）
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/probe3.py
+
+# 4) 原型：只替换词项层
+.venv/bin/python .logsdev/verification/retrieval-audit-20261127/prototype_v21.py</pre>
+          <p>词典挖掘脚本：<span class="mono">mine_v3.py</span>（医疗）、<span class="mono">mine_rob.py</span>（机器人）。原始输出：<span class="mono">probe.json</span>、<span class="mono">prototype_v21.json</span>。</p>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>代码位置</summary>
+        <div class="body">
+          <div class="tbl-wrap">
+            <table class="data">
+              <thead><tr><th>位置</th><th>职责</th><th>与本报告的关系</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">src/knowledge.py:32</td><td><span class="mono">tokens()</span></td><td>2-gram 切词，所有噪声的起点</td></tr>
+                <tr><td class="mono">src/retrieval.py:36</td><td><span class="mono">_QUERY_STOP</span></td><td>49 词的人工补丁表</td></tr>
+                <tr><td class="mono">src/retrieval.py:243</td><td><span class="mono">_query_terms</span></td><td>bigram + 停用词 + 去重</td></tr>
+                <tr><td class="mono">src/retrieval.py:257</td><td><span class="mono">_query_topics</span></td><td>标题最长匹配 + 助词剥离</td></tr>
+                <tr><td class="mono">src/retrieval.py:300</td><td><span class="mono">select_reports</span></td><td>召回 / 精排 / 覆盖率 / 选报告</td></tr>
+                <tr><td class="mono">src/retrieval.py:573</td><td><span class="mono">assemble_reports</span></td><td>整篇 markdown 从头截断</td></tr>
+                <tr><td class="mono">src/agent/graph.py:257</td><td><span class="mono">retrieve</span></td><td>只取最后一条消息</td></tr>
+                <tr><td class="mono">src/agent/graph.py:289</td><td><span class="mono">validate</span></td><td>同词补查一次</td></tr>
+                <tr><td class="mono">src/reports.py:291</td><td>task4 检索</td><td>query = domain，focus 作 0.8 权重的第二查询</td></tr>
+                <tr><td class="mono">src/intelligence.py:195</td><td>task2 检索</td><td>外部材料正文拼成 query</td></tr>
+                <tr><td class="mono">src/dense.py</td><td>DenseIndex</td><td>只初始化；<span class="mono">dense.search</span> 无调用</td></tr>
+                <tr><td class="mono">src/evaluate.py</td><td>评测入口</td><td>指向不存在的 15 条样本</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="appendix">
+        <summary>参考资料</summary>
+        <div class="body">
+          <ol class="sources">
+            <li><b>Anthropic.</b> Introducing Contextual Retrieval. 2024-09-19. <a href="https://www.anthropic.com/research/contextual-retrieval">anthropic.com/research/contextual-retrieval</a></li>
+            <li><b>RAGFlow.</b> Search settings（关键词权重、相似度阈值、rerank 候选数）. <a href="https://ragflow.io/docs/search_settings">ragflow.io/docs/search_settings</a></li>
+            <li><b>RAGFlow.</b> Understand the Core Ingestion Pipeline Components（解析、分块、索引）. <a href="https://ragflow.io/docs/understand_core_ingestion_pipeline_components">ragflow.io/docs/understand_core_ingestion_pipeline_components</a></li>
+            <li><b>RAGFlow.</b> Query Processing and Hybrid Search（查询分析、minimum_should_match、混合检索）. <a href="https://deepwiki.com/infiniflow/ragflow/9.2-query-processing-and-hybrid-search">deepwiki.com/infiniflow/ragflow</a></li>
+            <li><b>LlamaIndex.</b> Auto Merging Retriever. <a href="https://developers.llamaindex.ai/python/framework/integrations/retrievers/auto_merging_retriever/">developers.llamaindex.ai</a></li>
+            <li><b>LlamaIndex.</b> Node Parser Modules（SentenceWindowNodeParser / HierarchicalNodeParser）. <a href="https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/modules/">developers.llamaindex.ai</a></li>
+            <li><b>Liu, N. F. et al.</b> Lost in the Middle: How Language Models Use Long Contexts. TACL 2024. <a href="https://arxiv.org/abs/2307.03172">arxiv.org/abs/2307.03172</a></li>
+            <li><b>Wang, X. et al.</b> Searching for Best Practices in Retrieval-Augmented Generation. EMNLP 2024. <a href="https://arxiv.org/abs/2407.01219">arxiv.org/abs/2407.01219</a></li>
+            <li><b>Luk, R. W. P. &amp; Kwok, K. L.</b> A comparison of Chinese document indexing strategies and retrieval models. ACM TALIP, 2002. <a href="https://dl.acm.org/doi/10.1145/772755.772758">dl.acm.org/doi/10.1145/772755.772758</a></li>
+            <li><b>Peng, F. et al.</b> Investigating the Relationship between Word Segmentation Performance and Retrieval Performance in Chinese IR. ACL 2002. <a href="https://aclanthology.org/C02-1148.pdf">aclanthology.org/C02-1148.pdf</a></li>
+            <li><b>Elastic.</b> Analyzer reference（字符过滤 / 分词 / token filter 链）. <a href="https://www.elastic.co/docs/reference/text-analysis/analyzer-reference">elastic.co/docs/reference/text-analysis/analyzer-reference</a></li>
+            <li><b>Elastic.</b> Configure synonyms in Elasticsearch（查询时同义词展开）. <a href="https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms">elastic.co/docs/solutions/search/full-text/search-with-synonyms</a></li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="callout" style="margin-top:28px">
+        <p><b>限制：</b>14 组问法不是评测集，人工相关性判断只用于说明问题，不用于给方案打分；原型使用 jieba + 挖出的词典，生产实现会换成语料级词典 + 人工别名表，结果可能不同；本报告没有做回答质量评估。下一步的 80 题基线，就是把这些限制变成可验收的数字。</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>dox_agent · 检索链路审计 · 2026-11-27</span>
+  <span>证据可复跑，结论待评测确认</span>
+</footer>
+
+<script>
+window.__DATA__ = {"lex":{"诊断关键技术研究":37,"癌新辅助化疗疗效":36,"辅助诊断关键技术":34,"助诊断关键技术研":33,"癌新辅助治疗疗效":28,"辅助诊断技术研究":24,"腺癌新辅助治疗疗":24,"晚期非小细胞肺癌":22,"国医学科学院北京":22,"医学科学院北京协":22,"人工智能辅助诊断":21,"山东第一医科大学":20,"国人民解放军总医":18,"人民解放军总医院":18,"胃癌新辅助化疗疗":17,"乳腺癌新辅助治疗":17,"辅助诊断方法研究":17,"非小细胞肺癌免疫":16,"国人民解放军第四":16,"人民解放军第四军":16,"民解放军第四军医":16,"解放军第四军医大":16,"放军第四军医大学":16,"北京航空航天大学":26,"智能辅助诊断技术":15,"人工智能技术研究":14,"免疫治疗疗效预测":14,"新辅助放化疗疗效":14,"多模态磁共振影像":14,"肺癌免疫治疗疗效":13,"工智能辅助诊断技":13,"智能辅助诊断关键":13,"能辅助诊断关键技":13,"阿尔茨海默病早期":13,"胰腺癌新辅助治疗":13,"归口管理部门收件":13,"口管理部门收件日":13,"管理部门收件日期":13,"北京市神经外科研":13,"京市神经外科研究":13,"市神经外科研究所":13,"糖尿病视网膜病变":12,"医学影像智能分析":12,"淋巴结转移预测研":12,"巴结转移预测研究":12,"国人民解放军第二":12,"人民解放军第二军":12,"民解放军第二军医":12,"解放军第二军医大":12,"放军第二军医大学":12,"乳腺癌新辅助化疗":11,"病理全切片图像检":11,"理全切片图像检索":11,"局部进展期直肠癌":11,"肿瘤浸润淋巴细胞":11,"计算机深度迁移学":10,"算机深度迁移学习":10,"深度学习影像组学":10,"腺癌新辅助化疗疗":10,"国医学科学院肿瘤":10,"医学科学院肿瘤医":10,"学科学院肿瘤医院":10,"晚期肺癌免疫治疗":9,"量化肿瘤免疫微环":9,"化肿瘤免疫微环境":9,"早期非小细胞肺癌":9,"像辅助诊断关键技":9,"深度神经网络模型":9,"乳腺癌腋窝淋巴结":9,"运动想象脑机接口":9,"网络构建方法研究":9,"深度卷积神经网络":8,"人工智能深度学习":8,"三阴性乳腺癌新辅":8,"阴性乳腺癌新辅助":8,"性乳腺癌新辅助化":8,"磁共振成像特征构":8,"共振成像特征构建":8,"特征缺失医学数据":8,"新辅助化疗疗效预":8,"辅助化疗疗效预测":8,"基因影像组学研究":8,"癌新辅助放化疗疗":8,"影像组学智能预测":8,"测晚期非小细胞肺":8,"尔茨海默病早期预":8,"能辅助诊断技术研":8,"组学预测进展期胃":8,"影像基因组学研究":8,"模态磁共振影像组":8,"态磁共振影像组学":8,"影像组学预测进展":8,"像组学预测进展期":8,"小细胞肺癌免疫治":8,"细胞肺癌免疫治疗":8,"时变流场复杂数据":8,"评估非小细胞肺癌":8,"影像组学早期精准":8,"像组学早期精准预":8,"组学早期精准预测":8,"多模态影像深度学":8,"模态影像深度学习":8,"肝细胞癌微血管侵":8,"细胞癌微血管侵犯":8,"预测局部进展期胃":8,"测局部进展期胃癌":8,"局部进展期胃癌新":8,"部进展期胃癌新辅":8,"进展期胃癌新辅助":8,"展期胃癌新辅助化":8,"期胃癌新辅助化疗":8,"多模态影像组学预":8,"模态影像组学预测":8,"自适应放疗新策略":8,"非小细胞肺癌肿瘤":8,"肝细胞癌免疫微环":8,"细胞癌免疫微环境":8,"免疫细胞空间分布":8,"预测三阴性乳腺癌":8,"脑胶质瘤分子分型":8,"肝细胞癌肿瘤异质":8,"细胞癌肿瘤异质性":8,"信号处理方法研究":8,"治疗疗效预测模型":8,"免疫细胞因子风暴":8,"特征精准预测局部":8,"三阴性乳腺癌免疫":8,"阴性乳腺癌免疫治":8,"性乳腺癌免疫治疗":8,"非小细胞肺癌新辅":8,"小细胞肺癌新辅助":8,"细胞肺癌新辅助免":8,"胞肺癌新辅助免疫":8,"肺癌新辅助免疫治":8,"癌新辅助免疫治疗":8,"联邦学习方法研究":8,"跨视角相关性特征":8,"精准预测局部进展":8,"准预测局部进展期":8,"国科学院自动化研":44,"科学院自动化研究":44,"学院自动化研究所":44,"杭州电子科技大学":8,"儿童喘息症状辅助":7,"童喘息症状辅助诊":7,"喘息症状辅助诊断":7,"数字病理全切片图":7,"字病理全切片图像":7,"多模态磁共振成像":7,"影像学智能辅助诊":7,"像学智能辅助诊断":7,"预测免疫治疗疗效":7,"癌症辅助诊断方法":7,"皮层执行功能网络":7,"层执行功能网络发":7,"执行功能网络发育":7,"放射免疫相关肺炎":7,"术后复发转移风险":7,"系统关键技术研究":6,"可解释性人工智能":6,"解释性人工智能技":6,"释性人工智能技术":6,"性人工智能技术研":6,"人工智能辅助抗阿":6,"工智能辅助抗阿尔":6,"智能辅助抗阿尔茨":6,"能辅助抗阿尔茨海":6,"辅助抗阿尔茨海默":6,"助抗阿尔茨海默病":6,"抗阿尔茨海默病药":6,"阿尔茨海默病药物":6,"尔茨海默病药物设":6,"茨海默病药物设计":6,"海默病药物设计研":6,"默病药物设计研究":6,"泌尿系统肿瘤诊疗":6,"尿系统肿瘤诊疗平":6,"系统肿瘤诊疗平台":6,"统肿瘤诊疗平台研":6,"肿瘤诊疗平台研发":6,"局部晚期鼻咽癌预":6,"部晚期鼻咽癌预后":6,"影像组学异构多模":6,"像组学异构多模态":6,"组学异构多模态数":6,"学异构多模态数据":6,"胰岛素泵短期强化":6,"岛素泵短期强化治":6,"素泵短期强化治疗":6,"体外冲击波碎石术":6,"工智能辅助诊断系":6,"智能辅助诊断系统":6,"乳腺癌超声图像辅":6,"腺癌超声图像辅助":6,"癌超声图像辅助诊":6,"超声图像辅助诊断":6,"疗晚期结直肠癌肝":6,"晚期结直肠癌肝转":6,"期结直肠癌肝转移":6,"针刺治疗偏头痛疗":6,"刺治疗偏头痛疗效":6,"治疗偏头痛疗效预":6,"疗偏头痛疗效预测":6,"术后复发风险预测":6,"磁共振影像组学特":6,"共振影像组学特征":6,"低级别胶质瘤相关":6,"级别胶质瘤相关癫":6,"别胶质瘤相关癫痫":6,"直肠癌放化疗抵抗":6,"病理图像检索方法":6,"网络成瘾脑影像数":6,"络成瘾脑影像数据":6,"成瘾脑影像数据分":6,"急性基底动脉闭塞":6,"药物敏感性突变标":6,"物敏感性突变标志":6,"敏感性突变标志物":6,"个体形态学脑网络":6,"国狼疮性肾炎患者":6,"肿瘤浸润免疫细胞":6,"患者术后复发风险":6,"内窥镜影像联邦主":6,"窥镜影像联邦主动":6,"镜影像联邦主动学":6,"影像联邦主动学习":6,"槟榔成瘾早期预测":6,"阿尔茨海默病辅助":6,"尔茨海默病辅助诊":6,"茨海默病辅助诊断":6,"氨基丁酸能神经元":6,"人诱导多能干细胞":6,"药品不良反应预测":6,"神经母细胞瘤骨髓":6,"经母细胞瘤骨髓转":6,"母细胞瘤骨髓转移":6,"复合型含油气系统":6,"基因调控网络构建":6,"轻度认知功能障碍":6,"跨域脑电情感识别":6,"孪生神经网络模型":6,"单核巨噬细胞病毒":6,"核巨噬细胞病毒储":6,"巨噬细胞病毒储存":6,"噬细胞病毒储存库":6,"遗忘型轻度认知损":6,"忘型轻度认知损害":6,"免疫检查点抑制剂":6,"课题组前期研究发":6,"题组前期研究发现":6,"多模态影像组学":52,"新辅助化疗疗效":46,"期非小细胞肺癌":36,"新辅助治疗疗效":32,"国人民解放军第":32,"腺癌新辅助治疗":31,"磁共振影像组学":26,"计算机辅助诊断":9999,"结直肠癌肝转移":25,"人工智能辅助诊":22,"胃癌新辅助化疗":19,"癌免疫治疗疗效":17,"腺癌新辅助化疗":15,"病理全切片图像":15,"模态磁共振影像":15,"新辅助免疫治疗":14,"乳腺癌分子分型":13,"课题组前期研究":13,"神经退行性疾病":12,"癌上皮间质转化":12,"肿瘤免疫微环境":12,"组学预测进展期":12,"预测局部进展期":12,"申请人前期研究":12,"甲状腺乳头状癌":11,"局部晚期鼻咽癌":11,"较低级别胶质瘤":11,"局部进展期胃癌":11,"多模态数据融合":11,"们前期研究发现":11,"多模态影像数据":10,"影像组学特征可":10,"癌预后预测模型":9,"多模态深度学习":9,"疗疗效预测研究":9,"疗疗效预测模型":9,"癌人工智能辅助":8,"癌术后复发风险":8,"多模态医学影像":8,"多模态医学数据":8,"大数据深度学习":8,"颅内动脉瘤自动":8,"化预测模型研究":8,"影像组学构建新":8,"肺部感染性疾病":8,"癌预后评估模型":8,"代谢综合征相关":8,"生物学可解释性":8,"异质图神经网络":8,"癌免疫治疗预后":8,"青少年儿童近视":8,"图卷积神经网络":8,"用人工智能技术":8,"乳腺癌超声图像":7,"腋窝淋巴结转移":7,"后复发风险预测":7,"膀胱癌淋巴转移":7,"肝癌微血管侵犯":7,"同步放化疗疗效":7,"细胞病毒储存库":7,"组前期研究发现":7,"多模态异构数据":6,"医疗健康大数据":6,"食管上皮内瘤变":6,"像智能分析技术":6,"视网膜图像分割":6,"分子生物标记物":6,"肝动脉灌注化疗":6,"胃早癌辅助诊断":6,"发育障碍性疾病":6,"脑年龄预测模型":6,"孕晚期胎儿窘迫":6,"晚期乳腺癌患者":6,"胃癌淋巴结转移":6,"抗癌药物敏感性":6,"多基因预测模型":6,"蛛网膜下腔出血":6,"间质纤维化程度":6,"动态贝叶斯网络":6,"视网膜血管分割":6,"产后乳腺退化期":6,"食管癌放疗抵抗":6,"医舌诊参数量化":6,"脾门淋巴结转移":6,"非小细胞肺癌":97,"关键技术研究":125,"人工智能技术":78,"人工智能辅助":76,"卷积神经网络":65,"影像组学特征":65,"影像组学预测":63,"免疫治疗疗效":61,"国人民解放军":52,"深度学习模型":49,"预测模型研究":49,"癌新辅助化疗":47,"阿尔茨海默病":43,"智能辅助诊断":43,"诊断关键技术":42,"辅助诊断技术":38,"前期研究发现":38,"三阴性乳腺癌":37,"深度学习技术":37,"国医学科学院":36,"癌新辅助治疗":35,"深度神经网络":36,"南方医科大学":34,"深度迁移学习":33,"人工智能算法":33,"预后预测模型":32,"神经网络模型":32,"超声影像组学":30,"影像组学研究":29,"影像组学构建":29,"诊断技术研究":28,"乳腺癌新辅助":28,"影像组学模型":28,"深度学习预测":28,"辅助诊断方法":28,"术后复发风险":27,"多模态磁共振":27,"风险预测模型":26,"胶质母细胞瘤":26,"诊断方法研究":25,"疗效预测研究":25,"疗效预测模型":25,"数字病理图像":24,"影像组学评估":24,"低级别胶质瘤":24,"肺癌免疫治疗":23,"华中科技大学":22,"电子科技大学":22,"机器学习算法":21,"利用深度学习":20,"癌淋巴结转移":20,"病理图像分析":19,"治疗疗效预测":19,"新辅助放化疗":19,"融合深度学习":18,"预测模型构建":18,"深度学习方法":18,"影像组学智能":17,"预测方法研究":17,"癌免疫微环境":17,"预后预测研究":16,"影像组学技术":16,"影像组学融合":16,"影像组学方法":16,"山西医科大学":16,"功能影像组学":15,"影像组学分析":15,"癌微血管侵犯":15,"结合人工智能":14,"影像深度学习":14,"天津医科大学":14,"疾病辅助诊断":13,"辅助诊断系统":13,"神经母细胞瘤":13,"精准预测局部":13,"联合影像组学":13,"机器学习方法":13,"关键方法研究":12,"检测方法研究":15,"诊断模型研究":12,"组学智能预测":12,"影像组学联合":12,"肾透明细胞癌":12,"影像基因组学":12,"影像组学早期":12,"肝细胞癌免疫":12,"早期精准预测":12,"细胞空间分布":12,"基因组学特征":12,"机器学习模型":12,"模态数据融合":12,"机器学习技术":12,"学习方法研究":20,"研究内容包括":25,"先天性心脏病":11,"多源异构数据":11,"主动脉瓣狭窄":11,"图像辅助诊断":11,"辅助诊断算法":11,"辅助诊断模型":11,"复发风险预测":11,"学习影像组学":11,"多模态脑网络":11,"复发转移风险":11,"癌症辅助诊断":11,"联邦学习方法":11,"迁移学习方法":11,"前期研究表明":11,"人工智能方法":10,"异构数据融合":10,"彩色眼底图像":10,"病理图像细胞":10,"运动想象脑机":10,"肥厚型心肌病":10,"肺癌影像组学":10,"网络构建方法":10,"多模态脑影像":10,"免疫治疗预后":10,"主要研究内容":16,"人工智能诊断":9,"影像病理组学":9,"检测算法研究":9,"人工智能深度":9,"模态医学影像":9,"可解释性研究":9,"深度学习指导":9,"预警模型研究":9,"智能诊断模型":9,"亚实性肺结节":9,"预测肝细胞癌":9,"乳腺癌精准诊":9,"自然语言处理":9999,"人工智能构建":9,"尺度影像组学":9,"预后评估模型":9,"生物学可解释":9,"免疫细胞因子":9,"学习算法研究":9,"抗精神病药物":9,"前期研究基础":9,"深度学习算法":9,"精准诊疗系统":8,"诊疗系统研究":8,"建模方法研究":8,"诊断算法研究":8,"网络辅助诊断":8,"学习算法构建":8,"析方法学研究":8,"自动识别关键":8,"二维红外光谱":8,"深度学习融合":8,"分割方法研究":8,"早期精准诊断":8,"评估模型研究":8,"风险模型构建":8,"智能算法研究":8,"影像组学量化":8,"综合预测模型":8,"异质性可视化":8,"智能影像组学":8,"模型智能预测":8,"病理组学预测":8,"评价方法研究":8,"结合深度学习":8,"癌放疗敏感性":8,"自动提取研究":8,"识别方法研究":8,"预测局部晚期":8,"预测免疫治疗":8,"影像组学评价":8,"组学特征研究":8,"分类方法研究":8,"量化肝细胞癌":8,"脂肪影像组学":8,"机器学习预测":8,"智能药物设计":8,"模型构建研究":8,"机器学习构建":8,"基因调控网络":8,"肾间质纤维化":8,"术后复发转移":8,"基因突变状态":8,"人工智能分析":8,"前期研究证实":8,"昆明医科大学":8,"西北工业大学":20,"南京医科大学":8,"决策支持系统":7,"冲击波碎石术":7,"启动子甲基化":7,"影像组学结合":7,"生物医学领域":7,"非结构化数据":7,"病理图像检索":7,"儿童良性癫痫":7,"动态因果建模":7,"免疫治疗耐药":7,"心外膜下脂肪":7,"心脑血管疾病":7,"多结节型肝癌":7,"治疗预后预测":7,"认知功能障碍":7,"口腔智慧诊疗":7,"脑电情感识别":7,"定量影像组学":7,"后乳腺退化期":7,"单核巨噬细胞":7,"合多模态数据":7,"耐药预测模型":7,"解决上述问题":7,"利用影像组学":7,"严重影响患者":7,"重要临床意义":7,"分子机制研究":6,"疑难生物物证":6,"空间转录组学":6,"应用人工智能":6,"四维核磁共振":6,"甲状腺微小癌":6,"智能诊疗系统":6,"冠状动脉堵塞":6,"智能分析理论":6,"临床不良事件":6,"自发性脑出血":6,"免疫治疗效果":6,"胶质瘤内基因":6,"肺结节良恶性":6,"非酒精性脂肪":6,"免疫基因表型":6,"深度学习建立":6,"深度数据挖掘":6,"数据智能分析":6,"非前哨淋巴结":6,"影像组学鉴别":6,"癌症病理图像":6,"影像辅助诊断":6,"疾病预测模型":6,"儿童慢性咳嗽":6,"联合深度学习":6,"心理援助热线":6,"神经网络深度":6,"网络深度学习":6,"难治性乳腺癌":6,"肿瘤免疫治疗":6,"放化疗敏感性":6,"增强现实技术":6,"数字病理分析":6,"轻度认知障碍":6,"放射组学特征":6,"结直肠癌患者":6,"药物疗效预测":6,"切除术后复发":6,"药物协同作用":6,"药物设计方法":6,"免疫分子亚型":6,"新辅助治疗后":6,"性淋巴结转移":6,"食管鳞癌风险":6,"胶质瘤精准诊":6,"智能诊疗方法":6,"不完备多模态":6,"医疗影像分割":6,"影像分析方法":6,"区域自动分割":6,"单细胞多模态":6,"健康状态感知":6,"联邦迁移学习":6,"血液非线性波":6,"循环肿瘤细胞":6,"突触核蛋白病":6,"神经环路机制":6,"术后早期复发":6,"随机神经网络":6,"周围语言网络":6,"关键科学问题":25,"人工智能模型":6,"北京师范大学":6,"改善患者预后":6,"重庆邮电大学":6,"大学深圳研究":8,"华南理工大学":14,"西安交通大学":10,"国中医科学院":6,"利用人工智能":6,"团队前期研究":6,"医学影像数据":6,"恶性肿瘤之一":6,"广西医科大学":6,"多模态影像":94,"人工智能技":79,"新辅助化疗":68,"影像组学预":68,"卷积神经网":66,"影像组学特":66,"新辅助治疗":60,"淋巴结转移":55,"态影像组学":53,"预测模型研":53,"深度学习模":50,"免疫微环境":49,"阿尔茨海默":48,"多模态数据":46,"腺癌新辅助":46,"智能辅助诊":45,"肿瘤微环境":40,"度神经网络":38,"海交通大学":38,"癌免疫治疗":36,"度迁移学习":35,"磁共振影像":34,"病辅助诊断":33,"肿瘤异质性":33,"图神经网络":9999,"合深度学习":32,"影像组学评":32,"申请人前期":32,"磁共振成像":31,"精神分裂症":31,"影像组学研":30,"计算机辅助":30,"后复发风险":29,"测方法研究":29,"疗疗效预测":28,"多模态磁共":28,"模态磁共振":28,"局部进展期":28,"用深度学习":27,"进展期胃癌":26,"级别胶质瘤":25,"影像组学可":25,"腋窝淋巴结":24,"们前期研究":24,"胃癌新辅助":23,"能影像组学":23,"课题组前期":23,"机器学习算":22,"西医科大学":22,"病理图像分":21,"多模态融合":21,"放化疗疗效":21,"合影像组学":21,"多模态医学":20,"微血管侵犯":20,"合人工智能":19,"多组学数据":19,"用人工智能":19,"全切片图像":19,"像深度学习":18,"病理全切片":18,"影像组学方":18,"化疗敏感性":18,"注意力机制":17,"视网膜病变":17,"像辅助诊断":17,"皮间质转化":16,"癌预后评估":16,"州医科大学":16,"个体化治疗":15,"癌症辅助诊":15,"运动想象脑":15,"症辅助诊断":15,"间质纤维化":15,"组前期研究":15,"人工智能诊":14,"退行性疾病":14,"像智能分析":14,"多组学融合":14,"乳腺癌精准":14,"癌分子分型":14,"抑制剂治疗":14,"细胞淋巴瘤":14,"生物标志物":14,"机器学习方":14,"方法学研究":13,"测算法研究":13,"癌术后复发":13,"弱监督学习":13,"视网膜图像":13,"度影像组学":13,"代谢综合征":13,"糖尿病肾病":13,"分子标志物":13,"项目批准号":13,"高度异质性":13,"晚期鼻咽癌":12,"空间转录组":12,"乏氧微环境":12,"计算机深度":12,"辅助诊断模":12,"放疗新策略":12,"心源性猝死":12,"癌影像组学":12,"自监督学习":9999,"多中心数据":12,"颅内动脉瘤":11,"生物标记物":11,"启动子突变":11,"原发性肝癌":11,"心脏磁共振":11,"生物学特性":11,"组学特征可":11,"用影像组学":11,"治疗疗效评":10,"网络药理学":10,"可视化研究":10,"演进可视化":10,"脑卒中患者":15,"影像学研究":10,"学人工智能":10,"急性肾损伤":10,"结构化数据":10,"个体化放疗":10,"瘤免疫治疗":10,"同步放化疗":10,"进一步提高":10,"国医科大学":10,"诊疗系统研":9,"型方法研究":9,"美沙酮减量":9,"大数据深度":9,"病早期诊断":9,"甲状腺结节":9,"化预测模型":9,"像影像组学":9,"预测乳腺癌":9,"抑制剂疗效":9,"高复发风险":9,"肺部感染性":9,"多任务学习":9999,"评估胰腺癌":9,"乳腺癌患者":9,"自适应放疗":9,"疗决策系统":9,"药物敏感性":9,"颈动脉斑块":9,"化肝细胞癌":9,"胶质瘤分子":9,"瘤分子分型":9,"进展早期预":9,"青少年儿童":9,"软组织肉瘤":9,"视网膜血管":9,"癌复发风险":9,"病毒储存库":9,"心血管疾病":9,"影像组学能":9,"严重影响患":9,"用机器学习":9,"儿童喘息症":8,"多模态超声":8,"鼻咽癌预后":8,"病人工智能":8,"组学大数据":8,"健康大数据":8,"大数据驱动":8,"诊方法研究":8,"跨模态融合":8,"跨模态数据":8,"视网膜影像":8,"癌细胞检测":8,"影像大数据":8,"医学大数据":8,"乳腺癌超声":8,"肺动脉高压":8,"癌术后预后":8,"相关性研究":8,"学习预测肝":8,"慢性偏头痛":8,"瘤辅助诊断":8,"放化疗抵抗":8,"型预测研究":8,"癌淋巴转移":8,"诊断系统研":8,"预测鼻咽癌":8,"脑影像数据":8,"险评估模型":8,"生理电信号":8,"线粒体自噬":8,"肝细胞肝癌":8,"突变标志物":8,"狼疮性肾炎":8,"疗耐药机制":8,"计方法研究":8,"构建特发性":8,"基因组数据":8,"冠心病智能":8,"瘤周水肿带":8,"脂代谢紊乱":8,"量影像组学":8,"脾门淋巴结":8,"大数据分析":8,"项目拟利用":8,"但目前缺乏":8,"影像学检查":8,"恶性肿瘤之":8,"血管内超声":7,"型人工智能":7,"蛋白质作用":7,"年龄相关性":7,"药物重定位":7,"甲状腺微小":7,"纤维化进程":7,"海洛因成瘾":7,"肿瘤精准诊":7,"结节良恶性":7,"像特征提取":7,"深度学习建":7,"癌辅助诊断":7,"泡型包虫病":7,"细胞核分割":7,"非前哨淋巴":7,"前哨淋巴结":7,"瘤内异质性":7,"脑年龄预测":7,"影像数据分":7,"药品重定位":7,"肠道纤维化":7,"晚期乳腺癌":7,"影像学方法":7,"多视图学习":7,"直肠癌患者":7,"道恶性肿瘤":7,"腺癌患者术":7,"癌患者术后":7,"瘤复发风险":7,"纤维化程度":7,"瘤精准诊疗":7,"基因编辑器":7,"度认知功能":7,"食管癌放疗":7,"蛋白质组学":7,"标志物筛选":7,"医舌诊参数":7,"诊断准确性":7,"提供新思路":7,"深度学习可":7,"国内外研究":7,"影像学特征":7,"个体化诊疗":7,"空间异质性":7,"疗疗效评估":6,"多重药理学":6,"膝关节疾病":6,"体外心脏电":6,"肺结节检测":6,"脑肿瘤分割":6,"重离子放疗":6,"超声心动图":6,"早期肺癌定":6,"嗜铬细胞瘤":6,"基因异质性":6,"分子影像学":6,"瘤精准诊断":6,"良恶性预测":6,"影像特征提":6,"脊柱转移瘤":6,"合组织病理":6,"基因多态性":6,"癌精准诊疗":6,"多模态时序":6,"腺癌淋巴结":6,"区域化分布":6,"跨组织器官":6,"心脑血管病":6,"卵巢癌卡铂":6,"运动意图脑":6,"脑网络构建":6,"耐药肺结核":6,"评价乳腺癌":6,"异质性特征":6,"构建多模态":6,"微环境景观":6,"移动网络化":6,"型毒素蛋白":6,"血清学指标":6,"宫颈癌预后":6,"心血管事件":6,"伪健康图像":6,"胰腺癌间质":6,"多特征融合":6,"疫苗接种前":6,"显著性检测":6,"多层次融合":6,"疾病单细胞":6,"反应动力学":6,"动力学模型":33,"白质微结构":6,"视网膜形态":6,"多种生物标":6,"预测胶质瘤":6,"微血管密度":6,"肺结节生长":6,"高光谱图像":6,"核医学影像":6,"磁共振图像":6,"医学影像分":6,"研究多模态":6,"时空异质性":6,"目前仍缺乏":6,"项目组前期":6,"州师范大学":6,"多模态图像":6,"目前尚缺乏":6,"淋巴结清扫":6,"要原因之一":6,"们提出假说":6,"京邮电大学":10,"预测准确性":6,"现影像组学":6,"女性发病率":6,"融合多模态":6,"影像组学":9999,"深度学习":9999,"申请代码":513,"项目信息":500,"项目类型":500,"依托单位":500,"研究期限":500,"资助金额":500,"人工智能":420,"辅助诊断":9999,"预测模型":228,"神经网络":217,"医科大学":190,"机器学习":184,"技术研究":247,"免疫治疗":158,"关键技术":199,"治疗疗效":126,"病理图像":9999,"迁移学习":9999,"组学特征":110,"前期研究":107,"智能辅助":103,"模型研究":103,"预测研究":98,"癌新辅助":98,"疗效预测":98,"多模态影":95,"模态影像":95,"医学影像":9999,"预后预测":9999,"机制研究":79,"组学预测":76,"学习模型":73,"化疗疗效":73,"结直肠癌":72,"辅助化疗":70,"复发风险":68,"精准预测":67,"数字病理":66,"早期诊断":66,"肝细胞癌":65,"算法研究":63,"辅助治疗":62,"学习方法":70,"模态数据":61,"恶性肿瘤":60,"诊断方法":57,"影像数据":56,"复旦大学":54,"术后复发":53,"智能诊断":9999,"学习技术":52,"研究发现":52,"疗效评估":50,"模型构建":50,"免疫微环":50,"科技大学":106,"联邦学习":9999,"超声影像":9999,"交通大学":60,"脑胶质瘤":47,"分子分型":47,"可解释性":9999,"病理组学":45,"诊断技术":45,"诊断模型":45,"性乳腺癌":44,"学习算法":44,"诊断关键":43,"智能算法":42,"影像特征":42,"风险预测":41,"早期预测":41,"学习预测":40,"母细胞瘤":39,"智能分析":38,"组学研究":38,"北京大学":38,"网络模型":37,"预后评估":37,"组学模型":37,"基因组学":36,"免疫细胞":36,"患者预后":36,"知识图谱":9999,"治疗方案":35,"精准诊断":34,"肿瘤异质":34,"瘤异质性":34,"组学构建":33,"研究表明":33,"局部晚期":32,"图像分析":32,"军医大学":32,"肺癌免疫":31,"数据融合":31,"智能预测":31,"肿瘤免疫":31,"组学融合":31,"进展期胃":30,"局部进展":30,"诊断系统":29,"模态融合":29,"模态磁共":29,"精准诊疗":28,"冠状动脉":28,"组学数据":28,"监督学习":28,"评估模型":28,"浙江大学":28,"四川大学":28,"数据驱动":51,"临床应用":27,"医学数据":27,"前列腺癌":27,"疗敏感性":27,"别胶质瘤":26,"基因突变":26,"作用机制":26,"师范大学":26,"至关重要":26,"疗效评价":25,"利用深度":25,"治疗效果":25,"帕金森病":25,"低级别胶":25,"组学分析":25,"密切相关":25,"研究内容":42,"多模态医":24,"早期精准":24,"量化研究":24,"理工大学":128,"国科学院":74,"系统研究":23,"医学图像":9999,"特征融合":23,"科学问题":49,"重要意义":23,"组织病理":22,"检测方法":24,"数据分析":22,"预后研究":22,"组学智能":22,"转移风险":22,"预测方法":22,"特征提取":22,"生物医学":22,"多模态脑":22,"模态医学":21,"癌淋巴结":21,"智能诊疗":21,"风险评估":21,"量化肿瘤":21,"定量分析":21,"预测局部":21,"化疗敏感":21,"严重影响":21,"准确预测":21,"药物设计":9999,"异构数据":20,"疾病诊断":20,"超声图像":20,"影像深度":20,"基因调控":20,"自动分割":20,"早期肺癌":20,"胰腺肿瘤":20,"复发转移":20,"研究证实":20,"工业大学":97,"医药大学":20,"期鼻咽癌":19,"预警模型":19,"网络构建":19,"眼底图像":19,"针刺治疗":19,"功能影像":19,"症辅助诊":19,"预测早期":19,"运动想象":19,"分子特征":19,"癌微血管":19,"腺癌患者":19,"肺癌影像":19,"分子亚型":19,"肿瘤影像":19,"肿瘤细胞":19,"病理诊断":19,"血管疾病":18,"建模方法":18,"核磁共振":18,"影像分析":18,"决策系统":18,"精准治疗":18,"实验研究":18,"图像检索":18,"基因表达":18,"免疫组化":18,"轻度认知":18,"相互作用":18,"前期工作":18,"图像数据":18,"影像智能":17,"转录组学":17,"特征预测":17,"主动脉瓣":17,"智能影像":17,"组学技术":17,"组学方法":17,"早期识别":17,"驱动基因":17,"危险因素":17,"肿瘤浸润":17,"空间分布":17,"学习构建":17,"治疗预后":17,"图像特征":17,"临床数据":9999,"智能筛查":16,"学大数据":16,"诊断算法":16,"不确定性":46,"医疗影像":16,"腺癌免疫":16,"免疫评分":16,"神经机制":16,"关键问题":33,"患者生存":16,"突变状态":16,"研究基础":16,"亟待解决":18,"临床诊断":16,"诊疗系统":15,"疗新策略":15,"策略研究":52,"自动识别":15,"多源异构":9999,"医学领域":15,"脑机接口":9999,"主动学习":15,"功能网络":15,"生物学特":15,"合多模态":15,"科研究所":15,"内容包括":38,"泛化能力":15,"主要原因":15,"关键方法":14,"精准评估":14,"早期胃癌":14,"分割方法":14,"治疗耐药":14,"不良事件":14,"特征学习":14,"生物标记":14,"转移预测":14,"处理方法":14,"乳腺癌分":14,"识别模型":14,"期乳腺癌":14,"预后模型":14,"早期复发":14,"联合影像":14,"肿瘤医院":14,"邮电大学":14,"青岛大学":14,"郑州大学":14,"目前临床":14,"提出假说":14,"影响患者":14,"分子机制":13,"咽癌预后":13,"多模态多":13,"算法构建":13,"神经退行":13,"特征构建":13,"丝状真菌":13,"模型建立":13,"糖尿病视":13,"细胞检测":13,"数据挖掘":9999,"风险模型":13,"瘤精准诊":13,"组学联合":13,"识别方法":13,"淋巴细胞":13,"心脑血管":13,"肠道菌群":13,"治疗反应":13,"化肝细胞":13,"患者术后":13,"预后价值":13,"发生发展":13,"蛋白质组":13,"数据进行":13,"重要作用":13,"研究热点":26,"目前缺乏":13,"决策支持":12,"高度近视":12,"乳头状癌":12,"检测算法":12,"处理技术":12,"恶性程度":12,"晚期肺癌":12,"图像辅助":12,"健康状态":12,"颅内动脉":12,"实证研究":12,"病早期预":12,"时变流场":12,"信号通路":12,"病理分析":12,"代谢组学":12,"学习框架":13,"成像技术":12,"预后判断":12,"抗癌药物":12,"学习理论":18,"新冠肺炎":12,"电子病历":9999,"功能障碍":12,"标注数据":9999,"诊断准确":12,"个体差异":12,"临床决策":9999,"进一步提":12,"重要临床":12,"准确评估":12,"关键因素":12,"治疗手段":12,"深入研究":23,"团队前期":12,"疗疗效评":11,"现实技术":11,"三维超声":11,"肿瘤组织":11,"心肌梗死":11,"模态图像":11,"特征缺失":11,"分割算法":11,"肝癌放疗":11,"分析技术":11,"重大疾病":11,"神经影像":11,"分子生物":11,"病理信息":11,"癌精准诊":11,"复杂数据":11,"自然语言":11,"学标志物":11,"自动检测":11,"病理特征":11,"术前预测":11,"融合方法":13,"量化评估":11,"耐药机制":11,"化疗耐药":11,"食管鳞癌":11,"认知功能":11,"多源数据":11,"脑电信号":11,"临床实践":11,"深度挖掘":11,"广泛应用":13,"目前尚无":11,"间异质性":11,"肝癌演进":10,"关键分子":10,"信息融合":42,"型糖尿病":10,"影像病理":10,"基础研究":10,"纤维化进":10,"分析理论":10,"影像诊断":9999,"局部复发":10,"异质性可":10,"分子影像":10,"性肺结节":10,"评估系统":10,"预测肝细":10,"测肝细胞":10,"评价方法":10,"临床价值":10,"疗效差异":10,"数据智能":10,"自动提取":10,"学习研究":28,"期宫颈癌":10,"替莫唑胺":10,"淋巴转移":10,"预测胶质":10,"液体活检":10,"细胞特征":10,"早期评价":10,"药物疗效":10,"甲状腺癌":10,"癌患者术":10,"细胞因子":10,"调控网络":10,"识别算法":10,"代谢紊乱":10,"预测疗效":10,"同济大学":18,"充分利用":10,"项目拟基":10,"人类健康":10,"不同类型":10,"影像信息":10,"治疗方法":10,"南京大学":10,"部分患者":10,"原因之一":10,"临床治疗":10,"组学结合":9,"儿童喘息":9,"喘息症状":9,"泌尿系统":9,"智慧诊疗":9,"免疫分型":9,"鼻咽癌预":9,"药物发现":9,"模型预测":14,"医疗健康":9,"肺癌精准":9,"深度卷积":9,"经典名方":9,"乳腺癌全":9,"肿瘤分割":9,"形态识别":9,"像大数据":9,"肝纤维化":9,"预测肺癌":9,"性可视化":9,"腺癌超声":9,"术后预后":9,"像特征提":9,"建模研究":9,"转移性肾":9,"人群筛选":9,"动态演进":9,"提取研究":9,"预测免疫":9,"疾病预测":9,"慢性咳嗽":9,"代谢网络":9,"认知障碍":9,"智能评估":9,"肠癌患者":9,"信号处理":9,"垂体腺瘤":9,"骨髓转移":9,"分割研究":9,"心电信号":9,"术后早期":9,"定量影像":9,"智能量化":9,"巨噬细胞":9,"数据构建":9,"耐药预测":9,"临床疗效":9,"评估方法":9,"研究显示":9,"改善患者":9,"快速发展":9,"预测准确":9,"模型训练":9,"大数据分":9,"临床问题":9,"影像学特":9,"发病机制":9,"肿瘤诊断":9,"传统影像":9,"迫切需要":9,"项目围绕":16,"临床意义":9,"影像学检":9,"生物学行":9,"超声造影":8,"评估研究":8,"新生血管":8,"肿瘤诊疗":8,"领域知识":8,"年龄相关":8,"智能处理":8,"超声数据":8,"学习挖掘":8,"数据处理":8,"危险分层":8,"真实世界":8,"机理研究":60,"智能分级":8,"预后综合":8,"射频信号":8,"伤口感染":8,"图像分割":9999,"心脏疾病":8,"结节良恶":8,"模式研究":8,"肿瘤分子":8,"功能成像":8,"损伤超声":8,"肝癌术前":8,"早期预判":8,"发热待查":8,"癌辅助诊":8,"儿童骨科":8,"影像分型":8,"诊断决策":8,"早期预警":8,"治疗术后":8,"前哨淋巴":8,"价值研究":8,"内异质性":8,"特征分析":8,"药品重定":8,"技术结合":8,"蛋白预测":8,"度量学习":8,"评估肝癌":8,"医学研究":8,"癌个体化":8,"诊疗决策":8,"解码研究":8,"肿瘤病理":8,"学习联合":8,"形态结构":8,"铂类化疗":8,"高危患者":8,"融合数据":8,"槟榔成瘾":8,"相关分子":8,"多时序多":8,"评估体系":8,"斑块进展":8,"放射治疗":8,"诊疗方法":8,"基因编辑":8,"人体三维":8,"影像分割":8,"病灶区域":8,"动力学模":8,"脑电情感":8,"学习探索":8,"融合临床":8,"复发模式":8,"治疗策略":8,"早期临床":8,"放疗抵抗":8,"肺癌患者":8,"工作基础":8,"临床经验":8,"吉林大学":12,"临床需求":8,"预测因子":8,"大学深圳":8,"动态变化":11,"解决上述":8,"测准确性":8,"临床难题":8,"病理医生":8,"重要手段":8,"改善预后":8,"患者治疗":8,"个体化诊":8,"精神疾病":8,"训练数据":8,"功能连接":8,"工程大学":26,"分子标记":7,"网络特征":7,"多模影像":7,"全基因组":7,"脊柱侧凸":7,"智能计算":7,"强化治疗":7,"误诊研判":7,"体外心脏":7,"心力衰竭":7,"技术构建":7,"颅脑畸形":7,"时间序列":9999,"心律失常":7,"活检组织":7,"精准量化":7,"嗜铬细胞":7,"瘤内基因":7,"非转移性":7,"病理分级":7,"肿瘤间质":7,"学习建立":7,"特征关联":7,"肿瘤表型":7,"介入开通":7,"训练模型":7,"多模态时":7,"黏液腺癌":7,"腺癌淋巴":7,"周围脂肪":7,"发育障碍":7,"辅助诊疗":7,"癌症病理":7,"检索方法":7,"组织器官":7,"图像重建":7,"医学知识":7,"预测肝癌":7,"网络深度":7,"分布特征":7,"运动意图":23,"卷积网络":7,"学脑网络":7,"药肺结核":7,"病理改变":7,"症状维度":7,"组织免疫":7,"生存预后":7,"切除术后":7,"手术预后":7,"病情进展":7,"细胞功能":7,"药物成瘾":7,"网络功能":7,"发育轨迹":7,"根管结构":7,"细胞分化":7,"肺纤维化":7,"早期筛查":7,"计算模型":7,"健康图像":7,"病灶分割":7,"不良反应":7,"反应预测":7,"遗传风险":7,"雷达人体":7,"层次融合":7,"血管分割":7,"非线性波":7,"循环肿瘤":7,"风险分层":7,"测胶质瘤":7,"肿瘤发生":7,"消融治疗":7,"肿瘤出芽":7,"患者进行":7,"智能模型":7,"治疗已成":7,"意义重大":7,"三个方面":10,"既往研究":7,"前期发现":7,"反映肿瘤":7,"实现精准":7,"癌症诊断":7,"诊断提供":7,"病理组织":7,"图像信息":7,"无法准确":7,"前期利用":7,"预测肿瘤":7,"获益人群":7,"尚不明确":7,"先验知识":7,"十分重要":7,"巨大挑战":11,"应用价值":12,"分类模型":7,"指导临床":7,"挖掘肿瘤":7,"生活质量":7,"常规影像":7,"临床信息":7,"预测提供":7,"复发率高":7,"神经系统":7,"用多模态":7,"肿瘤复发":7,"显著差异":7,"结构信息":7,"但目前尚":7,"手术治疗":7,"重要原因":7,"肝癌患者":7,"智能系统":6,"冠脉狭窄":6,"系统建立":6,"疾病预警":6,"预警平台":6,"混合现实":6,"结合证候":6,"干预研究":6,"破裂风险":6,"主要疾病":6,"临床误诊":6,"腺癌病理":6,"影像标注":6,"学习机制":18,"精准个体":6,"颅内血肿":6,"诊断体系":6,"肿瘤演进":6,"强化学习":9999,"眼电信号":6,"生理指标":6,"风险预警":6,"临床资料":6,"胆道闭锁":6,"椎体终板":6,"临床验证":6,"组织特异":6,"调控机理":12,"基因线路":6,"预测针刺":6,"基础理论":36,"特征识别":6,"代谢影像":6,"智慧医疗":9999,"维度特征":6,"学习建模":6,"实性结节":6,"腺癌诊断":6,"间质含量":6,"转移疗效":6,"预测胃癌":6,"路径规划":65,"肿瘤乏氧":6,"预测价值":6,"癫痫预后":6,"系统研发":6,"放疗剂量":6,"稀疏表示":6,"抑郁障碍":6,"诊断研究":6,"血运重建":6,"自杀危险":6,"时序影像":6,"活检技术":6,"癌侵袭性":6,"病变筛查":6,"治疗晚期":6,"分子边界":6,"流行病学":6,"异构信息":6,"模型算法":6,"膳食模式":6,"短期疗效":6,"脑电解码":6,"肿瘤血管":6,"合多组学":6,"多组学分":6,"组织成分":6,"结构特征":16,"个体化脑":6,"网络表征":6,"动态超声":6,"图像智能":6,"左室重构":6,"特征挖掘":6,"复发预测":6,"远端重构":6,"字典学习":6,"成像方法":6,"拉曼分选":6,"微生物组":6,"功能解析":6,"功能调节":6,"精准定位":9,"单抗联合":6,"术后急性":6,"近视控制":6,"算法模型":6,"脑微循环":6,"治疗响应":6,"超声射频":6,"肝癌早期":6,"腺癌化疗":6,"预后相关":6,"图像生成":6,"预测化疗":6,"脑梗死后":6,"多维数据":6,"免疫反应":6,"瘤胃发酵":6,"甲烷产量":6,"复合材料":6,"病发病率":6,"复杂条件":6,"心血管病":6,"交互指纹":6,"网络拓扑":6,"临床早期":6,"拉曼光谱":6,"成像系统":6,"自适应傅":6,"多模态视":6,"糖尿病患":6,"图像识别":6,"识别研究":6,"瘤周膨胀":6,"生境成像":6,"可视化分":6,"头颈部鳞":6,"分级诊断":6,"分化级别":6,"治疗早期":6,"早期疗效":6,"甲状腺良":6,"良性结节":6,"新型分子":6,"活检病理":6,"抗菌药物":6,"多组学标":6,"脑瘫中医":6,"知识驱动":11,"基础模型":6,"亟需解决":6,"年生存率":6,"研究工作":8,"一线治疗":6,"特征参数":6,"准确诊断":6,"另一方面":6,"严重危害":6,"开展研究":17,"提高诊断":6,"结果表明":6,"满足临床":6,"临床诊疗":6,"预测效能":6,"分子水平":6,"医疗资源":6,"临床病理":6,"东北大学":16,"结构网络":6,"核心问题":6,"特征进行":6,"主要因素":6,"模型泛化":6,"暨南大学":6,"缺乏精准":6,"层次特征":6,"研究团队":6,"图像处理":6,"项目拟通":6,"重要因素":6,"前期我们":6,"诊断效能":6,"深层特征":6,"分子关联":6,"证候分子":6,"深度网络":6,"难点问题":8,"医疗数据":6,"临床医学":6,"数据特征":6,"数据分布":6,"辅助临床":6,"可重复性":6,"公共卫生":6,"图像进行":6,"研究结果":6,"像数据库":6,"胃癌患者":6,"分析模型":6,"深圳大学":6,"分割模型":6,"研究提示":6,"预测患者":6,"应用前景":26,"治疗方式":6,"动物模型":6,"纹理特征":6,"治疗失败":6,"标准治疗":6,"代谢异常":6,"东南大学":20,"重点研究":34,"手术切除":6,"评估肿瘤":6,"术后病理":6,"预后极差":6,"不同模态":6,"特征表达":6,"指南推荐":6,"术前评估":6,"术前准确":6,"临床症状":6,"苏州大学":6,"经济负担":6,"西北大学":6,"显著提高":6,"治疗决策":6,"山东大学":14,"农业大学":6,"癌症患者":6,"影像组":783,"深度学":568,"批准号":513,"负责人":500,"文摘要":501,"多模态":419,"辅助诊":290,"法研究":587,"测模型":234,"神经网":218,"乳腺癌":206,"疗疗效":204,"术研究":248,"新辅助":163,"异质性":149,"学特征":127,"微环境":124,"磁共振":9999,"项目拟":115,"胶质瘤":112,"组学特":111,"模型研":107,"型研究":106,"效预测":105,"能辅助":104,"测研究":104,"大数据":9999,"疗效预":101,"淋巴结":99,"态影像":98,"模态影":96,"直肠癌":95,"多组学":9999,"预后预":91,"学研究":88,"标志物":87,"影像学":85,"肝细胞":82,"细胞癌":82,"可解释":81,"组学预":81,"像数据":79,"疗效评":75,"学习模":74,"智能诊":73,"多参数":73,"申请人":71,"癌免疫":70,"精准预":70,"科学院":80,"多中心":9999,"发风险":69,"视网膜":68,"像特征":67,"生物学":65,"精准诊":64,"基因组":64,"个体化":64,"学习方":63,"性肿瘤":62,"可视化":61,"鼻咽癌":60,"胰腺癌":60,"计算机":60,"诊断方":59,"断方法":59,"学数据":58,"后复发":57,"早期预":57,"癌患者":56,"肺结节":55,"进展期":55,"国人民":55,"效评估":54,"山大学":54,"研究发":54,"能诊断":53,"放化疗":53,"纤维化":53,"病理组":52,"通大学":62,"进一步":52,"化研究":91,"敏感性":51,"发病率":51,"治疗方":51,"甲状腺":50,"像分析":50,"京大学":48,"风险预":47,"智能分":47,"诊断模":46,"断模型":46,"准确性":46,"糖尿病":45,"相关性":45,"学习算":45,"测方法":45,"细胞瘤":45,"学模型":45,"肿瘤微":45,"学习预":44,"图像分":43,"影像特":43,"期胃癌":42,"期预测":42,"抑制剂":42,"疗方案":42,"们前期":42,"南大学":60,"性疾病":41,"研究基":78,"研究所":76,"预后评":40,"数据库":40,"析方法":39,"网络模":39,"度神经":39,"用深度":39,"智能预":39,"组学研":39,"蛋白质":38,"课题组":37,"但目前":37,"能影像":36,"最常见":36,"电信号":35,"影像分":35,"前列腺":35,"瘤免疫":35,"自适应":197,"瘤异质":35,"近年来":35,"膀胱癌":34,"癌预后":34,"学构建":34,"脑网络":34,"转录组":33,"数据分":33,"期肺癌":33,"微血管":32,"学方法":32,"性研究":31,"脑影像":31,"疗敏感":31,"态融合":30,"研究拟":30,"州大学":30,"系统研":29,"学分析":29,"新方法":29,"癌淋巴":29,"评估模":29,"学智能":29,"全切片":29,"单细胞":29,"组前期":29,"宫颈癌":28,"多维度":28,"跨模态":9999,"特异性":28,"疗效果":28,"生物标":28,"项目将":28,"化治疗":27,"癌精准":27,"多尺度":27,"预测方":27,"特征提":27,"组学分":27,"利用深":26,"学评估":26,"治疗效":26,"帕金森":26,"级别胶":26,"基因表":26,"肝转移":26,"多任务":36,"综合征":26,"国科学":82,"业大学":103,"淋巴瘤":25,"模态医":25,"疗耐药":25,"险评估":25,"侵袭性":25,"统研究":24,"数据集":9999,"注意力":24,"脑出血":24,"主动脉":24,"像深度":24,"准治疗":24,"自动分":24,"运动想":24,"细胞核":24,"心血管":24,"要原因":24,"脑功能":23,"像智能":23,"早期肺":23,"病早期":23,"卵巢癌":23,"自监督":23,"合影像":23,"癌影像":23,"癌肿瘤":23,"性特征":23,"准确率":23,"确预测":23,"疾病诊":22,"癌术后":22,"肿瘤分":22,"弱监督":22,"多序列":22,"个性化":22,"癌放疗":22,"标记物":22,"互作用":26,"临床诊":22,"准确预":22,"分子标":21,"用人工":21,"自动化":81,"学技术":21,"病理分":21,"分子特":21,"血管侵":21,"空间分":21,"患者生":21,"动力学":154,"大规模":35,"目前尚":21,"研究证":21,"图像数":21,"等问题":66,"良恶性":20,"疗影像":20,"网络构":20,"癌细胞":20,"抗网络":20,"病理全":20,"图卷积":20,"多时序":20,"病理学":20,"瘤影像":20,"法构建":19,"癌复发":19,"膜病变":19,"预测肺":19,"癌分子":19,"化预测":19,"组学方":19,"学领域":19,"腺癌分":19,"肺腺癌":19,"疗决策":19,"度认知":19,"层特征":19,"特征可":19,"图像特":19,"前期工":19,"死亡率":19,"疾病预":18,"型预测":18,"化合物":18,"不确定":97,"动脉瓣":18,"像辅助":18,"智能影":18,"启动子":18,"理特征":18,"险因素":18,"高通量":18,"微结构":18,"患者术":18,"疗预后":18,"分辨率":18,"疗方法":18,"待解决":19,"治疗前":18,"肿瘤诊":17,"多源异":17,"癌药物":17,"瘤分子":17,"预测肝":17,"颈动脉":17,"像技术":17,"治疗后":17,"外泌体":17,"突变状":17,"临床实":17,"像信息":17,"预后差":17,"药理学":16,"方法学":16,"新策略":16,"析研究":16,"测算法":16,"源异构":16,"精准评":16,"像分割":16,"瘤复发":16,"理信息":16,"多层次":16,"偏头痛":16,"青光眼":16,"疗抵抗":16,"疗反应":16,"瘤诊断":16,"细胞分":16,"动学习":16,"期复发":16,"质纤维":16,"构建基":16,"课题拟":16,"速发展":16,"科研究":16,"肿瘤医":16,"金标准":16,"临床医":16,"国内外":16,"化能力":16,"前临床":16,"影响患":16,"特发性":15,"病药物":15,"免疫分":15,"退行性":15,"影像标":15,"理研究":78,"险分层":15,"模型建":15,"智能化":58,"瘤精准":15,"征学习":15,"转移性":15,"度影像":15,"肾损伤":15,"理方法":15,"别模型":15,"发性肝":15,"理分析":15,"血管病":15,"病智能":15,"学诊断":15,"早期评":15,"精神病":15,"动脉粥":15,"脓毒症":15,"诊疗方":15,"非线性":75,"模型可":15,"新思路":15,"相结合":19,"准确评":15,"预实验":15,"提出假":15,"癌演进":14,"青少年":14,"态超声":14,"咽癌预":14,"模态多":14,"物筛选":14,"先天性":14,"重定位":14,"型建立":14,"健康状":14,"食管癌":14,"风险模":14,"先心病":14,"亚实性":14,"性预测":14,"性结节":14,"识别方":14,"结构化":35,"化数据":14,"脑血管":14,"期疗效":14,"前预测":14,"形态学":14,"亚临床":14,"神经元":14,"们提出":14,"研究多":27,"要作用":14,"症患者":14,"血管内":13,"空间转":13,"多视角":13,"理技术":13,"心脏病":13,"态图像":13,"脑肿瘤":13,"新技术":13,"动脉瘤":13,"学习建":13,"肺动脉":13,"学早期":13,"肝癌术":13,"放疗新":13,"成像技":13,"预后判":13,"构信息":13,"征相关":13,"可切除":13,"电子病":13,"心数据":13,"测技术":13,"高光谱":13,"要因素":13,"期发现":13,"要研究":26,"局限性":13,"拟利用":13,"迫切需":13,"提供新":13,"要临床":13,"确评估":13,"疗手段":13,"生存期":13,"们推测":13,"深入研":13,"诊方法":12,"建立基":20,"三维超":12,"维超声":12,"美沙酮":12,"术治疗":12,"量化肝":12,"切除术":12,"电子鼻":12,"多学科":12,"度特征":12,"病相关":12,"相关肺":12,"子生物":12,"疗效差":12,"包虫病":12,"自然语":12,"学标志":12,"化放疗":12,"病理特":12,"融合方":14,"建方法":15,"量化评":12,"化评估":12,"微生物":12,"征精准":12,"头颈部":12,"小气道":12,"学特性":12,"低剂量":12,"源数据":12,"冠心病":12,"组织学":12,"合临床":12,"量影像":12,"整合多":12,"致死率":12,"生存率":12,"标准化":12,"提出一":38,"疗领域":12,"度挖掘":12,"北大学":20,"述问题":12,"研究院":42,"提出基":52,"泛化性":12,"用影像":12,"一致性":26,"尚缺乏":12,"因之一":12,"肝移植":11,"疗平台":11,"性突变":11,"影像病":11,"能深度":11,"理模型":20,"肺栓塞":11,"肾结石":11,"态识别":11,"调控机":15,"像诊断":11,"学人工":11,"性肾损":11,"测肝细":11,"疗晚期":11,"临床价":11,"血清学":11,"高复发":11,"症诊断":11,"测胶质":11,"心肌病":11,"评估肝":11,"小肝癌":11,"性诊断":11,"肿瘤病":11,"联合多":11,"合肿瘤":11,"影像联":11,"术预后":11,"构建多":11,"构建预":11,"计方法":49,"相关分":11,"梗死后":11,"疗早期":11,"软组织":11,"化程度":11,"脑转移":11,"婴幼儿":11,"无监督":11,"化分析":11,"浸润性":11,"测疗效":11,"合治疗":11,"数据构":11,"一方面":11,"个方面":21,"前瞻性":11,"研究提":11,"测准确":11,"态变化":11,"分患者":11,"肿瘤内":11,"点问题":14,"临床治":11,"系统建":10,"喘息症":10,"平台研":10,"合模型":10,"疗剂量":10,"肺癌靶":10,"化影像":10,"构建脑":10,"深度多":10,"定量评":10,"量研究":10,"肝纤维":10,"早期非":10,"患者多":10,"脏疾病":10,"后预后":10,"多发性":10,"转移瘤":10,"融合分":10,"合组织":10,"腺癌诊":10,"内治疗":10,"构建新":10,"动态演":10,"脉闭塞":10,"学评价":10,"脑形态":10,"性癫痫":10,"瘤病理":10,"多视图":10,"脑白质":10,"智能评":10,"能评估":10,"食道癌":10,"像处理":10,"像联邦":10,"临床特":10,"技术探":10,"构建特":10,"贝叶斯":10,"组数据":10,"脑梗死":10,"精准化":10,"疗策略":10,"能量化":10,"期临床":10,"癌发病":10,"评估方":10,"确诊断":10,"研究方":10,"进行分":10,"治疗具":10,"病机制":10,"林大学":10,"利用多":10,"诊断效":10,"目前仍":10,"测肿瘤":10,"项目组":10,"病理医":10,"拟采用":10,"拟开展":21,"数据特":10,"高质量":10,"医学院":10,"复发率":10,"遗传学":10,"实验室":10,"索研究":9,"瘤诊疗":9,"量预测":9,"域知识":9,"病理检":9,"膝关节":21,"心脏电":9,"学机制":9,"驾驶员":9,"子放疗":9,"癌消融":9,"骨密度":9,"合评估":9,"根治性":9,"瘤患者":9,"甲基化":9,"癌诊断":9,"制肺癌":9,"儿童骨":9,"瘤辅助":9,"突变型":9,"特征分":9,"癌症病":9,"癌亚型":9,"量学习":9,"肝癌微":9,"法医学":9,"半监督":9,"态结构":9,"多基因":9,"生物组":9,"免疫疗":9,"学指标":9,"脑结构":9,"疗响应":9,"斑块进":9,"癌早期":9,"早期筛":9,"病原体":9,"转移灶":9,"维数据":9,"期智能":9,"跨视角":9,"病患者":9,"肿瘤发":9,"抗菌药":9,"需解决":9,"者进行":9,"像进行":9,"疗已成":9,"前期已":9,"准确度":9,"往研究":9,"项目针":54,"越来越":11,"法准确":9,"特征表":9,"性分析":15,"步构建":9,"仍缺乏":9,"癌治疗":9,"临床难":9,"数字化":9,"重复性":9,"要手段":9,"后病理":9,"筛选出":9,"学检查":9,"者治疗":9,"融合多":9,"生物物":8,"合管理":8,"肥胖症":8,"组测序":8,"构三维":8,"态信息":12,"合机制":8,"突变新":8,"体外心":8,"据知识":8,"像标注":8,"脑损伤":8,"胆管癌":8,"皮肿瘤":8,"取模型":8,"生成式":8,"病理多":8,"化进程":8,"化检测":8,"肺癌术":8,"定量化":8,"测关键":8,"原发灶":8,"特征关":8,"多态性":8,"肺癌放":8,"型包虫":8,"预训练":9999,"图像非":8,"瘤相关":8,"癌浸润":8,"图像重":8,"学知识":8,"来电者":8,"难治性":8,"布特征":8,"化相关":8,"步研究":8,"技术联":8,"皮肤病":8,"磨玻璃":8,"病情进":8,"成像方":8,"网络化":8,"训练集":8,"管结构":8,"射免疫":8,"多特征":8,"编辑器":8,"性检测":8,"不完备":8,"血管分":8,"风险分":8,"后乳腺":8,"高风险":8,"组学标":8,"关联性":8,"医舌诊":8,"治疗已":8,"可预测":8,"研究将":8,"数据量":8,"采用多":8,"预测效":8,"前期发":8,"现精准":8,"成本高":8,"临床病":8,"断提供":8,"差异大":8,"数据建":8,"哈尔滨":39,"分析模":8,"化精准":8,"研究结":8,"州师范":8,"外研究":8,"尚不明":8,"不明确":8,"大挑战":17,"用价值":15,"最主要":8,"不一致":8,"挑战性":11,"点研究":36,"海大学":8,"性治疗":8,"可实现":8,"方法可":8,"用多模":8,"无创性":8,"肝癌患":8,"脉狭窄":7,"临床分":7,"功能学":7,"组学多":7,"胰岛素":7,"癌病理":7,"学习机":19,"断体系":7,"合网络":7,"理指标":7,"细粒度":7,"病理结":7,"微小癌":7,"发性脑":7,"瘤转移":7,"维度特":7,"合特征":7,"胃早癌":7,"预测胃":7,"度数据":7,"精准分":7,"态时序":7,"序数据":7,"交互式":9,"跨领域":7,"领域跨":7,"度信息":7,"建预后":7,"瘤疗效":7,"用迁移":7,"学成像":7,"短期疗":7,"弱标注":7,"结构特":21,"构特征":21,"片数据":7,"炎患者":7,"网络表":7,"高分辨":7,"拟研究":7,"型毒素":7,"细胞膜":7,"脑早期":7,"型分析":7,"精准定":7,"手术后":7,"术后急":7,"能神经":7,"转分化":7,"后神经":7,"因果关":7,"复发性":7,"肝癌早":7,"瘤预后":7,"预后相":7,"性淋巴":7,"质子放":7,"类器官":7,"抑郁症":7,"多民族":7,"细胞内":7,"疾病发":7,"病发病":7,"自闭症":7,"编解码":7,"像识别":7,"像预测":7,"基因型":7,"分级诊":7,"相关结":7,"菌药物":7,"参数量":7,"一体化":51,"疗模式":7,"态特征":7,"征参数":7,"一系列":7,"严重危":7,"回顾性":7,"癌组织":7,"精准医":7,"副作用":7,"系统性":9,"疗资源":7,"性进展":7,"等特点":10,"不清楚":7,"性问题":15,"描述符":7,"复杂性":9,"开展基":17,"主要依":7,"探索基":7,"成功率":7,"构建一":11,"主观性":7,"会导致":7,"预后不":7,"研究已":7,"方面具":7,"深度网":7,"率高达":7,"能力不":9,"项目首":7,"疗数据":7,"模型能":7,"分布不":7,"助临床":7,"可重复":7,"前期基":7,"预后极":7,"化疗后":7,"进行深":7,"要治疗":7,"利用人":7,"测患者":7,"疗方式":7,"灵敏度":7,"目前国":7,"组学等":7,"学等多":7,"临床指":7,"不同模":7,"显示出":7,"前评估":7,"学信息":7,"癌诊疗":7,"项目旨":7,"型系统":6,"模态信":11,"多流形":6,"法工具":6,"抗衰老":6,"膜疾病":6,"轻中度":6,"受治者":6,"规范化":6,"恶性心":6,"拓扑学":6,"急性肺":6,"治疗结":6,"性心肌":6,"法预测":6,"构建影":6,"亚区域":6,"域特征":6,"综合评":6,"态功能":6,"癌智能":6,"放疗后":6,"自组装":6,"髋关节":6,"合病理":6,"患者基":6,"脑退变":6,"助影像":6,"经直肠":6,"前病理":6,"分级评":6,"大血管":6,"智能建":6,"建立肝":6,"针刺疗":6,"合功能":6,"化模型":7,"维影像":6,"儿童脑":6,"脑发育":6,"范畴论":6,"建模型":6,"诊疗模":6,"肺大疱":6,"肾脏病":6,"度度量":6,"术评估":6,"疗研究":6,"物预测":6,"海默症":6,"诊断分":6,"白质异":6,"导免疫":6,"症不同":6,"患者肝":6,"细胞微":6,"代谢标":6,"后左室":6,"态评估":6,"征早期":6,"小训练":6,"病理自":6,"声治疗":6,"性建模":6,"网络扩":6,"亚型分":6,"单基因":6,"跨诊断":6,"评估肾":6,"期治疗":6,"机制探":6,"分流术":6,"粒计算":6,"隐匿性":6,"晚期肝":6,"期肝癌":6,"头颈癌":6,"信息引":6,"域泛化":6,"肺炎病":6,"性波动":6,"靶蛋白":6,"叶分解":6,"查方法":6,"度研究":6,"预测可":6,"模型用":6,"楔前叶":6,"细胞结":6,"抗机制":6,"结肠癌":6,"预测非":6,"治疗不":6,"正相关":6,"患病率":6,"效治疗":6,"疗药物":6,"要问题":6,"浙江省":6,"项目基":14,"等方面":25,"学习分":6,"分析多":6,"患者数":6,"大部分":6,"单模态":6,"建立一":6,"一种基":19,"研究融":6,"更精准":6,"知识库":6,"老龄化":6,"影响因":6,"一套基":6,"要方法":6,"选治疗":6,"确识别":6,"深层次":6,"前期通":6,"拟提出":9,"质结构":6,"但临床":6,"已证实":6,"临床预":6,"前诊断":6,"用临床":6,"效果不":6,"数据缺":6,"信息等":6,"三方面":9,"生机制":6,"已经成":6,"立预测":6,"检出率":6,"导致不":6,"不可逆":6,"合不同":6,"患者个":6,"等多维":6,"切入点":6,"期评估":6,"程研究":6,"现肿瘤":6,"临床表":6,"实现术":6,"疾病进":6,"疗提供":6,"量评估":6,"现术前":6,"测精度":6,"能够提":6,"组织内":6,"脑连接":6,"预测标":6,"可挖掘":6,"超进展":6,"率最高":6,"申请者":6,"影像":1428,"学习":1093,"组学":1053,"预测":1044,"大学":871,"模型":827,"诊断":796,"数据":748,"信息":795,"深度":727,"治疗":717,"智能":967,"申请":596,"特征":590,"辅助":587,"肿瘤":581,"技术":607,"细胞":538,"内容":561,"类型":528,"批准":514,"依托":510,"资助":503,"字段":500,"疗效":488,"模态":481,"临床":471,"病理":459,"网络":444,"人工":442,"多模":439,"图像":424,"预后":416,"患者":405,"免疫":379,"早期":353,"神经":351,"腺癌":341,"评估":335,"精准":316,"基因":296,"融合":294,"机制":286,"医学":282,"关键":328,"肺癌":249,"系统":604,"疾病":241,"算法":239,"乳腺":227,"前期":222,"风险":215,"重要":215,"分子":212,"转移":199,"复发":196,"医科":196,"准确":194,"机器":2123,"化疗":187,"识别":187,"功能":179,"异质":170,"生物":165,"超声":161,"结构":274,"淋巴":151,"质性":151,"诊疗":147,"组织":146,"肝癌":146,"血管":146,"药物":146,"环境":784,"迁移":143,"胶质":143,"学特":143,"分割":142,"基础":166,"发现":138,"不同":137,"检测":153,"联合":130,"科学":167,"术后":127,"微环":125,"作用":123,"参数":123,"知识":141,"动脉":119,"量化":117,"磁共":117,"恶性":115,"代谢":114,"结节":112,"个体":112,"成像":111,"北京":111,"效预":110,"型研":110,"复杂":442,"分型":108,"评价":107,"直肠":106,"突变":104,"自动":247,"挖掘":103,"后预":101,"肠癌":101,"课题":101,"放疗":100,"晚期":100,"态影":99,"癌新":99,"发展":112,"提取":98,"提供":98,"提高":100,"胃癌":97,"解释":96,"定量":96,"影响":109,"缺乏":95,"解决":165,"蛋白":93,"空间":203,"学院":100,"标志":90,"动态":361,"学研":89,"建模":192,"数字":87,"信号":86,"耐药":86,"癌症":86,"导致":86,"决策":176,"医疗":84,"健康":84,"卷积":84,"因素":84,"肝细":83,"医院":83,"术前":82,"模式":87,"像数":82,"局部":81,"胰腺":81,"差异":81,"处理":80,"效评":79,"儿童":79,"三维":98,"发病":79,"筛选":78,"像分":78,"能诊":74,"网膜":74,"增强":81,"手术":253,"体化":71,"训练":129,"标准":71,"驱动":357,"像特":70,"监督":70,"效果":70,"探索":102,"综合":69,"心脏":69,"理论":287,"常见":68,"价值":68,"疗方":68,"咽癌":67,"形态":67,"期诊":67,"策略":210,"指标":65,"期预":65,"纤维":64,"手段":64,"严重":64,"筛查":63,"联邦":63,"认知":111,"肺结":62,"意义":62,"国人":62,"方案":62,"断方":61,"状态":112,"发生":61,"人民":61,"白质":60,"标注":60,"脑电":60,"分类":60,"开展":144,"能够":60,"异构":74,"实验":60,"敏感":59,"障碍":74,"损伤":58,"后复":58,"区域":58,"表达":58,"分布":151,"复旦":58,"无法":58,"预警":57,"选择":57,"精神":57,"癌患":57,"病率":57,"传统":70,"之一":57,"病变":56,"反应":56,"学科":56,"生存":56,"感性":55,"任务":267,"能力":205,"维度":54,"主动":114,"放化":54,"亚型":54,"进一":54,"监测":53,"电子":53,"抑制":53,"显著":53,"变化":59,"一步":53,"科技":119,"原因":52,"活检":52,"生成":61,"运动":666,"关联":52,"甲状":51,"优化":355,"脑胶":51,"关系":51,"浸润":51,"特点":51,"工作":67,"标记":50,"发性":50,"测方":50,"人群":50,"交通":110,"多源":60,"阿尔":49,"尔茨":49,"海默":49,"调控":96,"多维":49,"程度":49,"同时":49,"图谱":48,"验证":48,"时间":48,"新型":65,"能分":48,"学模":48,"医生":48,"检查":48,"挑战":86,"断模":47,"改善":47,"国医":47,"表明":47,"确性":47,"研发":46,"体系":71,"期胃":46,"首先":96,"水平":46,"症状":45,"快速":99,"干预":45,"序列":45,"特异":45,"表征":62,"整合":44,"阴性":44,"肺炎":44,"指导":44,"癫痫":43,"急性":43,"异常":42,"病灶":42,"不足":58,"泛化":41,"切除":41,"适应":307,"无创":41,"反映":41,"高度":40,"理学":40,"用深":40,"尺度":40,"结果":40,"眼底":40,"重大":40,"间质":40,"慢性":40,"近年":40,"演进":39,"表示":39,"针刺":39,"切片":39,"多种":39,"死亡":39,"提升":83,"视角":38,"定位":172,"能影":38,"特性":122,"浙江":38,"最常":38,"表型":37,"期非":37,"框架":56,"食管":37,"侵袭":37,"合多":37,"遗传":37,"大量":37,"证实":37,"部分":37,"质量":50,"消融":36,"剂量":36,"转录":36,"心肌":36,"分层":36,"期肺":36,"因子":36,"核心":46,"前列":36,"不良":36,"学评":36,"用机":36,"显示":36,"率高":36,"年来":36,"癌预":35,"学分":35,"光谱":35,"危险":35,"级别":35,"需求":129,"之间":35,"颈癌":34,"癌术":34,"缺失":34,"据分":34,"异性":34,"分级":34,"学方":34,"时序":34,"语义":61,"改变":34,"学可":34,"不能":34,"降低":34,"困难":34,"带来":34,"解析":35,"新方":33,"全切":33,"转化":33,"层次":33,"人前":33,"管理":32,"癌放":32,"发育":32,"引导":32,"初步":32,"斑块":32,"循环":32,"放射":32,"面临":51,"巨大":32,"狭窄":31,"鉴定":31,"平台":35,"定性":105,"瘤分":31,"出血":31,"性肺":31,"乏氧":31,"性肾":31,"大脑":31,"获得":31,"已成":31,"统研":30,"冠状":30,"视觉":346,"确定":131,"疗后":30,"解码":30,"方式":53,"经验":30,"团队":30,"第一":30,"宫颈":29,"混合":52,"病人":29,"跨模":29,"拓扑":38,"检索":29,"感染":29,"成瘾":29,"多层":29,"评分":29,"描述":29,"难题":49,"全球":29,"四川":29,"广泛":41,"热点":49,"器官":28,"学图":28,"梗死":28,"性心":28,"肾脏":28,"响应":48,"常规":28,"师范":28,"精度":108,"明显":28,"深入":41,"医药":28,"测序":27,"癌肝":27,"生理":32,"膜病":27,"原发":27,"别胶":27,"优势":28,"判断":27,"鳞癌":27,"分期":27,"全面":27,"获取":54,"密切":27,"效率":98,"难点":27,"瓶颈":36,"注意":26,"事件":27,"心病":26,"低级":26,"连接":26,"硬化":26,"明确":26,"理工":134,"突破":49,"围绕":63,"尚无":26,"山东":26,"瘤诊":25,"测量":45,"性脑":25,"瘤内":25,"癌分":25,"脂肪":25,"理分":25,"较低":25,"癌微":25,"性特":25,"生长":25,"亟待":25,"外科":25,"用多":25,"等多":29,"角度":25,"近视":24,"获益":24,"误诊":24,"预判":24,"脏病":24,"病早":24,"通路":24,"交互":375,"癌肿":24,"分辨":24,"瘤周":24,"分化":24,"探讨":24,"确预":24,"单一":24,"限制":26,"性能":136,"关节":105,"协同":524,"多视":23,"高效":94,"化分":23,"密度":23,"后研":23,"量分":23,"规律":45,"多时":23,"不可":23,"模拟":23,"正常":23,"西医":23,"充分":29,"规模":44,"表现":23,"支持":22,"队列":22,"胸部":22,"行性":22,"年龄":22,"用人":22,"管癌":22,"染色":22,"肠道":22,"通量":22,"头颈":22,"病情":22,"条件":79,"动力":174,"力学":208,"工程":71,"准化":22,"亟需":22,"确诊":22,"思路":22,"工业":217,"成功":22,"揭示":39,"南京":42,"假说":22,"颅内":21,"良恶":21,"发症":21,"世界":21,"像检":21,"动物":21,"自然":50,"学标":21,"性肝":21,"菌群":21,"轻度":21,"重构":39,"病毒":21,"控制":1289,"诱导":21,"相互":21,"高维":21,"增加":21,"精确":74,"阶段":21,"产生":21,"国内":21,"疗前":21,"一医":21,"冠脉":20,"现实":22,"证候":20,"合物":20,"癌复":20,"靶区":20,"想象":20,"化预":20,"配准":20,"语言":20,"理特":20,"标签":20,"心电":20,"借助":20,"制定":20,"形成":39,"重点":82,"较大":20,"实际":53,"收集":20,"局限":20,"深圳":29,"安全":243,"目标":352,"依据":20,"发挥":20,"天津":24,"一致":28,"脊柱":19,"介导":19,"像标":19,"时空":40,"机理":305,"探针":19,"合分":19,"灌注":19,"血清":19,"高通":19,"态学":19,"化性":19,"多个":19,"采集":20,"效能":19,"接受":19,"社会":38,"出现":19,"深层":19,"第四":19,"微观":19,"实时":99,"移植":18,"疗新":18,"前瞻":18,"强化":298,"不明":18,"态图":18,"源异":18,"测肝":18,"抵抗":18,"周围":18,"药品":18,"心理":18,"像技":18,"变性":18,"因果":18,"腺瘤":18,"肾病":18,"复合":41,"探究":18,"外泌":18,"口腔":18,"感知":608,"实践":18,"科研":18,"拟基":18,"内外":18,"青岛":18,"然后":24,"提示":18,"造成":22,"航空":46,"航天":70,"推测":18,"第二":18,"州医":18,"药理":17,"破裂":17,"多重":17,"工具":17,"度分":17,"推理":50,"化肝":17,"真实":17,"治性":17,"瘤复":17,"理信":17,"度影":17,"癌诊":17,"肾损":17,"运用":17,"偏头":17,"肝脏":17,"包虫":17,"鉴别":17,"脑机":17,"重建":25,"难治":17,"源性":17,"病肾":17,"证据":17,"新冠":17,"子病":17,"颈部":17,"隐匿":17,"线性":82,"缓解":17,"同步":17,"型可":17,"建基":17,"数量":17,"先验":17,"依赖":31,"前沿":29,"既往":17,"漏诊":17,"取得":17,"两个":21,"资源":65,"人类":45,"生命":17,"使得":26,"包含":17,"西北":17,"骨折":16,"专家":18,"智慧":16,"态多":22,"编码":16,"退行":16,"舌诊":16,"疫苗":16,"位置":41,"险分":16,"病因":16,"型建":16,"脑卒":32,"康复":321,"骨髓":16,"移性":16,"前后":16,"纳米":16,"稀疏":16,"建预":16,"边界":16,"期评":16,"质子":16,"靶点":16,"脉粥":16,"脓毒":16,"变量":16,"重复":16,"致死":16,"关注":17,"尚未":16,"直接":16,"可用":16,"相似":16,"很大":16,"耗时":16,"确评":16,"尚不":16,"病例":16,"可靠":52,"青少":15,"短期":15,"癌靶":15,"体外":15,"颅脑":15,"胎儿":15,"真菌":15,"重定":15,"传感":149,"实性":15,"性结":15,"肺部":15,"脑血":15,"猝死":15,"期疗":15,"芯片":15,"像联":15,"调节":24,"约束":130,"型分":15,"病历":15,"先进":18,"人体":124,"死率":15,"极大":15,"拟通":15,"随访":15,"常用":15,"引入":21,"们提":15,"首选":15,"潜力":15,"场景":255,"医师":15,"最大":15,"交叉":15,"受限":46,"主观":15,"层面":15,"文献":15,"范围":53,"纹理":15,"指南":15,"法医":14,"导航":187,"衰老":14,"栓塞":14,"化进":14,"透明":19,"虫病":14,"理解":57,"心脑":14,"瘤病":14,"炎症":14,"垂体":14,"物组":14,"病原":14,"体积":14,"形状":18,"减少":14,"良好":14,"期发":14,"创新":52,"要研":27,"统计":14,"效应":16,"香港":14,"迫切":16,"负担":14,"海量":14,"非常":14,"西安":24,"长期":21,"率低":21,"女性":14,"杭州":14,"蕴含":14,"们推":14,"前景":30,"假设":14,"造影":13,"新生":13,"合机":35,"畸形":13,"流形":13,"嵌入":13,"维超":13,"经典":13,"全景":13,"子放":13,"度多":13,"实证":13,"度特":13,"判别":13,"活性":15,"抑郁":13,"良性":13,"皮肤":13,"化评":13,"成分":13,"多元":15,"管结":13,"不完":16,"物理":64,"丰富":13,"大小":13,"诊治":13,"报道":13,"三个":24,"出一":40,"客观":13,"满足":47,"根据":23,"性差":25,"具体":27,"出基":53,"可行":13,"高发":13,"十分":13,"独立":13,"不一":13,"引起":22,"不断":13,"创性":13,"肥胖":12,"喘息":12,"性突":12,"癌病":12,"像病":12,"房颤":12,"血肿":12,"化学":12,"规范":12,"理模":12,"结石":12,"资料":12,"组合":12,"内镜":12,"学深":12,"微小":15,"眼病":12,"瘤自":12,"性可":12,"心音":12,"像非":12,"容积":12,"期结":12,"闭塞":12,"高复":12,"持续":25,"疗模":12,"测胶":12,"度量":12,"高危":12,"拉曼":12,"估计":63,"皮层":12,"单抗":12,"死后":12,"化程":12,"完备":12,"回归":12,"病患":12,"紊乱":12,"能量":29,"合治":12,"演变":12,"映射":29,"一直":12,"缺少":12,"容易":12,"危害":12,"展基":12,"各种":12,"失败":12,"国际":12,"性进":12,"等方":29,"但现":12,"聚焦":16,"生活":12,"联系":12,"性分":17,"扫描":12,"依靠":12,"一定":12,"疗法":12,"贵州":12,"已经":12,"完整":12,"内部":12,"不均":12,"集成":26,"激酶":11,"鲁棒":91,"全身":11,"学异":11,"致病":11,"标测":11,"二维":11,"扩大":11,"胆道":11,"指纹":11,"性基":11,"量评":11,"光声":11,"甲基":11,"缺血":11,"性偏":11,"建新":11,"动提":11,"自杀":11,"肥厚":11,"色素":11,"角膜":11,"能评":11,"轨迹":126,"内窥":11,"聚类":11,"暴露":11,"民族":11,"编辑":11,"雷达":36,"域自":11,"跨域":11,"合成":11,"血液":11,"单核":11,"合理":11,"适用":26,"癌发":11,"制约":34,"设备":27,"活动":11,"不佳":11,"仍存":11,"疗具":11,"病机":11,"确度":11,"效提":11,"等特":16,"一套":11,"推荐":11,"结局":11,"威胁":11,"检出":11,"宏观":11,"类别":11,"典型":25,"法可":11,"视频":10,"泌尿":10,"量预":10,"用基":10,"表皮":10,"学机":10,"病多":10,"驾驶":222,"离子":10,"终板":10,"合评":10,"射频":10,"根治":10,"瘤患":10,"适合":10,"介入":52,"路径":117,"骨科":10,"缺氧":10,"症病":10,"流行":10,"营养":10,"片数":10,"铂类":10,"负荷":10,"逆转":10,"耦合":137,"移动":145,"矩阵":10,"合数":10,"扩散":10,"析多":10,"尿液":10,"抽取":10,"层级":10,"远期":10,"癌早":10,"肉瘤":10,"类器":10,"肾癌":10,"维数":10,"周期":10,"性检":10,"弥散":10,"人脑":10,"表面":15,"情感":16,"环路":10,"妊娠":10,"菌药":10,"随机":27,"脑瘫":10,"自主":374,"现象":10,"患病":10,"疗已":10,"甚至":10,"完成":48,"创伤":10,"误差":17,"较差":10,"最佳":10,"阻碍":10,"推广":10,"度不":10,"解剖":10,"不清":10,"国家":13,"变异":10,"昆明":10,"高达":10,"要依":10,"性等":25,"较好":10,"学能":10,"京医":10,"来源":10,"试验":10,"缺陷":10,"安徽":10,"探测":55,"新兴":10,"公共":15,"化诊":10,"后病":10,"出发":25,"北工":10,"患儿":10,"噪声":10,"学检":10,"血流":10,"经济":13,"新疆":10,"互补":10,"独特":10,"农业":10,"学多":9,"态信":15,"形多":9,"一代":13,"研判":9,"脑损":9,"胆管":9,"理指":9,"粒度":9,"椎体":9,"理结":9,"理多":9,"亚区":9,"进程":9,"晕厥":9,"伤口":9,"节瘤":9,"复吸":9,"肝病":9,"能成":9,"多态":9,"态性":9,"开通":9,"规划":382,"度数":9,"瘤相":9,"域跨":9,"像重":9,"来电":9,"保真":9,"癌个":9,"膳食":9,"变标":9,"结核":9,"狼疮":9,"左室":9,"靶标":9,"根管":9,"小鼠":9,"弥漫":9,"后脑":9,"像素":9,"立体":13,"期肝":9,"原油":9,"成因":9,"病发":9,"分解":9,"收敛":18,"水肿":9,"发模":9,"能谱":9,"型评":9,"刺激":16,"损害":9,"体质":9,"医舌":9,"脑区":9,"积累":9,"一线":9,"多数":9,"往往":11,"机遇":9,"观察":9,"诸多":19,"首要":9,"展开":46,"途径":9,"早诊":9,"第三":9,"刻画":9,"共享":54,"仍然":13,"但存":9,"克服":9,"帮助":9,"要求":37,"保护":9,"调整":18,"逐渐":9,"呼吸":9,"化精":9,"模块":22,"不高":9,"特定":21,"卫生":9,"能否":9,"立预":9,"可通":9,"可逆":9,"应答":9,"灵敏":9,"阳性":9,"学等":9,"难度":17,"疑难":8,"能学":8,"黄斑":8,"合参":8,"型人":8,"基质":8,"衰竭":8,"失常":8,"瞌睡":8,"效性":17,"物重":8,"癌自":8,"痉挛":12,"荧光":8,"前病":8,"瘤间":8,"含量":8,"适宜":8,"药研":8,"性评":12,"态时":9,"序数":8,"核分":8,"跟腱":8,"度信":8,"基底":8,"热线":8,"实例":8,"弱标":8,"学脑":8,"构特":27,"理改":8,"高分":8,"心外":8,"重症":8,"匹配":35,"毒素":8,"物成":8,"像可":8,"执行":86,"性大":8,"多能":8,"型肝":8,"共识":8,"瘤预":8,"应预":8,"妇女":8,"胞内":8,"材料":53,"体素":8,"性波":8,"函数":18,"型多":8,"比剂":8,"痧象":8,"谱图":8,"首次":8,"但由":8,"相同":8,"王晓":8,"化特":8,"精细":14,"更好":8,"儿科":8,"等不":8,"术方":8,"系列":8,"很多":8,"完全":25,"率仅":8,"用性":16,"预防":8,"总体":8,"专业":8,"单模":8,"逐年":8,"大多":10,"杂性":8,"少量":8,"心衰":8,"但仍":8,"替代":8,"合不":8,"最新":8,"增长":8,"型能":8,"分重":8,"激活":8,"辐射":8,"依然":8,"区分":8,"算方":8,"广西":8,"模糊":20,"强度":13,"用前":8,"寻找":8,"显像":8,"度高":14,"考虑":61,"海南":8,"物证":7,"合现":7,"能可":7,"化智":7,"预研":7,"瘤变":7,"测预":7,"细化":9,"疗结":7,"平扫":7,"局灶":7,"动图":7,"四维":7,"堵塞":7,"法预":7,"域特":7,"性关":7,"退变":7,"能建":7,"因多":7,"演化":10,"建设":7,"化模":7,"学鉴":7,"瘤多":7,"援助":7,"病生":7,"卡铂":7,"行病":7,"物预":7,"远端":7,"多肽":7,"分选":7,"能解":7,"同作":7,"性建":7,"窥镜":7,"多分":7,"重塑":7,"学层":7,"像生":7,"疗精":7,"计划":7,"癌间":7,"性变":7,"内源":7,"接种":7,"宿主":7,"瘤胃":7,"甲烷":7,"合型":7,"态感":24,"配体":7,"合大":7,"联用":7,"态视":7,"查方":7,"牙齿":7,"别研":7,"突触":7,"病转":7,"学术":7,"测可":7,"产后":7,"态分":7,"小梁":7,"遗忘":10,"描绘":7,"癌高":7,"变分":7,"迅速":7,"首位":7,"率不":7,"人数":7,"完善":13,"法存":9,"另一":7,"但尚":7,"很难":7,"日益":10,"纳入":7,"大部":7,"种基":7,"更精":7,"加重":7,"延缓":7,"要方":7,"拟合":7,"避免":10,"老年":7,"致盲":7,"电图":7,"解读":7,"助医":7,"率较":7,"唯一":7,"人口":7,"可提":7,"肉眼":7,"诊率":7,"部位":7,"果不":7,"后续":7,"构造":9,"循证":7,"现出":7,"升高":7,"能提":11,"争议":7,"清扫":7,"整体":18,"发新":7,"最后":13,"性低":7,"去噪":7,"统一":19,"抗体":7,"性发":7,"法分":7,"现术":7,"近期":7,"量数":7,"实体":7,"捕捉":7,"测标":7,"构成":7,"瘤生":7,"率最":7,"最高":7,"性不":14,"用户":16,"简单":7,"学表":7,"组成":15,"细菌":7,"心房":6,"栈式":6,"静脉":6,"病性":6,"阑尾":6,"老化":6,"量机":6,"展预":6,"广义":6,"遴选":6,"识不":6,"效标":6,"度测":6,"合发":6,"小儿":6,"瘫痪":6,"学计":6,"癌变":6,"性骨":6,"因分":6,"变模":6,"测脑":6,"要基":6,"眼前":6,"用模":6,"罕见":6,"野生":6,"钙化":6,"区内":6,"因人":6,"检验":6,"疗可":6,"谱学":6,"性相":6,"辅诊":6,"意识":6,"超高":6,"型主":6,"夹层":6,"腔内":6,"合脑":6,"疗靶":6,"最优":66,"像解":6,"海马":6,"星形":6,"起源":6,"维标":6,"癌生":6,"可变":11,"癌栓":6,"管壁":6,"耳甲":6,"电针":6,"复方":6,"源多":6,"瘤图":6,"解耦":10,"复原":6,"打印":6,"分离":14,"多通":6,"黎曼":6,"期相":6,"度组":6,"癌疗":6,"记忆":26,"生态":6,"失语":6,"全新":6,"好地":6,"操作":281,"恢复":12,"华东":6,"单个":6,"内分":6,"分泌":6,"作者":13,"支撑":17,"产物":6,"用大":6,"现状":7,"未来":21,"忽略":6,"们将":6,"然存":6,"码器":6,"架构":43,"划分":6,"变特":6,"穿刺":27,"光学":11,"断层":6,"逐步":6,"术可":6,"确地":6,"性强":14,"种新":13,"前提":12,"性生":6,"早治":6,"发表":6,"改进":11,"法不":6,"晓东":6,"广州":6,"普遍":8,"量不":6,"现代":9,"实用":9,"量大":6,"人员":15,"测试":9,"瓣膜":6,"稳定":122,"个层":6,"姜志":6,"者前":6,"注成":6,"范式":6,"整个":6,"可获":6,"两种":6,"不仅":9,"度大":11,"通常":9,"西南":6,"可作":6,"瘤基":6,"治愈":6,"但因":6,"来发":6,"将深":6,"期肾":6,"二者":6,"决定":6,"时机":6,"极具":6,"疗成":6,"用已":6,"大连":16,"温州":6,"现不":6,"性地":12,"药性":6,"用药":6,"存活":6,"婷婷":6,"隐私":6,"多智能体强化学习":68,"机器人关键技术研":43,"器人关键技术研究":43,"外骨骼康复机器人":36,"肢外骨骼康复机器":32,"多智能体深度强化":22,"智能体深度强化学":22,"能体深度强化学习":22,"协同控制方法研究":21,"国人民解放军国防":20,"人民解放军国防科":20,"民解放军国防科技":20,"解放军国防科技大":20,"放军国防科技大学":20,"运动控制方法研究":14,"血管介入手术机器":14,"管介入手术机器人":14,"大规模无人机集群":13,"协作控制方法研究":13,"外骨骼机器人关键":13,"手功能康复机器人":12,"国科学院深圳先进":12,"科学院深圳先进技":12,"学院深圳先进技术":12,"院深圳先进技术研":12,"深圳先进技术研究":12,"圳先进技术研究院":12,"深度强化学习算法":11,"主要研究内容包括":11,"无人机集群智能协":10,"人机集群智能协同":10,"介电弹性体驱动器":10,"软体机器人动力学":10,"交互控制方法研究":10,"南京信息工程大学":10,"国科学院沈阳自动":10,"科学院沈阳自动化":10,"学院沈阳自动化研":10,"院沈阳自动化研究":10,"沈阳自动化研究所":10,"式下肢外骨骼康复":9,"骨骼机器人关键技":9,"骼机器人关键技术":9,"环境感知方法研究":9,"人机交互控制方法":9,"机器人遥操作系统":9,"自适应导航方法研":8,"适应导航方法研究":8,"机器人协同运动控":8,"器人协同运动控制":8,"移动机器人自主导":8,"动机器人自主导航":8,"运动规划方法研究":8,"机器人技能学习研":8,"器人技能学习研究":8,"感知关键技术研究":8,"驱动控制方法研究":8,"康复外骨骼机器人":8,"协调控制方法研究":8,"手术机器人关键技":8,"术机器人关键技术":8,"外骨骼关键技术研":8,"骨骼关键技术研究":8,"控制关键技术研究":8,"康复机器人人机交":8,"复机器人人机交互":8,"遥操作手术机器人":8,"大范围复杂动态场":8,"范围复杂动态场景":8,"自主导航方法研究":8,"接触黏土微观结构":8,"智能控制方法研究":8,"多水下机器人系统":8,"机器人系统分布式":8,"事件触发自适应控":8,"件触发自适应控制":8,"群体智能算法研究":8,"目标检测方法研究":8,"南京航空航天大学":8,"智能体强化学习算":8,"能体强化学习算法":8,"无人机智能抗干扰":7,"人机智能抗干扰通":7,"机智能抗干扰通信":7,"直驱式两自由度压":7,"驱式两自由度压电":7,"式两自由度压电驱":7,"两自由度压电驱动":7,"自由度压电驱动器":7,"无人机载超宽带三":7,"人机载超宽带三维":7,"机载超宽带三维穿":7,"载超宽带三维穿墙":7,"超宽带三维穿墙雷":7,"宽带三维穿墙雷达":7,"无人驾驶船舶自主":7,"人驾驶船舶自主航":7,"驾驶船舶自主航行":7,"驶船舶自主航行决":7,"船舶自主航行决策":7,"工业机器人运动控":7,"业机器人运动控制":7,"机器人运动控制系":7,"器人运动控制系统":7,"水下移动作业机器":7,"肢康复外骨骼机器":7,"内河无人驾驶船舶":7,"触黏土微观结构特":7,"黏土微观结构特征":7,"多模集群敏捷协同":7,"模集群敏捷协同控":7,"集群敏捷协同控制":7,"珠三角工业机器人":7,"三角工业机器人制":7,"角工业机器人制造":7,"复杂工业生产流程":7,"杂工业生产流程工":7,"工业生产流程工艺":7,"业生产流程工艺改":7,"生产流程工艺改造":7,"外骨骼机器人设计":6,"机器人社会自适应":6,"智能抗干扰通信技":6,"能抗干扰通信技术":6,"带三维穿墙雷达人":6,"三维穿墙雷达人体":6,"维穿墙雷达人体目":6,"穿墙雷达人体目标":6,"墙雷达人体目标姿":6,"雷达人体目标姿态":6,"达人体目标姿态估":6,"人体目标姿态估计":6,"复杂环境下机器人":6,"不同层时变问题求":6,"同层时变问题求解":6,"强化学习决策方法":6,"室外复杂视觉条件":6,"无人机群智能认知":6,"人机群智能认知频":6,"机群智能认知频谱":6,"群智能认知频谱共":6,"智能认知频谱共享":6,"无人机边缘计算网":6,"人机边缘计算网络":6,"人运动控制系统故":6,"运动控制系统故障":6,"动控制系统故障诊":6,"控制系统故障诊断":6,"机器人操作技能学":6,"器人操作技能学习":6,"森林巡检无人机集":6,"林巡检无人机集群":6,"骨骼肌肉协调跳跃":6,"骼肌肉协调跳跃机":6,"肌肉协调跳跃机理":6,"协作目标搜索控制":6,"全自主无人艇编队":6,"自主无人艇编队协":6,"主无人艇编队协同":6,"无人艇编队协同控":6,"人艇编队协同控制":6,"分层特征学习方法":6,"视觉环境感知系统":6,"网联汽车群体智能":6,"农用无人空气动力":6,"用无人空气动力船":6,"视认目标驾驶环境":6,"微创手术软体机器":6,"创手术软体机器人":6,"助行膝关节外骨骼":6,"视觉手势遥操作控":6,"觉手势遥操作控制":6,"高功率密度介电弹":6,"功率密度介电弹性":6,"率密度介电弹性体":6,"变刚度软体机械臂":6,"经输尿管肾内介入":6,"输尿管肾内介入手":6,"尿管肾内介入手术":6,"管肾内介入手术机":6,"肾内介入手术机器":6,"内介入手术机器人":6,"腕协同康复训练机":6,"协同康复训练机器":6,"同康复训练机器人":6,"仿螳螂虾翻滚式软":6,"螳螂虾翻滚式软体":6,"螂虾翻滚式软体机":6,"虾翻滚式软体机器":6,"翻滚式软体机器人":6,"套索仿生柔顺驱动":6,"机械臂主动安全交":6,"械臂主动安全交互":6,"异构多水下机器人":6,"构多水下机器人系":6,"焊接机器人路径编":6,"接机器人路径编程":6,"融合生理状态感知":6,"电波传播智能预测":6,"波传播智能预测模":6,"传播智能预测模型":6,"非完全同态多模型":6,"机协同探索航迹规":6,"协同探索航迹规划":6,"多康复模式下人机":6,"康复模式下人机协":6,"复模式下人机协作":6,"深海潜器热液区自":6,"海潜器热液区自主":6,"潜器热液区自主作":6,"器热液区自主作业":6,"可穿戴外肢体机器":6,"穿戴外肢体机器人":6,"腰部助力外骨骼机":6,"部助力外骨骼机器":6,"助力外骨骼机器人":6,"机器人多任务学习":6,"代理模型辅助群体":6,"理模型辅助群体智":6,"模型辅助群体智能":6,"装配技能泛化能力":6,"配技能泛化能力提":6,"技能泛化能力提升":6,"无人机协同边缘计":6,"人机协同边缘计算":6,"扑翼飞行机器人目":6,"翼飞行机器人目标":6,"飞行机器人目标检":6,"行机器人目标检测":6,"仿生上肢康复机器":6,"生上肢康复机器人":6,"欠驱动刚柔机械臂":6,"非线性无人机编队":6,"移动机器人视觉伺":6,"动机器人视觉伺服":6,"多无人机柔性吊挂":6,"半导体智能制造系":6,"导体智能制造系统":6,"模块化柔性上肢外":6,"块化柔性上肢外骨":6,"化柔性上肢外骨骼":6,"柔性上肢外骨骼康":6,"性上肢外骨骼康复":6,"环境下多机器人系":6,"境下多机器人系统":6,"自主学习智能柔顺":6,"主学习智能柔顺控":6,"学习智能柔顺控制":6,"机器人主动安全协":6,"器人主动安全协作":6,"机器人末端执行器":6,"仿生滑翔机器海豚":6,"非线性多智能体系":6,"线性多智能体系统":6,"分布式多智能体深":6,"布式多智能体深度":6,"式多智能体深度强":6,"体深度强化学习算":6,"西安电子科技大学":6,"两个关键科学问题":6,"机器人关键技术":50,"京航空航天大学":34,"介入手术机器人":30,"哈尔滨工业大学":27,"动控制方法研究":22,"手部康复机器人":17,"无人机集群智能":14,"机器人视觉感知":14,"机器人自主导航":14,"微创手术机器人":14,"介电弹性体驱动":14,"移动作业机器人":13,"自适应控制研究":13,"机器人自主学习":13,"功能康复机器人":13,"环境下自动驾驶":13,"机器人人机交互":13,"移动机器人视觉":12,"外骨骼人机交互":12,"软体机器人驱动":12,"多传感信息融合":11,"人机协作机器人":11,"大范围复杂动态":11,"柔性手术机器人":11,"多智能体分布式":11,"智能软体机器人":10,"机器人运动规划":10,"家庭服务机器人":10,"自适应导航方法":9,"机器人协同运动":9,"双臂协作机器人":9,"机器人技能学习":9,"智能机器人视觉":9,"肢外骨骼机器人":9,"外骨骼关键技术":9,"多无人机协同探":9,"手术机器人系统":9,"扑翼飞行机器人":9,"机器人视觉伺服":9,"机器人协同机理":8,"肌肉骨骼机器人":8,"编队分布式控制":8,"康复机器人优化":8,"性控制方法研究":8,"无人空气动力船":8,"手术机器人自主":8,"机器人控制研究":8,"软连续体机械臂":8,"半导体智能制造":8,"康复机器人系统":8,"无标定视觉伺服":8,"国科学技术大学":8,"个关键科学问题":8,"机器人基础理论":7,"无人机自主导航":7,"不同层时变问题":7,"月基机器人装配":7,"无人艇编队协同":7,"空间大型机械臂":7,"慢性病致病因素":7,"腰部推拿机器人":7,"空地协同物联网":7,"机器人主动安全":7,"分布式多智能体":7,"足式越野机器人":7,"等关键科学问题":7,"智能巡检机器人":6,"月面巡视机器人":6,"无人机视觉目标":6,"车载无人机系统":6,"机器人装配技能":6,"约束多目标优化":6,"机械臂仿生运动":6,"多足软体机器人":6,"多臂空间机器人":6,"机器人机构设计":6,"果实采摘机器人":6,"全天时复杂背景":6,"地面侦察机器人":6,"无人机路径规划":6,"机器人轨迹规划":6,"外科手术机器人":6,"无人机集群系统":6,"机器人协同控制":6,"运动障碍物检测":6,"机器人高性能柔":6,"城轨列车高精度":6,"仿壁虎复合吸附":6,"仿生柔性机械臂":6,"管道焊接机器人":6,"多目标运动规划":6,"康复机器人变阻":6,"水下无线光通信":6,"无线光通信网络":6,"仿生机器人系统":6,"无人艇协同编队":6,"肿瘤细胞外基质":6,"蔬果采摘机器人":6,"机共融装配技能":6,"变刚度手足复用":6,"驱动器控制方法":6,"重载四足机器人":6,"仿胃软体机器人":6,"柔性体自动操控":6,"智能手机机器人":6,"公共服务机器人":6,"机器人康复训练":6,"哈尔滨理工大学":6,"耦合动力学模型":6,"哈尔滨工程大学":6,"大学深圳研究院":6,"空间非合作目标":6,"控制方法研究":189,"外骨骼机器人":79,"深度强化学习":75,"自动化研究所":54,"肢康复机器人":39,"自动驾驶汽车":34,"协同控制研究":28,"无人驾驶船舶":27,"强化学习算法":27,"多智能体系统":26,"北京理工大学":26,"协同控制方法":24,"感知方法研究":23,"导航方法研究":21,"柔顺控制研究":20,"协调控制研究":20,"多水下机器人":20,"强化学习方法":19,"控制技术研究":18,"多无人机协同":18,"优化方法研究":17,"运动规划研究":17,"环境感知方法":17,"协作控制方法":17,"肢康复外骨骼":17,"遥操作机器人":17,"决策方法研究":16,"规划方法研究":16,"视觉环境感知":16,"复杂动态场景":16,"非结构化环境":16,"武汉理工大学":16,"能康复机器人":15,"运动规划方法":15,"交互控制方法":15,"式下肢外骨骼":14,"复杂动态环境":14,"人机交互方法":14,"水声通信网络":14,"北京科技大学":14,"柔性定制作业":13,"多机器人系统":13,"人机协同控制":13,"机器人动力学":13,"智能控制方法":13,"无人集群系统":13,"目标检测方法":13,"递归神经网络":13,"人机共融环境":12,"技能学习研究":12,"传感信息融合":12,"运动控制研究":12,"动态环境下基":12,"操作技能学习":12,"控制关键技术":12,"性手术机器人":12,"外肢体机器人":12,"双混联机器人":12,"南京理工大学":12,"信息工程大学":12,"北京交通大学":12,"协同运动控制":11,"模型预测控制":11,"微装配机器人":11,"膝关节外骨骼":11,"能软体机器人":11,"翼飞行机器人":11,"人机交互控制":11,"神经网络控制":11,"机器人智能化":10,"环境下机器人":10,"足仿生机器人":10,"机构设计理论":10,"协调控制方法":10,"复杂交通环境":10,"机器人多任务":10,"手术机器人导":10,"机器人自适应":10,"迁移强化学习":10,"强化学习研究":10,"微观结构特征":10,"多传感器融合":10,"数据协同驱动":10,"南方科技大学":10,"大连理工大学":10,"控制策略研究":9,"强化学习控制":9,"多机器人协同":9,"容错方法研究":9,"轨迹规划研究":9,"复杂环境感知":9,"协同控制理论":9,"路径规划方法":9,"融合方法研究":9,"自主导航方法":9,"手术机器人自":9,"自动驾驶车辆":9,"连续体机械臂":9,"编队控制研究":9,"编队控制方法":9,"群体智能优化":9,"多源信息融合":9,"机器人自主运":9,"生产流程工艺":9,"不确定性环境":9,"问题展开研究":9,"主要内容包括":9,"镜手术机器人":8,"智能协同控制":8,"路径优化研究":8,"强化学习决策":8,"运动控制系统":8,"水下环境感知":8,"软体机器人仿":8,"高端智能制造":8,"无人艇编队协":8,"优化策略研究":8,"结构优化研究":8,"协同方法研究":8,"协同调控机理":8,"学习控制研究":8,"轨迹规划方法":8,"软体机器人自":8,"协作机制研究":8,"机器人力触觉":8,"环境感知技术":8,"目标识别方法":8,"集群敏捷协同":8,"交互方法研究":8,"异构无人机群":8,"人机运动相容":8,"磁流变执行器":8,"机器人自动化":8,"智能制造系统":8,"智能柔顺控制":8,"四旋翼无人机":8,"物理人机交互":8,"分布式自适应":8,"多智能体协同":8,"浙江工业大学":8,"广东工业大学":8,"分层强化学习":7,"运动控制策略":7,"机器人力控制":7,"时变问题求解":7,"动态数据驱动":7,"仿真交通场景":7,"边缘计算网络":7,"环境下无人机":7,"类人双臂移动":7,"协作目标搜索":7,"自主环境感知":7,"全自主无人艇":7,"协调运动规划":7,"柔顺控制方法":7,"视觉感知方法":7,"目标驾驶环境":7,"动态目标跟踪":7,"柔性人工肌肉":7,"人工肌肉纤维":7,"神经环路调控":7,"简化步态模型":7,"生理状态感知":7,"探索航迹规划":7,"神经形态视觉":7,"群体智能涌现":7,"跨介质航行器":7,"多旋翼无人机":7,"人机交互机制":7,"动态开放环境":7,"重度崎岖地形":7,"蔬果采摘机器":7,"交互式机器人":7,"操作协同优化":7,"自动驾驶系统":7,"复杂作业场景":7,"多智能体博弈":7,"复杂社会困境":7,"多智能体网络":7,"视觉伺服控制":7,"单片三维集成":7,"检测机理研究":6,"无人机载雷达":6,"弱刚度零部件":6,"无人机集群通":6,"冗余度机械臂":6,"频谱共享机制":6,"人机协作系统":6,"机器人多目标":6,"人机共融协作":6,"屈伸交替助力":6,"复杂工业装备":6,"数字孪生模型":6,"智能设计方法":6,"地表多维信息":6,"联机器人机构":6,"骨骼机器人仿":6,"三维目标分类":6,"轮足式机器人":6,"运动机理研究":6,"高性能机器人":6,"关节置换手术":6,"船舶主动干扰":6,"不确定非线性":6,"捕获自旋目标":6,"移动机器人组":6,"智能下肢假肢":6,"信息共享模型":6,"避障控制方法":6,"人机偏差模型":6,"踝康复机器人":6,"人机协作任务":6,"负障碍物检测":6,"高自由度系统":6,"微型无人机群":6,"机器人环境自":6,"集群协作控制":6,"人机交互协同":6,"型飞行机器人":6,"仿蝠鲼机器人":6,"不稳定信息流":6,"直觉模糊博弈":6,"导电捻曲纤维":6,"多源数据驱动":6,"碾压智能控制":6,"触滑觉传感器":6,"柔性薄板部件":6,"非结构化路面":6,"足式机器人高":6,"认知导航模型":6,"地协同机器人":6,"高速混行汇流":6,"驾驶态势感知":6,"海上搜救方案":6,"神经场景表达":6,"高层建筑消防":6,"机器人系统集":6,"协同环境感知":6,"可重复出入水":6,"复杂非结构化":6,"协同编队控制":6,"自感知执行器":6,"脉冲神经网络":6,"重型运载火箭":6,"人触滑觉感知":6,"自主安全操作":6,"轨迹自主规划":6,"主动运动意图":6,"耦合运动机理":6,"三维重建方法":6,"智能容错控制":6,"联邦学习机制":6,"跨光谱多传感":6,"磁性一级相变":6,"软体微机器人":6,"海上变化检测":6,"观测受限场景":6,"镜像铣削系统":6,"仿乌贼机器人":6,"多模态多层次":6,"协同优化控制":6,"约束视觉伺服":6,"自主智能学习":6,"共享控制策略":6,"视触融合感知":6,"多智能体长期":6,"康复训练效率":6,"强化学习理论":6,"强化学习框架":6,"大连海事大学":6,"北京工业大学":6,"天津理工大学":6,"南京邮电大学":6,"河北工业大学":6,"山东科技大学":6,"康复机器人":9999,"手术机器人":9999,"软体机器人":135,"骨骼机器人":87,"外骨骼机器":80,"移动机器人":77,"机器人系统":75,"无人机集群":73,"体强化学习":70,"服务机器人":57,"机器人关键":55,"自动化研究":55,"机器人自主":54,"水下机器人":53,"机器人视觉":50,"工业机器人":48,"协作机器人":42,"机器人协同":39,"深度神经网":38,"京理工大学":38,"机器人运动":37,"足式机器人":35,"自适应控制":34,"机器人智能":32,"机器人辅助":30,"六足机器人":30,"仿生机器人":29,"化学习算法":28,"多智能体系":27,"康复外骨骼":27,"知方法研究":27,"介电弹性体":27,"装配机器人":26,"研究内容包":26,"北工业大学":26,"化方法研究":25,"动力学建模":25,"焊接机器人":25,"无人机协同":24,"无人艇集群":23,"机器人机构":22,"四足机器人":22,"双臂机器人":22,"巡检机器人":21,"机器人驱动":21,"作业机器人":21,"机器人导航":20,"采摘机器人":20,"柔性机械臂":20,"机器人研究":19,"机械臂智能":19,"机器人感知":19,"柔性外骨骼":19,"机器人技术":19,"软体机械臂":19,"飞行机器人":19,"机器人设计":18,"机器人装配":18,"设计方法研":18,"非结构环境":18,"遥操作系统":18,"机器人仿生":17,"机器人安全":17,"末端执行器":17,"机器人控制":17,"结构化环境":17,"智能机器人":16,"机器人快速":16,"外骨骼人机":16,"系统分布式":16,"实现机器人":16,"技术研究院":16,"海理工大学":16,"机器人作业":15,"计算机视觉":9999,"耦合动力学":15,"无人艇编队":15,"分布式控制":15,"人机交互方":15,"机器人人机":15,"水声通信网":15,"血管介入手":15,"旋翼无人机":15,"环境适应性":15,"人运动规划":14,"神经可塑性":14,"机器人动力":14,"人集群系统":14,"混联机器人":14,"机器人自动":14,"同运动控制":13,"多目标优化":13,"迹规划研究":13,"空间机器人":13,"手功能康复":13,"无人机编队":13,"环境自适应":13,"合方法研究":13,"能柔顺控制":13,"异构无人艇":13,"机器人应用":13,"项目拟开展":13,"提出一种基":13,"机器人主动":12,"多传感信息":12,"态数据驱动":12,"机器人动态":12,"工业互联网":12,"移动机械臂":12,"机器人结构":12,"自主无人艇":12,"非线性系统":12,"高精度定位":12,"互作用机理":12,"人机协作机":12,"助力外骨骼":12,"障碍物检测":12,"大范围复杂":12,"作机制研究":12,"非合作目标":12,"提升机器人":12,"动力学特性":12,"机器人基础":11,"无人机系统":11,"蛇形机械臂":11,"巡检无人机":11,"机器人技能":11,"环境下无人":11,"机械手系统":11,"机械臂运动":11,"仿鹰眼视觉":11,"机器人领域":11,"智能化水平":11,"共融机器人":10,"无人机自主":10,"压电驱动器":10,"机械臂控制":10,"多机器人协":10,"性运动规划":10,"外骨骼系统":10,"域迁移学习":10,"动机理研究":10,"肢外骨骼机":10,"遥操作控制":10,"迹规划方法":10,"机器人目标":10,"仿蝠鲼机器":10,"安保机器人":10,"介入机器人":10,"区自主作业":10,"分布式协同":10,"无人艇协同":10,"编队控制方":10,"触融合感知":10,"式多智能体":10,"京工业大学":10,"强化学习决":9,"控技术研究":9,"强化学习协":9,"机器人场景":9,"自适应柔顺":9,"感知机器人":9,"机器人操作":9,"性控制方法":9,"觉感知方法":9,"机器人定位":9,"协同调控机":9,"机器人柔顺":9,"机器人环境":9,"遥操作手术":9,"体机器人自":9,"交互作用机":9,"机器人路径":9,"能控制研究":9,"特种机器人":9,"人机交互机":9,"飞行器智能":9,"无人网联车":9,"弱刚性结构":9,"多智能体协":9,"智能体协同":9,"康复训练效":9,"等关键科学":9,"动控制策略":8,"抗干扰通信":8,"无人机视觉":8,"不同层时变":8,"共融协作机":8,"灾难性遗忘":8,"动力学分析":8,"软体多指手":8,"控机理研究":8,"物流机器人":8,"协调运动规":8,"自动驾驶视":8,"机器人舒适":8,"化设计方法":8,"高功率密度":8,"水下航行器":8,"运动障碍物":8,"经食道超声":8,"控方法研究":8,"域适应方法":8,"机器人多模":8,"无人机仿生":8,"无线光通信":8,"建方法研究":8,"动态不确定":8,"机器人刚柔":8,"细胞外基质":8,"多柔体系统":8,"机器人集群":8,"化算法研究":8,"复位机器人":8,"助行外骨骼":8,"多模态信息":8,"模型不确定":8,"社会自适应":7,"小物体检测":7,"机共融协作":7,"非设定任务":7,"预训练模型":7,"机械臂仿生":7,"限时间稳定":7,"声搜索算法":7,"非线性控制":7,"机器人步态":7,"车群体智能":7,"温敏水凝胶":7,"优化设计方":7,"力控制技术":7,"全天时复杂":7,"机器人轨迹":7,"空间机械臂":7,"双边遥操作":7,"输尿管肾内":7,"训练机器人":7,"机器人构型":7,"动力学耦合":7,"多模态传感":7,"能预测模型":7,"机协同探索":7,"力触觉感知":7,"多康复模式":7,"变阻抗控制":7,"毫米级管道":7,"旋翼飞行机":7,"飞行机械臂":7,"助群体智能":7,"触滑觉感知":7,"觉感知机理":7,"多模态感知":7,"式控制方法":7,"综采工作面":7,"能源互联网":7,"自适应包覆":7,"天车机器人":7,"用强化学习":7,"研究机器人":7,"项目提出一":7,"解决机器人":7,"等关键技术":7,"动力学参数":7,"系统动力学":7,"无人驾驶车":6,"行运动规划":6,"预测性维护":6,"机器人协调":6,"多目标路径":6,"自适应优化":6,"自适应认知":6,"动力学系统":6,"非理想条件":6,"线轨迹规划":6,"启发式运动":6,"不完善信息":6,"域环境感知":6,"脑损伤康复":6,"混合云架构":6,"动轨迹跟踪":6,"多介质环境":6,"外骨骼设计":6,"机器人柔性":6,"海洋能利用":6,"机器人实时":6,"机器人临床":6,"自主机器人":6,"非连续地形":6,"外骨骼机构":6,"多视认目标":6,"穿戴外骨骼":6,"肌肉纤维束":6,"多模态干预":6,"危化品泄漏":6,"动力学设计":6,"输尿管软镜":6,"心墙堆石坝":6,"效鲁棒协作":6,"稳定性分析":6,"力触觉反馈":6,"型运动控制":6,"助手机器人":6,"机器人位姿":6,"小型无人机":6,"力触觉再现":6,"高海拔地区":6,"分布式驱动":6,"动态多任务":6,"控制智能化":6,"人系统集群":6,"业生产网络":6,"自组织覆盖":6,"不确定横漂":6,"变负载工况":6,"动机理分析":6,"室内机器人":6,"容错控制方":6,"复合机器人":6,"机器人识别":6,"仿人触滑觉":6,"直觉化人机":6,"半主动柔性":6,"多智能体规":6,"软体外骨骼":6,"强化学习型":6,"级自动驾驶":6,"合环境感知":6,"能学习方法":6,"自适应传输":6,"协同抗干扰":6,"抗干扰方法":6,"多任务协同":6,"处理器集群":6,"多模式融合":6,"个性化建模":6,"化控制方法":6,"软体执行器":6,"协作机械臂":6,"驱动器故障":6,"态优化设计":6,"最优一致性":6,"定时间收敛":6,"机器人群体":6,"视觉传感器":6,"南科技大学":6,"建立机器人":6,"海海事大学":6,"提高机器人":6,"项目拟围绕":6,"工程研究所":6,"国地质大学":6,"控制方法":293,"多智能体":216,"控制研究":197,"体机器人":151,"软体机器":138,"环境感知":126,"自动驾驶":118,"协同控制":116,"人机交互":9999,"运动规划":9999,"运动控制":112,"骨骼机器":88,"外骨骼机":86,"机器人自":85,"移动机器":78,"复杂环境":77,"人机协作":71,"业机器人":70,"足机器人":65,"作机器人":59,"人机协同":58,"肢外骨骼":57,"康复训练":57,"机器人关":56,"机器人视":54,"动态环境":54,"机器人协":50,"规划方法":50,"协调控制":50,"自主导航":9999,"柔顺控制":9999,"群体智能":47,"感知方法":46,"优化方法":45,"规划研究":45,"智能控制":44,"控制策略":43,"式机器人":43,"目标检测":9999,"多机器人":40,"视觉伺服":40,"肢康复机":40,"技能学习":39,"智能制造":39,"航空航天":39,"机器人运":38,"控制技术":38,"机器人多":38,"编队控制":38,"无人驾驶":37,"联机器人":36,"力学模型":36,"优化设计":35,"复杂动态":35,"轨迹规划":35,"仿生机器":34,"自主学习":34,"自主作业":34,"清华大学":34,"介入手术":33,"哈尔滨工":33,"体机械臂":32,"控制理论":31,"非结构化":31,"机器人高":30,"优化研究":30,"决策方法":30,"智能协同":30,"机器人技":30,"运动机理":30,"控制问题":30,"多无人机":30,"人机共融":29,"无人机群":29,"关键科学":29,"目标识别":28,"机器人仿":28,"微创手术":28,"接机器人":28,"导航方法":27,"人工肌肉":27,"机器人动":26,"动态场景":26,"交互控制":26,"力学建模":26,"集群系统":26,"环境下基":25,"机器人导":25,"行机器人":25,"控制系统":24,"机构设计":24,"通信网络":24,"湖南大学":24,"展开研究":24,"视觉感知":23,"机器人机":23,"臂机器人":23,"国防科技":23,"控制算法":23,"能机器人":22,"智能感知":22,"智能优化":22,"协同优化":22,"感知机理":21,"协作控制":21,"采摘机器":21,"血管介入":21,"异构无人":21,"集群智能":20,"性外骨骼":20,"系统设计":20,"设计理论":20,"复杂场景":20,"操作系统":20,"多无人艇":20,"手部康复":20,"多传感器":20,"事件触发":20,"翼无人机":20,"环境适应":20,"电子科技":20,"传感信息":19,"柔顺交互":19,"功能康复":19,"交互方法":19,"智能学习":19,"机器人主":18,"学习控制":18,"装配技能":18,"操作技能":18,"容错控制":18,"水下环境":18,"轨迹跟踪":18,"精确定位":18,"遥操作机":18,"环境下多":18,"协同运动":17,"机器人柔":17,"自主无人":17,"阻抗控制":17,"互作用机":17,"任务规划":17,"目标跟踪":17,"未知环境":17,"工业生产":17,"优化问题":17,"协同感知":16,"自主控制":16,"机器人力":16,"复杂工业":16,"系统建模":16,"结构设计":16,"机理分析":16,"机器人人":16,"跟踪控制":16,"运动障碍":16,"决策规划":16,"翼飞行机":16,"运动能力":16,"优化算法":16,"灵巧操作":16,"力学特性":16,"系统智能":15,"交互机制":15,"边缘计算":9999,"作用机理":15,"负障碍物":15,"交互作用":15,"空地协同":15,"态势感知":15,"协同探索":15,"无人集群":15,"网络控制":15,"合机器人":15,"机器人具":15,"适应能力":15,"人体运动":15,"模无人机":14,"柔性定制":14,"协调运动":14,"频谱共享":14,"集群协同":14,"交通场景":14,"自主感知":14,"室内环境":14,"机器人操":14,"最优控制":14,"理论研究":14,"移动作业":14,"智能汽车":14,"复杂地形":14,"交通环境":14,"环境下自":14,"智能决策":14,"避障控制":14,"意图理解":14,"系统协同":14,"运动特性":14,"觉传感器":14,"共享控制":14,"交互环境":14,"实验验证":14,"代理模型":14,"刚柔耦合":14,"融合感知":14,"机器人应":14,"定位方法":14,"海洋环境":14,"视觉系统":14,"先进技术":14,"无法满足":14,"实际应用":14,"信息工程":14,"感知能力":14,"天津大学":14,"动力学特":14,"机器人基":13,"共融环境":13,"无人机载":13,"致动机理":13,"无人系统":13,"数字孪生":9999,"动机械臂":13,"液态金属":13,"线性系统":13,"环境交互":13,"安全策略":13,"感知系统":13,"语义分割":13,"型无人机":13,"主动安全":13,"工作环境":13,"协同驱动":13,"人机运动":13,"规划模型":13,"人机系统":12,"路径优化":12,"型机器人":12,"共融协作":12,"智能设计":12,"自主航行":12,"图像声呐":12,"持续学习":12,"任务能力":12,"智能容错":12,"主动感知":12,"机器海豚":12,"意图识别":12,"应急救援":12,"机器人目":12,"仿生柔性":12,"主动康复":12,"微观结构":12,"协作机制":12,"柔性手术":12,"状态感知":12,"神经形态":12,"触觉感知":12,"康复模式":12,"机器人变":12,"机械臂运":12,"镜像铣削":12,"家庭服务":12,"鹰眼视觉":12,"智能体分":12,"自主智能":12,"海事大学":12,"问题展开":12,"科学技术":12,"技术大学":12,"燕山大学":12,"南开大学":12,"机械臂仿":11,"进化算法":11,"推理方法":11,"创新设计":11,"拒止环境":11,"位姿估计":11,"驱动控制":11,"骨骼系统":11,"目标运动":11,"机器人能":11,"学习智能":11,"复杂交通":11,"自主运动":11,"狭窄空间":11,"空气动力":11,"体驱动器":11,"协作任务":11,"力学设计":11,"柔性抓取":11,"保机器人":11,"作业方法":11,"协同作业":11,"入机器人":11,"触觉反馈":11,"水下自主":11,"机协同探":11,"分布式协":11,"深海潜器":11,"驾驶车辆":11,"机器人刚":11,"智能驱动":11,"运载火箭":11,"动自由度":11,"多源信息":11,"生产流程":11,"三维重建":11,"稳定控制":11,"制造系统":11,"因果推理":11,"操作能力":11,"优化控制":11,"地图构建":11,"影响规律":11,"任务需求":11,"主要内容":11,"智能技术":11,"视觉信息":10,"微多普勒":10,"时变问题":10,"响应机制":10,"场景生成":10,"力学分析":10,"故障诊断":10,"运动学习":10,"目标抓取":10,"认知机制":10,"运动轨迹":10,"作业理论":10,"机器人双":10,"水下移动":10,"三维点云":10,"机器人实":10,"优化策略":10,"感知增强":10,"自主识别":10,"化设计方":10,"目标感知":10,"可穿戴外":10,"复杂背景":10,"功率密度":10,"协同康复":10,"接触黏土":10,"资源分配":10,"目标自主":10,"超级电容":10,"精准穿刺":10,"感知技术":10,"航迹规划":10,"信息感知":10,"生产网络":10,"连续体机":10,"协同编队":10,"调度优化":10,"绳索牵引":10,"神经肌肉":10,"作业场景":10,"刚性结构":10,"目标位置":10,"驱动机理":10,"水下作业":10,"智能体协":10,"机器视觉":10,"规划问题":10,"多模态信":10,"发展趋势":10,"研究人机":10,"学习能力":10,"环境信息":10,"运动功能":10,"手术操作":10,"姿态估计":9,"问题求解":9,"学习决策":9,"融合智能":9,"自然交互":9,"人体动作":9,"生成方法":9,"动力学分":9,"肌肉骨骼":9,"协同规划":9,"骨骼肌肉":9,"稳定性评":9,"跟踪方法":9,"立体视觉":9,"精确感知":9,"决策理论":9,"高端智能":9,"作业控制":9,"盲源分离":9,"信息处理":9,"语义地图":9,"视觉搜索":9,"臂遥操作":9,"深空探测":9,"外科手术":9,"虚拟仿真":9,"柔顺驱动":9,"复合吸附":9,"耦合机理":9,"生理状态":9,"模态传感":9,"训练方法":9,"机器人工":9,"作业关键":9,"机载图像":9,"作业规划":9,"机构创成":9,"鲁棒控制":9,"驾驶决策":9,"交互机理":9,"优化理论":9,"通信条件":9,"软驱动器":9,"变化检测":9,"安全协作":9,"环境影响":9,"式自适应":9,"一种新型":9,"模型参数":9,"定位精度":9,"提取方法":9,"网络结构":9,"场景语义":9,"生物力学":9,"技术瓶颈":9,"重点突破":9,"项目拟针":9,"作业环境":9,"激光雷达":9,"通信技术":8,"度机械臂":8,"两自由度":8,"人体目标":8,"协作系统":8,"视觉条件":8,"仿生手指":8,"位姿感知":8,"三维目标":8,"目标分类":8,"人体关节":8,"关键控制":8,"自主决策":8,"搜索算法":8,"型机械臂":8,"模式切换":8,"驾驶环境":8,"人体肌骨":8,"人机偏差":8,"驾驶场景":8,"光纤光栅":8,"动态目标":8,"动作基元":8,"肌肉纤维":8,"复杂阵地":8,"米波雷达":8,"生物启发":8,"集群协作":8,"患者意图":8,"物理交互":8,"协同学习":8,"水下视觉":8,"畸形矫正":8,"柔性薄板":8,"安全交互":8,"调节机制":8,"高性能柔":8,"机器人构":8,"海上搜救":8,"力触觉感":8,"协同智能":8,"重大工程":8,"多模集群":8,"推理研究":8,"驱动方法":8,"环境约束":8,"系统稳定":8,"动态开放":8,"安全可靠":8,"全局优化":8,"机械臂变":8,"蔬果采摘":8,"觉感知机":8,"工艺改造":8,"多模态感":8,"多自主体":8,"协作通信":8,"考虑复杂":8,"复杂网络":8,"未知竞争":8,"观测受限":8,"复杂作业":8,"融合环境":8,"机器人抓":8,"机械臂实":8,"避障规划":8,"伺服控制":8,"脊柱手术":8,"时间收敛":8,"研究无人":8,"视觉传感":8,"技术之一":8,"人臂运动":8,"感知数据":8,"研究机器":8,"解决方案":8,"等领域具":8,"厦门大学":8,"复杂多变":8,"运动状态":8,"作业能力":8,"项目聚焦":8,"环境认知":8,"信息交互":8,"贵州大学":8,"瓶颈问题":8,"力学参数":8,"任务分配":8,"仿生设计":8,"两个关键":8,"技术难题":8,"医生操作":8,"江南大学":8,"人驾驶车":7,"智能巡检":7,"技能获取":7,"仿人运动":7,"动态模式":7,"智能自主":7,"运动智能":7,"机器人社":7,"博弈学习":7,"航行控制":7,"开颅手术":7,"感知测量":7,"深度融合":7,"超构表面":7,"协作策略":7,"屈伸交替":7,"认知共享":7,"复杂要素":7,"记忆机制":7,"车辆队列":7,"性动力学":7,"智能认知":7,"线轨迹规":7,"补偿控制":7,"主动干扰":7,"机器人组":7,"驱动柔性":7,"多机械手":7,"适应复杂":7,"智能装配":7,"果实采摘":7,"自主抓取":7,"抓取任务":7,"空间作业":7,"人群疏散":7,"信息共享":7,"模型驱动":7,"狭小空间":7,"搜索机制":7,"视认目标":7,"视觉手势":7,"网络攻击":7,"安全优化":7,"动动力学":7,"运动预测":7,"高自由度":7,"安全保障":7,"视觉引导":7,"目标定位":7,"仿螳螂虾":7,"电子皮肤":7,"仿生柔顺":7,"捻曲纤维":7,"纤维缠绕":7,"构型设计":7,"特定海域":7,"搜救方案":7,"机器人位":7,"力触觉再":7,"触觉再现":7,"管道焊接":7,"场景表达":7,"知识推理":7,"穿刺手术":7,"高层建筑":7,"水下目标":7,"自主搜索":7,"人系统集":7,"形成机制":7,"主动柔顺":7,"痉挛防护":7,"跳动心脏":7,"尾流感知":7,"紧密编队":7,"人触滑觉":7,"偏振视觉":7,"编队飞行":7,"主动运动":7,"主动柔性":7,"合运动机":7,"历史建筑":7,"视野遮挡":7,"危险场景":7,"设计运行":7,"系统动态":7,"地形特征":7,"协同柔顺":7,"操作机构":7,"定位技术":7,"数据采集":7,"任务协同":7,"移动回收":7,"力觉交互":7,"多种特征":7,"高鲁棒性":7,"操控技术":7,"智能手机":7,"导航技术":7,"公共服务":7,"非线性多":7,"机器人群":7,"无人工厂":7,"训练效率":7,"交互技术":7,"动态障碍":7,"理论基础":7,"结构复杂":7,"数学模型":7,"模仿学习":7,"约束条件":7,"机器人通":7,"研究融合":7,"人体下肢":7,"建立人机":7,"机器人可":7,"具体研究":7,"规划算法":7,"智能水平":7,"应用场景":7,"一个重要":7,"应用需求":7,"能力不足":7,"映射模型":7,"研究复杂":7,"运动性能":7,"问题开展":7,"变化规律":7,"估计方法":7,"手术器械":7,"使机器人":7,"控制精度":7,"方面开展":7,"导航系统":7,"复杂任务":7,"性能优化":7,"无人车自":6,"避障策略":6,"多源视觉":6,"视觉方法":6,"运动技能":6,"规划策略":6,"智能装备":6,"突发事件":6,"地海目标":6,"部件装配":6,"群智博弈":6,"学习优化":6,"集群网络":6,"力学研究":6,"人体行走":6,"步态调整":6,"协作型机":6,"符号表征":6,"动态运动":6,"铁路巡检":6,"无人机通":6,"空地信道":6,"导航策略":6,"多源特征":6,"人脑记忆":6,"回环检测":6,"剩余寿命":6,"寿命预测":6,"融合知识":6,"知识自动":6,"融合算法":6,"动态资源":6,"资源优化":6,"自愈控制":6,"薄壁曲面":6,"仿人操作":6,"编队容错":6,"车辆轨迹":6,"广域环境":6,"刚度分配":6,"视觉线索":6,"仿生结构":6,"地外天体":6,"力觉感知":6,"线路巡检":6,"阻抗学习":6,"数据增强":6,"测量信息":6,"膝上截肢":6,"智能协作":6,"耦合控制":6,"柔性体动":6,"步态规划":6,"场景中基":6,"无线传感":6,"节点定位":6,"决策研究":6,"路径导航":6,"验证方法":6,"康复运动":6,"多边协同":6,"变形运动":6,"环境识别":6,"拓扑优化":6,"协同目标":6,"追踪控制":6,"交互训练":6,"精细化力":6,"优化协调":6,"型智能软":6,"线自标定":6,"微创外科":6,"自适应集":6,"辅助技能":6,"智能跟踪":6,"情绪感知":6,"增强神经":6,"安全控制":6,"刚柔联动":6,"协作装配":6,"扰动模型":6,"模型优化":6,"混杂系统":6,"物理约束":6,"实时动态":6,"路面环境":6,"场景识别":6,"船舶航行":6,"航行环境":6,"实时优化":6,"变刚度柔":6,"协作技术":6,"切换控制":6,"方案智能":6,"智能运动":6,"位姿空间":6,"电动汽车":6,"移动双臂":6,"智能汇聚":6,"复杂病变":6,"仿生导航":6,"质量控制":6,"经皮穿刺":6,"智能生产":6,"仿生黏附":6,"博弈系统":6,"内需驱动":6,"个体穿戴":6,"策略空间":6,"机器人躯":6,"操作技术":6,"足刚度协":6,"刚度协同":6,"切换策略":6,"贮箱壁板":6,"适应人工":6,"协同执行":6,"自主交互":6,"机理模型":6,"定位追踪":6,"定位理论":6,"环境探索":6,"同时定位":6,"舒适交互":6,"电缆线束":6,"图像反馈":6,"网络环境":6,"导航诱骗":6,"语义感知":6,"交互协作":6,"运动调控":6,"适性控制":6,"机器人共":6,"动态参数":6,"滑移抑制":6,"最优重构":6,"快速机动":6,"资源决策":6,"认知协同":6,"通信结构":6,"性能分析":6,"深度仿生":6,"机器人微":6,"自主运镜":6,"嗅觉感知":6,"混合建模":6,"应力刺激":6,"机器人精":6,"社交导航":6,"导航算法":6,"融合定位":6,"群体协作":6,"状态空间":6,"态障碍物":6,"让机器人":6,"极具挑战":6,"实现智能":6,"控制性能":6,"作业任务":6,"充分发挥":6,"角度出发":6,"动态交互":6,"自适应性":6,"低等问题":6,"首先研究":6,"数据传输":6,"环境复杂":6,"理论分析":6,"广泛关注":6,"确定性等":6,"问题之一":6,"综合考虑":6,"化工大学":6,"负载能力":6,"组成部分":6,"南京工业":6,"实际需求":6,"端机器人":6,"创新性地":6,"耦合特性":6,"地形适应":6,"制等关键":6,"强非线性":6,"肌电信号":6,"结合机器":6,"机器人学":6,"控制提供":6,"关节运动":6,"决策能力":6,"多自由度":6,"运动模式":6,"状态约束":6,"创新研究":6,"康复效果":6,"广州大学":6,"智能方法":6,"理工学院":6,"自动生成":6,"重点解决":6,"组织结构":6,"定位导航":6,"南昌大学":6,"表示方法":6,"重点围绕":6,"民族大学":6,"动柔顺性":6,"机器人":9999,"方法研":538,"无人机":353,"控制方":305,"制方法":294,"化学习":289,"制研究":250,"智能体":248,"外骨骼":9999,"多智能":217,"机械臂":9999,"软体机":157,"康复机":156,"体机器":155,"手术机":140,"人机协":134,"工大学":134,"动控制":128,"运动规":116,"动规划":115,"分布式":115,"机交互":114,"度学习":106,"工业大":101,"骨骼机":94,"无人艇":92,"移动机":92,"人系统":88,"遥操作":84,"动机器":79,"复杂环":78,"传感器":74,"肢康复":66,"无人车":65,"机协同":63,"驱动器":62,"协作机":60,"非结构":59,"能学习":58,"态环境":57,"体智能":57,"化方法":56,"安全性":56,"水下机":55,"觉感知":55,"动态环":55,"多无人":55,"动机理":54,"适应性":53,"稳定性":53,"高精度":52,"人视觉":51,"知方法":51,"自由度":50,"确定性":49,"人运动":48,"能控制":48,"设计方":48,"息融合":47,"仿生机":47,"感知方":47,"变刚度":46,"执行器":46,"迹规划":45,"障碍物":45,"制策略":44,"人协同":40,"智能协":40,"构设计":40,"人驾驶":39,"化设计":39,"内容包":39,"体系统":38,"华大学":38,"机共融":36,"复杂动":36,"轨迹规":36,"足式机":36,"运动机":36,"应控制":35,"多目标":35,"运动学":35,"高性能":35,"航天大":35,"介入手":34,"出一种":34,"群智能":33,"人机共":33,"人智能":33,"多传感":33,"作控制":33,"弹性体":33,"感知机":32,"人辅助":31,"决策方":31,"可穿戴":30,"鲁棒性":30,"化算法":29,"能优化":29,"创手术":29,"作系统":28,"大范围":28,"态场景":27,"群系统":27,"研究热":27,"作业机":26,"交互机":26,"操作技":26,"机械手":26,"飞行机":26,"自学习":25,"操作机":25,"通信网":25,"信网络":25,"力触觉":25,"业生产":25,"检测方":25,"体深度":24,"抗干扰":23,"机视觉":23,"微装配":23,"能机器":23,"柔性机":23,"人集群":23,"可靠性":23,"集群协":22,"觉反馈":22,"设计理":22,"计理论":22,"踪控制":22,"运动特":22,"态感知":22,"等领域":22,"能康复":21,"展研究":21,"合感知":21,"交互方":21,"性机械":21,"触滑觉":21,"可重构":21,"连续体":21,"臂运动":21,"翼飞行":21,"实时性":21,"等关键":21,"臂智能":20,"同运动":20,"感信息":20,"人感知":20,"互联网":20,"复杂工":20,"智能机":20,"人操作":20,"可塑性":20,"作目标":20,"穿戴式":20,"动作业":20,"空间机":20,"作用机":20,"体驱动":20,"化建模":20,"协同探":20,"体运动":20,"力学特":20,"建模方":19,"作技能":19,"水下环":19,"确定位":19,"式控制":19,"航行器":19,"学习理":19,"仿生柔":19,"觉传感":19,"动柔顺":19,"运动能":19,"动能力":19,"实现机":19,"研究人":19,"控制器":19,"觉信息":18,"人作业":18,"制造业":18,"态数据":18,"群协同":18,"自主无":18,"柔性体":18,"性控制":18,"自主运":18,"知环境":18,"合方法":18,"作机制":18,"非合作":18,"化环境":18,"题研究":17,"力控制":17,"舒适性":17,"力机制":17,"负障碍":17,"动障碍":17,"多模式":17,"合机器":17,"灵巧操":17,"控制等":17,"驾驶车":16,"模块化":16,"控机理":16,"性系统":16,"复杂地":16,"环境自":16,"动特性":16,"空地协":16,"地协同":16,"耦合机":16,"自组织":16,"航天器":16,"定位方":16,"知能力":16,"柔顺性":16,"人体运":16,"行研究":15,"模型预":15,"协同机":15,"态运动":15,"性运动":15,"动感知":15,"动柔性":15,"作业型":15,"力感知":15,"作任务":15,"力反馈":15,"动安全":15,"验验证":15,"混联机":15,"柔耦合":15,"欠驱动":15,"性结构":15,"行控制":14,"式运动":14,"化策略":14,"输尿管":14,"不稳定":14,"能柔顺":14,"器设计":14,"作环境":14,"透明性":14,"能研究":14,"主动柔":14,"磁流变":14,"高动态":14,"安全协":14,"创新性":14,"弱刚性":14,"系统动":14,"驱动机":14,"体协同":14,"提升机":14,"效率低":14,"高机动":13,"视觉信":13,"智能装":13,"镜手术":13,"人机自":13,"双臂协":13,"机系统":13,"构优化":13,"共融协":13,"网联车":13,"驾驶行":13,"务能力":13,"导航机":13,"验研究":13,"高能效":13,"程质量":13,"动康复":13,"观结构":13,"性手术":13,"协同作":13,"触觉感":13,"外肢体":13,"低照度":13,"端到端":13,"作能力":13,"物联网":13,"化控制":13,"务需求":13,"研究成":13,"复杂度":13,"个关键":13,"灵活性":13,"建立人":13,"学参数":13,"小行星":12,"电驱动":12,"合智能":12,"路巡检":12,"控技术":12,"骨骼肌":12,"限时间":12,"多机械":12,"人体肌":12,"穿戴外":12,"智能软":12,"能软体":12,"交互协":12,"作技术":12,"药制药":12,"艇协同":12,"空间站":12,"飞行器":12,"多源信":12,"源信息":12,"定控制":12,"体博弈":12,"高可靠":12,"无人船":12,"作空间":12,"任务需":12,"仿生学":12,"新一代":12,"技术难":12,"京信息":12,"一种新":12,"实现高":12,"复杂多":12,"项目面":12,"京工业":12,"设计基":12,"操作者":12,"共融机":11,"动运动":11,"作协同":11,"态估计":11,"协作型":11,"应机制":11,"力学分":11,"启发式":11,"态稳定":11,"知机制":11,"域迁移":11,"动轨迹":11,"优化策":11,"操作手":11,"同康复":11,"资源分":11,"动抑制":11,"变形机":11,"定海域":11,"式协同":11,"驱动方":11,"触融合":11,"度优化":11,"领域具":11,"强耦合":11,"多约束":11,"运动模":11,"学习等":11,"学习能":11,"性不足":11,"性能优":11,"智能自":10,"测机理":10,"动态模":10,"学习决":10,"生模型":10,"灾难性":10,"成方法":10,"定任务":10,"辅助技":10,"人双臂":10,"跟踪方":10,"体视觉":10,"确感知":10,"端智能":10,"决策机":10,"语义地":10,"协同方":10,"水凝胶":10,"学原理":10,"作基元":10,"深空探":10,"人环境":10,"群协作":10,"式软体":10,"畸形矫":10,"动模型":10,"态模型":10,"度环境":10,"型设计":10,"控方法":10,"态传感":10,"训练方":10,"变阻抗":10,"模集群":10,"同环境":10,"形成机":10,"机构创":10,"动方法":10,"迹预测":10,"合运动":10,"轻量级":10,"自主体":10,"通信条":10,"处理器":10,"腹腔镜":10,"训练效":10,"研究无":10,"研究机":10,"等多种":10,"解决方":10,"验知识":10,"种新型":10,"控制机":10,"题之一":10,"取方法":10,"网络结":10,"接触力":10,"业环境":10,"小物体":9,"制机制":9,"度机械":9,"体目标":9,"不同层":9,"人体行":9,"作策略":9,"行决策":9,"不完善":9,"训练模":9,"目标分":9,"巡视器":9,"体关节":9,"全自主":9,"驱动柔":9,"型驱动":9,"用无人":9,"索机制":9,"驶环境":9,"水下仿":9,"态目标":9,"高功率":9,"煤矸石":9,"协同学":9,"螳螂虾":9,"信息流":9,"车运动":9,"异构自":9,"杂系统":9,"软体手":9,"群自组":9,"型切换":9,"域适应":9,"驱动电":9,"人多模":9,"热液区":9,"景感知":9,"运动相":9,"合设计":9,"仿生多":9,"果采摘":9,"多柔体":9,"义认知":9,"设计运":9,"驾驶人":9,"合环境":9,"性驱动":9,"微操作":9,"智能柔":9,"定视觉":9,"项目创":9,"知数据":9,"切需要":9,"复杂海":9,"态交互":9,"力不足":9,"构复杂":9,"作业能":9,"方法难":9,"等因素":9,"等理论":9,"提高机":9,"开展面":9,"智能水":9,"研究工":9,"等挑战":9,"动性能":9,"交互力":9,"等复杂":9,"自组网":8,"翔机器":8,"态模式":8,"行运动":8,"动智能":8,"体检测":8,"相融合":8,"弱刚度":8,"零部件":8,"集群通":8,"直驱式":8,"超宽带":8,"动态数":8,"度融合":8,"群动态":8,"外复杂":8,"线轨迹":8,"肌肉协":8,"整体性":8,"目标搜":8,"海洋能":8,"肢假肢":8,"配空间":8,"声搜索":8,"适应复":8,"人步态":8,"态规划":8,"动研究":8,"间作业":8,"模型驱":8,"车群体":8,"控研究":8,"精细化":8,"时复杂":8,"型智能":8,"动动力":8,"运动预":8,"动预测":8,"人轨迹":8,"安全保":8,"臂协同":8,"预测机":8,"能仿生":8,"步态模":8,"型优化":8,"异构多":8,"时优化":8,"形机理":8,"能运动":8,"触觉再":8,"量控制":8,"系统集":8,"定环境":8,"变负载":8,"跨介质":8,"推进机":8,"复杂非":8,"晕动症":8,"危险场":8,"工作面":8,"态参数":8,"抓持器":8,"化表征":8,"层次化":8,"骨愈合":8,"拟人化":8,"群体协":8,"体协作":8,"作基础":8,"忆阻器":8,"态障碍":8,"研究面":8,"建立多":8,"理论基":8,"优化等":8,"析模型":8,"线学习":8,"约束条":8,"业技术":8,"能水平":8,"参数化":8,"应用场":8,"大尺度":8,"采用基":8,"研究复":8,"题开展":8,"估计方":8,"行任务":8,"国海洋":8,"新研究":8,"工学院":8,"设计多":8,"自主协":7,"轻量化":7,"绳牵引":7,"预测性":7,"学习相":7,"面巡视":7,"学习优":7,"超冗余":7,"步态调":7,"智能工":7,"动态运":7,"毫米波":7,"维信息":7,"非理想":7,"视触觉":7,"域环境":7,"多介质":7,"抗学习":7,"线驱动":7,"步态规":7,"复运动":7,"非连续":7,"机构学":7,"差模型":7,"系统运":7,"度软体":7,"煤矿井":7,"协同分":7,"统视觉":7,"快速精":7,"危化品":7,"鲁棒协":7,"统方法":7,"理约束":7,"实时动":7,"体感知":7,"行环境":7,"协作技":7,"集群自":7,"态多模":7,"电耦合":7,"式驱动":7,"动态多":7,"学习推":7,"水下无":7,"智能生":7,"子母式":7,"自感知":7,"臂协调":7,"移航迹":7,"足刚度":7,"刚度协":7,"度协同":7,"全状态":7,"维特征":7,"适应人":7,"能力提":7,"力提升":7,"化人机":7,"安全操":7,"抗环境":7,"轨迹自":7,"制稳定":7,"动服务":7,"人机柔":7,"社会规":7,"运动调":7,"低功耗":7,"级自动":7,"车联网":7,"干扰方":7,"能分析":7,"度仿生":7,"约束视":7,"合建模":7,"器故障":7,"动态调":7,"态优化":7,"小目标":7,"定时间":7,"要解决":7,"建立机":7,"动态交":7,"不具备":7,"觉信号":7,"动态性":7,"论分析":7,"动系统":7,"问题之":7,"控制模":7,"耦合特":7,"法进行":7,"方法存":7,"课题针":7,"知模型":7,"理建模":7,"等研究":7,"相关研":7,"度模型":7,"等技术":7,"用机器":7,"肌电信":7,"机模型":7,"观测器":7,"控制提":7,"制提供":7,"合驱动":7,"前期研":7,"期研究":7,"成复杂":7,"康复效":7,"能方法":7,"结合多":7,"化发展":7,"前研究":7,"点解决":7,"一问题":7,"力学行":7,"法实现":7,"加速度":7,"态特性":7,"车避障":6,"器运动":6,"弱特征":6,"精确分":6,"云服务":6,"态神经":6,"多地点":6,"点动态":6,"神经动":6,"码方法":6,"面智能":6,"场景自":6,"场景建":6,"航控制":6,"环境场":6,"体位姿":6,"化技术":6,"知理论":6,"性视听":6,"性评价":6,"评价方":6,"性感知":6,"馈控制":6,"度耦合":6,"动态路":6,"性规划":6,"视觉自":6,"性评估":6,"能计算":6,"级感知":6,"前庭觉":6,"觉整合":6,"速环境":6,"直膨式":6,"双温位":6,"融合动":6,"合动态":6,"动态轴":6,"保障机":6,"成技术":6,"态控制":6,"复杂形":6,"体交互":6,"多物理":6,"自调节":6,"增量式":6,"别研究":6,"景数据":6,"流环境":6,"高实时":6,"仿花瓣":6,"度柔性":6,"生物信":6,"限通信":6,"合增强":6,"强智能":6,"全上肢":6,"变系统":6,"人工作":6,"合优化":6,"生产线":6,"信息素":6,"绳悬吊":6,"刚柔软":6,"智能车":6,"人机闭":6,"接触式":6,"助运动":6,"动补偿":6,"化康复":6,"车决策":6,"机尾流":6,"类力学":6,"变时延":6,"柔性微":6,"用机制":6,"执行机":6,"机器鱼":6,"用户行":6,"度下基":6,"功能重":6,"限环境":6,"型决策":6,"场景多":6,"动态柔":6,"人共融":6,"薄壁件":6,"传输方":6,"环境多":6,"能量管":6,"变色龙":6,"分区域":6,"态调控":6,"弱小目":6,"研究自":6,"两方面":6,"设计一":6,"动方式":6,"个科学":6,"课题将":6,"重大需":6,"集群作":6,"等难点":6,"统模型":6,"方面存":6,"参数不":6,"人平台":6,"用环境":6,"约束等":6,"实现多":6,"解决复":6,"最优化":6,"系统不":6,"所面临":6,"灵巧性":6,"式优化":6,"生机理":6,"精度高":6,"测问题":6,"能力弱":6,"借鉴人":6,"控制律":6,"航能力":6,"制设计":6,"度图像":6,"图模型":6,"性能提":6,"理论方":6,"速飞行":6,"机动性":6,"等难题":6,"规划等":6,"利用机":6,"计问题":6,"将围绕":6,"控制三":6,"动机构":6,"动仿生":6,"可控性":6,"自主性":6,"定条件":6,"维空间":6,"论方法":6,"拟构建":6,"大变形":6,"统控制":6,"用范围":6,"计方案":6,"人机":730,"无人":630,"法研":589,"代码":509,"制方":306,"机械":278,"仿生":257,"作业":256,"骨骼":252,"柔性":251,"协作":240,"软体":225,"械臂":218,"多智":218,"集群":196,"体机":189,"动机":158,"装配":144,"通信":142,"机协":139,"柔顺":132,"动控":129,"动规":120,"业大":108,"跟踪":107,"编队":106,"不确":102,"制造":101,"机构":101,"刚度":100,"服务":99,"协调":96,"作机":93,"人自":87,"国科":84,"抓取":83,"干扰":80,"究基":79,"技能":78,"非线":77,"飞行":77,"行器":77,"肌肉":76,"业机":75,"汽车":69,"反馈":68,"共融":67,"足机":66,"群体":66,"动作":65,"穿戴":65,"一体":64,"触觉":64,"生产":64,"意图":62,"多机":62,"接触":60,"博弈":60,"态环":58,"高精":58,"应性":57,"人视":56,"觉感":56,"计方":56,"海洋":56,"变形":56,"未知":56,"连续":55,"自由":54,"位姿":54,"车辆":53,"原理":53,"搜索":53,"地形":53,"仿真":52,"知方":52,"观测":52,"室内":51,"人协":51,"容错":51,"生机":51,"性体":51,"焊接":50,"避障":49,"巡检":49,"人运":49,"切换":49,"主导":49,"微创":49,"弹性":49,"构型":49,"航行":48,"足式":48,"群智":46,"故障":46,"迹规":46,"合作":45,"船舶":45,"步态":45,"式机":45,"入手":45,"伺服":45,"双臂":43,"知机":42,"灵活":42,"联机":41,"仿人":40,"机共":40,"联网":40,"人多":39,"助力":38,"行机":38,"启发":37,"速度":37,"多任":37,"助行":37,"刚柔":37,"负载":37,"时变":36,"六足":35,"灵巧":35,"动柔":35,"高速":35,"求解":34,"操控":34,"救援":34,"频谱":33,"姿态":33,"作技":33,"能优":33,"机动":32,"物体":32,"四足":32,"阻抗":32,"性机":32,"末端":32,"行走":31,"运行":31,"国防":31,"配机":30,"边缘":30,"舒适":30,"具备":30,"扰动":30,"湖南":30,"机载":29,"群协":29,"地图":29,"接机":29,"传输":29,"人动":28,"能机":28,"分配":28,"采摘":28,"介电":28,"手部":28,"可重":28,"武汉":28,"究多":28,"应急":27,"臂机":27,"空地":27,"无线":27,"背景":27,"刚性":27,"程大":27,"形机":26,"编程":26,"保障":26,"信网":26,"振动":26,"多变":26,"牵引":25,"觉信":25,"要素":25,"进化":25,"人操":25,"标定":25,"肢体":25,"自组":24,"机视":24,"臂协":24,"网联":24,"补偿":24,"类人":24,"计理":24,"器械":24,"动特":24,"可控":24,"规则":24,"调度":24,"拟人":24,"保证":24,"部件":23,"冗余":23,"控机":23,"节点":23,"建筑":23,"旋翼":23,"动能":23,"性化":23,"研制":23,"高机":22,"动模":22,"弱刚":22,"互联":22,"合动":22,"力觉":22,"功率":22,"滑觉":22,"覆盖":22,"臂运":22,"工艺":22,"碰撞":22,"体协":22,"拟开":22,"军事":22,"点云":21,"型机":21,"信道":21,"模仿":21,"塑性":21,"捕获":21,"适性":21,"加工":21,"虚拟":21,"化建":21,"触发":21,"时延":21,"现机":21,"体运":21,"立基":21,"轻量":20,"铣削":20,"抓持":20,"介质":20,"源分":20,"能耗":20,"吸附":20,"大型":20,"合方":20,"态势":20,"固定":20,"静态":20,"制等":20,"形变":20,"人设":19,"人主":19,"性定":19,"装备":19,"巡视":19,"人作":19,"物流":19,"态数":19,"铁路":19,"人装":19,"配技":19,"多自":19,"搬运":19,"界面":19,"人化":19,"全局":19,"个性":19,"测机":18,"态模":18,"力控":18,"体动":18,"侦察":18,"人双":18,"顺应":18,"力机":18,"人安":18,"作基":18,"能效":18,"水声":18,"能柔":18,"地协":18,"航迹":18,"管道":18,"推进":18,"绳索":18,"滑移":18,"行人":18,"战略":18,"辨识":18,"东北":18,"激光":18,"维护":17,"人力":17,"手指":17,"重载":17,"体多":17,"导丝":17,"能源":17,"狭小":17,"凝胶":17,"肌骨":17,"追踪":17,"地面":17,"人手":17,"群自":17,"搜救":17,"深海":17,"动方":17,"闭环":17,"开放":17,"家庭":17,"输入":17,"输出":17,"动性":17,"定制":16,"制机":16,"型预":16,"动自":16,"态运":16,"小型":16,"敏捷":16,"超级":16,"人臂":16,"力反":16,"电容":16,"动安":16,"历史":16,"华南":16,"数学":16,"借鉴":16,"概率":16,"制作":15,"致动":15,"态调":15,"野外":15,"理想":15,"广域":15,"轮足":15,"金属":15,"化策":15,"气动":15,"路面":15,"不稳":15,"涌现":15,"流变":15,"镜像":15,"源信":15,"物联":15,"升机":15,"通用":15,"化等":15,"加速":15,"相机":15,"度机":14,"体行":14,"毫米":14,"米波":14,"理方":14,"应机":14,"寿命":14,"孪生":14,"视触":14,"液态":14,"疏散":14,"海豚":14,"能软":14,"型无":14,"高能":14,"体感":14,"性手":14,"测模":14,"成机":14,"工况":14,"特殊":14,"示教":14,"柔体":14,"鹰眼":14,"体分":14,"视野":14,"作能":14,"递归":14,"务需":14,"自身":14,"度低":14,"距离":14,"电信":14,"广阔":14,"沈阳":14,"灾难":13,"限时":13,"越野":13,"夹持":13,"空气":13,"攻击":13,"基元":13,"蝠鲼":13,"增量":13,"手机":13,"海域":13,"传播":13,"制药":13,"腰部":13,"柔软":13,"火箭":13,"化理":13,"流程":13,"主体":13,"旋转":13,"平衡":13,"切需":13,"术难":13,"促进":13,"作战":13,"电磁":13,"型构":13,"现高":13,"合模":13,"部署":13,"搭建":13,"态特":13,"道路":13,"臂仿":12,"测器":12,"工厂":12,"蛇形":12,"稠密":12,"地表":12,"薄壁":12,"两栖":12,"高端":12,"持器":12,"直觉":12,"矫正":12,"性多":12,"入机":12,"节机":12,"型运":12,"式协":12,"热液":12,"黏附":12,"相容":12,"运载":12,"偏振":12,"合运":12,"蠕动":12,"单元":12,"奖励":12,"回路":12,"思想":12,"相应":12,"低等":12,"力不":12,"等难":12,"广东":12,"取方":12,"更高":12,"肌电":12,"重庆":12,"组网":11,"昆虫":11,"普勒":11,"压电":11,"符号":11,"建图":11,"成方":11,"机能":11,"人实":11,"负重":11,"迭代":11,"形式":11,"多边":11,"索机":11,"能级":11,"光栅":11,"手势":11,"臂动":11,"深空":11,"矸石":11,"泄漏":11,"性薄":11,"体手":11,"再现":11,"变阻":11,"构模":11,"电极":11,"防护":11,"尾流":11,"载荷":11,"飞机":11,"足复":11,"磁性":11,"液晶":11,"业场":11,"管控":11,"化表":11,"愈合":11,"式多":11,"更新":11,"器视":11,"等优":11,"法难":11,"事故":11,"题之":11,"离线":11,"相比":11,"产业":11,"构件":11,"环节":11,"扩展":11,"装置":11,"型仿":10,"拓展":10,"突发":10,"地物":10,"可信":10,"态自":10,"蜂群":10,"曲面":10,"拼接":10,"性视":10,"体性":10,"抗扰":10,"体关":10,"全自":10,"型驱":10,"用无":10,"偏差":10,"手臂":10,"肌群":10,"高自":10,"阵地":10,"双边":10,"车运":10,"足踝":10,"软镜":10,"缠绕":10,"构自":10,"助手":10,"特种":10,"消防":10,"生多":10,"多孔":10,"量多":10,"多柔":10,"统机":10,"程工":10,"作通":10,"竞争":10,"人网":10,"可视":10,"相变":10,"推拿":10,"动仿":10,"包覆":10,"回收":10,"运镜":10,"体自":10,"应力":10,"市场":10,"测等":10,"拟研":10,"态交":10,"已知":10,"失效":10,"力矩":10,"高等":10,"拟提":10,"能水":10,"建多":10,"展面":10,"符合":10,"三方":10,"拟针":10,"器件":10,"高级":10,"一类":10,"微型":9,"绳牵":9,"动基":9,"车载":9,"室外":9,"生手":9,"全域":9,"跳跃":9,"多足":9,"软件":9,"线路":9,"像机":9,"流机":9,"构柔":9,"假肢":9,"游动":9,"态规":9,"果实":9,"应信":9,"前庭":9,"光纤":9,"部自":9,"动预":9,"碾压":9,"简化":9,"统方":9,"构多":9,"列车":9,"发自":9,"大工":9,"预设":9,"跳动":9,"阻尼":9,"臂变":9,"蔬果":9,"化人":9,"改造":9,"吊挂":9,"复位":9,"位机":9,"咳嗽":9,"排痰":9,"动调":9,"遮挡":9,"作面":9,"仿胃":9,"无标":9,"配置":9,"推动":9,"轨道":9,"共性":9,"城市":9,"融入":9,"电机":9,"密集":9,"载体":9,"外部":9,"红外":9,"合特":9,"属性":9,"理念":9,"业技":9,"给出":9,"合人":9,"阐明":9,"国海":9,"使机":9,"工学":9,"感觉":9,"漂移":9,"各类":9,"气体":9,"眼动":8,"动技":8,"测性":8,"人社":8,"月面":8,"类脑":8,"穿墙":8,"多地":8,"散射":8,"屈伸":8,"能网":8,"剩余":8,"月基":8,"习得":8,"自愈":8,"诱发":8,"构学":8,"视认":8,"温位":8,"导纳":8,"螺旋":8,"全天":8,"时滞":8,"降维":8,"障机":8,"煤矿":8,"统视":8,"翻滚":8,"套索":8,"机接":8,"接口":8,"混杂":8,"化路":8,"行效":8,"入侵":8,"混行":8,"度自":8,"合生":8,"能预":8,"非完":8,"道焊":8,"高层":8,"企业":8,"米级":8,"紧密":8,"煤岩":8,"崎岖":8,"度协":8,"奔越":8,"壁板":8,"应人":8,"力提":8,"人触":8,"性无":8,"安装":8,"复用":8,"力位":8,"助盲":8,"建机":8,"体微":8,"功耗":8,"乌贼":8,"跨层":8,"困境":8,"储存":8,"释放":8,"动回":8,"社交":8,"小目":8,"苏州":8,"传递":8,"能性":8,"恶劣":8,"战场":8,"概念":8,"接入":8,"多径":8,"动系":8,"保持":8,"高质":8,"效地":8,"化工":8,"避碰":8,"郑州":8,"人通":8,"知模":8,"所提":8,"激励":8,"制提":8,"期研":8,"化机":8,"动生":8,"大变":8,"能方":8,"特别":8,"频率":8,"河北":8,"体内":8,"车自":7,"高铁":7,"器运":7,"调制":7,"码方":7,"地信":7,"回环":7,"业装":7,"跟驰":7,"电流":7,"体位":7,"竞速":7,"知理":7,"类生":7,"视听":7,"天体":7,"多臂":7,"自旋":7,"预估":7,"脱附":7,"性规":7,"线传":7,"全息":7,"穿越":7,"力传":7,"化协":7,"模因":7,"线自":7,"焊渣":7,"磨抛":7,"分拣":7,"成技":7,"索仿":7,"联动":7,"感受":7,"踝足":7,"仿花":7,"花瓣":7,"度柔":7,"遥控":7,"高海":7,"地区":7,"电动":7,"推断":7,"情景":7,"产线":7,"变构":7,"体器":7,"脉冲":7,"测评":7,"变时":7,"贮箱":7,"人眼":7,"动刚":7,"度手":7,"态行":7,"赋能":7,"间自":7,"配药":7,"限环":7,"性一":7,"景广":7,"态柔":7,"人共":7,"速机":7,"偏置":7,"化社":7,"权值":7,"究提":7,"只能":7,"最终":7,"人已":7,"河南":7,"优点":7,"回波":7,"滤波":7,"大需":7,"群作":7,"用频":7,"冲突":7,"阵列":7,"人平":7,"实施":7,"呈现":7,"兼具":7,"平滑":7,"度等":7,"展多":7,"巧性":7,"数值":7,"隐患":7,"计分":7,"论方":7,"存储":7,"控性":7,"光照":7,"行驶":7,"确保":7,"构性":7,"可见":7,"患肢":7,"水蛭":7,"现场":7,"统控":7,"互信":7,"赋予":7,"腿足":7,"产品":7,"息表":7,"导管":7,"焊缝":7,"会话":7,"动关":7,"动视":6,"平行":6,"吞咽":6,"呛咳":6,"通控":6,"作强":6,"空海":6,"区块":6,"临近":6,"绳驱":6,"滑模":6,"度规":6,"取机":6,"自治":6,"体柔":6,"车路":6,"性工":6,"水面":6,"脱逃":6,"环绕":6,"军用":6,"附机":6,"分数":6,"容器":6,"能全":6,"化仿":6,"人一":6,"确力":6,"行特":6,"场所":6,"测高":6,"鸵鸟":6,"逼真":6,"度力":6,"腿臂":6,"石化":6,"维复":6,"形体":6,"型感":6,"式任":6,"人助":6,"能改":6,"效建":6,"态实":6,"静电":6,"域无":6,"型自":6,"跳变":6,"胆胰":6,"控位":6,"调姿":6,"喉部":6,"可测":6,"推力":6,"弹簧":6,"统人":6,"球探":6,"力缺":6,"众包":6,"机电":6,"用软":6,"群高":6,"驱离":6,"量学":6,"乘员":6,"伸缩":6,"折纸":6,"能流":6,"截瘫":6,"人居":6,"时避":6,"气味":6,"助生":6,"体软":6,"灾后":6,"域应":6,"指定":6,"动足":6,"机翼":6,"树突":6,"索多":6,"更加":6,"动参":6,"致力":6,"拟解":6,"掌握":6,"现无":6,"海面":6,"业需":6,"集团":6,"惯性":6,"性导":6,"强国":6,"矛盾":6,"还存":6,"性方":6,"极限":6,"长时":6,"差等":6,"零件":6,"原型":6,"两大":6,"显微":6,"地提":6,"展具":6,"联关":6,"度较":6,"步行":6,"群组":6,"据特":6,"远程":6,"普适":6,"摄像":6,"建仿":6,"类方":6,"定行":6,"理机":6,"前机":6,"期望":6,"节能":6,"失稳":6,"通道":6,"平面":6,"劳动":6,"人发":6,"务等":6,"指令":6,"高斯":6,"硬件":6,"法提":6,"低成":6,"法等":6,"合视":6,"度变":6,"构形":6,"逻辑":6,"仓储":6,"用传":6,"场合":6,"立动":6,"肌腱":6,"代替":6,"信机":6,"合效":6,"行车":6,"均衡":6,"化作":6,"张明":6,"迟滞":6,"等重":6,"稳态":6,"端操":6,"聚合":6,"不准":6,"民用":6,"压力":6,"主端":6,"接近":6,"取力":6,"体间":6,"消息":6,"偏瘫":6,"多模态大模型":9999,"大语言模型":9999,"大模型":9999,"具身智能":9999,"远程手术":9999,"基因测序":9999,"精准医疗":9999,"健康管理":9999,"隐私保护":9999,"区块链":9999,"智能合约":9999,"风险管理":9999,"信用评估":9999,"对比学习":9999,"微调":9999,"提示学习":9999,"因果推断":9999,"知识蒸馏":9999,"模型压缩":9999,"云计算":9999,"数据集成":9999,"数据治理":9999,"公开数据集":9999,"真实世界数据":9999,"随访数据":9999,"队列研究":9999,"随机对照":9999,"伦理审查":9999,"知情同意":9999,"片子":9999,"看片子":9999,"看片":9999,"手术规划":9999,"术中导航":9999,"术后评估":9999,"智能问诊":9999,"医学问答":9999,"临床文本":9999,"电子健康档案":9999},"aliases":{"大模型":["大语言模型","LLM"],"大语言模型":["大模型","LLM"],"LLM":["大语言模型","大模型"],"llm":["大语言模型","大模型"],"片子":["影像","医学图像"],"看片子":["影像诊断"],"数据集":["数据集合","语料库"],"脑机接口":["BCI"],"联邦学习":["federated learning","联邦机器学习"],"手术机器人":["机器人辅助手术"],"康复机器人":["康复训练机器人"],"具身智能":["embodied intelligence"],"医学影像":["医学图像","影像学"],"人工智能":["AI"],"AI":["人工智能"],"多模态":["跨模态","多模态数据"],"知识图谱":["KG"],"辅助诊断":["计算机辅助诊断","CAD"]},"frames":["哪些项目","这批项目","这个项目","该项目","代表性项目","研究进展","研究方向","提到的","有哪些","是怎么","怎么用","分别有","分别","哪些","什么","如何","是否","可以","以及","关于","对于","基于","采用","具有","一种","一个","方面","项目","报告","研究","方法","进展","方向","应用","情况","问题","领域","成果","趋势","介绍","说明","总结","进行","相关","当前","目前","主要","可能","需要","通过","提到","代表性","代表","这项","那些","这些","其中","这批","这个"],"presets":[{"q":"哪些项目在做多模态大模型的临床应用","label":"多模态大模型","note":"现行主题词只剩「临床应用」，候选 516 / 517；核心短语「多模态大模型」没有成为检索单元。原型保留「多模态大模型 + 临床应用」，候选 134。"},{"q":"研究报告里提到的数据集有哪些","label":"数据集","note":"现行主题词是「的数据集」——标题「…表型组的数据集成…」的子串；候选 444。原型得到「数据集」，候选 103。"},{"q":"这批项目采用了哪些关键方法？","label":"关键方法","note":"现行只剩「关键方法」一个词，8 篇 cover 全 1.0，候选 517。这是“一个泛词凑满预算”的典型。"},{"q":"大模型辅助医生看片子有哪些项目","label":"看片子","note":"现行一个实词都不剩（specific=[] → broad），跳过所有阈值仍返回 8 篇，候选 505。原型得到 4 个内容单元 + 别名扩展，候选 154。"},{"q":"那它的数据集是怎么构建的","label":"指代追问","note":"现行把它当独立问题检索，主题词仍是「的数据集」，候选 504；上一轮的「多模态大模型」没有被带进来。原型补上轮主题后得到「多模态大模型 · 数据集 · 构建」。"},{"q":"LLM 在医学影像诊断中的进展","label":"LLM / 缩写","note":"现行主题词「医学影像 · 诊断中」，候选 497；LLM 没有和大语言模型建立同义关系。原型保留 LLM + 医学影像 + 诊断，候选 275。"},{"q":"手术机器人和康复机器人分别有哪些代表性项目","label":"手术 / 康复机器人","note":"机器人库：现行主题词正确，但候选 434 / 510；原型（去掉“分别 / 代表性”等壳）候选 70。"},{"q":"具身智能有哪些进展","label":"具身智能","note":"「具身智能」不在标题词表里 → 现行 specific=[] → broad，候选 401，仍返回 8 篇；原型在词典 + 人工补充里收了「具身智能」，候选 10。"}],"rows":[{"label":"多模态大模型","old":516,"new":134},{"label":"数据集","old":444,"new":103},{"label":"关键方法","old":517,"new":6},{"label":"大模型看片","old":505,"new":154},{"label":"追问数据集","old":504,"new":429},{"label":"LLM + 医学影像","old":497,"new":275},{"label":"医学影像","old":486,"new":74},{"label":"联邦学习","old":487,"new":29},{"label":"手术 / 康复机器人","old":434,"new":70},{"label":"具身智能","old":401,"new":10}]};
+</script>
+<script>
+/* ============================================================
+   dox_agent · 检索链路审计 — analyzer lab + page behaviour
+   The old analyzer is a faithful port of src/retrieval.py
+   `_query_terms` + src/knowledge.py `tokens`.
+   The new analyzer is a browser demo (FMM over a mined domain
+   lexicon); production will use jieba + the same lexicon.
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  const D = window.__DATA__ || { lex: {}, aliases: {}, frames: [], presets: [], table: [] };
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  /* ---------- current analyzer (faithful port) ---------- */
+
+  const OLD_STOP = new Set([
+    "的是", "是什么", "什么", "哪些", "哪个", "如何", "怎么", "怎样", "可以", "是否", "以及", "并且",
+    "或者", "因为", "所以", "进行", "相关", "情况", "问题", "方面", "领域", "一个", "一种", "当前",
+    "目前", "主要", "可能", "需要", "通过", "对于", "关于", "基于", "研究", "分析", "报告", "项目",
+    "成果", "进展", "趋势", "介绍", "说明", "总结", "本库", "整体", "走向", "分布", "归类", "类型",
+    "置信度", "推断",
+  ]);
+
+  function oldTokens(text) {
+    const parts = (text || "").toLowerCase().match(/[a-z0-9_]+|[\u4e00-\u9fff]+/g) || [];
+    const out = [];
+    for (const part of parts) {
+      if (/^[\u4e00-\u9fff]+$/.test(part)) {
+        if (part.length === 1) out.push(part);
+        else for (let i = 0; i < part.length - 1; i += 1) out.push(part.slice(i, i + 2));
+      } else {
+        out.push(part);
+      }
+    }
+    return out;
+  }
+
+  function oldTerms(q) {
+    const seen = new Set();
+    const out = [];
+    for (const term of oldTokens(q)) {
+      if (term.length < 2 || OLD_STOP.has(term) || seen.has(term)) continue;
+      seen.add(term);
+      out.push(term);
+    }
+    return out;
+  }
+
+  /* ---------- proposed analyzer (demo) ---------- */
+
+  const MAX_WORD = 8;
+  // Single characters that never carry a topic on their own: pronouns, particles, auxiliaries.
+  const FILLER = new Set("的了着过与和及或并且就都也而吗呢吧啊呀哦嗯是在有为对把被从向于以这那哪些什么如何怎样怎我你他她它们其此该本每各某另请让使令叫给替因所则便即乃却反倒竟然虽然但可否无会能应该需须要想愿敢肯得必定许准再又还只才已正将里到上下中内外前后".split(""));
+
+  function segment(q) {
+    const out = [];
+    let i = 0;
+    while (i < q.length) {
+      const ch = q[i];
+      if (/[A-Za-z0-9_]/.test(ch)) {
+        let j = i;
+        while (j < q.length && /[A-Za-z0-9_]/.test(q[j])) j += 1;
+        out.push({ text: q.slice(i, j).toLowerCase(), start: i, end: j, latin: true });
+        i = j;
+        continue;
+      }
+      if (/[\u4e00-\u9fff]/.test(ch)) {
+        let best = "";
+        for (let L = Math.min(MAX_WORD, q.length - i); L >= 2; L -= 1) {
+          const piece = q.slice(i, i + L);
+          if (D.lex[piece]) { best = piece; break; }
+        }
+        if (best) {
+          out.push({ text: best, start: i, end: i + best.length });
+          i += best.length;
+        } else {
+          out.push({ text: ch, start: i, end: i + 1, single: true });
+          i += 1;
+        }
+      } else {
+        i += 1;
+      }
+    }
+    return out;
+  }
+
+  function stripFrames(text) {
+    let out = text;
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const f of D.frames) {
+        if (f.length >= 2 && out.includes(f)) { out = out.split(f).join(""); changed = true; }
+      }
+    }
+    return out;
+  }
+
+  function analyze(q) {
+    const seg = segment(q);
+    const frames = [];
+    const units = [];
+    const unknown = [];
+    let run = [];
+    const flush = () => {
+      if (run.length >= 2) {
+        const text = run.map((s) => s.text).join("");
+        const item = { text, start: run[0].start, end: run[run.length - 1].end };
+        if (D.frames.includes(text)) frames.push(item);
+        else {
+          const rest = stripFrames(text);
+          if (rest.length >= 2) unknown.push({ ...item, text: rest });
+        }
+      }
+      run = [];
+    };
+    for (const s of seg) {
+      if (s.latin) {
+        flush();
+        if (s.text.length >= 2) units.push({ ...s, type: "latin" });
+        continue;
+      }
+      if (s.single) { if (!FILLER.has(s.text)) run.push(s); continue; }
+      flush();
+      if (D.frames.includes(s.text)) { frames.push(s); continue; }
+      units.push({ ...s, type: D.lex[s.text] ? (s.text.length >= 3 ? "phrase" : "word") : "unknown" });
+    }
+    flush();
+    for (const u of units) u.aliases = D.aliases[u.text] || [];
+    return { seg, frames, units, unknown };
+  }
+
+  function termKind(term, q, seg) {
+    const at = q.indexOf(term);
+    if (at < 0) return "junk";
+    const span = seg.find((s) => s.start <= at && at + term.length <= s.end);
+    if (!span) return "junk";
+    if (span.text === term) return "word";
+    return "frag";
+  }
+
+  /* ---------- render helpers ---------- */
+
+  function chip(text, cls, title) {
+    const el = document.createElement("span");
+    el.className = "chip " + (cls || "");
+    el.textContent = text;
+    if (title) el.title = title;
+    return el;
+  }
+
+  function renderLab() {
+    const input = $("#q");
+    if (!input) return;
+    const q = input.value.trim();
+    const oldWrap = $("#oldChips");
+    const newWrap = $("#newChips");
+    const oldCount = $("#oldCount");
+    const newCount = $("#newCount");
+    const oldFoot = $("#oldFoot");
+    const newFoot = $("#newFoot");
+    const verdict = $("#verdict");
+    const note = $("#presetNote");
+
+    oldWrap.innerHTML = "";
+    newWrap.innerHTML = "";
+
+    if (!q) {
+      oldFoot.innerHTML = "输入一个问题，或点上面的真实问法。";
+      newFoot.innerHTML = "建议层会给出「内容单元 + 别名扩展」，并标出被剥离的疑问壳。";
+      oldCount.textContent = "0 词项";
+      newCount.textContent = "0 单元";
+      verdict.innerHTML = "<b>等待输入。</b>";
+      note.hidden = true;
+      return;
+    }
+
+    const seg = segment(q);
+    const terms = oldTerms(q);
+    const kinds = terms.map((t) => termKind(t, q, seg));
+
+    terms.forEach((t, i) => {
+      const k = kinds[i];
+      const cls = k === "junk" ? "junk" : k === "frag" ? "frag" : "word";
+      const tip = k === "junk" ? "跨词边界：不是一个词" : k === "frag" ? "词内片段：只是更长词的一部分" : "完整词";
+      oldWrap.appendChild(chip(t, cls, tip));
+    });
+    const junk = oldWrap.querySelectorAll(".chip.junk").length;
+    const frag = oldWrap.querySelectorAll(".chip.frag").length;
+    const words = oldWrap.querySelectorAll(".chip.word").length;
+    oldCount.textContent = terms.length + " 词项";
+    oldFoot.innerHTML = terms.length
+      ? `<b>${terms.length}</b> 个词项，<span class="warn">${junk}</span> 个跨词边界、<b>${frag}</b> 个词内片段、<b>${words}</b> 个完整词。<br>覆盖率判定只会在这堆碎片里挑。`
+      : "没有留下任何词项：现行实现会走 direct 路径。";
+
+    const a = analyze(q);
+    a.units.forEach((u) => {
+      newWrap.appendChild(chip(u.text, u.type === "phrase" ? "phrase" : u.type === "word" ? "word" : u.type === "latin" ? "latin" : "frag", u.type === "unknown" ? "词典未收录：会作为未知串标记" : u.type));
+      (u.aliases || []).forEach((al) => newWrap.appendChild(chip("+" + al, "exp", "别名扩展（只来自词典，不自由生成）")));
+    });
+    if (a.frames.length) {
+      const sep = document.createElement("span");
+      sep.className = "chip-sep";
+      sep.textContent = "剥离";
+      newWrap.appendChild(sep);
+      a.frames.forEach((s) => newWrap.appendChild(chip(s.text, "frame", "疑问壳/泛词，被剥离")));
+    }
+    a.unknown.forEach((u) => newWrap.appendChild(chip(u.text, "frag", "词典未收录的连续汉字串")));
+
+    const aliasCount = a.units.reduce((n, u) => n + (u.aliases ? u.aliases.length : 0), 0);
+    newCount.textContent = a.units.length + " 单元";
+    newFoot.innerHTML = a.units.length
+      ? `<b>${a.units.length}</b> 个内容单元${aliasCount ? `，<b>${aliasCount}</b> 个别名扩展` : ""}；疑问壳与功能词已剥离。<br>每个单元都是词或短语，可作为覆盖率的分母。`
+      : "没有识别出内容单元：需要补词典或让用户补充主题。";
+
+    const oldBad = junk + frag;
+    verdict.innerHTML = `现行 <b>${terms.length}</b> 词项，其中 <span class="bad">${oldBad}</span> 个不是完整词` +
+      `（${junk} 个跨词边界 + ${frag} 个词内片段）；` +
+      `建议 <b>${a.units.length}</b> 个内容单元${aliasCount ? ` + <span class="good">${aliasCount}</span> 个别名` : ""}。` +
+      (terms.length && a.units.length && oldBad >= terms.length * 0.5 ? " 噪声占了多数。" : "");
+
+    const preset = D.presets.find((p) => p.q === q);
+    if (preset && preset.note) {
+      note.hidden = false;
+      note.innerHTML = `<b>真实跑数（医疗库 517 篇）：</b>${preset.note}`;
+    } else {
+      note.hidden = true;
+    }
+  }
+
+  /* ---------- bars ---------- */
+
+  function animateBars() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $$(".bar-fill").forEach((el) => {
+      const w = el.dataset.w || "0";
+      if (reduce) { el.style.width = w + "%"; return; }
+      requestAnimationFrame(() => { el.style.width = w + "%"; });
+    });
+  }
+
+  /* ---------- theme ---------- */
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("dox-audit-theme", theme); } catch (e) { /* ignore */ }
+    const btn = $("#themeBtn");
+    if (btn) btn.textContent = theme === "dark" ? "☀ 亮色" : "◐ 暗色";
+  }
+
+  /* ---------- nav / progress ---------- */
+
+  function setupScroll() {
+    const bar = $("#progress");
+    const links = $$(".rail nav a");
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      if (bar) bar.style.width = pct.toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const id = "#" + e.target.id;
+          links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+        });
+      }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+      sections.forEach((s) => io.observe(s));
+    }
+
+    if ("IntersectionObserver" in window) {
+      const once = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { animateBars(); once.disconnect(); }
+        });
+      }, { threshold: 0.15 });
+      const fig = $("#bars");
+      if (fig) once.observe(fig);
+    } else {
+      animateBars();
+    }
+  }
+
+  /* ---------- boot ---------- */
+
+  document.addEventListener("DOMContentLoaded", () => {
+    let stored = null;
+    try { stored = localStorage.getItem("dox-audit-theme"); } catch (e) { /* ignore */ }
+    setTheme(stored === "dark" ? "dark" : "light");
+    $("#themeBtn").addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    const input = $("#q");
+    const go = $("#go");
+    const run = () => renderLab();
+    go.addEventListener("click", run);
+    input.addEventListener("input", () => {
+      $("#presetNote").hidden = true;
+      $$(".preset").forEach((p) => p.classList.remove("is-on"));
+      window.clearTimeout(input._t);
+      input._t = window.setTimeout(run, 120);
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); run(); }
+    });
+
+    $$(".preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$(".preset").forEach((p) => p.classList.remove("is-on"));
+        btn.classList.add("is-on");
+        input.value = btn.dataset.q;
+        run();
+      });
+    });
+
+    if (D.presets.length) {
+      input.value = D.presets[0].q;
+      $(".preset").classList.add("is-on");
+    }
+    renderLab();
+    setupScroll();
+  });
+})();
+
+</script>
+</body>
+</html>

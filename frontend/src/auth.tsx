@@ -16,7 +16,9 @@ function rememberedLogin() {
     if (typeof value?.username === "string" && value.username.length <= 80)
       return { username: value.username, remember: value.remember !== false };
   } catch { /* Browser storage may be unavailable; signing in still works. */ }
-  return { username: "admin", remember: true };
+  // 默认值随一期权限一起改：三个管理员里第一个才是该先登的账户，
+  // 旧 "admin" 现在只是个未分配科室的试点账户（2026-12-03）。
+  return { username: "admin-sys", remember: true };
 }
 
 export function AuthGate({ children }: { children: ReactNode }) {

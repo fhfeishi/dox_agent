@@ -82,9 +82,9 @@ def test_unset_review_values_follow_the_review_task_model(env_file, tmp_path, mo
     assert c["model"] == "qwen3.8-27b" and c["max_calls"] == 32
     assert c["base"] == "https://dashscope.aliyuncs.com/compatible-mode/v1"
     # 改成 DeepSeek 后立刻跟着走，且不需要改任何 .env。
-    task_models.write(state, {"review": {"provider": "deepseek", "model": "deepseek-v4-flash"}})
+    task_models.write(state, {"review": {"provider": "deepseek", "model": "deepseek-flash"}})
     switched = model_client.config()
-    assert switched["model"] == "deepseek-v4-flash"
+    assert switched["model"] == "deepseek-flash"
     assert switched["base"] == "https://api.deepseek.com"
 
 

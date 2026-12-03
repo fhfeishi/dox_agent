@@ -57,6 +57,9 @@ def config():
     # 不再靠 REVIEW_MODEL_NAME 这种只能改 .env 的隐式开关。显式设了 REVIEW_MODEL_* 仍优先，
     # 保留给需要单独接一台审查模型的部署。
     chosen = task_models.choice(settings.state_dir, "review")
+    # 思考模式跟这一类任务的设置走（2026-12-03 用户定：默认开）。显式 REVIEW_MODEL_* 换过型号时
+    # 仍按目录里这个任务的选择发字段，供应商不认就会忽略，不会因此失败。
+    wanted = task_models.thinking(settings.state_dir, "review")
     catalogued = providers.resolve(*chosen)
     provider_key = ""
     if catalogued is not None:
@@ -80,6 +83,7 @@ def config():
         key=key,
         base=base,
         model=model,
+        thinking=providers.thinking_body(chosen[0], chosen[1], bool(wanted)),
         ready=not placeholder and valid,
         timeout=_number(pick("REVIEW_MODEL_TIMEOUT", settings.review_model_timeout), 180, 10, 300),
         deadline=_number(pick("REVIEW_RUN_TIMEOUT", settings.review_run_timeout), 900, 60, 1800),
@@ -136,6 +140,8 @@ class Client:
                 {"role": "user", "content": redact(json.dumps(data, ensure_ascii=False))},
             ],
         }
+        # 思考开关：qwen 是 enable_thinking，DeepSeek 是 thinking.type；没有开关的供应商为空。
+        payload.update(c.get("thinking") or {})
         try:
             # Direct like every model call: the system proxy is never used (user, 2026-10-20).
             with httpx.Client(timeout=min(c["timeout"], remaining), transport=self.transport,

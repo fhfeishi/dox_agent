@@ -304,7 +304,8 @@ async def analyze(payload: AnalysisRequest, request: Request):
         async with asyncio.timeout(settings.answer_timeout):
             # 情报分析：按「模型接入」里这一类任务的设置（2026-12-02）。
             chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence")
-            response = await model_for(settings, choice=chosen).ainvoke(
+            wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence")
+            response = await model_for(settings, choice=chosen, thinking=wanted).ainvoke(
                 [
                     SystemMessage(content=system),
                     HumanMessage(content=external + "\n\n库内证据：\n" + (local or "本次没有检索到匹配资料")),

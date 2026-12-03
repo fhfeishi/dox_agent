@@ -406,6 +406,8 @@ def install(app, ctx):
         # 存量分析用「系统管理 → 模型接入」里为这一类任务定的型号（2026-12-02），
         # 不再是每个账户自己选：同一份资料两次生成要可比。
         chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis")
+        # 思考模式也跟这一类任务的设置走（2026-12-03 用户定：默认开）。
+        wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis")
         expert_store = await asyncio.to_thread(
             expert_memory.load, settings.state_dir, request.state.user[0])
         expert_block = await asyncio.to_thread(
@@ -418,7 +420,7 @@ def install(app, ctx):
                 **({"task_definition": task_definition} if task_definition is not None else {}),
                 visible_sources=visible_sources,
                 expert_block=expert_block or None,
-                llm=model_for(settings, choice=chosen))
+                llm=model_for(settings, choice=chosen, thinking=wanted))
         except asyncio.CancelledError:
             await record_report_failure(run_id, report_params, "报告生成已中断")
             raise

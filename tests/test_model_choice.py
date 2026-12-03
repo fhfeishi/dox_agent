@@ -46,7 +46,7 @@ def test_the_windows_are_the_measured_ones_not_carried_over_from_an_older_model(
     """
     # 2026-12-02：目录收到只剩两个型号（用户定），其余型号不再考虑。
     expected = {
-        ("deepseek", "deepseek-v4-flash"): 1_048_576,
+        ("deepseek", "deepseek-flash"): 1_048_576,
         ("dashscope", "qwen3.8-27b"): 1_000_000,
     }
     actual = {(p.id, m.name): m.context for p in providers.PROVIDERS for m in p.models}
@@ -66,10 +66,10 @@ def test_the_catalogue_carries_no_credential_and_no_per_request_endpoint():
 
 
 def test_a_choice_round_trips_and_isolated_per_account(tmp_path):
-    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-v4-flash")
+    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-flash")
     assert model_choice.write(tmp_path, "alice", "dashscope", "qwen3.8-27b") == ("dashscope", "qwen3.8-27b")
     assert model_choice.current(tmp_path, "alice") == ("dashscope", "qwen3.8-27b")
-    assert model_choice.current(tmp_path, "bob") == ("deepseek", "deepseek-v4-flash")
+    assert model_choice.current(tmp_path, "bob") == ("deepseek", "deepseek-flash")
 
 
 @pytest.mark.parametrize("provider,model", [
@@ -81,7 +81,7 @@ def test_a_choice_outside_the_catalogue_is_refused(tmp_path, provider, model):
     with pytest.raises(ValueError, match="目录里没有这个模型"):
         model_choice.write(tmp_path, "alice", provider, model)
     # Nothing was written: the account keeps its previous choice.
-    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-v4-flash")
+    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-flash")
 
 
 def test_a_choice_whose_catalogue_entry_was_removed_falls_back_instead_of_failing(tmp_path):
@@ -91,7 +91,7 @@ def test_a_choice_whose_catalogue_entry_was_removed_falls_back_instead_of_failin
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps({"provider": "retired", "model": "old"}), encoding="utf-8")
     assert model_choice.read(tmp_path, "alice") is None
-    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-v4-flash")
+    assert model_choice.current(tmp_path, "alice") == ("deepseek", "deepseek-flash")
 
 
 def test_one_account_cannot_reach_another_or_escape_its_directory(tmp_path):
@@ -107,7 +107,7 @@ def test_the_output_budget_is_the_models_own_maximum_not_a_shared_constant():
     context window, and a different number per model, which is exactly why it cannot be a constant.
     """
     expected = {
-        ("deepseek", "deepseek-v4-flash"): 393_216,
+        ("deepseek", "deepseek-flash"): 393_216,
         ("dashscope", "qwen3.8-27b"): 131_072,
     }
     actual = {(p.id, m.name): m.max_output for p in providers.PROVIDERS for m in p.models}
@@ -129,7 +129,7 @@ def test_the_budget_follows_the_chosen_model_and_falls_back_for_an_unknown_one(t
     settings = Settings(_env_file=None, model_api_key=SecretStr("fixture"), state_dir=tmp_path / "state")
     cases = [
         (("dashscope", "qwen3.8-27b"), 131_072),
-        (("deepseek", "deepseek-v4-flash"), 393_216),
+        (("deepseek", "deepseek-flash"), 393_216),
     ]
     from src.agent.config import Settings as S
 
@@ -150,8 +150,8 @@ def test_the_thinking_switch_uses_each_providers_own_field_name():
     ``enable_thinking: false`` — it only obeys ``thinking: {"type": "disabled"}``. A switch that
     looks wired but changes nothing is worse than no switch, so the spelling is pinned per provider.
     """
-    assert providers.thinking_body("deepseek", "deepseek-v4-flash", False) == {"thinking": {"type": "disabled"}}
-    assert providers.thinking_body("deepseek", "deepseek-v4-flash", True) == {"thinking": {"type": "enabled"}}
+    assert providers.thinking_body("deepseek", "deepseek-flash", False) == {"thinking": {"type": "disabled"}}
+    assert providers.thinking_body("deepseek", "deepseek-flash", True) == {"thinking": {"type": "enabled"}}
     assert providers.thinking_body("dashscope", "qwen3.8-27b", True) == {"enable_thinking": True}
     assert providers.thinking_body("dashscope", "qwen3.8-27b", False) == {"enable_thinking": False}
     # Nothing is sent for a model that is not in the catalogue: we cannot know its spelling.

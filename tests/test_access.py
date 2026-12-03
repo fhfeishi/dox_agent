@@ -831,7 +831,7 @@ def test_concurrent_previews_do_not_crash_the_process(tmp_path):
 
 
 def test_task_models_are_configured_once_for_all_three_tasks(tmp_path):
-    """模型接入：只有两个型号，三类任务各选一个；DeepSeek 没有思考参数。"""
+    """模型接入：只有两个型号，三类任务各选一个；两家的思考开关字段名不同。"""
     app = _app(tmp_path)
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
@@ -841,20 +841,22 @@ def test_task_models_are_configured_once_for_all_three_tasks(tmp_path):
         client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
         payload = client.get("/api/access/models").json()
         assert {(m["provider"], m["model"]) for m in payload["models"]} == {
-            ("dashscope", "qwen3.8-27b"), ("deepseek", "deepseek-v4-flash")}
+            ("dashscope", "qwen3.8-27b"), ("deepseek", "deepseek-flash")}
         # 默认三类都用 qwen3.8-27b，且默认思考（用户 2026-12-02）。
         assert all(item["model"] == "qwen3.8-27b" and item["thinking"] is True
                    for item in payload["tasks"])
         saved = client.post("/api/access/models", json={"tasks": {
             "analysis": {"provider": "dashscope", "model": "qwen3.8-27b", "thinking": True},
-            "review": {"provider": "deepseek", "model": "deepseek-v4-flash"},
+            "review": {"provider": "deepseek", "model": "deepseek-flash"},
             "intelligence": {"provider": "dashscope", "model": "qwen3.8-27b", "thinking": False},
         }})
         assert saved.status_code == 200, saved.text
         tasks = {item["task"]: item for item in saved.json()["tasks"]}
-        assert tasks["review"]["model"] == "deepseek-v4-flash"
-        assert tasks["review"]["thinking"] is None          # DeepSeek 没有这个参数
-        assert tasks["review"]["thinking_supported"] is False
+        assert tasks["review"]["model"] == "deepseek-flash"
+        # DeepSeek 也有思考开关（thinking.type，2026-12-03 实测 disabled 后 reasoning_content 消失）；
+        # 请求里没给 thinking 时按默认开，和 qwen 一样。
+        assert tasks["review"]["thinking"] is True
+        assert tasks["review"]["thinking_supported"] is True
         assert tasks["intelligence"]["thinking"] is False
 
 

@@ -6,8 +6,9 @@ const contextLabel = (value: number | null) =>
   value ? `${Math.round(value / 1000)}K 上下文` : "上下文未标注";
 
 /**
- * 模型接入：三类任务各用哪个型号。目录只有两个（qwen3.8-27b / deepseek-flash），
- * 思考模式只对 qwen 有效——DeepSeek 没有这个参数，界面上不显示开关。
+ * 模型接入：三类任务各用哪个型号。目录只有两个（qwen3.8-27b / deepseek-flash）。
+ * 两家都有思考开关，只是字段名不同（qwen 用 enable_thinking，DeepSeek 用 thinking.type），
+ * 所以这里不按供应商写死，一律看接口返回的 thinking_supported。
  */
 export function ModelSettingsPanel({ onNotice }: { onNotice: (text: string) => void }) {
   const [data, setData] = useState<Settings | null>(null);
@@ -104,7 +105,7 @@ export function ModelSettingsPanel({ onNotice }: { onNotice: (text: string) => v
                 onChange={(e) => update(row.task, { thinking: e.target.checked })} />
               使用思考模式（更慢，结论更稳）
             </label> : <p className="mt-2 text-caption text-[var(--stone)]">
-              DeepSeek 没有“是否思考”这个参数，选了它就不需要再决定。
+              两家都有思考开关，字段名不同；关闭后不再返回推理过程，回答更快。
             </p>}
           </div>;
         })}

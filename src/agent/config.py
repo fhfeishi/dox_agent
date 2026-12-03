@@ -31,8 +31,11 @@ def env_files() -> tuple[Path, ...]:
 
 class Settings(BaseSettings):
     # DeepSeek retired deepseek-chat / deepseek-reasoner on 2026-07-24; V4 names are the current ones.
+    # 2026-12-03: the id is ``deepseek-flash``. ``deepseek-v4-flash`` still resolves but the model
+    # behind it was retired on 2026-09-10 and now routes to DeepSeek-V4.1-Flash, so the old name is
+    # a legacy alias rather than a model. Taken from GET /models, not from memory.
     model_name: str = Field(
-        default="deepseek-v4-flash", validation_alias=AliasChoices("MODEL_NAME", "DEEPSEEK_MODEL")
+        default="deepseek-flash", validation_alias=AliasChoices("MODEL_NAME", "DEEPSEEK_MODEL")
     )
     model_base_url: str = Field(
         default="https://api.deepseek.com",

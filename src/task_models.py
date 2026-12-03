@@ -1,6 +1,6 @@
 """每类任务用哪个模型（2026-12-02）。
 
-一期只接两个模型：DashScope 的 ``qwen3.8-27b`` 与 DeepSeek 的 ``deepseek-v4-flash``。
+一期只接两个模型：DashScope 的 ``qwen3.8-27b`` 与 DeepSeek 的 ``deepseek-flash``。
 存量分析、资料审查、情报分析三类任务各自记一个选择，由系统管理员在「系统管理 → 模型接入」里定，
 写进 ``<state_dir>/task_models.json``。
 
@@ -26,8 +26,9 @@ TASKS: dict[str, str] = {
 # 一期默认：三类任务都用 qwen3.8-27b。它上下文 1M、能写 131k，报告与审查都够用。
 DEFAULT_MODEL = ("dashscope", "qwen3.8-27b")
 
-# 只有声明了思考开关的供应商才显示这个选项；DeepSeek 没有这个参数（用户 2026-12-02）。
-THINKING_PROVIDERS = {"dashscope"}
+# 只有声明了思考开关的供应商才显示这个选项。判断依据是 Provider.thinking 有没有值，
+# 不另立一张名单：两张表迟早对不上（2026-12-03 就发生过——DeepSeek 其实支持
+# thinking.type，实测 disabled 后 reasoning_content 消失，名单里却只有 dashscope）。
 DEFAULT_THINKING = True
 
 
@@ -44,7 +45,9 @@ def _clean(provider_id: str, model_name: str) -> tuple[str, str] | None:
 
 
 def supports_thinking(provider_id: str) -> bool:
-    return provider_id in THINKING_PROVIDERS
+    """供应商有没有思考开关，看 Provider.thinking 是不是空——这是唯一的真源。"""
+    found = providers.provider(provider_id)
+    return bool(found and found.thinking)
 
 
 def read(root: Path) -> dict[str, dict]:
@@ -66,7 +69,6 @@ def read(root: Path) -> dict[str, dict]:
             "label": TASKS[key],
             "provider": chosen[0],
             "model": chosen[1],
-            # DeepSeek 没有这个参数：存什么都不影响请求，界面上也不显示开关。
             "thinking": thinking if supports_thinking(chosen[0]) else None,
             "thinking_supported": supports_thinking(chosen[0]),
         }

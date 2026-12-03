@@ -31,8 +31,11 @@ to the Qwen rows. Measured two ways, both agreeing:
 its maximum input length, which is smaller and differs under thinking mode (qwen3.8-27b takes
 991808 in, 983616 with thinking on, against a 1M window).
 
-``deepseek-v4-flash`` is an alias the API still accepts and echoes back as ``deepseek-flash``; the
-``/models`` list carries the short id. Both work, so the established name is kept.
+The id is ``deepseek-flash`` (corrected 2026-12-03 from ``GET /models``). The older
+``deepseek-v4-flash`` is a legacy alias: the model behind it was retired on 2026-09-10 and requests
+now route to DeepSeek-V4.1-Flash, so writing it in the catalogue would name a model that no longer
+exists. Its thinking switch is ``thinking.type`` — measured the same day: ``disabled`` drops
+``reasoning_content`` from the reply, and with no field at all the model thinks (default on).
 """
 
 from dataclasses import dataclass, field
@@ -82,7 +85,9 @@ PROVIDERS: tuple[Provider, ...] = (
         thinking="thinking.type",
         models=(
             # 一期只留一个（用户 2026-12-02 定）：其余型号不考虑，目录越小越不会选错。
-            Model("deepseek-v4-flash", "DeepSeek Flash", 1_048_576, max_output=393_216),
+            # 模型名用官方现在的 id：deepseek-flash（2026-12-03 从 /models 实测）。
+            # deepseek-v4-flash 是已下线的旧名，仍可调用但会路由到同一模型，不该再写进目录。
+            Model("deepseek-flash", "DeepSeek Flash", 1_048_576, max_output=393_216),
         ),
     ),
     Provider(

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { fetchProfileCard, type ProfileCard } from "../access";
 import { Pill } from "./ui";
 
@@ -13,9 +13,11 @@ function Stat({ value, label, tone }: { value: number; label: string; tone?: "wa
  * 右上角用户卡片：不是菜单，是「我是谁、我能读什么、我申请到哪一步」。
  * 数据来自 /api/access/card，一次请求拿全，展开时才取。
  */
-export function UserCard({ onOpenRequests, onOpenAdmin }: {
+export function UserCard({ onOpenRequests, onOpenAdmin, footer }: {
   onOpenRequests: () => void;
   onOpenAdmin?: () => void;
+  /** 卡片底部的附加入口（开发期的「登入另一个用户」）；生产形态不传，卡片与原来一致。 */
+  footer?: ReactNode;
 }) {
   const [card, setCard] = useState<ProfileCard | null>(null);
   const [error, setError] = useState("");
@@ -72,6 +74,7 @@ export function UserCard({ onOpenRequests, onOpenAdmin }: {
         className="block w-full rounded-md px-3 py-1.5 text-left text-body hover:bg-[var(--surface)]">
         管理台
       </button> : null}
+      {footer}
     </div>
   </div>;
 }

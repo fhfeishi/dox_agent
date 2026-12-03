@@ -185,6 +185,16 @@ class Accounts:
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE digest=?", (hashlib.sha256(token.encode()).hexdigest(),))
 
+    def signed_in(self) -> set[str]:
+        """还有未过期会话的账户。
+
+        开发期的「登入另一个用户」用它避开已经登录的身份：同一个账户开两个标签会互相踢
+        下线，等于白开。只回答"有没有"，不回答"几个"——会话数量不是这里要关心的事。
+        """
+        with self.connect() as db:
+            return {row[0] for row in db.execute(
+                "SELECT DISTINCT username FROM sessions WHERE expires>?", (time.time(),))}
+
     def list(self):
         with self.connect() as db:
             return [{"username": u, "role": r, "created": c} for u, r, c in

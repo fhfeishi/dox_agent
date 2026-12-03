@@ -33,6 +33,8 @@ def install(app, settings):
     @router.get("/api/dev/accounts")
     def accounts(request: Request):
         store = request.app.state.access
+        # 已经登录的账户要标出来：同一账户再开一个标签会互相踢下线，选它没有意义。
+        online = request.app.state.accounts.signed_in()
         rows = []
         for account in request.app.state.accounts.list():
             profile = store.profile(account["username"])
@@ -44,9 +46,10 @@ def install(app, settings):
                 "department": DEPARTMENTS.get(profile.department_id or "", ""),
                 "section": section_name(profile.department_id, profile.section_id),
                 "disabled": store.disabled(profile.username),
+                "signed_in": profile.username in online,
                 "slug": slug(profile.username),
             })
-        return {"accounts": sorted(rows, key=_order)}
+        return {"accounts": sorted(rows, key=_order), "identity_origin": str(request.base_url).rstrip("/")}
 
     app.include_router(router)
     # The login page has no session yet; a GET is safe to expose, everything else stays protected.

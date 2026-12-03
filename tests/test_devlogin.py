@@ -55,3 +55,24 @@ def test_regular_api_stays_protected_with_the_switch_on(tmp_path):
         client.cookies.clear()
         assert client.get("/api/documents").status_code == 401
         assert client.get("/api/reports").status_code == 401
+
+
+def test_accounts_report_who_is_already_signed_in(tmp_path):
+    """「登入另一个用户」要避开已登录的账户：同一账户再开标签会互相踢下线。
+
+    接口只回答"有没有未过期会话"，不暴露会话数量或令牌。
+    """
+    with TestClient(_app(tmp_path, dev_login=True)) as client:
+        client.cookies.clear()
+        client.app.state.accounts.create("admin-sys", "123456", "admin")
+        client.app.state.accounts.create("data12", "123456", "user")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        rows = {item["username"]: item for item in client.get("/api/dev/accounts").json()["accounts"]}
+        assert rows["admin-sys"]["signed_in"] is True
+        assert rows["data12"]["signed_in"] is False
+        # 会话本身不出现在响应里。
+        assert not ({"token", "digest", "sessions"} & set(rows["admin-sys"]))
+
+        client.post("/api/auth/logout")
+        rows = {item["username"]: item for item in client.get("/api/dev/accounts").json()["accounts"]}
+        assert rows["admin-sys"]["signed_in"] is False

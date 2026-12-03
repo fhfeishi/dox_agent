@@ -5,7 +5,7 @@ import { changePassword } from "../authApi";
 import { Button } from "./ui";
 import { MyRequestsDialog } from "./MyRequestsDialog";
 import { UserCard } from "./UserCard";
-// DEV-LOGIN: 开发期“以另一身份登录”，关闭时组件不渲染。
+// DEV-LOGIN: 开发期「登入另一个用户」，放在用户卡片里；关闭时组件不渲染。
 import { IdentityMenu } from "../devlogin/IdentityMenu";
 
 /**
@@ -40,11 +40,11 @@ export function UserMenu() {
     </button>
     {open ? <div role="menu" aria-label="账户菜单" className="fixed top-[52px] right-3 z-[90] w-[280px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-2 shadow-xl">
       <div className="border-b border-[var(--hairline)] pb-2">
-        <UserCard onOpenRequests={() => { setOpen(false); setMine(true); }} />
+        <UserCard onOpenRequests={() => { setOpen(false); setMine(true); }}
+          footer={<IdentityMenu current={username} />} />
       </div>
       <button type="button" role="menuitem" className={item + " mt-1"} onClick={() => { setOpen(false); window.dispatchEvent(new Event(GUIDE_EVENT)); }}>本页操作指南</button>
       <button type="button" role="menuitem" className={item} onClick={() => setChanging(!changing)}>修改密码</button>
-      <IdentityMenu onDone={() => setOpen(false)} />
       {changing ? <form className="space-y-1.5 px-3 py-2" onSubmit={(e) => { e.preventDefault(); void change(); }}>
         <input aria-label="原密码" type="password" placeholder="原密码" required autoComplete="current-password" value={form.old}
           onChange={(e) => setForm({ ...form, old: e.target.value })} className="w-full rounded-md border border-[var(--hairline)] px-2 py-1 text-caption" />

@@ -80,7 +80,7 @@ export const patchAccount = (username: string, body: {
   method: "PATCH", body: JSON.stringify(body),
 });
 
-export type DocLabel = { department_id: string; section_id: string; classified: boolean; compression: string };
+export type DocLabel = { department_id: string; section_id: string; classified: boolean };
 
 export const fetchLabels = async (docIds: string[]) => {
   // 接口单次最多 500 个 id；整库分组时按 400 一批取回再合并。

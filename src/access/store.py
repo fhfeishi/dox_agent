@@ -13,6 +13,17 @@ from pathlib import Path
 from ..core.db import connect, migrate
 from .model import CORPUS_DEPARTMENTS, DEPARTMENTS, SECTIONS, Profile, section_type
 
+
+def _drop_compression(db):
+    """删掉 doc_labels.compression（旧库才有）。
+
+    迁移要能重复执行：列不存在时直接跳过，手改过库的机器不会卡在「no such column」。
+    """
+    columns = {row[1] for row in db.execute("PRAGMA table_info(doc_labels)")}
+    if "compression" in columns:
+        db.execute("ALTER TABLE doc_labels DROP COLUMN compression")
+
+
 SCHEMA = [
     """CREATE TABLE IF NOT EXISTS departments (id TEXT PRIMARY KEY, name TEXT NOT NULL);
        CREATE TABLE IF NOT EXISTS sections (
@@ -23,7 +34,7 @@ SCHEMA = [
          created_at REAL NOT NULL, updated_at REAL NOT NULL);""",
     """CREATE TABLE IF NOT EXISTS doc_labels (
          doc_id TEXT PRIMARY KEY, department_id TEXT NOT NULL, section_id TEXT NOT NULL,
-         classified INTEGER NOT NULL DEFAULT 0, compression TEXT NOT NULL DEFAULT 'L2',
+         classified INTEGER NOT NULL DEFAULT 0,
          uploader TEXT NOT NULL DEFAULT '', updated_by TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL);""",
     """CREATE TABLE IF NOT EXISTS grants (
          id TEXT PRIMARY KEY, account TEXT NOT NULL, doc_id TEXT NOT NULL,
@@ -64,6 +75,17 @@ SCHEMA = [
        ALTER TABLE sections_v2 RENAME TO sections;
        INSERT OR IGNORE INTO sections (id, department_id, name, type, active)
          VALUES ('publicity','medical','宣传管理科','publicity',1);""",
+    # 2026-12-03：compression 只登记了一个值，没有任何代码读它来限制内容；压缩级别由
+    # 「可读/不可读」决定，不另设维度。新库的建表语句已不含此列，这一步只清理旧库。
+    _drop_compression,
+    # 2026-12-03：资料跨科室移动要留痕。原来只有 updated_by / updated_at，A 科室的资料被
+    # 改到 B 科室后，A 看不到也查不到谁改的（设计 §9.1）。
+    """CREATE TABLE IF NOT EXISTS doc_label_history (
+         id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL,
+         from_department TEXT NOT NULL, from_section TEXT NOT NULL,
+         to_department TEXT NOT NULL, to_section TEXT NOT NULL,
+         actor TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '', at REAL NOT NULL);""",
+    """CREATE INDEX IF NOT EXISTS doc_label_history_doc ON doc_label_history(doc_id);""",
 ]
 
 REQUEST_DAYS = (7, 15, 30)
@@ -333,32 +355,51 @@ class AccessStore:
     def label(self, doc_id: str) -> dict | None:
         with self.connect() as db:
             row = db.execute(
-                "SELECT department_id, section_id, classified, compression, uploader, updated_by, updated_at "
+                "SELECT department_id, section_id, classified, uploader, updated_by, updated_at "
                 "FROM doc_labels WHERE doc_id=?", (doc_id,)).fetchone()
         if row is None:
             return None
         return {"department_id": row[0], "section_id": row[1], "classified": bool(row[2]),
-                "compression": row[3], "uploader": row[4], "updated_by": row[5], "updated_at": row[6]}
+                "uploader": row[3], "updated_by": row[4], "updated_at": row[5]}
 
     def set_label(self, doc_id: str, *, department_id: str, section_id: str, classified: bool,
-                  actor: str, compression: str | None = None) -> dict:
+                  actor: str, reason: str = "") -> dict:
         if department_id not in DEPARTMENTS:
             raise ValueError("未知部门")
         if section_id not in {sid for sid, _, _ in SECTIONS[department_id]}:
             raise ValueError("未知科室")
-        level = compression or ("L1" if classified else "L2")
         now = _now()
         with self.connect() as db:
+            # 跨科室移动要留痕（设计 §9.1）：原科室能看到「已调出」，审计能查完整变更链。
+            before = db.execute("SELECT department_id, section_id FROM doc_labels WHERE doc_id=?",
+                                (doc_id,)).fetchone()
             db.execute(
-                "INSERT INTO doc_labels VALUES (?,?,?,?,?,?,?,?) "
+                "INSERT INTO doc_labels (doc_id, department_id, section_id, classified, uploader, updated_by, updated_at) "
+                "VALUES (?,?,?,?,?,?,?) "
                 "ON CONFLICT(doc_id) DO UPDATE SET department_id=excluded.department_id, "
                 "section_id=excluded.section_id, classified=excluded.classified, "
-                "compression=excluded.compression, updated_by=excluded.updated_by, updated_at=excluded.updated_at",
-                (doc_id, department_id, section_id, int(classified), level, actor, actor, now))
+                "updated_by=excluded.updated_by, updated_at=excluded.updated_at",
+                (doc_id, department_id, section_id, int(classified), actor, actor, now))
+            moved = before is not None and tuple(before) != (department_id, section_id)
+            if moved:
+                db.execute(
+                    "INSERT INTO doc_label_history (doc_id, from_department, from_section, "
+                    "to_department, to_section, actor, reason, at) VALUES (?,?,?,?,?,?,?,?)",
+                    (doc_id, before[0], before[1], department_id, section_id, actor, reason, now))
         self.audit(actor, "doc_label", "doc", doc_id, "set",
                    {"department_id": department_id, "section_id": section_id,
-                    "classified": classified, "compression": level})
+                    "classified": classified, "moved_from": list(before) if moved else None,
+                    "reason": reason if moved else ""})
         return self.label(doc_id)  # type: ignore[return-value]
+
+    def label_history(self, doc_id: str) -> list[dict]:
+        """一份资料的科室变更链，新的在前。没移动过就是空列表。"""
+        with self.connect() as db:
+            rows = db.execute(
+                "SELECT from_department, from_section, to_department, to_section, actor, reason, at "
+                "FROM doc_label_history WHERE doc_id=? ORDER BY at DESC, id DESC", (doc_id,)).fetchall()
+        return [{"from_department": r[0], "from_section": r[1], "to_department": r[2],
+                 "to_section": r[3], "actor": r[4], "reason": r[5], "at": r[6]} for r in rows]
 
     # ---------- settings ----------
     # ---------- decision ----------

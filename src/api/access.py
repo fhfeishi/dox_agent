@@ -25,6 +25,8 @@ class LabelBody(BaseModel):
     department_id: str
     section_id: str
     classified: bool = False
+    # 跨科室移动必须说明理由（设计 §9.1）：原科室看到「已调出」时要能知道为什么。
+    reason: str = Field(default="", max_length=200)
 
 
 class RequestBody(BaseModel):
@@ -313,10 +315,16 @@ def install(app, ctx):
         try:
             label = store.set_label(body.doc_id, department_id=body.department_id,
                                     section_id=body.section_id, classified=body.classified,
-                                    actor=profile.username)
+                                    actor=profile.username, reason=body.reason.strip())
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         return label
+
+    @router.get("/api/access/labels/{doc_id}/history")
+    async def label_history(doc_id: str, request: Request):
+        """一份资料的科室变更链（设计 §9.1）。任何已登录账户可读，与标签本身同级。"""
+        _profile(request)
+        return {"doc_id": doc_id, "history": store.label_history(doc_id)}
 
     @router.post("/api/access/requests", status_code=201)
     def create_request(body: RequestBody, request: Request):

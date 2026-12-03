@@ -271,7 +271,8 @@ def test_handler_labels_only_own_department_and_members_cannot(tmp_path):
         client.post("/api/auth/login", json={"username": "handler", "password": "123456"})
         ok = client.post("/api/access/labels", json={
             "doc_id": "doc-1", "department_id": "robot", "section_id": "learn", "classified": True})
-        assert ok.status_code == 200 and ok.json()["compression"] == "L1"
+        # compression 字段已删（2026-12-03）：压缩级别由可读判定决定，不另设维度。
+        assert ok.status_code == 200 and ok.json()["classified"] is True
         foreign = client.post("/api/access/labels", json={
             "doc_id": "doc-2", "department_id": "medical", "section_id": "imaging", "classified": False})
         assert foreign.status_code == 403
@@ -1007,3 +1008,40 @@ def test_corpus_search_hides_documents_from_other_sections(tmp_path):
         hits = client.get(f"/api/corpora/{corpus_id}/search",
                           params={"q": "可检索"}).json()["hits"]
         assert {item["doc_id"] for item in hits} == {mine, other}   # 三员读全所
+
+
+def test_moving_a_label_to_another_section_leaves_a_history(tmp_path):
+    """跨科室移动要留痕（设计 §9.1）。
+
+    原来的漏洞：A 科室的资料被资料整理员改到 B 科室，A 看不到，也查不到是谁改的——
+    doc_labels 只有 updated_by / updated_at，没有变更链。
+    """
+    app = _app(tmp_path)
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        client.post("/api/access/accounts", json={
+            "username": "mover", "account_class": "business", "post": "handler",
+            "department_id": "robot", "section_id": "perceive"})
+        client.post("/api/auth/logout")
+
+        client.post("/api/auth/login", json={"username": "mover", "password": "123456"})
+        first = client.post("/api/access/labels", json={
+            "doc_id": "doc-move", "department_id": "robot", "section_id": "perceive", "classified": False})
+        assert first.status_code == 200
+        # 第一次登记不算移动，历史为空。
+        assert client.get("/api/access/labels/doc-move/history").json()["history"] == []
+
+        moved = client.post("/api/access/labels", json={
+            "doc_id": "doc-move", "department_id": "robot", "section_id": "learn", "classified": False,
+            "reason": "项目实际属于学习与决策"})
+        assert moved.status_code == 200
+        history = client.get("/api/access/labels/doc-move/history").json()["history"]
+        assert len(history) == 1
+        assert (history[0]["from_section"], history[0]["to_section"]) == ("perceive", "learn")
+        assert history[0]["reason"] == "项目实际属于学习与决策"
+        assert history[0]["actor"] == "mover"
+
+        # 同一科室重复登记不是移动，不再写历史。
+        client.post("/api/access/labels", json={
+            "doc_id": "doc-move", "department_id": "robot", "section_id": "learn", "classified": True})
+        assert len(client.get("/api/access/labels/doc-move/history").json()["history"]) == 1

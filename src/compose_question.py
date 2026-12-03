@@ -57,12 +57,12 @@ def vocabulary_slice(vocabulary: dict[str, list[str]], attempt: int) -> dict[str
     return picked
 
 
-def is_sparse(elements: list[str], intents: list[str], scene: str, note: str) -> bool:
-    return "综合分析" not in intents and not note and len(elements) + len(intents) + (1 if scene else 0) <= SPARSE_PICKS
+def is_sparse(elements: list[str], intents: list[str], note: str) -> bool:
+    return "综合分析" not in intents and not note and len(elements) + len(intents) <= SPARSE_PICKS
 
 
 def prompt_lines(task: str, elements: list[str], intents: list[str], domains: list[str],
-                 scene: str = "", note: str = "", period: str = "",
+                 note: str = "", period: str = "",
                  vocabulary: dict[str, list[str]] | None = None, avoid: list[str] | None = None) -> list[str]:
     """The model's input as ordered lines.
 
@@ -75,17 +75,15 @@ def prompt_lines(task: str, elements: list[str], intents: list[str], domains: li
         lines.append(f"使用者已输入：{note}")
     if period:
         lines.append(f"时间范围：{period}")
-    if scene:
-        lines.append(f"关注场景：{scene}")
     if elements:
         lines.append(f"关注要素：{'、'.join(elements)}")
     if intents:
         lines.append(f"附带问题：{'；'.join(intents)}")
     if "综合分析" in intents:
-        lines.append("综合分析范围：覆盖技术谱系、应用场景、核心问题、关键技术、成果、项目与经费投入、待突破缺口；缺少资料的要点说明不足，不编造。")
-        if not scene:
-            lines.append("场景范围：综合全部场景，不从资料库词表中另选单一场景收窄问题。")
-    lines.append("选择情况：" + ("较少，可补充一个角度" if is_sparse(elements, intents, scene, note) else "充分，不补充角度"))
+        lines.append("综合分析范围：覆盖技术谱系、应用场景、核心问题、关键技术、成果、待突破缺口；缺少资料的要点说明不足，不编造。")
+        # 场景不再由使用者点选（2026-12-03）：那组词太专且随资料库变化，改为总是综合全部场景。
+        lines.append("场景范围：综合全部场景，不另选单一场景收窄问题。")
+    lines.append("选择情况：" + ("较少，可补充一个角度" if is_sparse(elements, intents, note) else "充分，不补充角度"))
     for kind, names in (vocabulary or {}).items():
         lines.append(f"资料库中的{kind}：{'、'.join(names)}")
     for index, question in enumerate(avoid or [], 1):
@@ -102,9 +100,9 @@ def keep_period(text: str, period: str) -> str:
 
 
 async def compose(settings, task: str, elements: list[str], intents: list[str],
-                  domains: list[str], scene: str = "", note: str = "", period: str = "",
+                  domains: list[str], note: str = "", period: str = "",
                   vocabulary: dict[str, list[str]] | None = None, avoid: list[str] | None = None) -> str:
-    lines = prompt_lines(task, elements, intents, domains, scene, note, period, vocabulary, avoid)
+    lines = prompt_lines(task, elements, intents, domains, note, period, vocabulary, avoid)
     # Asking again must not return the same sentence: a warmer draw only when earlier ones are listed.
     model = model_for(settings).bind(temperature=0.9) if avoid else model_for(settings)
     async with asyncio.timeout(60):

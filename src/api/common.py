@@ -233,7 +233,6 @@ class ComposeRequest(BaseModel):
     elements: list[str] = Field(default_factory=list, max_length=8)
     intents: list[str] = Field(default_factory=list, max_length=8)
     corpus_ids: list[str] = Field(min_length=1, max_length=6)
-    scene: str = Field(default="", max_length=60)
     # What is already typed in the input box: the core the picks are built around (query 2026-1021 1619).
     note: str = Field(default="", max_length=300)
     # Questions this panel already produced for the same picks; the next one must take another angle.

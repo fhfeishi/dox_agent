@@ -64,7 +64,7 @@ def install(app, ctx):
                                           len(payload.avoid))
         try:
             question = await compose_question(settings, payload.task, payload.elements, payload.intents,
-                                              names, payload.scene.strip(), payload.note.strip(), payload.period,
+                                              names, payload.note.strip(), payload.period,
                                               vocabulary, payload.avoid)
         except TimeoutError as exc:
             raise HTTPException(504, "生成问题超时，请重试或直接填写") from exc

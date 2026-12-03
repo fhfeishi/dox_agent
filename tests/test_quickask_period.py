@@ -27,7 +27,8 @@ def test_picked_window_reaches_the_model_verbatim():
     # Given a request carrying the window the user picked
     payload = request(period="2021-2026")
     # When the model input is built
-    lines = prompt_lines(payload.task, payload.elements, payload.intents, ["自然科学基金-医疗"], "", "", payload.period)
+    # 关注场景已删（2026-12-03）：签名是 (task, elements, intents, domains, note, period, ...)。
+    lines = prompt_lines(payload.task, payload.elements, payload.intents, ["自然科学基金-医疗"], "", payload.period)
     # Then the normalised year span is there, in the shape the retriever filters on
     assert payload.period == "2021—2026"
     assert any("2021—2026" in line for line in lines)

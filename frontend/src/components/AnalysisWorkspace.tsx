@@ -21,13 +21,20 @@ type Report = { kind: "report"; topic: string; scope: string; runId: string; sta
 const TASK_NAME: Record<string, string> = { task1: "精准问答", task2: "对比分析", task3: "技术研判", task4: "专项报告" };
 
 /** Questions to start with, by scope: the whole library, one project, or two and more to compare. */
-function starters(projects: number, files: number): (readonly [string, string])[] {
-  if (!files) return [["场景、问题和应用对象有哪些共性？", "task1"], ["比较这些项目的数据、方法和已取得成果。", "task2"],
-    ["这些项目体现了哪些走向？区分事实与推断并说明资料范围。", "task3"]];
-  if (projects > 1) return [["比较这些项目的技术路线、方法与已取得成果的异同。", "task2"], ["这些项目各自的优势与不足是什么？依据分别是什么？", "task2"],
-    ["这些项目共同面临哪些尚未解决的问题？", "task1"]];
-  return [["概括这个项目的研究目标、方法与主要结论。", "task1"], ["梳理这个项目的技术路线与关键指标。", "task1"], ["列出已取得的成果与对应依据。", "task1"]];
-}
+/**
+ * 空态的建议问法（2026-12-03）：固定五条，不随范围变化。
+ *
+ * 原来按「有几个项目、几份资料」切换三组文案，每组都写得很具体（「场景、问题和应用对象有哪些共性？」），
+ * 范围一变就未必问得通。改成与研究问题本身对应的通用维度，任何范围下都成立。
+ * 「综合分析」不在这里：那是点选提问面板（QuickAsk）的职责，两处都有就重复了。
+ */
+const STARTERS: (readonly [string, string])[] = [
+  ["研究现状如何，差距在哪", "task3"],
+  ["用了哪些技术路线", "task3"],
+  ["取得了哪些成果", "task1"],
+  ["还有哪些问题没解决", "task1"],
+  ["应用情况如何，前景怎样", "task3"],
+];
 
 /**
  * 分析工作区 (query 2026-1016 1814, user's choice A): the right-hand panel of 资料管理 that carries one
@@ -193,7 +200,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
     <div className="scrollbar-thin min-h-0 flex-1 space-y-5 overflow-y-auto px-[14px] py-[14px]" aria-live="polite">
       {!turns.length && !reports.length && !form ? <div className="space-y-2">
         <p className="text-caption text-[var(--steel)]">回答附原文出处，可复制、导出 Markdown / Word、保存到“报告中心”，或直接生成报告；这次分析记入会话历史，之后可从那里回到这里。可以这样问：</p>
-        {starters(groups.length, ids.length).map(([text, t]) => <button key={text} type="button" disabled={!opened || busy} onClick={() => void ask(text, t)}
+        {STARTERS.map(([text, t]) => <button key={text} type="button" disabled={!opened || busy} onClick={() => void ask(text, t)}
           className="block w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] px-3 py-2 text-left text-body text-[var(--slate)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-50">{text}</button>)}
       </div> : null}
       {turns.map((turn, i) => <article key={turn.runId} aria-label={`第 ${i + 1} 问`} className="space-y-2">

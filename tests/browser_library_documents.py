@@ -87,10 +87,11 @@ async def main():
                 await chat.get_by_role("button",name="开始新的分析").click()
                 await chat.get_by_role("button",name="清空",exact=True).click()
                 await expect(chat).to_contain_text("范围 · 整个资料库")
-                await chat.get_by_role("button",name="比较这些项目的数据、方法和已取得成果。").click()
+                # 空态建议固定五条，不随范围变化（2026-12-03）；这条属于「对比分析」任务。
+                await chat.get_by_role("button",name="研究现状如何，差距在哪").click()
                 await expect(chat.locator("article").first).to_contain_text("整个资料库")
                 await expect(chat.get_by_text("量子传感的光学方法见所选资料")).to_have_count(1)
-                assert payloads[-1]["allowed_doc_ids"] is None and payloads[-1]["task_id"] == "task2"
+                assert payloads[-1]["allowed_doc_ids"] is None and payloads[-1]["task_id"] == "task3"
                 shots=Path(".logsdev/verification/query-20261015-1142");shots.mkdir(parents=True,exist_ok=True)
                 await page.screenshot(path=str(shots/"files-chat.png"),full_page=True)
                 await page.set_viewport_size({"width":390,"height":844})

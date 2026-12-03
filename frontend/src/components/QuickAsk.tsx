@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { composeQuestion, type ComposedQuestion } from "../api";
-import { hierarchyQuery } from "../projects";
 import { useApp } from "../store";
 import { Icon } from "./Icons";
 
@@ -16,8 +14,6 @@ const INTENTS = [
   "关键技术还需要哪些配套技术",
   "还有哪些工作可以做",
   "有哪些代表性项目",
-  "主要承担单位与负责人是谁",
-  "项目数量与经费投入如何",
   "与国内外同类研究差在哪",
 ];
 const MAX_INTENTS = 3;
@@ -85,8 +81,6 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
   // Choosing another task brings that task's typical choice.
   useEffect(() => { setElements(DEFAULTS[task].elements); setIntents(DEFAULTS[task].intents); }, [task]);
   const [time, setTime] = useState("");
-  const [scene, setScene] = useState("");
-  const [allScenes, setAllScenes] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   // Drafts for the current picks (query 2026-1021 1619): 换一个角度 adds one, ‹ › goes back to an
@@ -94,10 +88,7 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
   const [drafts, setDrafts] = useState<ComposedQuestion[]>([]);
   const [shown, setShown] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
-  const { data: hierarchy } = useQuery({ ...hierarchyQuery(corpusIds[0] ?? ""), enabled: Boolean(corpusIds[0]), staleTime: 60_000 });
-  const scenes = hierarchy?.scenes.map((item) => item.name) ?? [];
   const scopeKey = corpusIds.join("|");
-  useEffect(() => { setScene(""); setAllScenes(false); }, [scopeKey]);
 
   // Dismiss on click outside and on Escape. Clicks, not mousedown: a mousedown here would close on the
   // toolbar button before its own click reopened, so that button could never shut the panel.
@@ -138,12 +129,12 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
 
   const span = TIMES.find((item) => item.key === time);
   const period = span && span.from ? `${span.from}—${span.to}` : "";
-  const picked = elements.length + intents.length + (time ? 1 : 0) + (scene ? 1 : 0);
+  const picked = elements.length + intents.length + (time ? 1 : 0);
   const typed = input.trim();
   const note = filled.has(typed) ? "" : typed.slice(0, NOTE_MAX);
   // Mirrors the server's SPARSE_PICKS: a thin selection with nothing typed may borrow a library angle.
-  const sparse = !intents.includes("综合分析") && !note && elements.length + intents.length + (scene ? 1 : 0) <= 2;
-  const picks = JSON.stringify([task, scopeKey, elements, intents, time, scene, note]);
+  const sparse = !intents.includes("综合分析") && !note && elements.length + intents.length <= 2;
+  const picks = JSON.stringify([task, scopeKey, elements, intents, time, note]);
   useEffect(() => { setDrafts([]); setShown(0); }, [picks]);
   const draft = drafts[shown];
 
@@ -151,7 +142,6 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
     setElements(DEFAULTS[task].elements);
     setIntents(DEFAULTS[task].intents);
     setTime("");
-    setScene("");
     setError("");
   }
 
@@ -162,7 +152,7 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
     try {
       const next = await composeQuestion({
         task: TASKS.find(([id]) => id === task)![1], elements, intents, corpus_ids: corpusIds,
-        scene: scenes.includes(scene) ? scene : "", period, note, avoid: [...new Set(earlier)].slice(-5),
+        period, note, avoid: [...new Set(earlier)].slice(-5),
       });
       setDrafts((list) => [...list, next]);
       setShown(drafts.length);
@@ -220,15 +210,6 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
             const on = intents.includes(item);
             return <Chip key={item} on={on} disabled={!on && intents.length >= MAX_INTENTS} onClick={() => toggleIntent(item)}>{item}</Chip>;
           })}
-        </Row>
-        <Row label="关注场景">
-          <Chip on={!scene} onClick={() => setScene("")}>综合</Chip>
-          {(allScenes ? scenes : scenes.slice(0, 8)).map((item) =>
-            <Chip key={item} on={scene === item} onClick={() => setScene(scene === item ? "" : item)}>{item}</Chip>)}
-          {scenes.length > 8 ? <button type="button" onClick={() => setAllScenes(!allScenes)}
-            className="rounded-full px-[8px] py-[4px] text-caption text-[var(--stone)] transition-colors hover:text-[var(--primary)]">
-            {allScenes ? "收起" : `还有 ${scenes.length - 8} 个`}
-          </button> : null}
         </Row>
       </div>
 

@@ -868,7 +868,7 @@ export async function checkModel(provider?: string, model?: string): Promise<Mod
  * `note` is what is already typed in the input box; `avoid` lists earlier drafts for the same picks, so
  * the next one takes another angle (query 2026-1021 1619).
  */
-export type ComposeInput = { task: string; elements: string[]; intents: string[]; corpus_ids: string[]; scene?: string; note?: string;
+export type ComposeInput = { task: string; elements: string[]; intents: string[]; corpus_ids: string[]; note?: string;
   period?: string; avoid?: string[] };
 /** The question, and the library's own scene / problem / system names it took up to be specific. */
 export type ComposedQuestion = { question: string; added: string[] };

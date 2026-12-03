@@ -26,8 +26,8 @@ def test_thin_selection_without_text_may_add_an_angle_from_the_library():
     assert "选择情况：较少，可补充一个角度" in lines
     assert "资料库中的场景：智能诊断、影像分析" in lines
     # Typing anything makes the same picks enough: the user's words, not ours, set the direction
-    assert cq.is_sparse(["关键技术"], ["已经实现了哪些工作"], "", "") is True
-    assert cq.is_sparse(["关键技术"], ["已经实现了哪些工作"], "", "脑电") is False
+    assert cq.is_sparse(["关键技术"], ["已经实现了哪些工作"], "") is True
+    assert cq.is_sparse(["关键技术"], ["已经实现了哪些工作"], "脑电") is False
 
 
 def test_each_attempt_draws_other_library_names_reproducibly():

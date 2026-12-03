@@ -8,6 +8,7 @@ in on the server; the browser never receives an unmarked original.
 import io
 import threading
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageFont
@@ -19,10 +20,37 @@ from reportlab.pdfgen import canvas
 
 from .model import DEPARTMENTS, SECTIONS, Profile
 
-CJK_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-SERIF_FONT = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"
-# PDF 里只有 glyf 轮廓的字体能内嵌；思源是 CFF，只能给 PIL 用。
-VECTOR_HEI = "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc"
+# 字体按平台找：Linux 用文泉驿/思源，Windows 用系统自带的黑体与宋体。
+# PDF 里只有 glyf 轮廓的字体能内嵌；思源是 CFF，只能给 PIL 用，所以黑体单独取一个 glyf 字体。
+_HEI_CANDIDATES = (
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/msyh.ttc",
+)
+_SANS_CANDIDATES = (
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+) + _HEI_CANDIDATES
+_SERIF_CANDIDATES = (
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+    "C:/Windows/Fonts/simsun.ttc",
+    "C:/Windows/Fonts/simkai.ttf",
+)
+
+
+def _first_present(candidates: tuple[str, ...]) -> str:
+    """取第一个真实存在的字体文件；都不在时返回第一个，让调用方按缺失处理。"""
+    for path in candidates:
+        if Path(path).exists():
+            return path
+    return candidates[0]
+
+
+CJK_FONT = _first_present(_SANS_CANDIDATES)
+SERIF_FONT = _first_present(_SERIF_CANDIDATES)
+VECTOR_HEI = _first_present(_HEI_CANDIDATES)
 SECRET_TEXT = "保密"
 SECRET_COLOR = (190, 60, 50)
 SECRET_ALPHA = 0.10
@@ -32,7 +60,7 @@ SECRET_ALPHA = 0.10
 # 加新字体的步骤见同目录 FONTS.md（放文件 → 登记 → 注册 → 前端加选项 → 跑测试）。
 FONT_CHOICES = {
     "hei": {"label": "黑体", "raster": VECTOR_HEI, "vector": "Hei", "cid": None},
-    "song": {"label": "宋体", "raster": CJK_FONT, "vector": "STSong-Light", "cid": "STSong-Light"},
+    "song": {"label": "宋体", "raster": SERIF_FONT, "vector": "STSong-Light", "cid": "STSong-Light"},
 }
 # 深浅是给人看的词，落到灰度值（0=纯黑，1=白）。
 SHADE_CHOICES = {
@@ -127,11 +155,15 @@ def credential(profile: Profile, until: float | None, template: str = DEFAULT_TE
 
 
 def _font(size: float, *, font: str = "hei") -> ImageFont.FreeTypeFont:
+    """取一个能画中文的字体。三层退让：所选字体 → 黑体 → 系统里任意一个存在的候选。"""
     path = FONT_CHOICES.get(font, FONT_CHOICES["hei"])["raster"]
-    try:
-        return ImageFont.truetype(path, int(round(size)))
-    except OSError:  # 字体缺失时退回系统里能找到的任意一个中文字体
-        return ImageFont.truetype(CJK_FONT, int(round(size)))
+    for candidate in (path, VECTOR_HEI, CJK_FONT):
+        try:
+            return ImageFont.truetype(candidate, int(round(size)))
+        except OSError:
+            continue
+    # 一个中文字体都没有时不让导出崩掉：退回 PIL 内置位图字体，水印退化为拉丁字符宽度。
+    return ImageFont.load_default(size=int(round(size)))
 
 
 def _style_fill(shade: str) -> tuple[tuple[int, int, int], int]:

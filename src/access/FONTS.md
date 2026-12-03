@@ -4,8 +4,8 @@
 
 | 选项 | 页图（PNG 预览） | PDF（导出） | 说明 |
 |---|---|---|---|
-| 黑体 | `wqy-microhei.ttc` | 内嵌同一个 ttf | 笔画均匀，默认 |
-| 宋体 | `NotoSansCJK-Regular.ttc` | `STSong-Light`（CID，不内嵌） | 有衬线，正式文件 |
+| 黑体 | Linux `wqy-microhei.ttc` / Windows `simhei.ttf` | 内嵌同一个 ttf | 笔画均匀，默认 |
+| 宋体 | Linux `NotoSansCJK-Regular.ttc` / Windows `simsun.ttc` | `STSong-Light`（CID，不内嵌） | 有衬线，正式文件 |
 
 两处字体不是同一个文件，原因是 **PDF 只能内嵌 TrueType 轮廓（glyf）**：
 
@@ -14,7 +14,18 @@
   靠阅读器自带的宋体，体积小、跨平台表现一致。
 - 页图走 PIL，什么字体都能用，所以仍用思源。
 
-字体路径写死在 `watermark.py` 顶部：`CJK_FONT` / `VECTOR_HEI`。
+## 字体路径按平台查找
+
+`watermark.py` 顶部有三组候选列表，导入时各自取第一个**真实存在**的文件：
+
+| 变量 | Linux | Windows |
+|---|---|---|
+| `VECTOR_HEI`（黑体，PDF 内嵌用） | `wqy-microhei.ttc` → `wqy-zenhei.ttc` | `simhei.ttf` → `msyh.ttc` |
+| `CJK_FONT`（页图无衬线） | `NotoSansCJK-Regular.ttc` | `msyh.ttc` → `simhei.ttf` |
+| `SERIF_FONT`（页图宋体） | `NotoSerifCJK-Regular.ttc` | `simsun.ttc` → `simkai.ttf` |
+
+**加新字体时把 Windows 的候选一起写上**，否则在 Windows 上会退到别的字体甚至报
+`OSError: cannot open resource`（2026-12-03 实测：只写 Linux 路径时 Windows 预览直接崩）。
 
 ## 加一种字体
 

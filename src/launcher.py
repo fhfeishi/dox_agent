@@ -202,7 +202,23 @@ def serve(host: str, port: int, app: str = "src.main:app") -> int:
     os._exit(0 if server.started else 1)
 
 
+def console_is_utf8() -> None:
+    """Windows 控制台默认是 GBK/cp936，中文日志会变成乱码。
+
+    把标准输出重新按 UTF-8 打开；控制台本身编码不支持时用 replace 兜底，
+    宁可少数几个字变成问号，也不要整行日志读不了。
+    """
+    if os.name != "nt":
+        return
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 if __name__ == "__main__":
+    console_is_utf8()
     if sys.argv[1] == "serve":
         serve(os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "8000")))
     if sys.argv[1] == "open":

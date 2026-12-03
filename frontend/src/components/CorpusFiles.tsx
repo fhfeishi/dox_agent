@@ -270,6 +270,9 @@ export function CorpusFiles({
   };
   const yearOf = (row: (typeof rows)[number]) => fundMetaFromPath(row.file.rel_path)?.yearFrom ?? metaOf(row)?.year_from ?? null;
   const sectionOf = (row: (typeof rows)[number]) => {
+    // 文档列表已经带科室（2026-12-03）；标签接口还没回来时也能分组。
+    const own = row.document?.section_id;
+    if (own) return SECTION_NAME[own] ?? own;
     const id = row.file.doc_id ?? row.document?.doc_id ?? "";
     const label = labelsResult.data?.[id];
     return label ? (SECTION_NAME[label.section_id] ?? label.section_id) : "未标注科室";
@@ -298,8 +301,17 @@ export function CorpusFiles({
     const header = groupOf(row);
     grouped.set(header, [...(grouped.get(header) ?? []), row]);
   }
-  const displayRows: Array<{ header: string; count: number } | (typeof pageRows)[number]> =
-    [...grouped].flatMap(([header, rows]) => [{ header, count: rows.length }, ...rows]);
+  // 分组标题要报这一组在**整个筛选结果**里的份数，不是当前页切到的那几份。
+  // 同时带上可读情况：红 => 这一组整体需要申请，绿 => 可以直接读。
+  const isLocked = (row: (typeof rows)[number]) => row.document?.readable === false || row.file.readable === false;
+  const groupTotal = new Map<string, { count: number; locked: number }>();
+  for (const row of searchedRows) {
+    const header = groupOf(row);
+    const seen = groupTotal.get(header) ?? { count: 0, locked: 0 };
+    groupTotal.set(header, { count: seen.count + 1, locked: seen.locked + (isLocked(row) ? 1 : 0) });
+  }
+  const displayRows: Array<{ header: string; count: number; locked: number } | (typeof pageRows)[number]> =
+    [...grouped].flatMap(([header, rows]) => [{ header, ...(groupTotal.get(header) ?? { count: rows.length, locked: 0 }) }, ...rows]);
 
   // 前端审查 2026-1030 (版本 B): filters with their counts in a left column, reading on the right; the
   // library's upkeep (status, upload) is the administrator's and sits at the column's foot.
@@ -411,8 +423,14 @@ export function CorpusFiles({
         <ul aria-label="资料列表" className="space-y-1 rounded-xl border border-[var(--hairline)] p-1">
           {displayRows.map((entry) => {
             if ("header" in entry) return <li key={"h:" + entry.header}
-              className="flex items-baseline gap-2 px-2 pt-2 pb-1 text-caption font-semibold text-[var(--text-3)]">
-              {entry.header}<span className="font-normal tabular-nums">{entry.count}</span></li>;
+              className="flex flex-wrap items-baseline gap-2 px-2 pt-2 pb-1 text-caption font-semibold text-[var(--text-3)]">
+              {entry.header}<span className="font-normal tabular-nums">{entry.count}</span>
+              {entry.locked === 0
+                ? <span className="rounded-sm bg-[var(--ok-bg)] px-1.5 font-normal text-[var(--ok-fg)]">全部可读</span>
+                : entry.locked === entry.count
+                  ? <span className="rounded-sm bg-[var(--danger-bg)] px-1.5 font-normal text-[var(--danger-fg)]">需申请查阅</span>
+                  : <span className="rounded-sm bg-[var(--warn-bg)] px-1.5 font-normal text-[var(--warn-fg)]">可读 {entry.count - entry.locked} / {entry.count}</span>}
+            </li>;
             const { key, file, document, status } = entry;
             // 可读性以文件行为准：文档列表可能被分页/缓存挡住，文件清单始终完整。
             const locked = document?.readable === false || file.readable === false;
@@ -556,7 +574,9 @@ export function CorpusFiles({
           <button disabled={(currentPage + 1) * 40 >= searchedRows.length} onClick={() => setPage(currentPage + 1)} className="rounded border px-3 py-2 disabled:opacity-40">下一页</button>
         </div>
         </>
-        {chatOpen ? <AnalysisWorkspace corpusId={corpusId} corpusName={corpusName} documents={chatDocs} onBusy={setChatBusy} projects={projects} task={workspaceTask}
+        {chatOpen ? <AnalysisWorkspace corpusId={corpusId} corpusName={corpusName} documents={chatDocs}
+          scopeReadable={documents.filter((doc) => doc.readable !== false).length}
+          scopeTotal={documents.length} onBusy={setChatBusy} projects={projects} task={workspaceTask}
           sessionId={params.get("session") ?? undefined} onRestore={(ids) => setSelectedIds(ids.slice(0, 20))}
           onRemove={(ids) => setSelectedIds((old) => old.filter((item) => !ids.includes(item)))} onClear={() => setSelectedIds([])} onClose={() => setChatOpen(false)} />
           // What to do with ticked files is said in one place: this bar.

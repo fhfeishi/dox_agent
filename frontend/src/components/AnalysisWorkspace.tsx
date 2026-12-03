@@ -39,8 +39,10 @@ function starters(projects: number, files: number): (readonly [string, string])[
  * with the same materials ticked (`?workspace=1&session=`), and each answer has the same 复制 / 导出 MD /
  * 导出 Word / 保存到报告中心 and 资料检索 trace as in 对话工作台.
  */
-export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, task, sessionId, onRestore, onBusy, onRemove, onClear, onClose }: {
-  corpusId: string; corpusName: string; documents: DocumentInfo[]; projects: Project[]; task: string; sessionId?: string;
+export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, task, scopeReadable, scopeTotal, sessionId, onRestore, onBusy, onRemove, onClear, onClose }: {
+  corpusId: string; corpusName: string; documents: DocumentInfo[]; projects: Project[]; task: string;
+  /** 整库提问的真实范围：可读份数 / 全库份数。用来把「整个资料库」这句话说准。 */
+  scopeReadable?: number; scopeTotal?: number; sessionId?: string;
   onRestore: (docIds: string[]) => void; onBusy: (busy: boolean) => void;
   onRemove: (docIds: string[]) => void; onClear: () => void; onClose: () => void;
 }) {
@@ -112,8 +114,17 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   // The scope in the reader's terms: which projects, how many files.
   const groups = projects.map((p) => ({ p, docs: p.files.map((f) => f.document.doc_id).filter((id) => ids.includes(id)) })).filter((g) => g.docs.length);
   const loose = ids.filter((id) => !groups.some((g) => g.docs.includes(id)));
-  const scope = !ids.length ? "整个资料库" : `${groups.length} 个项目${loose.length ? ` 及 ${loose.length} 份其他资料` : ""} · ${ids.length} 份文件`;
-  const turnScope = (allowed: string[] | null | undefined) => !allowed?.length ? "整个资料库" : `${allowed.length} 份资料`;
+  // 「整个资料库」是错的说法：科室成员只读得到本科室，整库提问实际只覆盖可读的那些。
+  // 说清「可读 N 份 / 全库 M 份」，读者才不会以为自己问的是整个库。
+  const wholeLibrary = !ids.length;
+  const readableCount = scopeReadable ?? documents.length;
+  const libraryLabel = scopeTotal && scopeTotal > readableCount
+    ? `整个资料库 · 可读 ${readableCount} 份 / 全库 ${scopeTotal} 份`
+    : `整个资料库${scopeTotal ? ` · ${scopeTotal} 份` : ""}`;
+  const scope = wholeLibrary ? libraryLabel
+    : `${groups.length} 个项目${loose.length ? ` 及 ${loose.length} 份其他资料` : ""} · ${ids.length} 份文件`;
+  const turnScope = (allowed: string[] | null | undefined) => !allowed?.length ? libraryLabel
+    : `${allowed.length} 份资料`;
   const updateReport = (runId: string, patch: Partial<Report>) => setReports((old) => old.map((it) => it.runId === runId ? { ...it, ...patch } : it));
 
   async function ask(text: string, chosenTask = task || "task1") {

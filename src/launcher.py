@@ -217,8 +217,30 @@ def console_is_utf8() -> None:
             pass
 
 
+def seed() -> int:
+    """Create the three admins and the document labels, once.
+
+    Idempotent by design so launch.cmd / launch.sh can call it on every start: the accounts
+    store lives in ``.local/``, which is not in the repository, so a fresh machine has none.
+    Prints only when it actually did something; a no-op stays quiet.
+    """
+    from src.access import seed as access_seed
+    from src.agent.config import get_settings
+
+    settings = get_settings()
+    # 用 settings 推导的根，不用 cwd：CORPORA_ROOT 可以指向别处，两个路径必须来自同一处，
+    # 否则会在一个目录里建账号、到另一个目录里找 .knowledge。
+    root = Path(settings.corpora_root).parent
+    result = access_seed.run(root, settings.user_dir)
+    for line in access_seed.summary(result):
+        print(line)
+    return 0
+
+
 if __name__ == "__main__":
     console_is_utf8()
+    if sys.argv[1] == "seed":
+        raise SystemExit(seed())
     if sys.argv[1] == "serve":
         serve(os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "8000")))
     if sys.argv[1] == "open":

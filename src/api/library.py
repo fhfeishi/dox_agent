@@ -532,34 +532,21 @@ def install(app, ctx):
                                            force=force, parsed_root=info.root / "parsed")
 
     @router.get("/api/corpora/{corpus_id}/search")
-    async def search_corpus_files(corpus_id: str, q: str = Query(min_length=2, max_length=300)):
+    async def search_corpus_files(corpus_id: str, request: Request,
+                                  q: str = Query(min_length=2, max_length=300)):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在或目录缺失")
         library = knowledge_for(info)
-        def search():
-            from rank_bm25 import BM25Plus
+        # 检索必须按可读范围过滤：不筛的话科室成员能搜到其他科室的摘要，等于绕过 §3 的判定。
+        store_now, reader = access_store_of(app), profile_of_request(app, request)
 
-            from ..knowledge import tokens
-            docs = library.current()
-            current = {d["doc_id"]: d["version"] for d in docs}
-            chunks = {d["doc_id"]: [] for d in docs}
-            for row in library.chunk_rows():
-                if current.get(row["doc_id"]) == row["version"]:
-                    chunks[row["doc_id"]].append(row["text"])
-            terms = set(tokens(q))
-            corpus = [tokens(d["title"] + " " + " ".join(chunks[d["doc_id"]])) or ["_empty_"] for d in docs]
-            if not docs or not terms:
-                return {"hits": [], "limit": 100}
-            scores = BM25Plus(corpus).get_scores(list(terms))
-            ranked = sorted((i for i, words in enumerate(corpus) if terms.intersection(words)),
-                            key=lambda i: (-scores[i], docs[i]["doc_id"]))[:100]
-            # A file search must keep both the abstract and report of one project.
-            # The research pipeline's project-level deduplication does not apply here.
-            return {"hits": [{"doc_id": docs[i]["doc_id"], "version": docs[i]["version"],
-                              "snippet": max(chunks[docs[i]["doc_id"]], key=lambda text: len(terms.intersection(tokens(text))),
-                                             default=docs[i]["title"])[:400]} for i in ranked], "limit": 100}
-        return await asyncio.to_thread(search)
+        def run():
+            from .. import corpus_search
+            visible = corpus_search.readable_subset(
+                store_now, reader, (doc["doc_id"] for doc in library.current()))
+            return corpus_search.search(library, q, visible)
+        return await asyncio.to_thread(run)
 
     @router.get("/api/corpora/{corpus_id}/files")
     async def corpus_files(request: Request, corpus_id: str):
@@ -719,10 +706,14 @@ def install(app, ctx):
         enriched = []
         for doc in docs:
             readable = True if store is None else store.readable(profile, doc["doc_id"])
+            # 科室归属用于把资料库按科室分组（存量分析 / 情报分析的资料选择）。
+            # 设计 §3 对「同部门跨科室」本来就允许看到摘要，所以科室名不算额外泄露。
+            label = store.label(doc["doc_id"]) if store is not None else None
+            group = {key: (label or {}).get(key) for key in ("department_id", "section_id")} if label else {}
             if not readable:
                 # 不可读：只给名称与条目编号，路径、版本、页数一概不出去（设计 §3）
                 enriched.append({"doc_id": doc["doc_id"], "title": doc.get("title", ""),
-                                 "readable": False, "status": "locked", "meta": {}})
+                                 "readable": False, "status": "locked", "meta": {}, **group})
                 continue
             local = local_path_in_roots(doc["origin"], settings)
             enriched.append(
@@ -733,6 +724,7 @@ def install(app, ctx):
                     "status": "indexed",
                     "readable": True,
                     "meta": {},
+                    **group,
                 }
             )
         return enriched

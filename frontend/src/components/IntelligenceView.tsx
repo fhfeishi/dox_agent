@@ -7,6 +7,7 @@ import { analyzeIntelligence, copyTemplate, fetchIntelligenceInput, fetchIntelli
 import { Button } from "./ui";
 import { TemplateLibrary } from "./TemplateLibrary";
 import { useLayout } from "../layout";
+import { useDocuments } from "../useDocuments";
 
 export function IntelligenceView() {
   const { corpora, corpusIds, workspace } = useApp();
@@ -18,6 +19,12 @@ export function IntelligenceView() {
   const [templateId, setTemplateId] = useState("");
   const [templateVersion, setTemplateVersion] = useState<number | undefined>(0);
   const templates = useQuery({ queryKey: ["templates", "published"], queryFn: () => fetchTemplates() });
+  const chosenCorpus = corpus || corpusIds[0] || [...corpora].filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0]?.id || "";
+  // 对照资料库的范围要如实说明：整库对照只检索可读的那部分，跨科室的检索不到。
+  const pickedCorpusName = [...corpora].find((item) => item.id === chosenCorpus)?.name;
+  const libraryDocs = useDocuments(Boolean(pickedCorpusName), pickedCorpusName);
+  const readableDocs = libraryDocs.documents.filter((doc) => doc.readable !== false).length;
+  const allDocs = libraryDocs.documents.length;
   const purposes = useQuery({ queryKey: ["intelligence", "purposes"], queryFn: ({ signal }) => fetchIntelligencePurposes(signal) });
   // Choosing a purpose takes up its template; another template can still be chosen afterwards.
   async function choosePurpose(key: string) {
@@ -35,7 +42,6 @@ export function IntelligenceView() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [resultId, setResultId] = useState("");
-  const chosenCorpus = corpus || corpusIds[0] || [...corpora].filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0]?.id || "";
   async function upload(files: FileList | null, isTemplate = false) {
     if (!files) return;
     if (!isTemplate && inputs.length + files.length > 6) { setError("一次最多选择 6 份外部材料"); return; }
@@ -89,6 +95,12 @@ export function IntelligenceView() {
             <span className="mt-0.5 block text-caption leading-5 text-[var(--steel)]">{item.focus}</span>
           </button>)}</div>
           <label className="block text-body">对照资料库<select aria-label="情报分析资料库" className="mt-2 w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] p-3" value={chosenCorpus} disabled={Boolean(busy)} onChange={(e) => setCorpus(e.target.value)}>{corpora.filter((item) => !item.missing).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+          {/* 整库对照只检索可读范围：跨科室的资料不在里面，界面必须先说清楚，别让人以为对照了整个库。 */}
+          {allDocs ? <p className={`mt-2 rounded-lg border px-3 py-2 text-caption leading-6 ${readableDocs < allDocs ? "border-[var(--warn-line)] bg-[var(--warn-bg)] text-[var(--warn-fg)]" : "border-[var(--ok-line)] bg-[var(--ok-bg)] text-[var(--ok-fg)]"}`}>
+            {readableDocs < allDocs
+              ? <>本次只对照你<b>可读</b>的 {readableDocs} 份；另外 {allDocs - readableDocs} 份属于其他科室，检索不到。需要时先在资料库申请查阅。</>
+              : <>将对照本库全部 {allDocs} 份资料。</>}
+          </p> : null}
           <p className="mt-3 text-caption leading-6 text-[var(--steel)]">本次材料自述与库内证据分别呈现。没有国外资料或相近项目时会明确提示，不据此判断原创或领先。</p>
         </section>
       </div>

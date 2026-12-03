@@ -67,8 +67,17 @@ Windows 的 `launch.cmd` 为一键启动：
 - 创建或复用 `.venv`（Windows 为 `.venv\Scripts\python.exe`），依赖变化时才安装。
 - 前端源码（`src`、`index.html`、`package*.json`、`vite.config.ts`、`tsconfig.json`）与上次构建时相比有变化、或 `frontend/dist` 不存在时才执行 `npm run build`，未变化时跳过；设 `REBUILD_FRONTEND=1` 强制构建。`package-lock.json` 变化时先 `npm ci`；构建失败会重装依赖再试一次，仍失败但已有旧构建时继续用旧构建启动。
 - 首次启动需联网下载依赖（Python 依赖约数分钟）；之后启动只在前端源码变化时重新构建（几秒）。
+- 每次启动先跑一次首次初始化（`python src/launcher.py seed`）：建三个管理员（`admin-sys` / `admin-aut` / `admin-saf`，初始口令 `123456`）并给资料补部门/科室标签。账户库在 `.local/` 下、不入版本库，所以新机器上这一步是必须的。**幂等**：已存在的账户跳过、口令不会被重置，已有标签只补缺的，没事可做时静默退出。
 
 `launch.sh`（Linux / WSL）仍要求预先安装 uv 与 Node.js，前端按同样规则（源码变化才构建、锁文件变化才 `npm ci`）自动构建。两个启动脚本都会在服务可以访问后自动用默认浏览器打开页面（WSL 下通过 Windows 浏览器）；不需要时设置 `OPEN_BROWSER=0`。服务已在运行时再次启动：仍按需构建前端（运行中的服务直接使用新构建），然后打开页面并退出；如果运行中的服务是旧版本后端代码，会提示先关闭原服务再启动。编辑器设置不入库：Windows 与 WSL 的解释器路径不同，VS Code 会自动识别项目下的 `.venv`。
+
+首次初始化也可以手动跑（例如删掉 `.local/` 之后）：
+
+~~~bash
+python scripts/seed_access.py                 # 账户 + 标签
+python scripts/seed_access.py --skip-labels   # 只建账户
+python scripts/seed_access.py --password 你的口令
+~~~
 
 新 clone 后的首次使用：
 

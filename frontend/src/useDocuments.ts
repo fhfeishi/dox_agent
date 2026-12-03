@@ -7,6 +7,8 @@ export type DocumentInfo = {
   kind: string; parser: string; pages: number; rel_path?: string; status?: string;
   /** 一期权限：false 表示只给了名称，正文与元数据都不下发。 */
   readable?: boolean;
+  /** 科室归属，用于按科室分组（存量分析的资料选择）；不可读的资料也可能带这个值。 */
+  department_id?: string | null; section_id?: string | null;
   corpus_id?: string; corpus_name?: string;
   /** 证据引文：只用于在规范化正文中定位，不参与检索或发送。 */
   focus?: string;

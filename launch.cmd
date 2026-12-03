@@ -132,6 +132,22 @@ if "%built%"=="1" call "%python%" src\launcher.py frontend stamp
 :frontend_done
 
 rem ------------------------------------------------------------
+rem First-run initialisation (idempotent)
+rem
+rem The accounts store lives in .local\, which is not in the repository,
+rem so a fresh machine has no administrators and nobody can open the
+rem admin consoles. launcher.py seed creates the three accounts and the
+rem department/section labels, and prints only when it actually did
+rem something. Running it on every start is safe: it skips accounts that
+rem already exist and only fills in labels that are missing.
+rem
+rem A failure must not stop the service: the page still works read-only.
+rem ------------------------------------------------------------
+
+call "%python%" src\launcher.py seed
+if errorlevel 1 echo Warning: first-run initialisation failed; continuing without it.
+
+rem ------------------------------------------------------------
 rem Preflight check
 rem ------------------------------------------------------------
 

@@ -880,3 +880,130 @@ def test_a_removed_model_falls_back_instead_of_breaking_every_task(tmp_path):
         encoding="utf-8")
     item = task_models.read(root)["analysis"]
     assert (item["provider"], item["model"]) == task_models.DEFAULT_MODEL
+
+
+# ---------------------------------------------------------------- 首次初始化
+
+def test_first_run_creates_the_three_admins_and_is_idempotent(tmp_path):
+    """新机器的 .local 是空的：初始化要能建出三个管理员，再跑一次什么也不改。
+
+    launch.cmd 每次启动都会调用它，所以重复执行必须无副作用——尤其是不能重置口令。
+    """
+    from src.access import seed
+    from src.auth import Accounts
+
+    root = tmp_path / "proj"
+    (root / ".knowledge").mkdir(parents=True)
+    user_dir = root / ".local" / "usr"
+    user_dir.mkdir(parents=True)
+
+    first = seed.run(root, user_dir)
+    assert sorted(first["admins"]) == ["admin-aut", "admin-saf", "admin-sys"]
+    assert first["changed"] is True
+
+    store = AccessStore(user_dir)
+    assert {store.profile(name).admin_role for name, _ in seed.ADMINS} == {"sys", "aut", "saf"}
+
+    # 改一个口令，确认第二次初始化不会把它重置回默认值。
+    accounts = Accounts(user_dir)
+    accounts.change("admin-sys", "changed-by-hand", None)
+    second = seed.run(root, user_dir)
+    assert second["admins"] == [] and second["pilots"] == []
+    assert second["changed"] is False
+    Accounts(user_dir).login("admin-sys", "changed-by-hand")  # 不抛异常即口令仍是改过的那个
+
+
+def test_first_run_labels_every_document_and_skips_the_labelled(tmp_path):
+    """标签只补缺的：第一次写完，第二次一份都不写；缺分类的项目落在默认科室。"""
+    import json
+    import sqlite3
+
+    from src.access import seed
+
+    root = tmp_path / "proj"
+    library = root / ".knowledge" / "自然科学基金-AI与机器人自动化"
+    (library / "datadb").mkdir(parents=True)
+    (library / "lineage.json").write_text(json.dumps({"categories": [
+        {"name": "计算机视觉与感知", "themes": [{"items": ["NSFC:61775107|item-1"]}]},
+    ]}, ensure_ascii=False), encoding="utf-8")
+    with sqlite3.connect(library / "datadb" / "knowledge.sqlite3") as db:
+        db.execute("CREATE TABLE docs (id TEXT, payload TEXT)")
+        for doc_id, name in (("d1", "2018_2021_61775107_甲.pdf"),
+                             ("d2", "2019_2021_99999999_乙.pdf")):
+            db.execute("INSERT INTO docs VALUES (?,?)",
+                       (doc_id, json.dumps({"origin": "/somewhere/" + name})))
+    user_dir = root / ".local" / "usr"
+    user_dir.mkdir(parents=True)
+
+    first = seed.run(root, user_dir)
+    stat = first["labels"]["自然科学基金-AI与机器人自动化"]
+    assert stat == {"total": 2, "added": 2, "unmapped": 1, "missing": False}
+
+    store = AccessStore(user_dir)
+    assert store.label("d1")["section_id"] == "perceive"      # 分类命中
+    assert store.label("d2")["section_id"] == "perceive"      # 没命中 -> 默认科室
+
+    second = seed.run(root, user_dir)
+    assert second["labels"]["自然科学基金-AI与机器人自动化"]["added"] == 0
+
+
+def test_first_run_tolerates_a_missing_library(tmp_path):
+    """在架名单里有、目录却不在时跳过打标签，不能让启动失败。"""
+    from src.access import seed
+
+    root = tmp_path / "proj"
+    (root / ".knowledge").mkdir(parents=True)
+    user_dir = root / ".local" / "usr"
+    user_dir.mkdir(parents=True)
+    result = seed.run(root, user_dir)
+    assert result["labels"]["自然科学基金-AI与医疗"]["missing"] is True
+    assert any("目录不存在" in line for line in seed.summary(result))
+
+
+def test_corpus_search_hides_documents_from_other_sections(tmp_path):
+    """整库检索不能把别的科室的资料摘要漏出去（2026-12-03 实测漏了 17 份）。
+
+    摘要本身就是内容：出现即泄露，所以不可读的条目必须整条不出现。
+    """
+    from src.agent.corpora import corpus_id_for
+    from src.knowledge import Document, Knowledge, Page
+    from tests.helpers import put_listed
+
+    root = tmp_path / ".knowledge"
+    corpus = root / "fixture"
+    corpus.mkdir(parents=True)
+    settings = Settings(_env_file=None, corpora_root=root, state_dir=tmp_path / "state",
+                        user_dir=tmp_path / "usr")
+    knowledge = Knowledge(corpus / "datadb" / "knowledge.sqlite3", settings=settings)
+
+    def add(title, origin):
+        return put_listed(knowledge, Document(
+            title=title, origin=origin, kind="text", parser="text",
+            pages=[Page(number=1, text="正文里含有可检索的词")]))["doc_id"]
+
+    mine = add("感知与视觉的一条资料", "2021_2025_P1_甲_资料.md")
+    other = add("学习与决策的一条资料", "2021_2025_P2_乙_资料.md")
+    app = create_app(settings, knowledge)
+    access = app.state.access
+    access.set_label(mine, department_id="robot", section_id="perceive",
+                     classified=False, actor="seed")
+    access.set_label(other, department_id="robot", section_id="learn",
+                     classified=False, actor="seed")
+    access.set_profile("user", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    corpus_id = corpus_id_for("fixture")
+
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "user", "password": "123456"})
+        hits = client.get(f"/api/corpora/{corpus_id}/search",
+                          params={"q": "可检索"}).json()["hits"]
+        assert [item["doc_id"] for item in hits] == [mine]
+
+    with TestClient(app) as client:
+        client.post("/api/auth/accounts",
+                    json={"username": "admin-sys", "password": "123456", "role": "admin"})
+        access.set_profile("admin-sys", account_class="admin", admin_role="sys")
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        hits = client.get(f"/api/corpora/{corpus_id}/search",
+                          params={"q": "可检索"}).json()["hits"]
+        assert {item["doc_id"] for item in hits} == {mine, other}   # 三员读全所

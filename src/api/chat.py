@@ -278,6 +278,23 @@ def install(app, ctx):
                            if not store.readable(profile, doc_id)]
                 if blocked:
                     raise HTTPException(403, {"message": "所选资料中没有查阅权限", "documents": blocked})
+            else:
+                # 整库提问（不指定资料）也要收在可读范围内：否则科室成员的问题会检索到别的
+                # 科室，等于绕过 §3 的判定。把可读集合显式展开，下游不再有"空 = 全库"的捷径。
+                # 没有标签时先跳过：readable() 对无标签文档一律放行，不存在越界，也就能省掉
+                # 枚举整库文档这一步（空库上还会白读一次数据库）。
+                visible: list[str] = []
+                candidates = 0
+                if store.has_labels():
+                    for _cid, info in selected_infos:
+                        known = [doc["doc_id"] for doc in await asyncio.to_thread(knowledge_for(info).current)]
+                        candidates += len(known)
+                        visible.extend(sorted(store.visible_doc_ids(profile, known)))
+                if candidates and not visible:
+                    raise HTTPException(403, "本资料库里没有你可以查阅的资料，无法整库提问；"
+                                             "可在资料库列表申请查阅")
+                if visible:
+                    payload = payload.model_copy(update={"allowed_doc_ids": visible})
         if payload.allowed_doc_ids:
             selected_memberships = {doc_id: [] for doc_id in payload.allowed_doc_ids}
             stale_docs = []

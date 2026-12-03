@@ -397,6 +397,15 @@ class AccessStore:
     def visible_doc_ids(self, profile: Profile, doc_ids: list[str]) -> set[str]:
         return {doc_id for doc_id in doc_ids if self.readable(profile, doc_id)}
 
+    def has_labels(self) -> bool:
+        """是否已经有任何部门/科室标签。
+
+        ``readable()`` 对没有标签的文档一律返回 True（按"未登记即开放"处理），所以没有任何
+        标签时不存在越界，调用方可以不去枚举资料库里的文档——那一步很贵，空库上还会白读一遍。
+        """
+        with self.connect() as db:
+            return db.execute("SELECT 1 FROM doc_labels LIMIT 1").fetchone() is not None
+
     # ---------- requests ----------
     def create_request(self, *, requester: str, doc_ids: list[str], days: int,
                        reason: str, kind: str = "normal", renew_of: str | None = None) -> dict:

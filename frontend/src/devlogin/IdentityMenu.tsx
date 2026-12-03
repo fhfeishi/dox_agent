@@ -10,12 +10,16 @@ import { accountLabel, fetchDevRoster, identityUrl, type DevAccount } from "./ap
  *
  * 开关关闭时接口返回 404，这里渲染 null，用户卡片上就不会出现这一块。
  */
-export function IdentityMenu({ current }: { current?: string }) {
+export function IdentityMenu({ current, adminRole }: { current?: string; adminRole?: string | null }) {
   const [roster, setRoster] = useState<DevAccount[] | null>(null);
   const [open, setOpen] = useState(false);
   const [force, setForce] = useState<string | null>(null);
-  useEffect(() => { void fetchDevRoster().then((value) => setRoster(value?.accounts ?? null)); }, []);
-  if (!roster?.length) return null;
+  useEffect(() => {
+    // 只给系统管理员：切换身份是开发调试动作，不该出现在普通成员的卡片里。
+    if (adminRole !== "sys") return;
+    void fetchDevRoster().then((value) => setRoster(value?.accounts ?? null));
+  }, [adminRole]);
+  if (adminRole !== "sys" || !roster?.length) return null;
 
   const usable = roster.filter((account) => !account.disabled);
   const fresh = usable.filter((account) => !account.signed_in && account.username !== current);

@@ -218,6 +218,8 @@ export const revokeGrant = (id: string, note = "") =>
 export type ProfileCard = {
   username: string; type_label: string; interface: string;
   department: string; section: string; post_label: string; admin_label: string;
+  /** 三员角色；开发期的「登入另一个用户」只给系统管理员（sys）。 */
+  admin_role: "sys" | "aut" | "saf" | null;
   stats: { pending: number; granted: number; rejected: number; expired: number;
            revoked: number; documents: number; expiring: number };
   recent: (GrantRow & { days_left: number })[];

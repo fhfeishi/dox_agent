@@ -129,6 +129,8 @@ def install(app, ctx):
             "section": section,
             "post_label": POST_LABELS.get(profile.post or "", ""),
             "admin_label": ADMIN_LABELS.get(profile.admin_role or "", ""),
+            # 开发期的「登入另一个用户」只对系统管理员开放（2026-12-03）。
+            "admin_role": profile.admin_role,
             "stats": {
                 "pending": sum(1 for item in mine if item["state"] == "pending"),
                 # 收回后申请单仍是 granted，但用户看到的是「0 批」——统计按是否真的还能读算。

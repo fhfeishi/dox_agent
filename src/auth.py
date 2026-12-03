@@ -30,6 +30,8 @@ from .launcher import code_version
 
 COOKIE = "dox_session"
 LIFETIME = 30 * 24 * 3600
+# 「已登录」的判据：会话最近这么长时间内被用过。10 分钟足够覆盖"我刚才开着的标签页"。
+ACTIVE_WINDOW = 10 * 60
 SESSION_LIFETIME = 7 * 24 * 3600
 Role = Literal["admin", "leader", "user"]
 USERNAME = re.compile(r"^[^\s/\\]{1,40}$")
@@ -118,8 +120,20 @@ def _schema_v2(db):
     db.execute("DROP TABLE IF EXISTS attempts")
 
 
+def _schema_v3(db):
+    """Sessions remember when they were last used (2026-12-03).
+
+    Without it "signed in" could only mean "has an unexpired session", and a 30-day lifetime made
+    every account look logged in for a month after one test login — a fresh service start showed
+    four accounts as 已登录. A stale row is not an open tab.
+    """
+    columns = {row[1] for row in db.execute("PRAGMA table_info(sessions)")}
+    if "seen" not in columns:   # 迁移要能重复执行：手改过库的机器不应该卡在这里
+        db.execute("ALTER TABLE sessions ADD COLUMN seen REAL NOT NULL DEFAULT 0")
+
+
 # Schema steps for accounts.sqlite3, append-only (src/core/db.py).
-SCHEMA = [_schema_v1, _schema_v2]
+SCHEMA = [_schema_v1, _schema_v2, _schema_v3]
 
 
 class Accounts:
@@ -149,12 +163,19 @@ class Accounts:
         return salt, self.password_digest(password, salt)
 
     def user(self, token):
-        """(username, role) for a live session, else None."""
+        """(username, role) for a live session, else None. Also records that the session is in use."""
         if not token:
             return None
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        now = time.time()
         with self.connect() as db:
-            return db.execute("SELECT a.username, a.role FROM sessions s JOIN accounts a ON a.username = s.username "
-                              "WHERE s.digest=? AND s.expires>?", (hashlib.sha256(token.encode()).hexdigest(), time.time())).fetchone()
+            row = db.execute("SELECT a.username, a.role FROM sessions s JOIN accounts a ON a.username = s.username "
+                             "WHERE s.digest=? AND s.expires>?", (digest, now)).fetchone()
+            # Touch at most once a minute: a write per request would be wasteful, and the "signed in"
+            # question only needs minute-level freshness.
+            if row is not None:
+                db.execute("UPDATE sessions SET seen=? WHERE digest=? AND seen<?", (now, digest, now - 60))
+            return row
 
     def login(self, username, password):
         now = time.time()
@@ -178,22 +199,27 @@ class Accounts:
         token = secrets.token_urlsafe(32)
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE expires<=?", (time.time(),))
-            db.execute("INSERT INTO sessions VALUES (?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), username, time.time() + lifetime))
+            now = time.time()
+            db.execute("INSERT INTO sessions (digest, username, expires, seen) VALUES (?,?,?,?)",
+                       (hashlib.sha256(token.encode()).hexdigest(), username, now + lifetime, now))
         return token
 
     def logout(self, token):
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE digest=?", (hashlib.sha256(token.encode()).hexdigest(),))
 
-    def signed_in(self) -> set[str]:
-        """还有未过期会话的账户。
+    def signed_in(self, within: float = ACTIVE_WINDOW) -> set[str]:
+        """最近 ``within`` 秒内用过、且未过期的会话所属账户。
 
-        开发期的「登入另一个用户」用它避开已经登录的身份：同一个账户开两个标签会互相踢
-        下线，等于白开。只回答"有没有"，不回答"几个"——会话数量不是这里要关心的事。
+        开发期的「登入另一个用户」用它避开已经登录的身份。判据是"最近还在用"，不是"有未
+        过期会话"：会话寿命 30 天，按后者算的话一次测试登录会让该账户在界面上"已登录"一
+        个月，服务刚启动也照样显示一堆在线（2026-12-03 实测 4 个）。
         """
+        now = time.time()
         with self.connect() as db:
             return {row[0] for row in db.execute(
-                "SELECT DISTINCT username FROM sessions WHERE expires>?", (time.time(),))}
+                "SELECT DISTINCT username FROM sessions WHERE expires>? AND seen>?",
+                (now, now - within))}
 
     def list(self):
         with self.connect() as db:

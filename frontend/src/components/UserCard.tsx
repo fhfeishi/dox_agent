@@ -16,8 +16,8 @@ function Stat({ value, label, tone }: { value: number; label: string; tone?: "wa
 export function UserCard({ onOpenRequests, onOpenAdmin, footer }: {
   onOpenRequests: () => void;
   onOpenAdmin?: () => void;
-  /** 卡片底部的附加入口（开发期的「登入另一个用户」）；生产形态不传，卡片与原来一致。 */
-  footer?: ReactNode;
+  /** 卡片底部的附加入口（开发期的「登入另一个用户」）；按角色渲染，生产形态为空。 */
+  footer?: (card: ProfileCard) => ReactNode;
 }) {
   const [card, setCard] = useState<ProfileCard | null>(null);
   const [error, setError] = useState("");
@@ -74,7 +74,7 @@ export function UserCard({ onOpenRequests, onOpenAdmin, footer }: {
         className="block w-full rounded-md px-3 py-1.5 text-left text-body hover:bg-[var(--surface)]">
         管理台
       </button> : null}
-      {footer}
+      {footer?.(card)}
     </div>
   </div>;
 }

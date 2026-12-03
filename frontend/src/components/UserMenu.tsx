@@ -41,7 +41,7 @@ export function UserMenu() {
     {open ? <div role="menu" aria-label="账户菜单" className="fixed top-[52px] right-3 z-[90] w-[280px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-2 shadow-xl">
       <div className="border-b border-[var(--hairline)] pb-2">
         <UserCard onOpenRequests={() => { setOpen(false); setMine(true); }}
-          footer={<IdentityMenu current={username} />} />
+          footer={(card) => <IdentityMenu current={username} adminRole={card.admin_role} />} />
       </div>
       <button type="button" role="menuitem" className={item + " mt-1"} onClick={() => { setOpen(false); window.dispatchEvent(new Event(GUIDE_EVENT)); }}>本页操作指南</button>
       <button type="button" role="menuitem" className={item} onClick={() => setChanging(!changing)}>修改密码</button>

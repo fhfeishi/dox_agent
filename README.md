@@ -135,8 +135,9 @@ BM25 在既有报告预算内选择互补主题资料，复用分词结果，补
 
 | 变量 | 默认值 / 用途 |
 | --- | --- |
-| MODEL_NAME / MODEL_BASE_URL / MODEL_API_KEY | deepseek-v4-flash / https://api.deepseek.com / 空；OpenAI 兼容连接 |
+| MODEL_NAME / MODEL_BASE_URL / MODEL_API_KEY | deepseek-flash / https://api.deepseek.com / 空；OpenAI 兼容连接 |
 | CORPORA_ROOT | 项目下 .knowledge；知识库根目录 |
+| CORPORA_ENABLED | 在架的资料库名单（JSON 数组或逗号分隔）；未设时用代码里的默认两个。不在架的库目录可以留在本地，界面与检索都不出现 |
 | STATE_DIR | CORPORA_ROOT 下 .state；应用状态 |
 | EMBEDDING_PATH / EMBEDDING_DEVICE | 空 / cpu；空时不加载本地 embedding |
 | MINERU_CMD / MINERU_HOME | PDF 解析命令与模型缓存目录；`MINERU_CMD` 支持 `{pdf}`、`{out}`，默认输出 ZIP。默认档位 `basic`；`standard` 只在有 GPU 时用，`flash` 是否联网未验证、不用 |

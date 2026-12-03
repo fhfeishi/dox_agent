@@ -174,3 +174,41 @@ def test_library_regeneration_and_shared_templates_are_for_administrators(tmp_pa
         client.post("/api/auth/login", json={"username": "admin", "password": "123456"})
         assert client.post("/api/corpora", json={"name": "管理员新建"}).status_code == 201
 
+
+
+def test_failed_logins_are_counted_per_account(tmp_path):
+    """One mistyped password must not lock every account (2026-12-03)."""
+    app = create_app(Settings(_env_file=None, state_dir=tmp_path/"state", corpora_root=tmp_path/"corpora",
+                              user_dir=tmp_path/"usr"))
+    with TestClient(app) as client:
+        client.cookies.clear()
+        for _ in range(10):
+            assert client.post("/api/auth/login", json={"username": "admin", "password": "wrong"}).status_code == 401
+        # admin is now throttled …
+        assert client.post("/api/auth/login", json={"username": "admin", "password": "123456"}).status_code == 429
+        # … while the other accounts are unaffected.
+        assert client.post("/api/auth/login", json={"username": "user", "password": "123456"}).status_code == 200
+        assert client.post("/api/auth/login", json={"username": "owner", "password": "123456"}).status_code == 200
+
+
+def test_three_administrators_do_not_execute_business(tmp_path):
+    """Design §10: sys/aut/saf may read and download, but never ask a question or generate a report."""
+    app = create_app(Settings(_env_file=None, state_dir=tmp_path/"state", corpora_root=tmp_path/"corpora",
+                              user_dir=tmp_path/"usr"))
+    with TestClient(app) as client:
+        client.cookies.clear()
+        for username, role in (("admin-sys", "sys"), ("admin-aut", "aut"), ("admin-saf", "saf")):
+            app.state.accounts.create(username, "123456", "admin")
+            app.state.access.set_profile(username, account_class="admin", admin_role=role)
+            assert client.post("/api/auth/login", json={"username": username, "password": "123456"}).status_code == 200
+            for path, body in (("/api/chat", {"messages": [{"role": "user", "content": "hi"}]}),
+                               ("/api/reports", {}), ("/api/summaries", {"period": "week"}),
+                               ("/api/compose-question", {}), ("/api/artifacts", {}),
+                               ("/api/reports/preflight", {}), ("/api/artifacts/x1/retry", {})):
+                assert client.post(path, json=body).status_code == 403, (username, path)
+            # Reading stays open: the console lists accounts and reports.
+            assert client.get("/api/reports").status_code == 200
+            assert client.get("/api/health").status_code == 200
+            # Moderation stays open: deleting a record is not executing business work.
+            assert client.delete("/api/artifacts/x1").status_code != 403
+            client.post("/api/auth/logout")

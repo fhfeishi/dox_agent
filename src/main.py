@@ -186,6 +186,9 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
     app.state.access = AccessStore(settings.user_dir)
     from .auth import install_auth
     install_auth(app, settings.user_dir)
+    # DEV-LOGIN: development-only account picker; no-op unless DOX_DEV_LOGIN=1.
+    from .devlogin import install as install_devlogin
+    install_devlogin(app, settings)
 
     app.include_router(corpus_groups_router)
     app.include_router(personal_libraries_router)

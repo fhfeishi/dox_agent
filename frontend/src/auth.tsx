@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { fetchSession, login, logout as signOut, markGuideSeen, type Session } from "./authApi";
+// DEV-LOGIN: 登录页账户下拉；DOX_DEV_LOGIN 关闭时组件自身退回文本框。
+import { AccountSelect } from "./devlogin/AccountSelect";
 
 /** Roles choose the interface (query 2026-1013 1133): leader = lean leader view, admin = full + accounts, user = full. */
 export type Role = "admin" | "leader" | "user";
@@ -67,9 +69,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
       }}>
       <p className="text-body font-semibold text-[var(--primary)]">DoxAgent · 资料工作台</p>
       <h1 className="mt-3 text-page font-semibold">登录</h1>
-      <p className="mt-2 text-body text-[var(--steel)]">初始账户 admin，默认密码 123456；登录后可在“设置 → 账户”修改。</p>
-      <label className="mt-6 block text-body">账户<input name="username" className="mt-2 w-full rounded-lg border p-3" value={username}
-        required autoComplete="username" onChange={(e) => setUsername(e.target.value)} /></label>
+      <p className="mt-2 text-body text-[var(--steel)]">初始密码 123456；三个管理员为 admin-sys（系统）、admin-aut（授权）、admin-saf（审计）。登录后可在“设置 → 账户”修改。</p>
+      <label className="mt-6 block text-body">账户<AccountSelect initial={username} onChange={setUsername} /></label>
       <label className="mt-4 block text-body">密码<input name="password" className="mt-2 w-full rounded-lg border p-3" type="password" required
         maxLength={256} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       <label className="mt-4 flex cursor-pointer items-center gap-2 text-body text-[var(--slate)]">

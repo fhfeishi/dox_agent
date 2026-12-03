@@ -113,6 +113,10 @@ class Settings(BaseSettings):
     answer_timeout: float = Field(default=180, ge=10, le=600)
     run_timeout: float = Field(default=180, ge=10, le=600)
     langsmith_tracing: bool = False
+    # 开发阶段专用补丁（上线前整段删除，见 .logsdev/开发阶段的补丁/）。
+    # 默认开启：开发测试机上一台机器要同时登多个账户，登录页下拉省去反复输用户名。
+    # 需要回到"生产形态"时设 DOX_DEV_LOGIN=0，登录页就退回原来的文本框。
+    dev_login: bool = Field(default=True, validation_alias=AliasChoices("DOX_DEV_LOGIN"))
     langsmith_api_key: SecretStr | None = None
     langsmith_project: str = "dox-agent"
     # Review model overrides (F6/Q4): read from the project .env like everything else. An exported

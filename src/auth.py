@@ -35,6 +35,24 @@ Role = Literal["admin", "leader", "user"]
 USERNAME = re.compile(r"^[^\s/\\]{1,40}$")
 GUIDE = re.compile(r"^[a-z][a-z-]{0,30}$")
 SAFE = ("GET", "HEAD", "OPTIONS")
+# Design §10: the three administrators are mutually exclusive and do not execute business work.
+# They may read and download (with a watermark) and moderate existing records, but not ask a
+# question or generate a report. Patterns are matched with ``fullmatch`` against the request path;
+# only the routes that start a model run or produce a document are listed, so deleting, restoring
+# and purging stay open — those are moderation, not execution.
+BUSINESS_WRITES = (
+    ("POST", r"/api/chat"),
+    ("POST", r"/api/reports"),
+    ("POST", r"/api/reports/preflight"),
+    ("POST", r"/api/summaries"),
+    ("POST", r"/api/compose-question"),
+    ("POST", r"/api/artifacts"),
+    ("POST", r"/api/artifacts/[^/]+/retry"),  # re-running a failed report generates one again
+)
+
+
+def is_business_write(method: str, path: str) -> bool:
+    return any(method == verb and re.fullmatch(pattern, path) for verb, pattern in BUSINESS_WRITES)
 # The signed-in account for this request, so stores can record who created a report or review
 # (节点审查 Q2); lists filter on it through visible_owners.
 CURRENT_USER: ContextVar[str] = ContextVar("current_user", default="")
@@ -92,8 +110,16 @@ def _schema_v1(db):
     db.execute("CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, username TEXT, expires REAL)")
 
 
+def _schema_v2(db):
+    """Failure counting is per account (2026-12-03): one shared row let a single mistyped password
+    lock every account for a minute, which parallel development sessions hit constantly."""
+    db.execute("CREATE TABLE IF NOT EXISTS attempts_by_user (username TEXT PRIMARY KEY, failures INTEGER NOT NULL, until REAL NOT NULL)")
+    # The old counter carried no account and is not worth migrating; a restart starts clean.
+    db.execute("DROP TABLE IF EXISTS attempts")
+
+
 # Schema steps for accounts.sqlite3, append-only (src/core/db.py).
-SCHEMA = [_schema_v1]
+SCHEMA = [_schema_v1, _schema_v2]
 
 
 class Accounts:
@@ -131,18 +157,20 @@ class Accounts:
                               "WHERE s.digest=? AND s.expires>?", (hashlib.sha256(token.encode()).hexdigest(), time.time())).fetchone()
 
     def login(self, username, password):
+        now = time.time()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            attempt = db.execute("SELECT failures,until FROM attempts WHERE id=1").fetchone()
-            if attempt and attempt[0] >= 10 and attempt[1] > time.time():
+            attempt = db.execute("SELECT failures,until FROM attempts_by_user WHERE username=?", (username,)).fetchone()
+            if attempt and attempt[0] >= 10 and attempt[1] > now:
                 raise HTTPException(429, "尝试次数较多，请一分钟后再试")
             account = db.execute("SELECT salt,digest FROM accounts WHERE username=?", (username,)).fetchone()
             valid = account and hmac.compare_digest(account[1], self.password_digest(password, account[0]))
             if not valid:
-                failures = attempt[0] + 1 if attempt and attempt[1] > time.time() else 1
-                db.execute("INSERT OR REPLACE INTO attempts VALUES (1,?,?)", (failures, time.time() + 60))
+                failures = attempt[0] + 1 if attempt and attempt[1] > now else 1
+                db.execute("INSERT INTO attempts_by_user VALUES (?,?,?) ON CONFLICT(username) DO UPDATE SET "
+                           "failures=excluded.failures, until=excluded.until", (username, failures, now + 60))
             else:
-                db.execute("DELETE FROM attempts")
+                db.execute("DELETE FROM attempts_by_user WHERE username=?", (username,))
         if not valid:
             raise HTTPException(401, "账户或密码不正确")
 
@@ -211,7 +239,7 @@ class Accounts:
                 raise HTTPException(404, "账户不存在")
             if current[0] == "admin" and not self._admins_left(db, username):
                 raise HTTPException(409, "至少保留一个管理员账户")
-            for table in ("accounts", "sessions", "guides"):
+            for table in ("accounts", "sessions", "guides", "attempts_by_user"):
                 db.execute(f"DELETE FROM {table} WHERE username=?", (username,))
 
     def guides(self, username):
@@ -288,7 +316,8 @@ def install_auth(app, directory):
                 origin = request.headers.get("origin")
                 if origin and urlsplit(origin).netloc != request.headers.get("host"):
                     return JSONResponse({"detail": "请求来源不匹配"}, status_code=403)
-            if path not in ("/api/auth/session", "/api/auth/login"):
+            # DEV-LOGIN: the account picker must answer before a session exists.
+            if path not in ("/api/auth/session", "/api/auth/login") and path not in getattr(app.state, "dev_paths", ()):
                 token = session_token(request)
                 user = accounts.user(token)
                 if not user:
@@ -296,6 +325,10 @@ def install_auth(app, directory):
                 access = getattr(app.state, "access", None)
                 if access is not None and access.disabled(user[0]):
                     return JSONResponse({"detail": "该账户已停用，请联系系统管理员"}, status_code=401)
+                # Design §10: 三员互斥、不执行业务. Enforced here so every business route is
+                # covered once, instead of repeating the check in each handler.
+                if access is not None and is_business_write(request.method, path) and access.profile(user[0]).is_admin:
+                    return JSONResponse({"detail": "管理账户不参与业务提问与报告生成"}, status_code=403)
                 request.state.user = user
                 request.state.session_token = token
                 CURRENT_USER.set(user[0])

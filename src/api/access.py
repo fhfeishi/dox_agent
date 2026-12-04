@@ -15,6 +15,7 @@ from ..access.model import (
     POSTS,
     SECTIONS,
     Profile,
+    capabilities,
     section_name,
 )
 from ..agent.corpora import scan_corpora
@@ -110,6 +111,8 @@ def install(app, ctx):
                              if sid == profile.section_id), ""),
             "interface": store.interface_of(profile),
             "type_label": store.type_label(profile),
+            # 能力清单（设计 §7.2.2）：导航据此显示入口，不再按角色写死。
+            "capabilities": capabilities(profile),
         }
 
     @router.get("/api/access/card")
@@ -127,6 +130,7 @@ def install(app, ctx):
             "username": profile.username,
             "type_label": store.type_label(profile),
             "interface": store.interface_of(profile),
+            "capabilities": capabilities(profile),
             "department": DEPARTMENTS.get(profile.department_id or "", ""),
             "section": section,
             "post_label": POST_LABELS.get(profile.post or "", ""),
@@ -319,6 +323,55 @@ def install(app, ctx):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         return label
+
+    class IssueBody(BaseModel):
+        doc_id: str = Field(min_length=1, max_length=120)
+        kind: Literal["label", "parse", "content"]
+        note: str = Field(default="", max_length=500)
+
+    @router.post("/api/access/issues", status_code=201)
+    def report_issue(body: IssueBody, request: Request):
+        """上报资料问题（设计 §7.1.2）。任何登录账户都能报自己读得到的资料。"""
+        profile = _profile(request)
+        if not store.readable(profile, body.doc_id):
+            raise HTTPException(403, "只能上报自己读得到的资料")
+        try:
+            issue = store.report_issue(doc_id=body.doc_id, kind=body.kind,
+                                       note=body.note, reporter=profile.username)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        store.audit(profile.username, "doc_issue", body.doc_id, "issue", "report", {"kind": body.kind})
+        return issue
+
+    @router.get("/api/access/issues")
+    def list_issues(request: Request, state: str = "open"):
+        """问题清单。资料管理成员看本科室的，三员看全部，其他成员只看自己报的。"""
+        profile = _profile(request)
+        rows = store.issues(state=state if state in ("open", "resolved") else "")
+        if profile.is_admin:
+            return {"issues": rows}
+        if profile.post == "handler":
+            mine = [row for row in rows
+                    if (store.label(row["doc_id"]) or {}).get("department_id") == profile.department_id]
+            return {"issues": mine}
+        return {"issues": [row for row in rows if row["reporter"] == profile.username]}
+
+    @router.post("/api/access/issues/{issue_id}/resolve")
+    def resolve_issue(issue_id: int, request: Request):
+        """标记已解决。资料管理成员限本科室，三员不限。"""
+        profile = _profile(request)
+        try:
+            issue = store.issue(issue_id)
+        except KeyError as exc:
+            raise HTTPException(404, "问题不存在") from exc
+        if not profile.is_admin:
+            if profile.post != "handler":
+                raise HTTPException(403, "只有资料管理成员可以处理问题")
+            if (store.label(issue["doc_id"]) or {}).get("department_id") != profile.department_id:
+                raise HTTPException(403, "只能处理本科室资料的问题")
+        resolved = store.resolve_issue(issue_id, actor=profile.username)
+        store.audit(profile.username, "doc_issue", issue["doc_id"], "issue", "resolve", {})
+        return resolved
 
     @router.get("/api/corpora/{corpus_id}/readable-sections")
     async def readable_sections(corpus_id: str, request: Request):

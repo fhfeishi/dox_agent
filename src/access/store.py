@@ -86,6 +86,14 @@ SCHEMA = [
          to_department TEXT NOT NULL, to_section TEXT NOT NULL,
          actor TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '', at REAL NOT NULL);""",
     """CREATE INDEX IF NOT EXISTS doc_label_history_doc ON doc_label_history(doc_id);""",
+    # 资料问题上报（设计 §7.1.2，2026-12-04）：普通成员发现标注错、解析错、内容不对，
+    # 现在没有入口，只有管理员能改标签。这条表把「发现问题」与「处理问题」接起来。
+    """CREATE TABLE IF NOT EXISTS doc_issues (
+         id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL,
+         kind TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
+         reporter TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'open',
+         created_at REAL NOT NULL, resolved_at REAL, resolved_by TEXT);""",
+    """CREATE INDEX IF NOT EXISTS doc_issues_open ON doc_issues(state, created_at);""",
 ]
 
 REQUEST_DAYS = (7, 15, 30)
@@ -391,6 +399,68 @@ class AccessStore:
                     "classified": classified, "moved_from": list(before) if moved else None,
                     "reason": reason if moved else ""})
         return self.label(doc_id)  # type: ignore[return-value]
+
+    # ---------- 资料问题上报（设计 §7.1.2） ----------
+    ISSUE_KINDS = ("label", "parse", "content")
+
+    def report_issue(self, *, doc_id: str, kind: str, note: str, reporter: str) -> dict:
+        """记一条资料问题。同一人重复报同一份同一类，合并成一条，不刷屏。"""
+        if kind not in self.ISSUE_KINDS:
+            raise ValueError("问题类型不在可选范围内")
+        now = time.time()
+        with self.connect() as db:
+            existing = db.execute(
+                "SELECT id FROM doc_issues WHERE doc_id=? AND kind=? AND reporter=? AND state='open'",
+                (doc_id, kind, reporter)).fetchone()
+            if existing:
+                db.execute("UPDATE doc_issues SET note=?, created_at=? WHERE id=?",
+                           (note.strip()[:500], now, existing[0]))
+                issue_id = existing[0]
+            else:
+                cursor = db.execute(
+                    "INSERT INTO doc_issues (doc_id, kind, note, reporter, state, created_at) "
+                    "VALUES (?,?,?,?,'open',?)", (doc_id, kind, note.strip()[:500], reporter, now))
+                issue_id = cursor.lastrowid
+        return self.issue(issue_id)
+
+    def issue(self, issue_id: int) -> dict:
+        with self.connect() as db:
+            row = db.execute(
+                "SELECT id, doc_id, kind, note, reporter, state, created_at, resolved_at, resolved_by "
+                "FROM doc_issues WHERE id=?", (issue_id,)).fetchone()
+        if row is None:
+            raise KeyError(issue_id)
+        return self._issue_row(row)
+
+    @staticmethod
+    def _issue_row(row) -> dict:
+        return {"id": row[0], "doc_id": row[1], "kind": row[2], "note": row[3], "reporter": row[4],
+                "state": row[5], "created_at": row[6], "resolved_at": row[7], "resolved_by": row[8]}
+
+    def issues(self, *, state: str = "", doc_id: str = "", reporter: str = "") -> list[dict]:
+        """问题清单，新的在前。资料管理成员按本科室看，三员看全部（调用方负责过滤范围）。"""
+        where, args = [], []
+        if state:
+            where.append("state=?")
+            args.append(state)
+        if doc_id:
+            where.append("doc_id=?")
+            args.append(doc_id)
+        if reporter:
+            where.append("reporter=?")
+            args.append(reporter)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        with self.connect() as db:
+            rows = db.execute(
+                "SELECT id, doc_id, kind, note, reporter, state, created_at, resolved_at, resolved_by "
+                f"FROM doc_issues{clause} ORDER BY created_at DESC, id DESC", args).fetchall()
+        return [self._issue_row(row) for row in rows]
+
+    def resolve_issue(self, issue_id: int, *, actor: str) -> dict:
+        with self.connect() as db:
+            db.execute("UPDATE doc_issues SET state='resolved', resolved_at=?, resolved_by=? WHERE id=?",
+                       (time.time(), actor, issue_id))
+        return self.issue(issue_id)
 
     def label_history(self, doc_id: str) -> list[dict]:
         """一份资料的科室变更链，新的在前。没移动过就是空列表。"""

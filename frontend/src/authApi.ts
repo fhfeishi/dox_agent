@@ -1,7 +1,12 @@
 import type { Role } from "./auth";
+import type { Capability } from "./navigation";
 
 /** The signed-in session, accounts and passwords (src/auth.py). */
-export type Session = { authenticated: boolean; username: string; role: Role | ""; guides_seen: string[] };
+export type Session = {
+  authenticated: boolean; username: string; role: Role | ""; guides_seen: string[];
+  /** 能力清单（设计 §7.2.2）：导航据此显示入口。空数组表示还没取到，按「只显示人人有的」处理。 */
+  capabilities?: Capability[];
+};
 export type Account = { username: string; role: Role; created: number };
 
 async function json<T>(response: Response, fallback: string): Promise<T> {

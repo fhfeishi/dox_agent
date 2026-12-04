@@ -38,7 +38,7 @@ const VIEWS: { key: View; label: string; admin?: boolean }[] = [{ key: "panorama
  */
 export function Overview() {
   const { area: requestedArea = "build" } = useParams();
-  const { role } = useAuth();
+  const { role, capabilities } = useAuth();
   const { corpora, corporaLoaded, corporaError, refreshCorpora } = useApp();
   const { showInspector } = useLayout();
   const [search, setSearch] = useSearchParams();
@@ -55,8 +55,10 @@ export function Overview() {
     for (const [key, v] of Object.entries(next)) { if (v) value.set(key, v); else value.delete(key); }
     return value;
   }, { replace: true });
-  // A leader's 资料库建设 is the top of 首页 (query 2026-1016); 概览 keeps 领域分析 for them.
-  if (!admin && area === "build") return <Navigate to="/home" replace />;
+  // 概览对所有用户开放（设计 §7.2，2026-12-04）；「资料库建设」只给有 view_overview_build 的账户
+  // （三员）。其他人访问 /overview/build 时退回领域分析，而不是弹回首页——首页与概览是两件事。
+  if (area === "build" && !capabilities.includes("view_overview_build"))
+    return <Navigate to="/overview/domains" replace />;
   if (area === "domains" && (corporaError || !corporaLoaded)) return <main className="min-h-0 flex-1 overflow-y-auto p-8">
     {corporaError ? <div role="alert" className="flex items-center gap-3 text-body text-[var(--red)]">
       <span>{CORPORA_COPY.error}：{corporaError}</span><Button size="sm" variant="ghost" onClick={refreshCorpora}>{CORPORA_COPY.retry}</Button>

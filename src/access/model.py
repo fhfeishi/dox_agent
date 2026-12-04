@@ -100,3 +100,46 @@ def section_type(department_id: str | None, section_id: str | None) -> str | Non
         if sid == section_id:
             return kind
     return None
+
+
+# 能力清单（设计 §7.2.2，2026-12-04）：入口声明「需要什么能力」，账户有什么能力就显示什么入口。
+# 用 7 个角色硬套导航必然出错；能力是一层间接，新增岗位只加一行。
+CAPABILITIES: dict[str, str] = {
+    "browse_library": "浏览资料库",
+    "run_analysis": "运行存量分析",
+    "run_review": "运行资料审查",
+    "run_intelligence": "运行情报分析",
+    "view_overview_domains": "看领域分析",
+    "view_overview_build": "看资料库建设",
+    "ingest_corpus": "维护资料（入库、打标）",
+    "report_document_issue": "上报资料问题",
+    "manage_access": "授权管理",
+    "view_audit": "安全审计",
+    "manage_system": "系统管理",
+    "audit_experts": "专家审计",
+}
+
+# 所有登录账户都有：三类任务对三员同样开放，这不是特例，是「管理员先是一个用户」。
+_EVERYONE = (
+    "browse_library", "run_analysis", "run_review", "run_intelligence",
+    "view_overview_domains", "report_document_issue",
+)
+
+
+def capabilities(profile: "Profile") -> list[str]:
+    """账户能做什么。唯一判据，导航与接口都调它。"""
+    if profile is None:
+        return []
+    granted = set(_EVERYONE)
+    if profile.is_admin:
+        granted |= {"view_overview_build", "ingest_corpus", "audit_experts"}
+        if profile.admin_role == "sys":
+            granted.add("manage_system")
+        elif profile.admin_role == "aut":
+            granted.add("manage_access")
+        elif profile.admin_role == "saf":
+            granted.add("view_audit")
+        return sorted(granted)
+    if profile.post == "handler":
+        granted.add("ingest_corpus")
+    return sorted(granted)

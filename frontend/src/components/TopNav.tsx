@@ -81,7 +81,7 @@ function tab(active: boolean) {
  * the thin rules between groups come from the entry table (`divider`).
  */
 export function TopNav() {
-  const { role } = useAuth();
+  const { role, capabilities } = useAuth();
   const { pathname } = useLocation();
   const { llmTone, llmText } = useApp();
   const { nav, sidebarCollapsed, toggleSidebar, setDrawerOpen } = useLayout();
@@ -136,14 +136,14 @@ export function TopNav() {
       <span className="hidden text-emphasis font-semibold text-[var(--ink)] md:inline">资料工作台</span>
     </Link>
     <nav ref={navRef} aria-label="主导航" className={`min-w-0 flex-1 items-center gap-1 overflow-hidden ${folded ? "hidden" : "flex"}`}>
-      {barFor(role).map((item) => item.kind === "entry"
+      {barFor(role, capabilities).map((item) => item.kind === "entry"
         ? [item.entry.divider ? <span key={item.entry.label + "·divider"} aria-hidden="true"
             className="mx-1.5 h-5 w-px shrink-0 bg-[var(--hairline)]" /> : null, entryTab(item.entry)]
         : <MenuTab key={item.label} label={item.label} active={item.entries.some(isOn)} current={current}
             sections={item.entries.map((entry) => entry.pages ? { label: entry.label, children: entry.pages } : { to: entry.to!, label: entry.label })} />)}
     </nav>
     {folded ? <nav aria-label="工作导航" className="min-w-0 flex-1">
-      <MenuTab label="工作导航" sections={foldedFor(role)} active={false} current={current} />
+      <MenuTab label="工作导航" sections={foldedFor(role, capabilities)} active={false} current={current} />
     </nav> : null}
     {/* 2026-11-25: every role picks its own model here. The name, address and connection test stay
         the administrator's (节点审查 B2) — this button only chooses among the served catalogue. */}

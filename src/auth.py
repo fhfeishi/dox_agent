@@ -388,8 +388,18 @@ def install_auth(app, directory):
         user = accounts.user(token)
         # app_id and code_version let the launcher recognise a running copy (and an outdated one)
         # without signing in; /api/health needs a session since accounts were added.
+        # 能力清单随会话一起下发（设计 §7.2.2，2026-12-04）：导航据此显示入口，
+        # 不用再单发一次请求，也不会出现「界面显示了但接口拒绝」的错位。
+        caps: list[str] = []
+        current = getattr(request.app.state, "access", None)
+        if user and current is not None:
+            profile = current.profile(user[0])
+            if profile is not None:
+                from .access.model import capabilities
+                caps = capabilities(profile)
         result = JSONResponse({"authenticated": bool(user), "app_id": "dox-agent", "code_version": CODE_VERSION,
                              "username": user[0] if user else "", "role": user[1] if user else "",
+                             "capabilities": caps,
                              "guides_seen": accounts.guides(user[0]) if user else []},
                             headers={"Cache-Control": "no-store"})
         if user and cookie_name(request) not in request.cookies:

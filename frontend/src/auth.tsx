@@ -2,11 +2,14 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { fetchSession, login, logout as signOut, markGuideSeen, type Session } from "./authApi";
 // DEV-LOGIN: 登录页账户下拉；DOX_DEV_LOGIN 关闭时组件自身退回文本框。
 import { AccountSelect } from "./devlogin/AccountSelect";
+import type { Capability } from "./navigation";
 
 /** Roles choose the interface (query 2026-1013 1133): leader = lean leader view, admin = full + accounts, user = full. */
 export type Role = "admin" | "leader" | "user";
-type Auth = { logout: () => Promise<void>; username: string; role: Role; guidesSeen: string[]; seeGuide: (key: string) => void };
-const AuthContext = createContext<Auth>({ logout: async () => {}, username: "", role: "user", guidesSeen: [], seeGuide: () => {} });
+type Auth = { logout: () => Promise<void>; username: string; role: Role; guidesSeen: string[];
+  capabilities: Capability[]; seeGuide: (key: string) => void };
+const AuthContext = createContext<Auth>({ logout: async () => {}, username: "", role: "user", guidesSeen: [],
+  capabilities: [], seeGuide: () => {} });
 export const useAuth = () => useContext(AuthContext);
 export const ROLE_LABEL: Record<Role, string> = { admin: "管理员", leader: "领导", user: "普通用户" };
 
@@ -54,7 +57,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
     markGuideSeen(key);
   }
   if (session?.authenticated) return <AuthContext.Provider value={{ logout, seeGuide, username: session.username,
-    role: (session.role || "user") as Role, guidesSeen: session.guides_seen ?? [] }}>{children}</AuthContext.Provider>;
+    role: (session.role || "user") as Role, guidesSeen: session.guides_seen ?? [],
+    capabilities: session.capabilities ?? [] }}>{children}</AuthContext.Provider>;
   if (loading) return <main className="grid min-h-screen place-items-center bg-[var(--surface)]">
     <p role="status" className="text-body text-[var(--steel)]">正在恢复登录…</p>
   </main>;

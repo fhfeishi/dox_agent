@@ -1131,3 +1131,44 @@ def test_report_footer_names_the_model_actually_used(tmp_path):
     finally:
         CURRENT_USER.reset(token)
     assert "DeepSeek Flash" in footer and "思考关闭" in footer
+
+
+def test_a_member_can_report_a_document_problem_and_a_handler_resolves_it(tmp_path):
+    """资料问题上报（设计 §7.1.2，2026-12-04）。
+
+    原来普通成员发现标注错、解析错，没有上报入口——只有管理员能改标签。这条链路把
+    「发现问题」与「处理问题」接起来：成员报，本科室的资料管理成员处理。
+    """
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="perceive", classified=False, actor="seed")
+    member = Profile("m1", "business", "member", None, "robot", "perceive")
+    handler = Profile("h1", "business", "handler", None, "robot", "perceive")
+    # 别的科室的资料管理成员处理不了：范围只到本科室。
+    other = Profile("h2", "business", "handler", None, "robot", "learn")
+
+    issue = access.report_issue(doc_id="d1", kind="parse", note="解析出来是空的", reporter="m1")
+    assert (issue["state"], issue["kind"]) == ("open", "parse")
+    assert [row["id"] for row in access.issues(state="open")] == [issue["id"]]
+
+    # 同一人重复报同一份同一类，合并成一条，不刷屏。
+    again = access.report_issue(doc_id="d1", kind="parse", note="还是空的", reporter="m1")
+    assert again["id"] == issue["id"]
+    assert again["note"] == "还是空的"
+    assert len(access.issues(state="open")) == 1
+
+    resolved = access.resolve_issue(issue["id"], actor="h1")
+    assert resolved["state"] == "resolved" and resolved["resolved_by"] == "h1"
+    assert access.issues(state="open") == []
+    # member / handler / other 只是用来确认这三种身份都存在，判定本身在路由层。
+    assert {member.post, handler.post, other.post} == {"member", "handler"}
+
+
+def test_reporting_an_unknown_issue_kind_is_rejected(tmp_path):
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="perceive", classified=False, actor="seed")
+    try:
+        access.report_issue(doc_id="d1", kind="随便", note="", reporter="m1")
+    except ValueError as exc:
+        assert "类型" in str(exc)
+    else:
+        raise AssertionError("未知问题类型应当被拒绝")

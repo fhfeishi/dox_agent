@@ -8,7 +8,16 @@ import type { NavKey } from "./layout";
  * named, ordered and shown to the same roles everywhere. Order follows query 2026-1019 2021.
  */
 export type Role = "admin" | "leader" | "user";
-export type NavPage = { to: string; label: string };
+/**
+ * 能力清单（设计 §7.2.2）：入口声明「需要什么能力」，账户有什么就显示什么。
+ * 后端 `capabilities(profile)` 是唯一判据；`roles` 只留给工作卡等仍在按角色区分的地方。
+ */
+export type Capability =
+  | "browse_library" | "run_analysis" | "run_review" | "run_intelligence"
+  | "view_overview_domains" | "view_overview_build" | "ingest_corpus"
+  | "report_document_issue" | "manage_access" | "view_audit" | "manage_system"
+  | "audit_experts";
+export type NavPage = { to: string; label: string; requires?: Capability };
 export type NavEntry = {
   key: NavKey;
   label: string;
@@ -17,6 +26,8 @@ export type NavEntry = {
   pages?: NavPage[];
   hint?: string;
   roles: Role[];
+  /** 需要的入口能力；给了它就优先于 `roles`（2026-12-04）。 */
+  requires?: Capability;
   /** A leader's bar stays short (query 2026-1014 1703): these sit together in one 工作台 menu. */
   workbench?: boolean;
   /** A thin rule before this entry: the bar reads as 首页 · 概览 · 资料库 ‖ 工作区 ‖ 报告中心 (query 2026-1127 1532). */
@@ -29,9 +40,9 @@ const ALL: Role[] = ["admin", "leader", "user"];
 
 // 存量分析 holds 对话工作台 and every task in it (query 2026-1127 1532: 对话工作台 is no longer an entry of
 // its own); a task opens 对话工作台 on that task with its walkthrough (query 2026-1020 1719).
+// 对话工作台点进去默认就是精准问答，不再单列（设计 §7.2.3，2026-12-04 合并）。
 export const TASK_PAGES: NavPage[] = [
   { to: "/chat", label: TERMS.chat.name },
-  { to: "/chat?task=task1", label: "精准问答" },
   { to: "/chat?task=task2", label: "对比分析" },
   { to: "/chat?task=task3", label: "技术研判" },
   { to: "/chat?task=task4", label: "专项报告" },
@@ -46,10 +57,11 @@ export const REVIEW_PAGES: NavPage[] = [
 
 export const NAV: NavEntry[] = [
   { key: "home", label: TERMS.home.name, to: "/home", hint: "开始工作、我的工作、最近报告", roles: ALL },
-  { key: "overview", label: TERMS.overview.name, roles: ["admin"],
-    pages: [{ to: "/overview/build", label: TERMS.build.name }, { to: "/overview/domains", label: TERMS.domains.name }] },
-  // A leader's 资料库建设 is on 首页, so their 概览 is the one page 领域分析 (query 2026-1016).
-  { key: "overview", label: TERMS.domains.name, to: "/overview/domains", roles: ["leader"] },
+  // 概览对所有用户开放（设计 §7.2，2026-12-04）：两个子项按能力显示——
+  // 领域分析人人有，资料库建设只给三员。领导原来单列的「领域分析」也并回这里。
+  { key: "overview", label: TERMS.overview.name, roles: ALL,
+    pages: [{ to: "/overview/build", label: TERMS.build.name, requires: "view_overview_build" },
+            { to: "/overview/domains", label: TERMS.domains.name, requires: "view_overview_domains" }] },
   { key: "library", label: TERMS.library.name, to: "/library", roles: ALL,
     card: { title: TERMS.libraryBrowse.name, text: "按领域浏览项目资料与原文", to: "/library", icon: "library", accent: "var(--area-library)" } },
   { key: "tasks", label: TERMS.tasks.name, pages: TASK_PAGES,
@@ -63,14 +75,20 @@ export const NAV: NavEntry[] = [
   { key: "results", label: TERMS.results.name, to: "/results", hint: "我的报告、周期总结与回收站", roles: ALL, divider: true },
   // 专家 (2026-11-13): one expert per account, learned in the background after each task. The
   // page exists to audit and correct it, which is why ordinary accounts do not see it.
-  { key: "experts", label: TERMS.expertsAudit.name, to: "/experts", hint: "后台在每次任务后自动积累的偏好与做法；仅管理员可见", roles: ["admin"], divider: true },
+  { key: "experts", label: TERMS.expertsAudit.name, to: "/experts", hint: "后台在每次任务后自动积累的偏好与做法；仅管理员可见", roles: ["admin"], requires: "audit_experts", divider: true },
 ];
 
 /** A bar item: an entry, or for a leader the one 工作台 menu that holds the work areas. */
 export type BarItem = { kind: "entry"; entry: NavEntry } | { kind: "workbench"; label: string; entries: NavEntry[] };
 
-export function barFor(role: Role): BarItem[] {
-  const visible = NAV.filter((entry) => entry.roles.includes(role));
+/** 一个入口是否该显示：有 `requires` 就看能力，否则回落到角色。 */
+function allowed(entry: NavEntry, role: Role, caps: readonly Capability[]): boolean {
+  if (entry.requires) return caps.includes(entry.requires);
+  return entry.roles.includes(role);
+}
+
+export function barFor(role: Role, caps: readonly Capability[] = []): BarItem[] {
+  const visible = NAV.filter((entry) => allowed(entry, role, caps));
   if (role !== "leader") return visible.map((entry) => ({ kind: "entry", entry }));
   const items: BarItem[] = [];
   const bench = visible.filter((entry) => entry.workbench);
@@ -82,14 +100,16 @@ export function barFor(role: Role): BarItem[] {
 }
 
 /** The folded 工作导航 menu: every entry a role has, menus as sections that open in place. */
-export function foldedFor(role: Role) {
-  return NAV.filter((entry) => entry.roles.includes(role))
-    .map((entry) => entry.pages ? { label: entry.label, children: entry.pages } : { to: entry.to!, label: entry.label });
+export function foldedFor(role: Role, caps: readonly Capability[] = []) {
+  return NAV.filter((entry) => allowed(entry, role, caps))
+    .map((entry) => entry.pages
+      ? { label: entry.label, children: entry.pages.filter((page) => !page.requires || caps.includes(page.requires)) }
+      : { to: entry.to!, label: entry.label });
 }
 
 /** The work cards on 首页, in bar order. */
-export function workCards(role: Role) {
-  return NAV.filter((entry) => entry.card && entry.roles.includes(role)).map((entry) => ({ key: entry.key, ...entry.card! }));
+export function workCards(role: Role, caps: readonly Capability[] = []) {
+  return NAV.filter((entry) => entry.card && allowed(entry, role, caps)).map((entry) => ({ key: entry.key, ...entry.card! }));
 }
 
 /** Whether a menu page is the one shown: the query must match too, so on /chat?task=task2 only 对比分析

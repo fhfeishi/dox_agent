@@ -33,7 +33,7 @@ export function WorkspaceHome() {
 
 /** 首页 for administrators and users: report counts, starting work, 我的工作 and recent reports. */
 function WorkHome() {
-  const { role } = useAuth();
+  const { role, capabilities } = useAuth();
   const { corpora, corporaError, corporaLoaded } = useApp();
   const { showInspector, openCorpus } = useLayout();
   const navigate = useNavigate();
@@ -95,7 +95,7 @@ function WorkHome() {
       <section aria-label="开始工作">
         <div className="mb-3"><h2 className="text-emphasis font-semibold text-[var(--heading)]">开始一项工作</h2></div>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {workCards(role).map((a) => <Link key={a.to} to={a.to} className="group flex min-h-[140px] min-w-0 flex-col rounded-xl border border-[var(--line-cool)] bg-white p-4 sm:p-5 transition-colors hover:border-[var(--line-cool-strong)] focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
+          {workCards(role, capabilities).map((a) => <Link key={a.to} to={a.to} className="group flex min-h-[140px] min-w-0 flex-col rounded-xl border border-[var(--line-cool)] bg-white p-4 sm:p-5 transition-colors hover:border-[var(--line-cool-strong)] focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
             <span className="flex items-center justify-between"><span className="grid size-9 place-items-center rounded-lg bg-[var(--surface-cool)]" style={{ color: a.accent }}><Icon name={a.icon} size={20} /></span>
               <span aria-hidden="true" className="text-[var(--muted-cool-soft)] group-hover:text-[var(--primary)]">↗</span></span>
             <h3 className="mt-3 text-emphasis font-semibold">{a.title}</h3><p className="mt-2 text-caption leading-6 text-[var(--steel)]">{a.text}</p>

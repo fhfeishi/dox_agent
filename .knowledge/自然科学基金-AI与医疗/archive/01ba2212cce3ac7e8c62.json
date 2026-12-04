@@ -1,604 +1,803 @@
 {
-  "doc_id": "01ba2212cce3ac7e8c62",
-  "version": "e67f628fb80b43bd807b",
-  "source_hash": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+ "doc_id": "01ba2212cce3ac7e8c62",
+ "version": "e67f628fb80b43bd807b",
+ "source_hash": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:24:59.086094+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-588652c082d1",
-          "name": "伤口感染早期电子鼻诊断",
-          "desc": "伤口感染是创伤最常见并发症，需快速诊断",
-          "evidence": [
-            {
-              "quote": "伤口感染又是创伤的最常见并发症",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 678,
-                "end_char": 692
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-588652c082d1",
+      "name": "伤口感染早期电子鼻诊断",
+      "desc": "伤口感染是创伤最常见并发症，需快速诊断",
+      "evidence": [
+       {
+        "quote": "伤口感染又是创伤的最常见并发症",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 678,
+         "end_char": 692
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-57700d1ce889",
-          "name": "早期病原菌代谢产物浓度极低致电子鼻效果不佳",
-          "desc": "伤口感染早期代谢产物浓度极低，诊断效果不理想",
-          "evidence": [
-            {
-              "quote": "但在伤口感染早期，病原菌代谢产物浓度极低，导致电子鼻的诊断效果并不理想",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 752,
-                "end_char": 786
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-57700d1ce889",
+      "name": "早期病原菌代谢产物浓度极低致电子鼻效果不佳",
+      "desc": "伤口感染早期代谢产物浓度极低，诊断效果不理想",
+      "evidence": [
+       {
+        "quote": "但在伤口感染早期，病原菌代谢产物浓度极低，导致电子鼻的诊断效果并不理想",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 752,
+         "end_char": 786
         },
-        {
-          "id": "item-e3e2c0506096",
-          "name": "伤口感染样本难获得、训练样本不足",
-          "desc": "样本量不足限制识别率提升",
-          "evidence": [
-            {
-              "quote": "另外伤口感染样本难获得，导致训练电子鼻的样本量不足",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 854,
-                "end_char": 878
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ]
-        }
+        "version": "e67f628fb80b43bd807b"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3f4efddf68a9",
-          "name": "温度调制传感",
-          "desc": "将温度调制传感用于伤口感染早期诊断，提高最低浓度检测限",
-          "evidence": [
-            {
-              "quote": "本项目将温度调制传感技术用于伤口感染的早期诊断，从而提高电子鼻的最低浓度检测限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3049,
-                "end_char": 3087
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-e3e2c0506096",
+      "name": "伤口感染样本难获得、训练样本不足",
+      "desc": "样本量不足限制识别率提升",
+      "evidence": [
+       {
+        "quote": "另外伤口感染样本难获得，导致训练电子鼻的样本量不足",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 854,
+         "end_char": 878
         },
-        {
-          "id": "item-ca7792f6c84b",
-          "name": "迁移学习与半监督学习",
-          "desc": "解决伤口样本小的问题",
-          "evidence": [
-            {
-              "quote": "另外借助迁移学习和半监督学习解决伤口样本小的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3089,
-                "end_char": 3112
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-08b6b354255a",
-          "name": "温度调制传感阵列",
-          "desc": "用于伤口感染检测的传感阵列",
-          "evidence": [
-            {
-              "quote": "构建出了用于伤口感染检测的温度调制传感阵列",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3126,
-                "end_char": 3146
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "role": "配套-感知"
-        },
-        {
-          "id": "item-efded0340b06",
-          "name": "智能嗅觉算法",
-          "desc": "一系列算法用于提升系统诊断正确率",
-          "evidence": [
-            {
-              "quote": "提出了一系列的智能嗅觉算法用于提升系统的诊断正确率",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3149,
-                "end_char": 3173
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "e67f628fb80b43bd807b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-06127fcb84a0",
-          "name": "硬件系统方案、嗅觉数据集与算法代码库",
-          "desc": "获得完整硬件系统设计方案、伤口感染嗅觉数据集和算法代码库",
-          "evidence": [
-            {
-              "quote": "获得了完整的硬件系统设计方案、伤口感染嗅觉数据集和算法代码库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3249,
-                "end_char": 3278
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3f4efddf68a9",
+      "name": "温度调制传感",
+      "desc": "将温度调制传感用于伤口感染早期诊断，提高最低浓度检测限",
+      "evidence": [
+       {
+        "quote": "本项目将温度调制传感技术用于伤口感染的早期诊断，从而提高电子鼻的最低浓度检测限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3049,
+         "end_char": 3087
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "发表SCI/EI论文13篇，申请发明专利5项，授权3项",
-          "evidence": [
-            {
-              "quote": "本项目执行过程中共发表SCI/EI期刊论文13篇，申请发明专利5项，其中授权3项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3197,
-                "end_char": 3236
-              },
-              "version": "e67f628fb80b43bd807b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ca7792f6c84b",
+      "name": "迁移学习与半监督学习",
+      "desc": "解决伤口样本小的问题",
+      "evidence": [
+       {
+        "quote": "另外借助迁移学习和半监督学习解决伤口样本小的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3089,
+         "end_char": 3112
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-08b6b354255a",
+      "name": "温度调制传感阵列",
+      "desc": "用于伤口感染检测的传感阵列",
+      "evidence": [
+       {
+        "quote": "构建出了用于伤口感染检测的温度调制传感阵列",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3126,
+         "end_char": 3146
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "role": "配套-感知"
+     },
+     {
+      "id": "item-efded0340b06",
+      "name": "智能嗅觉算法",
+      "desc": "一系列算法用于提升系统诊断正确率",
+      "evidence": [
+       {
+        "quote": "提出了一系列的智能嗅觉算法用于提升系统的诊断正确率",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3149,
+         "end_char": 3173
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-06127fcb84a0",
+      "name": "硬件系统方案、嗅觉数据集与算法代码库",
+      "desc": "获得完整硬件系统设计方案、伤口感染嗅觉数据集和算法代码库",
+      "evidence": [
+       {
+        "quote": "获得了完整的硬件系统设计方案、伤口感染嗅觉数据集和算法代码库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3249,
+         "end_char": 3278
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "发表SCI/EI论文13篇，申请发明专利5项，授权3项",
+      "evidence": [
+       {
+        "quote": "本项目执行过程中共发表SCI/EI期刊论文13篇，申请发明专利5项，其中授权3项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3197,
+         "end_char": 3236
+        },
+        "version": "e67f628fb80b43bd807b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-3f4efddf68a9"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-57700d1ce889"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "本项目将温度调制传感技术用于伤口感染的早期诊断，从而提高电子鼻的最低浓度检测限",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3049,
-            "end_char": 3087
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-3f4efddf68a9"
     },
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-ca7792f6c84b"
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-57700d1ce889"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "本项目将温度调制传感技术用于伤口感染的早期诊断，从而提高电子鼻的最低浓度检测限",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3049,
+       "end_char": 3087
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-e3e2c0506096"
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-ca7792f6c84b"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-e3e2c0506096"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "另外借助迁移学习和半监督学习解决伤口样本小的问题",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3089,
+       "end_char": 3112
       },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "另外借助迁移学习和半监督学习解决伤口样本小的问题",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3089,
-            "end_char": 3112
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    }
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "铂氮掺杂CNT、掺杂CNT传感器的制备方法及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "崔豪;胡雄雄;贾鹏飞;彭小燕",
-      "id": "out-c03614497c39",
-      "evidence": [
-        {
-          "quote": "[专利] 铂氮掺杂CNT、掺杂CNT传感器的制备方法及应用 — 崔豪;胡雄雄;贾鹏飞;彭小燕",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3298,
-            "end_char": 3343
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Sensing behavior of Cu-embedded C3N monolayer upon dissolved gases in transformer oil: a first-principles study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wen Cao;Chunmei Liu;Pengfei Jia;Hao Cui",
-      "id": "out-dbc478cb1f08",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Sensing behavior of Cu-embedded C3N monolayer upon dissolved gases in transformer oil: a first-principles study — Wen Cao;Chunmei Liu;Pengfei Jia;Hao Cui",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3348,
-            "end_char": 3507
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Feature Extraction of Citrus Juice During Storage for Electronic nose Based on Cellular Neural Network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huaisheng Cao;Pengfei Jia;Duo Xu;Yuanjing Jiang;Siqi Qiao",
-      "id": "out-3889ae1eca58",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Feature Extraction of Citrus Juice During Storage for Electronic nose Based on Cellular Neural Network — Huaisheng Cao;Pengfei Jia;Duo Xu;Yuanjing Jiang;Siqi Qiao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3512,
-            "end_char": 3680
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Novel Design and Implementation of Autonomous Robotic Car Based on ROS in Indoor Scenario",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chunmei Liu;Chengmin Zhou;Wen Cao;Fei Li;Pengfei Jia",
-      "id": "out-ad7dd13e0d3c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Novel Design and Implementation of Autonomous Robotic Car Based on ROS in Indoor Scenario — Chunmei Liu;Chengmin Zhou;Wen Cao;Fei Li;Pengfei Jia",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3685,
-            "end_char": 3837
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "铂钯掺杂CNT、掺杂CNT传感器的制备方法及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "崔豪;程政;贾鹏飞;桂银刚",
-      "id": "out-656d78e9510f",
-      "evidence": [
-        {
-          "quote": "[专利] 铂钯掺杂CNT、掺杂CNT传感器的制备方法及应用 — 崔豪;程政;贾鹏飞;桂银刚",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3842,
-            "end_char": 3886
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A DFT study of healing the N vacancy in h-BN monolayer by NO molecules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Liu Tun;Jia Pengfei",
-      "id": "out-a5e1a38c846d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A DFT study of healing the N vacancy in h-BN monolayer by NO molecules — Cui Hao;Liu Tun;Jia Pengfei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3891,
-            "end_char": 3997
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Novel Regression Prediction Method for Electronic Nose Based on Broad Learning System",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Yu;Jia Pengfei;Cui Hao;Peng Xiaoyan",
-      "id": "out-14e81cb43ee7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Novel Regression Prediction Method for Electronic Nose Based on Broad Learning System — Wang Yu;Jia Pengfei;Cui Hao;Peng Xiaoyan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4002,
-            "end_char": 4138
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adsorption and sensing of CO and C2H2 by S-defected SnS2 monolayer for DGA in transformer oil: A DFT study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan;Li Peng",
-      "id": "out-fdf011dd353a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Adsorption and sensing of CO and C2H2 by S-defected SnS2 monolayer for DGA in transformer oil: A DFT study — Cui Hao;Jia Pengfei;Peng Xiaoyan;Li Peng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4143,
-            "end_char": 4298
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adsorption and sensing of SO2 and SOF2 molecule by Pt-doped HfSe2 monolayer: A first-principles study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Zhu Hongliang;Jia Pengfei",
-      "id": "out-5c0e9e2fb0e9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Adsorption and sensing of SO2 and SOF2 molecule by Pt-doped HfSe2 monolayer: A first-principles study — Cui Hao;Zhu Hongliang;Jia Pengfei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4303,
-            "end_char": 4446
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adsorption of SO2 and NO2 molecule on intrinsic and Pd-doped HfSe2 monolayer: A first-principles study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan",
-      "id": "out-b0df340f0acc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Adsorption of SO2 and NO2 molecule on intrinsic and Pd-doped HfSe2 monolayer: A first-principles study — Cui Hao;Jia Pengfei;Peng Xiaoyan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4452,
-            "end_char": 4595
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于忆阻细胞神经网络的电子鼻气体分析方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "胡小方;史文强;贾鹏飞;周跃",
-      "id": "out-e7e079f19d2e",
-      "evidence": [
-        {
-          "quote": "[专利] 基于忆阻细胞神经网络的电子鼻气体分析方法 — 胡小方;史文强;贾鹏飞;周跃",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4601,
-            "end_char": 4642
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于全局和局部融合特征提取的电子鼻低浓度样本检测方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "贾鹏飞",
-      "id": "out-cfd59bbb0ee0",
-      "evidence": [
-        {
-          "quote": "[专利] 基于全局和局部融合特征提取的电子鼻低浓度样本检测方法 — 贾鹏飞",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4648,
-            "end_char": 4684
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adsorption and sensing behaviors of SF(6 )decomposed species on Ni-doped C3N monolayer: A first-principles study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Yan Chao;Jia Pengfei;Cao Wen",
-      "id": "out-d48e87a5e9d5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Adsorption and sensing behaviors of SF(6 )decomposed species on Ni-doped C3N monolayer: A first-principles study — Cui Hao;Yan Chao;Jia Pengfei;Cao Wen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4690,
-            "end_char": 4847
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Geometric, Electronic and Optical Properties of Pt-Doped C3N Monolayer Upon NOx Adsorption: A DFT Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan;Hu Xiaofang",
-      "id": "out-cd1bea0445a4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Geometric, Electronic and Optical Properties of Pt-Doped C3N Monolayer Upon NOx Adsorption: A DFT Study — Cui Hao;Jia Pengfei;Peng Xiaoyan;Hu Xiaofang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4853,
-            "end_char": 5009
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于宽度学习的电子鼻混合气体浓度预测技术",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "贾鹏飞;王宇;崔豪",
-      "id": "out-05826c8f0359",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于宽度学习的电子鼻混合气体浓度预测技术 — 贾鹏飞;王宇;崔豪",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5015,
-            "end_char": 5053
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Novel Technique Solving Shortages of Low-Concentration Samples of Electronic Nose Based on Global and Local Features Fusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Duo;Jia Pengfei;Cao Huaisheng;Cao Wen;Wu Guocheng",
-      "id": "out-a2ee3290b6d4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Novel Technique Solving Shortages of Low-Concentration Samples of Electronic Nose Based on Global and Local Features Fusion — Xu Duo;Jia Pengfei;Cao Huaisheng;Cao Wen;Wu Guocheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5059,
-            "end_char": 5245
-          },
-          "version": "e67f628fb80b43bd807b"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "铂氮掺杂CNT、掺杂CNT传感器的制备方法及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "崔豪;胡雄雄;贾鹏飞;彭小燕",
+    "id": "out-c03614497c39",
+    "evidence": [
+     {
+      "quote": "[专利] 铂氮掺杂CNT、掺杂CNT传感器的制备方法及应用 — 崔豪;胡雄雄;贾鹏飞;彭小燕",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3298,
+       "end_char": 3343
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Sensing behavior of Cu-embedded C3N monolayer upon dissolved gases in transformer oil: a first-principles study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wen Cao;Chunmei Liu;Pengfei Jia;Hao Cui",
+    "id": "out-dbc478cb1f08",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Sensing behavior of Cu-embedded C3N monolayer upon dissolved gases in transformer oil: a first-principles study — Wen Cao;Chunmei Liu;Pengfei Jia;Hao Cui",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3348,
+       "end_char": 3507
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Feature Extraction of Citrus Juice During Storage for Electronic nose Based on Cellular Neural Network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huaisheng Cao;Pengfei Jia;Duo Xu;Yuanjing Jiang;Siqi Qiao",
+    "id": "out-3889ae1eca58",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Feature Extraction of Citrus Juice During Storage for Electronic nose Based on Cellular Neural Network — Huaisheng Cao;Pengfei Jia;Duo Xu;Yuanjing Jiang;Siqi Qiao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3512,
+       "end_char": 3680
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Novel Design and Implementation of Autonomous Robotic Car Based on ROS in Indoor Scenario",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chunmei Liu;Chengmin Zhou;Wen Cao;Fei Li;Pengfei Jia",
+    "id": "out-ad7dd13e0d3c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Novel Design and Implementation of Autonomous Robotic Car Based on ROS in Indoor Scenario — Chunmei Liu;Chengmin Zhou;Wen Cao;Fei Li;Pengfei Jia",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3685,
+       "end_char": 3837
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "铂钯掺杂CNT、掺杂CNT传感器的制备方法及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "崔豪;程政;贾鹏飞;桂银刚",
+    "id": "out-656d78e9510f",
+    "evidence": [
+     {
+      "quote": "[专利] 铂钯掺杂CNT、掺杂CNT传感器的制备方法及应用 — 崔豪;程政;贾鹏飞;桂银刚",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3842,
+       "end_char": 3886
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A DFT study of healing the N vacancy in h-BN monolayer by NO molecules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Liu Tun;Jia Pengfei",
+    "id": "out-a5e1a38c846d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A DFT study of healing the N vacancy in h-BN monolayer by NO molecules — Cui Hao;Liu Tun;Jia Pengfei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3891,
+       "end_char": 3997
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Novel Regression Prediction Method for Electronic Nose Based on Broad Learning System",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Yu;Jia Pengfei;Cui Hao;Peng Xiaoyan",
+    "id": "out-14e81cb43ee7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Novel Regression Prediction Method for Electronic Nose Based on Broad Learning System — Wang Yu;Jia Pengfei;Cui Hao;Peng Xiaoyan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4002,
+       "end_char": 4138
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adsorption and sensing of CO and C2H2 by S-defected SnS2 monolayer for DGA in transformer oil: A DFT study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan;Li Peng",
+    "id": "out-fdf011dd353a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Adsorption and sensing of CO and C2H2 by S-defected SnS2 monolayer for DGA in transformer oil: A DFT study — Cui Hao;Jia Pengfei;Peng Xiaoyan;Li Peng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4143,
+       "end_char": 4298
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adsorption and sensing of SO2 and SOF2 molecule by Pt-doped HfSe2 monolayer: A first-principles study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Zhu Hongliang;Jia Pengfei",
+    "id": "out-5c0e9e2fb0e9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Adsorption and sensing of SO2 and SOF2 molecule by Pt-doped HfSe2 monolayer: A first-principles study — Cui Hao;Zhu Hongliang;Jia Pengfei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4303,
+       "end_char": 4446
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adsorption of SO2 and NO2 molecule on intrinsic and Pd-doped HfSe2 monolayer: A first-principles study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan",
+    "id": "out-b0df340f0acc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Adsorption of SO2 and NO2 molecule on intrinsic and Pd-doped HfSe2 monolayer: A first-principles study — Cui Hao;Jia Pengfei;Peng Xiaoyan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4452,
+       "end_char": 4595
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于忆阻细胞神经网络的电子鼻气体分析方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "胡小方;史文强;贾鹏飞;周跃",
+    "id": "out-e7e079f19d2e",
+    "evidence": [
+     {
+      "quote": "[专利] 基于忆阻细胞神经网络的电子鼻气体分析方法 — 胡小方;史文强;贾鹏飞;周跃",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4601,
+       "end_char": 4642
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于全局和局部融合特征提取的电子鼻低浓度样本检测方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "贾鹏飞",
+    "id": "out-cfd59bbb0ee0",
+    "evidence": [
+     {
+      "quote": "[专利] 基于全局和局部融合特征提取的电子鼻低浓度样本检测方法 — 贾鹏飞",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4648,
+       "end_char": 4684
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adsorption and sensing behaviors of SF(6 )decomposed species on Ni-doped C3N monolayer: A first-principles study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Yan Chao;Jia Pengfei;Cao Wen",
+    "id": "out-d48e87a5e9d5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Adsorption and sensing behaviors of SF(6 )decomposed species on Ni-doped C3N monolayer: A first-principles study — Cui Hao;Yan Chao;Jia Pengfei;Cao Wen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4690,
+       "end_char": 4847
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Geometric, Electronic and Optical Properties of Pt-Doped C3N Monolayer Upon NOx Adsorption: A DFT Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cui Hao;Jia Pengfei;Peng Xiaoyan;Hu Xiaofang",
+    "id": "out-cd1bea0445a4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Geometric, Electronic and Optical Properties of Pt-Doped C3N Monolayer Upon NOx Adsorption: A DFT Study — Cui Hao;Jia Pengfei;Peng Xiaoyan;Hu Xiaofang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4853,
+       "end_char": 5009
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于宽度学习的电子鼻混合气体浓度预测技术",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "贾鹏飞;王宇;崔豪",
+    "id": "out-05826c8f0359",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于宽度学习的电子鼻混合气体浓度预测技术 — 贾鹏飞;王宇;崔豪",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5015,
+       "end_char": 5053
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Novel Technique Solving Shortages of Low-Concentration Samples of Electronic Nose Based on Global and Local Features Fusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Duo;Jia Pengfei;Cao Huaisheng;Cao Wen;Wu Guocheng",
+    "id": "out-a2ee3290b6d4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Novel Technique Solving Shortages of Low-Concentration Samples of Electronic Nose Based on Global and Local Features Fusion — Xu Duo;Jia Pengfei;Cao Huaisheng;Cao Wen;Wu Guocheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5059,
+       "end_char": 5245
+      },
+      "version": "e67f628fb80b43bd807b"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 16,
-    "listed": 16,
-    "by_kind": {
-      "专利": {
-        "listed": 5,
-        "extracted": 5
-      },
-      "期刊论文": {
-        "listed": 11,
-        "extracted": 11
-      }
+   "declared": 16,
+   "listed": 16,
+   "by_kind": {
+    "专利": {
+     "listed": 5,
+     "extracted": 5
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 11,
+     "extracted": 11
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "e67f628fb80b43bd807b",
+ "source": {
+  "rel": "2020_2022_61906160_贾鹏飞_用于伤口感染早期诊断的电子鼻动态温度调制传感系统和智能算法研究.md",
+  "title": "2020_2022_61906160_贾鹏飞_用于伤口感染早期诊断的电子鼻动态温度调制传感系统和智能算法研究",
+  "kind": "text",
+  "sha256": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.527760+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2022_61906160_贾鹏飞_用于伤口感染早期诊断的电子鼻动态温度调制传感系统和智能算法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+  "text_sha256": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "用于伤口感染早期诊断的电子鼻动态温度调制传感系统和智能算法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 用于伤口感染早期诊断的电子鼻动态温度调制传感系统和智能算法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "61906160",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 61906160",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "西南大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 西南大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "贾鹏飞",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 贾鹏飞",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2020-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2020-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:61906160"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "20.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 20.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:00:15.670277+00:00",
+   "ended_at": "2026-12-04T02:00:38.726589+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a4076bb997324488434f2ccebe530f2ed53dd0b055c5e947f8b5164478755ffd",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:00:38.732533+00:00"
 }

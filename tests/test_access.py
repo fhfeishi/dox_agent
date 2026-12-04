@@ -1045,3 +1045,89 @@ def test_moving_a_label_to_another_section_leaves_a_history(tmp_path):
         client.post("/api/access/labels", json={
             "doc_id": "doc-move", "department_id": "robot", "section_id": "learn", "classified": True})
         assert len(client.get("/api/access/labels/doc-move/history").json()["history"]) == 1
+
+
+def test_readable_sections_counts_what_each_section_can_read(tmp_path):
+    """范围选择器按科室勾选，需要每个科室的「可读 / 共」（设计 §7.4）。
+
+    510 份里逐份勾不可用，所以界面要按科室给两个数字：能读几份、总共几份。
+    """
+
+    access = store(tmp_path)
+    access.set_label("d1", department_id="robot", section_id="perceive", classified=False, actor="seed")
+    access.set_label("d2", department_id="robot", section_id="perceive", classified=False, actor="seed")
+    access.set_label("d3", department_id="robot", section_id="learn", classified=False, actor="seed")
+
+    member = Profile("u", "business", "member", None, "robot", "perceive")
+    counts = {}
+    for doc_id in ("d1", "d2", "d3"):
+        label = access.label(doc_id)
+        key = label["section_id"]
+        row = counts.setdefault(key, {"total": 0, "readable": 0})
+        row["total"] += 1
+        if access.readable(member, doc_id):
+            row["readable"] += 1
+
+    assert counts["perceive"] == {"total": 2, "readable": 2}
+    # 跨科室的读不到，但份数要如实给出——界面据此显示「可读 0 / 1  需申请」。
+    assert counts["learn"] == {"total": 1, "readable": 0}
+
+
+def test_report_mark_upgrades_to_credential_when_a_grant_is_cited(tmp_path):
+    """含申请查阅资料的报告整份升级为时间水印（设计 §7.7）。
+
+    规则是「按是否含升级」，不按内容比例：只要报告引用了靠授权才读得到的资料，
+    整份就带授权起止，并在首页注明来源科室。
+    """
+    from src.access.report import report_mark
+
+    access = store(tmp_path)
+    access.set_label("d-own", department_id="robot", section_id="perceive", classified=False, actor="seed")
+    access.set_label("d-other", department_id="robot", section_id="learn", classified=False, actor="seed")
+    access.set_profile("u", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    request_row = access.create_request(requester="u", doc_ids=["d-other"], days=30, reason="需要对照方法")
+    access.decide(request_row["id"], actor="admin-aut", approve=True)
+
+    # 用 SimpleNamespace 而不是嵌套类：类体里 access = access 会被当成类作用域变量。
+    from types import SimpleNamespace
+    app = SimpleNamespace(state=SimpleNamespace(access=access))
+    # profile_of 从 request.state.user 取当前账户，形状对齐真实的鉴权中间件。
+    request = SimpleNamespace(state=SimpleNamespace(user=("u", "user")))
+    # 只引用自己科室的资料：普通身份水印，没有起止。
+    mark, classified, until = report_mark(app, request, [{"doc_id": "d-own"}])
+    assert until is None and "·" not in mark
+    assert classified is False
+
+    # 引用了一份靠授权拿到的资料：整份升级，带起止。
+    mark, _classified, until = report_mark(app, request, [{"doc_id": "d-own"}, {"doc_id": "d-other"}])
+    assert until is not None
+    assert "·" in mark and "-" in mark.split("·")[-1]
+
+
+def test_report_footer_names_the_model_actually_used(tmp_path):
+    """报告页脚写本次实际用的模型（设计 §7.8）。
+
+    同一份报告，两个用户配不同模型结果会不同——可接受，前提是报告自己说清用了什么。
+    """
+    from src import task_models
+    from src.agent.config import Settings
+    from src.export.footer import model_footer
+
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
+    # 全局默认是 qwen3.8-27b；没有用户配置时页脚写它。
+    footer = model_footer(settings)
+    assert "Qwen3.8 27B" in footer and "生成于" in footer
+
+    # 用户自己换成 deepseek-flash 并关掉思考，页脚要跟着变。
+    task_models.write(settings.state_dir,
+                      {"analysis": {"provider": "deepseek", "model": "deepseek-flash", "thinking": False}},
+                      username="u")
+    from src.auth import CURRENT_USER
+    token = CURRENT_USER.set("u")
+    try:
+        footer = model_footer(settings)
+    finally:
+        CURRENT_USER.reset(token)
+    assert "DeepSeek Flash" in footer and "思考关闭" in footer

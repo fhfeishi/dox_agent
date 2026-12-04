@@ -320,6 +320,40 @@ def install(app, ctx):
             raise HTTPException(422, str(exc)) from exc
         return label
 
+    @router.get("/api/corpora/{corpus_id}/readable-sections")
+    async def readable_sections(corpus_id: str, request: Request):
+        """某库各科室的「可读 / 共」份数（设计 §7.4）。
+
+        范围选择器按科室勾选，不逐份勾——510 份里逐份勾不可用。这里一次给出每个科室的
+        两个数字，界面据此显示「可读 90 / 90」或「可读 0 / 199  需申请」。
+        """
+        profile = _profile(request)
+        info = await asyncio.to_thread(ctx.find_corpus, corpus_id)
+        if info is None or info.missing:
+            raise HTTPException(404, "资料库不存在或目录缺失")
+        kn = await ctx.knowledge_for_request(corpus_id)
+        doc_ids = [doc["doc_id"] for doc in await asyncio.to_thread(kn.current)]
+        rows: dict[tuple[str, str], dict] = {}
+        for doc_id in doc_ids:
+            label = store.label(doc_id)
+            if label is None:
+                continue  # 未登记的按「未登记即开放」处理，不进科室统计
+            key = (label["department_id"], label["section_id"])
+            row = rows.setdefault(key, {"department_id": key[0], "section_id": key[1],
+                                        "total": 0, "readable": 0})
+            row["total"] += 1
+            if store.readable(profile, doc_id):
+                row["readable"] += 1
+        # 同一部门内按科室名排序，界面直接照着渲染。
+        order = {sid: index for index, (sid, _, _) in
+                 enumerate(SECTIONS.get(profile.department_id or "", []))}
+        items = sorted(rows.values(), key=lambda r: (r["department_id"], order.get(r["section_id"], 99)))
+        for item in items:
+            item["name"] = next((name for sid, name, _ in
+                                 SECTIONS.get(item["department_id"], []) if sid == item["section_id"]),
+                                item["section_id"])
+        return {"corpus_id": corpus_id, "total": len(doc_ids), "sections": items}
+
     @router.get("/api/access/labels/{doc_id}/history")
     async def label_history(doc_id: str, request: Request):
         """一份资料的科室变更链（设计 §9.1）。任何已登录账户可读，与标签本身同级。"""
@@ -484,6 +518,45 @@ def install(app, ctx):
         store.audit(profile.username, "task_models", "settings", "models", "update",
                     {key: value.model_dump() for key, value in body.tasks.items()})
         return model_payload()
+
+    @router.get("/api/access/my-models")
+    def my_models(request: Request):
+        """我的模型（设计 §7.8）：三类任务各用哪个、开不开思考。
+
+        与「模型接入」分开：那边是管理员定的可用清单与能力，这边是每个用户自己的搭配。
+        没配过的任务回落到全局那份，所以用户不必三类都配一遍。
+        """
+        from .. import task_models
+        from ..agent import providers as catalogue
+        profile = _profile(request)
+        root = app.state.settings.state_dir
+        mine = task_models.read(root, profile.username)   # 含回落，界面直接用
+        global_ = task_models.read(root)                  # 用来标「这项是我改过的」
+        models = [{"provider": item.id, "provider_label": item.label,
+                   "model": model.name, "label": model.label, "context": model.context,
+                   "max_output": model.max_output,
+                   "thinking_supported": task_models.supports_thinking(item.id)}
+                  for item in catalogue.PROVIDERS for model in item.models]
+        return {"models": models,
+                "tasks": [{**mine[key], "overridden": mine[key] != global_[key]}
+                          for key in task_models.TASKS],
+                "default": {"provider": task_models.DEFAULT_MODEL[0],
+                            "model": task_models.DEFAULT_MODEL[1]}}
+
+    @router.post("/api/access/my-models")
+    def set_my_models(body: TaskModelsBody, request: Request):
+        """保存我自己的模型搭配。任何已登录账户都可以改自己的，不影响别人。"""
+        from .. import task_models
+        profile = _profile(request)
+        try:
+            task_models.write(app.state.settings.state_dir,
+                              {key: value.model_dump() for key, value in body.tasks.items()},
+                              username=profile.username)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        store.audit(profile.username, "my_models", "account", profile.username, "update",
+                    {key: value.model_dump() for key, value in body.tasks.items()})
+        return my_models(request)
 
     @router.get("/api/access/watermark")
     def watermark_config(request: Request):

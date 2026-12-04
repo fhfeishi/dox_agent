@@ -1,282 +1,481 @@
 {
-  "doc_id": "2354e1dbe22ad8a337a6",
-  "version": "f830e4fc4a4dfa23916b",
-  "source_hash": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+ "doc_id": "2354e1dbe22ad8a337a6",
+ "version": "f830e4fc4a4dfa23916b",
+ "source_hash": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:32:41.372765+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-354738128bbc",
-          "name": "NSCLC免疫治疗获益人群筛选",
-          "desc": "PET/CT代谢参数",
-          "evidence": [
-            {
-              "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2789,
-                "end_char": 2821
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-77217dab5b6d",
-          "name": "ICI个体差异大且生物筛选指标局限",
-          "desc": "PD-L1、TMB局限",
-          "evidence": [
-            {
-              "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2789,
-                "end_char": 2852
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1396321ff39b",
-          "name": "PET/CT代谢参数ΔSULmax预测MPR",
-          "desc": "降低30%为界值",
-          "evidence": [
-            {
-              "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3090,
-                "end_char": 3143
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-354738128bbc",
+      "name": "NSCLC免疫治疗获益人群筛选",
+      "desc": "PET/CT代谢参数",
+      "evidence": [
+       {
+        "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2789,
+         "end_char": 2821
         },
-        {
-          "id": "item-a41a84993160",
-          "name": "PET/CT放射组-肿瘤微环境-基因组图谱",
-          "desc": "聚类分析",
-          "evidence": [
-            {
-              "quote": "初步构建了非小细胞肺癌18F-FDG PET/CT放射组-肿瘤微环境-基因组图谱",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3514,
-                "end_char": 3553
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "f830e4fc4a4dfa23916b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5c594a929e02",
-          "name": "ΔSULmax预测MPR性能",
-          "desc": "敏感性97.7%、特异性93.5%、准确性94.4%",
-          "evidence": [
-            {
-              "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3090,
-                "end_char": 3143
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-77217dab5b6d",
+      "name": "ICI个体差异大且生物筛选指标局限",
+      "desc": "PD-L1、TMB局限",
+      "evidence": [
+       {
+        "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2789,
+         "end_char": 2852
         },
-        {
-          "id": "item-24f12b470535",
-          "name": "新辅助免疫治疗NSCLC队列",
-          "desc": "96例",
-          "evidence": [
-            {
-              "quote": "我们共纳入并分析术前行免疫检查点抑制剂新辅助治疗的非小细胞肺癌患者96例",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2975,
-                "end_char": 3010
-              },
-              "version": "f830e4fc4a4dfa23916b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "f830e4fc4a4dfa23916b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1396321ff39b",
+      "name": "PET/CT代谢参数ΔSULmax预测MPR",
+      "desc": "降低30%为界值",
+      "evidence": [
+       {
+        "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3090,
+         "end_char": 3143
+        },
+        "version": "f830e4fc4a4dfa23916b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a41a84993160",
+      "name": "PET/CT放射组-肿瘤微环境-基因组图谱",
+      "desc": "聚类分析",
+      "evidence": [
+       {
+        "quote": "初步构建了非小细胞肺癌18F-FDG PET/CT放射组-肿瘤微环境-基因组图谱",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3514,
+         "end_char": 3553
+        },
+        "version": "f830e4fc4a4dfa23916b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5c594a929e02",
+      "name": "ΔSULmax预测MPR性能",
+      "desc": "敏感性97.7%、特异性93.5%、准确性94.4%",
+      "evidence": [
+       {
+        "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3090,
+         "end_char": 3143
+        },
+        "version": "f830e4fc4a4dfa23916b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-24f12b470535",
+      "name": "新辅助免疫治疗NSCLC队列",
+      "desc": "96例",
+      "evidence": [
+       {
+        "quote": "我们共纳入并分析术前行免疫检查点抑制剂新辅助治疗的非小细胞肺癌患者96例",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2975,
+         "end_char": 3010
+        },
+        "version": "f830e4fc4a4dfa23916b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-5c594a929e02"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-5c594a929e02"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-1396321ff39b"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3090,
+       "end_char": 3143
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-1396321ff39b"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "以ΔSULmax降低30%为界值，预测术后MPR的敏感性为97.7%、特异性为93.5%、准确性为94.4%",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3090,
-            "end_char": 3143
-          },
-          "version": "f830e4fc4a4dfa23916b"
-        }
-      ]
-    }
+      "version": "f830e4fc4a4dfa23916b"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predictive value of 18F‐FDG PET/CT and serum tumor markers for tumor mutational burden in patients with non‐small cell lung cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qian Zhang;Xiuli Tao;Pei Yuan;Zewei Zhang;Jianming Ying;Lei Guo;Ning Li;Shuhang Wang;Jing Li;Ying Liu;Wei Guo;Shijun Zhao;Ning Wu",
-      "id": "out-878ff8294393",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predictive value of 18F‐FDG PET/CT and serum tumor markers for tumor mutational burden in patients with non‐small cell lung cancer — Qian Zhang;Xiuli Tao;Pei Yuan;Zewei Zhang;Jianming Ying;Lei Guo;Ning Li;Shuhang Wang;Jing Li;Ying Liu;Wei Guo;Shijun Zhao;Ning Wu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3630,
-            "end_char": 3898
-          },
-          "version": "f830e4fc4a4dfa23916b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "免疫检查点抑制剂相关肺炎患者临床与胸部CT特点",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张倩;赵世俊;王书航;陶秀丽;吴宁",
-      "id": "out-8495b9c30208",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 免疫检查点抑制剂相关肺炎患者临床与胸部CT特点 — 张倩;赵世俊;王书航;陶秀丽;吴宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3903,
-            "end_char": 3952
-          },
-          "version": "f830e4fc4a4dfa23916b"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predictive value of 18F‐FDG PET/CT and serum tumor markers for tumor mutational burden in patients with non‐small cell lung cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qian Zhang;Xiuli Tao;Pei Yuan;Zewei Zhang;Jianming Ying;Lei Guo;Ning Li;Shuhang Wang;Jing Li;Ying Liu;Wei Guo;Shijun Zhao;Ning Wu",
+    "id": "out-878ff8294393",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predictive value of 18F‐FDG PET/CT and serum tumor markers for tumor mutational burden in patients with non‐small cell lung cancer — Qian Zhang;Xiuli Tao;Pei Yuan;Zewei Zhang;Jianming Ying;Lei Guo;Ning Li;Shuhang Wang;Jing Li;Ying Liu;Wei Guo;Shijun Zhao;Ning Wu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3630,
+       "end_char": 3898
+      },
+      "version": "f830e4fc4a4dfa23916b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "免疫检查点抑制剂相关肺炎患者临床与胸部CT特点",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张倩;赵世俊;王书航;陶秀丽;吴宁",
+    "id": "out-8495b9c30208",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 免疫检查点抑制剂相关肺炎患者临床与胸部CT特点 — 张倩;赵世俊;王书航;陶秀丽;吴宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3903,
+       "end_char": 3952
+      },
+      "version": "f830e4fc4a4dfa23916b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "免疫检查点抑制剂（ICIs）在NSCLC治疗中取得突破性进展，但ICIs治疗个体差异大、总体响应率偏低是目前应用的核心问题，目前通过活检获得的PD-L1等生物筛选指标存在局限性。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-7bee9f9e18bf",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "免疫检查点抑制剂（ICIs）在NSCLC治疗中取得突破性进展，但ICIs治疗个体差异大、总体响应率偏低是目前应用的核心问题，目前通过活检获得的PD-L1等生物筛选指标存在局限性。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 694,
-            "end_char": 782
-          },
-          "version": "f830e4fc4a4dfa23916b"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-0e8d75e649c2",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2789,
-            "end_char": 2853
-          },
-          "version": "f830e4fc4a4dfa23916b"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "免疫检查点抑制剂（ICIs）在NSCLC治疗中取得突破性进展，但ICIs治疗个体差异大、总体响应率偏低是目前应用的核心问题，目前通过活检获得的PD-L1等生物筛选指标存在局限性。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-7bee9f9e18bf",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "免疫检查点抑制剂（ICIs）在NSCLC治疗中取得突破性进展，但ICIs治疗个体差异大、总体响应率偏低是目前应用的核心问题，目前通过活检获得的PD-L1等生物筛选指标存在局限性。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 694,
+       "end_char": 782
+      },
+      "version": "f830e4fc4a4dfa23916b"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-0e8d75e649c2",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "免疫检查点抑制剂治疗个体差异大、总体响应率偏低是临床应用的核心问题，目前通过活检获得的PD-L1、TMB等生物筛选指标存在局限性。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2789,
+       "end_char": 2853
+      },
+      "version": "f830e4fc4a4dfa23916b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "f830e4fc4a4dfa23916b",
+ "source": {
+  "rel": "2021_2023_82001870_陶秀丽_基于FDG PET-CT影像组学图神经网络模型预测NSCLC免疫治疗获益的研究.md",
+  "title": "2021_2023_82001870_陶秀丽_基于FDG PET-CT影像组学图神经网络模型预测NSCLC免疫治疗获益的研究",
+  "kind": "text",
+  "sha256": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.421129+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001870_陶秀丽_基于FDG PET-CT影像组学图神经网络模型预测NSCLC免疫治疗获益的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+  "text_sha256": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于FDG PET/CT影像组学图神经网络模型预测NSCLC免疫治疗获益的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于FDG PET/CT影像组学图神经网络模型预测NSCLC免疫治疗获益的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001870",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82001870",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院肿瘤医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国医学科学院肿瘤医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "陶秀丽",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 陶秀丽",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001870"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:22:59.415294+00:00",
+   "ended_at": "2026-12-04T02:23:29.067537+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "b23caffead4d2167d4f35dde2d7d0d7efb0175067ac32dc0ef928bc7fadff465",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:23:29.074902+00:00"
 }

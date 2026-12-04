@@ -1,280 +1,479 @@
 {
-  "doc_id": "01974ed1f5edcbdd3b8b",
-  "version": "6b512e0fff1f562ac6a9",
-  "source_hash": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+ "doc_id": "01974ed1f5edcbdd3b8b",
+ "version": "6b512e0fff1f562ac6a9",
+ "source_hash": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:24:59.066414+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-987f6e72b947",
-          "name": "垂体腺瘤电子病历与分子数据诊疗",
-          "desc": "垂体腺瘤是常见中枢神经系统肿瘤，早期症状易与常见病混淆",
-          "evidence": [
-            {
-              "quote": "垂体腺瘤是常见的中枢神经系统肿瘤之一",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2019,
-                "end_char": 2036
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-987f6e72b947",
+      "name": "垂体腺瘤电子病历与分子数据诊疗",
+      "desc": "垂体腺瘤是常见中枢神经系统肿瘤，早期症状易与常见病混淆",
+      "evidence": [
+       {
+        "quote": "垂体腺瘤是常见的中枢神经系统肿瘤之一",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2019,
+         "end_char": 2036
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bafaa27c9bd2",
-          "name": "早期误诊漏诊率高",
-          "desc": "早期症状与糖尿病、高血压等混淆，误诊和漏诊率较高",
-          "evidence": [
-            {
-              "quote": "导致误诊和漏诊率较高",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2092,
-                "end_char": 2101
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bafaa27c9bd2",
+      "name": "早期误诊漏诊率高",
+      "desc": "早期症状与糖尿病、高血压等混淆，误诊和漏诊率较高",
+      "evidence": [
+       {
+        "quote": "导致误诊和漏诊率较高",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2092,
+         "end_char": 2101
         },
-        {
-          "id": "item-7f49949d400f",
-          "name": "病历文本诊断线索未被有效利用",
-          "desc": "电子病历中的诊断线索和因果信息长期未被有效利用",
-          "evidence": [
-            {
-              "quote": "但长期以来未被有效利用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2184,
-                "end_char": 2194
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ]
-        }
+        "version": "6b512e0fff1f562ac6a9"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d9abd5b85225",
-          "name": "scCM单细胞整合模型",
-          "desc": "跨数据集、跨物种的中枢神经系统单细胞数据整合",
-          "evidence": [
-            {
-              "quote": "提出scCM并完成大规模评估，支持跨数据集与跨物种的单细胞整合",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2277,
-                "end_char": 2307
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-7f49949d400f",
+      "name": "病历文本诊断线索未被有效利用",
+      "desc": "电子病历中的诊断线索和因果信息长期未被有效利用",
+      "evidence": [
+       {
+        "quote": "但长期以来未被有效利用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2184,
+         "end_char": 2194
         },
-        {
-          "id": "item-dbd397f1c9e3",
-          "name": "临床与MRI影像组学融合XGBoost模型",
-          "desc": "预测库欣病术后延迟缓解",
-          "evidence": [
-            {
-              "quote": "融合临床与影像组学特征的XGBoost模型能有效预测垂体腺瘤库欣病的术后延迟缓解",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2722,
-                "end_char": 2761
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-2a5da5bd5019",
-          "name": "CD87靶向BiTE/CAR-T免疫治疗",
-          "desc": "CD87靶向免疫治疗在侵袭性无功能垂体腺瘤中的验证",
-          "evidence": [
-            {
-              "quote": "提出CD87靶向免疫治疗策略：BiTE与CAR-T在侵袭性无功能垂体腺瘤（iNFPA）中的验证",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2348,
-                "end_char": 2394
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-32b97709f46f",
-          "name": "因果关系抽取与证据溯源",
-          "desc": "在病历文本中识别支持诊断结论的关键证据",
-          "evidence": [
-            {
-              "quote": "开展因果关系抽取与证据溯源研究，在病历文本中识别支持诊断结论的关键证据",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2398,
-                "end_char": 2432
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "6b512e0fff1f562ac6a9"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-105467258224",
-          "name": "CD87靶点发现",
-          "desc": "首次系统揭示CD87是侵袭性无功能垂体腺瘤的高表达靶点",
-          "evidence": [
-            {
-              "quote": "首次系统揭示CD87是侵袭性无功能垂体腺瘤的高表达靶点",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2657,
-                "end_char": 2683
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d9abd5b85225",
+      "name": "scCM单细胞整合模型",
+      "desc": "跨数据集、跨物种的中枢神经系统单细胞数据整合",
+      "evidence": [
+       {
+        "quote": "提出scCM并完成大规模评估，支持跨数据集与跨物种的单细胞整合",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2277,
+         "end_char": 2307
         },
-        {
-          "id": "item-733968469c7e",
-          "name": "库欣病术后缓解预测模型",
-          "desc": "融合临床与影像组学特征的XGBoost模型有效预测延迟缓解",
-          "evidence": [
-            {
-              "quote": "融合临床与影像组学特征的XGBoost模型能有效预测垂体腺瘤库欣病的术后延迟缓解",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2722,
-                "end_char": 2761
-              },
-              "version": "6b512e0fff1f562ac6a9"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-dbd397f1c9e3",
+      "name": "临床与MRI影像组学融合XGBoost模型",
+      "desc": "预测库欣病术后延迟缓解",
+      "evidence": [
+       {
+        "quote": "融合临床与影像组学特征的XGBoost模型能有效预测垂体腺瘤库欣病的术后延迟缓解",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2722,
+         "end_char": 2761
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-2a5da5bd5019",
+      "name": "CD87靶向BiTE/CAR-T免疫治疗",
+      "desc": "CD87靶向免疫治疗在侵袭性无功能垂体腺瘤中的验证",
+      "evidence": [
+       {
+        "quote": "提出CD87靶向免疫治疗策略：BiTE与CAR-T在侵袭性无功能垂体腺瘤（iNFPA）中的验证",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2348,
+         "end_char": 2394
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-32b97709f46f",
+      "name": "因果关系抽取与证据溯源",
+      "desc": "在病历文本中识别支持诊断结论的关键证据",
+      "evidence": [
+       {
+        "quote": "开展因果关系抽取与证据溯源研究，在病历文本中识别支持诊断结论的关键证据",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2398,
+         "end_char": 2432
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-105467258224",
+      "name": "CD87靶点发现",
+      "desc": "首次系统揭示CD87是侵袭性无功能垂体腺瘤的高表达靶点",
+      "evidence": [
+       {
+        "quote": "首次系统揭示CD87是侵袭性无功能垂体腺瘤的高表达靶点",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2657,
+         "end_char": 2683
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-733968469c7e",
+      "name": "库欣病术后缓解预测模型",
+      "desc": "融合临床与影像组学特征的XGBoost模型有效预测延迟缓解",
+      "evidence": [
+       {
+        "quote": "融合临床与影像组学特征的XGBoost模型能有效预测垂体腺瘤库欣病的术后延迟缓解",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2722,
+         "end_char": 2761
+        },
+        "version": "6b512e0fff1f562ac6a9"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting delayed remission in Cushing's disease using radiomics models: a multi-center study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Wentai;Zhang Dewei;Liu Shaocheng;Wang He;Liu Xiaohai;Dai Congxin;Fang Yi;Fan Yanghua;Wei Zhenqing;Feng Ming;Wang Renzhi",
-      "id": "out-61e7385b8f9f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting delayed remission in Cushing's disease using radiomics models: a multi-center study — Zhang Wentai;Zhang Dewei;Liu Shaocheng;Wang He;Liu Xiaohai;Dai Congxin;Fang Yi;Fan Yanghua;Wei Zhenqing;Feng Ming;Wang Renzhi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2909,
-            "end_char": 3137
-          },
-          "version": "6b512e0fff1f562ac6a9"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Is ChatGPT Proficient in extracting critical medical information from patient records?",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chengxing Qian;Renzhi Wang;Yi Fang",
-      "id": "out-3f5fafbe873c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Is ChatGPT Proficient in extracting critical medical information from patient records? — Chengxing Qian;Renzhi Wang;Yi Fang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3142,
-            "end_char": 3271
-          },
-          "version": "6b512e0fff1f562ac6a9"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CD87-targeted BiTE and CAR-T cells potently inhibit invasive nonfunctional pituitary adenomas",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ren Yuan;Bao Xinjie;Feng Ming;Xing Bing;Lian Wei;Yao Yong;Wang Renzhi",
-      "id": "out-04b67d6076c1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CD87-targeted BiTE and CAR-T cells potently inhibit invasive nonfunctional pituitary adenomas — Ren Yuan;Bao Xinjie;Feng Ming;Xing Bing;Lian Wei;Yao Yong;Wang Renzhi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3276,
-            "end_char": 3447
-          },
-          "version": "6b512e0fff1f562ac6a9"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting delayed remission in Cushing's disease using radiomics models: a multi-center study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Wentai;Zhang Dewei;Liu Shaocheng;Wang He;Liu Xiaohai;Dai Congxin;Fang Yi;Fan Yanghua;Wei Zhenqing;Feng Ming;Wang Renzhi",
+    "id": "out-61e7385b8f9f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting delayed remission in Cushing's disease using radiomics models: a multi-center study — Zhang Wentai;Zhang Dewei;Liu Shaocheng;Wang He;Liu Xiaohai;Dai Congxin;Fang Yi;Fan Yanghua;Wei Zhenqing;Feng Ming;Wang Renzhi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2909,
+       "end_char": 3137
+      },
+      "version": "6b512e0fff1f562ac6a9"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Is ChatGPT Proficient in extracting critical medical information from patient records?",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chengxing Qian;Renzhi Wang;Yi Fang",
+    "id": "out-3f5fafbe873c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Is ChatGPT Proficient in extracting critical medical information from patient records? — Chengxing Qian;Renzhi Wang;Yi Fang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3142,
+       "end_char": 3271
+      },
+      "version": "6b512e0fff1f562ac6a9"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CD87-targeted BiTE and CAR-T cells potently inhibit invasive nonfunctional pituitary adenomas",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ren Yuan;Bao Xinjie;Feng Ming;Xing Bing;Lian Wei;Yao Yong;Wang Renzhi",
+    "id": "out-04b67d6076c1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CD87-targeted BiTE and CAR-T cells potently inhibit invasive nonfunctional pituitary adenomas — Ren Yuan;Bao Xinjie;Feng Ming;Xing Bing;Lian Wei;Yao Yong;Wang Renzhi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3276,
+       "end_char": 3447
+      },
+      "version": "6b512e0fff1f562ac6a9"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "6b512e0fff1f562ac6a9",
+ "source": {
+  "rel": "2022_2025_82171475_王任直_基于电子病历的垂体腺瘤辅助诊断和因果关系抽取模型构建研究.md",
+  "title": "2022_2025_82171475_王任直_基于电子病历的垂体腺瘤辅助诊断和因果关系抽取模型构建研究",
+  "kind": "text",
+  "sha256": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.857078+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171475_王任直_基于电子病历的垂体腺瘤辅助诊断和因果关系抽取模型构建研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+  "text_sha256": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于电子病历的垂体腺瘤辅助诊断和因果关系抽取模型构建研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于电子病历的垂体腺瘤辅助诊断和因果关系抽取模型构建研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82171475",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82171475",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院北京协和医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 中国医学科学院北京协和医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王任直",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 王任直",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171475"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:00:00.454581+00:00",
+   "ended_at": "2026-12-04T02:00:15.653393+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "1a673ccfce491096081a4f16d5a47ab84be000436c9d5ac3019de72611182ef0",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:00:15.660254+00:00"
 }

@@ -1,574 +1,773 @@
 {
-  "doc_id": "2285a22010d30d1d0604",
-  "version": "3babd27f7c1dbba87222",
-  "source_hash": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+ "doc_id": "2285a22010d30d1d0604",
+ "version": "3babd27f7c1dbba87222",
+ "source_hash": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 2
+   "segment_chars": 6000,
+   "model_calls": 2
   },
   "generated_at": "2026-10-09T10:32:41.316121+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 2,
-      "total": 2,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 2,
+    "total": 2,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-317cc159f3f1",
-          "name": "青少年近视防控",
-          "desc": "公共卫生问题",
-          "evidence": [
-            {
-              "quote": "本项目针对我国青少年近视高发的公共卫生问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2470,
-                "end_char": 2490
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4cb0bd75354c",
-          "name": "难以提前预测近视控制效果",
-          "desc": "不同控制方式",
-          "evidence": [
-            {
-              "quote": "对于采用不同近视控制方式的青少年儿童患者，在临床中很难提前预测其近视控制效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 782,
-                "end_char": 819
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8d9a3e7c9f7e",
-          "name": "眼轴及生理性眼轴增长预测模型",
-          "desc": "高斯回归最佳",
-          "evidence": [
-            {
-              "quote": "采用多种机器学习算法构建眼轴及生理性眼轴增长预测模型，其中高斯回归模型表现最佳（R²=0.85）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2569,
-                "end_char": 2616
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-317cc159f3f1",
+      "name": "青少年近视防控",
+      "desc": "公共卫生问题",
+      "evidence": [
+       {
+        "quote": "本项目针对我国青少年近视高发的公共卫生问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2470,
+         "end_char": 2490
         },
-        {
-          "id": "item-6beed9f9ef75",
-          "name": "注意力混合模型HAM",
-          "desc": "近视进展风险分级预警",
-          "evidence": [
-            {
-              "quote": "构建了基于注意力机制的混合模型（HAM），实现近视进展风险分级预警",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2754,
-                "end_char": 2786
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "3babd27f7c1dbba87222"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5f67c7943e84",
-          "name": "HAM风险分级预警准确率",
-          "desc": "85.2%",
-          "evidence": [
-            {
-              "quote": "模型准确率达85.2%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2788,
-                "end_char": 2798
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4cb0bd75354c",
+      "name": "难以提前预测近视控制效果",
+      "desc": "不同控制方式",
+      "evidence": [
+       {
+        "quote": "对于采用不同近视控制方式的青少年儿童患者，在临床中很难提前预测其近视控制效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 782,
+         "end_char": 819
         },
-        {
-          "id": "item-1d56b2d4cec5",
-          "name": "AL/CRC比值指标",
-          "desc": "识别低远视储备，AUC=0.861",
-          "evidence": [
-            {
-              "quote": "提出AL/CRC比值可作为识别低远视储备的有效替代指标（AUC=0.861）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2642,
-                "end_char": 2679
-              },
-              "version": "3babd27f7c1dbba87222"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "3babd27f7c1dbba87222"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8d9a3e7c9f7e",
+      "name": "眼轴及生理性眼轴增长预测模型",
+      "desc": "高斯回归最佳",
+      "evidence": [
+       {
+        "quote": "采用多种机器学习算法构建眼轴及生理性眼轴增长预测模型，其中高斯回归模型表现最佳（R²=0.85）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2569,
+         "end_char": 2616
+        },
+        "version": "3babd27f7c1dbba87222"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6beed9f9ef75",
+      "name": "注意力混合模型HAM",
+      "desc": "近视进展风险分级预警",
+      "evidence": [
+       {
+        "quote": "构建了基于注意力机制的混合模型（HAM），实现近视进展风险分级预警",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2754,
+         "end_char": 2786
+        },
+        "version": "3babd27f7c1dbba87222"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5f67c7943e84",
+      "name": "HAM风险分级预警准确率",
+      "desc": "85.2%",
+      "evidence": [
+       {
+        "quote": "模型准确率达85.2%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2788,
+         "end_char": 2798
+        },
+        "version": "3babd27f7c1dbba87222"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-1d56b2d4cec5",
+      "name": "AL/CRC比值指标",
+      "desc": "识别低远视储备，AUC=0.861",
+      "evidence": [
+       {
+        "quote": "提出AL/CRC比值可作为识别低远视储备的有效替代指标（AUC=0.861）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2642,
+         "end_char": 2679
+        },
+        "version": "3babd27f7c1dbba87222"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Diversified Segmental Defocus Optimization Lenses With and Without Atropine for Myopia Prevention A Randomized Clinical Trial",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lu Yuchang;Yang Xue;Zhou Jingwei;Chen Sitong;Li Xuewei;Deng Yuanqi;Zhang Yixuan;Li Yan;Wang Kai",
-      "id": "out-0e828fa7e883",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Diversified Segmental Defocus Optimization Lenses With and Without Atropine for Myopia Prevention A Randomized Clinical Trial — Lu Yuchang;Yang Xue;Zhou Jingwei;Chen Sitong;Li Xuewei;Deng Yuanqi;Zhang Yixuan;Li Yan;Wang Kai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2931,
-            "end_char": 3160
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Secondhand smoke (SHS) exposure is associated with an increased risk of developing myopia among nonmyopic children in China",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lu Yuchang;Li Xuewei;Deng Yuanqi;Wang Kai;Li Yan;Zhao Mingwei",
-      "id": "out-f855ab4a4314",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Secondhand smoke (SHS) exposure is associated with an increased risk of developing myopia among nonmyopic children in China — Lu Yuchang;Li Xuewei;Deng Yuanqi;Wang Kai;Li Yan;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3165,
-            "end_char": 3358
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Associations between per- and polyfluoroalkyl substance exposure and the prevalence of myopia in adolescents: the mediating role of serum albumin",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xuewei;Chen Xiaodong;Zhang Yixuan;Zheng Tonglei;Huang Lvzhen;Li Yan;Wang Kai",
-      "id": "out-bfd205739c94",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Associations between per- and polyfluoroalkyl substance exposure and the prevalence of myopia in adolescents: the mediating role of serum albumin — Li Xuewei;Chen Xiaodong;Zhang Yixuan;Zheng Tonglei;Huang Lvzhen;Li Yan;Wang Kai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3363,
-            "end_char": 3596
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of the long-term effects of atropine in combination with Orthokeratology and defocus incorporated multiple segment lenses for myopia control in Chinese children and adolescents",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang Tao;Lu Yuchang;Li Xuewei;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
-      "id": "out-0972b18a020b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of the long-term effects of atropine in combination with Orthokeratology and defocus incorporated multiple segment lenses for myopia control in Chinese children and adolescents — Tang Tao;Lu Yuchang;Li Xuewei;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3601,
-            "end_char": 3865
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Association of dietary inflammatory index and refractive status in American adolescents: NHANES 1999-2008",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Xiaodong;Li Xuewei;Xu Ningda;Li Jiarui;Guo Qianwen;Miao Heng;Wang Kai;Huang Lvzhen",
-      "id": "out-571070802d56",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Association of dietary inflammatory index and refractive status in American adolescents: NHANES 1999-2008 — Chen Xiaodong;Li Xuewei;Xu Ningda;Li Jiarui;Guo Qianwen;Miao Heng;Wang Kai;Huang Lvzhen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3870,
-            "end_char": 4071
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and Validation of Data-Level Innovation Data-Balancing Machine Learning Models for Predicting Optimal Implantable Collamer Lens Size and Postoperative Vault",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao Heng;Tang Tao;Lu Yuchang;Li Xuewei;Sun Liyuan;Chen Sitong;Ma Lu;Luo Yan;Wang Kai;Zhao Mingwei",
-      "id": "out-c902150400d1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and Validation of Data-Level Innovation Data-Balancing Machine Learning Models for Predicting Optimal Implantable Collamer Lens Size and Postoperative Vault — Zhao Heng;Tang Tao;Lu Yuchang;Li Xuewei;Sun Liyuan;Chen Sitong;Ma Lu;Luo Yan;Wang Kai;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4076,
-            "end_char": 4351
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Immunoregulatory cryogel-based contact lenses for bacterial keratitis prevention and treatment",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuzhuo Fan;Fanfan Chen;Wanzhong Yuan;Yuchun Sun;Jiarui Li;Yan Li;Mingwei Zhao;Xu Zhang;Kai Wang",
-      "id": "out-76364aef4257",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Immunoregulatory cryogel-based contact lenses for bacterial keratitis prevention and treatment — Yuzhuo Fan;Fanfan Chen;Wanzhong Yuan;Yuchun Sun;Jiarui Li;Yan Li;Mingwei Zhao;Xu Zhang;Kai Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4356,
-            "end_char": 4554
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Factors Influencing Ortho-K Treatment in Low Myopia and Management Approaches",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fan Yuzhuo;Li Xuewei;Chen Sitong;Li Yan;Zhao Mingwei;Wang Kai",
-      "id": "out-af55d51fec6d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Factors Influencing Ortho-K Treatment in Low Myopia and Management Approaches — Fan Yuzhuo;Li Xuewei;Chen Sitong;Li Yan;Zhao Mingwei;Wang Kai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4559,
-            "end_char": 4706
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Lifelong Changes in the Choroidal Thickness, Refractive Status, and Ocular Dimensions in C57BL/6J Mouse",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tao Tang;Chi Ren;Yi Cai;Yan Li;Kai Wang;Mingwei Zhao",
-      "id": "out-4c59a70b7a3a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Lifelong Changes in the Choroidal Thickness, Refractive Status, and Ocular Dimensions in C57BL/6J Mouse — Tao Tang;Chi Ren;Yi Cai;Yan Li;Kai Wang;Mingwei Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4711,
-            "end_char": 4875
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "儿童青少年近视防控数智光学新技术的临床应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
-      "id": "out-57e98a924696",
-      "evidence": [
-        {
-          "quote": "[奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4881,
-            "end_char": 4943
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Cone Density Changes After Repeated Low-Level Red Light Treatment in Children With Myopia",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liao Xinyi;Yu Jifeng;Fan Yuzhuo;Zhang Yixuan;Li Yan;Li Xuewei;Song Hongxin;Wang Kai",
-      "id": "out-7d479b07773d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Cone Density Changes After Repeated Low-Level Red Light Treatment in Children With Myopia — Liao Xinyi;Yu Jifeng;Fan Yuzhuo;Zhang Yixuan;Li Yan;Li Xuewei;Song Hongxin;Wang Kai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4949,
-            "end_char": 5130
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Using large language models to generate child-friendly education materials on myopia",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xuewei;Zhang Yixuan;Zheng Tonglei;Deng Yuanqi;Lu Yuchang;Hu Jie;Chen Sitong;Li Yan;Wang Kai",
-      "id": "out-835bced416de",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Using large language models to generate child-friendly education materials on myopia — Li Xuewei;Zhang Yixuan;Zheng Tonglei;Deng Yuanqi;Lu Yuchang;Hu Jie;Chen Sitong;Li Yan;Wang Kai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5136,
-            "end_char": 5323
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Long-term follow-up of changes in ocular biometric parameters in orthokeratology lens wearers with relatively large-scale axial length reduction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang Tao;Li Xuewei;Chen Sitong;Xu Qiong;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
-      "id": "out-65045a5cdfd8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Long-term follow-up of changes in ocular biometric parameters in orthokeratology lens wearers with relatively large-scale axial length reduction — Tang Tao;Li Xuewei;Chen Sitong;Xu Qiong;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5329,
-            "end_char": 5560
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Real- world outcomes on myopia management efficacy of diverse segmented defocus optics (DSDO) and defocus incorporated multiple segments (DIMS) spectacle lenses in Chinese children: An initial 12- month prospective clinical study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fan Yuzhuo;Chu Huihui;Peng Zisu;Zhou Jingwei;Ma Jiahui;Lu Yuchang;Zhao Chenxu;Wang Yanyan;Deng Qiulin;Yu Jifeng;Li Yan;Wang Kai;Zhao Mingwei",
-      "id": "out-79fdc4524e93",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Real- world outcomes on myopia management efficacy of diverse segmented defocus optics (DSDO) and defocus incorporated multiple segments (DIMS) spectacle lenses in Chinese children: An initial 12- month prospective clinical study — Fan Yuzhuo;Chu Huihui;Peng Zisu;Zhou Jingwei;Ma Jiahui;Lu Yuchang;Zhao Chenxu;Wang Yanyan;Deng Qiulin;Yu Jifeng;Li Yan;Wang Kai;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5566,
-            "end_char": 5944
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Age-specific distribution of oculometric parameters and myopia in children aged 8-12y",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang Tao;Chen Si-Tong;Zhao Heng;Wang Kai;Zhao Ming-Wei",
-      "id": "out-1b55f423c1fe",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Age-specific distribution of oculometric parameters and myopia in children aged 8-12y — Tang Tao;Chen Si-Tong;Zhao Heng;Wang Kai;Zhao Ming-Wei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5950,
-            "end_char": 6098
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Ocular biometric parameters in Chinese preschool children and physiological axial length growth prediction using machine learning algorithms: a retrospective cross-sectional study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Duanke;Zhao Heng;Tang Tao;Li Xuewei;Shi Xiaoqing;Ma Jiahui;Zhou Jingwei;Zhao Chenxu;Li Yan;Wang Kai;Zhao Mingwei",
-      "id": "out-13c9603032be",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Ocular biometric parameters in Chinese preschool children and physiological axial length growth prediction using machine learning algorithms: a retrospective cross-sectional study — Liu Duanke;Zhao Heng;Tang Tao;Li Xuewei;Shi Xiaoqing;Ma Jiahui;Zhou Jingwei;Zhao Chenxu;Li Yan;Wang Kai;Zhao Mingwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6104,
-            "end_char": 6408
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Morning Administration is More Effective than Evening Administration of 0.01% Atropine Eye Drops Combined with Orthokeratology for Myopia Control. Indian J Ophthalmol",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shuting Xiong;Xuewei Li;Yuchang Liu;Mengyao Zhang;Yan Li;Kai Wang",
-      "id": "out-e84539c226fe",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Morning Administration is More Effective than Evening Administration of 0.01% Atropine Eye Drops Combined with Orthokeratology for Myopia Control. Indian J Ophthalmol — Shuting Xiong;Xuewei Li;Yuchang Liu;Mengyao Zhang;Yan Li;Kai Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6414,
-            "end_char": 6654
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Weighted Zernike defocus coefficient of treatment zone is a meaningful indicator for myopia control efficacy of Ortho-K lenses.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuzhuo Fan;Yan Li;Kai Wang;Jia Qu;Mingwei Zhao",
-      "id": "out-cbda02f85b35",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Weighted Zernike defocus coefficient of treatment zone is a meaningful indicator for myopia control efficacy of Ortho-K lenses. — Yuzhuo Fan;Yan Li;Kai Wang;Jia Qu;Mingwei Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6660,
-            "end_char": 6842
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Diversified Segmental Defocus Optimization Lenses With and Without Atropine for Myopia Prevention A Randomized Clinical Trial",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lu Yuchang;Yang Xue;Zhou Jingwei;Chen Sitong;Li Xuewei;Deng Yuanqi;Zhang Yixuan;Li Yan;Wang Kai",
+    "id": "out-0e828fa7e883",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Diversified Segmental Defocus Optimization Lenses With and Without Atropine for Myopia Prevention A Randomized Clinical Trial — Lu Yuchang;Yang Xue;Zhou Jingwei;Chen Sitong;Li Xuewei;Deng Yuanqi;Zhang Yixuan;Li Yan;Wang Kai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2931,
+       "end_char": 3160
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Secondhand smoke (SHS) exposure is associated with an increased risk of developing myopia among nonmyopic children in China",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lu Yuchang;Li Xuewei;Deng Yuanqi;Wang Kai;Li Yan;Zhao Mingwei",
+    "id": "out-f855ab4a4314",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Secondhand smoke (SHS) exposure is associated with an increased risk of developing myopia among nonmyopic children in China — Lu Yuchang;Li Xuewei;Deng Yuanqi;Wang Kai;Li Yan;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3165,
+       "end_char": 3358
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Associations between per- and polyfluoroalkyl substance exposure and the prevalence of myopia in adolescents: the mediating role of serum albumin",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xuewei;Chen Xiaodong;Zhang Yixuan;Zheng Tonglei;Huang Lvzhen;Li Yan;Wang Kai",
+    "id": "out-bfd205739c94",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Associations between per- and polyfluoroalkyl substance exposure and the prevalence of myopia in adolescents: the mediating role of serum albumin — Li Xuewei;Chen Xiaodong;Zhang Yixuan;Zheng Tonglei;Huang Lvzhen;Li Yan;Wang Kai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3363,
+       "end_char": 3596
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of the long-term effects of atropine in combination with Orthokeratology and defocus incorporated multiple segment lenses for myopia control in Chinese children and adolescents",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang Tao;Lu Yuchang;Li Xuewei;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
+    "id": "out-0972b18a020b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of the long-term effects of atropine in combination with Orthokeratology and defocus incorporated multiple segment lenses for myopia control in Chinese children and adolescents — Tang Tao;Lu Yuchang;Li Xuewei;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3601,
+       "end_char": 3865
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Association of dietary inflammatory index and refractive status in American adolescents: NHANES 1999-2008",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Xiaodong;Li Xuewei;Xu Ningda;Li Jiarui;Guo Qianwen;Miao Heng;Wang Kai;Huang Lvzhen",
+    "id": "out-571070802d56",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Association of dietary inflammatory index and refractive status in American adolescents: NHANES 1999-2008 — Chen Xiaodong;Li Xuewei;Xu Ningda;Li Jiarui;Guo Qianwen;Miao Heng;Wang Kai;Huang Lvzhen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3870,
+       "end_char": 4071
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and Validation of Data-Level Innovation Data-Balancing Machine Learning Models for Predicting Optimal Implantable Collamer Lens Size and Postoperative Vault",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao Heng;Tang Tao;Lu Yuchang;Li Xuewei;Sun Liyuan;Chen Sitong;Ma Lu;Luo Yan;Wang Kai;Zhao Mingwei",
+    "id": "out-c902150400d1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and Validation of Data-Level Innovation Data-Balancing Machine Learning Models for Predicting Optimal Implantable Collamer Lens Size and Postoperative Vault — Zhao Heng;Tang Tao;Lu Yuchang;Li Xuewei;Sun Liyuan;Chen Sitong;Ma Lu;Luo Yan;Wang Kai;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4076,
+       "end_char": 4351
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Immunoregulatory cryogel-based contact lenses for bacterial keratitis prevention and treatment",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuzhuo Fan;Fanfan Chen;Wanzhong Yuan;Yuchun Sun;Jiarui Li;Yan Li;Mingwei Zhao;Xu Zhang;Kai Wang",
+    "id": "out-76364aef4257",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Immunoregulatory cryogel-based contact lenses for bacterial keratitis prevention and treatment — Yuzhuo Fan;Fanfan Chen;Wanzhong Yuan;Yuchun Sun;Jiarui Li;Yan Li;Mingwei Zhao;Xu Zhang;Kai Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4356,
+       "end_char": 4554
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Factors Influencing Ortho-K Treatment in Low Myopia and Management Approaches",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fan Yuzhuo;Li Xuewei;Chen Sitong;Li Yan;Zhao Mingwei;Wang Kai",
+    "id": "out-af55d51fec6d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Factors Influencing Ortho-K Treatment in Low Myopia and Management Approaches — Fan Yuzhuo;Li Xuewei;Chen Sitong;Li Yan;Zhao Mingwei;Wang Kai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4559,
+       "end_char": 4706
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Lifelong Changes in the Choroidal Thickness, Refractive Status, and Ocular Dimensions in C57BL/6J Mouse",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tao Tang;Chi Ren;Yi Cai;Yan Li;Kai Wang;Mingwei Zhao",
+    "id": "out-4c59a70b7a3a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Lifelong Changes in the Choroidal Thickness, Refractive Status, and Ocular Dimensions in C57BL/6J Mouse — Tao Tang;Chi Ren;Yi Cai;Yan Li;Kai Wang;Mingwei Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4711,
+       "end_char": 4875
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "儿童青少年近视防控数智光学新技术的临床应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
+    "id": "out-57e98a924696",
+    "evidence": [
+     {
+      "quote": "[奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4881,
+       "end_char": 4943
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Cone Density Changes After Repeated Low-Level Red Light Treatment in Children With Myopia",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liao Xinyi;Yu Jifeng;Fan Yuzhuo;Zhang Yixuan;Li Yan;Li Xuewei;Song Hongxin;Wang Kai",
+    "id": "out-7d479b07773d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Cone Density Changes After Repeated Low-Level Red Light Treatment in Children With Myopia — Liao Xinyi;Yu Jifeng;Fan Yuzhuo;Zhang Yixuan;Li Yan;Li Xuewei;Song Hongxin;Wang Kai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4949,
+       "end_char": 5130
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Using large language models to generate child-friendly education materials on myopia",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xuewei;Zhang Yixuan;Zheng Tonglei;Deng Yuanqi;Lu Yuchang;Hu Jie;Chen Sitong;Li Yan;Wang Kai",
+    "id": "out-835bced416de",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Using large language models to generate child-friendly education materials on myopia — Li Xuewei;Zhang Yixuan;Zheng Tonglei;Deng Yuanqi;Lu Yuchang;Hu Jie;Chen Sitong;Li Yan;Wang Kai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5136,
+       "end_char": 5323
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Long-term follow-up of changes in ocular biometric parameters in orthokeratology lens wearers with relatively large-scale axial length reduction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang Tao;Li Xuewei;Chen Sitong;Xu Qiong;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
+    "id": "out-65045a5cdfd8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Long-term follow-up of changes in ocular biometric parameters in orthokeratology lens wearers with relatively large-scale axial length reduction — Tang Tao;Li Xuewei;Chen Sitong;Xu Qiong;Zhao Heng;Wang Kai;Li Yan;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5329,
+       "end_char": 5560
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Real- world outcomes on myopia management efficacy of diverse segmented defocus optics (DSDO) and defocus incorporated multiple segments (DIMS) spectacle lenses in Chinese children: An initial 12- month prospective clinical study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fan Yuzhuo;Chu Huihui;Peng Zisu;Zhou Jingwei;Ma Jiahui;Lu Yuchang;Zhao Chenxu;Wang Yanyan;Deng Qiulin;Yu Jifeng;Li Yan;Wang Kai;Zhao Mingwei",
+    "id": "out-79fdc4524e93",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Real- world outcomes on myopia management efficacy of diverse segmented defocus optics (DSDO) and defocus incorporated multiple segments (DIMS) spectacle lenses in Chinese children: An initial 12- month prospective clinical study — Fan Yuzhuo;Chu Huihui;Peng Zisu;Zhou Jingwei;Ma Jiahui;Lu Yuchang;Zhao Chenxu;Wang Yanyan;Deng Qiulin;Yu Jifeng;Li Yan;Wang Kai;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5566,
+       "end_char": 5944
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Age-specific distribution of oculometric parameters and myopia in children aged 8-12y",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang Tao;Chen Si-Tong;Zhao Heng;Wang Kai;Zhao Ming-Wei",
+    "id": "out-1b55f423c1fe",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Age-specific distribution of oculometric parameters and myopia in children aged 8-12y — Tang Tao;Chen Si-Tong;Zhao Heng;Wang Kai;Zhao Ming-Wei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5950,
+       "end_char": 6098
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Ocular biometric parameters in Chinese preschool children and physiological axial length growth prediction using machine learning algorithms: a retrospective cross-sectional study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Duanke;Zhao Heng;Tang Tao;Li Xuewei;Shi Xiaoqing;Ma Jiahui;Zhou Jingwei;Zhao Chenxu;Li Yan;Wang Kai;Zhao Mingwei",
+    "id": "out-13c9603032be",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Ocular biometric parameters in Chinese preschool children and physiological axial length growth prediction using machine learning algorithms: a retrospective cross-sectional study — Liu Duanke;Zhao Heng;Tang Tao;Li Xuewei;Shi Xiaoqing;Ma Jiahui;Zhou Jingwei;Zhao Chenxu;Li Yan;Wang Kai;Zhao Mingwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6104,
+       "end_char": 6408
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Morning Administration is More Effective than Evening Administration of 0.01% Atropine Eye Drops Combined with Orthokeratology for Myopia Control. Indian J Ophthalmol",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shuting Xiong;Xuewei Li;Yuchang Liu;Mengyao Zhang;Yan Li;Kai Wang",
+    "id": "out-e84539c226fe",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Morning Administration is More Effective than Evening Administration of 0.01% Atropine Eye Drops Combined with Orthokeratology for Myopia Control. Indian J Ophthalmol — Shuting Xiong;Xuewei Li;Yuchang Liu;Mengyao Zhang;Yan Li;Kai Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6414,
+       "end_char": 6654
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Weighted Zernike defocus coefficient of treatment zone is a meaningful indicator for myopia control efficacy of Ortho-K lenses.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuzhuo Fan;Yan Li;Kai Wang;Jia Qu;Mingwei Zhao",
+    "id": "out-cbda02f85b35",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Weighted Zernike defocus coefficient of treatment zone is a meaningful indicator for myopia control efficacy of Ortho-K lenses. — Yuzhuo Fan;Yan Li;Kai Wang;Jia Qu;Mingwei Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6660,
+       "end_char": 6842
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "10. [奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-b9093d3f4e1c",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "10. [奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4877,
-            "end_char": 4943
-          },
-          "version": "3babd27f7c1dbba87222"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "10. [奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-b9093d3f4e1c",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "10. [奖励] 儿童青少年近视防控数智光学新技术的临床应用 — 王凯;李岩;赵明威;范玉琢;李雪薇;唐涛;徐琼;张璐;彭子苏;李予靖",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4877,
+       "end_char": 4943
+      },
+      "version": "3babd27f7c1dbba87222"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 18,
-    "listed": 18,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 17,
-        "extracted": 17
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 18,
+   "listed": 18,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 17,
+     "extracted": 17
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "3babd27f7c1dbba87222",
+ "source": {
+  "rel": "2022_2025_82171092_王凯_基于大数据预测青少年儿童近视控制效果的人工智能算法模型研究.md",
+  "title": "2022_2025_82171092_王凯_基于大数据预测青少年儿童近视控制效果的人工智能算法模型研究",
+  "kind": "text",
+  "sha256": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.798896+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171092_王凯_基于大数据预测青少年儿童近视控制效果的人工智能算法模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+  "text_sha256": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于大数据预测青少年儿童近视控制效果的人工智能算法模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于大数据预测青少年儿童近视控制效果的人工智能算法模型研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82171092",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82171092",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 北京大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王凯",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 王凯",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171092"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "54.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 54.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:22:15.568267+00:00",
+   "ended_at": "2026-12-04T02:22:31.843016+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "88fad0f9357d85c312634bde32a65bf35d77be6f3ed7e7e4c7ebb727df22e01a",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:22:31.850309+00:00"
 }

@@ -21,6 +21,7 @@ from .agent.config import Settings
 from .agent.corpora import scan_corpora
 from .agent.evidence import validate_citations
 from .agent.models import model_for
+from .auth import CURRENT_USER
 from .custom_templates import TemplateMissing
 from .expert_memory import block as expert_block
 from .expert_schedule import schedule_review
@@ -303,7 +304,8 @@ async def analyze(payload: AnalysisRequest, request: Request):
         )
         async with asyncio.timeout(settings.answer_timeout):
             # 情报分析：按「模型接入」里这一类任务的设置（2026-12-02）。
-            chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence")
+            chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence",
+                                             CURRENT_USER.get())
             wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence")
             response = await model_for(settings, choice=chosen, thinking=wanted).ainvoke(
                 [

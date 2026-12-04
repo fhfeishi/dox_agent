@@ -1,702 +1,989 @@
 {
-  "doc_id": "005850eaf929436b2dde",
-  "version": "2b738271ac10d03dc611",
-  "source_hash": "14aa08aa924198130cccb1bb800a35793928cf6cce44b323985182e2513d9bec",
+ "doc_id": "005850eaf929436b2dde",
+ "version": "2b738271ac10d03dc611",
+ "source_hash": "14aa08aa924198130cccb1bb800a35793928cf6cce44b323985182e2513d9bec",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 8
+   "segment_chars": 6000,
+   "model_calls": 8
   },
   "generated_at": "2026-10-09T11:46:26.334575+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 8,
-      "total": 8,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 8,
+    "total": 8,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-37edf8791b8e",
-          "name": "泌尿系统肿瘤AI精准诊疗平台",
-          "desc": "膀胱癌、肾癌、前列腺癌",
-          "evidence": [
-            {
-              "quote": "在临床实践中，以膀胱癌为代表的泌尿系统恶性肿瘤诊疗存在着诸多亟待解决的临床痛点、难点",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-37edf8791b8e",
+      "name": "泌尿系统肿瘤AI精准诊疗平台",
+      "desc": "膀胱癌、肾癌、前列腺癌",
+      "evidence": [
+       {
+        "quote": "在临床实践中，以膀胱癌为代表的泌尿系统恶性肿瘤诊疗存在着诸多亟待解决的临床痛点、难点",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-52b1d620ad0e",
-          "name": "泌尿系统肿瘤诊疗诊断与治疗不精准",
-          "desc": "传统人工诊疗困境",
-          "evidence": [
-            {
-              "quote": "在临床实践中，以膀胱癌为代表的泌尿系统恶性肿瘤诊疗过程中存在着诸多亟待解决的诊断与治疗不精准问题",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 1,
-                "chunk_id": "cbae6f55c79b6c0286170812015306401039dc96"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-52b1d620ad0e",
+      "name": "泌尿系统肿瘤诊疗诊断与治疗不精准",
+      "desc": "传统人工诊疗困境",
+      "evidence": [
+       {
+        "quote": "在临床实践中，以膀胱癌为代表的泌尿系统恶性肿瘤诊疗过程中存在着诸多亟待解决的诊断与治疗不精准问题",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 1,
+         "chunk_id": "cbae6f55c79b6c0286170812015306401039dc96"
         },
-        {
-          "id": "item-f13e8fe5fa00",
-          "name": "传统尿液细胞学与膀胱镜诊断敏感性低",
-          "desc": "依赖医师经验",
-          "evidence": [
-            {
-              "quote": "总体诊断敏感性仅为30%，无法满足早诊早治的临床需求",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 7507,
-                "end_char": 7532
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ]
-        },
-        {
-          "id": "item-9572c153ef2b",
-          "name": "膀胱癌临床T分期术前影像诊断准确性低",
-          "desc": "总体准确性低于60%",
-          "evidence": [
-            {
-              "quote": "术前无创诊断T分期主要依赖CT/MR等传统影像学手段，总体准确性低于60%",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 9,
-                "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ]
-        },
-        {
-          "id": "item-eff090646813",
-          "name": "淋巴结微转移易漏诊",
-          "desc": "病理医生阅片负担重",
-          "evidence": [
-            {
-              "quote": "特别是微转移病灶的直径小、病变累及范围少，人眼分辨力有限，加之病理医生临床工作量繁重，极有可能出现肿瘤淋巴微转移灶的漏诊",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 10,
-                "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ]
-        }
+        "version": "2b738271ac10d03dc611"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f9d039b63df9",
-          "name": "多中心多模态标准化临床诊疗大数据库",
-          "desc": "泌尿系统肿瘤",
-          "evidence": [
-            {
-              "quote": "我们结合前期研究基础，构建多中心多模态标准化临床诊疗大数据库，采用前沿深度学习技术",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "配套-数据"
+     },
+     {
+      "id": "item-f13e8fe5fa00",
+      "name": "传统尿液细胞学与膀胱镜诊断敏感性低",
+      "desc": "依赖医师经验",
+      "evidence": [
+       {
+        "quote": "总体诊断敏感性仅为30%，无法满足早诊早治的临床需求",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 7507,
+         "end_char": 7532
         },
-        {
-          "id": "item-7eddf943c744",
-          "name": "泌尿系统肿瘤一体化AI精准诊疗平台",
-          "desc": "整合各AI诊断系统",
-          "evidence": [
-            {
-              "quote": "整合搭建泌尿系统肿瘤一体化 AI精准诊疗平台",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 4,
-                "chunk_id": "d91010ad9b2683e16a151bacf34ab19f59608d3e"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-5628aa06788a",
-          "name": "PUCAS尿液细胞学膀胱癌AI诊断系统",
-          "desc": "斑块级与细胞级多层级特征提取",
-          "evidence": [
-            {
-              "quote": "采用多层级特征提取方法，结合三种深度学习算法同时提取斑块级和细胞级特征，构建了基于尿液细胞学的膀胱癌 AI无创诊断系统PUCAS",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 6,
-                "chunk_id": "8b4596088d43b50e2235818a809216f529cd3119"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-3787ad352ff2",
-          "name": "膀胱镜检AI诊断系统",
-          "desc": "残差深度网络与金字塔场景分割模块",
-          "evidence": [
-            {
-              "quote": "利用残差深度网络及金字塔场景分割模块，研发了基于膀胱镜的膀胱癌人工智能诊断系统，在内外部验证中准确率均达0.98以上",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 7,
-                "chunk_id": "f80dadedb07312c6aef7e1ff5145cd863af50bfb"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-d13e6a504e17",
-          "name": "PUCAS-M尿液细胞学膀胱癌T分期系统",
-          "desc": "迁移学习",
-          "evidence": [
-            {
-              "quote": "本团队采用迁移学习技术，收集来自4家中心的1891例患者的尿液细胞学数据，微调模型特征参数，构建基于尿液细胞学的膀胱癌T分期无创诊断系统(PUCAS-M)",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 9,
-                "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-090ec072435f",
-          "name": "PAIDM电切病理肌层浸润诊断系统",
-          "desc": "ScanNet与密集重建",
-          "evidence": [
-            {
-              "quote": "采用卷积神经网络ScanNet算法进行图像分割和分类训练，基于密集重建技术抓取漏过信息，构建了基于电切标本病理图像的膀胱癌肌层浸润AI诊断系统PAIDM",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 10,
-                "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-73c8eeb0f3bf",
-          "name": "LNMDM膀胱癌病理淋巴分期模型",
-          "desc": "HRNet-w18",
-          "evidence": [
-            {
-              "quote": "采用最新的深度学习算法HRNet-w18 作为 backbone进行分割和分类训练，构建了膀胱癌病理淋巴分期人工智能诊断模型LNMDM",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 11,
-                "chunk_id": "dfc21e60d3d5165a8f0bcecbb4e0f46ae7e7a865"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-3db3e4e54677",
-          "name": "ProCaLNMD前列腺癌病理淋巴转移模型",
-          "desc": "RegNet_Y40与DeepLabV3plus",
-          "evidence": [
-            {
-              "quote": "利用 RegNet\\_Y40 & DeepLabV3plus 深度卷积神经网络算法，构建了前列腺癌病理淋巴转移AI诊断模型ProCaLNMD",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 12904,
-                "end_char": 12973
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-fd4dc0677ef1",
-          "name": "前列腺癌临床AI诊断系统",
-          "desc": "混合专家模型MoE与无监督掩码建模，影像-文本和病理-文本对齐",
-          "evidence": [
-            {
-              "quote": "基于混合专家模型（MoE）框架与无监督掩码建模训练策略，分别训练前列腺盆腔MR报告文本数据专家模型、前列腺盆腔MR影像数据专家模型、前列腺穿刺病理报告文本数据专家模型、前列腺穿刺病理图像数据专家模型",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 12,
-                "chunk_id": "01701843d19f080bc74b95e5c1cec48c6f1bb015"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-ab5310afd51d",
-          "name": "肾癌临床AI诊断系统",
-          "desc": "DeepLabV3+分割与Xception分类",
-          "evidence": [
-            {
-              "quote": "本团队采用DeepLabV3+网络作为肾脏及肿瘤区域自动分割的核心框架",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 14,
-                "chunk_id": "ddfe507d5083759f2c3568b90be2915389fe315a"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-7e9f95b980dd",
-          "name": "肾癌N分期AI诊断系统",
-          "desc": "SwinTransformer，肿瘤最大径切片及上下各三张",
-          "evidence": [
-            {
-              "quote": "模型采用 SwinTransformer网络，充分利用肿瘤及周围组织的局部和整体结构信息",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 15,
-                "chunk_id": "f257e9defe441e2a7e1ae4ccaae8412772b554c1"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "2b738271ac10d03dc611"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9c1f1ad3a5a9",
-          "name": "泌尿系统常见恶性肿瘤AI一体化精准诊疗平台",
-          "desc": "全国多中心试用推广",
-          "evidence": [
-            {
-              "quote": "我们研发了泌尿系统常见恶性肿瘤AI一体化精准诊疗平台，已在全国多中心试用推广，有力推进智能精准医学",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     },
+     {
+      "id": "item-9572c153ef2b",
+      "name": "膀胱癌临床T分期术前影像诊断准确性低",
+      "desc": "总体准确性低于60%",
+      "evidence": [
+       {
+        "quote": "术前无创诊断T分期主要依赖CT/MR等传统影像学手段，总体准确性低于60%",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 9,
+         "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "SCI论文17篇，国家发明专利7项",
-          "evidence": [
-            {
-              "quote": "团队已发表SCI论文17篇（另有1篇文章已录用，暂未见刊），获批国家发明专利7项",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-355345fb5866",
-          "name": "PUCAS验证",
-          "desc": "AUC 0.928至0.970，减少57.5%内镜使用",
-          "evidence": [
-            {
-              "quote": "在多中心验证中，PUCAS 的 AUC值为 0.928（95%CI:0.874-0.982）至0.970（95%CI:0.958-0.981）",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 6,
-                "chunk_id": "8b4596088d43b50e2235818a809216f529cd3119"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-1ffd41033c8b",
-          "name": "PUCAS-M外部验证",
-          "desc": "AUC 0.857，多模态整合后AUC 0.900",
-          "evidence": [
-            {
-              "quote": "PUCAS-M在外部验证集中的AUC达0.857，显著优于传统影像学诊断，整合多模态数据后，AUC及敏感性可进一步提升至0.900与0.874",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 9,
-                "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-5052a9b244e2",
-          "name": "PAIDM验证",
-          "desc": "斑块级与全切片级准确率均超87%",
-          "evidence": [
-            {
-              "quote": "在斑块级和全切片级的诊断准确率均超过87%",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 10,
-                "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-5632b823003a",
-          "name": "LNMDM验证",
-          "desc": "AUC 0.978至0.998",
-          "evidence": [
-            {
-              "quote": "在内部和外部验证集中，LNMDM的 AUC达 0.978（95% CI0.960- 0.996）至 0.998（0.996 - 1.000)",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 11,
-                "chunk_id": "dfc21e60d3d5165a8f0bcecbb4e0f46ae7e7a865"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-5f2bd4d1e195",
-          "name": "ProCaLNMD验证",
-          "desc": "AUC 0.975以上，阅片时间减少27%到34%",
-          "evidence": [
-            {
-              "quote": "在多中心验证集中 AUC 达 0.975 以上，敏感性达到高级病理医师水准（98.3% vs 98.3%）",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 12,
-                "chunk_id": "a61e76fa0cfa4b1504e9c75b5546f103b942ad12"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-69ac9266c469",
-          "name": "肾癌临床AI系统验证",
-          "desc": "AUC 0.935至0.948",
-          "evidence": [
-            {
-              "quote": "AI系统AUC值达0.935（95% CI: 0.912 - 0.958）至 0.948（95% CI: 0.927 - 0.969），整体诊断敏感性达0.89",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 14,
-                "chunk_id": "ddfe507d5083759f2c3568b90be2915389fe315a"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-0c6e66637fca",
-          "name": "肾癌N分期系统验证",
-          "desc": "AUC 0.848至0.876，cN-亚组敏感性0.82",
-          "evidence": [
-            {
-              "quote": "在独立验证队列中，AI系统AUC值达0.848(95%CI:0.811 - 0.885）至0.876（95%CI: 0.842 - 0.910），在影像学评估为 cN-的患者亚组中，敏感性达到0.82",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 15,
-                "chunk_id": "f257e9defe441e2a7e1ae4ccaae8412772b554c1"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-b3ceeb5fef63",
-          "name": "云-边-端协同一体化平台",
-          "desc": "通过数据治理中台与模型调度引擎微服务化封装",
-          "evidence": [
-            {
-              "quote": "通过建立标准化数据治理中台、开发智能模型调度引擎、微服务化封装改造各AI诊断系统，构建泌尿系统常见恶性肿瘤一体化人工智能精准诊疗平台",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 16,
-                "chunk_id": "05980d1fe55d2883da3a17ab7b72d51fe759a730"
-              },
-              "version": "2b738271ac10d03dc611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "2b738271ac10d03dc611"
+       }
       ]
-    }
+     },
+     {
+      "id": "item-eff090646813",
+      "name": "淋巴结微转移易漏诊",
+      "desc": "病理医生阅片负担重",
+      "evidence": [
+       {
+        "quote": "特别是微转移病灶的直径小、病变累及范围少，人眼分辨力有限，加之病理医生临床工作量繁重，极有可能出现肿瘤淋巴微转移灶的漏诊",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 10,
+         "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f9d039b63df9",
+      "name": "多中心多模态标准化临床诊疗大数据库",
+      "desc": "泌尿系统肿瘤",
+      "evidence": [
+       {
+        "quote": "我们结合前期研究基础，构建多中心多模态标准化临床诊疗大数据库，采用前沿深度学习技术",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "配套-数据"
+     },
+     {
+      "id": "item-7eddf943c744",
+      "name": "泌尿系统肿瘤一体化AI精准诊疗平台",
+      "desc": "整合各AI诊断系统",
+      "evidence": [
+       {
+        "quote": "整合搭建泌尿系统肿瘤一体化 AI精准诊疗平台",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 4,
+         "chunk_id": "d91010ad9b2683e16a151bacf34ab19f59608d3e"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-5628aa06788a",
+      "name": "PUCAS尿液细胞学膀胱癌AI诊断系统",
+      "desc": "斑块级与细胞级多层级特征提取",
+      "evidence": [
+       {
+        "quote": "采用多层级特征提取方法，结合三种深度学习算法同时提取斑块级和细胞级特征，构建了基于尿液细胞学的膀胱癌 AI无创诊断系统PUCAS",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 6,
+         "chunk_id": "8b4596088d43b50e2235818a809216f529cd3119"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3787ad352ff2",
+      "name": "膀胱镜检AI诊断系统",
+      "desc": "残差深度网络与金字塔场景分割模块",
+      "evidence": [
+       {
+        "quote": "利用残差深度网络及金字塔场景分割模块，研发了基于膀胱镜的膀胱癌人工智能诊断系统，在内外部验证中准确率均达0.98以上",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 7,
+         "chunk_id": "f80dadedb07312c6aef7e1ff5145cd863af50bfb"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d13e6a504e17",
+      "name": "PUCAS-M尿液细胞学膀胱癌T分期系统",
+      "desc": "迁移学习",
+      "evidence": [
+       {
+        "quote": "本团队采用迁移学习技术，收集来自4家中心的1891例患者的尿液细胞学数据，微调模型特征参数，构建基于尿液细胞学的膀胱癌T分期无创诊断系统(PUCAS-M)",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 9,
+         "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-090ec072435f",
+      "name": "PAIDM电切病理肌层浸润诊断系统",
+      "desc": "ScanNet与密集重建",
+      "evidence": [
+       {
+        "quote": "采用卷积神经网络ScanNet算法进行图像分割和分类训练，基于密集重建技术抓取漏过信息，构建了基于电切标本病理图像的膀胱癌肌层浸润AI诊断系统PAIDM",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 10,
+         "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-73c8eeb0f3bf",
+      "name": "LNMDM膀胱癌病理淋巴分期模型",
+      "desc": "HRNet-w18",
+      "evidence": [
+       {
+        "quote": "采用最新的深度学习算法HRNet-w18 作为 backbone进行分割和分类训练，构建了膀胱癌病理淋巴分期人工智能诊断模型LNMDM",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 11,
+         "chunk_id": "dfc21e60d3d5165a8f0bcecbb4e0f46ae7e7a865"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3db3e4e54677",
+      "name": "ProCaLNMD前列腺癌病理淋巴转移模型",
+      "desc": "RegNet_Y40与DeepLabV3plus",
+      "evidence": [
+       {
+        "quote": "利用 RegNet\\_Y40 & DeepLabV3plus 深度卷积神经网络算法，构建了前列腺癌病理淋巴转移AI诊断模型ProCaLNMD",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 12904,
+         "end_char": 12973
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fd4dc0677ef1",
+      "name": "前列腺癌临床AI诊断系统",
+      "desc": "混合专家模型MoE与无监督掩码建模，影像-文本和病理-文本对齐",
+      "evidence": [
+       {
+        "quote": "基于混合专家模型（MoE）框架与无监督掩码建模训练策略，分别训练前列腺盆腔MR报告文本数据专家模型、前列腺盆腔MR影像数据专家模型、前列腺穿刺病理报告文本数据专家模型、前列腺穿刺病理图像数据专家模型",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 12,
+         "chunk_id": "01701843d19f080bc74b95e5c1cec48c6f1bb015"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ab5310afd51d",
+      "name": "肾癌临床AI诊断系统",
+      "desc": "DeepLabV3+分割与Xception分类",
+      "evidence": [
+       {
+        "quote": "本团队采用DeepLabV3+网络作为肾脏及肿瘤区域自动分割的核心框架",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 14,
+         "chunk_id": "ddfe507d5083759f2c3568b90be2915389fe315a"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-7e9f95b980dd",
+      "name": "肾癌N分期AI诊断系统",
+      "desc": "SwinTransformer，肿瘤最大径切片及上下各三张",
+      "evidence": [
+       {
+        "quote": "模型采用 SwinTransformer网络，充分利用肿瘤及周围组织的局部和整体结构信息",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 15,
+         "chunk_id": "f257e9defe441e2a7e1ae4ccaae8412772b554c1"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9c1f1ad3a5a9",
+      "name": "泌尿系统常见恶性肿瘤AI一体化精准诊疗平台",
+      "desc": "全国多中心试用推广",
+      "evidence": [
+       {
+        "quote": "我们研发了泌尿系统常见恶性肿瘤AI一体化精准诊疗平台，已在全国多中心试用推广，有力推进智能精准医学",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "SCI论文17篇，国家发明专利7项",
+      "evidence": [
+       {
+        "quote": "团队已发表SCI论文17篇（另有1篇文章已录用，暂未见刊），获批国家发明专利7项",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "2205693c8d395dad4e55c16581fde505629112d6"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-355345fb5866",
+      "name": "PUCAS验证",
+      "desc": "AUC 0.928至0.970，减少57.5%内镜使用",
+      "evidence": [
+       {
+        "quote": "在多中心验证中，PUCAS 的 AUC值为 0.928（95%CI:0.874-0.982）至0.970（95%CI:0.958-0.981）",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 6,
+         "chunk_id": "8b4596088d43b50e2235818a809216f529cd3119"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-1ffd41033c8b",
+      "name": "PUCAS-M外部验证",
+      "desc": "AUC 0.857，多模态整合后AUC 0.900",
+      "evidence": [
+       {
+        "quote": "PUCAS-M在外部验证集中的AUC达0.857，显著优于传统影像学诊断，整合多模态数据后，AUC及敏感性可进一步提升至0.900与0.874",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 9,
+         "chunk_id": "b7d490e724a349b8722262a9d144f3c51d01b728"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-5052a9b244e2",
+      "name": "PAIDM验证",
+      "desc": "斑块级与全切片级准确率均超87%",
+      "evidence": [
+       {
+        "quote": "在斑块级和全切片级的诊断准确率均超过87%",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 10,
+         "chunk_id": "dbaf7d9cbcde4f3330b1df24b045c7ebe0bf45ab"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-5632b823003a",
+      "name": "LNMDM验证",
+      "desc": "AUC 0.978至0.998",
+      "evidence": [
+       {
+        "quote": "在内部和外部验证集中，LNMDM的 AUC达 0.978（95% CI0.960- 0.996）至 0.998（0.996 - 1.000)",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 11,
+         "chunk_id": "dfc21e60d3d5165a8f0bcecbb4e0f46ae7e7a865"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-5f2bd4d1e195",
+      "name": "ProCaLNMD验证",
+      "desc": "AUC 0.975以上，阅片时间减少27%到34%",
+      "evidence": [
+       {
+        "quote": "在多中心验证集中 AUC 达 0.975 以上，敏感性达到高级病理医师水准（98.3% vs 98.3%）",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 12,
+         "chunk_id": "a61e76fa0cfa4b1504e9c75b5546f103b942ad12"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-69ac9266c469",
+      "name": "肾癌临床AI系统验证",
+      "desc": "AUC 0.935至0.948",
+      "evidence": [
+       {
+        "quote": "AI系统AUC值达0.935（95% CI: 0.912 - 0.958）至 0.948（95% CI: 0.927 - 0.969），整体诊断敏感性达0.89",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 14,
+         "chunk_id": "ddfe507d5083759f2c3568b90be2915389fe315a"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-0c6e66637fca",
+      "name": "肾癌N分期系统验证",
+      "desc": "AUC 0.848至0.876，cN-亚组敏感性0.82",
+      "evidence": [
+       {
+        "quote": "在独立验证队列中，AI系统AUC值达0.848(95%CI:0.811 - 0.885）至0.876（95%CI: 0.842 - 0.910），在影像学评估为 cN-的患者亚组中，敏感性达到0.82",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 15,
+         "chunk_id": "f257e9defe441e2a7e1ae4ccaae8412772b554c1"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-b3ceeb5fef63",
+      "name": "云-边-端协同一体化平台",
+      "desc": "通过数据治理中台与模型调度引擎微服务化封装",
+      "evidence": [
+       {
+        "quote": "通过建立标准化数据治理中台、开发智能模型调度引擎、微服务化封装改造各AI诊断系统，构建泌尿系统常见恶性肿瘤一体化人工智能精准诊疗平台",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 16,
+         "chunk_id": "05980d1fe55d2883da3a17ab7b72d51fe759a730"
+        },
+        "version": "2b738271ac10d03dc611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "2024",
-      "precision": "年",
-      "desc": "此成果已作为当期封面文章发表于全球肿瘤学权威期刊 Lancet Oncology(项目负责人为唯一通讯作者)，为ESI高被引论文，并得到2024年欧洲泌尿外科学会指南引用。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-b61a8e992d98",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "此成果已作为当期封面文章发表于全球肿瘤学权威期刊 Lancet Oncology(项目负责人为唯一通讯作者)，为ESI高被引论文，并得到2024年欧洲泌尿外科学会指南引用。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 11476,
-            "end_char": 11561
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "此外，通过调整模型二分类阈值，LNMDM可在保持100%的灵敏度的同时，直接排除80-92%的阴性玻片免于审查，可在临床实际部署应用中显著降低病理医生的阅片负担。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-7da38690b39c",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "此外，通过调整模型二分类阈值，LNMDM可在保持100%的灵敏度的同时，直接排除80-92%的阴性玻片免于审查，可在临床实际部署应用中显著降低病理医生的阅片负担。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 11078,
-            "end_char": 11158
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "参与人陈旭负责文章及专利申请审核工作，参与算法开发和系统构建，提供临床及科研工作指导；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-abb8e476614f",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "参与人陈旭负责文章及专利申请审核工作，参与算法开发和系统构建，提供临床及科研工作指导；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 15808,
-            "end_char": 15850
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "该平台已在全国50余家医院初步部署应用，通过“云-边-端”协同架构，实现诊疗资源的优化配置和高效利用，促进优质医疗资源下沉基层，推动智慧诊疗模式创新，显著提升我国泌尿系肿瘤精准诊疗水平。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-5009a310d9bb",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "该平台已在全国50余家医院初步部署应用，通过“云-边-端”协同架构，实现诊疗资源的优化配置和高效利用，促进优质医疗资源下沉基层，推动智慧诊疗模式创新，显著提升我国泌尿系肿瘤精准诊疗水平。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 17159,
-            "end_char": 17251
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "项目负责人林天歆先后荣获第三届全国创新争先奖（2023）、第十七届广东省丁颖科技奖（2023）、国务院政府特殊津贴（2024）、全国先进工作者（2025）等殊荣。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-a002ccc38248",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目负责人林天歆先后荣获第三届全国创新争先奖（2023）、第十七届广东省丁颖科技奖（2023）、国务院政府特殊津贴（2024）、全国先进工作者（2025）等殊荣。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 17297,
-            "end_char": 17377
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "此外，教学成果“疾病导向、临床融合、创新引领’医学研究生培养体系的构建与实践”荣获国家级教学成果奖二等奖（2023），主持完成的项目“治疆方略引领下的广东省组团式’研究生医疗援疆模式探索与实践”荣获广东省学位与研究生教育学会优秀教学成果奖特等奖（2023）。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-f53fa9efc39a",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "此外，教学成果“疾病导向、临床融合、创新引领’医学研究生培养体系的构建与实践”荣获国家级教学成果奖二等奖（2023），主持完成的项目“治疆方略引领下的广东省组团式’研究生医疗援疆模式探索与实践”荣获广东省学位与研究生教育学会优秀教学成果奖特等奖（2023）。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 17413,
-            "end_char": 17541
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本团队进一步整合搭建泌尿系肿瘤一体化人工智能诊疗平台，采用云技术、联邦学习等方法在全国范围内推广应用，促进优质医疗资源下沉基层，有力提升了泌尿系统肿瘤诊疗准确性，推进智慧精准诊疗。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-b6d5e43cca61",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本团队进一步整合搭建泌尿系肿瘤一体化人工智能诊疗平台，采用云技术、联邦学习等方法在全国范围内推广应用，促进优质医疗资源下沉基层，有力提升了泌尿系统肿瘤诊疗准确性，推进智慧精准诊疗。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 17968,
-            "end_char": 18057
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "膀胱癌智能化诊疗体系的创建与推广应用，广东省医学会，其他，省部一等奖，2025（林天歆；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-13e5edfb2c1f",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "膀胱癌智能化诊疗体系的创建与推广应用，广东省医学会，其他，省部一等奖，2025（林天歆；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 27221,
-            "end_char": 27264
-          },
-          "version": "2b738271ac10d03dc611"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "2024",
+    "precision": "年",
+    "desc": "此成果已作为当期封面文章发表于全球肿瘤学权威期刊 Lancet Oncology(项目负责人为唯一通讯作者)，为ESI高被引论文，并得到2024年欧洲泌尿外科学会指南引用。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-b61a8e992d98",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "此成果已作为当期封面文章发表于全球肿瘤学权威期刊 Lancet Oncology(项目负责人为唯一通讯作者)，为ESI高被引论文，并得到2024年欧洲泌尿外科学会指南引用。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 11476,
+       "end_char": 11561
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "此外，通过调整模型二分类阈值，LNMDM可在保持100%的灵敏度的同时，直接排除80-92%的阴性玻片免于审查，可在临床实际部署应用中显著降低病理医生的阅片负担。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-7da38690b39c",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "此外，通过调整模型二分类阈值，LNMDM可在保持100%的灵敏度的同时，直接排除80-92%的阴性玻片免于审查，可在临床实际部署应用中显著降低病理医生的阅片负担。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 11078,
+       "end_char": 11158
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "参与人陈旭负责文章及专利申请审核工作，参与算法开发和系统构建，提供临床及科研工作指导；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-abb8e476614f",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "参与人陈旭负责文章及专利申请审核工作，参与算法开发和系统构建，提供临床及科研工作指导；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 15808,
+       "end_char": 15850
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "该平台已在全国50余家医院初步部署应用，通过“云-边-端”协同架构，实现诊疗资源的优化配置和高效利用，促进优质医疗资源下沉基层，推动智慧诊疗模式创新，显著提升我国泌尿系肿瘤精准诊疗水平。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-5009a310d9bb",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "该平台已在全国50余家医院初步部署应用，通过“云-边-端”协同架构，实现诊疗资源的优化配置和高效利用，促进优质医疗资源下沉基层，推动智慧诊疗模式创新，显著提升我国泌尿系肿瘤精准诊疗水平。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 17159,
+       "end_char": 17251
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "项目负责人林天歆先后荣获第三届全国创新争先奖（2023）、第十七届广东省丁颖科技奖（2023）、国务院政府特殊津贴（2024）、全国先进工作者（2025）等殊荣。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-a002ccc38248",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目负责人林天歆先后荣获第三届全国创新争先奖（2023）、第十七届广东省丁颖科技奖（2023）、国务院政府特殊津贴（2024）、全国先进工作者（2025）等殊荣。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 17297,
+       "end_char": 17377
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "此外，教学成果“疾病导向、临床融合、创新引领’医学研究生培养体系的构建与实践”荣获国家级教学成果奖二等奖（2023），主持完成的项目“治疆方略引领下的广东省组团式’研究生医疗援疆模式探索与实践”荣获广东省学位与研究生教育学会优秀教学成果奖特等奖（2023）。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-f53fa9efc39a",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "此外，教学成果“疾病导向、临床融合、创新引领’医学研究生培养体系的构建与实践”荣获国家级教学成果奖二等奖（2023），主持完成的项目“治疆方略引领下的广东省组团式’研究生医疗援疆模式探索与实践”荣获广东省学位与研究生教育学会优秀教学成果奖特等奖（2023）。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 17413,
+       "end_char": 17541
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本团队进一步整合搭建泌尿系肿瘤一体化人工智能诊疗平台，采用云技术、联邦学习等方法在全国范围内推广应用，促进优质医疗资源下沉基层，有力提升了泌尿系统肿瘤诊疗准确性，推进智慧精准诊疗。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-b6d5e43cca61",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本团队进一步整合搭建泌尿系肿瘤一体化人工智能诊疗平台，采用云技术、联邦学习等方法在全国范围内推广应用，促进优质医疗资源下沉基层，有力提升了泌尿系统肿瘤诊疗准确性，推进智慧精准诊疗。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 17968,
+       "end_char": 18057
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "膀胱癌智能化诊疗体系的创建与推广应用，广东省医学会，其他，省部一等奖，2025（林天歆；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-13e5edfb2c1f",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "膀胱癌智能化诊疗体系的创建与推广应用，广东省医学会，其他，省部一等奖，2025（林天歆；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 27221,
+       "end_char": 27264
+      },
+      "version": "2b738271ac10d03dc611"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": null
+ },
+ "record_version": 1,
+ "doc_version": "2b738271ac10d03dc611",
+ "source": {
+  "rel": "2022_2025_U21A20383_林天歆_基于人工智能的泌尿系统肿瘤诊疗平台研发与应用.pdf",
+  "title": "2022_2025_U21A20383_林天歆_基于人工智能的泌尿系统肿瘤诊疗平台研发与应用",
+  "kind": "pdf",
+  "sha256": "14aa08aa924198130cccb1bb800a35793928cf6cce44b323985182e2513d9bec",
+  "page_count": 34,
+  "captured_at": "2026-09-24T06:11:42.442254+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_U21A20383_林天歆_基于人工智能的泌尿系统肿瘤诊疗平台研发与应用.pdf",
+  "profile": "legacy-unverified",
+  "parser": "mineru",
+  "source_sha256": "14aa08aa924198130cccb1bb800a35793928cf6cce44b323985182e2513d9bec",
+  "text_sha256": "09e40ef1928debe402f965c4df84a2f7b6ebceb0ee7b8735a926aeded60e6514",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 34,
+   "parsed_pages": 34,
+   "pages_with_text": 34,
+   "coverage": 1.0,
+   "chars": 37114,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": true
+  },
+  "grade": null,
+  "parsed_at": "2026-11-04T07:51:40.970074+00:00",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于人工智能的泌尿系统肿瘤诊疗平台研发与应用",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目名称:基于人工智能的泌尿系统肿瘤诊疗平台研发与应用",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "U21A20383",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目批准号:U21A20383",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 30
+      }
+     }
+    ]
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "国家自然科学基金",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "联合基金项目",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "资助类别:联合基金项目",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位:中山大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "林天歆",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人:林天歆",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "执行年限: 2022.01-2025.12",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "month"
+   },
+   "end_date": {
+    "value": "2025-12",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "执行年限: 2022.01-2025.12",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "month"
+   },
+   "identity": "NSFC:U21A20383"
+  },
+  "funding": [
+   {
+    "term": "total",
+    "term_raw": "项目总经费",
+    "amount": "310.8000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "项目总经费</td><td>310.8000",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 30
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "direct",
+    "term_raw": "直接费用",
+    "amount": "260.0000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "直接费用:260.0000（万元）",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "direct",
+    "term_raw": "项目直接费用",
+    "amount": "262.8000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "项目直接费用</td><td>260.0000</td><td>2.8000</td><td>262.8000",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 30
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "indirect",
+    "term_raw": "项目间接费用",
+    "amount": "50.8000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "项目间接费用</td><td>50.8000",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 30
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "indirect",
+    "term_raw": "间接费用",
+    "amount": "48.0000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "间接费用从50.8000万调减至48.0000万",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 30
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T01:58:26.471977+00:00",
+   "ended_at": "2026-12-04T01:59:01.972985+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "09e40ef1928debe402f965c4df84a2f7b6ebceb0ee7b8735a926aeded60e6514",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T01:59:01.980178+00:00"
 }

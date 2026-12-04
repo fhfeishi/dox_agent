@@ -1,267 +1,466 @@
 {
-  "doc_id": "0b86a4e7a05010c42efa",
-  "version": "27682a0cf9997e2ec53d",
-  "source_hash": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+ "doc_id": "0b86a4e7a05010c42efa",
+ "version": "27682a0cf9997e2ec53d",
+ "source_hash": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:27:50.035329+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-679b6e441d5b",
-          "name": "结直肠癌5-FU耐药预测",
-          "desc": "5FU耐药是结直肠癌治疗失败的主要原因",
-          "evidence": [
-            {
-              "quote": "5FU耐药是结直肠癌治疗失败的主要原因",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3024,
-                "end_char": 3042
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ab1048871df2",
-          "name": "缺乏广泛应用的5FU耐药预测模型",
-          "desc": "临床上尚无广泛应用的预测模型",
-          "evidence": [
-            {
-              "quote": "目前临床上尚无广泛应用的5FU耐药预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3044,
-                "end_char": 3064
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-94ca3373be29",
-          "name": "多维组学5FU耐药预测标志物",
-          "desc": "在不同平台转录组数据集中验证稳定性",
-          "evidence": [
-            {
-              "quote": "本项目开发了结直肠癌5FU耐药预测标志物，并在不同检测平台转录组数据集中验证其预测效能的稳定性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3131,
-                "end_char": 3177
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-679b6e441d5b",
+      "name": "结直肠癌5-FU耐药预测",
+      "desc": "5FU耐药是结直肠癌治疗失败的主要原因",
+      "evidence": [
+       {
+        "quote": "5FU耐药是结直肠癌治疗失败的主要原因",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3024,
+         "end_char": 3042
         },
-        {
-          "id": "item-bde9489fb017",
-          "name": "VNN1-mTOR耐药机制",
-          "desc": "VNN1过表达促进半胱氨酸生成并激活mTOR",
-          "evidence": [
-            {
-              "quote": "细胞系和动物实验证实基因VNN1过表达促进半胱氨酸生成，进而激活mTOR信号通路促进结直肠癌5FU耐药",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3213,
-                "end_char": 3263
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-6fc5e280dc25",
-          "name": "分子对接与动力学模拟筛药",
-          "desc": "筛选结合VNN1的小分子氯尼达明",
-          "evidence": [
-            {
-              "quote": "本项目利用分子对接和动力学模拟筛选出有效结合小分子药物氯尼达明",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3278,
-                "end_char": 3308
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-4a9a98e8e289",
-          "name": "EcoTyper肿瘤微环境解析",
-          "desc": "解析基因表达谱评估细胞占比及免疫状态（申请书）",
-          "evidence": [
-            {
-              "quote": "以EcoTyper算法解析基因表达谱，评估癌组织内各类细胞占比及免疫细胞状态等肿瘤微环境特征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 863,
-                "end_char": 908
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "role": "配套-数据"
-        }
+        "version": "27682a0cf9997e2ec53d"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8e5a9c747f21",
-          "name": "5FU耐药预测标志物",
-          "desc": "高敏感度、高特异度、可靠",
-          "evidence": [
-            {
-              "quote": "建立了一个高敏感度、高特异度、可靠的5FU耐药预测标志物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3359,
-                "end_char": 3386
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ab1048871df2",
+      "name": "缺乏广泛应用的5FU耐药预测模型",
+      "desc": "临床上尚无广泛应用的预测模型",
+      "evidence": [
+       {
+        "quote": "目前临床上尚无广泛应用的5FU耐药预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3044,
+         "end_char": 3064
         },
-        {
-          "id": "item-fa28008268ca",
-          "name": "氯尼达明靶向VNN1杀伤耐药细胞验证",
-          "desc": "实验验证有效性",
-          "evidence": [
-            {
-              "quote": "并通过实验进一步验证了氯尼达明靶向VNN1蛋白对结直肠癌5FU耐药细胞杀伤的有效性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3310,
-                "end_char": 3350
-              },
-              "version": "27682a0cf9997e2ec53d"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "27682a0cf9997e2ec53d"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-94ca3373be29",
+      "name": "多维组学5FU耐药预测标志物",
+      "desc": "在不同平台转录组数据集中验证稳定性",
+      "evidence": [
+       {
+        "quote": "本项目开发了结直肠癌5FU耐药预测标志物，并在不同检测平台转录组数据集中验证其预测效能的稳定性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3131,
+         "end_char": 3177
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-bde9489fb017",
+      "name": "VNN1-mTOR耐药机制",
+      "desc": "VNN1过表达促进半胱氨酸生成并激活mTOR",
+      "evidence": [
+       {
+        "quote": "细胞系和动物实验证实基因VNN1过表达促进半胱氨酸生成，进而激活mTOR信号通路促进结直肠癌5FU耐药",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3213,
+         "end_char": 3263
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6fc5e280dc25",
+      "name": "分子对接与动力学模拟筛药",
+      "desc": "筛选结合VNN1的小分子氯尼达明",
+      "evidence": [
+       {
+        "quote": "本项目利用分子对接和动力学模拟筛选出有效结合小分子药物氯尼达明",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3278,
+         "end_char": 3308
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-4a9a98e8e289",
+      "name": "EcoTyper肿瘤微环境解析",
+      "desc": "解析基因表达谱评估细胞占比及免疫状态（申请书）",
+      "evidence": [
+       {
+        "quote": "以EcoTyper算法解析基因表达谱，评估癌组织内各类细胞占比及免疫细胞状态等肿瘤微环境特征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 863,
+         "end_char": 908
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "role": "配套-数据"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8e5a9c747f21",
+      "name": "5FU耐药预测标志物",
+      "desc": "高敏感度、高特异度、可靠",
+      "evidence": [
+       {
+        "quote": "建立了一个高敏感度、高特异度、可靠的5FU耐药预测标志物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3359,
+         "end_char": 3386
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-fa28008268ca",
+      "name": "氯尼达明靶向VNN1杀伤耐药细胞验证",
+      "desc": "实验验证有效性",
+      "evidence": [
+       {
+        "quote": "并通过实验进一步验证了氯尼达明靶向VNN1蛋白对结直肠癌5FU耐药细胞杀伤的有效性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3310,
+         "end_char": 3350
+        },
+        "version": "27682a0cf9997e2ec53d"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-94ca3373be29"
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-94ca3373be29"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-ab1048871df2"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "本项目针对该问题，首先系统识别了转录组学、甲基化组学、蛋白组学、免疫表型及肠道菌群代谢组学等与结直肠癌显著相关的多维组学特征",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3066,
+       "end_char": 3127
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-ab1048871df2"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "本项目针对该问题，首先系统识别了转录组学、甲基化组学、蛋白组学、免疫表型及肠道菌群代谢组学等与结直肠癌显著相关的多维组学特征",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3066,
-            "end_char": 3127
-          },
-          "version": "27682a0cf9997e2ec53d"
-        }
-      ]
-    }
+      "version": "27682a0cf9997e2ec53d"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-omics analysis unraveling stemness features associated with oncogenic dedifferentiation in 12 cancers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cheng Jun;Cao Jiafan;Yang Yalan;Wang Ying;Hu Xianzhe;Liu Zhuoyuan;Huang Qiuyin;Ye Zhitao;Xian Wei;Sun Kexin;Xie Mengyun;Zheng Jiayin;Zhao Yijun;Zheng Runhui;Tan Huo;Wang Xiaoqi;Zhang Xi;Wang Chuanxin;Li Changzheng",
-      "id": "out-c28d21dc87ac",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-omics analysis unraveling stemness features associated with oncogenic dedifferentiation in 12 cancers — Cheng Jun;Cao Jiafan;Yang Yalan;Wang Ying;Hu Xianzhe;Liu Zhuoyuan;Huang Qiuyin;Ye Zhitao;Xian Wei;Sun Kexin;Xie Mengyun;Zheng Jiayin;Zhao Yijun;Zheng Runhui;Tan Huo;Wang Xiaoqi;Zhang Xi;Wang Chuanxin;Li Changzheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3441,
-            "end_char": 3770
-          },
-          "version": "27682a0cf9997e2ec53d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "NAD+ Enhanced Mesenchymal Stromal Cells Effect on Muscle Atrophy by Improving SIRT1-Mediated Mitochondrial Function via NAMPT",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jia Song;Yuting Sun;Nan Zang;Xue Liu;Jiamu Chen;Kewei Wang;Longqing Xia;Jun Chen;Ruxing Zhao;Fuqiang Liu;Xinguo Hou;Li Chen;Jun Cheng;Wenjian Zhang",
-      "id": "out-9254c06f263f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] NAD+ Enhanced Mesenchymal Stromal Cells Effect on Muscle Atrophy by Improving SIRT1-Mediated Mitochondrial Function via NAMPT — Jia Song;Yuting Sun;Nan Zang;Xue Liu;Jiamu Chen;Kewei Wang;Longqing Xia;Jun Chen;Ruxing Zhao;Fuqiang Liu;Xinguo Hou;Li Chen;Jun Cheng;Wenjian Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3775,
-            "end_char": 4056
-          },
-          "version": "27682a0cf9997e2ec53d"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-omics analysis unraveling stemness features associated with oncogenic dedifferentiation in 12 cancers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cheng Jun;Cao Jiafan;Yang Yalan;Wang Ying;Hu Xianzhe;Liu Zhuoyuan;Huang Qiuyin;Ye Zhitao;Xian Wei;Sun Kexin;Xie Mengyun;Zheng Jiayin;Zhao Yijun;Zheng Runhui;Tan Huo;Wang Xiaoqi;Zhang Xi;Wang Chuanxin;Li Changzheng",
+    "id": "out-c28d21dc87ac",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-omics analysis unraveling stemness features associated with oncogenic dedifferentiation in 12 cancers — Cheng Jun;Cao Jiafan;Yang Yalan;Wang Ying;Hu Xianzhe;Liu Zhuoyuan;Huang Qiuyin;Ye Zhitao;Xian Wei;Sun Kexin;Xie Mengyun;Zheng Jiayin;Zhao Yijun;Zheng Runhui;Tan Huo;Wang Xiaoqi;Zhang Xi;Wang Chuanxin;Li Changzheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3441,
+       "end_char": 3770
+      },
+      "version": "27682a0cf9997e2ec53d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "NAD+ Enhanced Mesenchymal Stromal Cells Effect on Muscle Atrophy by Improving SIRT1-Mediated Mitochondrial Function via NAMPT",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jia Song;Yuting Sun;Nan Zang;Xue Liu;Jiamu Chen;Kewei Wang;Longqing Xia;Jun Chen;Ruxing Zhao;Fuqiang Liu;Xinguo Hou;Li Chen;Jun Cheng;Wenjian Zhang",
+    "id": "out-9254c06f263f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] NAD+ Enhanced Mesenchymal Stromal Cells Effect on Muscle Atrophy by Improving SIRT1-Mediated Mitochondrial Function via NAMPT — Jia Song;Yuting Sun;Nan Zang;Xue Liu;Jiamu Chen;Kewei Wang;Longqing Xia;Jun Chen;Ruxing Zhao;Fuqiang Liu;Xinguo Hou;Li Chen;Jun Cheng;Wenjian Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3775,
+       "end_char": 4056
+      },
+      "version": "27682a0cf9997e2ec53d"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "27682a0cf9997e2ec53d",
+ "source": {
+  "rel": "2023_2025_82203191_程军_整合多模态数据构建结直肠癌5-FU耐药预测模型的研究.md",
+  "title": "2023_2025_82203191_程军_整合多模态数据构建结直肠癌5-FU耐药预测模型的研究",
+  "kind": "text",
+  "sha256": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:07.327040+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82203191_程军_整合多模态数据构建结直肠癌5-FU耐药预测模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+  "text_sha256": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "整合多模态数据构建结直肠癌5-FU耐药预测模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 整合多模态数据构建结直肠癌5-FU耐药预测模型的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82203191",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82203191",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "山东大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 山东大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "程军",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 程军",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82203191"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:06:17.208979+00:00",
+   "ended_at": "2026-12-04T02:06:36.085677+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "fa836371c2e66a7e1a23a4aa5ef4eed60c9c27cea5952ddfcdf9549ff2e46ea8",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:06:36.092355+00:00"
 }

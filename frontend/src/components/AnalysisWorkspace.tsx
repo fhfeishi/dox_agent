@@ -15,6 +15,7 @@ import { PANEL_SHELL, PanelButton, PanelHeader, PanelSizeSwitch } from "./Panel"
 import { GenerationProgress } from "./GenerationProgress";
 import { useLayout } from "../layout";
 import { Button } from "./ui";
+import { SECTION_NAME } from "../accessOrg";
 
 type Report = { kind: "report"; topic: string; scope: string; runId: string; state: "checking" | "generating" | "done" | "failed"; note: string; artifactId?: string; error?: string };
 
@@ -91,7 +92,13 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   const templates = useQuery({ queryKey: ["templates", "analysis"], queryFn: async ({ signal }) =>
     (await fetchTemplates(signal)).filter((t: TemplateSummary) => templateArea(t) === "analysis" && (t.kind !== "custom" || (t.version && t.status !== "archived")))
       .sort((a, b) => Number(b.id === "comprehensive") - Number(a.id === "comprehensive")) });
-  const ids = documents.map((d) => d.doc_id);
+  const [sectionPick, setSectionPick] = useState<string[]>([]);
+  const [sectionOpen, setSectionOpen] = useState(false);
+  // 科室勾选收窄范围（设计 §7.4）：勾了就只看这些科室，没勾就是全部已选资料。
+  const inScope = sectionPick.length
+    ? documents.filter((doc) => doc.section_id && sectionPick.includes(doc.section_id))
+    : documents;
+  const ids = inScope.map((d) => d.doc_id);
 
   // Open this panel's conversation: the one asked for in the address, or a fresh one for this library.
   // Only on opening: the address then follows the conversation and must not reopen it.
@@ -121,6 +128,23 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   // The scope in the reader's terms: which projects, how many files.
   const groups = projects.map((p) => ({ p, docs: p.files.map((f) => f.document.doc_id).filter((id) => ids.includes(id)) })).filter((g) => g.docs.length);
   const loose = ids.filter((id) => !groups.some((g) => g.docs.includes(id)));
+  /**
+   * 按科室的可读统计（设计 §7.4）：范围选择器按科室勾选，不逐份勾——510 份里逐份勾不可用。
+   * 数据就在 documents 里（每份带 department_id / section_id / readable），不必再请求。
+   */
+  const sectionStats = (() => {
+    const rows = new Map<string, { id: string; total: number; readable: number }>();
+    for (const doc of documents) {
+      const id = doc.section_id;
+      if (!id) continue;
+      const row = rows.get(id) ?? { id, total: 0, readable: 0 };
+      row.total += 1;
+      if (doc.readable !== false) row.readable += 1;
+      rows.set(id, row);
+    }
+    return [...rows.values()].sort((a, b) => b.readable - a.readable || b.total - a.total);
+  })();
+
   // 「整个资料库」是错的说法：科室成员只读得到本科室，整库提问实际只覆盖可读的那些。
   // 说清「可读 N 份 / 全库 M 份」，读者才不会以为自己问的是整个库。
   const wholeLibrary = !ids.length;
@@ -184,7 +208,29 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
         <span className="font-medium">范围 · {scope}</span>
         <span className="flex-1 text-[var(--stone)]">{ids.length ? "在左侧勾选可增减" : "在左侧勾选项目可缩小范围"}</span>
         {ids.length ? <button type="button" onClick={onClear} className="text-[var(--link)] hover:underline">清空</button> : null}
+        {sectionStats.length > 1 ? <button type="button" aria-expanded={sectionOpen}
+          onClick={() => setSectionOpen(!sectionOpen)}
+          className="text-[var(--link)] hover:underline">按科室调整 {sectionOpen ? "▴" : "▾"}</button> : null}
       </div>
+      {/* 按科室勾选：勾一个科室就把它的可读资料全加进范围，不逐份点。 */}
+      {sectionOpen && sectionStats.length ? <div className="mb-[6px] rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-2 py-1.5">
+        <ul className="grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
+          {sectionStats.map((row) => <li key={row.id}>
+            <label className="flex items-center gap-1.5 py-0.5 text-caption">
+              <input type="checkbox" className="accent-[var(--primary)]" checked={sectionPick.includes(row.id)}
+                onChange={() => setSectionPick((prev) =>
+                  prev.includes(row.id) ? prev.filter((id) => id !== row.id) : [...prev, row.id])} />
+              <span className="min-w-0 flex-1 truncate text-[var(--ink)]">{SECTION_NAME[row.id] ?? row.id}</span>
+              <span className={row.readable ? "text-[var(--ok-fg)]" : "text-[var(--danger-fg)]"}>
+                {row.readable} / {row.total}
+              </span>
+            </label>
+          </li>)}
+        </ul>
+        <p className="mt-1 text-caption text-[var(--stone)]">
+          可读为 0 的科室勾了也不增加范围，需要先在资料库申请查阅。
+        </p>
+      </div> : null}
       {ids.length ? <ul className="flex max-h-[76px] flex-wrap gap-[5px] overflow-y-auto">
         {groups.map(({ p, docs }) => <li key={p.project_id} className="flex max-w-full items-center gap-1 rounded-md border border-[var(--hairline)] bg-[var(--surface-soft)] py-[2px] pr-[3px] pl-[7px] text-caption text-[var(--slate)]">
           <span className="max-w-[300px] truncate" title={p.title}>{p.title}</span><span className="text-[var(--stone)]">{docs.length} 份</span>

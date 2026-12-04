@@ -36,6 +36,15 @@ def _path(root: Path) -> Path:
     return Path(root) / "task_models.json"
 
 
+def _user_path(root: Path, username: str) -> Path:
+    """每个用户一份，与全局那份分开（设计 §7.8）。
+
+    两层：管理员定「哪些模型可用、各自能力」，用户自己定「三类任务各用哪个、开不开思考」。
+    同一个账户永远落到同一个文件名，不用哈希——本地单机部署，用户名本身已经受限。
+    """
+    return Path(root) / "user_models" / f"{username}.json"
+
+
 def _clean(provider_id: str, model_name: str) -> tuple[str, str] | None:
     """目录内的组合才算数。空值不能被 ``resolve`` 当成“默认供应商的第一个”，那会静默换型号。"""
     if not provider_id or not model_name:
@@ -50,8 +59,12 @@ def supports_thinking(provider_id: str) -> bool:
     return bool(found and found.thinking)
 
 
-def read(root: Path) -> dict[str, dict]:
-    """三类任务的当前设置；缺失或失效的条目回落到默认值，不抛错。"""
+def read(root: Path, username: str = "") -> dict[str, dict]:
+    """三类任务的当前设置；缺失或失效的条目回落到默认值，不抛错。
+
+    给了 ``username`` 就先读该用户自己的配置，没有的条目回落到全局那份——用户不必
+    把三类任务都配一遍，只改想改的。
+    """
     raw: dict = {}
     try:
         data = json.loads(_path(root).read_text(encoding="utf-8"))
@@ -59,6 +72,13 @@ def read(root: Path) -> dict[str, dict]:
             raw = data
     except (OSError, ValueError):
         raw = {}
+    if username:
+        try:
+            mine = json.loads(_user_path(root, username).read_text(encoding="utf-8"))
+            if isinstance(mine, dict):
+                raw = {**raw, **{k: v for k, v in mine.items() if isinstance(v, dict)}}
+        except (OSError, ValueError):
+            pass
     result: dict[str, dict] = {}
     for key in TASKS:
         stored = raw.get(key) if isinstance(raw.get(key), dict) else {}
@@ -75,9 +95,12 @@ def read(root: Path) -> dict[str, dict]:
     return result
 
 
-def write(root: Path, choices: dict[str, dict]) -> dict[str, dict]:
-    """整批保存。未知任务键被忽略，目录外的型号报错——不做部分成功。"""
-    current = read(root)
+def write(root: Path, choices: dict[str, dict], username: str = "") -> dict[str, dict]:
+    """整批保存。未知任务键被忽略，目录外的型号报错——不做部分成功。
+
+    ``username`` 非空时写进该用户的配置，全局那份不动。
+    """
+    current = read(root, username)
     for key, value in choices.items():
         if key not in TASKS:
             continue
@@ -96,19 +119,21 @@ def write(root: Path, choices: dict[str, dict]) -> dict[str, dict]:
     payload = {key: {"provider": item["provider"], "model": item["model"],
                      "thinking": item["thinking"]}
                for key, item in current.items()}
-    path = _path(root)
+    path = _user_path(root, username) if username else _path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    return read(root)
+    return read(root, username)
 
 
-def choice(root: Path, task: str) -> tuple[str, str]:
-    """某类任务的 ``(provider, model)``，永远落在目录内。"""
-    item = read(root).get(task) or read(root)["analysis"]
+def choice(root: Path, task: str, username: str = "") -> tuple[str, str]:
+    """某类任务的 ``(provider, model)``，永远落在目录内。给了 ``username`` 就用该用户的配置。"""
+    settings = read(root, username)
+    item = settings.get(task) or settings["analysis"]
     return (item["provider"], item["model"])
 
 
-def thinking(root: Path, task: str) -> bool | None:
+def thinking(root: Path, task: str, username: str = "") -> bool | None:
     """某类任务是否思考；供应商没有这个参数时返回 ``None``（调用方据此不发字段）。"""
-    item = read(root).get(task) or read(root)["analysis"]
+    settings = read(root, username)
+    item = settings.get(task) or settings["analysis"]
     return item["thinking"]

@@ -43,6 +43,8 @@ class ExportJob:
     template: str = DEFAULT_TEMPLATE
     style: dict | None = None
     note: str = ""
+    # 报告页脚（设计 §7.8）：写本次实际用的模型与思考设置，便于复现与对比。
+    footer: str = ""
     inline: bool = False
     audit: Callable[[str, str], None] | None = None
 
@@ -59,7 +61,8 @@ def _render(job: ExportJob) -> tuple[bytes, str]:
     common = {"profile": job.profile, "template": job.template,
               "classified": job.classified, "until": job.until, "style": job.style}
     if job.kind is Kind.MARKDOWN:
-        return render.markdown(job.markdown, title=job.title, images=job.images, **common), "application/pdf"
+        return render.markdown(job.markdown, title=job.title, images=job.images,
+                               footer=job.footer, **common), "application/pdf"
     if job.kind is Kind.DOCUMENT:
         if job.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
             return render.image(job.data, job.suffix, **common)

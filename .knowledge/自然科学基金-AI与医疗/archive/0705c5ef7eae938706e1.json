@@ -1,290 +1,489 @@
 {
-  "doc_id": "0705c5ef7eae938706e1",
-  "version": "98deb2002f0dd1ffb5f6",
-  "source_hash": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+ "doc_id": "0705c5ef7eae938706e1",
+ "version": "98deb2002f0dd1ffb5f6",
+ "source_hash": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:26:17.380300+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fe1c8d910592",
-          "name": "肝细胞癌术后早期复发预测",
-          "desc": "术后早期复发影响患者长期生存",
-          "evidence": [
-            {
-              "quote": "肝细胞癌术后早期复发是影响患者长期生存的重要因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2655,
-                "end_char": 2678
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-46472199bf68",
-          "name": "缺乏基于术前信息的非侵入性风险评估方法",
-          "desc": "亟需发展非侵入性风险评估",
-          "evidence": [
-            {
-              "quote": "亟需发展基于术前信息的非侵入性风险评估方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2680,
-                "end_char": 2700
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fa38abf11dae",
-          "name": "超声射频信号定量特征提取",
-          "desc": "频谱分析和包络统计建模提取定量超声参数并构建特征图像",
-          "evidence": [
-            {
-              "quote": "通过频谱分析和包络统计建模提取多种定量超声参数，构建对应的特征图像",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2830,
-                "end_char": 2862
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fe1c8d910592",
+      "name": "肝细胞癌术后早期复发预测",
+      "desc": "术后早期复发影响患者长期生存",
+      "evidence": [
+       {
+        "quote": "肝细胞癌术后早期复发是影响患者长期生存的重要因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2655,
+         "end_char": 2678
         },
-        {
-          "id": "item-e1ad6d321543",
-          "name": "交叉注意力多模态深度学习模型",
-          "desc": "线性拼接、自注意力、交叉注意力融合策略",
-          "evidence": [
-            {
-              "quote": "设计了线性拼接、自注意力融合及交叉注意力融合等多种特征融合策略，构建用于术后早期复发预测的多模态深度学习模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2931,
-                "end_char": 2984
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-c5792a9d4c26",
-          "name": "转录组测序与免疫浸润分析",
-          "desc": "差异表达、通路富集、GSVA及免疫细胞浸润",
-          "evidence": [
-            {
-              "quote": "对早期复发肿瘤与对照组织开展差异表达分析、通路富集分析、GSVA 及免疫细胞浸润分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3062,
-                "end_char": 3103
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ],
-          "role": "配套-验证"
-        },
-        {
-          "id": "item-cf06c12f74ee",
-          "name": "Grad-CAM可视化",
-          "desc": "模型注意力集中于肿瘤实质及肿瘤—肝实质交界区域",
-          "evidence": [
-            {
-              "quote": "Grad-CAM 可视化结果表明，模型注意力主要集中于肿瘤实质及肿瘤—肝实质交界区域",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3184,
-                "end_char": 3225
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "98deb2002f0dd1ffb5f6"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08903341a87b",
-          "name": "交叉注意力模型预测性能",
-          "desc": "独立验证集与测试集中优于其他模型",
-          "evidence": [
-            {
-              "quote": "基于交叉注意力机制的多模态深度学习模型表现出较为稳定且优于其他模型的预测性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2999,
-                "end_char": 3036
-              },
-              "version": "98deb2002f0dd1ffb5f6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-46472199bf68",
+      "name": "缺乏基于术前信息的非侵入性风险评估方法",
+      "desc": "亟需发展非侵入性风险评估",
+      "evidence": [
+       {
+        "quote": "亟需发展基于术前信息的非侵入性风险评估方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2680,
+         "end_char": 2700
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fa38abf11dae",
+      "name": "超声射频信号定量特征提取",
+      "desc": "频谱分析和包络统计建模提取定量超声参数并构建特征图像",
+      "evidence": [
+       {
+        "quote": "通过频谱分析和包络统计建模提取多种定量超声参数，构建对应的特征图像",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2830,
+         "end_char": 2862
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-e1ad6d321543",
+      "name": "交叉注意力多模态深度学习模型",
+      "desc": "线性拼接、自注意力、交叉注意力融合策略",
+      "evidence": [
+       {
+        "quote": "设计了线性拼接、自注意力融合及交叉注意力融合等多种特征融合策略，构建用于术后早期复发预测的多模态深度学习模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2931,
+         "end_char": 2984
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c5792a9d4c26",
+      "name": "转录组测序与免疫浸润分析",
+      "desc": "差异表达、通路富集、GSVA及免疫细胞浸润",
+      "evidence": [
+       {
+        "quote": "对早期复发肿瘤与对照组织开展差异表达分析、通路富集分析、GSVA 及免疫细胞浸润分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3062,
+         "end_char": 3103
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
+      ],
+      "role": "配套-验证"
+     },
+     {
+      "id": "item-cf06c12f74ee",
+      "name": "Grad-CAM可视化",
+      "desc": "模型注意力集中于肿瘤实质及肿瘤—肝实质交界区域",
+      "evidence": [
+       {
+        "quote": "Grad-CAM 可视化结果表明，模型注意力主要集中于肿瘤实质及肿瘤—肝实质交界区域",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3184,
+         "end_char": 3225
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08903341a87b",
+      "name": "交叉注意力模型预测性能",
+      "desc": "独立验证集与测试集中优于其他模型",
+      "evidence": [
+       {
+        "quote": "基于交叉注意力机制的多模态深度学习模型表现出较为稳定且优于其他模型的预测性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2999,
+         "end_char": 3036
+        },
+        "version": "98deb2002f0dd1ffb5f6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-e1ad6d321543"
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-e1ad6d321543"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-46472199bf68"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "设计了线性拼接、自注意力融合及交叉注意力融合等多种特征融合策略，构建用于术后早期复发预测的多模态深度学习模型",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2931,
+       "end_char": 2984
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-46472199bf68"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "设计了线性拼接、自注意力融合及交叉注意力融合等多种特征融合策略，构建用于术后早期复发预测的多模态深度学习模型",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2931,
-            "end_char": 2984
-          },
-          "version": "98deb2002f0dd1ffb5f6"
-        }
-      ]
-    }
+      "version": "98deb2002f0dd1ffb5f6"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kong·Weixuan;Qiu·Leixin;Li·Qing;Huang·Zerong;Li·Lingling;He·Ni;Peng·Chuan;Han·Xu;Zheng·Wei;Zou·Ruhai",
-      "id": "out-1aa9512a7498",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy — Kong·Weixuan;Qiu·Leixin;Li·Qing;Huang·Zerong;Li·Lingling;He·Ni;Peng·Chuan;Han·Xu;Zheng·Wei;Zou·Ruhai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3420,
-            "end_char": 3660
-          },
-          "version": "98deb2002f0dd1ffb5f6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Nomogram to differentiate benign and malignant thyroid nodules in the American College of Radiology Thyroid Imaging Reporting and Data System level 5",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hu Ting;Li Zhengyi;Peng Chuan;Huang Libing;Li Huifang;Han Xu;Long Xingzhang;Huang Wei;Zou Ruhai",
-      "id": "out-38ebefcd5a9a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Nomogram to differentiate benign and malignant thyroid nodules in the American College of Radiology Thyroid Imaging Reporting and Data System level 5 — Hu Ting;Li Zhengyi;Peng Chuan;Huang Libing;Li Huifang;Han Xu;Long Xingzhang;Huang Wei;Zou Ruhai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3665,
-            "end_char": 3918
-          },
-          "version": "98deb2002f0dd1ffb5f6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Contrast-enhanced intraoperative ultrasound improved hepatic recurrence-free survival in initially unresectable colorectal cancer liver metastases",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Huifang;Shi Ming;Long Xingzhang;Huang Pinzhu;Peng Chuan;He Wei;Li Yuhong;Li Binkui;Yuan Yunfei;Qiu Jiliang;Zou Ruhai",
-      "id": "out-1d2688e917af",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Contrast-enhanced intraoperative ultrasound improved hepatic recurrence-free survival in initially unresectable colorectal cancer liver metastases — Li Huifang;Shi Ming;Long Xingzhang;Huang Pinzhu;Peng Chuan;He Wei;Li Yuhong;Li Binkui;Yuan Yunfei;Qiu Jiliang;Zou Ruhai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3923,
-            "end_char": 4197
-          },
-          "version": "98deb2002f0dd1ffb5f6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Contrast‐Enhanced Ultrasound Cine‐Based Deep Learning Model for Predicting the Response of Advanced Hepatocellular Carcinoma to Hepatic Arterial Infusion Chemotherapy Combined With Systemic Therapies",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Han;Chuan Peng;Si‐Min Ruan;Lingling Li;Minke He;Ming Shi;Bin Huang;Yudi Luo;Jingming Liu;Huiying Wen;Wei Wang;Jianhua Zhou;Minhua Lu;Xin Chen;Ruhai Zou;Zhong Liu",
-      "id": "out-585b8f09e670",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Contrast‐Enhanced Ultrasound Cine‐Based Deep Learning Model for Predicting the Response of Advanced Hepatocellular Carcinoma to Hepatic Arterial Infusion Chemotherapy Combined With Systemic Therapies — Xu Han;Chuan Peng;Si‐Min Ruan;Lingling Li;Minke He;Ming Shi;Bin Huang;Yudi Luo;Jingming Liu;Huiying Wen;Wei Wang;Jianhua Zhou;Minhua Lu;Xin Chen;Ruhai Zou;Zhong Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4202,
-            "end_char": 4576
-          },
-          "version": "98deb2002f0dd1ffb5f6"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kong·Weixuan;Qiu·Leixin;Li·Qing;Huang·Zerong;Li·Lingling;He·Ni;Peng·Chuan;Han·Xu;Zheng·Wei;Zou·Ruhai",
+    "id": "out-1aa9512a7498",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy — Kong·Weixuan;Qiu·Leixin;Li·Qing;Huang·Zerong;Li·Lingling;He·Ni;Peng·Chuan;Han·Xu;Zheng·Wei;Zou·Ruhai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3420,
+       "end_char": 3660
+      },
+      "version": "98deb2002f0dd1ffb5f6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Nomogram to differentiate benign and malignant thyroid nodules in the American College of Radiology Thyroid Imaging Reporting and Data System level 5",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hu Ting;Li Zhengyi;Peng Chuan;Huang Libing;Li Huifang;Han Xu;Long Xingzhang;Huang Wei;Zou Ruhai",
+    "id": "out-38ebefcd5a9a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Nomogram to differentiate benign and malignant thyroid nodules in the American College of Radiology Thyroid Imaging Reporting and Data System level 5 — Hu Ting;Li Zhengyi;Peng Chuan;Huang Libing;Li Huifang;Han Xu;Long Xingzhang;Huang Wei;Zou Ruhai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3665,
+       "end_char": 3918
+      },
+      "version": "98deb2002f0dd1ffb5f6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Contrast-enhanced intraoperative ultrasound improved hepatic recurrence-free survival in initially unresectable colorectal cancer liver metastases",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Huifang;Shi Ming;Long Xingzhang;Huang Pinzhu;Peng Chuan;He Wei;Li Yuhong;Li Binkui;Yuan Yunfei;Qiu Jiliang;Zou Ruhai",
+    "id": "out-1d2688e917af",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Contrast-enhanced intraoperative ultrasound improved hepatic recurrence-free survival in initially unresectable colorectal cancer liver metastases — Li Huifang;Shi Ming;Long Xingzhang;Huang Pinzhu;Peng Chuan;He Wei;Li Yuhong;Li Binkui;Yuan Yunfei;Qiu Jiliang;Zou Ruhai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3923,
+       "end_char": 4197
+      },
+      "version": "98deb2002f0dd1ffb5f6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Contrast‐Enhanced Ultrasound Cine‐Based Deep Learning Model for Predicting the Response of Advanced Hepatocellular Carcinoma to Hepatic Arterial Infusion Chemotherapy Combined With Systemic Therapies",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Han;Chuan Peng;Si‐Min Ruan;Lingling Li;Minke He;Ming Shi;Bin Huang;Yudi Luo;Jingming Liu;Huiying Wen;Wei Wang;Jianhua Zhou;Minhua Lu;Xin Chen;Ruhai Zou;Zhong Liu",
+    "id": "out-585b8f09e670",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Contrast‐Enhanced Ultrasound Cine‐Based Deep Learning Model for Predicting the Response of Advanced Hepatocellular Carcinoma to Hepatic Arterial Infusion Chemotherapy Combined With Systemic Therapies — Xu Han;Chuan Peng;Si‐Min Ruan;Lingling Li;Minke He;Ming Shi;Bin Huang;Yudi Luo;Jingming Liu;Huiying Wen;Wei Wang;Jianhua Zhou;Minhua Lu;Xin Chen;Ruhai Zou;Zhong Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4202,
+       "end_char": 4576
+      },
+      "version": "98deb2002f0dd1ffb5f6"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "98deb2002f0dd1ffb5f6",
+ "source": {
+  "rel": "2022_2025_82171957_邹如海_基于超声射频信号的神经网络对早期复发性肝细胞癌肿瘤异质性的研究.md",
+  "title": "2022_2025_82171957_邹如海_基于超声射频信号的神经网络对早期复发性肝细胞癌肿瘤异质性的研究",
+  "kind": "text",
+  "sha256": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.148416+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171957_邹如海_基于超声射频信号的神经网络对早期复发性肝细胞癌肿瘤异质性的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+  "text_sha256": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于超声射频信号的神经网络对早期复发性肝细胞癌肿瘤异质性的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于超声射频信号的神经网络对早期复发性肝细胞癌肿瘤异质性的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82171957",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 82171957 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 218 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 中山大学 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "邹如海",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 邹如海 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171957"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 55.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:05:21.753379+00:00",
+   "ended_at": "2026-12-04T02:05:47.072205+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "89c6b53123d6554e1efb5c360f8174582d3f5c165539ed69e59532630473e9ff",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:05:47.081699+00:00"
 }

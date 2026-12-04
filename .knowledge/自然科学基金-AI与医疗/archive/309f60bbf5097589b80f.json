@@ -1,270 +1,469 @@
 {
-  "doc_id": "309f60bbf5097589b80f",
-  "version": "6a8eac8e1be17ade3bd6",
-  "source_hash": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+ "doc_id": "309f60bbf5097589b80f",
+ "version": "6a8eac8e1be17ade3bd6",
+ "source_hash": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:35:45.053119+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b310bb5c183a",
-          "name": "脑年龄预测与神经疾病分类",
-          "desc": "基于多模态影像",
-          "evidence": [
-            {
-              "quote": "基于影像数据进行脑年龄预测成为脑科学研究的一个新兴领域",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 704,
-                "end_char": 730
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8d50a7b725ed",
-          "name": "传统机器学习脑年龄预测误差有待提高",
-          "desc": "依赖人工特征",
-          "evidence": [
-            {
-              "quote": "先前的大多数研究采用传统的机器学习方法，基于人工特征构建脑年龄预测模型，预测误差有待进一步提高",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 732,
-                "end_char": 778
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-dbb5b28be255",
-          "name": "双通道图卷积神经网络",
-          "desc": "改进拓扑相似约束损失函数",
-          "evidence": [
-            {
-              "quote": "提出一个双通道图卷积神经网络模型，改进拓扑相似约束损失函数",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2831,
-                "end_char": 2859
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b310bb5c183a",
+      "name": "脑年龄预测与神经疾病分类",
+      "desc": "基于多模态影像",
+      "evidence": [
+       {
+        "quote": "基于影像数据进行脑年龄预测成为脑科学研究的一个新兴领域",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 704,
+         "end_char": 730
         },
-        {
-          "id": "item-8165a5ad0836",
-          "name": "带符号曲率图神经网络",
-          "desc": "缓解过挤压",
-          "evidence": [
-            {
-              "quote": "提出带符号曲率图神经网络，通过节点特征间的互信息和脑网络的Ollivier-Ricci矩阵重构邻接矩阵",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2942,
-                "end_char": 2992
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ],
-          "role": "关键创新"
+        "version": "6a8eac8e1be17ade3bd6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8d50a7b725ed",
+      "name": "传统机器学习脑年龄预测误差有待提高",
+      "desc": "依赖人工特征",
+      "evidence": [
+       {
+        "quote": "先前的大多数研究采用传统的机器学习方法，基于人工特征构建脑年龄预测模型，预测误差有待进一步提高",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 732,
+         "end_char": 778
         },
-        {
-          "id": "item-d075082ee43e",
-          "name": "因果启发的图Transformer",
-          "desc": "识别因果脑区与连接",
-          "evidence": [
-            {
-              "quote": "提出因果启发的图Transformer模型，识别出与标签有因果关系的脑区和连接，在MCI进展预测中取得最高分类准确率",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3221,
-                "end_char": 3278
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "6a8eac8e1be17ade3bd6"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-176168fc93a1",
-          "name": "脑年龄预测MAE最优",
-          "desc": "6个数据集",
-          "evidence": [
-            {
-              "quote": "脑年龄预测的实验结果表明，我们的模型在6个数据集上都取得了最好的平均绝对误差性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3023,
-                "end_char": 3062
-              },
-              "version": "6a8eac8e1be17ade3bd6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-dbb5b28be255",
+      "name": "双通道图卷积神经网络",
+      "desc": "改进拓扑相似约束损失函数",
+      "evidence": [
+       {
+        "quote": "提出一个双通道图卷积神经网络模型，改进拓扑相似约束损失函数",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2831,
+         "end_char": 2859
+        },
+        "version": "6a8eac8e1be17ade3bd6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-8165a5ad0836",
+      "name": "带符号曲率图神经网络",
+      "desc": "缓解过挤压",
+      "evidence": [
+       {
+        "quote": "提出带符号曲率图神经网络，通过节点特征间的互信息和脑网络的Ollivier-Ricci矩阵重构邻接矩阵",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2942,
+         "end_char": 2992
+        },
+        "version": "6a8eac8e1be17ade3bd6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d075082ee43e",
+      "name": "因果启发的图Transformer",
+      "desc": "识别因果脑区与连接",
+      "evidence": [
+       {
+        "quote": "提出因果启发的图Transformer模型，识别出与标签有因果关系的脑区和连接，在MCI进展预测中取得最高分类准确率",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3221,
+         "end_char": 3278
+        },
+        "version": "6a8eac8e1be17ade3bd6"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-176168fc93a1",
+      "name": "脑年龄预测MAE最优",
+      "desc": "6个数据集",
+      "evidence": [
+       {
+        "quote": "脑年龄预测的实验结果表明，我们的模型在6个数据集上都取得了最好的平均绝对误差性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3023,
+         "end_char": 3062
+        },
+        "version": "6a8eac8e1be17ade3bd6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Limitations of clinical trial sample size estimate by subtraction of two measurements",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Kewei;Guo Xiaojuan;Pan Rong;Xiong Chengjie;Danielle J. Harvey;Chen Yinghua;Yao Li;Su Yi;Eric M. Reiman",
-      "id": "out-8b65e0ddb1b5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Limitations of clinical trial sample size estimate by subtraction of two measurements — Chen Kewei;Guo Xiaojuan;Pan Rong;Xiong Chengjie;Danielle J. Harvey;Chen Yinghua;Yao Li;Su Yi;Eric M. Reiman",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3363,
-            "end_char": 3564
-          },
-          "version": "6a8eac8e1be17ade3bd6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Estimating the connectional brain template based on multi-view networks with bi-channel graph neural network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Jingming;Lyu Zhengyuan;Li Ke;Yao Li;Guo Xiaojuan",
-      "id": "out-c16a3713f55a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Estimating the connectional brain template based on multi-view networks with bi-channel graph neural network — Li Jingming;Lyu Zhengyuan;Li Ke;Yao Li;Guo Xiaojuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3569,
-            "end_char": 3737
-          },
-          "version": "6a8eac8e1be17ade3bd6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The Coupled Representation of Hierarchical Features for Mild Cognitive Impairment and Alzheimer's Disease Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Ke;Li Qing;Yao Li;Guo Xiaojuan",
-      "id": "out-5dd36951d1c5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The Coupled Representation of Hierarchical Features for Mild Cognitive Impairment and Alzheimer's Disease Classification — Liu Ke;Li Qing;Yao Li;Guo Xiaojuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3742,
-            "end_char": 3905
-          },
-          "version": "6a8eac8e1be17ade3bd6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Tracking Age‐Related Topological Changes in Individual Brain Morphological Networks Across the Human Lifespan",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Jingming;Wang Qian;Li Ke;Yao Li;Guo Xiaojuan",
-      "id": "out-cdb9f808ba24",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Tracking Age‐Related Topological Changes in Individual Brain Morphological Networks Across the Human Lifespan — Li Jingming;Wang Qian;Li Ke;Yao Li;Guo Xiaojuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3910,
-            "end_char": 4075
-          },
-          "version": "6a8eac8e1be17ade3bd6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting resting-state brain functional connectivity from the structural connectome using the heat diffusion model: a multiple-timescale fusion method",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lv Zhengyuan;Li Jingming;Yao Li;Guo Xiaojuan",
-      "id": "out-37357fb2b0b9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting resting-state brain functional connectivity from the structural connectome using the heat diffusion model: a multiple-timescale fusion method — Lv Zhengyuan;Li Jingming;Yao Li;Guo Xiaojuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4080,
-            "end_char": 4285
-          },
-          "version": "6a8eac8e1be17ade3bd6"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Limitations of clinical trial sample size estimate by subtraction of two measurements",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Kewei;Guo Xiaojuan;Pan Rong;Xiong Chengjie;Danielle J. Harvey;Chen Yinghua;Yao Li;Su Yi;Eric M. Reiman",
+    "id": "out-8b65e0ddb1b5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Limitations of clinical trial sample size estimate by subtraction of two measurements — Chen Kewei;Guo Xiaojuan;Pan Rong;Xiong Chengjie;Danielle J. Harvey;Chen Yinghua;Yao Li;Su Yi;Eric M. Reiman",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3363,
+       "end_char": 3564
+      },
+      "version": "6a8eac8e1be17ade3bd6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Estimating the connectional brain template based on multi-view networks with bi-channel graph neural network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Jingming;Lyu Zhengyuan;Li Ke;Yao Li;Guo Xiaojuan",
+    "id": "out-c16a3713f55a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Estimating the connectional brain template based on multi-view networks with bi-channel graph neural network — Li Jingming;Lyu Zhengyuan;Li Ke;Yao Li;Guo Xiaojuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3569,
+       "end_char": 3737
+      },
+      "version": "6a8eac8e1be17ade3bd6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The Coupled Representation of Hierarchical Features for Mild Cognitive Impairment and Alzheimer's Disease Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Ke;Li Qing;Yao Li;Guo Xiaojuan",
+    "id": "out-5dd36951d1c5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The Coupled Representation of Hierarchical Features for Mild Cognitive Impairment and Alzheimer's Disease Classification — Liu Ke;Li Qing;Yao Li;Guo Xiaojuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3742,
+       "end_char": 3905
+      },
+      "version": "6a8eac8e1be17ade3bd6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Tracking Age‐Related Topological Changes in Individual Brain Morphological Networks Across the Human Lifespan",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Jingming;Wang Qian;Li Ke;Yao Li;Guo Xiaojuan",
+    "id": "out-cdb9f808ba24",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Tracking Age‐Related Topological Changes in Individual Brain Morphological Networks Across the Human Lifespan — Li Jingming;Wang Qian;Li Ke;Yao Li;Guo Xiaojuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3910,
+       "end_char": 4075
+      },
+      "version": "6a8eac8e1be17ade3bd6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting resting-state brain functional connectivity from the structural connectome using the heat diffusion model: a multiple-timescale fusion method",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lv Zhengyuan;Li Jingming;Yao Li;Guo Xiaojuan",
+    "id": "out-37357fb2b0b9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting resting-state brain functional connectivity from the structural connectome using the heat diffusion model: a multiple-timescale fusion method — Lv Zhengyuan;Li Jingming;Yao Li;Guo Xiaojuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4080,
+       "end_char": 4285
+      },
+      "version": "6a8eac8e1be17ade3bd6"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      }
-    },
-    "consistent": true
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "6a8eac8e1be17ade3bd6",
+ "source": {
+  "rel": "2021_2024_62071051_郭小娟_基于多模态影像深度学习的脑年龄预测模型研究.md",
+  "title": "2021_2024_62071051_郭小娟_基于多模态影像深度学习的脑年龄预测模型研究",
+  "kind": "text",
+  "sha256": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.610558+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_62071051_郭小娟_基于多模态影像深度学习的脑年龄预测模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+  "text_sha256": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于多模态影像深度学习的脑年龄预测模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于多模态影像深度学习的脑年龄预测模型研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62071051",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62071051",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京师范大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 北京师范大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "郭小娟",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 郭小娟",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62071051"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "56.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 56.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:32:56.352392+00:00",
+   "ended_at": "2026-12-04T02:33:11.523482+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a3625b3def802e8d24fcfaf6b40dd9fc64bce2d1d8d83c714c2b124a0d2fdcae",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:33:11.531866+00:00"
 }

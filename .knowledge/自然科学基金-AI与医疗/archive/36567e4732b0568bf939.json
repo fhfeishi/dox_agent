@@ -1,336 +1,535 @@
 {
-  "doc_id": "36567e4732b0568bf939",
-  "version": "5f78519bae2cf148e37b",
-  "source_hash": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+ "doc_id": "36567e4732b0568bf939",
+ "version": "5f78519bae2cf148e37b",
+ "source_hash": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:37:19.894439+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-35bdbd954215",
-          "name": "胃早癌辅助诊断",
-          "desc": "治疗效果取决于早期诊断",
-          "evidence": [
-            {
-              "quote": "胃癌是我国最常见的恶性肿瘤之一，其治疗效果取决于能否早期诊断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 660,
-                "end_char": 689
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b2e3293b20db",
-          "name": "胃癌早期诊断率不足10%",
-          "desc": "基层认识不足且免疫组化成本高",
-          "evidence": [
-            {
-              "quote": "胃癌早期诊断率不足10%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 803,
-                "end_char": 814
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ]
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-35bdbd954215",
+      "name": "胃早癌辅助诊断",
+      "desc": "治疗效果取决于早期诊断",
+      "evidence": [
+       {
+        "quote": "胃癌是我国最常见的恶性肿瘤之一，其治疗效果取决于能否早期诊断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 660,
+         "end_char": 689
         },
-        {
-          "id": "item-0b565a338ca3",
-          "name": "基层医师认识不足与免疫组化检测限制",
-          "desc": "费用高、设备要求高",
-          "evidence": [
-            {
-              "quote": "我国基层医师对胃早癌病理体征及分子特征认识不足、高昂的免疫组化检测费用和对设备过高的要求限制了胃早癌精准医疗的广泛开展",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3526,
-                "end_char": 3584
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ]
-        }
+        "version": "5f78519bae2cf148e37b"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a3da236caff6",
-          "name": "硬示例引导CNN",
-          "desc": "肿瘤分类方法",
-          "evidence": [
-            {
-              "quote": "并提出了一种有效的肿瘤分类方法，称为硬示例引-CNN",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3744,
-                "end_char": 3769
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ],
-          "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b2e3293b20db",
+      "name": "胃癌早期诊断率不足10%",
+      "desc": "基层认识不足且免疫组化成本高",
+      "evidence": [
+       {
+        "quote": "胃癌早期诊断率不足10%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 803,
+         "end_char": 814
         },
-        {
-          "id": "item-2bf169bb6661",
-          "name": "共同学习架构增强硬样本",
-          "desc": "无需干净注释",
-          "evidence": [
-            {
-              "quote": "提出的共同学习架构增强硬样本可以直接应用于真实世界的数据集，而无需使用干净的注释",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3774,
-                "end_char": 3813
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "5f78519bae2cf148e37b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4482814fb1f3",
-          "name": "早期胃癌辅助诊断系统",
-          "desc": "基于人工智能模型",
-          "evidence": [
-            {
-              "quote": "课题借助人工智能模型，构建早期胃癌辅助诊断系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3720,
-                "end_char": 3742
-              },
-              "version": "5f78519bae2cf148e37b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     },
+     {
+      "id": "item-0b565a338ca3",
+      "name": "基层医师认识不足与免疫组化检测限制",
+      "desc": "费用高、设备要求高",
+      "evidence": [
+       {
+        "quote": "我国基层医师对胃早癌病理体征及分子特征认识不足、高昂的免疫组化检测费用和对设备过高的要求限制了胃早癌精准医疗的广泛开展",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3526,
+         "end_char": 3584
+        },
+        "version": "5f78519bae2cf148e37b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a3da236caff6",
+      "name": "硬示例引导CNN",
+      "desc": "肿瘤分类方法",
+      "evidence": [
+       {
+        "quote": "并提出了一种有效的肿瘤分类方法，称为硬示例引-CNN",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3744,
+         "end_char": 3769
+        },
+        "version": "5f78519bae2cf148e37b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-2bf169bb6661",
+      "name": "共同学习架构增强硬样本",
+      "desc": "无需干净注释",
+      "evidence": [
+       {
+        "quote": "提出的共同学习架构增强硬样本可以直接应用于真实世界的数据集，而无需使用干净的注释",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3774,
+         "end_char": 3813
+        },
+        "version": "5f78519bae2cf148e37b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4482814fb1f3",
+      "name": "早期胃癌辅助诊断系统",
+      "desc": "基于人工智能模型",
+      "evidence": [
+       {
+        "quote": "课题借助人工智能模型，构建早期胃癌辅助诊断系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3720,
+         "end_char": 3742
+        },
+        "version": "5f78519bae2cf148e37b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "胃超高分化腺癌12例临床病理学特征分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "侯卫华;段心科;侯卫东;刘艳晓;王俊宏;王新钊;马丽娟;石中月;李启萌;金木兰",
-      "id": "out-29fac35f427f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 胃超高分化腺癌12例临床病理学特征分析 — 侯卫华;段心科;侯卫东;刘艳晓;王俊宏;王新钊;马丽娟;石中月;李启萌;金木兰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3854,
-            "end_char": 3921
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于卷积神经网络的胃癌病理诊断的应用及进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "郭昕萌;赵宏颖;石中月;王莹;金木兰",
-      "id": "out-556e66eb5b22",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于卷积神经网络的胃癌病理诊断的应用及进展 — 郭昕萌;赵宏颖;石中月;王莹;金木兰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3926,
-            "end_char": 3974
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning for automatic diagnosis of gastric dysplasia using whole-slide histopathology images in endoscopic specimens",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhongyue Shi;Chuang Zhu;Yu Zhang;Yakun Wang;Weihua Hou;Xue Li;Jun Lu;Xinmeng Guo;Feng Xu;Xingran Jiang;Ying Wang;Jun Liu;Mulan Jin",
-      "id": "out-f8765e18a47b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning for automatic diagnosis of gastric dysplasia using whole-slide histopathology images in endoscopic specimens — Zhongyue Shi;Chuang Zhu;Yu Zhang;Yakun Wang;Weihua Hou;Xue Li;Jun Lu;Xinmeng Guo;Feng Xu;Xingran Jiang;Ying Wang;Jun Liu;Mulan Jin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3979,
-            "end_char": 4240
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-level colonoscopy malignant tissue detection with adversarial CAC-UNet",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhu Chuang;Mei Ke;Peng Ting;Luo Yihao;Liu Jun;Wang Ying;Jin Mulan",
-      "id": "out-09f00f754cb6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-level colonoscopy malignant tissue detection with adversarial CAC-UNet — Zhu Chuang;Mei Ke;Peng Ting;Luo Yihao;Liu Jun;Wang Ying;Jin Mulan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4245,
-            "end_char": 4395
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Hard Sample Aware Noise Robust Learning for Histopathology Image Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chuang Zhu;Wenkai Chen;Ting Peng;Ying Wang;Mulan Jin",
-      "id": "out-e54c3c5c3d98",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Hard Sample Aware Noise Robust Learning for Histopathology Image Classification — Chuang Zhu;Wenkai Chen;Ting Peng;Ying Wang;Mulan Jin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4400,
-            "end_char": 4540
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Noise Robust Learning with Hard Example Aware for Pathological Image classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ting Peng;Chuang Zhu;Yihao Luo;Jun Liu;Ying Wang;Mulan Jin",
-      "id": "out-92dab1620de5",
-      "evidence": [
-        {
-          "quote": "[会议论文] Noise Robust Learning with Hard Example Aware for Pathological Image classification — Ting Peng;Chuang Zhu;Yihao Luo;Jun Liu;Ying Wang;Mulan Jin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4545,
-            "end_char": 4695
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Pathological Image Classification Based on Hard Example Guided CNN",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Ying;Peng Ting;Duan Jiajia;Zhu Chuang;Liu Jun;Ye Jiandong;Jin Mulan",
-      "id": "out-a8f89e025553",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Pathological Image Classification Based on Hard Example Guided CNN — Wang Ying;Peng Ting;Duan Jiajia;Zhu Chuang;Liu Jun;Ye Jiandong;Jin Mulan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4700,
-            "end_char": 4847
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Ischemic Stroke Lesion Segmentation Using Multi-Plane Information Fusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Long;Song Ruoning;Wang Yuanyuan;Zhu Chuang;Liu Jun;Yang Jie;Liu Lian",
-      "id": "out-da39b6a21fc1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Ischemic Stroke Lesion Segmentation Using Multi-Plane Information Fusion — Zhang Long;Song Ruoning;Wang Yuanyuan;Zhu Chuang;Liu Jun;Yang Jie;Liu Lian",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4852,
-            "end_char": 5007
-          },
-          "version": "5f78519bae2cf148e37b"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "胃超高分化腺癌12例临床病理学特征分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "侯卫华;段心科;侯卫东;刘艳晓;王俊宏;王新钊;马丽娟;石中月;李启萌;金木兰",
+    "id": "out-29fac35f427f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 胃超高分化腺癌12例临床病理学特征分析 — 侯卫华;段心科;侯卫东;刘艳晓;王俊宏;王新钊;马丽娟;石中月;李启萌;金木兰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3854,
+       "end_char": 3921
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于卷积神经网络的胃癌病理诊断的应用及进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "郭昕萌;赵宏颖;石中月;王莹;金木兰",
+    "id": "out-556e66eb5b22",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于卷积神经网络的胃癌病理诊断的应用及进展 — 郭昕萌;赵宏颖;石中月;王莹;金木兰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3926,
+       "end_char": 3974
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning for automatic diagnosis of gastric dysplasia using whole-slide histopathology images in endoscopic specimens",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhongyue Shi;Chuang Zhu;Yu Zhang;Yakun Wang;Weihua Hou;Xue Li;Jun Lu;Xinmeng Guo;Feng Xu;Xingran Jiang;Ying Wang;Jun Liu;Mulan Jin",
+    "id": "out-f8765e18a47b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning for automatic diagnosis of gastric dysplasia using whole-slide histopathology images in endoscopic specimens — Zhongyue Shi;Chuang Zhu;Yu Zhang;Yakun Wang;Weihua Hou;Xue Li;Jun Lu;Xinmeng Guo;Feng Xu;Xingran Jiang;Ying Wang;Jun Liu;Mulan Jin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3979,
+       "end_char": 4240
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-level colonoscopy malignant tissue detection with adversarial CAC-UNet",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhu Chuang;Mei Ke;Peng Ting;Luo Yihao;Liu Jun;Wang Ying;Jin Mulan",
+    "id": "out-09f00f754cb6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-level colonoscopy malignant tissue detection with adversarial CAC-UNet — Zhu Chuang;Mei Ke;Peng Ting;Luo Yihao;Liu Jun;Wang Ying;Jin Mulan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4245,
+       "end_char": 4395
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Hard Sample Aware Noise Robust Learning for Histopathology Image Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chuang Zhu;Wenkai Chen;Ting Peng;Ying Wang;Mulan Jin",
+    "id": "out-e54c3c5c3d98",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Hard Sample Aware Noise Robust Learning for Histopathology Image Classification — Chuang Zhu;Wenkai Chen;Ting Peng;Ying Wang;Mulan Jin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4400,
+       "end_char": 4540
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Noise Robust Learning with Hard Example Aware for Pathological Image classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ting Peng;Chuang Zhu;Yihao Luo;Jun Liu;Ying Wang;Mulan Jin",
+    "id": "out-92dab1620de5",
+    "evidence": [
+     {
+      "quote": "[会议论文] Noise Robust Learning with Hard Example Aware for Pathological Image classification — Ting Peng;Chuang Zhu;Yihao Luo;Jun Liu;Ying Wang;Mulan Jin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4545,
+       "end_char": 4695
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Pathological Image Classification Based on Hard Example Guided CNN",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Ying;Peng Ting;Duan Jiajia;Zhu Chuang;Liu Jun;Ye Jiandong;Jin Mulan",
+    "id": "out-a8f89e025553",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Pathological Image Classification Based on Hard Example Guided CNN — Wang Ying;Peng Ting;Duan Jiajia;Zhu Chuang;Liu Jun;Ye Jiandong;Jin Mulan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4700,
+       "end_char": 4847
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Ischemic Stroke Lesion Segmentation Using Multi-Plane Information Fusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Long;Song Ruoning;Wang Yuanyuan;Zhu Chuang;Liu Jun;Yang Jie;Liu Lian",
+    "id": "out-da39b6a21fc1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Ischemic Stroke Lesion Segmentation Using Multi-Plane Information Fusion — Zhang Long;Song Ruoning;Wang Yuanyuan;Zhu Chuang;Liu Jun;Yang Jie;Liu Lian",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4852,
+       "end_char": 5007
+      },
+      "version": "5f78519bae2cf148e37b"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5f78519bae2cf148e37b",
+ "source": {
+  "rel": "2020_2023_81972248_金木兰_基于多源影像及分子特征关联的胃早癌辅助诊断关键技术研究.md",
+  "title": "2020_2023_81972248_金木兰_基于多源影像及分子特征关联的胃早癌辅助诊断关键技术研究",
+  "kind": "text",
+  "sha256": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.535326+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2023_81972248_金木兰_基于多源影像及分子特征关联的胃早癌辅助诊断关键技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+  "text_sha256": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于多源影像及分子特征关联的胃早癌辅助诊断关键技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于多源影像及分子特征关联的胃早癌辅助诊断关键技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "81972248",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 81972248",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "首都医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 首都医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "金木兰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 金木兰",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2020-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81972248"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:35:40.587182+00:00",
+   "ended_at": "2026-12-04T02:35:53.428112+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "662702b99725ff4354e8d1316f7d32e46553f81988b711f0eaab38342bac052d",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:35:53.447153+00:00"
 }

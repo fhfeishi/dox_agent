@@ -13,6 +13,7 @@ from .. import task_models
 from ..agent import providers
 from ..agent.config import get_settings
 from ..agent.models import provider_secret as _provider_secret
+from ..auth import CURRENT_USER
 from .research import redact
 
 logger = logging.getLogger(__name__)
@@ -56,10 +57,11 @@ def config():
     # 资料审查的型号也由「系统管理 → 模型接入」定（2026-12-02）：三类任务同一处配置，
     # 不再靠 REVIEW_MODEL_NAME 这种只能改 .env 的隐式开关。显式设了 REVIEW_MODEL_* 仍优先，
     # 保留给需要单独接一台审查模型的部署。
-    chosen = task_models.choice(settings.state_dir, "review")
+    # 用户自己配的优先（设计 §7.8）；没配就回落全局那份。
+    chosen = task_models.choice(settings.state_dir, "review", CURRENT_USER.get())
     # 思考模式跟这一类任务的设置走（2026-12-03 用户定：默认开）。显式 REVIEW_MODEL_* 换过型号时
     # 仍按目录里这个任务的选择发字段，供应商不认就会忽略，不会因此失败。
-    wanted = task_models.thinking(settings.state_dir, "review")
+    wanted = task_models.thinking(settings.state_dir, "review", CURRENT_USER.get())
     catalogued = providers.resolve(*chosen)
     provider_key = ""
     if catalogued is not None:

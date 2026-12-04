@@ -1,429 +1,628 @@
 {
-  "doc_id": "335cbf736d618f72e6cd",
-  "version": "ce84e45c48d21f1fe6e1",
-  "source_hash": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+ "doc_id": "335cbf736d618f72e6cd",
+ "version": "ce84e45c48d21f1fe6e1",
+ "source_hash": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:37:19.759113+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d075b05d91b3",
-          "name": "肾脏病理诊断",
-          "desc": "肾活检病理是肾脏疾病诊断金标准",
-          "evidence": [
-            {
-              "quote": "肾活检病理是肾脏疾病诊断的金标准",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2612,
-                "end_char": 2627
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cb5c274e439f",
-          "name": "现有肾脏病理AI研究准确率和效率有待提升",
-          "desc": "主要集中在肾小球及基本结构识别",
-          "evidence": [
-            {
-              "quote": "现有研究主要集中在对肾小球及基本结构的识别，准确率和效率有待提升",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 792,
-                "end_char": 823
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c6b923eb38b3",
-          "name": "肾脏病理分析系统ARPS",
-          "desc": "识别和量化肾小球病变类型及固有细胞",
-          "evidence": [
-            {
-              "quote": "利用人工智能算法，构建了肾脏病理分析系统（ARPS），实现了对肾小球病变类型及球内固有细胞的精准识别和量化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2658,
-                "end_char": 2710
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c1197b4a15a5",
-          "name": "ARPS识别效果",
-          "desc": "与初级病理医生相近并明显缩短时间",
-          "evidence": [
-            {
-              "quote": "ARPS的识别效果与初级病理医生相近，明显缩短时间",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2712,
-                "end_char": 2736
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d075b05d91b3",
+      "name": "肾脏病理诊断",
+      "desc": "肾活检病理是肾脏疾病诊断金标准",
+      "evidence": [
+       {
+        "quote": "肾活检病理是肾脏疾病诊断的金标准",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2612,
+         "end_char": 2627
         },
-        {
-          "id": "item-e8509e4494c8",
-          "name": "糖尿病肾病KW结节识别",
-          "desc": "识别晚期特有Kimmelstiel-Wilson结节",
-          "evidence": [
-            {
-              "quote": "能准确识别糖尿病肾病中晚期特有的Kimmelstiel-Wilson（KW）结节",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2753,
-                "end_char": 2792
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-b5b3252bd359",
-          "name": "移植肾IgA肾病多中心验证",
-          "desc": "验证应用价值",
-          "evidence": [
-            {
-              "quote": "通过多中心数据，进一步验证该系统在移植肾IgA肾病中的应用价值",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2835,
-                "end_char": 2865
-              },
-              "version": "ce84e45c48d21f1fe6e1"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "ce84e45c48d21f1fe6e1"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cb5c274e439f",
+      "name": "现有肾脏病理AI研究准确率和效率有待提升",
+      "desc": "主要集中在肾小球及基本结构识别",
+      "evidence": [
+       {
+        "quote": "现有研究主要集中在对肾小球及基本结构的识别，准确率和效率有待提升",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 792,
+         "end_char": 823
+        },
+        "version": "ce84e45c48d21f1fe6e1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c6b923eb38b3",
+      "name": "肾脏病理分析系统ARPS",
+      "desc": "识别和量化肾小球病变类型及固有细胞",
+      "evidence": [
+       {
+        "quote": "利用人工智能算法，构建了肾脏病理分析系统（ARPS），实现了对肾小球病变类型及球内固有细胞的精准识别和量化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2658,
+         "end_char": 2710
+        },
+        "version": "ce84e45c48d21f1fe6e1"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c1197b4a15a5",
+      "name": "ARPS识别效果",
+      "desc": "与初级病理医生相近并明显缩短时间",
+      "evidence": [
+       {
+        "quote": "ARPS的识别效果与初级病理医生相近，明显缩短时间",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2712,
+         "end_char": 2736
+        },
+        "version": "ce84e45c48d21f1fe6e1"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-e8509e4494c8",
+      "name": "糖尿病肾病KW结节识别",
+      "desc": "识别晚期特有Kimmelstiel-Wilson结节",
+      "evidence": [
+       {
+        "quote": "能准确识别糖尿病肾病中晚期特有的Kimmelstiel-Wilson（KW）结节",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2753,
+         "end_char": 2792
+        },
+        "version": "ce84e45c48d21f1fe6e1"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-b5b3252bd359",
+      "name": "移植肾IgA肾病多中心验证",
+      "desc": "验证应用价值",
+      "evidence": [
+       {
+        "quote": "通过多中心数据，进一步验证该系统在移植肾IgA肾病中的应用价值",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2835,
+         "end_char": 2865
+        },
+        "version": "ce84e45c48d21f1fe6e1"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能肾脏病理分析系统在膜性肾病中的应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "梁冬梅;雷群娟;刘许蒙;徐峰;梁少姗;梁丹丹;杨帆;曾彩虹",
-      "id": "out-c54476a0964b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能肾脏病理分析系统在膜性肾病中的应用 — 梁冬梅;雷群娟;刘许蒙;徐峰;梁少姗;梁丹丹;杨帆;曾彩虹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3139,
-            "end_char": 3198
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能与肾脏疾病",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘章锁;张路霞;沈百荣;曾彩虹;刘新奎",
-      "id": "out-98df501e3e47",
-      "evidence": [
-        {
-          "quote": "[专著] 人工智能与肾脏疾病 — 刘章锁;张路霞;沈百荣;曾彩虹;刘新奎",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3203,
-            "end_char": 3238
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Using digital whole-slide images to evaluate renal amyloid deposition and its association with clinical features and outcomes of AL amyloidosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yun Fan;Dandan Liang;Haochen Rui;Feng Xu;Yuanyuan Xia;Fan Yang;Shaoshan Liang;Xiaodong Zhu;Mingchao Zhang;Xianghua Huang;Caihong Zeng",
-      "id": "out-8837631838b5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Using digital whole-slide images to evaluate renal amyloid deposition and its association with clinical features and outcomes of AL amyloidosis — Yun Fan;Dandan Liang;Haochen Rui;Feng Xu;Yuanyuan Xia;Fan Yang;Shaoshan Liang;Xiaodong Zhu;Mingchao Zhang;Xianghua Huang;Caihong Zeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3243,
-            "end_char": 3528
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能辅助识别IgA肾病和过敏性紫癜性肾炎的肾小球病理特征",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘许蒙;雷群娟;梁冬梅;钟永忠;方惠文;徐峰;梁丹丹;梁少姗;杨帆;曾彩虹",
-      "id": "out-0c8fd127bb06",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能辅助识别IgA肾病和过敏性紫癜性肾炎的肾小球病理特征 — 刘许蒙;雷群娟;梁冬梅;钟永忠;方惠文;徐峰;梁丹丹;梁少姗;杨帆;曾彩虹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3533,
-            "end_char": 3609
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The spectrum of biopsy-proven kidney diseases, causes, and renal outcomes in acute kidney injury patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zulihumaer Abuduwupuer;Qunjuan Lei;Shaoshan Liang;Feng Xu;Dandan Liang;Xue Yang;Xumeng Liu;Caihong Zeng",
-      "id": "out-0d13b1e0b00c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The spectrum of biopsy-proven kidney diseases, causes, and renal outcomes in acute kidney injury patients — Zulihumaer Abuduwupuer;Qunjuan Lei;Shaoshan Liang;Feng Xu;Dandan Liang;Xue Yang;Xumeng Liu;Caihong Zeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3614,
-            "end_char": 3831
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能在移植肾脏病理中的应用进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘许蒙;曾彩虹",
-      "id": "out-c3561f449356",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能在移植肾脏病理中的应用进展 — 刘许蒙;曾彩虹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3836,
-            "end_char": 3869
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Artificial intelligence assists identification and pathologic classification of glomerular lesions in patients with diabetic nephropathy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qunjuan Lei;Xiaoshuai Hou;Xumeng Liu;Dongmei Liang;Yun Fan;Feng Xu;Shaoshan Liang;Dandan Liang;Jing Yang;Guotong Xie;Zhihong Liu;Caihong Zeng",
-      "id": "out-e4961a1132d5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Artificial intelligence assists identification and pathologic classification of glomerular lesions in patients with diabetic nephropathy — Qunjuan Lei;Xiaoshuai Hou;Xumeng Liu;Dongmei Liang;Yun Fan;Feng Xu;Shaoshan Liang;Dandan Liang;Jing Yang;Guotong Xie;Zhihong Liu;Caihong Zeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3874,
-            "end_char": 4160
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能在肾脏病理的应用前景",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "雷群娟;曾彩虹",
-      "id": "out-8b8dae661fdc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能在肾脏病理的应用前景 — 雷群娟;曾彩虹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4165,
-            "end_char": 4195
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Automatic fine-grained glomerular lesion recognition in kidney pathology",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yang Nan;Fengyi Li;Peng Tang;Guyue Zhang;Caihong Zeng;Guotong Xie;Zhihong Liu;Guang Yang",
-      "id": "out-786a34bdacc0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Automatic fine-grained glomerular lesion recognition in kidney pathology — Yang Nan;Fengyi Li;Peng Tang;Guyue Zhang;Caihong Zeng;Guotong Xie;Zhihong Liu;Guang Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4200,
-            "end_char": 4369
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Advancing the application of the analytical renal pathology system in allograft IgA nephropathy patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xumeng Liu;Huiwen Fang;Dongmei Liang;Qunjuan Lei;Jiaping Wang;Feng Xu;Shaoshan Liang;Dandan Liang;Fan Yang;Heng Li;Jianghua Chen;Yuan Ni;Guotong Xie;Caihong Zeng",
-      "id": "out-89efd028b9bc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Advancing the application of the analytical renal pathology system in allograft IgA nephropathy patients — Xumeng Liu;Huiwen Fang;Dongmei Liang;Qunjuan Lei;Jiaping Wang;Feng Xu;Shaoshan Liang;Dandan Liang;Fan Yang;Heng Li;Jianghua Chen;Yuan Ni;Guotong Xie;Caihong Zeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4375,
-            "end_char": 4649
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Clinical Acute Kidney Injury and Histologic Acute Tubular-Interstitial Injury and Their Prognosis in Diabetic Nephropathy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qunjuan Lei;Feng Xu;Shaoshan Liang;Dandan Liang;Jingru Lu;Rong Tang;Xianguang Zhou;Zhihong Liu;Caihong Zeng",
-      "id": "out-16719f6748cb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Clinical Acute Kidney Injury and Histologic Acute Tubular-Interstitial Injury and Their Prognosis in Diabetic Nephropathy — Qunjuan Lei;Feng Xu;Shaoshan Liang;Dandan Liang;Jingru Lu;Rong Tang;Xianguang Zhou;Zhihong Liu;Caihong Zeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4655,
-            "end_char": 4892
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能肾脏病理分析系统在膜性肾病中的应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "梁冬梅;雷群娟;刘许蒙;徐峰;梁少姗;梁丹丹;杨帆;曾彩虹",
+    "id": "out-c54476a0964b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能肾脏病理分析系统在膜性肾病中的应用 — 梁冬梅;雷群娟;刘许蒙;徐峰;梁少姗;梁丹丹;杨帆;曾彩虹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3139,
+       "end_char": 3198
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能与肾脏疾病",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘章锁;张路霞;沈百荣;曾彩虹;刘新奎",
+    "id": "out-98df501e3e47",
+    "evidence": [
+     {
+      "quote": "[专著] 人工智能与肾脏疾病 — 刘章锁;张路霞;沈百荣;曾彩虹;刘新奎",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3203,
+       "end_char": 3238
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Using digital whole-slide images to evaluate renal amyloid deposition and its association with clinical features and outcomes of AL amyloidosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yun Fan;Dandan Liang;Haochen Rui;Feng Xu;Yuanyuan Xia;Fan Yang;Shaoshan Liang;Xiaodong Zhu;Mingchao Zhang;Xianghua Huang;Caihong Zeng",
+    "id": "out-8837631838b5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Using digital whole-slide images to evaluate renal amyloid deposition and its association with clinical features and outcomes of AL amyloidosis — Yun Fan;Dandan Liang;Haochen Rui;Feng Xu;Yuanyuan Xia;Fan Yang;Shaoshan Liang;Xiaodong Zhu;Mingchao Zhang;Xianghua Huang;Caihong Zeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3243,
+       "end_char": 3528
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能辅助识别IgA肾病和过敏性紫癜性肾炎的肾小球病理特征",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘许蒙;雷群娟;梁冬梅;钟永忠;方惠文;徐峰;梁丹丹;梁少姗;杨帆;曾彩虹",
+    "id": "out-0c8fd127bb06",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能辅助识别IgA肾病和过敏性紫癜性肾炎的肾小球病理特征 — 刘许蒙;雷群娟;梁冬梅;钟永忠;方惠文;徐峰;梁丹丹;梁少姗;杨帆;曾彩虹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3533,
+       "end_char": 3609
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The spectrum of biopsy-proven kidney diseases, causes, and renal outcomes in acute kidney injury patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zulihumaer Abuduwupuer;Qunjuan Lei;Shaoshan Liang;Feng Xu;Dandan Liang;Xue Yang;Xumeng Liu;Caihong Zeng",
+    "id": "out-0d13b1e0b00c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The spectrum of biopsy-proven kidney diseases, causes, and renal outcomes in acute kidney injury patients — Zulihumaer Abuduwupuer;Qunjuan Lei;Shaoshan Liang;Feng Xu;Dandan Liang;Xue Yang;Xumeng Liu;Caihong Zeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3614,
+       "end_char": 3831
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能在移植肾脏病理中的应用进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘许蒙;曾彩虹",
+    "id": "out-c3561f449356",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能在移植肾脏病理中的应用进展 — 刘许蒙;曾彩虹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3836,
+       "end_char": 3869
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Artificial intelligence assists identification and pathologic classification of glomerular lesions in patients with diabetic nephropathy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qunjuan Lei;Xiaoshuai Hou;Xumeng Liu;Dongmei Liang;Yun Fan;Feng Xu;Shaoshan Liang;Dandan Liang;Jing Yang;Guotong Xie;Zhihong Liu;Caihong Zeng",
+    "id": "out-e4961a1132d5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Artificial intelligence assists identification and pathologic classification of glomerular lesions in patients with diabetic nephropathy — Qunjuan Lei;Xiaoshuai Hou;Xumeng Liu;Dongmei Liang;Yun Fan;Feng Xu;Shaoshan Liang;Dandan Liang;Jing Yang;Guotong Xie;Zhihong Liu;Caihong Zeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3874,
+       "end_char": 4160
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能在肾脏病理的应用前景",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "雷群娟;曾彩虹",
+    "id": "out-8b8dae661fdc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能在肾脏病理的应用前景 — 雷群娟;曾彩虹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4165,
+       "end_char": 4195
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Automatic fine-grained glomerular lesion recognition in kidney pathology",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yang Nan;Fengyi Li;Peng Tang;Guyue Zhang;Caihong Zeng;Guotong Xie;Zhihong Liu;Guang Yang",
+    "id": "out-786a34bdacc0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Automatic fine-grained glomerular lesion recognition in kidney pathology — Yang Nan;Fengyi Li;Peng Tang;Guyue Zhang;Caihong Zeng;Guotong Xie;Zhihong Liu;Guang Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4200,
+       "end_char": 4369
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Advancing the application of the analytical renal pathology system in allograft IgA nephropathy patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xumeng Liu;Huiwen Fang;Dongmei Liang;Qunjuan Lei;Jiaping Wang;Feng Xu;Shaoshan Liang;Dandan Liang;Fan Yang;Heng Li;Jianghua Chen;Yuan Ni;Guotong Xie;Caihong Zeng",
+    "id": "out-89efd028b9bc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Advancing the application of the analytical renal pathology system in allograft IgA nephropathy patients — Xumeng Liu;Huiwen Fang;Dongmei Liang;Qunjuan Lei;Jiaping Wang;Feng Xu;Shaoshan Liang;Dandan Liang;Fan Yang;Heng Li;Jianghua Chen;Yuan Ni;Guotong Xie;Caihong Zeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4375,
+       "end_char": 4649
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Clinical Acute Kidney Injury and Histologic Acute Tubular-Interstitial Injury and Their Prognosis in Diabetic Nephropathy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qunjuan Lei;Feng Xu;Shaoshan Liang;Dandan Liang;Jingru Lu;Rong Tang;Xianguang Zhou;Zhihong Liu;Caihong Zeng",
+    "id": "out-16719f6748cb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Clinical Acute Kidney Injury and Histologic Acute Tubular-Interstitial Injury and Their Prognosis in Diabetic Nephropathy — Qunjuan Lei;Feng Xu;Shaoshan Liang;Dandan Liang;Jingru Lu;Rong Tang;Xianguang Zhou;Zhihong Liu;Caihong Zeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4655,
+       "end_char": 4892
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "基于该系统，我们进一步发现了由其提供的量化肾小球特征与疾病临床预后之间的相关性，体现了该系统的临床应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-ce8e7525dfe4",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "基于该系统，我们进一步发现了由其提供的量化肾小球特征与疾病临床预后之间的相关性，体现了该系统的临床应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3067,
-            "end_char": 3120
-          },
-          "version": "ce84e45c48d21f1fe6e1"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "基于该系统，我们进一步发现了由其提供的量化肾小球特征与疾病临床预后之间的相关性，体现了该系统的临床应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-ce8e7525dfe4",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "基于该系统，我们进一步发现了由其提供的量化肾小球特征与疾病临床预后之间的相关性，体现了该系统的临床应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3067,
+       "end_char": 3120
+      },
+      "version": "ce84e45c48d21f1fe6e1"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 11,
-    "listed": 11,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 10,
-        "extracted": 10
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 11,
+   "listed": 11,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 10,
+     "extracted": 10
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "ce84e45c48d21f1fe6e1",
+ "source": {
+  "rel": "2021_2024_82070793_曾彩虹_基于人工智能技术的肾脏病理分析系统与应用.md",
+  "title": "2021_2024_82070793_曾彩虹_基于人工智能技术的肾脏病理分析系统与应用",
+  "kind": "text",
+  "sha256": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.118736+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82070793_曾彩虹_基于人工智能技术的肾脏病理分析系统与应用.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+  "text_sha256": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于人工智能技术的肾脏病理分析系统与应用",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于人工智能技术的肾脏病理分析系统与应用",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82070793",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82070793",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "南京大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 南京大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "曾彩虹",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 曾彩虹",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82070793"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:34:36.511843+00:00",
+   "ended_at": "2026-12-04T02:34:59.922800+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0699f413dea691a3f9702377254f5b6a3715e6f209f118f4133daf12d646e1ea",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:34:59.929854+00:00"
 }

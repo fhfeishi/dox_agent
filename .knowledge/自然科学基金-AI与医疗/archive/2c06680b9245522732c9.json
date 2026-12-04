@@ -1,277 +1,476 @@
 {
-  "doc_id": "2c06680b9245522732c9",
-  "version": "a5e31733feb7f1c44bec",
-  "source_hash": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+ "doc_id": "2c06680b9245522732c9",
+ "version": "a5e31733feb7f1c44bec",
+ "source_hash": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:35:44.827661+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-dd642b208a38",
-          "name": "黑色素瘤免疫治疗早期疗效预测",
-          "desc": "部分患者可获得持久性应答",
-          "evidence": [
-            {
-              "quote": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2879,
-                "end_char": 2912
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9f8bf2eca5d9",
-          "name": "肿瘤微环境空间与时间异质性致早期评估困难",
-          "desc": "假性进展等非典型现象",
-          "evidence": [
-            {
-              "quote": "常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2935,
-                "end_char": 2979
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1de6bf55aebd",
-          "name": "多参数定量超声MP-QUS模型",
-          "desc": "基于超声RF信号",
-          "evidence": [
-            {
-              "quote": "基于RF信号构建的多参数定量超声（MP-QUS）模型，组织定征效果优于传统组学",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3078,
-                "end_char": 3116
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-dd642b208a38",
+      "name": "黑色素瘤免疫治疗早期疗效预测",
+      "desc": "部分患者可获得持久性应答",
+      "evidence": [
+       {
+        "quote": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2879,
+         "end_char": 2912
         },
-        {
-          "id": "item-55ef1ce6df67",
-          "name": "BioMedCLIP与ResNet特征提取融合",
-          "desc": "优化MP-QUS特征",
-          "evidence": [
-            {
-              "quote": "引入BioMedCLIP、ResNet等深度学习模型优化特征提取与融合",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3257,
-                "end_char": 3291
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "a5e31733feb7f1c44bec"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8ad342f193aa",
-          "name": "小鼠模型时序RF综合数据库",
-          "desc": "超2.5TB",
-          "evidence": [
-            {
-              "quote": "构建超2.5TB时序RF信号、影像、病理及免疫数据综合数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3212,
-                "end_char": 3241
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9f8bf2eca5d9",
+      "name": "肿瘤微环境空间与时间异质性致早期评估困难",
+      "desc": "假性进展等非典型现象",
+      "evidence": [
+       {
+        "quote": "常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2935,
+         "end_char": 2979
         },
-        {
-          "id": "item-56921fefd95b",
-          "name": "RF信号特征差异显著",
-          "desc": "随治疗阶段性动态变化",
-          "evidence": [
-            {
-              "quote": "筛选的RF信号特征在两组间差异显著（Overall P<0.001），且随治疗进程呈阶段性动态变化，可作为潜在影像标志物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3479,
-                "end_char": 3538
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-aa3122234ad8",
-          "name": "预测模型验证",
-          "desc": "完成度70%",
-          "evidence": [
-            {
-              "quote": "目前预测模型验证完成度70%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3705,
-                "end_char": 3718
-              },
-              "version": "a5e31733feb7f1c44bec"
-            }
-          ],
-          "status": "在研",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "a5e31733feb7f1c44bec"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1de6bf55aebd",
+      "name": "多参数定量超声MP-QUS模型",
+      "desc": "基于超声RF信号",
+      "evidence": [
+       {
+        "quote": "基于RF信号构建的多参数定量超声（MP-QUS）模型，组织定征效果优于传统组学",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3078,
+         "end_char": 3116
+        },
+        "version": "a5e31733feb7f1c44bec"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-55ef1ce6df67",
+      "name": "BioMedCLIP与ResNet特征提取融合",
+      "desc": "优化MP-QUS特征",
+      "evidence": [
+       {
+        "quote": "引入BioMedCLIP、ResNet等深度学习模型优化特征提取与融合",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3257,
+         "end_char": 3291
+        },
+        "version": "a5e31733feb7f1c44bec"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8ad342f193aa",
+      "name": "小鼠模型时序RF综合数据库",
+      "desc": "超2.5TB",
+      "evidence": [
+       {
+        "quote": "构建超2.5TB时序RF信号、影像、病理及免疫数据综合数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3212,
+         "end_char": 3241
+        },
+        "version": "a5e31733feb7f1c44bec"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-56921fefd95b",
+      "name": "RF信号特征差异显著",
+      "desc": "随治疗阶段性动态变化",
+      "evidence": [
+       {
+        "quote": "筛选的RF信号特征在两组间差异显著（Overall P<0.001），且随治疗进程呈阶段性动态变化，可作为潜在影像标志物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3479,
+         "end_char": 3538
+        },
+        "version": "a5e31733feb7f1c44bec"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-aa3122234ad8",
+      "name": "预测模型验证",
+      "desc": "完成度70%",
+      "evidence": [
+       {
+        "quote": "目前预测模型验证完成度70%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3705,
+         "end_char": 3718
+        },
+        "version": "a5e31733feb7f1c44bec"
+       }
+      ],
+      "status": "在研",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Weixuan Kong;Leixin Qiu;Qing Li;Zerong Huang;Lingling Li;Ni He;Chuan Peng;Xu Han;Wei Zheng;Ruhai Zou",
-      "id": "out-1aa9512a7498",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy — Weixuan Kong;Leixin Qiu;Qing Li;Zerong Huang;Lingling Li;Ni He;Chuan Peng;Xu Han;Wei Zheng;Ruhai Zou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3757,
-            "end_char": 3997
-          },
-          "version": "a5e31733feb7f1c44bec"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Parotid Lymph Node Metastasis Prediction of Nasopharyngeal Carcinoma Based on Ultrasound Radiomics Analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Long Xingzhang;Xue Yao;Zou Ruhai;Yang Shangman;Liu Zhong;Huang Qicai;Peng Chuan;Han Xu;Kong Weixuan;Zheng Wei",
-      "id": "out-ff3b725ab21a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Parotid Lymph Node Metastasis Prediction of Nasopharyngeal Carcinoma Based on Ultrasound Radiomics Analysis — Long Xingzhang;Xue Yao;Zou Ruhai;Yang Shangman;Liu Zhong;Huang Qicai;Peng Chuan;Han Xu;Kong Weixuan;Zheng Wei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4002,
-            "end_char": 4227
-          },
-          "version": "a5e31733feb7f1c44bec"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Weixuan Kong;Leixin Qiu;Qing Li;Zerong Huang;Lingling Li;Ni He;Chuan Peng;Xu Han;Wei Zheng;Ruhai Zou",
+    "id": "out-1aa9512a7498",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of Contrast-Enhanced Ultrasound and CT/MRI in Transarterial Chemoembolization and Hepatic Arterial Infusion Chemotherapy — Weixuan Kong;Leixin Qiu;Qing Li;Zerong Huang;Lingling Li;Ni He;Chuan Peng;Xu Han;Wei Zheng;Ruhai Zou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3757,
+       "end_char": 3997
+      },
+      "version": "a5e31733feb7f1c44bec"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Parotid Lymph Node Metastasis Prediction of Nasopharyngeal Carcinoma Based on Ultrasound Radiomics Analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Long Xingzhang;Xue Yao;Zou Ruhai;Yang Shangman;Liu Zhong;Huang Qicai;Peng Chuan;Han Xu;Kong Weixuan;Zheng Wei",
+    "id": "out-ff3b725ab21a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Parotid Lymph Node Metastasis Prediction of Nasopharyngeal Carcinoma Based on Ultrasound Radiomics Analysis — Long Xingzhang;Xue Yao;Zou Ruhai;Yang Shangman;Liu Zhong;Huang Qicai;Peng Chuan;Han Xu;Kong Weixuan;Zheng Wei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4002,
+       "end_char": 4227
+      },
+      "version": "a5e31733feb7f1c44bec"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "免疫治疗为高度恶性的黑色素瘤带来了突破性的进展，部分患者可获得持久性应答，但应答时间不一且出现假性进展等非典型现象，常规影像学早期评估困难。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-788fad38de4a",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "免疫治疗为高度恶性的黑色素瘤带来了突破性的进展，部分患者可获得持久性应答，但应答时间不一且出现假性进展等非典型现象，常规影像学早期评估困难。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 670,
-            "end_char": 739
-          },
-          "version": "a5e31733feb7f1c44bec"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答，但存在应答时间不一、假性进展等非典型现象，常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-32a6aa76bb58",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答，但存在应答时间不一、假性进展等非典型现象，常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2879,
-            "end_char": 2980
-          },
-          "version": "a5e31733feb7f1c44bec"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "免疫治疗为高度恶性的黑色素瘤带来了突破性的进展，部分患者可获得持久性应答，但应答时间不一且出现假性进展等非典型现象，常规影像学早期评估困难。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-788fad38de4a",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "免疫治疗为高度恶性的黑色素瘤带来了突破性的进展，部分患者可获得持久性应答，但应答时间不一且出现假性进展等非典型现象，常规影像学早期评估困难。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 670,
+       "end_char": 739
+      },
+      "version": "a5e31733feb7f1c44bec"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答，但存在应答时间不一、假性进展等非典型现象，常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-32a6aa76bb58",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "免疫治疗为高度恶性的黑色素瘤带来突破性进展，部分患者可获得持久性应答，但存在应答时间不一、假性进展等非典型现象，常规影像学早期评估难度大，核心原因在于肿瘤微环境（TME）的“空间异质性”与“时间异质性”。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2879,
+       "end_char": 2980
+      },
+      "version": "a5e31733feb7f1c44bec"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "a5e31733feb7f1c44bec",
+ "source": {
+  "rel": "2023_2025_82202179_郑玮_三维RF定量超声影像组学动态分析黑色素瘤免疫治疗微环境改变早期预测疗效.md",
+  "title": "2023_2025_82202179_郑玮_三维RF定量超声影像组学动态分析黑色素瘤免疫治疗微环境改变早期预测疗效",
+  "kind": "text",
+  "sha256": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.973622+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202179_郑玮_三维RF定量超声影像组学动态分析黑色素瘤免疫治疗微环境改变早期预测疗效.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+  "text_sha256": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "三维RF定量超声影像组学动态分析黑色素瘤免疫治疗微环境改变早期预测疗效",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 三维RF定量超声影像组学动态分析黑色素瘤免疫治疗微环境改变早期预测疗效",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202179",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 82202179 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 630 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 中山大学 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "郑玮",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 郑玮 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202179"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 30.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:29:43.203015+00:00",
+   "ended_at": "2026-12-04T02:30:01.941485+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a9901982abac128bdad5ff575876e9b4c61d312f18e6c481f2969506ec679e54",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:30:01.949004+00:00"
 }

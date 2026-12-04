@@ -1,442 +1,641 @@
 {
-  "doc_id": "3047b1e0196c3c0ba4ae",
-  "version": "8bdebad6dc918d4d6e34",
-  "source_hash": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+ "doc_id": "3047b1e0196c3c0ba4ae",
+ "version": "8bdebad6dc918d4d6e34",
+ "source_hash": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:35:45.017156+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2017fca4f74a",
-          "name": "阿尔茨海默病多靶点药物设计",
-          "desc": "单一靶点药物疗效有限",
-          "evidence": [
-            {
-              "quote": "本项目针对阿尔茨海默病（AD）发病机制复杂、单一靶点药物疗效有限的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2775,
-                "end_char": 2809
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d021ecf6fc3c",
-          "name": "AD发病机制复杂、单靶点药物疗效有限",
-          "desc": "需网络药理学",
-          "evidence": [
-            {
-              "quote": "本项目针对阿尔茨海默病（AD）发病机制复杂、单一靶点药物疗效有限的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2775,
-                "end_char": 2809
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a47f5c13e343",
-          "name": "TCnet靶标组合预测",
-          "desc": "基于网络和结构",
-          "evidence": [
-            {
-              "quote": "发展并应用了基于网络和结构的靶标组合预测方法（如TCnet）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2950,
-                "end_char": 2979
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2017fca4f74a",
+      "name": "阿尔茨海默病多靶点药物设计",
+      "desc": "单一靶点药物疗效有限",
+      "evidence": [
+       {
+        "quote": "本项目针对阿尔茨海默病（AD）发病机制复杂、单一靶点药物疗效有限的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2775,
+         "end_char": 2809
         },
-        {
-          "id": "item-ece1f2ede2a8",
-          "name": "药物-靶标-疾病网络与知识图谱",
-          "desc": "预测潜在药物及组合",
-          "evidence": [
-            {
-              "quote": "构建大规模药物-靶标-疾病网络及知识图谱，实现了AD潜在药物与药物组合的预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3048,
-                "end_char": 3085
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-594bcead3c06",
-          "name": "KG-CNNDTI与Pocket-CPI",
-          "desc": "DTI预测与虚拟筛选",
-          "evidence": [
-            {
-              "quote": "研发了知识图谱增强的DTI预测模型KG-CNNDTI和结合结构信息的Pocket-CPI模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3136,
-                "end_char": 3181
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8bdebad6dc918d4d6e34"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bfb6908f47ba",
-          "name": "实验验证靶标、老药与活性化合物",
-          "desc": "3个靶标、2对靶标组合、10个老药、6个化合物",
-          "evidence": [
-            {
-              "quote": "实验验证了3个AD潜在靶标、2对靶标组合、10个抗AD老药及6个活性化合物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3262,
-                "end_char": 3298
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d021ecf6fc3c",
+      "name": "AD发病机制复杂、单靶点药物疗效有限",
+      "desc": "需网络药理学",
+      "evidence": [
+       {
+        "quote": "本项目针对阿尔茨海默病（AD）发病机制复杂、单一靶点药物疗效有限的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2775,
+         "end_char": 2809
         },
-        {
-          "id": "item-71d010ae969e",
-          "name": "牛磺酸-多奈哌齐协同抗炎",
-          "desc": "细胞模型",
-          "evidence": [
-            {
-              "quote": "其中牛磺酸-多奈哌齐组合在细胞模型中显示出显著协同抗炎效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3300,
-                "end_char": 3328
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-61a8c1230b6f",
-          "name": "论文专利软著",
-          "desc": "SCI论文12篇、发明专利1项、软著2项",
-          "evidence": [
-            {
-              "quote": "共发表SCI论文12篇（其中第一标注4篇），申请发明专利1项，获软件著作权2项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3222,
-                "end_char": 3260
-              },
-              "version": "8bdebad6dc918d4d6e34"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8bdebad6dc918d4d6e34"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a47f5c13e343",
+      "name": "TCnet靶标组合预测",
+      "desc": "基于网络和结构",
+      "evidence": [
+       {
+        "quote": "发展并应用了基于网络和结构的靶标组合预测方法（如TCnet）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2950,
+         "end_char": 2979
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ece1f2ede2a8",
+      "name": "药物-靶标-疾病网络与知识图谱",
+      "desc": "预测潜在药物及组合",
+      "evidence": [
+       {
+        "quote": "构建大规模药物-靶标-疾病网络及知识图谱，实现了AD潜在药物与药物组合的预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3048,
+         "end_char": 3085
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-594bcead3c06",
+      "name": "KG-CNNDTI与Pocket-CPI",
+      "desc": "DTI预测与虚拟筛选",
+      "evidence": [
+       {
+        "quote": "研发了知识图谱增强的DTI预测模型KG-CNNDTI和结合结构信息的Pocket-CPI模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3136,
+         "end_char": 3181
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bfb6908f47ba",
+      "name": "实验验证靶标、老药与活性化合物",
+      "desc": "3个靶标、2对靶标组合、10个老药、6个化合物",
+      "evidence": [
+       {
+        "quote": "实验验证了3个AD潜在靶标、2对靶标组合、10个抗AD老药及6个活性化合物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3262,
+         "end_char": 3298
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-71d010ae969e",
+      "name": "牛磺酸-多奈哌齐协同抗炎",
+      "desc": "细胞模型",
+      "evidence": [
+       {
+        "quote": "其中牛磺酸-多奈哌齐组合在细胞模型中显示出显著协同抗炎效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3300,
+         "end_char": 3328
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-61a8c1230b6f",
+      "name": "论文专利软著",
+      "desc": "SCI论文12篇、发明专利1项、软著2项",
+      "evidence": [
+       {
+        "quote": "共发表SCI论文12篇（其中第一标注4篇），申请发明专利1项，获软件著作权2项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3222,
+         "end_char": 3260
+        },
+        "version": "8bdebad6dc918d4d6e34"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Drug Repurposing for Newly Emerged Diseases via Network‐based Inference on a Gene‐disease‐drug Network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Qin;Jiye Wang;Zengrui Wu;Weihua Li;Guixia Liu;Yun Tang",
-      "id": "out-d434b63815ef",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Drug Repurposing for Newly Emerged Diseases via Network‐based Inference on a Gene‐disease‐drug Network — Li Qin;Jiye Wang;Zengrui Wu;Weihua Li;Guixia Liu;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3528,
-            "end_char": 3696
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于网络的虚拟筛选方法:概念验证",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "唐赟",
-      "id": "out-d3e0e15dbec6",
-      "evidence": [
-        {
-          "quote": "[奖励] 基于网络的虚拟筛选方法:概念验证 — 唐赟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3701,
-            "end_char": 3726
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于网络的鉴定复杂疾病中潜在靶点的方法和系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "唐赟;潘斐;黄瑾;刘桂霞;李卫华",
-      "id": "out-eba95f4890be",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于网络的鉴定复杂疾病中潜在靶点的方法和系统 — 唐赟;潘斐;黄瑾;刘桂霞;李卫华",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3731,
-            "end_char": 3778
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "admetSAR3.0: a comprehensive platform for exploration, prediction and optimization of chemical ADMET properties",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yaxin Gu;Zhuohang Yu;Yimeng Wang;Long Chen;Chaofeng Lou;Chen Yang;Weihua Li;Guixia Liu;Yun Tang",
-      "id": "out-dda454923fd6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] admetSAR3.0: a comprehensive platform for exploration, prediction and optimization of chemical ADMET properties — Yaxin Gu;Zhuohang Yu;Yimeng Wang;Long Chen;Chaofeng Lou;Chen Yang;Weihua Li;Guixia Liu;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3783,
-            "end_char": 3998
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "TCnet: A Novel Strategy to Predict Target Combination of Alzheimer's Disease via Network-Based Methods",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yue Chengyuan;Chen Baiyu;Pan Fei;Wang Ze;Yu Hongbo;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
-      "id": "out-204340486c14",
-      "evidence": [
-        {
-          "quote": "[期刊论文] TCnet: A Novel Strategy to Predict Target Combination of Alzheimer's Disease via Network-Based Methods — Yue Chengyuan;Chen Baiyu;Pan Fei;Wang Ze;Yu Hongbo;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4003,
-            "end_char": 4203
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "KG-CNNDTI: A knowledge graph-enhanced prediction model for drug-target interactions and demonstrated in drug screening for anti-Alzheimer’s disease",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yue Chengyuan;Chen Baiyu;Chen Long;Xiong Le;Gong Changda;Wang Ze;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
-      "id": "out-4914b343e034",
-      "evidence": [
-        {
-          "quote": "[期刊论文] KG-CNNDTI: A knowledge graph-enhanced prediction model for drug-target interactions and demonstrated in drug screening for anti-Alzheimer’s disease — Yue Chengyuan;Chen Baiyu;Chen Long;Xiong Le;Gong Changda;Wang Ze;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4208,
-            "end_char": 4467
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ACtriplet: an improved deep learning model for activity cliffs prediction by integrating triplet loss and pre-training",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu Xinxin;Wang Yimeng;Chen Long;Li Weihua;Tang Yun;Liu Guixia",
-      "id": "out-f1ebb389c1da",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ACtriplet: an improved deep learning model for activity cliffs prediction by integrating triplet loss and pre-training — Yu Xinxin;Wang Yimeng;Chen Long;Li Weihua;Tang Yun;Liu Guixia",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4472,
-            "end_char": 4660
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Profiling prediction of nuclear receptor modulators with multi-task deep learning methods: toward the virtual screening",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiye Wang;Chaofeng Lou;Guixia Liu;Li Wen;Zengrui Wu;Yun Tang",
-      "id": "out-93c466212cc9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Profiling prediction of nuclear receptor modulators with multi-task deep learning methods: toward the virtual screening — Jiye Wang;Chaofeng Lou;Guixia Liu;Li Wen;Zengrui Wu;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4665,
-            "end_char": 4853
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Investigation of Anti-Alzheimer’s Mechanisms of Sarsasapogenin Derivatives by Network-Based Combining Structure-Based Methods",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Moran Zhou;Jiamin Sun;Zhuohang Yu;Zengrui Wu;Weihua Li;Guixia Liu;Lei Ma;Rui Wang;Yun Tang",
-      "id": "out-e4e3af39bfd7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Investigation of Anti-Alzheimer’s Mechanisms of Sarsasapogenin Derivatives by Network-Based Combining Structure-Based Methods — Moran Zhou;Jiamin Sun;Zhuohang Yu;Zengrui Wu;Weihua Li;Guixia Liu;Lei Ma;Rui Wang;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4858,
-            "end_char": 5082
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MPSM-DTI: prediction of drug–target interaction via machine learning based on the chemical structure and protein sequence",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yayuan Peng;Jiye Wang;Zengrui Wu;Lulu Zheng;Biting Wang;Guixia Liu;Weihua Li;Yun Tang",
-      "id": "out-df1061872934",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MPSM-DTI: prediction of drug–target interaction via machine learning based on the chemical structure and protein sequence — Yayuan Peng;Jiye Wang;Zengrui Wu;Lulu Zheng;Biting Wang;Guixia Liu;Weihua Li;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5088,
-            "end_char": 5303
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "NADPHnet: a novel strategy to predict compounds for regulation of NADPH metabolism via network-based methods",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fei Pan;Cheng-nuo Wang;Zhuo-hang Yu;Zeng-rui Wu;Ze Wang;Shang Lou;Wei-hua Li;Gui-xia Liu;Ting Li;Yu-zheng Zhao;Yun Tang",
-      "id": "out-49161fcb2e5b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] NADPHnet: a novel strategy to predict compounds for regulation of NADPH metabolism via network-based methods — Fei Pan;Cheng-nuo Wang;Zhuo-hang Yu;Zeng-rui Wu;Ze Wang;Shang Lou;Wei-hua Li;Gui-xia Liu;Ting Li;Yu-zheng Zhao;Yun Tang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5309,
-            "end_char": 5545
-          },
-          "version": "8bdebad6dc918d4d6e34"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Drug Repurposing for Newly Emerged Diseases via Network‐based Inference on a Gene‐disease‐drug Network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Qin;Jiye Wang;Zengrui Wu;Weihua Li;Guixia Liu;Yun Tang",
+    "id": "out-d434b63815ef",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Drug Repurposing for Newly Emerged Diseases via Network‐based Inference on a Gene‐disease‐drug Network — Li Qin;Jiye Wang;Zengrui Wu;Weihua Li;Guixia Liu;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3528,
+       "end_char": 3696
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于网络的虚拟筛选方法:概念验证",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "唐赟",
+    "id": "out-d3e0e15dbec6",
+    "evidence": [
+     {
+      "quote": "[奖励] 基于网络的虚拟筛选方法:概念验证 — 唐赟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3701,
+       "end_char": 3726
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于网络的鉴定复杂疾病中潜在靶点的方法和系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "唐赟;潘斐;黄瑾;刘桂霞;李卫华",
+    "id": "out-eba95f4890be",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于网络的鉴定复杂疾病中潜在靶点的方法和系统 — 唐赟;潘斐;黄瑾;刘桂霞;李卫华",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3731,
+       "end_char": 3778
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "admetSAR3.0: a comprehensive platform for exploration, prediction and optimization of chemical ADMET properties",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yaxin Gu;Zhuohang Yu;Yimeng Wang;Long Chen;Chaofeng Lou;Chen Yang;Weihua Li;Guixia Liu;Yun Tang",
+    "id": "out-dda454923fd6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] admetSAR3.0: a comprehensive platform for exploration, prediction and optimization of chemical ADMET properties — Yaxin Gu;Zhuohang Yu;Yimeng Wang;Long Chen;Chaofeng Lou;Chen Yang;Weihua Li;Guixia Liu;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3783,
+       "end_char": 3998
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "TCnet: A Novel Strategy to Predict Target Combination of Alzheimer's Disease via Network-Based Methods",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yue Chengyuan;Chen Baiyu;Pan Fei;Wang Ze;Yu Hongbo;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
+    "id": "out-204340486c14",
+    "evidence": [
+     {
+      "quote": "[期刊论文] TCnet: A Novel Strategy to Predict Target Combination of Alzheimer's Disease via Network-Based Methods — Yue Chengyuan;Chen Baiyu;Pan Fei;Wang Ze;Yu Hongbo;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4003,
+       "end_char": 4203
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "KG-CNNDTI: A knowledge graph-enhanced prediction model for drug-target interactions and demonstrated in drug screening for anti-Alzheimer’s disease",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yue Chengyuan;Chen Baiyu;Chen Long;Xiong Le;Gong Changda;Wang Ze;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
+    "id": "out-4914b343e034",
+    "evidence": [
+     {
+      "quote": "[期刊论文] KG-CNNDTI: A knowledge graph-enhanced prediction model for drug-target interactions and demonstrated in drug screening for anti-Alzheimer’s disease — Yue Chengyuan;Chen Baiyu;Chen Long;Xiong Le;Gong Changda;Wang Ze;Liu Guixia;Li Weihua;Wang Rui;Tang Yun",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4208,
+       "end_char": 4467
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ACtriplet: an improved deep learning model for activity cliffs prediction by integrating triplet loss and pre-training",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu Xinxin;Wang Yimeng;Chen Long;Li Weihua;Tang Yun;Liu Guixia",
+    "id": "out-f1ebb389c1da",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ACtriplet: an improved deep learning model for activity cliffs prediction by integrating triplet loss and pre-training — Yu Xinxin;Wang Yimeng;Chen Long;Li Weihua;Tang Yun;Liu Guixia",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4472,
+       "end_char": 4660
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Profiling prediction of nuclear receptor modulators with multi-task deep learning methods: toward the virtual screening",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiye Wang;Chaofeng Lou;Guixia Liu;Li Wen;Zengrui Wu;Yun Tang",
+    "id": "out-93c466212cc9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Profiling prediction of nuclear receptor modulators with multi-task deep learning methods: toward the virtual screening — Jiye Wang;Chaofeng Lou;Guixia Liu;Li Wen;Zengrui Wu;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4665,
+       "end_char": 4853
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Investigation of Anti-Alzheimer’s Mechanisms of Sarsasapogenin Derivatives by Network-Based Combining Structure-Based Methods",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Moran Zhou;Jiamin Sun;Zhuohang Yu;Zengrui Wu;Weihua Li;Guixia Liu;Lei Ma;Rui Wang;Yun Tang",
+    "id": "out-e4e3af39bfd7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Investigation of Anti-Alzheimer’s Mechanisms of Sarsasapogenin Derivatives by Network-Based Combining Structure-Based Methods — Moran Zhou;Jiamin Sun;Zhuohang Yu;Zengrui Wu;Weihua Li;Guixia Liu;Lei Ma;Rui Wang;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4858,
+       "end_char": 5082
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MPSM-DTI: prediction of drug–target interaction via machine learning based on the chemical structure and protein sequence",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yayuan Peng;Jiye Wang;Zengrui Wu;Lulu Zheng;Biting Wang;Guixia Liu;Weihua Li;Yun Tang",
+    "id": "out-df1061872934",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MPSM-DTI: prediction of drug–target interaction via machine learning based on the chemical structure and protein sequence — Yayuan Peng;Jiye Wang;Zengrui Wu;Lulu Zheng;Biting Wang;Guixia Liu;Weihua Li;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5088,
+       "end_char": 5303
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "NADPHnet: a novel strategy to predict compounds for regulation of NADPH metabolism via network-based methods",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fei Pan;Cheng-nuo Wang;Zhuo-hang Yu;Zeng-rui Wu;Ze Wang;Shang Lou;Wei-hua Li;Gui-xia Liu;Ting Li;Yu-zheng Zhao;Yun Tang",
+    "id": "out-49161fcb2e5b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] NADPHnet: a novel strategy to predict compounds for regulation of NADPH metabolism via network-based methods — Fei Pan;Cheng-nuo Wang;Zhuo-hang Yu;Zeng-rui Wu;Ze Wang;Shang Lou;Wei-hua Li;Gui-xia Liu;Ting Li;Yu-zheng Zhao;Yun Tang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5309,
+       "end_char": 5545
+      },
+      "version": "8bdebad6dc918d4d6e34"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 11,
-    "listed": 11,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 9,
-        "extracted": 9
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 11,
+   "listed": 11,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 9,
+     "extracted": 9
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8bdebad6dc918d4d6e34",
+ "source": {
+  "rel": "2022_2025_82173746_唐赟_基于网络药理学的人工智能辅助抗阿尔茨海默病药物设计研究.md",
+  "title": "2022_2025_82173746_唐赟_基于网络药理学的人工智能辅助抗阿尔茨海默病药物设计研究",
+  "kind": "text",
+  "sha256": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+  "page_count": 1,
+  "captured_at": "2026-09-24T06:11:42.075149+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82173746_唐赟_基于网络药理学的人工智能辅助抗阿尔茨海默病药物设计研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+  "text_sha256": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于网络药理学的人工智能辅助抗阿尔茨海默病药物设计研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于网络药理学的人工智能辅助抗阿尔茨海默病药物设计研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82173746",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82173746",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "华东理工大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 华东理工大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "唐赟",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 唐赟",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82173746"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:32:25.144363+00:00",
+   "ended_at": "2026-12-04T02:32:39.081926+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "8a061a2d31f43341376d5fc0844768bae368b8524a4f2eb3e0e3a39bf517fd71",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:32:39.087644+00:00"
 }

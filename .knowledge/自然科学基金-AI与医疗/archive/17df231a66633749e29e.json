@@ -1,377 +1,576 @@
 {
-  "doc_id": "17df231a66633749e29e",
-  "version": "5e0b2ba14508aa7100d6",
-  "source_hash": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+ "doc_id": "17df231a66633749e29e",
+ "version": "5e0b2ba14508aa7100d6",
+ "source_hash": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:29:25.058285+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-adb54d68afe4",
-          "name": "便携式与穿戴式心电监测",
-          "desc": "对高质量信号处理方法的迫切需求",
-          "evidence": [
-            {
-              "quote": "本项目面向便携式与穿戴式生理电监测设备对高质量信号处理方法的迫切需求",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2478,
-                "end_char": 2511
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e925afe84b91",
-          "name": "心电分析去噪差、压缩效率低、分类精度不足",
-          "desc": "便携式、穿戴式设备上的现有方法",
-          "evidence": [
-            {
-              "quote": "针对目前广泛使用的便携式、穿戴式监测设备，现有的心电信号分析方法存在去噪效果不佳、数据压缩效率低和分类精确度不足的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 701,
-                "end_char": 759
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c99abeae2e1d",
-          "name": "随机自适应傅里叶分解SAFD",
-          "desc": "延拓AFD至统计Hardy空间，随机最大选择机制",
-          "evidence": [
-            {
-              "quote": "首创提出随机自适应傅里叶分解（SAFD）方法，引入随机最大选择机制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2618,
-                "end_char": 2650
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-adb54d68afe4",
+      "name": "便携式与穿戴式心电监测",
+      "desc": "对高质量信号处理方法的迫切需求",
+      "evidence": [
+       {
+        "quote": "本项目面向便携式与穿戴式生理电监测设备对高质量信号处理方法的迫切需求",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2478,
+         "end_char": 2511
         },
-        {
-          "id": "item-49daa87dde42",
-          "name": "SAFD能量分布驱动去噪模型",
-          "desc": "提升时频能量集中度",
-          "evidence": [
-            {
-              "quote": "构建基于SAFD的能量分布驱动去噪模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2752,
-                "end_char": 2770
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-40cf0f236461",
-          "name": "多通道联合稀疏表示与高保真压缩",
-          "desc": "共享时频基参数加通道稀疏系数",
-          "evidence": [
-            {
-              "quote": "提出基于SAFD的多通道联合稀疏表示与高保真压缩框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2865,
-                "end_char": 2890
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-297f41ab5b78",
-          "name": "轻量化增量学习模型",
-          "desc": "无需预训练、数据增强与样本回放",
-          "evidence": [
-            {
-              "quote": "构建无需预训练、无需数据增强、无需样本回放的轻量化增量学习模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3081,
-                "end_char": 3111
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "5e0b2ba14508aa7100d6"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fce7faa78053",
-          "name": "压缩重构保留QRS波群",
-          "desc": "满足临床诊断信息保留",
-          "evidence": [
-            {
-              "quote": "重构信号能够完整保留QRS波群等关键形态特征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2971,
-                "end_char": 2992
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e925afe84b91",
+      "name": "心电分析去噪差、压缩效率低、分类精度不足",
+      "desc": "便携式、穿戴式设备上的现有方法",
+      "evidence": [
+       {
+        "quote": "针对目前广泛使用的便携式、穿戴式监测设备，现有的心电信号分析方法存在去噪效果不佳、数据压缩效率低和分类精确度不足的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 701,
+         "end_char": 759
         },
-        {
-          "id": "item-460fa440ff0e",
-          "name": "脑电生物认证等错误率降低",
-          "desc": "SAFD处理后",
-          "evidence": [
-            {
-              "quote": "经SAFD处理的多通道脑电信号在生物认证任务中等错误率显著降低",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2801,
-                "end_char": 2831
-              },
-              "version": "5e0b2ba14508aa7100d6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "5e0b2ba14508aa7100d6"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c99abeae2e1d",
+      "name": "随机自适应傅里叶分解SAFD",
+      "desc": "延拓AFD至统计Hardy空间，随机最大选择机制",
+      "evidence": [
+       {
+        "quote": "首创提出随机自适应傅里叶分解（SAFD）方法，引入随机最大选择机制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2618,
+         "end_char": 2650
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-49daa87dde42",
+      "name": "SAFD能量分布驱动去噪模型",
+      "desc": "提升时频能量集中度",
+      "evidence": [
+       {
+        "quote": "构建基于SAFD的能量分布驱动去噪模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2752,
+         "end_char": 2770
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-40cf0f236461",
+      "name": "多通道联合稀疏表示与高保真压缩",
+      "desc": "共享时频基参数加通道稀疏系数",
+      "evidence": [
+       {
+        "quote": "提出基于SAFD的多通道联合稀疏表示与高保真压缩框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2865,
+         "end_char": 2890
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-297f41ab5b78",
+      "name": "轻量化增量学习模型",
+      "desc": "无需预训练、数据增强与样本回放",
+      "evidence": [
+       {
+        "quote": "构建无需预训练、无需数据增强、无需样本回放的轻量化增量学习模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3081,
+         "end_char": 3111
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fce7faa78053",
+      "name": "压缩重构保留QRS波群",
+      "desc": "满足临床诊断信息保留",
+      "evidence": [
+       {
+        "quote": "重构信号能够完整保留QRS波群等关键形态特征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2971,
+         "end_char": 2992
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-460fa440ff0e",
+      "name": "脑电生物认证等错误率降低",
+      "desc": "SAFD处理后",
+      "evidence": [
+       {
+        "quote": "经SAFD处理的多通道脑电信号在生物认证任务中等错误率显著降低",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2801,
+         "end_char": 2831
+        },
+        "version": "5e0b2ba14508aa7100d6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-Channel ECG Compression Using SAFD-Based Joint Sparse Coding",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chunyu Tan;Liming Zhang;Luyao Chen;Lei Dai",
-      "id": "out-494ba0772706",
-      "evidence": [
-        {
-          "quote": "[会议论文] Multi-Channel ECG Compression Using SAFD-Based Joint Sparse Coding — Chunyu Tan;Liming Zhang;Luyao Chen;Lei Dai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3315,
-            "end_char": 3432
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于时频注意增强与异构融合驱动的ECG心律失常分类方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谭春雨;陈东慧;苏延旭;周云;孙井鹏",
-      "id": "out-92ee3cc9c9d1",
-      "evidence": [
-        {
-          "quote": "[专利] 基于时频注意增强与异构融合驱动的ECG心律失常分类方法 — 谭春雨;陈东慧;苏延旭;周云;孙井鹏",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3437,
-            "end_char": 3489
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于多阈值脉冲神经网络的心电信号分类方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谭春雨;陈康;周云;苏延旭;孙长银",
-      "id": "out-3c8da1ec78da",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于多阈值脉冲神经网络的心电信号分类方法 — 谭春雨;陈康;周云;苏延旭;孙长银",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3494,
-            "end_char": 3540
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Point-to-Spike Residual Learning for Energy-Efficient 3D Point Cloud Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wu Qiaoyun;Zhang Quanxiao;Tan Chunyu;Zhou Yun;Sun Changyin",
-      "id": "out-2e41d22e65ad",
-      "evidence": [
-        {
-          "quote": "[会议论文] Point-to-Spike Residual Learning for Energy-Efficient 3D Point Cloud Classification — Wu Qiaoyun;Zhang Quanxiao;Tan Chunyu;Zhou Yun;Sun Changyin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3545,
-            "end_char": 3695
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于自生成异构神经元轻量型网络的ECG身份识别方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谭春雨;陈璐瑶;苏延旭;周云;吴巧云",
-      "id": "out-b07324840645",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于自生成异构神经元轻量型网络的ECG身份识别方法 — 谭春雨;陈璐瑶;苏延旭;周云;吴巧云",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3700,
-            "end_char": 3752
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SAFD Enhanced Multi-Level Collaborative Network for EEG Biometric Authentication",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chunyu Tan;Jun Wu;Liming Zhang;Yun Zhou;Qiaoyun Wu",
-      "id": "out-6d7cefff6ec2",
-      "evidence": [
-        {
-          "quote": "[会议论文] SAFD Enhanced Multi-Level Collaborative Network for EEG Biometric Authentication — Chunyu Tan;Jun Wu;Liming Zhang;Yun Zhou;Qiaoyun Wu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3757,
-            "end_char": 3896
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "EEG Epileptic Seizure Classification Using Hybrid Time-Frequency Attention Deep Network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yunfei Tian;Chunyu Tan;Qiaoyun Wu;Yun Zhou",
-      "id": "out-62f2e2af94c4",
-      "evidence": [
-        {
-          "quote": "[会议论文] EEG Epileptic Seizure Classification Using Hybrid Time-Frequency Attention Deep Network — Yunfei Tian;Chunyu Tan;Qiaoyun Wu;Yun Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3901,
-            "end_char": 4039
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dual-head prediction and reconstruction with coarse-to-fine masks for visual reinforcement learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhou Yun;Wu Yuqiang;Wu Qiaoyun;Tan Chunyu;Zhan Shu;Hong Richang",
-      "id": "out-2f80fff914fe",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Dual-head prediction and reconstruction with coarse-to-fine masks for visual reinforcement learning — Zhou Yun;Wu Yuqiang;Wu Qiaoyun;Tan Chunyu;Zhan Shu;Hong Richang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4044,
-            "end_char": 4215
-          },
-          "version": "5e0b2ba14508aa7100d6"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-Channel ECG Compression Using SAFD-Based Joint Sparse Coding",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chunyu Tan;Liming Zhang;Luyao Chen;Lei Dai",
+    "id": "out-494ba0772706",
+    "evidence": [
+     {
+      "quote": "[会议论文] Multi-Channel ECG Compression Using SAFD-Based Joint Sparse Coding — Chunyu Tan;Liming Zhang;Luyao Chen;Lei Dai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3315,
+       "end_char": 3432
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于时频注意增强与异构融合驱动的ECG心律失常分类方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谭春雨;陈东慧;苏延旭;周云;孙井鹏",
+    "id": "out-92ee3cc9c9d1",
+    "evidence": [
+     {
+      "quote": "[专利] 基于时频注意增强与异构融合驱动的ECG心律失常分类方法 — 谭春雨;陈东慧;苏延旭;周云;孙井鹏",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3437,
+       "end_char": 3489
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于多阈值脉冲神经网络的心电信号分类方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谭春雨;陈康;周云;苏延旭;孙长银",
+    "id": "out-3c8da1ec78da",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于多阈值脉冲神经网络的心电信号分类方法 — 谭春雨;陈康;周云;苏延旭;孙长银",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3494,
+       "end_char": 3540
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Point-to-Spike Residual Learning for Energy-Efficient 3D Point Cloud Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wu Qiaoyun;Zhang Quanxiao;Tan Chunyu;Zhou Yun;Sun Changyin",
+    "id": "out-2e41d22e65ad",
+    "evidence": [
+     {
+      "quote": "[会议论文] Point-to-Spike Residual Learning for Energy-Efficient 3D Point Cloud Classification — Wu Qiaoyun;Zhang Quanxiao;Tan Chunyu;Zhou Yun;Sun Changyin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3545,
+       "end_char": 3695
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于自生成异构神经元轻量型网络的ECG身份识别方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谭春雨;陈璐瑶;苏延旭;周云;吴巧云",
+    "id": "out-b07324840645",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于自生成异构神经元轻量型网络的ECG身份识别方法 — 谭春雨;陈璐瑶;苏延旭;周云;吴巧云",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3700,
+       "end_char": 3752
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SAFD Enhanced Multi-Level Collaborative Network for EEG Biometric Authentication",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chunyu Tan;Jun Wu;Liming Zhang;Yun Zhou;Qiaoyun Wu",
+    "id": "out-6d7cefff6ec2",
+    "evidence": [
+     {
+      "quote": "[会议论文] SAFD Enhanced Multi-Level Collaborative Network for EEG Biometric Authentication — Chunyu Tan;Jun Wu;Liming Zhang;Yun Zhou;Qiaoyun Wu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3757,
+       "end_char": 3896
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "EEG Epileptic Seizure Classification Using Hybrid Time-Frequency Attention Deep Network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yunfei Tian;Chunyu Tan;Qiaoyun Wu;Yun Zhou",
+    "id": "out-62f2e2af94c4",
+    "evidence": [
+     {
+      "quote": "[会议论文] EEG Epileptic Seizure Classification Using Hybrid Time-Frequency Attention Deep Network — Yunfei Tian;Chunyu Tan;Qiaoyun Wu;Yun Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3901,
+       "end_char": 4039
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dual-head prediction and reconstruction with coarse-to-fine masks for visual reinforcement learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhou Yun;Wu Yuqiang;Wu Qiaoyun;Tan Chunyu;Zhan Shu;Hong Richang",
+    "id": "out-2f80fff914fe",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Dual-head prediction and reconstruction with coarse-to-fine masks for visual reinforcement learning — Zhou Yun;Wu Yuqiang;Wu Qiaoyun;Tan Chunyu;Zhan Shu;Hong Richang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4044,
+       "end_char": 4215
+      },
+      "version": "5e0b2ba14508aa7100d6"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "会议论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "会议论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "专利": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5e0b2ba14508aa7100d6",
+ "source": {
+  "rel": "2023_2025_62206005_谭春雨_基于多通道循环自适应傅里叶分解的心电信号处理方法研究.md",
+  "title": "2023_2025_62206005_谭春雨_基于多通道循环自适应傅里叶分解的心电信号处理方法研究",
+  "kind": "text",
+  "sha256": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.368593+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62206005_谭春雨_基于多通道循环自适应傅里叶分解的心电信号处理方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+  "text_sha256": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于多通道循环自适应傅里叶分解的心电信号处理方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于多通道循环自适应傅里叶分解的心电信号处理方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62206005",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62206005",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "安徽大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 安徽大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "谭春雨",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 谭春雨",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62206005"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "medium"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:14:16.165498+00:00",
+   "ended_at": "2026-12-04T02:14:43.646537+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "d676301e2d44859f2e03d6e0dd9c6afb325a84ce223f0694b841b9fb32793041",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:14:43.653083+00:00"
 }

@@ -1,316 +1,501 @@
 {
-  "doc_id": "26c109d3a48ec911ec32",
-  "version": "42f41015ee01db780c15",
-  "source_hash": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+ "doc_id": "26c109d3a48ec911ec32",
+ "version": "42f41015ee01db780c15",
+ "source_hash": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:34:11.569778+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e69031ecfce8",
-          "name": "发热待查辅助诊断",
-          "desc": "最难诊断疾病之一",
-          "evidence": [
-            {
-              "quote": "发热待查病因复杂、临床表现多样、缺乏特异性检验检查方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2667,
-                "end_char": 2693
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-46f7bc7757e6",
-          "name": "无统一诊断方法、诊断主观易误诊漏诊",
-          "desc": "国际上尚无",
-          "evidence": [
-            {
-              "quote": "目前国际上无发热待查统一的诊断方法，导致诊断主观性强、易误诊漏诊",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2732,
-                "end_char": 2763
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b5b9c9b88779",
-          "name": "可解释层次化多模态神经网络框架",
-          "desc": "入院48小时内非特异性多模态数据",
-          "evidence": [
-            {
-              "quote": "进而提出一个具有可解释性的层次化多模态神经网络框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3017,
-                "end_char": 3041
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e69031ecfce8",
+      "name": "发热待查辅助诊断",
+      "desc": "最难诊断疾病之一",
+      "evidence": [
+       {
+        "quote": "发热待查病因复杂、临床表现多样、缺乏特异性检验检查方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2667,
+         "end_char": 2693
         },
-        {
-          "id": "item-6b1f786b75a1",
-          "name": "自注意力与相关性分数逐层传播",
-          "desc": "输入特征可解释性分析",
-          "evidence": [
-            {
-              "quote": "还通过引入自注意力机制和相关性分数逐层传播算法实现对不同模态输入特征的可解释性分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3105,
-                "end_char": 3145
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "role": "配套-验证"
-        },
-        {
-          "id": "item-0df1f8be24a1",
-          "name": "电子病历数据挖掘与结构化",
-          "desc": "抽取、清洗、预处理",
-          "evidence": [
-            {
-              "quote": "进行电子病历数据挖掘，实现患者信息抽取、清洗、预处理和结构化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2888,
-                "end_char": 2917
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "role": "配套-数据"
-        }
+        "version": "42f41015ee01db780c15"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-98eb9e5d923b",
-          "name": "发热待查专病数据库",
-          "desc": "7276例患者",
-          "evidence": [
-            {
-              "quote": "构建最终包含7276例发热待查患者专病数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2967,
-                "end_char": 2988
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-46f7bc7757e6",
+      "name": "无统一诊断方法、诊断主观易误诊漏诊",
+      "desc": "国际上尚无",
+      "evidence": [
+       {
+        "quote": "目前国际上无发热待查统一的诊断方法，导致诊断主观性强、易误诊漏诊",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2732,
+         "end_char": 2763
         },
-        {
-          "id": "item-2f54e8b998bc",
-          "name": "浙江省科技进步一等奖",
-          "desc": "相关成果获奖",
-          "evidence": [
-            {
-              "quote": "相关成果获浙江省科技进步一等奖",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3433,
-                "end_char": 3447
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-67eaa4edab44",
-          "name": "在投论文",
-          "desc": "2篇",
-          "evidence": [
-            {
-              "quote": "正在投稿的有2篇",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3342,
-                "end_char": 3349
-              },
-              "version": "42f41015ee01db780c15"
-            }
-          ],
-          "status": "预期",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "42f41015ee01db780c15"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b5b9c9b88779",
+      "name": "可解释层次化多模态神经网络框架",
+      "desc": "入院48小时内非特异性多模态数据",
+      "evidence": [
+       {
+        "quote": "进而提出一个具有可解释性的层次化多模态神经网络框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3017,
+         "end_char": 3041
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6b1f786b75a1",
+      "name": "自注意力与相关性分数逐层传播",
+      "desc": "输入特征可解释性分析",
+      "evidence": [
+       {
+        "quote": "还通过引入自注意力机制和相关性分数逐层传播算法实现对不同模态输入特征的可解释性分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3105,
+         "end_char": 3145
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "role": "配套-验证"
+     },
+     {
+      "id": "item-0df1f8be24a1",
+      "name": "电子病历数据挖掘与结构化",
+      "desc": "抽取、清洗、预处理",
+      "evidence": [
+       {
+        "quote": "进行电子病历数据挖掘，实现患者信息抽取、清洗、预处理和结构化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2888,
+         "end_char": 2917
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "role": "配套-数据"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-98eb9e5d923b",
+      "name": "发热待查专病数据库",
+      "desc": "7276例患者",
+      "evidence": [
+       {
+        "quote": "构建最终包含7276例发热待查患者专病数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2967,
+         "end_char": 2988
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-2f54e8b998bc",
+      "name": "浙江省科技进步一等奖",
+      "desc": "相关成果获奖",
+      "evidence": [
+       {
+        "quote": "相关成果获浙江省科技进步一等奖",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3433,
+         "end_char": 3447
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-67eaa4edab44",
+      "name": "在投论文",
+      "desc": "2篇",
+      "evidence": [
+       {
+        "quote": "正在投稿的有2篇",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3342,
+         "end_char": 3349
+        },
+        "version": "42f41015ee01db780c15"
+       }
+      ],
+      "status": "预期",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Diagnostic accuracy of metagenomic next-generation sequencing in diagnosing infectious diseases: a meta-analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jian Liu;Qiao Zhang;Yong-Quan Dong;Jie Yin;Yun-Qing Qiu",
-      "id": "out-0d88de8e4642",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Diagnostic accuracy of metagenomic next-generation sequencing in diagnosing infectious diseases: a meta-analysis — Jian Liu;Qiao Zhang;Yong-Quan Dong;Jie Yin;Yun-Qing Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3466,
-            "end_char": 3642
-          },
-          "version": "42f41015ee01db780c15"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Clinical Timing-Sequence Warning Models for Serious Bacterial Infections in Adults Based on Machine Learning: Retrospective Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jian Liu;Jia Chen;Yongquan Dong;Yan Lou;Yu Tian;Huiyao Sun;Yuqing Jin;Jingsong Li;Yunqing Qiu",
-      "id": "out-4c902f4185cf",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Clinical Timing-Sequence Warning Models for Serious Bacterial Infections in Adults Based on Machine Learning: Retrospective Study — Jian Liu;Jia Chen;Yongquan Dong;Yan Lou;Yu Tian;Huiyao Sun;Yuqing Jin;Jingsong Li;Yunqing Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3647,
-            "end_char": 3878
-          },
-          "version": "42f41015ee01db780c15"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "新型冠状病毒病防治策略重大创新和技术突破",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李兰娟;姚航平;徐小微;李赛;杨益大;徐凯进;裘云庆;盛吉芳",
-      "id": "out-393da41a0f0a",
-      "evidence": [
-        {
-          "quote": "[奖励] 新型冠状病毒病防治策略重大创新和技术突破 — 李兰娟;姚航平;徐小微;李赛;杨益大;徐凯进;裘云庆;盛吉芳",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3883,
-            "end_char": 3940
-          },
-          "version": "42f41015ee01db780c15"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Integrating Medical Domain Knowledge for Early Diagnosis of Fever of Unknown Origin: An Interpretable Hierarchical Multimodal Neural Network Approach",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Z;Liu J;Tian Y;Zhou T;Liu Q;Qiu Y;Li J",
-      "id": "out-bf1e1d709a85",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Integrating Medical Domain Knowledge for Early Diagnosis of Fever of Unknown Origin: An Interpretable Hierarchical Multimodal Neural Network Approach — Wang Z;Liu J;Tian Y;Zhou T;Liu Q;Qiu Y;Li J",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3945,
-            "end_char": 4146
-          },
-          "version": "42f41015ee01db780c15"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Diagnostic accuracy of metagenomic next-generation sequencing in diagnosing infectious diseases: a meta-analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jian Liu;Qiao Zhang;Yong-Quan Dong;Jie Yin;Yun-Qing Qiu",
+    "id": "out-0d88de8e4642",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Diagnostic accuracy of metagenomic next-generation sequencing in diagnosing infectious diseases: a meta-analysis — Jian Liu;Qiao Zhang;Yong-Quan Dong;Jie Yin;Yun-Qing Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3466,
+       "end_char": 3642
+      },
+      "version": "42f41015ee01db780c15"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Clinical Timing-Sequence Warning Models for Serious Bacterial Infections in Adults Based on Machine Learning: Retrospective Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jian Liu;Jia Chen;Yongquan Dong;Yan Lou;Yu Tian;Huiyao Sun;Yuqing Jin;Jingsong Li;Yunqing Qiu",
+    "id": "out-4c902f4185cf",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Clinical Timing-Sequence Warning Models for Serious Bacterial Infections in Adults Based on Machine Learning: Retrospective Study — Jian Liu;Jia Chen;Yongquan Dong;Yan Lou;Yu Tian;Huiyao Sun;Yuqing Jin;Jingsong Li;Yunqing Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3647,
+       "end_char": 3878
+      },
+      "version": "42f41015ee01db780c15"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "新型冠状病毒病防治策略重大创新和技术突破",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李兰娟;姚航平;徐小微;李赛;杨益大;徐凯进;裘云庆;盛吉芳",
+    "id": "out-393da41a0f0a",
+    "evidence": [
+     {
+      "quote": "[奖励] 新型冠状病毒病防治策略重大创新和技术突破 — 李兰娟;姚航平;徐小微;李赛;杨益大;徐凯进;裘云庆;盛吉芳",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3883,
+       "end_char": 3940
+      },
+      "version": "42f41015ee01db780c15"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Integrating Medical Domain Knowledge for Early Diagnosis of Fever of Unknown Origin: An Interpretable Hierarchical Multimodal Neural Network Approach",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Z;Liu J;Tian Y;Zhou T;Liu Q;Qiu Y;Li J",
+    "id": "out-bf1e1d709a85",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Integrating Medical Domain Knowledge for Early Diagnosis of Fever of Unknown Origin: An Interpretable Hierarchical Multimodal Neural Network Approach — Wang Z;Liu J;Tian Y;Zhou T;Liu Q;Qiu Y;Li J",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3945,
+       "end_char": 4146
+      },
+      "version": "42f41015ee01db780c15"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "相关研究成果也发表在IEEE J Biomed Health Inform&nbsp;等权威期刊上3篇，获得了专家的好评，正在投稿的有2篇。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-8cca7ee27e15",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "相关研究成果也发表在IEEE J Biomed Health Inform&nbsp;等权威期刊上3篇，获得了专家的好评，正在投稿的有2篇。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3281,
-            "end_char": 3350
-          },
-          "version": "42f41015ee01db780c15"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "相关研究成果也发表在IEEE J Biomed Health Inform&nbsp;等权威期刊上3篇，获得了专家的好评，正在投稿的有2篇。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-8cca7ee27e15",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "相关研究成果也发表在IEEE J Biomed Health Inform&nbsp;等权威期刊上3篇，获得了专家的好评，正在投稿的有2篇。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3281,
+       "end_char": 3350
+      },
+      "version": "42f41015ee01db780c15"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "42f41015ee01db780c15",
+ "source": {
+  "rel": "2020_2023_81971982_裘云庆_基于人工智能的多模态多层次发热待查辅助诊断技术研究.md",
+  "title": "2020_2023_81971982_裘云庆_基于人工智能的多模态多层次发热待查辅助诊断技术研究",
+  "kind": "text",
+  "sha256": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.514723+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2023_81971982_裘云庆_基于人工智能的多模态多层次发热待查辅助诊断技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+  "text_sha256": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于人工智能的多模态多层次发热待查辅助诊断技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "# 基于人工智能的多模态多层次发热待查辅助诊断技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "81971982",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 81971982",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "浙江大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 浙江大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "裘云庆",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 裘云庆",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2020-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2020-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81971982"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "54.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 54.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:25:17.622591+00:00",
+   "ended_at": "2026-12-04T02:25:19.270363+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0bb4d6058746aa29725aefdd908bd743ec0ee8be256905b9998248ea7e3a27dc",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:25:19.279230+00:00"
 }

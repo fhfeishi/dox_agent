@@ -36,6 +36,23 @@ MODEL_TO_KEY = {
     "pi": "principal_investigator", "start": "start_date", "end": "end_date",
 }
 SCHEMES = ("NSFC", "HORIZONTAL", "VERTICAL", "OTHER")
+# 库名里能读出的体系（2026-12-04）：一期两个库都叫「自然科学基金-…」，库里 1122 份
+# 全是国自然。正文里通常没有「国家自然科学基金」这句原话，逐份去猜只会全都猜空，
+# 于是每份都变成 partial。体系是库的属性，从库名定，比从正文猜可靠。
+CORPUS_SCHEMES = (
+    ("NSFC", ("自然科学基金", "基金委", "NSFC")),
+    ("HORIZONTAL", ("横向", "委托", "合同")),
+    ("VERTICAL", ("纵向", "重点研发", "专项")),
+)
+
+
+def scheme_of_corpus(name: str) -> str:
+    """从库名读体系；读不出返回空串（交给正文抽取）。"""
+    text = (name or "").upper()
+    for scheme, words in CORPUS_SCHEMES:
+        if any(word.upper() in text for word in words):
+            return scheme
+    return ""
 SCHEME_WORDS = {
     "NSFC": ("国家自然科学基金", "自然科学基金", "基金委"),
     "HORIZONTAL": ("横向", "委托", "合同", "企业"),
@@ -153,7 +170,8 @@ def _scheme(raw: object, text: str, chunks: list[dict]) -> dict:
             "evidence": [{"quote": quote, "locator": locator}]}
 
 
-def _project(raw: object, text: str, chunks: list[dict]) -> tuple[dict, list[dict]]:
+def _project(raw: object, text: str, chunks: list[dict],
+             fallback_scheme: str = "") -> tuple[dict, list[dict]]:
     if not isinstance(raw, dict):
         raise ValueError("project 结构非法")
     project, rejected = {}, []
@@ -182,50 +200,79 @@ def _project(raw: object, text: str, chunks: list[dict]) -> tuple[dict, list[dic
                 }[key])
         except ValueError as exc:
             rejected.append({"field": key, "reason": str(exc)})
+    # 正文里没有体系字样、或者模型整个没返回 scheme 时，用库名兜底（2026-12-04）。
+    # 这不是猜：库名是库的属性，比逐份从正文里找更可靠。一期两个库都叫「自然科学基金-…」。
+    if fallback_scheme and not project.get("project_scheme", {}).get("value"):
+        project["project_scheme"] = {"value": fallback_scheme, "source": "corpus",
+                                     "confidence": "high", "evidence": []}
     scheme = project.get("project_scheme", {}).get("value", "")
     number = project.get("project_no", {}).get("value", "")
     project["identity"] = f"{scheme}:{number}" if scheme and number else ""
     return project, rejected
 
 
-def _unit(quote: str, raw: object) -> str:
+# 体系固定的资金单位（2026-12-04）：国自然的资助金额一律以万元计。
+# 解析出的表格常常只剩「| 资助金额 | 245.0 |」，单位在解析阶段就丢了；这不是抽取的错，
+# 也不能因此把整条资金丢掉。按体系补默认单位，并标出来源，不假装是原文写的。
+SCHEME_UNITS = {"NSFC": "万元"}
+
+
+def _unit(quote: str, raw: object, scheme: str = "") -> tuple[str, str]:
+    """(单位, 来源)。来源 ``content`` 表示原文写了，``scheme`` 表示按体系补的。"""
     unit = str(raw or "").strip()
     if unit in ("元", "万元"):
-        return unit
-    return "万元" if "万元" in quote else "元" if "元" in quote else ""
+        return unit, "content"
+    if "万元" in quote:
+        return "万元", "content"
+    if "元" in quote:
+        return "元", "content"
+    fallback = SCHEME_UNITS.get(scheme, "")
+    return (fallback, "scheme") if fallback else ("", "")
 
 
-def _funding(raw: object, text: str, chunks: list[dict]) -> list[dict]:
+def _funding(raw: object, text: str, chunks: list[dict], scheme: str = "") -> tuple[list[dict], list[dict]]:
+    """资金条目逐条校验，坏的那条进 rejected，不毁整份。
+
+    2026-12-03 实测：解析出的表格常常只剩「| 资助金额 | 245.0 |」，单位（万元）在解析
+    时丢了。原来这种情况抛 ValueError，外层把整份判成 failed——项目名、负责人、批准号
+    全都没存下来。设计 §4.2.1 说得很清楚：资金缺失标「未给出」，不影响资料可读。
+    所以这里按 _project 的做法逐条拒收，好的照存。
+    """
     if raw is None:
-        return []
+        return [], []
     if not isinstance(raw, list):
         raise ValueError("funding 结构非法")
-    out = []
+    out, rejected = [], []
     for entry in raw:
         if not isinstance(entry, dict):
-            raise ValueError("资金条目结构非法")
-        term = str(entry.get("term", "")).strip()
-        if term not in FUNDING_TERMS:
-            raise ValueError("资金口径不在字典内")
-        amount = str(entry.get("amount", "")).strip().replace(",", "")
-        if not NUMBER.fullmatch(amount):
-            raise ValueError("资金金额不是数字")
-        locator, quote = _locate(text, str(entry.get("quote", "")), chunks)
-        if _digits(amount) not in _digits(quote):
-            raise ValueError("资金金额不在引文中")
-        unit = _unit(quote, entry.get("unit"))
-        if not unit:
-            raise ValueError("资金金额没有单位")
-        tax = str(entry.get("tax") or "未说明")
-        if tax not in TAX:
-            tax = "未说明"
-        out.append({
-            "term": term, "term_raw": str(entry.get("term_raw", "")).strip()[:80],
-            "amount": amount, "unit": unit, "currency": "CNY", "tax": tax,
-            "evidence": [{"quote": quote, "locator": locator}], "source": "content",
-            "status": "stated", "confidence": _confidence(entry.get("confidence")),
-        })
-    return out
+            rejected.append({"field": "funding", "reason": "资金条目结构非法"})
+            continue
+        try:
+            term = str(entry.get("term", "")).strip()
+            if term not in FUNDING_TERMS:
+                raise ValueError("资金口径不在字典内")
+            amount = str(entry.get("amount", "")).strip().replace(",", "")
+            if not NUMBER.fullmatch(amount):
+                raise ValueError("资金金额不是数字")
+            locator, quote = _locate(text, str(entry.get("quote", "")), chunks)
+            if _digits(amount) not in _digits(quote):
+                raise ValueError("资金金额不在引文中")
+            unit, unit_source = _unit(quote, entry.get("unit"), scheme)
+            tax = str(entry.get("tax") or "未说明")
+            if tax not in TAX:
+                tax = "未说明"
+            out.append({
+                "term": term, "term_raw": str(entry.get("term_raw", "")).strip()[:80],
+                "amount": amount, "unit": unit or "未给出", "currency": "CNY", "tax": tax,
+                "evidence": [{"quote": quote, "locator": locator}],
+                "source": unit_source or "content",
+                "status": "stated" if unit_source == "content" else
+                          "unit-from-scheme" if unit_source == "scheme" else "unit-missing",
+                "confidence": _confidence(entry.get("confidence")),
+            })
+        except ValueError as exc:
+            rejected.append({"field": "funding", "reason": str(exc)})
+    return out, rejected
 
 
 def _read_text(text: str) -> str:
@@ -265,8 +312,11 @@ async def extract_facts(info, knowledge, settings, doc_id: str, *, force: bool =
             HumanMessage(content=f"文档：{doc['title']}\n\n{_read_text(text)}"),
         ])
         raw = _json_object(response.content)
-        project, rejected = _project(raw.get("project", {}), text, chunks)
-        funding = _funding(raw.get("funding"), text, chunks)
+        project, rejected = _project(raw.get("project", {}), text, chunks,
+                                     scheme_of_corpus(getattr(info, "name", "")))
+        funding, funding_rejected = _funding(raw.get("funding"), text, chunks,
+                                            scheme_of_corpus(getattr(info, "name", "")))
+        rejected = rejected + funding_rejected
         missing = [key for key in REQUIRED if not project.get(key)]
         metadata.update({
             "project": project, "funding": funding, "rejected": rejected, "missing": missing,

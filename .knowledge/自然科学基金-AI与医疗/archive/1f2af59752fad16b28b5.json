@@ -1,375 +1,582 @@
 {
-  "doc_id": "1f2af59752fad16b28b5",
-  "version": "8ca0cc4d87bf3d9dfa21",
-  "source_hash": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+ "doc_id": "1f2af59752fad16b28b5",
+ "version": "8ca0cc4d87bf3d9dfa21",
+ "source_hash": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:32:41.149027+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-98a16d34329b",
-          "name": "脑动静脉畸形破裂风险评估",
-          "desc": "BAVM是青少年脑出血主要病因",
-          "evidence": [
-            {
-              "quote": "脑动静脉畸形（BAVM）是青少年脑出血主要病因，年破裂率2%-4%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2705,
-                "end_char": 2737
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08527b30a695",
-          "name": "现有模型偏倚、变量少、效能低",
-          "desc": "依赖人口学与血管构筑学特征",
-          "evidence": [
-            {
-              "quote": "现有预测模型多依赖人口学与血管构筑学特征，存在回顾性偏倚、变量维度少、预测效能低等局限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2760,
-                "end_char": 2802
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-737b8e8b7fbf",
-          "name": "DSA-iFlow定量血流动力学参数",
-          "desc": "提取63项参数",
-          "evidence": [
-            {
-              "quote": "基于DSA-iFlow技术，在ICA侧位图像勾画5个感兴趣区，提取63项血流动力学参数",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2992,
-                "end_char": 3034
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-98a16d34329b",
+      "name": "脑动静脉畸形破裂风险评估",
+      "desc": "BAVM是青少年脑出血主要病因",
+      "evidence": [
+       {
+        "quote": "脑动静脉畸形（BAVM）是青少年脑出血主要病因，年破裂率2%-4%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2705,
+         "end_char": 2737
         },
-        {
-          "id": "item-66fca733ba67",
-          "name": "XGBoost破裂风险预测模型",
-          "desc": "13种机器学习中最优",
-          "evidence": [
-            {
-              "quote": "构建13种机器学习模型，XGBoost模型表现最优",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3139,
-                "end_char": 3163
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-551ba7892743",
-          "name": "XGBoost模型各集AUC",
-          "desc": "训练0.754、内部0.750、外部0.748",
-          "evidence": [
-            {
-              "quote": "训练集交叉验证AUC=0.754，内部验证集AUC=0.750，外部验证集AUC=0.748",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3165,
-                "end_char": 3210
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08527b30a695",
+      "name": "现有模型偏倚、变量少、效能低",
+      "desc": "依赖人口学与血管构筑学特征",
+      "evidence": [
+       {
+        "quote": "现有预测模型多依赖人口学与血管构筑学特征，存在回顾性偏倚、变量维度少、预测效能低等局限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2760,
+         "end_char": 2802
         },
-        {
-          "id": "item-80a9a200d345",
-          "name": "高低危组10年破裂率",
-          "desc": "17.9% vs 4.2%",
-          "evidence": [
-            {
-              "quote": "10年破裂率分别为17.9%、4.2%（P=0.028，HR=0.33，95%CI：0.12-0.93）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3270,
-                "end_char": 3321
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-c23bebe30953",
-          "name": "QDSA软件与在线风险计算器",
-          "desc": "获软件著作权",
-          "evidence": [
-            {
-              "quote": "开发国产化QDSA软件（获软件著作权，登记号：2025SR0538714）及在线风险计算器",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3338,
-                "end_char": 3382
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-c5681cdd8b84",
-          "name": "MATCH队列",
-          "desc": "857例BAVM患者",
-          "evidence": [
-            {
-              "quote": "纳入2018-2021年未干预、经DSA确诊的857例BAVM患者",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2899,
-                "end_char": 2931
-              },
-              "version": "8ca0cc4d87bf3d9dfa21"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-737b8e8b7fbf",
+      "name": "DSA-iFlow定量血流动力学参数",
+      "desc": "提取63项参数",
+      "evidence": [
+       {
+        "quote": "基于DSA-iFlow技术，在ICA侧位图像勾画5个感兴趣区，提取63项血流动力学参数",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2992,
+         "end_char": 3034
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-66fca733ba67",
+      "name": "XGBoost破裂风险预测模型",
+      "desc": "13种机器学习中最优",
+      "evidence": [
+       {
+        "quote": "构建13种机器学习模型，XGBoost模型表现最优",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3139,
+         "end_char": 3163
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-551ba7892743",
+      "name": "XGBoost模型各集AUC",
+      "desc": "训练0.754、内部0.750、外部0.748",
+      "evidence": [
+       {
+        "quote": "训练集交叉验证AUC=0.754，内部验证集AUC=0.750，外部验证集AUC=0.748",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3165,
+         "end_char": 3210
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-80a9a200d345",
+      "name": "高低危组10年破裂率",
+      "desc": "17.9% vs 4.2%",
+      "evidence": [
+       {
+        "quote": "10年破裂率分别为17.9%、4.2%（P=0.028，HR=0.33，95%CI：0.12-0.93）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3270,
+         "end_char": 3321
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-c23bebe30953",
+      "name": "QDSA软件与在线风险计算器",
+      "desc": "获软件著作权",
+      "evidence": [
+       {
+        "quote": "开发国产化QDSA软件（获软件著作权，登记号：2025SR0538714）及在线风险计算器",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3338,
+         "end_char": 3382
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-c5681cdd8b84",
+      "name": "MATCH队列",
+      "desc": "857例BAVM患者",
+      "evidence": [
+       {
+        "quote": "纳入2018-2021年未干预、经DSA确诊的857例BAVM患者",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2899,
+         "end_char": 2931
+        },
+        "version": "8ca0cc4d87bf3d9dfa21"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-551ba7892743"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-551ba7892743"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-66fca733ba67"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "训练集交叉验证AUC=0.754，内部验证集AUC=0.750，外部验证集AUC=0.748",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3165,
+       "end_char": 3210
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-66fca733ba67"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "训练集交叉验证AUC=0.754，内部验证集AUC=0.750，外部验证集AUC=0.748",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3165,
-            "end_char": 3210
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    }
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Lesion filling index predicts brain arteriovenous malformation obliteration after Gamma knife radiosurgery: a hemodynamic analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Zhou Yu;Wang Minhan;Sun Shibin;Zhao Yuanli;Chen Xiaolin",
-      "id": "out-f25f64503cff",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Lesion filling index predicts brain arteriovenous malformation obliteration after Gamma knife radiosurgery: a hemodynamic analysis — Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Zhou Yu;Wang Minhan;Sun Shibin;Zhao Yuanli;Chen Xiaolin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3549,
-            "end_char": 3814
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and Validation of a Scoring System for Hemorrhage Risk in Brain Arteriovenous Malformations",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "id": "out-e813b02088f6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and Validation of a Scoring System for Hemorrhage Risk in Brain Arteriovenous Malformations — Yu Chen;Heze Han;Xiangyu Meng;Hengwei Jin;Dezhi Gao;Li Ma;Ruinan Li;Zhipeng Li;Debin Yan;Haibin Zhang;Kexin Yuan;Ke Wang;Yukun Zhang;Yang Zhao;Weitao Jin;Runting Li;Fa Lin;Xiaofeng Chao;Zhengfeng Lin;Qiang Hao;Hao Wang;Xun Ye;Shuai Kang;Youxiang Li;Shibin Sun;Ali Liu;Shuo Wang;Yuanli Zhao;Xiaolin Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3819,
-            "end_char": 4233
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Venous aneurysms in unruptured supratentorial brain arteriovenous malformations: a protective factor against hemorrhagic stroke and insights into hemodynamic mechanisms",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Zhipeng;Han Heze;Ma Li;Li Ruinan;Li Anqi;Zhang Haibin;Zhu Qinghui;Yuan Kexin;Wang Ke;Wang Chengzhuo;Zhang Yukun;Zhao Yang;Yan Debin;Lu Junlin;Chen Pingting;Zhou Wanting;Zhao Yuanli;Chen Xiaolin;Chen Yu",
-      "id": "out-0e52c03ecc08",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Venous aneurysms in unruptured supratentorial brain arteriovenous malformations: a protective factor against hemorrhagic stroke and insights into hemodynamic mechanisms — Li Zhipeng;Han Heze;Ma Li;Li Ruinan;Li Anqi;Zhang Haibin;Zhu Qinghui;Yuan Kexin;Wang Ke;Wang Chengzhuo;Zhang Yukun;Zhao Yang;Yan Debin;Lu Junlin;Chen Pingting;Zhou Wanting;Zhao Yuanli;Chen Xiaolin;Chen Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4238,
-            "end_char": 4619
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Lesion-Filling Index from Quantitative DSA Correlates with Hemorrhage of Cerebral AVM",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Chen Xiaolin;Zhao Yuanli",
-      "id": "out-97a624e4d104",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Lesion-Filling Index from Quantitative DSA Correlates with Hemorrhage of Cerebral AVM — Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Chen Xiaolin;Zhao Yuanli",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4624,
-            "end_char": 4813
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Overloaded transnidal pressure gradient as the hemodynamic mechanism leading to arteriovenous malformation rupture: a quantitative analysis using intravascular pressure monitoring and color-coded digital subtraction angiography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Yukun;Chen Yu;Li Ruinan;Ma Li;Han Heze;Li Zhipeng;Zhang Haibin;Yuan Kexin;Zhao Yang;Jin Weitao;Chen Pingting;Zhou Wanting;Ye Xun;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
-      "id": "out-43998d74160d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Overloaded transnidal pressure gradient as the hemodynamic mechanism leading to arteriovenous malformation rupture: a quantitative analysis using intravascular pressure monitoring and color-coded digital subtraction angiography — Zhang Yukun;Chen Yu;Li Ruinan;Ma Li;Han Heze;Li Zhipeng;Zhang Haibin;Yuan Kexin;Zhao Yang;Jin Weitao;Chen Pingting;Zhou Wanting;Ye Xun;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4818,
-            "end_char": 5235
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and Validation of an Interpretable HemodynamicsBased Machine Learning Model for Predicting Cerebral Arteriovenous Malformation Rupture",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Chengzhuo;Lau Tzak Sing;Han Heze;Li Ruinan;Li Zhipeng;Zhu Qinghui;Chen Yu;Chen Xiaolin",
-      "id": "out-f8c9bb7241d6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and Validation of an Interpretable HemodynamicsBased Machine Learning Model for Predicting Cerebral Arteriovenous Malformation Rupture — Wang Chengzhuo;Lau Tzak Sing;Han Heze;Li Ruinan;Li Zhipeng;Zhu Qinghui;Chen Yu;Chen Xiaolin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5240,
-            "end_char": 5486
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Re-rupture in ruptured brain arteriovenous malformations: a retrospective cohort study based on a nationwide multicenter prospective registry",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuan Kexin;Chen Yu;Yan Debin;Li Ruinan;Li Zhipeng;Zhang Haibin;Wang Ke;Han Heze;Zhao Yahui;Ma Li;Hao Qiang;Ye Xun;Jin Hengwei;Meng Xiangyu;Liu Ali;Gao Dezhi;Sun Shibin;Kang Shuai;Wang Hao;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
-      "id": "out-0a46cf189e85",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Re-rupture in ruptured brain arteriovenous malformations: a retrospective cohort study based on a nationwide multicenter prospective registry — Yuan Kexin;Chen Yu;Yan Debin;Li Ruinan;Li Zhipeng;Zhang Haibin;Wang Ke;Han Heze;Zhao Yahui;Ma Li;Hao Qiang;Ye Xun;Jin Hengwei;Meng Xiangyu;Liu Ali;Gao Dezhi;Sun Shibin;Kang Shuai;Wang Hao;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5491,
-            "end_char": 5875
-          },
-          "version": "8ca0cc4d87bf3d9dfa21"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Lesion filling index predicts brain arteriovenous malformation obliteration after Gamma knife radiosurgery: a hemodynamic analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Zhou Yu;Wang Minhan;Sun Shibin;Zhao Yuanli;Chen Xiaolin",
+    "id": "out-f25f64503cff",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Lesion filling index predicts brain arteriovenous malformation obliteration after Gamma knife radiosurgery: a hemodynamic analysis — Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Zhou Yu;Wang Minhan;Sun Shibin;Zhao Yuanli;Chen Xiaolin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3549,
+       "end_char": 3814
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and Validation of a Scoring System for Hemorrhage Risk in Brain Arteriovenous Malformations",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "id": "out-e813b02088f6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and Validation of a Scoring System for Hemorrhage Risk in Brain Arteriovenous Malformations — Yu Chen;Heze Han;Xiangyu Meng;Hengwei Jin;Dezhi Gao;Li Ma;Ruinan Li;Zhipeng Li;Debin Yan;Haibin Zhang;Kexin Yuan;Ke Wang;Yukun Zhang;Yang Zhao;Weitao Jin;Runting Li;Fa Lin;Xiaofeng Chao;Zhengfeng Lin;Qiang Hao;Hao Wang;Xun Ye;Shuai Kang;Youxiang Li;Shibin Sun;Ali Liu;Shuo Wang;Yuanli Zhao;Xiaolin Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3819,
+       "end_char": 4233
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Venous aneurysms in unruptured supratentorial brain arteriovenous malformations: a protective factor against hemorrhagic stroke and insights into hemodynamic mechanisms",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Zhipeng;Han Heze;Ma Li;Li Ruinan;Li Anqi;Zhang Haibin;Zhu Qinghui;Yuan Kexin;Wang Ke;Wang Chengzhuo;Zhang Yukun;Zhao Yang;Yan Debin;Lu Junlin;Chen Pingting;Zhou Wanting;Zhao Yuanli;Chen Xiaolin;Chen Yu",
+    "id": "out-0e52c03ecc08",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Venous aneurysms in unruptured supratentorial brain arteriovenous malformations: a protective factor against hemorrhagic stroke and insights into hemodynamic mechanisms — Li Zhipeng;Han Heze;Ma Li;Li Ruinan;Li Anqi;Zhang Haibin;Zhu Qinghui;Yuan Kexin;Wang Ke;Wang Chengzhuo;Zhang Yukun;Zhao Yang;Yan Debin;Lu Junlin;Chen Pingting;Zhou Wanting;Zhao Yuanli;Chen Xiaolin;Chen Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4238,
+       "end_char": 4619
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Lesion-Filling Index from Quantitative DSA Correlates with Hemorrhage of Cerebral AVM",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Chen Xiaolin;Zhao Yuanli",
+    "id": "out-97a624e4d104",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Lesion-Filling Index from Quantitative DSA Correlates with Hemorrhage of Cerebral AVM — Li Ruinan;Chen Yu;Chen Pingting;Ma Li;Han Heze;Li Zhipeng;Zhou Wanting;Chen Xiaolin;Zhao Yuanli",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4624,
+       "end_char": 4813
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Overloaded transnidal pressure gradient as the hemodynamic mechanism leading to arteriovenous malformation rupture: a quantitative analysis using intravascular pressure monitoring and color-coded digital subtraction angiography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Yukun;Chen Yu;Li Ruinan;Ma Li;Han Heze;Li Zhipeng;Zhang Haibin;Yuan Kexin;Zhao Yang;Jin Weitao;Chen Pingting;Zhou Wanting;Ye Xun;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
+    "id": "out-43998d74160d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Overloaded transnidal pressure gradient as the hemodynamic mechanism leading to arteriovenous malformation rupture: a quantitative analysis using intravascular pressure monitoring and color-coded digital subtraction angiography — Zhang Yukun;Chen Yu;Li Ruinan;Ma Li;Han Heze;Li Zhipeng;Zhang Haibin;Yuan Kexin;Zhao Yang;Jin Weitao;Chen Pingting;Zhou Wanting;Ye Xun;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4818,
+       "end_char": 5235
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and Validation of an Interpretable HemodynamicsBased Machine Learning Model for Predicting Cerebral Arteriovenous Malformation Rupture",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Chengzhuo;Lau Tzak Sing;Han Heze;Li Ruinan;Li Zhipeng;Zhu Qinghui;Chen Yu;Chen Xiaolin",
+    "id": "out-f8c9bb7241d6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and Validation of an Interpretable HemodynamicsBased Machine Learning Model for Predicting Cerebral Arteriovenous Malformation Rupture — Wang Chengzhuo;Lau Tzak Sing;Han Heze;Li Ruinan;Li Zhipeng;Zhu Qinghui;Chen Yu;Chen Xiaolin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5240,
+       "end_char": 5486
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Re-rupture in ruptured brain arteriovenous malformations: a retrospective cohort study based on a nationwide multicenter prospective registry",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuan Kexin;Chen Yu;Yan Debin;Li Ruinan;Li Zhipeng;Zhang Haibin;Wang Ke;Han Heze;Zhao Yahui;Ma Li;Hao Qiang;Ye Xun;Jin Hengwei;Meng Xiangyu;Liu Ali;Gao Dezhi;Sun Shibin;Kang Shuai;Wang Hao;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
+    "id": "out-0a46cf189e85",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Re-rupture in ruptured brain arteriovenous malformations: a retrospective cohort study based on a nationwide multicenter prospective registry — Yuan Kexin;Chen Yu;Yan Debin;Li Ruinan;Li Zhipeng;Zhang Haibin;Wang Ke;Han Heze;Zhao Yahui;Ma Li;Hao Qiang;Ye Xun;Jin Hengwei;Meng Xiangyu;Liu Ali;Gao Dezhi;Sun Shibin;Kang Shuai;Wang Hao;Li Youxiang;Wang Shuo;Chen Xiaolin;Zhao Yuanli",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5491,
+       "end_char": 5875
+      },
+      "version": "8ca0cc4d87bf3d9dfa21"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 7,
-    "listed": 7,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      }
-    },
-    "consistent": true
+   "declared": 7,
+   "listed": 7,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8ca0cc4d87bf3d9dfa21",
+ "source": {
+  "rel": "2023_2025_82202244_陈玉_基于前瞻队列的人工智能辅助脑动静脉畸形多维度破裂风险预测模型.md",
+  "title": "2023_2025_82202244_陈玉_基于前瞻队列的人工智能辅助脑动静脉畸形多维度破裂风险预测模型",
+  "kind": "text",
+  "sha256": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+  "page_count": 1,
+  "captured_at": "2026-09-24T06:11:42.870554+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202244_陈玉_基于前瞻队列的人工智能辅助脑动静脉畸形多维度破裂风险预测模型.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+  "text_sha256": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于前瞻队列的人工智能辅助脑动静脉畸形多维度破裂风险预测模型",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于前瞻队列的人工智能辅助脑动静脉畸形多维度破裂风险预测模型",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202244",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "课题编号：82202244",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "国家自然科学基金青年项目",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "青年项目",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "国家自然科学基金青年项目",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京市神经外科研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 北京市神经外科研究所",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "陈玉",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 陈玉",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "identity": "NSFC:82202244"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:19:46.182037+00:00",
+   "ended_at": "2026-12-04T02:20:07.712479+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "d9ab44bd908ded263b22605a4fc9c63096b30f083349fb8a672c5b5892c96634",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:20:07.719532+00:00"
 }

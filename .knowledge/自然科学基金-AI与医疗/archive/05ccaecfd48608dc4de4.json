@@ -1,333 +1,532 @@
 {
-  "doc_id": "05ccaecfd48608dc4de4",
-  "version": "bc51a0935aedc13bd808",
-  "source_hash": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+ "doc_id": "05ccaecfd48608dc4de4",
+ "version": "bc51a0935aedc13bd808",
+ "source_hash": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:26:17.267033+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-66fb26359695",
-          "name": "肝癌术后复发预测",
-          "desc": "复发是肝癌患者术后死亡的主要因素",
-          "evidence": [
-            {
-              "quote": "复发是导致肝癌患者术后死亡的主要因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 646,
-                "end_char": 663
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a9c04f5161bb",
-          "name": "术前增强CT难以区分术后复发高风险人群",
-          "desc": "术前增强CT图像无法有效区分复发高风险人群",
-          "evidence": [
-            {
-              "quote": "肝癌术前增强CT图像对术后复发高风险人群无法进行有效区分",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2437,
-                "end_char": 2464
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ]
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-66fb26359695",
+      "name": "肝癌术后复发预测",
+      "desc": "复发是肝癌患者术后死亡的主要因素",
+      "evidence": [
+       {
+        "quote": "复发是导致肝癌患者术后死亡的主要因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 646,
+         "end_char": 663
         },
-        {
-          "id": "item-6eaefddcd0e0",
-          "name": "影像模型临床应用可解释性差",
-          "desc": "影像模型的可解释性是一大难点",
-          "evidence": [
-            {
-              "quote": "影像模型在临床治疗中应用的可解释性是一大难点",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3194,
-                "end_char": 3215
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ]
-        }
+        "version": "bc51a0935aedc13bd808"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ae70f3af8be9",
-          "name": "影像组学-深度学习复合模型",
-          "desc": "联合影像组学和深度学习建立复发预测模型",
-          "evidence": [
-            {
-              "quote": "联合影像组学和深度学习的方法, 建立最佳的复发预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2558,
-                "end_char": 2584
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ],
-          "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a9c04f5161bb",
+      "name": "术前增强CT难以区分术后复发高风险人群",
+      "desc": "术前增强CT图像无法有效区分复发高风险人群",
+      "evidence": [
+       {
+        "quote": "肝癌术前增强CT图像对术后复发高风险人群无法进行有效区分",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2437,
+         "end_char": 2464
         },
-        {
-          "id": "item-4c196da6cfe0",
-          "name": "多期相CT模型融合",
-          "desc": "多期相模型融合训练多模态深度学习复合模型",
-          "evidence": [
-            {
-              "quote": "行多期相模型融合并进行训练，多模态深度学习复合模型的性能优于影像组学复合模型的性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3064,
-                "end_char": 3104
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-7d5dd5754710",
-          "name": "RNA测序关联与多重免疫荧光验证",
-          "desc": "将模型与RNA测序数据关联，发现信号通路并验证",
-          "evidence": [
-            {
-              "quote": "本研究将模型与RNA测序数据进行关联，发现潜在联系的信号通路，并采用多重免疫荧光进行验证",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3217,
-                "end_char": 3260
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "bc51a0935aedc13bd808"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4b2b224538bb",
-          "name": "复合模型预测AUC 0.93以上",
-          "desc": "多模态影像组学和深度学习复合模型性能最佳",
-          "evidence": [
-            {
-              "quote": "而多模态影像组学和深度学习的复合模型性能最佳，多个数据预测的AUC值可达0.93以上",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3130,
-                "end_char": 3171
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     },
+     {
+      "id": "item-6eaefddcd0e0",
+      "name": "影像模型临床应用可解释性差",
+      "desc": "影像模型的可解释性是一大难点",
+      "evidence": [
+       {
+        "quote": "影像模型在临床治疗中应用的可解释性是一大难点",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3194,
+         "end_char": 3215
         },
-        {
-          "id": "item-ecd0aa5e4d7a",
-          "name": "深度学习复合模型外部验证AUC 0.90以上",
-          "desc": "多个外部验证数据集预测AUC",
-          "evidence": [
-            {
-              "quote": "多个外部验证数据集预测AUC值可达0.90以上",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3106,
-                "end_char": 3128
-              },
-              "version": "bc51a0935aedc13bd808"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "bc51a0935aedc13bd808"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ae70f3af8be9",
+      "name": "影像组学-深度学习复合模型",
+      "desc": "联合影像组学和深度学习建立复发预测模型",
+      "evidence": [
+       {
+        "quote": "联合影像组学和深度学习的方法, 建立最佳的复发预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2558,
+         "end_char": 2584
+        },
+        "version": "bc51a0935aedc13bd808"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-4c196da6cfe0",
+      "name": "多期相CT模型融合",
+      "desc": "多期相模型融合训练多模态深度学习复合模型",
+      "evidence": [
+       {
+        "quote": "行多期相模型融合并进行训练，多模态深度学习复合模型的性能优于影像组学复合模型的性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3064,
+         "end_char": 3104
+        },
+        "version": "bc51a0935aedc13bd808"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-7d5dd5754710",
+      "name": "RNA测序关联与多重免疫荧光验证",
+      "desc": "将模型与RNA测序数据关联，发现信号通路并验证",
+      "evidence": [
+       {
+        "quote": "本研究将模型与RNA测序数据进行关联，发现潜在联系的信号通路，并采用多重免疫荧光进行验证",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3217,
+         "end_char": 3260
+        },
+        "version": "bc51a0935aedc13bd808"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4b2b224538bb",
+      "name": "复合模型预测AUC 0.93以上",
+      "desc": "多模态影像组学和深度学习复合模型性能最佳",
+      "evidence": [
+       {
+        "quote": "而多模态影像组学和深度学习的复合模型性能最佳，多个数据预测的AUC值可达0.93以上",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3130,
+         "end_char": 3171
+        },
+        "version": "bc51a0935aedc13bd808"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ecd0aa5e4d7a",
+      "name": "深度学习复合模型外部验证AUC 0.90以上",
+      "desc": "多个外部验证数据集预测AUC",
+      "evidence": [
+       {
+        "quote": "多个外部验证数据集预测AUC值可达0.90以上",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3106,
+         "end_char": 3128
+        },
+        "version": "bc51a0935aedc13bd808"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-4b2b224538bb"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-4b2b224538bb"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-ae70f3af8be9"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "而多模态影像组学和深度学习的复合模型性能最佳，多个数据预测的AUC值可达0.93以上",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3130,
+       "end_char": 3171
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-ae70f3af8be9"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "而多模态影像组学和深度学习的复合模型性能最佳，多个数据预测的AUC值可达0.93以上",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3130,
-            "end_char": 3171
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    }
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of a pyradiomics signature to predict initial treatment response and prognosis during transarterial chemoembolization in hepatocellular carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jie Peng;Fangyang Lu;Jinhua Huang;Jing Zhang;Wuxing Gong;Yong Hu;Jun Wang",
-      "id": "out-a7d4f7bf13dc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of a pyradiomics signature to predict initial treatment response and prognosis during transarterial chemoembolization in hepatocellular carcinoma — Jie Peng;Fangyang Lu;Jinhua Huang;Jing Zhang;Wuxing Gong;Yong Hu;Jun Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3321,
-            "end_char": 3575
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Determining the prognosis of Lung cancer from mutated genes using a deep learning survival model: a large multi-center study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jie Peng;Lushan Xiao;Hongbo Zhu;Lijie Han;Honglian Ma",
-      "id": "out-0c1ea2883913",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Determining the prognosis of Lung cancer from mutated genes using a deep learning survival model: a large multi-center study — Jie Peng;Lushan Xiao;Hongbo Zhu;Lijie Han;Honglian Ma",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3580,
-            "end_char": 3766
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A novel sub-regional radiomics model to predict immunotherapy response in non-small cell lung carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jie Peng;Dan Zou;Xudong Zhang;Honglian Ma;Lijie Han;Biao Yao",
-      "id": "out-e8a54d6e3d39",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A novel sub-regional radiomics model to predict immunotherapy response in non-small cell lung carcinoma — Jie Peng;Dan Zou;Xudong Zhang;Honglian Ma;Lijie Han;Biao Yao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3771,
-            "end_char": 3943
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于支持向量机的肺癌免疫联合化疗效果预测",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "彭杰;邹丹",
-      "id": "out-0733d2f25820",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于支持向量机的肺癌免疫联合化疗效果预测 — 彭杰;邹丹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3948,
-            "end_char": 3982
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting the Initial Treatment Response to Transarterial Chemoembolization in Intermediate-Stage Hepatocellular Carcinoma by the Integration of Radiomics and Deep Learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jie Peng;Jinhua Huang;Guijia Huang;Jing Zhang",
-      "id": "out-f816bd1d82a1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting the Initial Treatment Response to Transarterial Chemoembolization in Intermediate-Stage Hepatocellular Carcinoma by the Integration of Radiomics and Deep Learning — Jie Peng;Jinhua Huang;Guijia Huang;Jing Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3987,
-            "end_char": 4214
-          },
-          "version": "bc51a0935aedc13bd808"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of a pyradiomics signature to predict initial treatment response and prognosis during transarterial chemoembolization in hepatocellular carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jie Peng;Fangyang Lu;Jinhua Huang;Jing Zhang;Wuxing Gong;Yong Hu;Jun Wang",
+    "id": "out-a7d4f7bf13dc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of a pyradiomics signature to predict initial treatment response and prognosis during transarterial chemoembolization in hepatocellular carcinoma — Jie Peng;Fangyang Lu;Jinhua Huang;Jing Zhang;Wuxing Gong;Yong Hu;Jun Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3321,
+       "end_char": 3575
+      },
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Determining the prognosis of Lung cancer from mutated genes using a deep learning survival model: a large multi-center study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jie Peng;Lushan Xiao;Hongbo Zhu;Lijie Han;Honglian Ma",
+    "id": "out-0c1ea2883913",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Determining the prognosis of Lung cancer from mutated genes using a deep learning survival model: a large multi-center study — Jie Peng;Lushan Xiao;Hongbo Zhu;Lijie Han;Honglian Ma",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3580,
+       "end_char": 3766
+      },
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A novel sub-regional radiomics model to predict immunotherapy response in non-small cell lung carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jie Peng;Dan Zou;Xudong Zhang;Honglian Ma;Lijie Han;Biao Yao",
+    "id": "out-e8a54d6e3d39",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A novel sub-regional radiomics model to predict immunotherapy response in non-small cell lung carcinoma — Jie Peng;Dan Zou;Xudong Zhang;Honglian Ma;Lijie Han;Biao Yao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3771,
+       "end_char": 3943
+      },
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于支持向量机的肺癌免疫联合化疗效果预测",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "彭杰;邹丹",
+    "id": "out-0733d2f25820",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于支持向量机的肺癌免疫联合化疗效果预测 — 彭杰;邹丹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3948,
+       "end_char": 3982
+      },
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting the Initial Treatment Response to Transarterial Chemoembolization in Intermediate-Stage Hepatocellular Carcinoma by the Integration of Radiomics and Deep Learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jie Peng;Jinhua Huang;Guijia Huang;Jing Zhang",
+    "id": "out-f816bd1d82a1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting the Initial Treatment Response to Transarterial Chemoembolization in Intermediate-Stage Hepatocellular Carcinoma by the Integration of Radiomics and Deep Learning — Jie Peng;Jinhua Huang;Guijia Huang;Jing Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3987,
+       "end_char": 4214
+      },
+      "version": "bc51a0935aedc13bd808"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "bc51a0935aedc13bd808",
+ "source": {
+  "rel": "2021_2024_82060327_彭杰_影像组学联合深度学习预测肝癌术后复发的研究.md",
+  "title": "2021_2024_82060327_彭杰_影像组学联合深度学习预测肝癌术后复发的研究",
+  "kind": "text",
+  "sha256": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.053926+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82060327_彭杰_影像组学联合深度学习预测肝癌术后复发的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+  "text_sha256": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "影像组学联合深度学习预测肝癌术后复发的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 影像组学联合深度学习预测肝癌术后复发的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82060327",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82060327",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "631",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 631",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "贵州医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 贵州医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "彭杰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 彭杰",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82060327"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "34.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 34.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:03:19.086060+00:00",
+   "ended_at": "2026-12-04T02:04:11.290126+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "1090fec1b2e7ce71941f7c5763be1c558ebbb549961adc852b8a478bf9e4e4e3",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:04:11.296816+00:00"
 }

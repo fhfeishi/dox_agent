@@ -22,7 +22,7 @@ from ..agent.corpora import (
 )
 from ..agent.models import model_for
 from ..artifacts import report_title
-from ..auth import visible_owners
+from ..auth import CURRENT_USER, visible_owners
 from ..custom_tasks import (
     TaskMissing,
     resolve_task_params,
@@ -34,6 +34,7 @@ from ..custom_templates import (
 from ..expert_schedule import schedule_review
 from ..export import ExportJob, Kind
 from ..export import build_async as build_export
+from ..export.footer import model_footer
 from ..hierarchy import read as read_hierarchy
 from ..prompts import REPORT_TEMPLATES, list_tasks
 from ..report_figures import change_figure, insert_figures, select_figures
@@ -405,7 +406,9 @@ def install(app, ctx):
         # (src/review/model_client.py) so two runs of the same material stay comparable.
         # 存量分析用「系统管理 → 模型接入」里为这一类任务定的型号（2026-12-02），
         # 不再是每个账户自己选：同一份资料两次生成要可比。
-        chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis")
+        # 用户自己配的模型优先（设计 §7.8）；没配就回落全局那份。
+        chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis",
+                                         CURRENT_USER.get())
         # 思考模式也跟这一类任务的设置走（2026-12-03 用户定：默认开）。
         wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis")
         expert_store = await asyncio.to_thread(
@@ -737,7 +740,7 @@ def install(app, ctx):
         artifact_id = item["artifact_id"]
         filename = artifact_id.replace(":", "-")
         citations = item.get("citations") or []
-        mark, classified = report_mark(app, request, citations)
+        mark, classified, until = report_mark(app, request, citations)
         images = {}
         for figure in item.get("figures", []):
             extension = "png" if figure["media_type"] == "image/png" else "jpg"
@@ -755,7 +758,8 @@ def install(app, ctx):
         current = access_store_of(app)
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile_of(app, request),
                         markdown=item["markdown"], title=item["title"] or filename,
-                        images=images, classified=classified,
+                        images=images, classified=classified, until=until,
+                        footer=model_footer(settings),
                         template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
                         style=current.watermark()["style"] if current else None)
         try:

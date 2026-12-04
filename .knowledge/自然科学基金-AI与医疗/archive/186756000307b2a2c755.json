@@ -1,315 +1,514 @@
 {
-  "doc_id": "186756000307b2a2c755",
-  "version": "ad29aec9d6dd4aeefd66",
-  "source_hash": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+ "doc_id": "186756000307b2a2c755",
+ "version": "ad29aec9d6dd4aeefd66",
+ "source_hash": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:31:10.357406+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c58731235140",
-          "name": "进展期胃癌新辅助化疗",
-          "desc": "是否术前行新辅助化疗尚有争议",
-          "evidence": [
-            {
-              "quote": "对进展期胃癌是否应在手术前行新辅助化疗，目前仍有争议",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 654,
-                "end_char": 679
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-98ce63e4cdf6",
-          "name": "NAC疗效个体差异大、缺乏精准预测工具",
-          "desc": "临床难题",
-          "evidence": [
-            {
-              "quote": "针对进展期胃癌新辅助化疗（NAC）疗效个体差异大、缺乏精准预测工具的临床难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3087,
-                "end_char": 3124
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6d964a2b623d",
-          "name": "Radio-Pathomic多模态融合预测模型",
-          "desc": "LASSO回归与LightGBM，融合CT影像组学和病理组学",
-          "evidence": [
-            {
-              "quote": "结合LASSO回归与LightGBM算法，建立了Radio-Pathomic多模态融合预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3275,
-                "end_char": 3321
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c58731235140",
+      "name": "进展期胃癌新辅助化疗",
+      "desc": "是否术前行新辅助化疗尚有争议",
+      "evidence": [
+       {
+        "quote": "对进展期胃癌是否应在手术前行新辅助化疗，目前仍有争议",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 654,
+         "end_char": 679
         },
-        {
-          "id": "item-c91031d3ada9",
-          "name": "肿瘤标志物动态轨迹聚类",
-          "desc": "K-means对CEA、CA125动态轨迹聚类",
-          "evidence": [
-            {
-              "quote": "创新性引入K-means无监督机器学习算法对肿瘤标志物（CEA、CA125）进行动态轨迹聚类分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3449,
-                "end_char": 3496
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "ad29aec9d6dd4aeefd66"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-af5db8c12cd5",
-          "name": "预测pCR验证集AUC 0.814",
-          "desc": "Radio-Pathomic模型",
-          "evidence": [
-            {
-              "quote": "该模型在验证集中预测pCR的AUC达0.814",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3323,
-                "end_char": 3345
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-98ce63e4cdf6",
+      "name": "NAC疗效个体差异大、缺乏精准预测工具",
+      "desc": "临床难题",
+      "evidence": [
+       {
+        "quote": "针对进展期胃癌新辅助化疗（NAC）疗效个体差异大、缺乏精准预测工具的临床难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3087,
+         "end_char": 3124
         },
-        {
-          "id": "item-4bad92d3422a",
-          "name": "联合免疫检查点抑制剂提升pCR率",
-          "desc": "13.7%提升至29.6%",
-          "evidence": [
-            {
-              "quote": "证实了联合免疫检查点抑制剂可将NAC的pCR率从13.7%显著提升至29.6%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3378,
-                "end_char": 3416
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-2c909c1049fe",
-          "name": "SCI论文",
-          "desc": "发表7篇",
-          "evidence": [
-            {
-              "quote": "本项目共发表SCI论文7篇",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3550,
-                "end_char": 3562
-              },
-              "version": "ad29aec9d6dd4aeefd66"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "ad29aec9d6dd4aeefd66"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6d964a2b623d",
+      "name": "Radio-Pathomic多模态融合预测模型",
+      "desc": "LASSO回归与LightGBM，融合CT影像组学和病理组学",
+      "evidence": [
+       {
+        "quote": "结合LASSO回归与LightGBM算法，建立了Radio-Pathomic多模态融合预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3275,
+         "end_char": 3321
+        },
+        "version": "ad29aec9d6dd4aeefd66"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c91031d3ada9",
+      "name": "肿瘤标志物动态轨迹聚类",
+      "desc": "K-means对CEA、CA125动态轨迹聚类",
+      "evidence": [
+       {
+        "quote": "创新性引入K-means无监督机器学习算法对肿瘤标志物（CEA、CA125）进行动态轨迹聚类分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3449,
+         "end_char": 3496
+        },
+        "version": "ad29aec9d6dd4aeefd66"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-af5db8c12cd5",
+      "name": "预测pCR验证集AUC 0.814",
+      "desc": "Radio-Pathomic模型",
+      "evidence": [
+       {
+        "quote": "该模型在验证集中预测pCR的AUC达0.814",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3323,
+         "end_char": 3345
+        },
+        "version": "ad29aec9d6dd4aeefd66"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-4bad92d3422a",
+      "name": "联合免疫检查点抑制剂提升pCR率",
+      "desc": "13.7%提升至29.6%",
+      "evidence": [
+       {
+        "quote": "证实了联合免疫检查点抑制剂可将NAC的pCR率从13.7%显著提升至29.6%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3378,
+         "end_char": 3416
+        },
+        "version": "ad29aec9d6dd4aeefd66"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-2c909c1049fe",
+      "name": "SCI论文",
+      "desc": "发表7篇",
+      "evidence": [
+       {
+        "quote": "本项目共发表SCI论文7篇",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3550,
+         "end_char": 3562
+        },
+        "version": "ad29aec9d6dd4aeefd66"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-af5db8c12cd5"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-af5db8c12cd5"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-6d964a2b623d"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "该模型在验证集中预测pCR的AUC达0.814",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3323,
+       "end_char": 3345
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-6d964a2b623d"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "该模型在验证集中预测pCR的AUC达0.814",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3323,
-            "end_char": 3345
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    }
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Oncological risk of proximal gastrectomy for proximal advanced gastric cancer after neoadjuvant chemotherapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Yonghe;Chen Xiaojiang;Lin Yi;Zhang Shenyan;Zhou Zhiwei;Peng Junsheng",
-      "id": "out-05f85a668214",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Oncological risk of proximal gastrectomy for proximal advanced gastric cancer after neoadjuvant chemotherapy — Chen Yonghe;Chen Xiaojiang;Lin Yi;Zhang Shenyan;Zhou Zhiwei;Peng Junsheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3622,
-            "end_char": 3812
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Immune checkpoint inhibitors improve the efficacy of neoadjuvant chemotherapy in advanced gastric cancer: a retrospective cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Yonghe;Lin Yi;Xu Yingying;Zhang Jianwei;Chen Shi;Ye Shuai;Liu Gang;Lian Lei;Peng Junsheng",
-      "id": "out-f4e15d2c76fa",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Immune checkpoint inhibitors improve the efficacy of neoadjuvant chemotherapy in advanced gastric cancer: a retrospective cohort study — Chen Yonghe;Lin Yi;Xu Yingying;Zhang Jianwei;Chen Shi;Ye Shuai;Liu Gang;Lian Lei;Peng Junsheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3817,
-            "end_char": 4054
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Impact of pathological complete response on survival in gastric cancer after neoadjuvant chemotherapy: a propensity score matching analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Yonghe;He Jiasheng;Zheng Jiabo;Lin Yi;Wang Huashe;Lian Lei;Peng Junsheng",
-      "id": "out-fec5639a9aba",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Impact of pathological complete response on survival in gastric cancer after neoadjuvant chemotherapy: a propensity score matching analysis — Chen Yonghe;He Jiasheng;Zheng Jiabo;Lin Yi;Wang Huashe;Lian Lei;Peng Junsheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4059,
-            "end_char": 4284
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Machine learning-based dynamic CEA trajectory and prognosis in gastric cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Yonghe;Liu Dan;Wang Zhong;Lin Yi;Jiang Xiaohan;Liu Junjie;Lian Lei",
-      "id": "out-229cb972f3c8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Machine learning-based dynamic CEA trajectory and prognosis in gastric cancer — Chen Yonghe;Liu Dan;Wang Zhong;Lin Yi;Jiang Xiaohan;Liu Junjie;Lian Lei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4289,
-            "end_char": 4446
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Integrating computed tomography and biopsy images to predict chemotherapy response in gastric cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Shenyan;Luo Tao;Wei Kaikai;Lai Bochen;Luo Yuheng;Lin Yi;Lian Lei;Chen Yonghe",
-      "id": "out-1d89f5583189",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Integrating computed tomography and biopsy images to predict chemotherapy response in gastric cancer — Zhang Shenyan;Luo Tao;Wei Kaikai;Lai Bochen;Luo Yuheng;Lin Yi;Lian Lei;Chen Yonghe",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4451,
-            "end_char": 4642
-          },
-          "version": "ad29aec9d6dd4aeefd66"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Oncological risk of proximal gastrectomy for proximal advanced gastric cancer after neoadjuvant chemotherapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Yonghe;Chen Xiaojiang;Lin Yi;Zhang Shenyan;Zhou Zhiwei;Peng Junsheng",
+    "id": "out-05f85a668214",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Oncological risk of proximal gastrectomy for proximal advanced gastric cancer after neoadjuvant chemotherapy — Chen Yonghe;Chen Xiaojiang;Lin Yi;Zhang Shenyan;Zhou Zhiwei;Peng Junsheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3622,
+       "end_char": 3812
+      },
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Immune checkpoint inhibitors improve the efficacy of neoadjuvant chemotherapy in advanced gastric cancer: a retrospective cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Yonghe;Lin Yi;Xu Yingying;Zhang Jianwei;Chen Shi;Ye Shuai;Liu Gang;Lian Lei;Peng Junsheng",
+    "id": "out-f4e15d2c76fa",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Immune checkpoint inhibitors improve the efficacy of neoadjuvant chemotherapy in advanced gastric cancer: a retrospective cohort study — Chen Yonghe;Lin Yi;Xu Yingying;Zhang Jianwei;Chen Shi;Ye Shuai;Liu Gang;Lian Lei;Peng Junsheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3817,
+       "end_char": 4054
+      },
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Impact of pathological complete response on survival in gastric cancer after neoadjuvant chemotherapy: a propensity score matching analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Yonghe;He Jiasheng;Zheng Jiabo;Lin Yi;Wang Huashe;Lian Lei;Peng Junsheng",
+    "id": "out-fec5639a9aba",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Impact of pathological complete response on survival in gastric cancer after neoadjuvant chemotherapy: a propensity score matching analysis — Chen Yonghe;He Jiasheng;Zheng Jiabo;Lin Yi;Wang Huashe;Lian Lei;Peng Junsheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4059,
+       "end_char": 4284
+      },
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Machine learning-based dynamic CEA trajectory and prognosis in gastric cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Yonghe;Liu Dan;Wang Zhong;Lin Yi;Jiang Xiaohan;Liu Junjie;Lian Lei",
+    "id": "out-229cb972f3c8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Machine learning-based dynamic CEA trajectory and prognosis in gastric cancer — Chen Yonghe;Liu Dan;Wang Zhong;Lin Yi;Jiang Xiaohan;Liu Junjie;Lian Lei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4289,
+       "end_char": 4446
+      },
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Integrating computed tomography and biopsy images to predict chemotherapy response in gastric cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Shenyan;Luo Tao;Wei Kaikai;Lai Bochen;Luo Yuheng;Lin Yi;Lian Lei;Chen Yonghe",
+    "id": "out-1d89f5583189",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Integrating computed tomography and biopsy images to predict chemotherapy response in gastric cancer — Zhang Shenyan;Luo Tao;Wei Kaikai;Lai Bochen;Luo Yuheng;Lin Yi;Lian Lei;Chen Yonghe",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4451,
+       "end_char": 4642
+      },
+      "version": "ad29aec9d6dd4aeefd66"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      }
-    },
-    "consistent": true
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "ad29aec9d6dd4aeefd66",
+ "source": {
+  "rel": "2023_2025_82203187_陈永和_数字病理结合人工智能在胃癌新辅助化疗疗效预测中的应用.md",
+  "title": "2023_2025_82203187_陈永和_数字病理结合人工智能在胃癌新辅助化疗疗效预测中的应用",
+  "kind": "text",
+  "sha256": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.627112+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82203187_陈永和_数字病理结合人工智能在胃癌新辅助化疗疗效预测中的应用.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+  "text_sha256": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "数字病理结合人工智能在胃癌新辅助化疗疗效预测中的应用",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "数字病理结合人工智能在胃癌新辅助化疗疗效预测中的应用",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82203187",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82203187",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中山大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "陈永和",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 陈永和",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82203187"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:14:59.725220+00:00",
+   "ended_at": "2026-12-04T02:15:15.460304+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "32902e88322887dd46318d0b5d4dc7b860b1d80bbfbd5cc24d6dff618b9874aa",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:15:15.467291+00:00"
 }

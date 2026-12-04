@@ -1,683 +1,912 @@
 {
-  "doc_id": "03622e2753b25d844d12",
-  "version": "fe5af5bf49f6d14dd892",
-  "source_hash": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+ "doc_id": "03622e2753b25d844d12",
+ "version": "fe5af5bf49f6d14dd892",
+ "source_hash": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:24:59.207252+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e579bdb03f27",
-          "name": "帕金森病辅助诊断",
-          "desc": "利用人工智能实现PD辅助诊断是健康老龄化的必然要求",
-          "evidence": [
-            {
-              "quote": "是我国健康老龄化的必然要求",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 715,
-                "end_char": 727
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e579bdb03f27",
+      "name": "帕金森病辅助诊断",
+      "desc": "利用人工智能实现PD辅助诊断是健康老龄化的必然要求",
+      "evidence": [
+       {
+        "quote": "是我国健康老龄化的必然要求",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 715,
+         "end_char": 727
+        },
+        "version": "fe5af5bf49f6d14dd892"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bea2a858a76a",
-          "name": "隐私法规限制数据流通致辅诊模型性能不足",
-          "desc": "PD医疗数据流通受限，影响模型准确性、泛化性与鲁棒性",
-          "evidence": [
-            {
-              "quote": "由于隐私保护相关法规，限制了PD医疗数据的流通，严重影响PD辅诊模型的准确性、泛化性和鲁棒性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 729,
-                "end_char": 774
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bea2a858a76a",
+      "name": "隐私法规限制数据流通致辅诊模型性能不足",
+      "desc": "PD医疗数据流通受限，影响模型准确性、泛化性与鲁棒性",
+      "evidence": [
+       {
+        "quote": "由于隐私保护相关法规，限制了PD医疗数据的流通，严重影响PD辅诊模型的准确性、泛化性和鲁棒性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 729,
+         "end_char": 774
         },
-        {
-          "id": "item-e8b0bdd0dfce",
-          "name": "多模态异质、小样本分布差异与标签噪声",
-          "desc": "跨场景特征异质化、多机构小样本分布差异、弱监督标签噪声不一致",
-          "evidence": [
-            {
-              "quote": "重点突破了多模态特征跨场景异质化、多机构小样本分布差异及弱监督标签噪声不一致等难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2700,
-                "end_char": 2740
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ]
-        }
+        "version": "fe5af5bf49f6d14dd892"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-88be45b2ce1b",
-          "name": "直觉与知识融合纵向联邦学习",
-          "desc": "联合特征提高准确性",
-          "evidence": [
-            {
-              "quote": "针对多模态PD特征跨场景异质化问题，提出直觉与知识融合的纵向联邦学习方法，联合特征提高准确性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 801,
-                "end_char": 846
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-e8b0bdd0dfce",
+      "name": "多模态异质、小样本分布差异与标签噪声",
+      "desc": "跨场景特征异质化、多机构小样本分布差异、弱监督标签噪声不一致",
+      "evidence": [
+       {
+        "quote": "重点突破了多模态特征跨场景异质化、多机构小样本分布差异及弱监督标签噪声不一致等难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2700,
+         "end_char": 2740
         },
-        {
-          "id": "item-d1b4befb481f",
-          "name": "类别分层自蒸馏横向联邦",
-          "desc": "联合样本提升泛化性",
-          "evidence": [
-            {
-              "quote": "针对多机构PD小样本分布差异大问题，提出类别分层自蒸馏的横向联邦方法，联合样本提升泛化性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 848,
-                "end_char": 891
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-805ccf58ec74",
-          "name": "共识机制驱动联邦带噪学习",
-          "desc": "联合标签增强鲁棒性",
-          "evidence": [
-            {
-              "quote": "针对弱监督PD标签噪声不一致问题，提出共识机制驱动的联邦带噪学习方法，联合标签增强鲁棒性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 893,
-                "end_char": 936
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "fe5af5bf49f6d14dd892"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2d3e72b542ae",
-          "name": "PD联邦辅诊原型系统临床部署",
-          "desc": "在中国帕金森联盟内50余家医院实现临床部署",
-          "evidence": [
-            {
-              "quote": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2890,
-                "end_char": 2937
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-88be45b2ce1b",
+      "name": "直觉与知识融合纵向联邦学习",
+      "desc": "联合特征提高准确性",
+      "evidence": [
+       {
+        "quote": "针对多模态PD特征跨场景异质化问题，提出直觉与知识融合的纵向联邦学习方法，联合特征提高准确性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 801,
+         "end_char": 846
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "发表论文13篇，申请发明专利8项（4项授权），软著1项",
-          "evidence": [
-            {
-              "quote": "在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2797,
-                "end_char": 2861
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d1b4befb481f",
+      "name": "类别分层自蒸馏横向联邦",
+      "desc": "联合样本提升泛化性",
+      "evidence": [
+       {
+        "quote": "针对多机构PD小样本分布差异大问题，提出类别分层自蒸馏的横向联邦方法，联合样本提升泛化性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 848,
+         "end_char": 891
         },
-        {
-          "id": "item-e1a8b08a530e",
-          "name": "科技奖励",
-          "desc": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
-          "evidence": [
-            {
-              "quote": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2863,
-                "end_char": 2888
-              },
-              "version": "fe5af5bf49f6d14dd892"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-805ccf58ec74",
+      "name": "共识机制驱动联邦带噪学习",
+      "desc": "联合标签增强鲁棒性",
+      "evidence": [
+       {
+        "quote": "针对弱监督PD标签噪声不一致问题，提出共识机制驱动的联邦带噪学习方法，联合标签增强鲁棒性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 893,
+         "end_char": 936
+        },
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2d3e72b542ae",
+      "name": "PD联邦辅诊原型系统临床部署",
+      "desc": "在中国帕金森联盟内50余家医院实现临床部署",
+      "evidence": [
+       {
+        "quote": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2890,
+         "end_char": 2937
+        },
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "发表论文13篇，申请发明专利8项（4项授权），软著1项",
+      "evidence": [
+       {
+        "quote": "在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2797,
+         "end_char": 2861
+        },
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-e1a8b08a530e",
+      "name": "科技奖励",
+      "desc": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
+      "evidence": [
+       {
+        "quote": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2863,
+         "end_char": 2888
+        },
+        "version": "fe5af5bf49f6d14dd892"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-88be45b2ce1b"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-e8b0bdd0dfce"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "针对多模态PD特征跨场景异质化问题，提出直觉与知识融合的纵向联邦学习方法，联合特征提高准确性",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 801,
-            "end_char": 846
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-88be45b2ce1b"
     },
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-d1b4befb481f"
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-e8b0bdd0dfce"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "针对多模态PD特征跨场景异质化问题，提出直觉与知识融合的纵向联邦学习方法，联合特征提高准确性",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 801,
+       "end_char": 846
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-e8b0bdd0dfce"
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-d1b4befb481f"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-e8b0bdd0dfce"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "针对多机构PD小样本分布差异大问题，提出类别分层自蒸馏的横向联邦方法，联合样本提升泛化性",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 848,
+       "end_char": 891
       },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "针对多机构PD小样本分布差异大问题，提出类别分层自蒸馏的横向联邦方法，联合样本提升泛化性",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 848,
-            "end_char": 891
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    }
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Federated Data Quality Assessment Approach: Robust Learning With Mixed Label Noise",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Hanchao Yu;Chunyu Hu;Yingwei Zhang",
-      "id": "out-c5e53a286cf4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Federated Data Quality Assessment Approach: Robust Learning With Mixed Label Noise — Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Hanchao Yu;Chunyu Hu;Yingwei Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3068,
-            "end_char": 3232
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FedDBM: Federated Digital Biomarker for Detecting Parkinson’s Disease Progress",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yiqiang Chen;Xiaodong Yang;Yuting He;Chunyan Miao;Piu Chan",
-      "id": "out-7baae6971836",
-      "evidence": [
-        {
-          "quote": "[会议论文] FedDBM: Federated Digital Biomarker for Detecting Parkinson’s Disease Progress — Yiqiang Chen;Xiaodong Yang;Yuting He;Chunyan Miao;Piu Chan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3237,
-            "end_char": 3382
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于注意力机制的多实例行为识别方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈益强;孙睿哲;杨晓东;于汉超",
-      "id": "out-ee7f8a55403d",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于注意力机制的多实例行为识别方法及系统 — 陈益强;孙睿哲;杨晓东;于汉超",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3387,
-            "end_char": 3431
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种糖尿病患者病变评估模型的联邦训练方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈益强;曾碧霄;杨晓东;张迎伟",
-      "id": "out-0e412a93f471",
-      "evidence": [
-        {
-          "quote": "[专利] 一种糖尿病患者病变评估模型的联邦训练方法及系统 — 陈益强;曾碧霄;杨晓东;张迎伟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3436,
-            "end_char": 3481
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adaptive Multi-modal Data Fusion Method for Dermatosis Diagnosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yaning Li;Xiaodong Yang;Yiqiang Chen;Shubai Chen;Bixiao Zeng;Hong Cai",
-      "id": "out-dbad4a6f5496",
-      "evidence": [
-        {
-          "quote": "[会议论文] Adaptive Multi-modal Data Fusion Method for Dermatosis Diagnosis — Yaning Li;Xiaodong Yang;Yiqiang Chen;Shubai Chen;Bixiao Zeng;Hong Cai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3486,
-            "end_char": 3628
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MoPFormer: Motion-Primitive Transformer for Wearable-Sensor Activity Recognition",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hao Zhang;Zhan Zhuang;Xuehao Wang;Xiaodong Yang;Yu Zhang",
-      "id": "out-e9ea15028425",
-      "evidence": [
-        {
-          "quote": "[会议论文] MoPFormer: Motion-Primitive Transformer for Wearable-Sensor Activity Recognition — Hao Zhang;Zhan Zhuang;Xuehao Wang;Xiaodong Yang;Yu Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3633,
-            "end_char": 3778
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种医学任务预测模型构建方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈益强;张景伟;杨晓东",
-      "id": "out-ab93c35755dd",
-      "evidence": [
-        {
-          "quote": "[专利] 一种医学任务预测模型构建方法 — 陈益强;张景伟;杨晓东",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3783,
-            "end_char": 3815
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FedES: federated early-stopping for hindering memorizing heterogeneous label noise",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Zhiqi Shen;Hanchao Yu;Yingwei Zhang",
-      "id": "out-57051fdb026b",
-      "evidence": [
-        {
-          "quote": "[会议论文] FedES: federated early-stopping for hindering memorizing heterogeneous label noise — Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Zhiqi Shen;Hanchao Yu;Yingwei Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3820,
-            "end_char": 3985
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种纵向联邦神经网络模型的训练方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈益强;阳铖;杨晓东",
-      "id": "out-d279ffc171b9",
-      "evidence": [
-        {
-          "quote": "[专利] 一种纵向联邦神经网络模型的训练方法 — 陈益强;阳铖;杨晓东",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3990,
-            "end_char": 4024
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于水印嵌入的医疗系统联邦学习方法与医疗系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "杨晓东;孙嘉壕;陈益强",
-      "id": "out-0738445f456c",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于水印嵌入的医疗系统联邦学习方法与医疗系统 — 杨晓东;孙嘉壕;陈益强",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4030,
-            "end_char": 4072
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种联邦学习数据质量评估方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈益强;曾碧霄;杨晓东;于汉超;张迎伟",
-      "id": "out-1bf99757d035",
-      "evidence": [
-        {
-          "quote": "[专利] 一种联邦学习数据质量评估方法及系统 — 陈益强;曾碧霄;杨晓东;于汉超;张迎伟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4078,
-            "end_char": 4121
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "以人为本的可解释智能医疗综述",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "宋淑超;陈益强;于汉超;张迎伟;杨晓东",
-      "id": "out-20244074dd73",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 以人为本的可解释智能医疗综述 — 宋淑超;陈益强;于汉超;张迎伟;杨晓东",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4127,
-            "end_char": 4169
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Communication-Efficient Vertical Federated Learning via Neuron Selection",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cheng Yang;Yiqiang Chen;Xiaodong Yang;Yuting He",
-      "id": "out-478b04089894",
-      "evidence": [
-        {
-          "quote": "[会议论文] A Communication-Efficient Vertical Federated Learning via Neuron Selection — Cheng Yang;Yiqiang Chen;Xiaodong Yang;Yuting He",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4175,
-            "end_char": 4305
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种帕金森病患者面具脸病情的定量评估方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "杨晓东;陈益强;王旭",
-      "id": "out-b18de900680e",
-      "evidence": [
-        {
-          "quote": "[专利] 一种帕金森病患者面具脸病情的定量评估方法 — 杨晓东;陈益强;王旭",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4311,
-            "end_char": 4348
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "C-PPT: A Channel-Wise Prototypical Part Transformer for Interpretable Perioperative Complication Prediction with Blood Pressure",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Jingwei;Yang Xiaodong;Chen Yiqiang;Sung Ruizhe",
-      "id": "out-ea8102919b52",
-      "evidence": [
-        {
-          "quote": "[会议论文] C-PPT: A Channel-Wise Prototypical Part Transformer for Interpretable Perioperative Complication Prediction with Blood Pressure — Zhang Jingwei;Yang Xiaodong;Chen Yiqiang;Sung Ruizhe",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4354,
-            "end_char": 4542
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FedAWM: Adaptive watermark allocation in non-IID federated learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sun Jiahao;Yang Xiaodong;Chen Shubai;Qin Xin;Zeng Bixiao",
-      "id": "out-93a8fabd9f66",
-      "evidence": [
-        {
-          "quote": "[期刊论文] FedAWM: Adaptive watermark allocation in non-IID federated learning — Sun Jiahao;Yang Xiaodong;Chen Shubai;Qin Xin;Zeng Bixiao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4548,
-            "end_char": 4680
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Federated Data Quality Assessment Approach: Robust Learning With Mixed Label Noise",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Hanchao Yu;Chunyu Hu;Yingwei Zhang",
+    "id": "out-c5e53a286cf4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Federated Data Quality Assessment Approach: Robust Learning With Mixed Label Noise — Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Hanchao Yu;Chunyu Hu;Yingwei Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3068,
+       "end_char": 3232
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FedDBM: Federated Digital Biomarker for Detecting Parkinson’s Disease Progress",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yiqiang Chen;Xiaodong Yang;Yuting He;Chunyan Miao;Piu Chan",
+    "id": "out-7baae6971836",
+    "evidence": [
+     {
+      "quote": "[会议论文] FedDBM: Federated Digital Biomarker for Detecting Parkinson’s Disease Progress — Yiqiang Chen;Xiaodong Yang;Yuting He;Chunyan Miao;Piu Chan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3237,
+       "end_char": 3382
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于注意力机制的多实例行为识别方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈益强;孙睿哲;杨晓东;于汉超",
+    "id": "out-ee7f8a55403d",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于注意力机制的多实例行为识别方法及系统 — 陈益强;孙睿哲;杨晓东;于汉超",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3387,
+       "end_char": 3431
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种糖尿病患者病变评估模型的联邦训练方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈益强;曾碧霄;杨晓东;张迎伟",
+    "id": "out-0e412a93f471",
+    "evidence": [
+     {
+      "quote": "[专利] 一种糖尿病患者病变评估模型的联邦训练方法及系统 — 陈益强;曾碧霄;杨晓东;张迎伟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3436,
+       "end_char": 3481
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adaptive Multi-modal Data Fusion Method for Dermatosis Diagnosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yaning Li;Xiaodong Yang;Yiqiang Chen;Shubai Chen;Bixiao Zeng;Hong Cai",
+    "id": "out-dbad4a6f5496",
+    "evidence": [
+     {
+      "quote": "[会议论文] Adaptive Multi-modal Data Fusion Method for Dermatosis Diagnosis — Yaning Li;Xiaodong Yang;Yiqiang Chen;Shubai Chen;Bixiao Zeng;Hong Cai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3486,
+       "end_char": 3628
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MoPFormer: Motion-Primitive Transformer for Wearable-Sensor Activity Recognition",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hao Zhang;Zhan Zhuang;Xuehao Wang;Xiaodong Yang;Yu Zhang",
+    "id": "out-e9ea15028425",
+    "evidence": [
+     {
+      "quote": "[会议论文] MoPFormer: Motion-Primitive Transformer for Wearable-Sensor Activity Recognition — Hao Zhang;Zhan Zhuang;Xuehao Wang;Xiaodong Yang;Yu Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3633,
+       "end_char": 3778
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种医学任务预测模型构建方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈益强;张景伟;杨晓东",
+    "id": "out-ab93c35755dd",
+    "evidence": [
+     {
+      "quote": "[专利] 一种医学任务预测模型构建方法 — 陈益强;张景伟;杨晓东",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3783,
+       "end_char": 3815
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FedES: federated early-stopping for hindering memorizing heterogeneous label noise",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Zhiqi Shen;Hanchao Yu;Yingwei Zhang",
+    "id": "out-57051fdb026b",
+    "evidence": [
+     {
+      "quote": "[会议论文] FedES: federated early-stopping for hindering memorizing heterogeneous label noise — Bixiao Zeng;Xiaodong Yang;Yiqiang Chen;Zhiqi Shen;Hanchao Yu;Yingwei Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3820,
+       "end_char": 3985
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种纵向联邦神经网络模型的训练方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈益强;阳铖;杨晓东",
+    "id": "out-d279ffc171b9",
+    "evidence": [
+     {
+      "quote": "[专利] 一种纵向联邦神经网络模型的训练方法 — 陈益强;阳铖;杨晓东",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3990,
+       "end_char": 4024
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于水印嵌入的医疗系统联邦学习方法与医疗系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "杨晓东;孙嘉壕;陈益强",
+    "id": "out-0738445f456c",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于水印嵌入的医疗系统联邦学习方法与医疗系统 — 杨晓东;孙嘉壕;陈益强",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4030,
+       "end_char": 4072
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种联邦学习数据质量评估方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈益强;曾碧霄;杨晓东;于汉超;张迎伟",
+    "id": "out-1bf99757d035",
+    "evidence": [
+     {
+      "quote": "[专利] 一种联邦学习数据质量评估方法及系统 — 陈益强;曾碧霄;杨晓东;于汉超;张迎伟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4078,
+       "end_char": 4121
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "以人为本的可解释智能医疗综述",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "宋淑超;陈益强;于汉超;张迎伟;杨晓东",
+    "id": "out-20244074dd73",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 以人为本的可解释智能医疗综述 — 宋淑超;陈益强;于汉超;张迎伟;杨晓东",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4127,
+       "end_char": 4169
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Communication-Efficient Vertical Federated Learning via Neuron Selection",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cheng Yang;Yiqiang Chen;Xiaodong Yang;Yuting He",
+    "id": "out-478b04089894",
+    "evidence": [
+     {
+      "quote": "[会议论文] A Communication-Efficient Vertical Federated Learning via Neuron Selection — Cheng Yang;Yiqiang Chen;Xiaodong Yang;Yuting He",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4175,
+       "end_char": 4305
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种帕金森病患者面具脸病情的定量评估方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "杨晓东;陈益强;王旭",
+    "id": "out-b18de900680e",
+    "evidence": [
+     {
+      "quote": "[专利] 一种帕金森病患者面具脸病情的定量评估方法 — 杨晓东;陈益强;王旭",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4311,
+       "end_char": 4348
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "C-PPT: A Channel-Wise Prototypical Part Transformer for Interpretable Perioperative Complication Prediction with Blood Pressure",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Jingwei;Yang Xiaodong;Chen Yiqiang;Sung Ruizhe",
+    "id": "out-ea8102919b52",
+    "evidence": [
+     {
+      "quote": "[会议论文] C-PPT: A Channel-Wise Prototypical Part Transformer for Interpretable Perioperative Complication Prediction with Blood Pressure — Zhang Jingwei;Yang Xiaodong;Chen Yiqiang;Sung Ruizhe",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4354,
+       "end_char": 4542
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FedAWM: Adaptive watermark allocation in non-IID federated learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sun Jiahao;Yang Xiaodong;Chen Shubai;Qin Xin;Zeng Bixiao",
+    "id": "out-93a8fabd9f66",
+    "evidence": [
+     {
+      "quote": "[期刊论文] FedAWM: Adaptive watermark allocation in non-IID federated learning — Sun Jiahao;Yang Xiaodong;Chen Shubai;Qin Xin;Zeng Bixiao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4548,
+       "end_char": 4680
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "2024",
-      "precision": "年",
-      "desc": "荣获吴文俊人工智能科学技术奖技术发明二等奖",
-      "result": "",
-      "environment": "",
-      "self_reported": false,
-      "id": "evt-cfbb30dfc562",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2863,
-            "end_char": 2888
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "type": "专利授权",
-      "status": "已取得",
-      "date": "2024",
-      "precision": "年",
-      "desc": "项目在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项，荣获2024年吴文俊人工智能科学技术奖技术发明二等奖；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-33235e33feda",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项，荣获2024年吴文俊人工智能科学技术奖技术发明二等奖；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2795,
-            "end_char": 2889
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署，相关知识产权已转化并在江苏太仓开展社区普查应用；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-abaf6ef13ccb",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署，相关知识产权已转化并在江苏太仓开展社区普查应用；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2890,
-            "end_char": 2962
-          },
-          "version": "fe5af5bf49f6d14dd892"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "2024",
+    "precision": "年",
+    "desc": "荣获吴文俊人工智能科学技术奖技术发明二等奖",
+    "result": "",
+    "environment": "",
+    "self_reported": false,
+    "id": "evt-cfbb30dfc562",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "荣获2024年吴文俊人工智能科学技术奖技术发明二等奖",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2863,
+       "end_char": 2888
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "type": "专利授权",
+    "status": "已取得",
+    "date": "2024",
+    "precision": "年",
+    "desc": "项目在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项，荣获2024年吴文俊人工智能科学技术奖技术发明二等奖；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-33235e33feda",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目在NeurIPS、IJCAI、TNNLS等国内外顶级会议及期刊发表论文13篇，申请国家发明专利8项（其中4项已授权），登记软著1项，荣获2024年吴文俊人工智能科学技术奖技术发明二等奖；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2795,
+       "end_char": 2889
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署，相关知识产权已转化并在江苏太仓开展社区普查应用；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-abaf6ef13ccb",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "搭建的PD联邦辅诊原型系统已在首都医科大学宣武医院牵头的中国帕金森联盟内50余家医院实现临床部署，相关知识产权已转化并在江苏太仓开展社区普查应用；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2890,
+       "end_char": 2962
+      },
+      "version": "fe5af5bf49f6d14dd892"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 16,
-    "listed": 16,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "会议论文": {
-        "listed": 6,
-        "extracted": 6
-      },
-      "专利": {
-        "listed": 7,
-        "extracted": 7
-      }
+   "declared": 16,
+   "listed": 16,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 6,
+     "extracted": 6
+    },
+    "专利": {
+     "listed": 7,
+     "extracted": 7
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "fe5af5bf49f6d14dd892",
+ "source": {
+  "rel": "2023_2025_62202455_杨晓东_面向帕金森病辅助诊断的联邦学习方法研究.md",
+  "title": "2023_2025_62202455_杨晓东_面向帕金森病辅助诊断的联邦学习方法研究",
+  "kind": "text",
+  "sha256": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.223192+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62202455_杨晓东_面向帕金森病辅助诊断的联邦学习方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+  "text_sha256": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "面向帕金森病辅助诊断的联邦学习方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 面向帕金森病辅助诊断的联邦学习方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62202455",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 62202455",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国科学院计算技术研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国科学院计算技术研究所",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "participant_units": [
+    {
+     "value": "宣武医院",
+     "source": "content",
+     "confidence": "medium",
+     "evidence": [
+      {
+       "quote": "本项目将联合中科院计算所和包括宣武医院的中国帕金森联盟内相关机构",
+       "locator": {
+        "basis": "pdf_page",
+        "page": 1
+       }
+      }
+     ]
+    },
+    {
+     "value": "中国帕金森联盟内相关机构",
+     "source": "content",
+     "confidence": "medium",
+     "evidence": [
+      {
+       "quote": "本项目将联合中科院计算所和包括宣武医院的中国帕金森联盟内相关机构",
+       "locator": {
+        "basis": "pdf_page",
+        "page": 1
+       }
+      }
+     ]
+    }
+   ],
+   "principal_investigator": {
+    "value": "杨晓东",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 杨晓东",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62202455"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:01:47.421045+00:00",
+   "ended_at": "2026-12-04T02:02:08.829227+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0723430d9f8cfea7e2a60f002d70e7c60a1a9f9cf11cf8483413d42f27bb7466",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:02:08.839346+00:00"
 }

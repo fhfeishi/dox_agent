@@ -28,8 +28,11 @@ def _decode(data: bytes) -> str:
 def markdown(data: bytes | str, *, profile: Profile, template: str = DEFAULT_TEMPLATE,
              classified: bool = False, until: float | None = None,
              title: str = "", images: dict[str, bytes] | None = None,
-             style: dict | None = None) -> bytes:
+             style: dict | None = None, footer: str = "") -> bytes:
     text = data if isinstance(data, str) else _decode(data)
+    if footer:
+        # 页脚进正文末尾，不单独成节：不干扰阅读，但足以复现（设计 §7.8）。
+        text = f"{text.rstrip()}\n\n---\n\n{footer}\n"
     return stamp_pdf(markdown_to_pdf(text, title=title, images=images), profile=profile,
                      until=until, classified=classified, template=template, style=style)
 

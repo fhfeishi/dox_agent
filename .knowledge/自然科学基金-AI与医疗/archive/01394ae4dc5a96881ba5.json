@@ -1,351 +1,550 @@
 {
-  "doc_id": "01394ae4dc5a96881ba5",
-  "version": "891448638a48a0ac37de",
-  "source_hash": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+ "doc_id": "01394ae4dc5a96881ba5",
+ "version": "891448638a48a0ac37de",
+ "source_hash": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:24:59.047822+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-61a227081f24",
-          "name": "嗜铬细胞瘤/副神经节瘤转移风险预测",
-          "desc": "PPGLs均具转移潜能，转移后预后极差",
-          "evidence": [
-            {
-              "quote": "目前研究认为所有PPGLs均具有转移潜能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2455,
-                "end_char": 2474
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f36329b7a763",
-          "name": "缺乏有效预测PPGLs转移的方法",
-          "desc": "临床上缺乏有效预测PPGLs转移的方法",
-          "evidence": [
-            {
-              "quote": "但是目前临床上仍然缺乏有效预测PPGLs转移的方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2502,
-                "end_char": 2526
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9b653e58bd10",
-          "name": "PPGLs转移风险预测模型",
-          "desc": "结合基因突变特征与临床、病理、影像学资料建立转移风险模型",
-          "evidence": [
-            {
-              "quote": "基于PPGLs的基因突变特征，结合患者的临床、病理、影像学资料，成功建立了预测PPGLs转移风险的模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2726,
-                "end_char": 2776
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-61a227081f24",
+      "name": "嗜铬细胞瘤/副神经节瘤转移风险预测",
+      "desc": "PPGLs均具转移潜能，转移后预后极差",
+      "evidence": [
+       {
+        "quote": "目前研究认为所有PPGLs均具有转移潜能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2455,
+         "end_char": 2474
         },
-        {
-          "id": "item-952f2c9c66ce",
-          "name": "术前CT影像组学特征提取",
-          "desc": "从术前CT提取影像组学特征并结合临床、病理、基因资料",
-          "evidence": [
-            {
-              "quote": "从中提取影像组学特征，并结合临床、病理、基因等资料",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2805,
-                "end_char": 2829
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-7f27e4e27f70",
-          "name": "NGS基因突变分型",
-          "desc": "NGS研究基因突变，分为PHT型与非PHT型",
-          "evidence": [
-            {
-              "quote": "我们采用NGS技术，研究PPGLs的基因突变情况",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2625,
-                "end_char": 2648
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "role": "配套-数据"
-        },
-        {
-          "id": "item-c16b94c1ab2c",
-          "name": "肿瘤标志物表达分析",
-          "desc": "Apelin、SDHB、CHGB、ERBB-2在转移与非转移PPGLs中表达差异",
-          "evidence": [
-            {
-              "quote": "我们研究发现Apelin、SDHB、CHGB和ERBB-2等肿瘤标志物在转移性和非转移性PPGLs中表达存在显著差异",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2564,
-                "end_char": 2621
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "891448638a48a0ac37de"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-daad385a251b",
-          "name": "转移风险预测模型",
-          "desc": "成功建立预测PPGLs转移风险的模型",
-          "evidence": [
-            {
-              "quote": "成功建立了预测PPGLs转移风险的模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2758,
-                "end_char": 2776
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f36329b7a763",
+      "name": "缺乏有效预测PPGLs转移的方法",
+      "desc": "临床上缺乏有效预测PPGLs转移的方法",
+      "evidence": [
+       {
+        "quote": "但是目前临床上仍然缺乏有效预测PPGLs转移的方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2502,
+         "end_char": 2526
         },
-        {
-          "id": "item-2d91c80405d2",
-          "name": "影像组学综合预测模型",
-          "desc": "有望建立高效的转移风险预测综合模型",
-          "evidence": [
-            {
-              "quote": "有望建立一个高效的PPGLs转移风险预测的综合模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2831,
-                "end_char": 2855
-              },
-              "version": "891448638a48a0ac37de"
-            }
-          ],
-          "status": "预期",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "891448638a48a0ac37de"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9b653e58bd10",
+      "name": "PPGLs转移风险预测模型",
+      "desc": "结合基因突变特征与临床、病理、影像学资料建立转移风险模型",
+      "evidence": [
+       {
+        "quote": "基于PPGLs的基因突变特征，结合患者的临床、病理、影像学资料，成功建立了预测PPGLs转移风险的模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2726,
+         "end_char": 2776
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-952f2c9c66ce",
+      "name": "术前CT影像组学特征提取",
+      "desc": "从术前CT提取影像组学特征并结合临床、病理、基因资料",
+      "evidence": [
+       {
+        "quote": "从中提取影像组学特征，并结合临床、病理、基因等资料",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2805,
+         "end_char": 2829
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-7f27e4e27f70",
+      "name": "NGS基因突变分型",
+      "desc": "NGS研究基因突变，分为PHT型与非PHT型",
+      "evidence": [
+       {
+        "quote": "我们采用NGS技术，研究PPGLs的基因突变情况",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2625,
+         "end_char": 2648
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "role": "配套-数据"
+     },
+     {
+      "id": "item-c16b94c1ab2c",
+      "name": "肿瘤标志物表达分析",
+      "desc": "Apelin、SDHB、CHGB、ERBB-2在转移与非转移PPGLs中表达差异",
+      "evidence": [
+       {
+        "quote": "我们研究发现Apelin、SDHB、CHGB和ERBB-2等肿瘤标志物在转移性和非转移性PPGLs中表达存在显著差异",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2564,
+         "end_char": 2621
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-daad385a251b",
+      "name": "转移风险预测模型",
+      "desc": "成功建立预测PPGLs转移风险的模型",
+      "evidence": [
+       {
+        "quote": "成功建立了预测PPGLs转移风险的模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2758,
+         "end_char": 2776
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-2d91c80405d2",
+      "name": "影像组学综合预测模型",
+      "desc": "有望建立高效的转移风险预测综合模型",
+      "evidence": [
+       {
+        "quote": "有望建立一个高效的PPGLs转移风险预测的综合模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2831,
+         "end_char": 2855
+        },
+        "version": "891448638a48a0ac37de"
+       }
+      ],
+      "status": "预期",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-9b653e58bd10"
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-9b653e58bd10"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-f36329b7a763"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "基于PPGLs的基因突变特征，结合患者的临床、病理、影像学资料，成功建立了预测PPGLs转移风险的模型",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2726,
+       "end_char": 2776
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-f36329b7a763"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "基于PPGLs的基因突变特征，结合患者的临床、病理、影像学资料，成功建立了预测PPGLs转移风险的模型",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2726,
-            "end_char": 2776
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    }
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Value of Immunohistochemical Expression of Apelin, Succinate Dehydrogenase B, Chromogranin B, Human Epidermal Growth Factor Receptor-2, Contactin 4, and Succinyl-CoA Synthetase Subunit Beta in Differentiating Metastatic From Non-Metastatic Pheochromocytoma and Paraganglioma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yong Wang;Danlei Chen;Yingxian Pang;Xiaowen Xu;Xiao Guan;Longfei Liu",
-      "id": "out-ffd1666d504a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Value of Immunohistochemical Expression of Apelin, Succinate Dehydrogenase B, Chromogranin B, Human Epidermal Growth Factor Receptor-2, Contactin 4, and Succinyl-CoA Synthetase Subunit Beta in Differentiating Metastatic From Non-Metastatic Pheochromocytoma and Paraganglioma — Yong Wang;Danlei Chen;Yingxian Pang;Xiaowen Xu;Xiao Guan;Longfei Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2874,
-            "end_char": 3225
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of a novel nomogram predicting pseudohypoxia type pheochromocytomas and paragangliomas",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Y. Wang;L. Liu;D. Chen;Y. Pang;X. Xu;J. Liu;M. Li;X. Guan",
-      "id": "out-e5fb67e6c2cb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of a novel nomogram predicting pseudohypoxia type pheochromocytomas and paragangliomas — Y. Wang;L. Liu;D. Chen;Y. Pang;X. Xu;J. Liu;M. Li;X. Guan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3230,
-            "end_char": 3409
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Application of radiomics in adrenal incidentaloma: a literature review",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cheng Li;Yan Fu;Xiaoping Yi;Xiao Guan;Longfei Liu;Bihong T. Chen",
-      "id": "out-8f0ddf26d6f0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Application of radiomics in adrenal incidentaloma: a literature review — Cheng Li;Yan Fu;Xiaoping Yi;Xiao Guan;Longfei Liu;Bihong T. Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3414,
-            "end_char": 3557
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Computed Tomography Radiomics for Predicting Pathological Grade of Renal Cell Carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yi Xiaoping;Xiao Qiao;Zeng Feiyue;Yin Hongling;Li Zan;Qian Cheng;Wang Cikui;Lei Guangwu;Xu Qingsong;Li Chuanquan;Li Minghao;Gong Guanghui;Zee Chishing;Guan Xiao;Liu Longfei;Chen Bihong T.",
-      "id": "out-792cf44f0a4d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Computed Tomography Radiomics for Predicting Pathological Grade of Renal Cell Carcinoma — Yi Xiaoping;Xiao Qiao;Zeng Feiyue;Yin Hongling;Li Zan;Qian Cheng;Wang Cikui;Lei Guangwu;Xu Qingsong;Li Chuanquan;Li Minghao;Gong Guanghui;Zee Chishing;Guan Xiao;Liu Longfei;Chen Bihong T.",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3562,
-            "end_char": 3845
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Computed Tomography-Based Machine Learning Differentiates Adrenal Pheochromocytoma From Lipid-Poor Adenoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haipeng Liu;Xiao Guan;Beibei Xu;Feiyue Zeng;Changyong Chen;Hong ling Yin;Xiaoping Yi;Yousong Peng;Bihong T. Chen",
-      "id": "out-5007a76fd5cd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Computed Tomography-Based Machine Learning Differentiates Adrenal Pheochromocytoma From Lipid-Poor Adenoma — Haipeng Liu;Xiao Guan;Beibei Xu;Feiyue Zeng;Changyong Chen;Hong ling Yin;Xiaoping Yi;Yousong Peng;Bihong T. Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3850,
-            "end_char": 4077
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The systems of metastatic potential prediction in  pheochromocytoma and paraganglioma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yong Wang;Minghao Li;Hao Deng;Yingxian Pang;Longfei Liu;Xiao Guan",
-      "id": "out-f700e5fde030",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The systems of metastatic potential prediction in  pheochromocytoma and paraganglioma — Yong Wang;Minghao Li;Hao Deng;Yingxian Pang;Longfei Liu;Xiao Guan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4082,
-            "end_char": 4241
-          },
-          "version": "891448638a48a0ac37de"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Value of Immunohistochemical Expression of Apelin, Succinate Dehydrogenase B, Chromogranin B, Human Epidermal Growth Factor Receptor-2, Contactin 4, and Succinyl-CoA Synthetase Subunit Beta in Differentiating Metastatic From Non-Metastatic Pheochromocytoma and Paraganglioma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yong Wang;Danlei Chen;Yingxian Pang;Xiaowen Xu;Xiao Guan;Longfei Liu",
+    "id": "out-ffd1666d504a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Value of Immunohistochemical Expression of Apelin, Succinate Dehydrogenase B, Chromogranin B, Human Epidermal Growth Factor Receptor-2, Contactin 4, and Succinyl-CoA Synthetase Subunit Beta in Differentiating Metastatic From Non-Metastatic Pheochromocytoma and Paraganglioma — Yong Wang;Danlei Chen;Yingxian Pang;Xiaowen Xu;Xiao Guan;Longfei Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2874,
+       "end_char": 3225
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of a novel nomogram predicting pseudohypoxia type pheochromocytomas and paragangliomas",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Y. Wang;L. Liu;D. Chen;Y. Pang;X. Xu;J. Liu;M. Li;X. Guan",
+    "id": "out-e5fb67e6c2cb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of a novel nomogram predicting pseudohypoxia type pheochromocytomas and paragangliomas — Y. Wang;L. Liu;D. Chen;Y. Pang;X. Xu;J. Liu;M. Li;X. Guan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3230,
+       "end_char": 3409
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Application of radiomics in adrenal incidentaloma: a literature review",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cheng Li;Yan Fu;Xiaoping Yi;Xiao Guan;Longfei Liu;Bihong T. Chen",
+    "id": "out-8f0ddf26d6f0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Application of radiomics in adrenal incidentaloma: a literature review — Cheng Li;Yan Fu;Xiaoping Yi;Xiao Guan;Longfei Liu;Bihong T. Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3414,
+       "end_char": 3557
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Computed Tomography Radiomics for Predicting Pathological Grade of Renal Cell Carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yi Xiaoping;Xiao Qiao;Zeng Feiyue;Yin Hongling;Li Zan;Qian Cheng;Wang Cikui;Lei Guangwu;Xu Qingsong;Li Chuanquan;Li Minghao;Gong Guanghui;Zee Chishing;Guan Xiao;Liu Longfei;Chen Bihong T.",
+    "id": "out-792cf44f0a4d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Computed Tomography Radiomics for Predicting Pathological Grade of Renal Cell Carcinoma — Yi Xiaoping;Xiao Qiao;Zeng Feiyue;Yin Hongling;Li Zan;Qian Cheng;Wang Cikui;Lei Guangwu;Xu Qingsong;Li Chuanquan;Li Minghao;Gong Guanghui;Zee Chishing;Guan Xiao;Liu Longfei;Chen Bihong T.",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3562,
+       "end_char": 3845
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Computed Tomography-Based Machine Learning Differentiates Adrenal Pheochromocytoma From Lipid-Poor Adenoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haipeng Liu;Xiao Guan;Beibei Xu;Feiyue Zeng;Changyong Chen;Hong ling Yin;Xiaoping Yi;Yousong Peng;Bihong T. Chen",
+    "id": "out-5007a76fd5cd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Computed Tomography-Based Machine Learning Differentiates Adrenal Pheochromocytoma From Lipid-Poor Adenoma — Haipeng Liu;Xiao Guan;Beibei Xu;Feiyue Zeng;Changyong Chen;Hong ling Yin;Xiaoping Yi;Yousong Peng;Bihong T. Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3850,
+       "end_char": 4077
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The systems of metastatic potential prediction in  pheochromocytoma and paraganglioma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yong Wang;Minghao Li;Hao Deng;Yingxian Pang;Longfei Liu;Xiao Guan",
+    "id": "out-f700e5fde030",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The systems of metastatic potential prediction in  pheochromocytoma and paraganglioma — Yong Wang;Minghao Li;Hao Deng;Yingxian Pang;Longfei Liu;Xiao Guan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4082,
+       "end_char": 4241
+      },
+      "version": "891448638a48a0ac37de"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 6,
-    "listed": 6,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 6,
-        "extracted": 6
-      }
-    },
-    "consistent": true
+   "declared": 6,
+   "listed": 6,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 6,
+     "extracted": 6
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "891448638a48a0ac37de",
+ "source": {
+  "rel": "2020_2022_81902727_管箫_基于影像组学的嗜铬细胞瘤-副神经节瘤转移风险综合预测模型研究.md",
+  "title": "2020_2022_81902727_管箫_基于影像组学的嗜铬细胞瘤-副神经节瘤转移风险综合预测模型研究",
+  "kind": "text",
+  "sha256": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.629304+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2022_81902727_管箫_基于影像组学的嗜铬细胞瘤-副神经节瘤转移风险综合预测模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+  "text_sha256": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于影像组学的嗜铬细胞瘤/副神经节瘤转移风险综合预测模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于影像组学的嗜铬细胞瘤/副神经节瘤转移风险综合预测模型研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "81902727",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 81902727",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中南大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 中南大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "管箫",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 管箫",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2020-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81902727"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "20.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 20.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T01:59:43.986272+00:00",
+   "ended_at": "2026-12-04T02:00:00.435584+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "9d0bf9cc74e0ba0d3b7260c4f654f04556745a21b55ee1a59b77e785453d35d5",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:00:00.442103+00:00"
 }

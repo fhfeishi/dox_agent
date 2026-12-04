@@ -1,258 +1,457 @@
 {
-  "doc_id": "13195a0bc62444854920",
-  "version": "89455230bee59e5cb54b",
-  "source_hash": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+ "doc_id": "13195a0bc62444854920",
+ "version": "89455230bee59e5cb54b",
+ "source_hash": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:29:24.775454+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0d209b47b111",
-          "name": "膀胱癌免疫治疗疗效预测",
-          "desc": "免疫治疗在膀胱癌中总体有效率有限",
-          "evidence": [
-            {
-              "quote": "免疫治疗在膀胱癌中的总体有效率仍然有限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3067,
-                "end_char": 3085
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6306617d1c13",
-          "name": "现有免疫分型与标志物预测能力不足",
-          "desc": "对疗效预测能力不足",
-          "evidence": [
-            {
-              "quote": "现有的免疫分型体系与常用生物标志物对疗效的预测能力亦存在不足",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3087,
-                "end_char": 3116
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-86fddf468648",
-          "name": "膀胱癌免疫二分型（A、B分型）",
-          "desc": "针对膀胱癌提出的免疫二分型",
-          "evidence": [
-            {
-              "quote": "本项目提出了一种针对膀胱癌的免疫二分型（A、B分型）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3127,
-                "end_char": 3152
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0d209b47b111",
+      "name": "膀胱癌免疫治疗疗效预测",
+      "desc": "免疫治疗在膀胱癌中总体有效率有限",
+      "evidence": [
+       {
+        "quote": "免疫治疗在膀胱癌中的总体有效率仍然有限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3067,
+         "end_char": 3085
         },
-        {
-          "id": "item-a9864b24e360",
-          "name": "DeepLabV3+分割与DSMIL分类",
-          "desc": "基于H&E切片预测免疫分型",
-          "evidence": [
-            {
-              "quote": "该模型采用 DeepLabV3+ 分割与 DSMIL（dual-stream multiple instance learning）分类相结合的算法框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3215,
-                "end_char": 3290
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "89455230bee59e5cb54b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ee623b08fb01",
-          "name": "TCGA队列免疫分型预测",
-          "desc": "AUC 0.855，准确率0.848",
-          "evidence": [
-            {
-              "quote": "模型在 TCGA 队列中预测免疫分型的 AUC 达到 0.855，准确率为 0.848",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3332,
-                "end_char": 3374
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6306617d1c13",
+      "name": "现有免疫分型与标志物预测能力不足",
+      "desc": "对疗效预测能力不足",
+      "evidence": [
+       {
+        "quote": "现有的免疫分型体系与常用生物标志物对疗效的预测能力亦存在不足",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3087,
+         "end_char": 3116
         },
-        {
-          "id": "item-c50e03bf8fbd",
-          "name": "五中心真实世界队列生存分层",
-          "desc": "A组总体生存显著优于B组",
-          "evidence": [
-            {
-              "quote": "模型预测为免疫分型A组患者的总体生存显著优于免疫分型B组患者（P<0.0001）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3465,
-                "end_char": 3504
-              },
-              "version": "89455230bee59e5cb54b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "89455230bee59e5cb54b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-86fddf468648",
+      "name": "膀胱癌免疫二分型（A、B分型）",
+      "desc": "针对膀胱癌提出的免疫二分型",
+      "evidence": [
+       {
+        "quote": "本项目提出了一种针对膀胱癌的免疫二分型（A、B分型）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3127,
+         "end_char": 3152
+        },
+        "version": "89455230bee59e5cb54b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a9864b24e360",
+      "name": "DeepLabV3+分割与DSMIL分类",
+      "desc": "基于H&E切片预测免疫分型",
+      "evidence": [
+       {
+        "quote": "该模型采用 DeepLabV3+ 分割与 DSMIL（dual-stream multiple instance learning）分类相结合的算法框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3215,
+         "end_char": 3290
+        },
+        "version": "89455230bee59e5cb54b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ee623b08fb01",
+      "name": "TCGA队列免疫分型预测",
+      "desc": "AUC 0.855，准确率0.848",
+      "evidence": [
+       {
+        "quote": "模型在 TCGA 队列中预测免疫分型的 AUC 达到 0.855，准确率为 0.848",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3332,
+         "end_char": 3374
+        },
+        "version": "89455230bee59e5cb54b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-c50e03bf8fbd",
+      "name": "五中心真实世界队列生存分层",
+      "desc": "A组总体生存显著优于B组",
+      "evidence": [
+       {
+        "quote": "模型预测为免疫分型A组患者的总体生存显著优于免疫分型B组患者（P<0.0001）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3465,
+         "end_char": 3504
+        },
+        "version": "89455230bee59e5cb54b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-ee623b08fb01"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-ee623b08fb01"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-a9864b24e360"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "模型在 TCGA 队列中预测免疫分型的 AUC 达到 0.855，准确率为 0.848",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3332,
+       "end_char": 3374
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-a9864b24e360"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "模型在 TCGA 队列中预测免疫分型的 AUC 达到 0.855，准确率为 0.848",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3332,
-            "end_char": 3374
-          },
-          "version": "89455230bee59e5cb54b"
-        }
-      ]
-    }
+      "version": "89455230bee59e5cb54b"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Preoperative fluorescence in situ hybridization analysis as a predictor of tumor recurrence in patients with non-muscle invasive bladder cancer:a bi-institutional study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junjiong Zheng;Sihong Lu;Yi Huang;Xu Chen;Jie Zhang;Yuhui Yao;Jinhua Cai;Jieying Wu;Jianqiu Kong;Tianxin Lin",
-      "id": "out-20cc43080cdc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Preoperative fluorescence in situ hybridization analysis as a predictor of tumor recurrence in patients with non-muscle invasive bladder cancer:a bi-institutional study — Junjiong Zheng;Sihong Lu;Yi Huang;Xu Chen;Jie Zhang;Yuhui Yao;Jinhua Cai;Jieying Wu;Jianqiu Kong;Tianxin Lin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3607,
-            "end_char": 3892
-          },
-          "version": "89455230bee59e5cb54b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and external validation of a FISH-clinical nomogram for predicting overall survival in bladder cancer patients after radical cystectomy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junjiong Zheng;Sihong Lu;Qihang Zhang;Long Zhang;Yi Huang;Jianqiu Kong;Xu Chen;Jie Zhang;Yuhui Yao;Yun Luo;Tianxin Lin",
-      "id": "out-e6115620be2c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and external validation of a FISH-clinical nomogram for predicting overall survival in bladder cancer patients after radical cystectomy — Junjiong Zheng;Sihong Lu;Qihang Zhang;Long Zhang;Yi Huang;Jianqiu Kong;Xu Chen;Jie Zhang;Yuhui Yao;Yun Luo;Tianxin Lin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3897,
-            "end_char": 4171
-          },
-          "version": "89455230bee59e5cb54b"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Preoperative fluorescence in situ hybridization analysis as a predictor of tumor recurrence in patients with non-muscle invasive bladder cancer:a bi-institutional study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junjiong Zheng;Sihong Lu;Yi Huang;Xu Chen;Jie Zhang;Yuhui Yao;Jinhua Cai;Jieying Wu;Jianqiu Kong;Tianxin Lin",
+    "id": "out-20cc43080cdc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Preoperative fluorescence in situ hybridization analysis as a predictor of tumor recurrence in patients with non-muscle invasive bladder cancer:a bi-institutional study — Junjiong Zheng;Sihong Lu;Yi Huang;Xu Chen;Jie Zhang;Yuhui Yao;Jinhua Cai;Jieying Wu;Jianqiu Kong;Tianxin Lin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3607,
+       "end_char": 3892
+      },
+      "version": "89455230bee59e5cb54b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and external validation of a FISH-clinical nomogram for predicting overall survival in bladder cancer patients after radical cystectomy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junjiong Zheng;Sihong Lu;Qihang Zhang;Long Zhang;Yi Huang;Jianqiu Kong;Xu Chen;Jie Zhang;Yuhui Yao;Yun Luo;Tianxin Lin",
+    "id": "out-e6115620be2c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and external validation of a FISH-clinical nomogram for predicting overall survival in bladder cancer patients after radical cystectomy — Junjiong Zheng;Sihong Lu;Qihang Zhang;Long Zhang;Yi Huang;Jianqiu Kong;Xu Chen;Jie Zhang;Yuhui Yao;Yun Luo;Tianxin Lin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3897,
+       "end_char": 4171
+      },
+      "version": "89455230bee59e5cb54b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "综上所述，本研究构建的数字病理膀胱癌免疫分型人工智能辅助诊断模型具有明确的预后分层价值，可用于膀胱癌免疫治疗人群筛选与预后风险分层，具备进一步推广应用与临床转化的潜力。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-bb0a283bba43",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "综上所述，本研究构建的数字病理膀胱癌免疫分型人工智能辅助诊断模型具有明确的预后分层价值，可用于膀胱癌免疫治疗人群筛选与预后风险分层，具备进一步推广应用与临床转化的潜力。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3506,
-            "end_char": 3589
-          },
-          "version": "89455230bee59e5cb54b"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "综上所述，本研究构建的数字病理膀胱癌免疫分型人工智能辅助诊断模型具有明确的预后分层价值，可用于膀胱癌免疫治疗人群筛选与预后风险分层，具备进一步推广应用与临床转化的潜力。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-bb0a283bba43",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "综上所述，本研究构建的数字病理膀胱癌免疫分型人工智能辅助诊断模型具有明确的预后分层价值，可用于膀胱癌免疫治疗人群筛选与预后风险分层，具备进一步推广应用与临床转化的潜力。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3506,
+       "end_char": 3589
+      },
+      "version": "89455230bee59e5cb54b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "89455230bee59e5cb54b",
+ "source": {
+  "rel": "2023_2025_82203188_郑俊炯_基于数字病理图像的膀胱癌免疫分型人工智能诊断系统的建立.md",
+  "title": "2023_2025_82203188_郑俊炯_基于数字病理图像的膀胱癌免疫分型人工智能诊断系统的建立",
+  "kind": "text",
+  "sha256": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+  "page_count": 1,
+  "captured_at": "2026-09-24T06:11:42.893499+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82203188_郑俊炯_基于数字病理图像的膀胱癌免疫分型人工智能诊断系统的建立.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+  "text_sha256": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于数字病理图像的膀胱癌免疫分型人工智能诊断系统的建立",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于数字病理图像的膀胱癌免疫分型人工智能诊断系统的建立",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82203188",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82203188",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中山大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "郑俊炯",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 郑俊炯",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82203188"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:10:10.545512+00:00",
+   "ended_at": "2026-12-04T02:10:25.605526+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "16f834008570d91d70e5de1318bab496a3c451d392dd2f38a95672c89de9c010",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:10:25.611333+00:00"
 }

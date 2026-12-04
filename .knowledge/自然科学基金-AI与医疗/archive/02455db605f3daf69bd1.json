@@ -1,413 +1,612 @@
 {
-  "doc_id": "02455db605f3daf69bd1",
-  "version": "a56b3a39815932c06820",
-  "source_hash": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+ "doc_id": "02455db605f3daf69bd1",
+ "version": "a56b3a39815932c06820",
+ "source_hash": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:24:59.150964+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3939ba304d4c",
-          "name": "肺肿瘤影像组学诊断",
-          "desc": "肺癌死亡率位居全球癌症第一",
-          "evidence": [
-            {
-              "quote": "肺癌死亡率位居全球癌症的第一位",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 654,
-                "end_char": 668
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3939ba304d4c",
+      "name": "肺肿瘤影像组学诊断",
+      "desc": "肺癌死亡率位居全球癌症第一",
+      "evidence": [
+       {
+        "quote": "肺癌死亡率位居全球癌症的第一位",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 654,
+         "end_char": 668
+        },
+        "version": "a56b3a39815932c06820"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-857ba7095d63",
-          "name": "影像组学诊断假阳率高、尚未临床转化",
-          "desc": "影像组学用于肺肿瘤诊断假阳率高且未转化为临床应用",
-          "evidence": [
-            {
-              "quote": "影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 674,
-                "end_char": 703
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-857ba7095d63",
+      "name": "影像组学诊断假阳率高、尚未临床转化",
+      "desc": "影像组学用于肺肿瘤诊断假阳率高且未转化为临床应用",
+      "evidence": [
+       {
+        "quote": "影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 674,
+         "end_char": 703
         },
-        {
-          "id": "item-d4e237fa5608",
-          "name": "肿瘤血管形态在诊断中的权重不清",
-          "desc": "肿瘤血管形态变化在诊断中的指标权重尚不清楚",
-          "evidence": [
-            {
-              "quote": "肿瘤血管的形态变化情况在肺肿瘤诊断中的指标权重尚不清楚",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 787,
-                "end_char": 813
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ]
-        }
+        "version": "a56b3a39815932c06820"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c03a63a4536b",
-          "name": "U-Net与全连接CRF级联肺血管分割",
-          "desc": "参数自适应全连接条件随机场级联模型",
-          "evidence": [
-            {
-              "quote": "通过结合U-Net和参数自适应全连接条件随机场的级联模型，肺血管分割精度显著提升至90.24%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2889,
-                "end_char": 2935
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-d4e237fa5608",
+      "name": "肿瘤血管形态在诊断中的权重不清",
+      "desc": "肿瘤血管形态变化在诊断中的指标权重尚不清楚",
+      "evidence": [
+       {
+        "quote": "肿瘤血管的形态变化情况在肺肿瘤诊断中的指标权重尚不清楚",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 787,
+         "end_char": 813
         },
-        {
-          "id": "item-a8c69f6f1ebf",
-          "name": "大语言模型与图注意力网络肺肿瘤分类",
-          "desc": "融合血管先验的深度学习分类模型",
-          "evidence": [
-            {
-              "quote": "构建了基于大语言模型和图注意力网络的深度学习模型，将肺肿瘤分类准确率从78%提升至83%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2967,
-                "end_char": 3010
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-9ffe8963a913",
-          "name": "相似性增强注意力机制",
-          "desc": "图神经网络融合多切片特征，动态调整边权重",
-          "evidence": [
-            {
-              "quote": "提出的相似性增强的注意力机制动态调整边权重",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3103,
-                "end_char": 3123
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-18d992b67e54",
-          "name": "肺肿瘤多模态信息数据库",
-          "desc": "含1000例肺肿瘤病例并配影像标记工具",
-          "evidence": [
-            {
-              "quote": "项目构建了包含1000例肺肿瘤病例的多模态信息数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2848,
-                "end_char": 2873
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "role": "配套-数据"
-        }
+        "version": "a56b3a39815932c06820"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c9bb464939c9",
-          "name": "肺血管分割精度90.24%",
-          "desc": "级联模型使分割精度提升至90.24%",
-          "evidence": [
-            {
-              "quote": "肺血管分割精度显著提升至90.24%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2918,
-                "end_char": 2935
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c03a63a4536b",
+      "name": "U-Net与全连接CRF级联肺血管分割",
+      "desc": "参数自适应全连接条件随机场级联模型",
+      "evidence": [
+       {
+        "quote": "通过结合U-Net和参数自适应全连接条件随机场的级联模型，肺血管分割精度显著提升至90.24%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2889,
+         "end_char": 2935
         },
-        {
-          "id": "item-ff5e634f47f5",
-          "name": "肺肿瘤分类准确率78%提升至83%",
-          "desc": "血管先验信息提升分类准确率",
-          "evidence": [
-            {
-              "quote": "将肺肿瘤分类准确率从78%提升至83%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2992,
-                "end_char": 3010
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a8c69f6f1ebf",
+      "name": "大语言模型与图注意力网络肺肿瘤分类",
+      "desc": "融合血管先验的深度学习分类模型",
+      "evidence": [
+       {
+        "quote": "构建了基于大语言模型和图注意力网络的深度学习模型，将肺肿瘤分类准确率从78%提升至83%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2967,
+         "end_char": 3010
         },
-        {
-          "id": "item-f036230db765",
-          "name": "6种血管影像组学标记物与EGFR突变相关",
-          "desc": "发现6种标记物与EGFR基因突变显著相关",
-          "evidence": [
-            {
-              "quote": "研究还发现6种血管影像组学标记物与EGFR基因突变显著相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3155,
-                "end_char": 3183
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-9ffe8963a913",
+      "name": "相似性增强注意力机制",
+      "desc": "图神经网络融合多切片特征，动态调整边权重",
+      "evidence": [
+       {
+        "quote": "提出的相似性增强的注意力机制动态调整边权重",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3103,
+         "end_char": 3123
         },
-        {
-          "id": "item-ef4c800e8243",
-          "name": "论文产出",
-          "desc": "发表1篇SCI论文、2篇会议论文",
-          "evidence": [
-            {
-              "quote": "项目成果包括发表1篇SCI论文、2篇会议论文",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3203,
-                "end_char": 3224
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-18d992b67e54",
+      "name": "肺肿瘤多模态信息数据库",
+      "desc": "含1000例肺肿瘤病例并配影像标记工具",
+      "evidence": [
+       {
+        "quote": "项目构建了包含1000例肺肿瘤病例的多模态信息数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2848,
+         "end_char": 2873
         },
-        {
-          "id": "item-67eaa4edab44",
-          "name": "在投论文",
-          "desc": "3篇SCI论文和1篇会议论文在投",
-          "evidence": [
-            {
-              "quote": "另有3篇SCI论文和1篇会议论文在投",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3244,
-                "end_char": 3261
-              },
-              "version": "a56b3a39815932c06820"
-            }
-          ],
-          "status": "预期",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "role": "配套-数据"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c9bb464939c9",
+      "name": "肺血管分割精度90.24%",
+      "desc": "级联模型使分割精度提升至90.24%",
+      "evidence": [
+       {
+        "quote": "肺血管分割精度显著提升至90.24%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2918,
+         "end_char": 2935
+        },
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ff5e634f47f5",
+      "name": "肺肿瘤分类准确率78%提升至83%",
+      "desc": "血管先验信息提升分类准确率",
+      "evidence": [
+       {
+        "quote": "将肺肿瘤分类准确率从78%提升至83%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2992,
+         "end_char": 3010
+        },
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-f036230db765",
+      "name": "6种血管影像组学标记物与EGFR突变相关",
+      "desc": "发现6种标记物与EGFR基因突变显著相关",
+      "evidence": [
+       {
+        "quote": "研究还发现6种血管影像组学标记物与EGFR基因突变显著相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3155,
+         "end_char": 3183
+        },
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ef4c800e8243",
+      "name": "论文产出",
+      "desc": "发表1篇SCI论文、2篇会议论文",
+      "evidence": [
+       {
+        "quote": "项目成果包括发表1篇SCI论文、2篇会议论文",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3203,
+         "end_char": 3224
+        },
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-67eaa4edab44",
+      "name": "在投论文",
+      "desc": "3篇SCI论文和1篇会议论文在投",
+      "evidence": [
+       {
+        "quote": "另有3篇SCI论文和1篇会议论文在投",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3244,
+         "end_char": 3261
+        },
+        "version": "a56b3a39815932c06820"
+       }
+      ],
+      "status": "预期",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-a8c69f6f1ebf"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-857ba7095d63"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "证明肺血管的先验信息在肺肿瘤分类中的重要作用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3012,
-            "end_char": 3033
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-a8c69f6f1ebf"
     },
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-ff5e634f47f5"
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-857ba7095d63"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "证明肺血管的先验信息在肺肿瘤分类中的重要作用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3012,
+       "end_char": 3033
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-a8c69f6f1ebf"
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-ff5e634f47f5"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-a8c69f6f1ebf"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "将肺肿瘤分类准确率从78%提升至83%",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2992,
+       "end_char": 3010
       },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "将肺肿瘤分类准确率从78%提升至83%",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2992,
-            "end_char": 3010
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
-    }
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PointRendUNet: a model for fine boundary segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Linlin Li;Xinzhuo Zhao;Li Ke",
-      "id": "out-8450fcf2eafe",
-      "evidence": [
-        {
-          "quote": "[会议论文] PointRendUNet: a model for fine boundary segmentation — Linlin Li;Xinzhuo Zhao;Li Ke",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3366,
-            "end_char": 3456
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning algorithm performance in contouring head and neck organs at risk: a systematic review and single-arm meta-analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peiru Liu;Ying Sun;Xinzhuo Zhao;Ying Yan",
-      "id": "out-2c86d416dbc8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning algorithm performance in contouring head and neck organs at risk: a systematic review and single-arm meta-analysis — Peiru Liu;Ying Sun;Xinzhuo Zhao;Ying Yan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3461,
-            "end_char": 3638
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Single Face Image Super-resolution Reconstruction with Wasserstein Generative Adversarial Networks",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuquan Gao;Guoxi Sun;Xinzhuo Zhao",
-      "id": "out-f4325d322a70",
-      "evidence": [
-        {
-          "quote": "[会议论文] Single Face Image Super-resolution Reconstruction with Wasserstein Generative Adversarial Networks — Yuquan Gao;Guoxi Sun;Xinzhuo Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3643,
-            "end_char": 3783
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PointRendUNet: a model for fine boundary segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Linlin Li;Xinzhuo Zhao;Li Ke",
+    "id": "out-8450fcf2eafe",
+    "evidence": [
+     {
+      "quote": "[会议论文] PointRendUNet: a model for fine boundary segmentation — Linlin Li;Xinzhuo Zhao;Li Ke",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3366,
+       "end_char": 3456
+      },
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning algorithm performance in contouring head and neck organs at risk: a systematic review and single-arm meta-analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peiru Liu;Ying Sun;Xinzhuo Zhao;Ying Yan",
+    "id": "out-2c86d416dbc8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning algorithm performance in contouring head and neck organs at risk: a systematic review and single-arm meta-analysis — Peiru Liu;Ying Sun;Xinzhuo Zhao;Ying Yan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3461,
+       "end_char": 3638
+      },
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Single Face Image Super-resolution Reconstruction with Wasserstein Generative Adversarial Networks",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuquan Gao;Guoxi Sun;Xinzhuo Zhao",
+    "id": "out-f4325d322a70",
+    "evidence": [
+     {
+      "quote": "[会议论文] Single Face Image Super-resolution Reconstruction with Wasserstein Generative Adversarial Networks — Yuquan Gao;Guoxi Sun;Xinzhuo Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3643,
+       "end_char": 3783
+      },
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "针对当前影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题，我们前期研究主要集中于提取肿瘤瘤体影像组学特征，建立基于深度学习框架的肺肿瘤良恶性诊断模型和预后评估模型。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-23441ed056b4",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "针对当前影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题，我们前期研究主要集中于提取肿瘤瘤体影像组学特征，建立基于深度学习框架的肺肿瘤良恶性诊断模型和预后评估模型。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 670,
-            "end_char": 757
-          },
-          "version": "a56b3a39815932c06820"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "针对当前影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题，我们前期研究主要集中于提取肿瘤瘤体影像组学特征，建立基于深度学习框架的肺肿瘤良恶性诊断模型和预后评估模型。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-23441ed056b4",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "针对当前影像组学应用于肺肿瘤诊断中假阳率高且尚未转化为临床应用的问题，我们前期研究主要集中于提取肿瘤瘤体影像组学特征，建立基于深度学习框架的肺肿瘤良恶性诊断模型和预后评估模型。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 670,
+       "end_char": 757
+      },
+      "version": "a56b3a39815932c06820"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "会议论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "会议论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "a56b3a39815932c06820",
+ "source": {
+  "rel": "2022_2024_62101357_赵歆卓_基于肿瘤血管注意力机制肺癌影像组学诊断模型的研究.md",
+  "title": "2022_2024_62101357_赵歆卓_基于肿瘤血管注意力机制肺癌影像组学诊断模型的研究",
+  "kind": "text",
+  "sha256": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.937918+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_62101357_赵歆卓_基于肿瘤血管注意力机制肺癌影像组学诊断模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+  "text_sha256": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于肿瘤血管注意力机制肺癌影像组学诊断模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于肿瘤血管注意力机制肺癌影像组学诊断模型的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62101357",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 62101357",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "沈阳工业大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 沈阳工业大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "赵歆卓",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 赵歆卓",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62101357"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:00:38.743913+00:00",
+   "ended_at": "2026-12-04T02:00:57.717314+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a5bccfcca653ed4d3725a594332c19cc59b8fa043a959a5c0ba0b1106804fb51",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:00:57.723527+00:00"
 }

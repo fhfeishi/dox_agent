@@ -1,404 +1,603 @@
 {
-  "doc_id": "1868616431d35bf836fb",
-  "version": "978b547e87577ee0ce60",
-  "source_hash": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+ "doc_id": "1868616431d35bf836fb",
+ "version": "978b547e87577ee0ce60",
+ "source_hash": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:31:10.374983+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-484e1b8df725",
-          "name": "晚期NSCLC EGFR-TKI靶向治疗",
-          "desc": "EGFR-TKI为晚期NSCLC患者带来曙光",
-          "evidence": [
-            {
-              "quote": "以EGFR-TKI为代表的靶向治疗为晚期非小细胞肺癌（NSCLC）患者带来了曙光",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 670,
-                "end_char": 709
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-484e1b8df725",
+      "name": "晚期NSCLC EGFR-TKI靶向治疗",
+      "desc": "EGFR-TKI为晚期NSCLC患者带来曙光",
+      "evidence": [
+       {
+        "quote": "以EGFR-TKI为代表的靶向治疗为晚期非小细胞肺癌（NSCLC）患者带来了曙光",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 670,
+         "end_char": 709
+        },
+        "version": "978b547e87577ee0ce60"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-02e2e7b7afb2",
-          "name": "靶向治疗不可避免耐药且耐药时间各异",
-          "desc": "需准确预测耐药快慢",
-          "evidence": [
-            {
-              "quote": "靶向治疗不可避免会耐药，且不同患者出现耐药的时间各异",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 725,
-                "end_char": 750
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ]
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-02e2e7b7afb2",
+      "name": "靶向治疗不可避免耐药且耐药时间各异",
+      "desc": "需准确预测耐药快慢",
+      "evidence": [
+       {
+        "quote": "靶向治疗不可避免会耐药，且不同患者出现耐药的时间各异",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 725,
+         "end_char": 750
+        },
+        "version": "978b547e87577ee0ce60"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b2a6fd98ffd7",
-          "name": "全肺分析模型Lung-proposed",
-          "desc": "联合临床指标预测EGFR突变",
-          "evidence": [
-            {
-              "quote": "基于课题组研发的全肺分析模型（Lung-proposed）联合临床指标，可以较好地预测肺癌EGFR突变",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2849,
-                "end_char": 2899
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b2a6fd98ffd7",
+      "name": "全肺分析模型Lung-proposed",
+      "desc": "联合临床指标预测EGFR突变",
+      "evidence": [
+       {
+        "quote": "基于课题组研发的全肺分析模型（Lung-proposed）联合临床指标，可以较好地预测肺癌EGFR突变",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2849,
+         "end_char": 2899
         },
-        {
-          "id": "item-b604815047ec",
-          "name": "单细胞外显子与转录组测序",
-          "desc": "发现TKI诱导去分化、WNT/β-catenin激活导致耐药",
-          "evidence": [
-            {
-              "quote": "课题组基于253例单细胞外显子及转录组测序和数据分析，发现EGFR-TKI靶向治疗可诱导肺癌细胞去分化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2641,
-                "end_char": 2691
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "role": "关键创新"
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-b604815047ec",
+      "name": "单细胞外显子与转录组测序",
+      "desc": "发现TKI诱导去分化、WNT/β-catenin激活导致耐药",
+      "evidence": [
+       {
+        "quote": "课题组基于253例单细胞外显子及转录组测序和数据分析，发现EGFR-TKI靶向治疗可诱导肺癌细胞去分化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2641,
+         "end_char": 2691
         },
-        {
-          "id": "item-40328fe29010",
-          "name": "EGFR靶向分子探针",
-          "desc": "可视化定量检测EGFR",
-          "evidence": [
-            {
-              "quote": "构建肺癌EGFR靶向分子探针，实现肺癌EGFR的可视化定量检测肺",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3098,
-                "end_char": 3129
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3ba8b8115b80",
-          "name": "EGFR-TKI治疗临床研究队列",
-          "desc": "全国20多个省市近30万例患者多维信息",
-          "evidence": [
-            {
-              "quote": "纳入全国20多个省市的近30万例肺结节/肺癌患者的人口学资料、临床、实验室检查、影像学、病理学及随访等多维信息",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2517,
-                "end_char": 2571
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-40328fe29010",
+      "name": "EGFR靶向分子探针",
+      "desc": "可视化定量检测EGFR",
+      "evidence": [
+       {
+        "quote": "构建肺癌EGFR靶向分子探针，实现肺癌EGFR的可视化定量检测肺",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3098,
+         "end_char": 3129
         },
-        {
-          "id": "item-02756f74f10b",
-          "name": "EGFR突变预测AUC",
-          "desc": "验证集、测试集和TCIA分别0.81、0.80、0.79",
-          "evidence": [
-            {
-              "quote": "其在验证集、测试集和TCIA的AUC分别为0.81、0.80、0.79",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2901,
-                "end_char": 2935
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3ba8b8115b80",
+      "name": "EGFR-TKI治疗临床研究队列",
+      "desc": "全国20多个省市近30万例患者多维信息",
+      "evidence": [
+       {
+        "quote": "纳入全国20多个省市的近30万例肺结节/肺癌患者的人口学资料、临床、实验室检查、影像学、病理学及随访等多维信息",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2517,
+         "end_char": 2571
         },
-        {
-          "id": "item-c19d81c934bf",
-          "name": "EGFR TKI耐药预测AUC",
-          "desc": "AUC范围0.748到0.813",
-          "evidence": [
-            {
-              "quote": "构建模型预测EGFR TKI耐药，其AUC范围为0.748到0.813",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2964,
-                "end_char": 2998
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-02756f74f10b",
+      "name": "EGFR突变预测AUC",
+      "desc": "验证集、测试集和TCIA分别0.81、0.80、0.79",
+      "evidence": [
+       {
+        "quote": "其在验证集、测试集和TCIA的AUC分别为0.81、0.80、0.79",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2901,
+         "end_char": 2935
         },
-        {
-          "id": "item-e90bd7467564",
-          "name": "国家科技进步二等奖",
-          "desc": "2020年",
-          "evidence": [
-            {
-              "quote": "成果获2020年国家科技进步二等奖",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3227,
-                "end_char": 3243
-              },
-              "version": "978b547e87577ee0ce60"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-c19d81c934bf",
+      "name": "EGFR TKI耐药预测AUC",
+      "desc": "AUC范围0.748到0.813",
+      "evidence": [
+       {
+        "quote": "构建模型预测EGFR TKI耐药，其AUC范围为0.748到0.813",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2964,
+         "end_char": 2998
+        },
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-e90bd7467564",
+      "name": "国家科技进步二等奖",
+      "desc": "2020年",
+      "evidence": [
+       {
+        "quote": "成果获2020年国家科技进步二等奖",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3227,
+         "end_char": 3243
+        },
+        "version": "978b547e87577ee0ce60"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Clinically Applicable AI System for Accurate Diagnosis, Quantitative Measurements, and Prognosis of COVID-19 Pneumonia Using Computed Tomography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang K;Liu X;Shen J;Li Z;Sang Y;Wu X;Zha Y;Liang W;Wang C;Wang K;Ye L;Gao M;Zhou Z;Li L;Wang J;Yang Z;Cai H;Xu J;Yang L;Cai W;Xu W;Wu S;Zhang W;Jiang S;Zheng L;Zhang X;Wang L;Lu L;Li J;Yin H;Wang W;Li O;Zhang C;Liang L;Wu T;Deng R;Wei K;Zhou Y;Chen T;Lau JY;Fok M;He J;Lin T;Li W;Wang G",
-      "id": "out-d76ee7e8541e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Clinically Applicable AI System for Accurate Diagnosis, Quantitative Measurements, and Prognosis of COVID-19 Pneumonia Using Computed Tomography — Zhang K;Liu X;Shen J;Li Z;Sang Y;Wu X;Zha Y;Liang W;Wang C;Wang K;Ye L;Gao M;Zhou Z;Li L;Wang J;Yang Z;Cai H;Xu J;Yang L;Cai W;Xu W;Wu S;Zhang W;Jiang S;Zheng L;Zhang X;Wang L;Lu L;Li J;Yin H;Wang W;Li O;Zhang C;Liang L;Wu T;Deng R;Wei K;Zhou Y;Chen T;Lau JY;Fok M;He J;Lin T;Li W;Wang G",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3262,
-            "end_char": 3702
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Factors associated with concurrent malignancy risk among patients with incidental solitary pulmonary nodule: A systematic review taskforce for developing rapid recommendations",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuqi Zhu;Lan Yang;Qianrui Li;Bojiang Chen;Qiukui Hao;Xin Sun;Jing Tan;Weimin Li",
-      "id": "out-e61b474d851a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Factors associated with concurrent malignancy risk among patients with incidental solitary pulmonary nodule: A systematic review taskforce for developing rapid recommendations — Yuqi Zhu;Lan Yang;Qianrui Li;Bojiang Chen;Qiukui Hao;Xin Sun;Jing Tan;Weimin Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3707,
-            "end_char": 3970
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "RNA-Seq profiling of circular RNA in human lung adenocarcinoma and squamous cell carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang C;Tan S;Liu WR;Lei Q;Qiao W;Wu Y;Liu X;Cheng W;Wei YQ;Peng Y;Li W",
-      "id": "out-0c10cb24c28c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] RNA-Seq profiling of circular RNA in human lung adenocarcinoma and squamous cell carcinoma — Wang C;Tan S;Liu WR;Lei Q;Qiao W;Wu Y;Liu X;Cheng W;Wei YQ;Peng Y;Li W",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3975,
-            "end_char": 4144
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deciphering cell lineage specification of human lung adenocarcinoma with single-cell RNA sequencing",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Z;Li Z;Zhou K;Wang C;Jiang L;Zhang L;Yang Y;Luo W;Qiao W;Wang G;Ni Y;Dai S;Guo T;Ji G;Xu M;Liu Y;Su Z;Che G;Li W",
-      "id": "out-dd6a1f8303fa",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deciphering cell lineage specification of human lung adenocarcinoma with single-cell RNA sequencing — Wang Z;Li Z;Zhou K;Wang C;Jiang L;Zhang L;Yang Y;Luo W;Qiao W;Wang G;Ni Y;Dai S;Guo T;Ji G;Xu M;Liu Y;Su Z;Che G;Li W",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4149,
-            "end_char": 4374
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肺癌早期精准诊断关键技术的建立与临床应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
-      "id": "out-6e63f46736fb",
-      "evidence": [
-        {
-          "quote": "[奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4379,
-            "end_char": 4441
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Clinically Applicable AI System for Accurate Diagnosis, Quantitative Measurements, and Prognosis of COVID-19 Pneumonia Using Computed Tomography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang K;Liu X;Shen J;Li Z;Sang Y;Wu X;Zha Y;Liang W;Wang C;Wang K;Ye L;Gao M;Zhou Z;Li L;Wang J;Yang Z;Cai H;Xu J;Yang L;Cai W;Xu W;Wu S;Zhang W;Jiang S;Zheng L;Zhang X;Wang L;Lu L;Li J;Yin H;Wang W;Li O;Zhang C;Liang L;Wu T;Deng R;Wei K;Zhou Y;Chen T;Lau JY;Fok M;He J;Lin T;Li W;Wang G",
+    "id": "out-d76ee7e8541e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Clinically Applicable AI System for Accurate Diagnosis, Quantitative Measurements, and Prognosis of COVID-19 Pneumonia Using Computed Tomography — Zhang K;Liu X;Shen J;Li Z;Sang Y;Wu X;Zha Y;Liang W;Wang C;Wang K;Ye L;Gao M;Zhou Z;Li L;Wang J;Yang Z;Cai H;Xu J;Yang L;Cai W;Xu W;Wu S;Zhang W;Jiang S;Zheng L;Zhang X;Wang L;Lu L;Li J;Yin H;Wang W;Li O;Zhang C;Liang L;Wu T;Deng R;Wei K;Zhou Y;Chen T;Lau JY;Fok M;He J;Lin T;Li W;Wang G",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3262,
+       "end_char": 3702
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Factors associated with concurrent malignancy risk among patients with incidental solitary pulmonary nodule: A systematic review taskforce for developing rapid recommendations",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuqi Zhu;Lan Yang;Qianrui Li;Bojiang Chen;Qiukui Hao;Xin Sun;Jing Tan;Weimin Li",
+    "id": "out-e61b474d851a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Factors associated with concurrent malignancy risk among patients with incidental solitary pulmonary nodule: A systematic review taskforce for developing rapid recommendations — Yuqi Zhu;Lan Yang;Qianrui Li;Bojiang Chen;Qiukui Hao;Xin Sun;Jing Tan;Weimin Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3707,
+       "end_char": 3970
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "RNA-Seq profiling of circular RNA in human lung adenocarcinoma and squamous cell carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang C;Tan S;Liu WR;Lei Q;Qiao W;Wu Y;Liu X;Cheng W;Wei YQ;Peng Y;Li W",
+    "id": "out-0c10cb24c28c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] RNA-Seq profiling of circular RNA in human lung adenocarcinoma and squamous cell carcinoma — Wang C;Tan S;Liu WR;Lei Q;Qiao W;Wu Y;Liu X;Cheng W;Wei YQ;Peng Y;Li W",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3975,
+       "end_char": 4144
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deciphering cell lineage specification of human lung adenocarcinoma with single-cell RNA sequencing",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Z;Li Z;Zhou K;Wang C;Jiang L;Zhang L;Yang Y;Luo W;Qiao W;Wang G;Ni Y;Dai S;Guo T;Ji G;Xu M;Liu Y;Su Z;Che G;Li W",
+    "id": "out-dd6a1f8303fa",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deciphering cell lineage specification of human lung adenocarcinoma with single-cell RNA sequencing — Wang Z;Li Z;Zhou K;Wang C;Jiang L;Zhang L;Yang Y;Luo W;Qiao W;Wang G;Ni Y;Dai S;Guo T;Ji G;Xu M;Liu Y;Su Z;Che G;Li W",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4149,
+       "end_char": 4374
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肺癌早期精准诊断关键技术的建立与临床应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
+    "id": "out-6e63f46736fb",
+    "evidence": [
+     {
+      "quote": "[奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4379,
+       "end_char": 4441
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "2020",
-      "precision": "年",
-      "desc": "成果获国家科技进步二等奖",
-      "result": "",
-      "environment": "",
-      "self_reported": false,
-      "id": "evt-7fcb5ba2d187",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "成果获2020年国家科技进步二等奖",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3227,
-            "end_char": 3243
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "2020",
-      "precision": "年",
-      "desc": "基于上述工作，课题组在Cell正刊等权威期刊发表多篇论文，成果获2020年国家科技进步二等奖。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-d7b154132c17",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "基于上述工作，课题组在Cell正刊等权威期刊发表多篇论文，成果获2020年国家科技进步二等奖。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3198,
-            "end_char": 3244
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "5. [奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-25c038519905",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "5. [奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4376,
-            "end_char": 4441
-          },
-          "version": "978b547e87577ee0ce60"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "2020",
+    "precision": "年",
+    "desc": "成果获国家科技进步二等奖",
+    "result": "",
+    "environment": "",
+    "self_reported": false,
+    "id": "evt-7fcb5ba2d187",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "成果获2020年国家科技进步二等奖",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3227,
+       "end_char": 3243
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "2020",
+    "precision": "年",
+    "desc": "基于上述工作，课题组在Cell正刊等权威期刊发表多篇论文，成果获2020年国家科技进步二等奖。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-d7b154132c17",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "基于上述工作，课题组在Cell正刊等权威期刊发表多篇论文，成果获2020年国家科技进步二等奖。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3198,
+       "end_char": 3244
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "5. [奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-25c038519905",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "5. [奖励] 肺癌早期精准诊断关键技术的建立与临床应用 — 李为民;彭勇;张立;刘丹;陈勃江;田攀文;王业;王成弟;郑永升;王思振",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4376,
+       "end_char": 4441
+      },
+      "version": "978b547e87577ee0ce60"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "978b547e87577ee0ce60",
+ "source": {
+  "rel": "2019_2022_91859203_李为民_基于影像组学智能预测晚期非小细胞肺癌EGFR-TKI靶向治疗耐药的研究.md",
+  "title": "2019_2022_91859203_李为民_基于影像组学智能预测晚期非小细胞肺癌EGFR-TKI靶向治疗耐药的研究",
+  "kind": "text",
+  "sha256": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.338504+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2022_91859203_李为民_基于影像组学智能预测晚期非小细胞肺癌EGFR-TKI靶向治疗耐药的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+  "text_sha256": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于影像组学智能预测晚期非小细胞肺癌EGFR-TKI靶向治疗耐药的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于影像组学智能预测晚期非小细胞肺癌EGFR-TKI靶向治疗耐药的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "91859203",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 91859203",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "339",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 339",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "四川大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 四川大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "李为民",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 李为民",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2019-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:91859203"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "300.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 300.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:15:15.477376+00:00",
+   "ended_at": "2026-12-04T02:15:34.324550+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "b8ff77bb29bb47f3f72b0d7808a7f52dc6238a8d56f1b4f338fa7eff7117ef24",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:15:34.330964+00:00"
 }

@@ -1,233 +1,432 @@
 {
-  "doc_id": "13946df91e221abea61c",
-  "version": "822aedfe8b078d0ef79f",
-  "source_hash": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+ "doc_id": "13946df91e221abea61c",
+ "version": "822aedfe8b078d0ef79f",
+ "source_hash": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:29:24.838855+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c921b8dab97b",
-          "name": "心脏手术后急性肾损伤早期预测",
-          "desc": "CS-AKI是心外科术后严重并发症",
-          "evidence": [
-            {
-              "quote": "心脏手术后急性肾损伤（Cardiac surgery-associated acute kidney injury;CS-AKI）是心外科术后的严重并发症",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2806,
-                "end_char": 2882
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5fe66ea10c68",
-          "name": "术后预测对早期预警作用有限",
-          "desc": "术后12/24小时预测",
-          "evidence": [
-            {
-              "quote": "术后预测（术后12小时或24小时）对于病人的早期预警作用有限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2943,
-                "end_char": 2972
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-254cf3e8a384",
-          "name": "术前尿蛋白与代谢物机器学习预测模型",
-          "desc": "基于尿液蛋白质和代谢物",
-          "evidence": [
-            {
-              "quote": "进一步采用机器学习方法构建了基于尿液蛋白质和代谢物的预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3310,
-                "end_char": 3339
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c921b8dab97b",
+      "name": "心脏手术后急性肾损伤早期预测",
+      "desc": "CS-AKI是心外科术后严重并发症",
+      "evidence": [
+       {
+        "quote": "心脏手术后急性肾损伤（Cardiac surgery-associated acute kidney injury;CS-AKI）是心外科术后的严重并发症",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2806,
+         "end_char": 2882
         },
-        {
-          "id": "item-5966dbef48fc",
-          "name": "MSCohort尿蛋白质组质控体系",
-          "desc": "20个质谱平台验证稳定性、重复性与定量准确性",
-          "evidence": [
-            {
-              "quote": "开发了MSCohort尿蛋白质组组实验质量控制体系",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3070,
-                "end_char": 3094
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "822aedfe8b078d0ef79f"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-243ab400f517",
-          "name": "尿蛋白预测外部验证AUC 0.93",
-          "desc": "对AKI外部验证集",
-          "evidence": [
-            {
-              "quote": "尿蛋白质对AKI外部验证集的AUC值为0.93",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3341,
-                "end_char": 3363
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5fe66ea10c68",
+      "name": "术后预测对早期预警作用有限",
+      "desc": "术后12/24小时预测",
+      "evidence": [
+       {
+        "quote": "术后预测（术后12小时或24小时）对于病人的早期预警作用有限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2943,
+         "end_char": 2972
         },
-        {
-          "id": "item-9f7e297f83f5",
-          "name": "蛋白与代谢物联合模型AUC 0.93",
-          "desc": "对AKI外部验证集",
-          "evidence": [
-            {
-              "quote": "尿液蛋白质和代谢物联合建模对AKI外部验证集的AUC值为0.93",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3390,
-                "end_char": 3421
-              },
-              "version": "822aedfe8b078d0ef79f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "822aedfe8b078d0ef79f"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-254cf3e8a384",
+      "name": "术前尿蛋白与代谢物机器学习预测模型",
+      "desc": "基于尿液蛋白质和代谢物",
+      "evidence": [
+       {
+        "quote": "进一步采用机器学习方法构建了基于尿液蛋白质和代谢物的预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3310,
+         "end_char": 3339
+        },
+        "version": "822aedfe8b078d0ef79f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-5966dbef48fc",
+      "name": "MSCohort尿蛋白质组质控体系",
+      "desc": "20个质谱平台验证稳定性、重复性与定量准确性",
+      "evidence": [
+       {
+        "quote": "开发了MSCohort尿蛋白质组组实验质量控制体系",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3070,
+         "end_char": 3094
+        },
+        "version": "822aedfe8b078d0ef79f"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-243ab400f517",
+      "name": "尿蛋白预测外部验证AUC 0.93",
+      "desc": "对AKI外部验证集",
+      "evidence": [
+       {
+        "quote": "尿蛋白质对AKI外部验证集的AUC值为0.93",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3341,
+         "end_char": 3363
+        },
+        "version": "822aedfe8b078d0ef79f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-9f7e297f83f5",
+      "name": "蛋白与代谢物联合模型AUC 0.93",
+      "desc": "对AKI外部验证集",
+      "evidence": [
+       {
+        "quote": "尿液蛋白质和代谢物联合建模对AKI外部验证集的AUC值为0.93",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3390,
+         "end_char": 3421
+        },
+        "version": "822aedfe8b078d0ef79f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-254cf3e8a384"
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-254cf3e8a384"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-5fe66ea10c68"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "本项目提出可以使用术前尿液样品进行CS-AKI的预测，从而可以有效进行术中及术后干预和监测，降低发病率",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2990,
+       "end_char": 3040
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-5fe66ea10c68"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "本项目提出可以使用术前尿液样品进行CS-AKI的预测，从而可以有效进行术中及术后干预和监测，降低发病率",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2990,
-            "end_char": 3040
-          },
-          "version": "822aedfe8b078d0ef79f"
-        }
-      ]
-    }
+      "version": "822aedfe8b078d0ef79f"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Quantitative Proteomic and Metabolomic Profiling Reveals Altered Purine Metabolism in Acute Kidney Injury after On-Pump Coronary Artery Bypass Graft",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao Mindi;Liu Xiaoyan;Gao Huawei;Wang Quaner;Guo Zhengguang;Yang Yan;Tian Meice;Wang Xianqiang;Wang Liqing;Sun Wei;Li Chuanbao",
-      "id": "out-f9b7aa1e681d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Quantitative Proteomic and Metabolomic Profiling Reveals Altered Purine Metabolism in Acute Kidney Injury after On-Pump Coronary Artery Bypass Graft — Zhao Mindi;Liu Xiaoyan;Gao Huawei;Wang Quaner;Guo Zhengguang;Yang Yan;Tian Meice;Wang Xianqiang;Wang Liqing;Sun Wei;Li Chuanbao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3597,
-            "end_char": 3881
-          },
-          "version": "822aedfe8b078d0ef79f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Blood- and Urine-Based Liquid Biopsy for Early-Stage Cancer Investigation: Taken Clear Renal Cell Carcinoma as a Model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Xiaoyan;Zhang Mingxin;Shao Chen;Sun Haidan;Zhang Binbin;Guo Zhengguang;Sun Jiameng;Qi Feng;Zhang Yushi;Niu Haitao;Sun Wei",
-      "id": "out-95a0b36dfc09",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Blood- and Urine-Based Liquid Biopsy for Early-Stage Cancer Investigation: Taken Clear Renal Cell Carcinoma as a Model — Liu Xiaoyan;Zhang Mingxin;Shao Chen;Sun Haidan;Zhang Binbin;Guo Zhengguang;Sun Jiameng;Qi Feng;Zhang Yushi;Niu Haitao;Sun Wei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3886,
-            "end_char": 4138
-          },
-          "version": "822aedfe8b078d0ef79f"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Quantitative Proteomic and Metabolomic Profiling Reveals Altered Purine Metabolism in Acute Kidney Injury after On-Pump Coronary Artery Bypass Graft",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao Mindi;Liu Xiaoyan;Gao Huawei;Wang Quaner;Guo Zhengguang;Yang Yan;Tian Meice;Wang Xianqiang;Wang Liqing;Sun Wei;Li Chuanbao",
+    "id": "out-f9b7aa1e681d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Quantitative Proteomic and Metabolomic Profiling Reveals Altered Purine Metabolism in Acute Kidney Injury after On-Pump Coronary Artery Bypass Graft — Zhao Mindi;Liu Xiaoyan;Gao Huawei;Wang Quaner;Guo Zhengguang;Yang Yan;Tian Meice;Wang Xianqiang;Wang Liqing;Sun Wei;Li Chuanbao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3597,
+       "end_char": 3881
+      },
+      "version": "822aedfe8b078d0ef79f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Blood- and Urine-Based Liquid Biopsy for Early-Stage Cancer Investigation: Taken Clear Renal Cell Carcinoma as a Model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Xiaoyan;Zhang Mingxin;Shao Chen;Sun Haidan;Zhang Binbin;Guo Zhengguang;Sun Jiameng;Qi Feng;Zhang Yushi;Niu Haitao;Sun Wei",
+    "id": "out-95a0b36dfc09",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Blood- and Urine-Based Liquid Biopsy for Early-Stage Cancer Investigation: Taken Clear Renal Cell Carcinoma as a Model — Liu Xiaoyan;Zhang Mingxin;Shao Chen;Sun Haidan;Zhang Binbin;Guo Zhengguang;Sun Jiameng;Qi Feng;Zhang Yushi;Niu Haitao;Sun Wei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3886,
+       "end_char": 4138
+      },
+      "version": "822aedfe8b078d0ef79f"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "822aedfe8b078d0ef79f",
+ "source": {
+  "rel": "2022_2025_82170524_孙伟_应用术前尿液预测心脏手术后急性肾损伤机器学习模型的建立及相关分子在肾损伤过程中的机制研究.md",
+  "title": "2022_2025_82170524_孙伟_应用术前尿液预测心脏手术后急性肾损伤机器学习模型的建立及相关分子在肾损伤过程中的机制研究",
+  "kind": "text",
+  "sha256": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.759371+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82170524_孙伟_应用术前尿液预测心脏手术后急性肾损伤机器学习模型的建立及相关分子在肾损伤过程中的机制研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+  "text_sha256": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "应用术前尿液预测心脏手术后急性肾损伤机器学习模型的建立及相关分子在肾损伤过程中的机制研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 应用术前尿液预测心脏手术后急性肾损伤机器学习模型的建立及相关分子在肾损伤过程中的机制研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82170524",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 82170524 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 218 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院基础医学研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 中国医学科学院基础医学研究所 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "孙伟",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 孙伟 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82170524"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 55.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:11:03.950579+00:00",
+   "ended_at": "2026-12-04T02:11:20.821885+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "fc0d358f62643f7bc6a8a854069ef03e31e0e2f2f8c9234d5fa3ee011b140ed1",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:11:20.829334+00:00"
 }

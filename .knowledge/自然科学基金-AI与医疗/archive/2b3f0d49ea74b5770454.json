@@ -1,230 +1,429 @@
 {
-  "doc_id": "2b3f0d49ea74b5770454",
-  "version": "d3d82d41bf1fcdd135b8",
-  "source_hash": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+ "doc_id": "2b3f0d49ea74b5770454",
+ "version": "d3d82d41bf1fcdd135b8",
+ "source_hash": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:34:11.794476+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-30b1994ec171",
-          "name": "急性阑尾炎超声智能诊断",
-          "desc": "最常见外科急症、基层首诊病种",
-          "evidence": [
-            {
-              "quote": "急性阑尾炎（AA）是最常见外科急症，且属于基层首诊病种，基层医生的经验欠缺是错误诊断的主要因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 648,
-                "end_char": 694
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8d15ba9ea5fe",
-          "name": "基层医生经验欠缺致误诊",
-          "desc": "错误诊断主因",
-          "evidence": [
-            {
-              "quote": "基层医生的经验欠缺是错误诊断的主要因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 676,
-                "end_char": 694
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d575574ab548",
-          "name": "基于超声的深度学习术前诊断模型",
-          "desc": "诊断性能优于超声科医生",
-          "evidence": [
-            {
-              "quote": "验证了基于超声成像的深度学习模型是术前诊断急性阑尾炎的一种简单实用的工具，其诊断性能优于超声科医生",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3132,
-                "end_char": 3180
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-30b1994ec171",
+      "name": "急性阑尾炎超声智能诊断",
+      "desc": "最常见外科急症、基层首诊病种",
+      "evidence": [
+       {
+        "quote": "急性阑尾炎（AA）是最常见外科急症，且属于基层首诊病种，基层医生的经验欠缺是错误诊断的主要因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 648,
+         "end_char": 694
         },
-        {
-          "id": "item-6ab1d11b27a6",
-          "name": "变分信息瓶颈特征筛选与多模态叠加",
-          "desc": "筛选最重要特征",
-          "evidence": [
-            {
-              "quote": "结合变分信息瓶颈原理来筛选最重要的特征并实现多模态信息叠加",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3201,
-                "end_char": 3229
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-45d7f75beae4",
-          "name": "医生成长学习模式复合代价函数",
-          "desc": "更有效的分期判断",
-          "evidence": [
-            {
-              "quote": "并结合基于医生成长学习模式的符合代价函数从而实现更有效的急性阑尾炎分期判断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3231,
-                "end_char": 3267
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "d3d82d41bf1fcdd135b8"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-49c6b130aebc",
-          "name": "小规模急性阑尾炎数据库",
-          "desc": "已建立",
-          "evidence": [
-            {
-              "quote": "建立了1个小规模急性阑尾炎数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3549,
-                "end_char": 3564
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8d15ba9ea5fe",
+      "name": "基层医生经验欠缺致误诊",
+      "desc": "错误诊断主因",
+      "evidence": [
+       {
+        "quote": "基层医生的经验欠缺是错误诊断的主要因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 676,
+         "end_char": 694
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "SCI论文2篇，发明专利1项（已授权）",
-          "evidence": [
-            {
-              "quote": "在国际重要SCI刊物发表学术论文2篇，另有2篇已完成的期刊论文正在投稿中，申请中国发明专利1项（已授权）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3493,
-                "end_char": 3544
-              },
-              "version": "d3d82d41bf1fcdd135b8"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "d3d82d41bf1fcdd135b8"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d575574ab548",
+      "name": "基于超声的深度学习术前诊断模型",
+      "desc": "诊断性能优于超声科医生",
+      "evidence": [
+       {
+        "quote": "验证了基于超声成像的深度学习模型是术前诊断急性阑尾炎的一种简单实用的工具，其诊断性能优于超声科医生",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3132,
+         "end_char": 3180
+        },
+        "version": "d3d82d41bf1fcdd135b8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6ab1d11b27a6",
+      "name": "变分信息瓶颈特征筛选与多模态叠加",
+      "desc": "筛选最重要特征",
+      "evidence": [
+       {
+        "quote": "结合变分信息瓶颈原理来筛选最重要的特征并实现多模态信息叠加",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3201,
+         "end_char": 3229
+        },
+        "version": "d3d82d41bf1fcdd135b8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-45d7f75beae4",
+      "name": "医生成长学习模式复合代价函数",
+      "desc": "更有效的分期判断",
+      "evidence": [
+       {
+        "quote": "并结合基于医生成长学习模式的符合代价函数从而实现更有效的急性阑尾炎分期判断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3231,
+         "end_char": 3267
+        },
+        "version": "d3d82d41bf1fcdd135b8"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-49c6b130aebc",
+      "name": "小规模急性阑尾炎数据库",
+      "desc": "已建立",
+      "evidence": [
+       {
+        "quote": "建立了1个小规模急性阑尾炎数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3549,
+         "end_char": 3564
+        },
+        "version": "d3d82d41bf1fcdd135b8"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "SCI论文2篇，发明专利1项（已授权）",
+      "evidence": [
+       {
+        "quote": "在国际重要SCI刊物发表学术论文2篇，另有2篇已完成的期刊论文正在投稿中，申请中国发明专利1项（已授权）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3493,
+         "end_char": 3544
+        },
+        "version": "d3d82d41bf1fcdd135b8"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于超声图像的少样本阑尾分类系统和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈杨",
-      "id": "out-c012bdd0d03a",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于超声图像的少样本阑尾分类系统和存储介质 — 陈杨",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3583,
-            "end_char": 3615
-          },
-          "version": "d3d82d41bf1fcdd135b8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A narrative review of deep learning in thyroid imaging: current progress and future prospects",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wanting Yang;Buyun Ma;Yang Chen",
-      "id": "out-9ae4dd68c0d8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A narrative review of deep learning in thyroid imaging: current progress and future prospects — Wanting Yang;Buyun Ma;Yang Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3620,
-            "end_char": 3753
-          },
-          "version": "d3d82d41bf1fcdd135b8"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于超声图像的少样本阑尾分类系统和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈杨",
+    "id": "out-c012bdd0d03a",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于超声图像的少样本阑尾分类系统和存储介质 — 陈杨",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3583,
+       "end_char": 3615
+      },
+      "version": "d3d82d41bf1fcdd135b8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A narrative review of deep learning in thyroid imaging: current progress and future prospects",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wanting Yang;Buyun Ma;Yang Chen",
+    "id": "out-9ae4dd68c0d8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A narrative review of deep learning in thyroid imaging: current progress and future prospects — Wanting Yang;Buyun Ma;Yang Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3620,
+       "end_char": 3753
+      },
+      "version": "d3d82d41bf1fcdd135b8"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "d3d82d41bf1fcdd135b8",
+ "source": {
+  "rel": "2022_2024_82102148_陈杨_基于领域知识的急性阑尾炎超声影像智能诊断技术研究.md",
+  "title": "2022_2024_82102148_陈杨_基于领域知识的急性阑尾炎超声影像智能诊断技术研究",
+  "kind": "text",
+  "sha256": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.530824+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82102148_陈杨_基于领域知识的急性阑尾炎超声影像智能诊断技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+  "text_sha256": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于领域知识的急性阑尾炎超声影像智能诊断技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于领域知识的急性阑尾炎超声影像智能诊断技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82102148",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82102148",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "四川大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 四川大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "陈杨",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 陈杨",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102148"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:28:34.822642+00:00",
+   "ended_at": "2026-12-04T02:28:51.809061+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "cf29b4680d9239a981f77a867dec25180cc8b53e9f3b53d7cd97e90d4e1ee5e1",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:28:51.815267+00:00"
 }

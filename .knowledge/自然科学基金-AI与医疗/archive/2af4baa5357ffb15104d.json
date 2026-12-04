@@ -1,354 +1,553 @@
 {
-  "doc_id": "2af4baa5357ffb15104d",
-  "version": "f23cde4c18a9cfcce7de",
-  "source_hash": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+ "doc_id": "2af4baa5357ffb15104d",
+ "version": "f23cde4c18a9cfcce7de",
+ "source_hash": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:34:11.776359+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fa8caddbd866",
-          "name": "多中心肝脏病灶检测与分割",
-          "desc": "真实落地的核心困难",
-          "evidence": [
-            {
-              "quote": "本项目聚焦多中心医疗影像智能分析在真实落地中面临的核心困难",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3059,
-                "end_char": 3087
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8bb4f799e7e4",
-          "name": "隐私限制、域偏移与标注不均",
-          "desc": "多中心协同训练难",
-          "evidence": [
-            {
-              "quote": "数据隐私限制导致难以集中共享训练，医院之间存在显著域偏移（设备、协议、人群差异），标注资源分布不均",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3089,
-                "end_char": 3137
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c33c377d0998",
-          "name": "域感知联邦学习框架DAFed",
-          "desc": "潜空间分布对齐与域相似性聚合",
-          "evidence": [
-            {
-              "quote": "构建域感知联邦学习框架DAFed，通过潜空间分布对齐与域相似性驱动的聚合/个性化机制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3227,
-                "end_char": 3268
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fa8caddbd866",
+      "name": "多中心肝脏病灶检测与分割",
+      "desc": "真实落地的核心困难",
+      "evidence": [
+       {
+        "quote": "本项目聚焦多中心医疗影像智能分析在真实落地中面临的核心困难",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3059,
+         "end_char": 3087
         },
-        {
-          "id": "item-af033f21f13c",
-          "name": "多尺度相位注意力模型MSPA-DLA++",
-          "desc": "多期CT相位增强模式",
-          "evidence": [
-            {
-              "quote": "提出多尺度相位注意力模型MSPA-DLA++，面向多期CT显式刻画相位增强模式与尺度变化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3321,
-                "end_char": 3364
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ],
-          "role": "关键创新"
+        "version": "f23cde4c18a9cfcce7de"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8bb4f799e7e4",
+      "name": "隐私限制、域偏移与标注不均",
+      "desc": "多中心协同训练难",
+      "evidence": [
+       {
+        "quote": "数据隐私限制导致难以集中共享训练，医院之间存在显著域偏移（设备、协议、人群差异），标注资源分布不均",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3089,
+         "end_char": 3137
         },
-        {
-          "id": "item-f4a26bff85a0",
-          "name": "KDRL与HIMS_KD知识迁移压缩",
-          "desc": "教师模型转轻量学生模型",
-          "evidence": [
-            {
-              "quote": "形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3392,
-                "end_char": 3420
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "f23cde4c18a9cfcce7de"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-da872d106e39",
-          "name": "多中心与公开数据验证",
-          "desc": "5家医院548例COVID-19 CT、121例肝肿瘤分割数据及LiTS2017",
-          "evidence": [
-            {
-              "quote": "包括5家医院共548例患者的多中心COVID-19 CT设置、121例多期腹部CT肝肿瘤分割数据以及LiTS2017等公开基准",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3483,
-                "end_char": 3545
-              },
-              "version": "f23cde4c18a9cfcce7de"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c33c377d0998",
+      "name": "域感知联邦学习框架DAFed",
+      "desc": "潜空间分布对齐与域相似性聚合",
+      "evidence": [
+       {
+        "quote": "构建域感知联邦学习框架DAFed，通过潜空间分布对齐与域相似性驱动的聚合/个性化机制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3227,
+         "end_char": 3268
+        },
+        "version": "f23cde4c18a9cfcce7de"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-af033f21f13c",
+      "name": "多尺度相位注意力模型MSPA-DLA++",
+      "desc": "多期CT相位增强模式",
+      "evidence": [
+       {
+        "quote": "提出多尺度相位注意力模型MSPA-DLA++，面向多期CT显式刻画相位增强模式与尺度变化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3321,
+         "end_char": 3364
+        },
+        "version": "f23cde4c18a9cfcce7de"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-f4a26bff85a0",
+      "name": "KDRL与HIMS_KD知识迁移压缩",
+      "desc": "教师模型转轻量学生模型",
+      "evidence": [
+       {
+        "quote": "形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3392,
+         "end_char": 3420
+        },
+        "version": "f23cde4c18a9cfcce7de"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-da872d106e39",
+      "name": "多中心与公开数据验证",
+      "desc": "5家医院548例COVID-19 CT、121例肝肿瘤分割数据及LiTS2017",
+      "evidence": [
+       {
+        "quote": "包括5家医院共548例患者的多中心COVID-19 CT设置、121例多期腹部CT肝肿瘤分割数据以及LiTS2017等公开基准",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3483,
+         "end_char": 3545
+        },
+        "version": "f23cde4c18a9cfcce7de"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-c33c377d0998"
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-c33c377d0998"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-8bb4f799e7e4"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "构建域感知联邦学习框架DAFed，通过潜空间分布对齐与域相似性驱动的聚合/个性化机制",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3227,
+       "end_char": 3268
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-8bb4f799e7e4"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "构建域感知联邦学习框架DAFed，通过潜空间分布对齐与域相似性驱动的聚合/个性化机制",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3227,
-            "end_char": 3268
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    }
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Knowledge Distillation Meets Reinforcement Learning: A Cluster-Driven Approach to Image Processing",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Titinunt Kitrungrotsakul;Yingying Xu;Preeyanuch Srichola",
-      "id": "out-152c3ae6b094",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Knowledge Distillation Meets Reinforcement Learning: A Cluster-Driven Approach to Image Processing — Titinunt Kitrungrotsakul;Yingying Xu;Preeyanuch Srichola",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3655,
-            "end_char": 3818
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MSPA-DLA++: A Multi-Scale Phase Attention Deep Layer Aggregation for Lesion Detection in Multi-Phase CT Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Titinunt Kitrungrotsakul;Yingying Xu;Qingqing Chen;Jing Liu;Yinhao Li;Lanfen Lin;Hongjie Hu;Ruofeng Tong;Jingsong Li;Yen-Wei Chen",
-      "id": "out-b5137c7e181b",
-      "evidence": [
-        {
-          "quote": "[会议论文] MSPA-DLA++: A Multi-Scale Phase Attention Deep Layer Aggregation for Lesion Detection in Multi-Phase CT Images — Titinunt Kitrungrotsakul;Yingying Xu;Qingqing Chen;Jing Liu;Yinhao Li;Lanfen Lin;Hongjie Hu;Ruofeng Tong;Jingsong Li;Yen-Wei Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3823,
-            "end_char": 4071
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "模型训练方法、装置、电子设备和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Titinunt Kitrungrotsakul;许莹莹;姚柯璐;李超",
-      "id": "out-27db5b690ed1",
-      "evidence": [
-        {
-          "quote": "[专利] 模型训练方法、装置、电子设备和存储介质 — Titinunt Kitrungrotsakul;许莹莹;姚柯璐;李超",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4076,
-            "end_char": 4137
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Hierarchical Knowledge Distillation for Efficient Model Compression and Transfer: A Multi-Level Aggregation Approach",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Titinunt Kitrungrotsakul;Preeyanuch Srichola",
-      "id": "out-7a6fd89fdc61",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Hierarchical Knowledge Distillation for Efficient Model Compression and Transfer: A Multi-Level Aggregation Approach — Titinunt Kitrungrotsakul;Preeyanuch Srichola",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4142,
-            "end_char": 4311
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Knowledge Distillation Meets Reinforcement Learning: A Cluster-Driven Approach to Image Processing",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Titinunt Kitrungrotsakul;Yingying Xu;Preeyanuch Srichola",
+    "id": "out-152c3ae6b094",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Knowledge Distillation Meets Reinforcement Learning: A Cluster-Driven Approach to Image Processing — Titinunt Kitrungrotsakul;Yingying Xu;Preeyanuch Srichola",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3655,
+       "end_char": 3818
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MSPA-DLA++: A Multi-Scale Phase Attention Deep Layer Aggregation for Lesion Detection in Multi-Phase CT Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Titinunt Kitrungrotsakul;Yingying Xu;Qingqing Chen;Jing Liu;Yinhao Li;Lanfen Lin;Hongjie Hu;Ruofeng Tong;Jingsong Li;Yen-Wei Chen",
+    "id": "out-b5137c7e181b",
+    "evidence": [
+     {
+      "quote": "[会议论文] MSPA-DLA++: A Multi-Scale Phase Attention Deep Layer Aggregation for Lesion Detection in Multi-Phase CT Images — Titinunt Kitrungrotsakul;Yingying Xu;Qingqing Chen;Jing Liu;Yinhao Li;Lanfen Lin;Hongjie Hu;Ruofeng Tong;Jingsong Li;Yen-Wei Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3823,
+       "end_char": 4071
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "模型训练方法、装置、电子设备和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Titinunt Kitrungrotsakul;许莹莹;姚柯璐;李超",
+    "id": "out-27db5b690ed1",
+    "evidence": [
+     {
+      "quote": "[专利] 模型训练方法、装置、电子设备和存储介质 — Titinunt Kitrungrotsakul;许莹莹;姚柯璐;李超",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4076,
+       "end_char": 4137
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Hierarchical Knowledge Distillation for Efficient Model Compression and Transfer: A Multi-Level Aggregation Approach",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Titinunt Kitrungrotsakul;Preeyanuch Srichola",
+    "id": "out-7a6fd89fdc61",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Hierarchical Knowledge Distillation for Efficient Model Compression and Transfer: A Multi-Level Aggregation Approach — Titinunt Kitrungrotsakul;Preeyanuch Srichola",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4142,
+       "end_char": 4311
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "围绕肝脏病灶检测与分割任务，项目提出并验证了一套“隐私保护协同学习—跨域鲁棒泛化—可部署模型生成”的模块化技术路线。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-89eb1a75dcff",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "围绕肝脏病灶检测与分割任务，项目提出并验证了一套“隐私保护协同学习—跨域鲁棒泛化—可部署模型生成”的模块化技术路线。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3161,
-            "end_char": 3218
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "在部署层面，形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案，用于将高性能教师模型转化为轻量学生模型，并在医疗影像任务上完成验证（详见补充材料）。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-10d3bae51f66",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "在部署层面，形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案，用于将高性能教师模型转化为轻量学生模型，并在医疗影像任务上完成验证（详见补充材料）。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3386,
-            "end_char": 3463
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "研究结果表明：面向域偏移的联邦学习与结构化多期建模能够显著提升跨中心鲁棒性与临床任务性能，为多中心隐私保护协同建模与后续临床部署提供了可扩展的技术基础。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-53fc303fd8b1",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "研究结果表明：面向域偏移的联邦学习与结构化多期建模能够显著提升跨中心鲁棒性与临床任务性能，为多中心隐私保护协同建模与后续临床部署提供了可扩展的技术基础。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3562,
-            "end_char": 3637
-          },
-          "version": "f23cde4c18a9cfcce7de"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "围绕肝脏病灶检测与分割任务，项目提出并验证了一套“隐私保护协同学习—跨域鲁棒泛化—可部署模型生成”的模块化技术路线。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-89eb1a75dcff",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "围绕肝脏病灶检测与分割任务，项目提出并验证了一套“隐私保护协同学习—跨域鲁棒泛化—可部署模型生成”的模块化技术路线。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3161,
+       "end_char": 3218
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "在部署层面，形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案，用于将高性能教师模型转化为轻量学生模型，并在医疗影像任务上完成验证（详见补充材料）。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-10d3bae51f66",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "在部署层面，形成KDRL与HIMS_KD两条鲁棒知识迁移与高效压缩方案，用于将高性能教师模型转化为轻量学生模型，并在医疗影像任务上完成验证（详见补充材料）。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3386,
+       "end_char": 3463
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "研究结果表明：面向域偏移的联邦学习与结构化多期建模能够显著提升跨中心鲁棒性与临床任务性能，为多中心隐私保护协同建模与后续临床部署提供了可扩展的技术基础。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-53fc303fd8b1",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "研究结果表明：面向域偏移的联邦学习与结构化多期建模能够显著提升跨中心鲁棒性与临床任务性能，为多中心隐私保护协同建模与后续临床部署提供了可扩展的技术基础。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3562,
+       "end_char": 3637
+      },
+      "version": "f23cde4c18a9cfcce7de"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "f23cde4c18a9cfcce7de",
+ "source": {
+  "rel": "2023_2025_62202435_Titinunt Kitrungrotsakul_基于联邦学习和领域自适应的多中心肝脏病灶检测与分割研究.md",
+  "title": "2023_2025_62202435_Titinunt Kitrungrotsakul_基于联邦学习和领域自适应的多中心肝脏病灶检测与分割研究",
+  "kind": "text",
+  "sha256": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.204430+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62202435_Titinunt Kitrungrotsakul_基于联邦学习和领域自适应的多中心肝脏病灶检测与分割研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+  "text_sha256": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于联邦学习和领域自适应的多中心肝脏病灶检测与分割研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于联邦学习和领域自适应的多中心肝脏病灶检测与分割研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62202435",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62202435",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "之江实验室",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 之江实验室",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "Titinunt Kitrungrotsakul",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | Titinunt Kitrungrotsakul",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62202435"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:28:17.559933+00:00",
+   "ended_at": "2026-12-04T02:28:34.802646+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "afaef03dfd17c2c027d8b25ae32a267df7640db9642fdc8fa9463ec9a195b103",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:28:34.809766+00:00"
 }

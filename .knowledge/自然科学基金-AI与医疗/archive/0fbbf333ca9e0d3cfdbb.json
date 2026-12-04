@@ -1,261 +1,460 @@
 {
-  "doc_id": "0fbbf333ca9e0d3cfdbb",
-  "version": "ff744468a4288eef3d20",
-  "source_hash": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+ "doc_id": "0fbbf333ca9e0d3cfdbb",
+ "version": "ff744468a4288eef3d20",
+ "source_hash": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:23:15.277166+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6a3d74c06bbc",
-          "name": "临床丝状真菌鉴定",
-          "desc": "侵袭性丝状真菌感染的病原学鉴定，形态学鉴定仍是主要方法",
-          "evidence": [
-            {
-              "quote": "目前形态学鉴定仍是丝状真菌的主要鉴定方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 704,
-                "end_char": 723
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6a3d74c06bbc",
+      "name": "临床丝状真菌鉴定",
+      "desc": "侵袭性丝状真菌感染的病原学鉴定，形态学鉴定仍是主要方法",
+      "evidence": [
+       {
+        "quote": "目前形态学鉴定仍是丝状真菌的主要鉴定方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 704,
+         "end_char": 723
+        },
+        "version": "ff744468a4288eef3d20"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-dcb6ab48036e",
-          "name": "传统形态学鉴定依赖经验、准确性和一致性不足",
-          "desc": "曲霉属真菌传统形态学鉴定依赖经验、主观性强",
-          "evidence": [
-            {
-              "quote": "传统形态学鉴定依赖经验、主观性强、准确性和一致性不足",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2669,
-                "end_char": 2694
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ]
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-dcb6ab48036e",
+      "name": "传统形态学鉴定依赖经验、准确性和一致性不足",
+      "desc": "曲霉属真菌传统形态学鉴定依赖经验、主观性强",
+      "evidence": [
+       {
+        "quote": "传统形态学鉴定依赖经验、主观性强、准确性和一致性不足",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2669,
+         "end_char": 2694
+        },
+        "version": "ff744468a4288eef3d20"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ea8864a030db",
-          "name": "FungalNet形态识别模型",
-          "desc": "在ResNet-50基础上引入Focal Loss的多分类丝状真菌形态识别模型",
-          "evidence": [
-            {
-              "quote": "在ResNet-50网络结构基础上，引入Focal Loss理论，研发了面向多分类任务的丝状真菌形态识别模型FungalNet",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2949,
-                "end_char": 3011
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ea8864a030db",
+      "name": "FungalNet形态识别模型",
+      "desc": "在ResNet-50基础上引入Focal Loss的多分类丝状真菌形态识别模型",
+      "evidence": [
+       {
+        "quote": "在ResNet-50网络结构基础上，引入Focal Loss理论，研发了面向多分类任务的丝状真菌形态识别模型FungalNet",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2949,
+         "end_char": 3011
         },
-        {
-          "id": "item-899a52d7fb40",
-          "name": "丝状真菌显微形态图像数据库",
-          "desc": "标准化显微形态图像数据库，覆盖曲霉属12个物种、8个亚种",
-          "evidence": [
-            {
-              "quote": "构建了标准化丝状真菌显微形态图像数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2826,
-                "end_char": 2844
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "role": "配套-数据"
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-899a52d7fb40",
+      "name": "丝状真菌显微形态图像数据库",
+      "desc": "标准化显微形态图像数据库，覆盖曲霉属12个物种、8个亚种",
+      "evidence": [
+       {
+        "quote": "构建了标准化丝状真菌显微形态图像数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2826,
+         "end_char": 2844
         },
-        {
-          "id": "item-74bc5f199f8a",
-          "name": "多位点基因测序确认菌种",
-          "desc": "ITS、β-tubulin及calmodulin多位点测序确认物种身份",
-          "evidence": [
-            {
-              "quote": "所有菌株均通过ITS、β-tubulin及calmodulin多位点基因测序确认物种身份",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2846,
-                "end_char": 2889
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "role": "配套-验证"
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "role": "配套-数据"
+     },
+     {
+      "id": "item-74bc5f199f8a",
+      "name": "多位点基因测序确认菌种",
+      "desc": "ITS、β-tubulin及calmodulin多位点测序确认物种身份",
+      "evidence": [
+       {
+        "quote": "所有菌株均通过ITS、β-tubulin及calmodulin多位点基因测序确认物种身份",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2846,
+         "end_char": 2889
         },
-        {
-          "id": "item-e0809f4bfeeb",
-          "name": "五折交叉验证",
-          "desc": "亚种和种两个水平层级的五折交叉验证并与主流模型对比",
-          "evidence": [
-            {
-              "quote": "通过严格的五折交叉验证，在亚种和种两个水平层级对模型性能进行了系统评估",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3032,
-                "end_char": 3066
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "role": "配套-验证"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-138ddac51ddf",
-          "name": "FungalNet识别性能",
-          "desc": "11,689张显微图像上亚种水平准确率98.45%、种水平97.85%",
-          "evidence": [
-            {
-              "quote": "FungalNet在曲霉属亚种水平的识别准确率达到98.45%，在种水平的识别准确率达到97.85%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3136,
-                "end_char": 3185
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "role": "配套-验证"
+     },
+     {
+      "id": "item-e0809f4bfeeb",
+      "name": "五折交叉验证",
+      "desc": "亚种和种两个水平层级的五折交叉验证并与主流模型对比",
+      "evidence": [
+       {
+        "quote": "通过严格的五折交叉验证，在亚种和种两个水平层级对模型性能进行了系统评估",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3032,
+         "end_char": 3066
         },
-        {
-          "id": "item-cc90d4729833",
-          "name": "丝状真菌显微图像数据集",
-          "desc": "由11,689张高质量显微图像构成的数据集",
-          "evidence": [
-            {
-              "quote": "在由11,689张高质量显微图像构成的数据集上",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3112,
-                "end_char": 3134
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-138ddac51ddf",
+      "name": "FungalNet识别性能",
+      "desc": "11,689张显微图像上亚种水平准确率98.45%、种水平97.85%",
+      "evidence": [
+       {
+        "quote": "FungalNet在曲霉属亚种水平的识别准确率达到98.45%，在种水平的识别准确率达到97.85%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3136,
+         "end_char": 3185
         },
-        {
-          "id": "item-9e736e45331e",
-          "name": "研究成果被JCM接收",
-          "desc": "成果形成学术论文并被Journal of Clinical Microbiology接收",
-          "evidence": [
-            {
-              "quote": "并被临床微生物领域国际顶级期刊Journal of Clinical Microbiology接收",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3227,
-                "end_char": 3275
-              },
-              "version": "ff744468a4288eef3d20"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-cc90d4729833",
+      "name": "丝状真菌显微图像数据集",
+      "desc": "由11,689张高质量显微图像构成的数据集",
+      "evidence": [
+       {
+        "quote": "在由11,689张高质量显微图像构成的数据集上",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3112,
+         "end_char": 3134
+        },
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-9e736e45331e",
+      "name": "研究成果被JCM接收",
+      "desc": "成果形成学术论文并被Journal of Clinical Microbiology接收",
+      "evidence": [
+       {
+        "quote": "并被临床微生物领域国际顶级期刊Journal of Clinical Microbiology接收",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3227,
+         "end_char": 3275
+        },
+        "version": "ff744468a4288eef3d20"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-ea8864a030db"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-dcb6ab48036e"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "本项目围绕临床丝状真菌，尤其是曲霉属真菌传统形态学鉴定依赖经验、主观性强、准确性和一致性不足的问题，以人工智能技术为核心，开展了系统性研究",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2649,
-            "end_char": 2717
-          },
-          "version": "ff744468a4288eef3d20"
-        }
-      ]
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-ea8864a030db"
     },
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-138ddac51ddf"
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-dcb6ab48036e"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "本项目围绕临床丝状真菌，尤其是曲霉属真菌传统形态学鉴定依赖经验、主观性强、准确性和一致性不足的问题，以人工智能技术为核心，开展了系统性研究",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2649,
+       "end_char": 2717
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-ea8864a030db"
+      "version": "ff744468a4288eef3d20"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-138ddac51ddf"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-ea8864a030db"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "FungalNet在曲霉属亚种水平的识别准确率达到98.45%，在种水平的识别准确率达到97.85%",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3136,
+       "end_char": 3185
       },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "FungalNet在曲霉属亚种水平的识别准确率达到98.45%，在种水平的识别准确率达到97.85%",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3136,
-            "end_char": 3185
-          },
-          "version": "ff744468a4288eef3d20"
-        }
-      ]
-    }
+      "version": "ff744468a4288eef3d20"
+     }
+    ]
+   }
   ],
   "outputs": [],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 0,
-    "listed": 0,
-    "by_kind": {},
-    "consistent": true
+   "declared": 0,
+   "listed": 0,
+   "by_kind": {},
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "ff744468a4288eef3d20",
+ "source": {
+  "rel": "2023_2025_82202650_郭哲_基于人工智能技术的丝状真菌形态识别系统建立及应用.md",
+  "title": "2023_2025_82202650_郭哲_基于人工智能技术的丝状真菌形态识别系统建立及应用",
+  "kind": "text",
+  "sha256": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.563006+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202650_郭哲_基于人工智能技术的丝状真菌形态识别系统建立及应用.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+  "text_sha256": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于人工智能技术的丝状真菌形态识别系统建立及应用",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于人工智能技术的丝状真菌形态识别系统建立及应用",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202650",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82202650",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中南大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中南大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "郭哲",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 郭哲",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202650"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:08:43.676440+00:00",
+   "ended_at": "2026-12-04T02:09:03.347961+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "db88cdf056ed0dc42088f51688b0c910894a0946ea15efb56101ab4f163c45d6",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:09:03.354369+00:00"
 }

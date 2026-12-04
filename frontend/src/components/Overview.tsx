@@ -2,11 +2,9 @@ import { useState } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../auth";
-import { resultsSummaryQuery } from "../resultsSummary";
 import { buildBoard, buildMatrix, libraryInsights, tierOf } from "../briefing";
 import { hierarchyQuery, lineageQuery, projectQuery } from "../projects";
 import { useApp } from "../store";
-import { AdminTodoList, useAdminTodos } from "./AdminTodos";
 import { FocusRadars } from "./Charts";
 import { LeaderConstruction } from "./LeaderConstruction";
 import { LineageRoadmap } from "./LineageRoadmap";
@@ -85,8 +83,7 @@ export function Overview() {
       </div>
     </div> : null}
     {area === "build" ? <>
-      {/* Only administrators reach this area; a library previews on the right. */}
-      <Work />
+      {/* 概览只回答「家底是什么」（设计 §7.1 一屏一职）：待办与 KPI 在首页，这里不重复。 */}
       <LeaderConstruction onOpen={(id) => showInspector({ kind: "corpus", corpusId: id })} />
     </>
       : !current ? <p className="p-8 text-body text-[var(--steel)]">{CORPORA_COPY.emptyDomains}</p>
@@ -96,29 +93,6 @@ export function Overview() {
       // The lineage takes the full width (query 2026-1014 1642); other views keep a reading width.
       : <div className={view === "lineage" ? "px-5 py-4" : "mx-auto max-w-[var(--page-max)] px-5 py-7 sm:px-8"}><DomainView key={current.id + view} corpusId={current.id} name={short(current.name)} view={view} /></div>}
   </main>;
-}
-
-/** What needs the administrator, the same list as on 首页 (AdminTodos), with the overall numbers. */
-function Work() {
-  const totals = useQuery(resultsSummaryQuery("all"));
-  const { todos, ready, errors, libs } = useAdminTodos();
-  const kpis: [string, string][] = [["资料库", ready ? String(libs.length) : "—"],
-    ["项目（各库合计）", ready ? String(libs.reduce((n, l) => n + l.projects, 0)) : "—"],
-    ["处理中的任务", totals.data ? String(totals.data.active) : "—"],
-    ["未完成任务", totals.data ? String(totals.data.failed) : "—"]];
-  return <div className="mx-auto max-w-[var(--page-max)] space-y-6 px-5 pt-7 sm:px-8">
-    <header><p className="text-caption text-[var(--steel)]">管理员概览</p><h1 className="mt-2 text-page font-semibold">资料建设与运行维护</h1><p className="mt-2 text-body text-[var(--steel)]">先处理待办，再查看各库覆盖与归纳状态。</p></header>
-    <section aria-label="总体数字" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-      {kpis.map(([title, value]) => <div key={title} className="rounded-xl border border-[var(--hairline)] bg-[var(--surface)] p-4">
-        <p className="text-body text-[var(--steel)]">{title}</p><p className="mt-1 text-page font-semibold">{value}</p></div>)}
-    </section>
-    <section aria-label="需要处理">
-      <h2 className="mb-1 text-emphasis font-semibold">需要处理{ready ? " · " + todos.length : ""}</h2>
-      <p className="mb-3 text-caption text-[var(--steel)]">库内项目分别计数，跨库未去重；失败任务的完整列表在“报告中心”。</p>
-      <AdminTodoList todos={todos} ready={ready} limit={10}
-        errors={totals.error ? [...errors, (totals.error as Error).message] : errors} />
-    </section>
-  </div>;
 }
 
 /** The four views beyond the overview, each the library workspace's own component, read only. */

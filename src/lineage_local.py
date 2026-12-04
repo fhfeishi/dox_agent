@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+import copy
 from collections import Counter
 from datetime import UTC, datetime
 
@@ -122,7 +123,9 @@ def place(record: dict, entries: list[dict], threshold: float = 0.18) -> dict:
 
     只在原有路径上加条目，不新建类目或主题——框架是评审过的，本地规则没有资格改它。
     """
-    tree = record.get("categories") or []
+    # 深拷贝：place() 返回新记录，不改入参。共享同一棵树时，一次调用会污染下一次
+    # （2026-12-04 实测：连续两次 place() 用同一份 BASE，第二次的条目数被第一次带进去了）。
+    tree = copy.deepcopy(record.get("categories") or [])
     placed = dict(record.get("items") or {})
     fields = [f.get("name", "") for f in record.get("fields") or []]
     stages = [s.get("name", "") for s in record.get("stages") or []]

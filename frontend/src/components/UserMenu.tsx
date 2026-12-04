@@ -5,6 +5,7 @@ import { changePassword } from "../authApi";
 import { Button } from "./ui";
 import { MyRequestsDialog } from "./MyRequestsDialog";
 import { UserCard } from "./UserCard";
+import { ModelPanel } from "./ModelPanel";
 // DEV-LOGIN: 开发期「登入另一个用户」，放在用户卡片里；关闭时组件不渲染。
 import { IdentityMenu } from "../devlogin/IdentityMenu";
 
@@ -16,6 +17,7 @@ export function UserMenu() {
   const { username, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [changing, setChanging] = useState(false);
+  const [models, setModels] = useState(false);
   const [form, setForm] = useState({ old: "", next: "" });
   const [message, setMessage] = useState("");
   const [mine, setMine] = useState(false);
@@ -44,6 +46,9 @@ export function UserMenu() {
           footer={(card) => <IdentityMenu current={username} adminRole={card.admin_role} />} />
       </div>
       <button type="button" role="menuitem" className={item + " mt-1"} onClick={() => { setOpen(false); window.dispatchEvent(new Event(GUIDE_EVENT)); }}>本页操作指南</button>
+      {/* 模型配置（设计 §7.8）：每个用户自己定三类任务用哪个模型、开不开思考。 */}
+      <button type="button" role="menuitem" className={item} onClick={() => setModels(!models)}>模型配置</button>
+      {models ? <div className="px-3 pb-2"><ModelPanel compact /></div> : null}
       <button type="button" role="menuitem" className={item} onClick={() => setChanging(!changing)}>修改密码</button>
       {changing ? <form className="space-y-1.5 px-3 py-2" onSubmit={(e) => { e.preventDefault(); void change(); }}>
         <input aria-label="原密码" type="password" placeholder="原密码" required autoComplete="current-password" value={form.old}

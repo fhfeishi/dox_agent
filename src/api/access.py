@@ -589,6 +589,24 @@ def install(app, ctx):
                     {key: value.model_dump() for key, value in body.tasks.items()})
         return model_payload()
 
+    @router.get("/api/access/models")
+    def catalogue(request: Request):
+        """接入层清单（设计 §7.8）：有哪些模型、上下文多大、能否思考、强度有几级。
+
+        只管「接入了什么」，不出现「三类任务各用哪个」——那是用户自己的事。
+        """
+        from ..agent import providers
+        profile = _profile(request)
+        if "manage_system" not in capabilities(profile):
+            raise HTTPException(403, "只有系统管理员能看接入清单")
+        rows = []
+        for item in providers.catalogue():
+            thinking = providers.provider(item["id"]).thinking is not None
+            for model in item["models"]:
+                rows.append({**model, "provider": item["id"], "provider_label": item["label"],
+                             "thinking": thinking})
+        return {"models": rows}
+
     @router.get("/api/access/my-models")
     def my_models(request: Request):
         """我的模型（设计 §7.8）：三类任务各用哪个、开不开思考。
@@ -626,6 +644,15 @@ def install(app, ctx):
             raise HTTPException(422, str(exc)) from exc
         store.audit(profile.username, "my_models", "account", profile.username, "update",
                     {key: value.model_dump() for key, value in body.tasks.items()})
+        return my_models(request)
+
+    @router.delete("/api/access/my-models")
+    def reset_my_models(request: Request):
+        """把我自己的模型配置整个删掉，三类任务回到全局默认。"""
+        from .. import task_models
+        profile = _profile(request)
+        task_models.reset(app.state.settings.state_dir, profile.username)
+        store.audit(profile.username, "my_models", "account", profile.username, "reset", {})
         return my_models(request)
 
     @router.get("/api/access/watermark")

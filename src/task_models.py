@@ -1,8 +1,15 @@
 """每类任务用哪个模型（2026-12-02）。
 
 一期只接两个模型：DashScope 的 ``qwen3.8-27b`` 与 DeepSeek 的 ``deepseek-flash``。
-存量分析、资料审查、情报分析三类任务各自记一个选择，由系统管理员在「系统管理 → 模型接入」里定，
-写进 ``<state_dir>/task_models.json``。
+
+**两层职责**（设计 §7.8，2026-12-04 明确）：
+
+- 接入层（系统管理员）：有哪些模型可选、能否开思考、强度有哪几级。在「系统管理 → 模型接入」。
+- 使用层（每个用户）：三类任务各用哪个、开不开思考。在右上角「模型配置」或对话工作台里。
+
+使用层写 ``<state_dir>/user_models/<username>.json``，没配的条目回落到
+``<state_dir>/task_models.json`` 里的全局默认。默认值是代码常量，不由管理员配——
+否则「管理员改默认」会悄悄改变所有人的结果，而报告页脚记的是实际用的模型，两者对不上时无法追责。
 
 三个约束：
 
@@ -93,6 +100,18 @@ def read(root: Path, username: str = "") -> dict[str, dict]:
             "thinking_supported": supports_thinking(chosen[0]),
         }
     return result
+
+
+def reset(root: Path, username: str) -> dict[str, dict]:
+    """删掉这个用户自己的配置，三类任务回到全局默认。
+
+    不是「写回默认值」：写回会在文件里留下与全局相同的条目，界面就分不清「没配过」与
+    「配成了和默认一样」。删掉才是真的还原。
+    """
+    path = _user_path(root, username)
+    if path.exists():
+        path.unlink()
+    return read(root, username)
 
 
 def write(root: Path, choices: dict[str, dict], username: str = "") -> dict[str, dict]:

@@ -985,6 +985,28 @@ export async function fetchParsePage(corpusId: string, rel: string, page: number
 export function parseImageUrl(corpusId: string, rel: string, name: string): string {
   return `/api/corpora/${encodeURIComponent(corpusId)}/parse/image?` + new URLSearchParams({ rel, name });
 }
+/**
+ * 模型两层（设计 §7.8）：接入层是管理员定的清单，使用层是每个用户自己的选择。
+ * 两个接口分开，因为它们的权限与界面都不同。
+ */
+export type ModelChoice = { provider: string; model: string; thinking: boolean };
+export type MyModel = { task: string; label: string; provider: string; model: string; thinking: boolean; overridden: boolean };
+export type CatalogueModel = { provider: string; provider_label: string; model: string; label: string;
+  context: number | null; max_output: number | null; thinking_supported: boolean };
+export type MyModels = { tasks: MyModel[]; models: CatalogueModel[] };
+
+export async function fetchMyModels(signal?: AbortSignal): Promise<MyModels> {
+  return jsonOrThrow(await fetch("/api/access/my-models", { signal }), "模型配置暂不可读");
+}
+export async function saveMyModels(tasks: Record<string, ModelChoice>): Promise<MyModels> {
+  return jsonOrThrow(await fetch("/api/access/my-models", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tasks }) }), "保存失败");
+}
+/** 整个删掉自己的配置，回到全局默认。不是写回默认值——那会分不清「没配过」与「配成一样」。 */
+export async function resetMyModels(): Promise<MyModels> {
+  return jsonOrThrow(await fetch("/api/access/my-models", { method: "DELETE" }), "还原失败");
+}
+
 /** GET .../readable-sections: 每个科室的「可读 / 共」份数（设计 §7.4）。范围选择器按科室勾选。 */
 export type ReadableSection = { department_id: string; section_id: string; name: string; total: number; readable: number };
 export async function fetchReadableSections(corpusId: string, signal?: AbortSignal): Promise<{ total: number; sections: ReadableSection[] }> {

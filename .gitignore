@@ -18,6 +18,9 @@ temp/
 # 规则、检查与本机 skill 仍不入库。产品专家资产（.agents/experts/）入库。
 .agents/*
 !.agents/experts/
+# 抽取/写入时产生的临时锁文件（2026-12-04）：不是资料，不该入库。
+.knowledge/**/archive/*.lock
+.knowledge/**/*.tmp
 data/
 .workbuddy/*
 # .knowledge：只跟踪一期在架的两个库（AI 与机器人自动化、AI 与医疗）；其余资料库

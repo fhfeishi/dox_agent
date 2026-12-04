@@ -462,6 +462,15 @@ class ProjectIndex:
                 identity_conflict = True
             if isinstance(metadata.get("funding"), list):
                 money = _metadata_funding(metadata, doc)
+                # 2026-12-04：元数据路径也要派生「项目总金额」。原来只有解析 header 的那条路径
+                # 做这件事，规则抽取写入的 awarded 因此统计不到，概览显示 0 个项目 / 0 万元。
+                # 规则与模型两条路都写 metadata，所以派生必须在这里补齐。
+                _totals = [m for m in money if m["scope"] == "total" and m.get("amount_yuan") is not None]
+                _awarded = [m for m in money if m["scope"] == "awarded" and m.get("amount_yuan") is not None]
+                if len({m["amount_yuan"] for m in _totals}) == 1:
+                    money.append({**_totals[0], "scope": "project_total", "basis": "total"})
+                elif not _totals and len({m["amount_yuan"] for m in _awarded}) == 1:
+                    money.append({**_awarded[0], "scope": "project_total", "basis": "awarded"})
         return {
             "number": number,
             "family": family,

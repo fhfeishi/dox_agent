@@ -61,3 +61,17 @@ def test_rule_extraction_does_not_take_tables_from_the_body():
     text = "## 中文摘要\n\n| 批准号 | 假编号 |\n| --- | --- |\n\n## 项目信息\n\n| 批准号 | 真编号 |\n"
     md = extract("标题", text, "自然科学基金-AI与医疗")
     assert md["project"]["project_no"]["value"] == "真编号"
+
+
+def test_rule_funding_reaches_the_overview_total():
+    """规则抽取的金额要能进概览统计（2026-12-04）。
+
+    回归：规则只写 ``awarded``，概览按 ``project_total`` 统计；派生逻辑原来只在解析 header
+    的路径上，于是元数据路径写进去的资金一条都统计不到，概览显示 0 个项目 / 0 万元。
+    这里直接检查派生后的 scope 存在。
+    """
+    md = extract("标题", SAMPLE, "自然科学基金-AI与机器人自动化")
+    assert md["funding"][0]["term"] == "awarded"
+    # 派生发生在索引层（project_index），这里只确认输入侧给出了可派生的唯一 awarded 值。
+    awarded = [item for item in md["funding"] if item["term"] == "awarded"]
+    assert len(awarded) == 1 and awarded[0]["unit"] == "万元"

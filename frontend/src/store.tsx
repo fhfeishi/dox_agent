@@ -161,7 +161,6 @@ export interface AppValue {
 
 
   /* export */
-  exportChat: () => void;
 }
 
 const AppContext = createContext<AppValue | null>(null);
@@ -1024,19 +1023,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function exportChat() {
-    const blob = new Blob(
-      [JSON.stringify({ exported_at: new Date().toISOString(), service: health, turns }, null, 2)],
-      { type: "application/json" },
-    );
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "dox-agent-comparison.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   const activeTitle =
     workspace.sessions.find((s) => s.id === workspace.active)?.title ??
     turns[0]?.question?.slice(0, 100) ??
@@ -1141,8 +1127,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       handleOpenSource,
       openDocument,
       limitScope: (ids) => updateOptions((o) => ({ ...o, allowed_doc_ids: ids })),
-      exportChat,
-    }),
+      }),
     // The handlers close over the latest state on every render; rebuilding the value
     // keeps consumers in sync (the app is small enough that this is cheap).
     // eslint-disable-next-line react-hooks/exhaustive-deps

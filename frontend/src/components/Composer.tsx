@@ -1,11 +1,14 @@
 import { QuickAsk } from "./QuickAsk";
 import { scopeProblem } from "../scopeEligibility";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useApp } from "../store";
 import { confirmWeb, previewSearchResult, previewWeb, searchWeb, webSearchCapability, type WebPreview, type WebSearch } from "../api";
 import { Icon } from "./Icons";
 import { CorpusPicker } from "./CorpusPicker";
 import { ScopeSelector } from "./ScopeSelector";
+import { ModelPanel } from "./ModelPanel";
+import { fetchMyModels } from "../api";
 import { useAuth } from "../auth";
 import { useLayout } from "../layout";
 import { Button } from "./ui";
@@ -100,12 +103,20 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   const empty = turns.length === 0;
   // The newest turn is what the context ring describes: an older turn's sizes no longer apply.
   const latest = turns[turns.length - 1];
-  const [panel, setPanel] = useState<"quick" | "corpus" | "scope" | null>(null);
-  const quickOpen = panel === "quick", corpusOpen = panel === "corpus", scopeOpen = panel === "scope";
+  const [panel, setPanel] = useState<"quick" | "corpus" | "scope" | "model" | null>(null);
+  const quickOpen = panel === "quick", corpusOpen = panel === "corpus", scopeOpen = panel === "scope",
+    modelOpen = panel === "model";
   const setQuickOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
     (typeof open === "function" ? open(current === "quick") : open) ? "quick" : current === "quick" ? null : current);
   const setCorpusOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
     (typeof open === "function" ? open(current === "corpus") : open) ? "corpus" : current === "corpus" ? null : current);
+  // 当前生效的模型名：读一次自己的配置，取存量分析那一项；没读到就先显示默认。
+  const myModels = useQuery({ queryKey: ["my-models"], queryFn: ({ signal }) => fetchMyModels(signal), staleTime: 60_000 });
+  const modelLabel = myModels.data?.tasks.find((row) => row.task === "analysis")?.label
+    ?? myModels.data?.tasks.find((row) => row.task === "analysis")?.model
+    ?? "Qwen3.8 27B";
+  const setModelOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
+    (typeof open === "function" ? open(current === "model") : open) ? "model" : current === "model" ? null : current);
   const setScopeOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
     (typeof open === "function" ? open(current === "scope") : open) ? "scope" : current === "scope" ? null : current);
   useEffect(() => { setPanel(null); }, [workspace.active]);
@@ -444,6 +455,15 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
           </div>
         ) : null}
 
+        {modelOpen ? (
+          <div className="composer-panel p-[16px]">
+            <ModelPanel compact />
+            <p className="mt-2 text-caption text-[var(--stone)]">
+              这里改的是你自己三类任务的默认搭配，与右上角「模型配置」是同一份设置。
+            </p>
+          </div>
+        ) : null}
+
         {scopeOpen ? (
           <div ref={scopeRef} className="composer-panel p-[16px]">
             <ScopeSelector
@@ -632,6 +652,19 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
               <Icon name="list" size={15} />
               资料范围：
               <b className="font-semibold text-[var(--primary)]">{options.allowed_doc_ids !== null ? `${scoped} 份` : "全部"}</b>
+            </button>
+
+            {/* 模型就地切换（设计 §7.8）：默认 Qwen3.8 27B 思考开启，点开可换，不用跳出去。
+                会话开跑后不换——换了会让同一会话前后两轮的模型不一致，报告页脚也说不清。 */}
+            <button
+              type="button"
+              onClick={() => { setModelOpen((v) => !v); setPopOpen(false); }}
+              aria-expanded={modelOpen}
+              className="font-app inline-flex h-[30px] items-center gap-[6px] rounded-md px-[9px] text-body text-[var(--slate)] transition-colors hover:bg-[var(--surface)]"
+            >
+              <Icon name="settings" size={15} />
+              模型：
+              <b className="font-semibold text-[var(--primary)]">{modelLabel}</b>
             </button>
 
             {options.web_snapshot_ids?.length ? (

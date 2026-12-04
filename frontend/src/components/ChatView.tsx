@@ -8,7 +8,7 @@ import { DEFAULTS } from "./QuickAsk";
 import { BranchNote, EmptyState, MessageView } from "./MessageView";
 import { BrandMark, Icon } from "./Icons";
 import { Button, ToolButton } from "./ui";
-import { sessionExportName, sessionToMarkdown } from "../sessionExport";
+import { sessionDiagnostics, sessionExportName, sessionToMarkdown } from "../sessionExport";
 import { turnExportName, turnToMarkdown } from "../turnExport";
 import { downloadMarkdownPdf } from "../api";
 import { useLayout } from "../layout";
@@ -120,7 +120,6 @@ export function ChatView() {
     setInput,
     setTurnReport,
     saveAnswerArtifact,
-    exportChat,
     setReplyTarget,
   } = useApp();
   const {
@@ -251,7 +250,8 @@ export function ChatView() {
                 disabled={!turns.some((turn) => turn.outcome === "completed" && turn.answer)}
                 onClick={() => {
                   setExportOpen(false);
-                  const meta = { title: activeTitle, corpusName: corpusIds.map(id => corpora.find(c => c.id === id)?.name ?? id).join("、"), taskName: activeTask?.name };
+                  const meta = { title: activeTitle, corpusName: corpusIds.map(id => corpora.find(c => c.id === id)?.name ?? id).join("、"),
+                    taskName: activeTask?.name, diagnostics: sessionDiagnostics(turns, activeTask?.name) };
                   void downloadMarkdownPdf(sessionToMarkdown(meta, turns), sessionExportName(meta));
                   showToast("已导出会话 PDF");
                 }}
@@ -259,17 +259,8 @@ export function ChatView() {
               >
                 导出会话为 PDF
               </button>
-              <button
-                type="button"
-                aria-label="导出诊断 JSON"
-                onClick={() => {
-                  setExportOpen(false);
-                  exportChat();
-                }}
-                className="font-app block w-full rounded-md px-[9px] py-[8px] text-left text-body text-[var(--charcoal)] hover:bg-[var(--surface)]"
-              >
-                导出诊断 JSON
-              </button>
+              {/* 诊断 JSON 已并入上面的 PDF 附录（2026-12-04）：单独下 JSON 绕过服务端，
+                  既没有水印也不受导出清单管理，等于一个能随手转发的原件。 */}
             </div>
           ) : null}
         </div>

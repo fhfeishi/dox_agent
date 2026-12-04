@@ -74,6 +74,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
     grant: { enabled: true, date_format: "%Y.%m.%d", separator: " · " },
     classified: { text: "保密", color: [190, 60, 50], scale: 2.4, alpha: 0.1, angle_offset: 15 } });
   const [previewSecret, setPreviewSecret] = useState(false);
+  // 预览用谁的身份：默认当前管理员本人；勾上换成部门/科室齐全的示例成员。
+  const [previewSample, setPreviewSample] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [org, setOrg] = useState<OrgDepartment[]>([]);
   const [moving, setMoving] = useState<AccountRow | null>(null);
@@ -243,7 +245,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
               <td className="py-2">{row.username}</td>
               <td>{row.type_label || row.post_label || "—"}</td>
               <td>{row.department || "—"}</td>
-              <td>{row.section || "—"}</td>
+              {/* 部门领导是部门级，没有科室——写「部门级」而不是「—」，「—」看着像数据缺失。 */}
+              <td>{row.section || (row.post === "leader" ? "部门级" : "—")}</td>
               <td>{row.disabled ? <Pill tone="rose">已停用</Pill> : <Pill tone="mint">正常</Pill>}</td>
               <td className="space-x-2 whitespace-nowrap text-right">
                 <button className="text-caption text-[var(--link)] hover:underline" onClick={() => reset(row)}>重置密码</button>
@@ -288,7 +291,14 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onClick={() => setMark({ ...mark, template: "内部资料 · 禁止外传" })}>改成固定文字</button>
                 </div>
                 <p className="mt-2 text-caption text-[var(--stone)]">
-                  例：<code>{"{部门}-{科室}-{账户}"}</code> → AI 与机器人自动化-感知与视觉-{profile.username}
+                  {/* 2026-12-04：这里原来把 {profile.username} 当成字面文本显示，界面上真的出现
+                      「{profile.username}」六个字符。现在按当前管理员的身份把模板展开一遍。 */}
+                  例：<code>{"{部门}-{科室}-{账户}"}</code> →{" "}
+                  <code>{mark.template
+                    .replaceAll("{部门}", profile.department || "未分配部门")
+                    .replaceAll("{科室}", profile.section || "部门级")
+                    .replaceAll("{账户}", profile.username)
+                    .replaceAll("{日期}", new Date().toLocaleDateString("zh-CN"))}</code>
                 </p>
               </div>
 
@@ -470,6 +480,13 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onChange={(e) => setPreviewSecret(e.target.checked)} />
                   预览保密资料的「保密」大字效果
                 </label>
+                {/* 2026-12-04：预览默认用当前管理员本人，看到的就是「自己那份」水印；
+                    三员是「全所-账户」，想看部门科室的效果就勾这个换成示例成员。 */}
+                <label className="mt-1 flex items-center gap-1.5 text-caption text-[var(--steel)]">
+                  <input type="checkbox" checked={previewSample}
+                    onChange={(e) => setPreviewSample(e.target.checked)} />
+                  换成示例科室成员（看部门-科室的效果）
+                </label>
               </div>
 
               <div className="flex items-center justify-end gap-2">
@@ -493,7 +510,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onClick={() => setPreviewKey((value) => value + 1)}>刷新</button>
                 </div>
                 <img key={previewKey} alt="水印效果预览"
-                  src={watermarkPreviewUrl(mark.template, previewSecret, mark.style)}
+                  src={watermarkPreviewUrl(mark.template, previewSecret, mark.style, previewSample)}
                   className="mt-3 w-full rounded-lg border border-[var(--hairline)]" />
                 <p className="mt-2 text-caption text-[var(--stone)]">
                   这是服务端拿一张 A4 样张真的加了一遍水印再渲染的图，不是示意图；保存后下载、报告、审计都按这套设置。

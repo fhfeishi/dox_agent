@@ -191,12 +191,17 @@ export const DEFAULT_WATERMARK_STYLE: WatermarkStyle =
   { font: "hei", size: 12, angle: 30, shade: "gray", gap: 1 };
 
 /** 样张 PDF 按“正在编辑”的设置加水印后的第一页：改一个字、拖一下滑块都能立刻看到。 */
+/**
+ * 预览图的地址。`sample` 决定用谁的身份：默认当前管理员本人，勾「示例科室成员」时换成
+ * 一个部门/科室齐全的示例身份——三员自己是「全所-账户」，看不出部门科室的效果。
+ */
 export const watermarkPreviewUrl = (template: string, classified: boolean,
-                                    style: WatermarkStyle) => {
+                                    style: WatermarkStyle, sample = false) => {
   const query = new URLSearchParams({
     template, classified: classified ? "true" : "false",
     font: style.font, size: String(style.size), angle: String(style.angle),
-    shade: style.shade, gap: String(style.gap), t: String(Date.now()),
+    shade: style.shade, gap: String(style.gap), sample: sample ? "1" : "0",
+    t: String(Date.now()),
   });
   return `/api/access/watermark/preview.png?${query}`;
 };

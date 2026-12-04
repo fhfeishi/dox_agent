@@ -709,7 +709,7 @@ def install(app, ctx):
     @router.get("/api/access/watermark/preview.png")
     def watermark_preview(request: Request, template: str = "", page: int = 1,
                           classified: bool = False, font: str = "", size: float = 0,
-                          angle: int = -1, shade: str = "", gap: float = 0):
+                          angle: int = -1, shade: str = "", gap: float = 0, sample: int = -1):
         """把样张 PDF 的某一页按当前设置加水印后返回图片：所见即所得，不是示意图。"""
         profile = _profile(request)
         if profile.admin_role != "sys":
@@ -726,8 +726,14 @@ def install(app, ctx):
                  "angle": angle if angle >= 0 else store.watermark()["style"]["angle"],
                  "shade": shade or store.watermark()["style"]["shade"],
                  "gap": gap or store.watermark()["style"]["gap"]}
-        # 预览用一名普通科室成员的身份：三员自己是「全所-账户」，看不出部门科室的效果。
-        sample_profile = Profile("张三", "business", "member", None, "robot", "perceive")
+        # 预览默认用**当前管理员本人**的身份（2026-12-04 实机反馈：看到「张三」会以为系统认错了人）。
+        # 三员自己是「全所-账户」，看不出部门科室的效果，所以给一个开关：勾上就换成示例科室成员。
+        # sample=-1 表示用记住的选择，0/1 是这一次的显式选择。
+        if sample in (0, 1):
+            store.set_setting("watermark.preview_sample", "1" if sample else "0")
+        use_sample = (sample == 1) if sample in (0, 1) else store.setting("watermark.preview_sample", "") == "1"
+        sample_profile = (Profile("示例成员", "business", "member", None, "robot", "perceive")
+                          if use_sample else profile)
         # 样张只出干净底页，水印交给下面的 preview_page 加一次；两次叠加会重影。
         sample = build(ExportJob(kind=Kind.SAMPLE, profile=sample_profile, title="资料样张"))
         data = preview_page(sample.data, page, profile=sample_profile, classified=classified,

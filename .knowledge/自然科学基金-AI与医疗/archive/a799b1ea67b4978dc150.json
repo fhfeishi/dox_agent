@@ -1,228 +1,357 @@
 {
-  "doc_id": "a799b1ea67b4978dc150",
-  "version": "bcce876b424606353850",
-  "source_hash": "30a019adb71795b6187dad8914d73e099ee82d3ea5410efc663b9dab6564f1db",
+ "doc_id": "a799b1ea67b4978dc150",
+ "version": "bcce876b424606353850",
+ "source_hash": "30a019adb71795b6187dad8914d73e099ee82d3ea5410efc663b9dab6564f1db",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.279424+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-209e45cb1e54",
-          "name": "心力衰竭视网膜影像人工智能诊疗",
-          "desc": "心衰住院率死亡率居高不下",
-          "evidence": [
-            {
-              "quote": "心力衰竭（心衰）患者的住院率和死亡率居高不下",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 658,
-                "end_char": 679
-              },
-              "version": "bcce876b424606353850"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-68a5ef488c22",
-          "name": "心衰早期诊断、预后评估及个体化治疗需要辅助工具",
-          "desc": "临床需求",
-          "evidence": [
-            {
-              "quote": "心衰的早期诊断、病情预后评估及个体化治疗需要辅助工具的支持",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 681,
-                "end_char": 709
-              },
-              "version": "bcce876b424606353850"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-874ac93d013b",
-          "name": "11种深度学习模型比较",
-          "desc": "MVITv2最优",
-          "evidence": [
-            {
-              "quote": "项目系统比较了11种深度学习模型（包括CNN与Vision Transformer架构），其中MVITv2模型表现最优，在独立测试集上准确率达75.37%、特异性达93.54%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2518,
-                "end_char": 2605
-              },
-              "version": "bcce876b424606353850"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-209e45cb1e54",
+      "name": "心力衰竭视网膜影像人工智能诊疗",
+      "desc": "心衰住院率死亡率居高不下",
+      "evidence": [
+       {
+        "quote": "心力衰竭（心衰）患者的住院率和死亡率居高不下",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 658,
+         "end_char": 679
         },
-        {
-          "id": "item-874e99cb0516",
-          "name": "视网膜影像预后预测模型体系",
-          "desc": "存活、心衰发生、死亡及住院风险",
-          "evidence": [
-            {
-              "quote": "研究构建了涵盖存活、心衰发生、死亡及住院风险四大任务的预测模型体系",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2634,
-                "end_char": 2666
-              },
-              "version": "bcce876b424606353850"
-            }
-          ],
-          "role": "关键创新"
+        "version": "bcce876b424606353850"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-68a5ef488c22",
+      "name": "心衰早期诊断、预后评估及个体化治疗需要辅助工具",
+      "desc": "临床需求",
+      "evidence": [
+       {
+        "quote": "心衰的早期诊断、病情预后评估及个体化治疗需要辅助工具的支持",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 681,
+         "end_char": 709
         },
-        {
-          "id": "item-01c546fdfde1",
-          "name": "Grad-CAM可解释性分析",
-          "desc": "关注区域与心衰相关微血管病变吻合",
-          "evidence": [
-            {
-              "quote": "通过Grad-CAM可解释性分析，模型关注区域与心衰相关微血管病变区域高度吻合",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2756,
-                "end_char": 2794
-              },
-              "version": "bcce876b424606353850"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "bcce876b424606353850"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-30eac26de938",
-          "name": "心衰结构化视网膜影像数据集",
-          "desc": "国内首个，322例、1081张图像",
-          "evidence": [
-            {
-              "quote": "成功构建了国内首个专注于心衰的结构化视网膜影像数据集，涵盖322例患者、1081张高质量标注图像",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2443,
-                "end_char": 2490
-              },
-              "version": "bcce876b424606353850"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-874ac93d013b",
+      "name": "11种深度学习模型比较",
+      "desc": "MVITv2最优",
+      "evidence": [
+       {
+        "quote": "项目系统比较了11种深度学习模型（包括CNN与Vision Transformer架构），其中MVITv2模型表现最优，在独立测试集上准确率达75.37%、特异性达93.54%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2518,
+         "end_char": 2605
+        },
+        "version": "bcce876b424606353850"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-874e99cb0516",
+      "name": "视网膜影像预后预测模型体系",
+      "desc": "存活、心衰发生、死亡及住院风险",
+      "evidence": [
+       {
+        "quote": "研究构建了涵盖存活、心衰发生、死亡及住院风险四大任务的预测模型体系",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2634,
+         "end_char": 2666
+        },
+        "version": "bcce876b424606353850"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-01c546fdfde1",
+      "name": "Grad-CAM可解释性分析",
+      "desc": "关注区域与心衰相关微血管病变吻合",
+      "evidence": [
+       {
+        "quote": "通过Grad-CAM可解释性分析，模型关注区域与心衰相关微血管病变区域高度吻合",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2756,
+         "end_char": 2794
+        },
+        "version": "bcce876b424606353850"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-30eac26de938",
+      "name": "心衰结构化视网膜影像数据集",
+      "desc": "国内首个，322例、1081张图像",
+      "evidence": [
+       {
+        "quote": "成功构建了国内首个专注于心衰的结构化视网膜影像数据集，涵盖322例患者、1081张高质量标注图像",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2443,
+         "end_char": 2490
+        },
+        "version": "bcce876b424606353850"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Antiarrhythmic Drug Use in the Blanking Period After Re-Ablation and Recurrence in Paroxysmal Atrial Fibrillation.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haoming You;Sitong Li;Xueyuan Guo;Chao Jiang;Lu Zhou;Liu He;Wei Wang;Songnan Li;Ribo Tang;Nian Liu;Chenxi Jiang;Ronghui Yu;Ning Zhou;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
-      "id": "out-327bd7c18a8d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Antiarrhythmic Drug Use in the Blanking Period After Re-Ablation and Recurrence in Paroxysmal Atrial Fibrillation. — Haoming You;Sitong Li;Xueyuan Guo;Chao Jiang;Lu Zhou;Liu He;Wei Wang;Songnan Li;Ribo Tang;Nian Liu;Chenxi Jiang;Ronghui Yu;Ning Zhou;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3013,
-            "end_char": 3327
-          },
-          "version": "bcce876b424606353850"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Effect of SGLT2 inhibitors on cardiovascular events in patients with atrial fibrillation: A systematic review and meta-analysis of randomized controlled trials.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shiyue Zheng;Yiwei Lai;Chao Jiang;Liu He;Zixu Zhao;Wenjie Li;Ribo Tang;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
-      "id": "out-bb25c03b0a94",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Effect of SGLT2 inhibitors on cardiovascular events in patients with atrial fibrillation: A systematic review and meta-analysis of randomized controlled trials. — Shiyue Zheng;Yiwei Lai;Chao Jiang;Liu He;Zixu Zhao;Wenjie Li;Ribo Tang;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3332,
-            "end_char": 3630
-          },
-          "version": "bcce876b424606353850"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Left Anterior Fascicular Block as a Predictor of Outcomes and Reduced Cardiac Functional Improvement in Heart Failure",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu·JingXuan;Guo·Fei;Zuo·Song;Jiang·Chao;Fu·Hao;You·HaoMing;Zhou·Lu;Lv·Qiang;Du·Xin;Dong·JianZeng",
-      "id": "out-a83ea6423e38",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Left Anterior Fascicular Block as a Predictor of Outcomes and Reduced Cardiac Functional Improvement in Heart Failure — Liu·JingXuan;Guo·Fei;Zuo·Song;Jiang·Chao;Fu·Hao;You·HaoMing;Zhou·Lu;Lv·Qiang;Du·Xin;Dong·JianZeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3635,
-            "end_char": 3858
-          },
-          "version": "bcce876b424606353850"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Antiarrhythmic Drug Use in the Blanking Period After Re-Ablation and Recurrence in Paroxysmal Atrial Fibrillation.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haoming You;Sitong Li;Xueyuan Guo;Chao Jiang;Lu Zhou;Liu He;Wei Wang;Songnan Li;Ribo Tang;Nian Liu;Chenxi Jiang;Ronghui Yu;Ning Zhou;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
+    "id": "out-327bd7c18a8d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Antiarrhythmic Drug Use in the Blanking Period After Re-Ablation and Recurrence in Paroxysmal Atrial Fibrillation. — Haoming You;Sitong Li;Xueyuan Guo;Chao Jiang;Lu Zhou;Liu He;Wei Wang;Songnan Li;Ribo Tang;Nian Liu;Chenxi Jiang;Ronghui Yu;Ning Zhou;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3013,
+       "end_char": 3327
+      },
+      "version": "bcce876b424606353850"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Effect of SGLT2 inhibitors on cardiovascular events in patients with atrial fibrillation: A systematic review and meta-analysis of randomized controlled trials.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shiyue Zheng;Yiwei Lai;Chao Jiang;Liu He;Zixu Zhao;Wenjie Li;Ribo Tang;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
+    "id": "out-bb25c03b0a94",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Effect of SGLT2 inhibitors on cardiovascular events in patients with atrial fibrillation: A systematic review and meta-analysis of randomized controlled trials. — Shiyue Zheng;Yiwei Lai;Chao Jiang;Liu He;Zixu Zhao;Wenjie Li;Ribo Tang;Caihua Sang;Deyong Long;Xin Du;Changsheng Ma;Jianzeng Dong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3332,
+       "end_char": 3630
+      },
+      "version": "bcce876b424606353850"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Left Anterior Fascicular Block as a Predictor of Outcomes and Reduced Cardiac Functional Improvement in Heart Failure",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu·JingXuan;Guo·Fei;Zuo·Song;Jiang·Chao;Fu·Hao;You·HaoMing;Zhou·Lu;Lv·Qiang;Du·Xin;Dong·JianZeng",
+    "id": "out-a83ea6423e38",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Left Anterior Fascicular Block as a Predictor of Outcomes and Reduced Cardiac Functional Improvement in Heart Failure — Liu·JingXuan;Guo·Fei;Zuo·Song;Jiang·Chao;Fu·Hao;You·HaoMing;Zhou·Lu;Lv·Qiang;Du·Xin;Dong·JianZeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3635,
+       "end_char": 3858
+      },
+      "version": "bcce876b424606353850"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "bcce876b424606353850",
+ "source": {
+  "rel": "2022_2025_82170381_董建增_基于人工智能技术研究视网膜影像在心力衰竭诊疗中的作用.md",
+  "title": "2022_2025_82170381_董建增_基于人工智能技术研究视网膜影像在心力衰竭诊疗中的作用",
+  "kind": "text",
+  "sha256": "30a019adb71795b6187dad8914d73e099ee82d3ea5410efc663b9dab6564f1db",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.832046+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82170381_董建增_基于人工智能技术研究视网膜影像在心力衰竭诊疗中的作用.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "30a019adb71795b6187dad8914d73e099ee82d3ea5410efc663b9dab6564f1db",
+  "text_sha256": "30a019adb71795b6187dad8914d73e099ee82d3ea5410efc663b9dab6564f1db",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82170381_董建增_基于人工智能技术研究视网膜影像在心力衰竭诊疗中的作用",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82170381",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "董建增",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "首都医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82170381"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.593957+00:00",
+   "ended_at": "2026-12-04T03:39:58.593987+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.601228+00:00"
 }

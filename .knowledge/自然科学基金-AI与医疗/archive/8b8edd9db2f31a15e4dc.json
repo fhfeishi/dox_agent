@@ -1,339 +1,538 @@
 {
-  "doc_id": "8b8edd9db2f31a15e4dc",
-  "version": "9bf60f7287aae8fce9cf",
-  "source_hash": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+ "doc_id": "8b8edd9db2f31a15e4dc",
+ "version": "9bf60f7287aae8fce9cf",
+ "source_hash": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:49:05.344883+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6810353e96af",
-          "name": "心理援助热线来电者自杀风险评估",
-          "desc": "热线是常用有效的自杀预防措施",
-          "evidence": [
-            {
-              "quote": "心理援助热线是我国常用且有效的自杀预防措施",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3031,
-                "end_char": 3051
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0e6d4200bb3f",
-          "name": "现有热线自杀风险评估工具预测能力较低",
-          "desc": "AI能否提升仍有疑问",
-          "evidence": [
-            {
-              "quote": "此前的研究表明现有的热线自杀风险评估工具预测能力较低",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3053,
-                "end_char": 3078
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e18ab76e565f",
-          "name": "自杀风险情绪词表与负性情绪识别模型",
-          "desc": "多任务态预训练，使用北京热线录音训练",
-          "evidence": [
-            {
-              "quote": "我们首先建立了一个自杀风险评估相关的情绪词表并在语音情感特征任务中评估了该词表的信效度。而后我们还建立了一个负性情绪识别模型，并且用一个大型的数据库对该模型进行多任务态预训练",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3172,
-                "end_char": 3258
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6810353e96af",
+      "name": "心理援助热线来电者自杀风险评估",
+      "desc": "热线是常用有效的自杀预防措施",
+      "evidence": [
+       {
+        "quote": "心理援助热线是我国常用且有效的自杀预防措施",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3031,
+         "end_char": 3051
         },
-        {
-          "id": "item-3781884e541d",
-          "name": "AI模型与量表串联并联结合",
-          "desc": "提高预测效力",
-          "evidence": [
-            {
-              "quote": "AI模型和量表的AUC值分别为0.62和0.65。当使用两个工具串联的方式，相应指标值为66.5%、 62.1%、63.7%、65.0%、28.5%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3709,
-                "end_char": 3782
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "9bf60f7287aae8fce9cf"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-36e686ea0242",
-          "name": "测试集预测性能",
-          "desc": "AI模型AUC 0.62，量表AUC 0.65",
-          "evidence": [
-            {
-              "quote": "AI模型和量表的AUC值分别为0.62和0.65",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3709,
-                "end_char": 3732
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0e6d4200bb3f",
+      "name": "现有热线自杀风险评估工具预测能力较低",
+      "desc": "AI能否提升仍有疑问",
+      "evidence": [
+       {
+        "quote": "此前的研究表明现有的热线自杀风险评估工具预测能力较低",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3053,
+         "end_char": 3078
         },
-        {
-          "id": "item-b1c5ce12fd5e",
-          "name": "热线来电录音数据集",
-          "desc": "1549个录音，745名12个月内有自杀行为",
-          "evidence": [
-            {
-              "quote": "该AI模型进一步使用北京心理援助热线的1549个来电录音进行训练。该录音中有745名来电者在来电后的12个月内有过自杀行为，而其余804名来电者无自杀行为",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3260,
-                "end_char": 3336
-              },
-              "version": "9bf60f7287aae8fce9cf"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "9bf60f7287aae8fce9cf"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e18ab76e565f",
+      "name": "自杀风险情绪词表与负性情绪识别模型",
+      "desc": "多任务态预训练，使用北京热线录音训练",
+      "evidence": [
+       {
+        "quote": "我们首先建立了一个自杀风险评估相关的情绪词表并在语音情感特征任务中评估了该词表的信效度。而后我们还建立了一个负性情绪识别模型，并且用一个大型的数据库对该模型进行多任务态预训练",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3172,
+         "end_char": 3258
+        },
+        "version": "9bf60f7287aae8fce9cf"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3781884e541d",
+      "name": "AI模型与量表串联并联结合",
+      "desc": "提高预测效力",
+      "evidence": [
+       {
+        "quote": "AI模型和量表的AUC值分别为0.62和0.65。当使用两个工具串联的方式，相应指标值为66.5%、 62.1%、63.7%、65.0%、28.5%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3709,
+         "end_char": 3782
+        },
+        "version": "9bf60f7287aae8fce9cf"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-36e686ea0242",
+      "name": "测试集预测性能",
+      "desc": "AI模型AUC 0.62，量表AUC 0.65",
+      "evidence": [
+       {
+        "quote": "AI模型和量表的AUC值分别为0.62和0.65",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3709,
+         "end_char": 3732
+        },
+        "version": "9bf60f7287aae8fce9cf"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-b1c5ce12fd5e",
+      "name": "热线来电录音数据集",
+      "desc": "1549个录音，745名12个月内有自杀行为",
+      "evidence": [
+       {
+        "quote": "该AI模型进一步使用北京心理援助热线的1549个来电录音进行训练。该录音中有745名来电者在来电后的12个月内有过自杀行为，而其余804名来电者无自杀行为",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3260,
+         "end_char": 3336
+        },
+        "version": "9bf60f7287aae8fce9cf"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Trends in suicide rates and the case-fatality of pesticide self-poisoning in an agricultural county in china, 2009 to 2014",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yue Liu;Zhichao Lan;Yi Yin;Nancy H Liu;Yongsheng Tong",
-      "id": "out-32c795c5ccc5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Trends in suicide rates and the case-fatality of pesticide self-poisoning in an agricultural county in china, 2009 to 2014 — Yue Liu;Zhichao Lan;Yi Yin;Nancy H Liu;Yongsheng Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3916,
-            "end_char": 4100
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Chinese MentalBERT: Domain-Adaptive Pre-training on Social Media for Chinese Mental Health Text Analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhai W;Zhao Q;Li J;Wang Z;Wang H;Yang B;Fu G",
-      "id": "out-e8bfda4ce76f",
-      "evidence": [
-        {
-          "quote": "[会议论文] Chinese MentalBERT: Domain-Adaptive Pre-training on Social Media for Chinese Mental Health Text Analysis — Zhai W;Zhao Q;Li J;Wang Z;Wang H;Yang B;Fu G",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4105,
-            "end_char": 4262
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Suicide attempt risks among hotline callers with and without the coronavirus disease 2019 related psychological distress: a case-control study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yongsheng Tong;Kenneth R. Conner;Yi Yin;Liting Zhao;Yuehua Wang;Mengjie Wu;Cuiling Wang",
-      "id": "out-966f734a3764",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Suicide attempt risks among hotline callers with and without the coronavirus disease 2019 related psychological distress: a case-control study — Yongsheng Tong;Kenneth R. Conner;Yi Yin;Liting Zhao;Yuehua Wang;Mengjie Wu;Cuiling Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4267,
-            "end_char": 4505
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Establishment and psychometric characteristics of emotional words list for suicidal risk assessment in speech emotion recognition",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Juan Shen;Shuo Zhang;Yongsheng Tong;Xiangmin Dong;Xuelian Wang;Guanghui Fu;Liting Zhao;Mengjie Wu;Yi Yin;Yuehua Wang;Nancy H. Liu;Jianlan Wu;Jianqiang Li",
-      "id": "out-f33109e377d6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Establishment and psychometric characteristics of emotional words list for suicidal risk assessment in speech emotion recognition — Juan Shen;Shuo Zhang;Yongsheng Tong;Xiangmin Dong;Xuelian Wang;Guanghui Fu;Liting Zhao;Mengjie Wu;Yi Yin;Yuehua Wang;Nancy H. Liu;Jianlan Wu;Jianqiang Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4510,
-            "end_char": 4801
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Risk factors for subsequent suicidal acts among 12–25-year-old high-risk callers to a suicide prevention hotline in China: a longitudinal study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianlan Wu;Ruoyun Zhang;Liting Zhao;Yi Yin;Jing Min;Yiming Ge;Yang Luo;Peiyao Li;Lingling Li;Yongsheng Tong",
-      "id": "out-1dbc8b3294aa",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Risk factors for subsequent suicidal acts among 12–25-year-old high-risk callers to a suicide prevention hotline in China: a longitudinal study — Jianlan Wu;Ruoyun Zhang;Liting Zhao;Yi Yin;Jing Min;Yiming Ge;Yang Luo;Peiyao Li;Lingling Li;Yongsheng Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4806,
-            "end_char": 5065
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "心理援助热线青少年来电者自伤行为特征及自伤后就医的影响因素",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李春玲;赵丽婷;安静;童永胜",
-      "id": "out-50433a0871ae",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 心理援助热线青少年来电者自伤行为特征及自伤后就医的影响因素 — 李春玲;赵丽婷;安静;童永胜",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5070,
-            "end_char": 5122
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of Characteristics of Suicide Attempts Registered in Urban and Rural Areas in China",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lingling Li;Chunxu Liu;Yongsheng Tong;Jianlan Wu;Wei Zhou;Yi Yin;Mengjie Wu;Ruoyang Tong;Jing An",
-      "id": "out-a1463c4cdfc5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of Characteristics of Suicide Attempts Registered in Urban and Rural Areas in China — Lingling Li;Chunxu Liu;Yongsheng Tong;Jianlan Wu;Wei Zhou;Yi Yin;Mengjie Wu;Ruoyang Tong;Jing An",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5127,
-            "end_char": 5326
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of Psycho-Social Factors Associated With Suicidal Ideation and Suicide Attempts Among People Living With HIV in Central West China",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xuelian Wang;Chuanyuan Yan;Yongsheng Tong;Juan Gao;Wei Zhou;Zhichao Lan;Jianlan Wu;Hongbing Li;Yi Yin;Yuehua Wang;Nancy H. Liu;Feng Deng",
-      "id": "out-6998d6d6f954",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of Psycho-Social Factors Associated With Suicidal Ideation and Suicide Attempts Among People Living With HIV in Central West China — Xuelian Wang;Chuanyuan Yan;Yongsheng Tong;Juan Gao;Wei Zhou;Zhichao Lan;Jianlan Wu;Hongbing Li;Yi Yin;Yuehua Wang;Nancy H. Liu;Feng Deng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5331,
-            "end_char": 5617
-          },
-          "version": "9bf60f7287aae8fce9cf"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Trends in suicide rates and the case-fatality of pesticide self-poisoning in an agricultural county in china, 2009 to 2014",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yue Liu;Zhichao Lan;Yi Yin;Nancy H Liu;Yongsheng Tong",
+    "id": "out-32c795c5ccc5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Trends in suicide rates and the case-fatality of pesticide self-poisoning in an agricultural county in china, 2009 to 2014 — Yue Liu;Zhichao Lan;Yi Yin;Nancy H Liu;Yongsheng Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3916,
+       "end_char": 4100
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Chinese MentalBERT: Domain-Adaptive Pre-training on Social Media for Chinese Mental Health Text Analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhai W;Zhao Q;Li J;Wang Z;Wang H;Yang B;Fu G",
+    "id": "out-e8bfda4ce76f",
+    "evidence": [
+     {
+      "quote": "[会议论文] Chinese MentalBERT: Domain-Adaptive Pre-training on Social Media for Chinese Mental Health Text Analysis — Zhai W;Zhao Q;Li J;Wang Z;Wang H;Yang B;Fu G",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4105,
+       "end_char": 4262
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Suicide attempt risks among hotline callers with and without the coronavirus disease 2019 related psychological distress: a case-control study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yongsheng Tong;Kenneth R. Conner;Yi Yin;Liting Zhao;Yuehua Wang;Mengjie Wu;Cuiling Wang",
+    "id": "out-966f734a3764",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Suicide attempt risks among hotline callers with and without the coronavirus disease 2019 related psychological distress: a case-control study — Yongsheng Tong;Kenneth R. Conner;Yi Yin;Liting Zhao;Yuehua Wang;Mengjie Wu;Cuiling Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4267,
+       "end_char": 4505
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Establishment and psychometric characteristics of emotional words list for suicidal risk assessment in speech emotion recognition",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Juan Shen;Shuo Zhang;Yongsheng Tong;Xiangmin Dong;Xuelian Wang;Guanghui Fu;Liting Zhao;Mengjie Wu;Yi Yin;Yuehua Wang;Nancy H. Liu;Jianlan Wu;Jianqiang Li",
+    "id": "out-f33109e377d6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Establishment and psychometric characteristics of emotional words list for suicidal risk assessment in speech emotion recognition — Juan Shen;Shuo Zhang;Yongsheng Tong;Xiangmin Dong;Xuelian Wang;Guanghui Fu;Liting Zhao;Mengjie Wu;Yi Yin;Yuehua Wang;Nancy H. Liu;Jianlan Wu;Jianqiang Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4510,
+       "end_char": 4801
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Risk factors for subsequent suicidal acts among 12–25-year-old high-risk callers to a suicide prevention hotline in China: a longitudinal study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianlan Wu;Ruoyun Zhang;Liting Zhao;Yi Yin;Jing Min;Yiming Ge;Yang Luo;Peiyao Li;Lingling Li;Yongsheng Tong",
+    "id": "out-1dbc8b3294aa",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Risk factors for subsequent suicidal acts among 12–25-year-old high-risk callers to a suicide prevention hotline in China: a longitudinal study — Jianlan Wu;Ruoyun Zhang;Liting Zhao;Yi Yin;Jing Min;Yiming Ge;Yang Luo;Peiyao Li;Lingling Li;Yongsheng Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4806,
+       "end_char": 5065
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "心理援助热线青少年来电者自伤行为特征及自伤后就医的影响因素",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李春玲;赵丽婷;安静;童永胜",
+    "id": "out-50433a0871ae",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 心理援助热线青少年来电者自伤行为特征及自伤后就医的影响因素 — 李春玲;赵丽婷;安静;童永胜",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5070,
+       "end_char": 5122
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of Characteristics of Suicide Attempts Registered in Urban and Rural Areas in China",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lingling Li;Chunxu Liu;Yongsheng Tong;Jianlan Wu;Wei Zhou;Yi Yin;Mengjie Wu;Ruoyang Tong;Jing An",
+    "id": "out-a1463c4cdfc5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of Characteristics of Suicide Attempts Registered in Urban and Rural Areas in China — Lingling Li;Chunxu Liu;Yongsheng Tong;Jianlan Wu;Wei Zhou;Yi Yin;Mengjie Wu;Ruoyang Tong;Jing An",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5127,
+       "end_char": 5326
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of Psycho-Social Factors Associated With Suicidal Ideation and Suicide Attempts Among People Living With HIV in Central West China",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xuelian Wang;Chuanyuan Yan;Yongsheng Tong;Juan Gao;Wei Zhou;Zhichao Lan;Jianlan Wu;Hongbing Li;Yi Yin;Yuehua Wang;Nancy H. Liu;Feng Deng",
+    "id": "out-6998d6d6f954",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of Psycho-Social Factors Associated With Suicidal Ideation and Suicide Attempts Among People Living With HIV in Central West China — Xuelian Wang;Chuanyuan Yan;Yongsheng Tong;Juan Gao;Wei Zhou;Zhichao Lan;Jianlan Wu;Hongbing Li;Yi Yin;Yuehua Wang;Nancy H. Liu;Feng Deng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5331,
+       "end_char": 5617
+      },
+      "version": "9bf60f7287aae8fce9cf"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "9bf60f7287aae8fce9cf",
+ "source": {
+  "rel": "2021_2024_82071546_童永胜_基于深度多任务学习的心理援助热线来电者自杀危险评估模型的构建与检验.md",
+  "title": "2021_2024_82071546_童永胜_基于深度多任务学习的心理援助热线来电者自杀危险评估模型的构建与检验",
+  "kind": "text",
+  "sha256": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.159133+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82071546_童永胜_基于深度多任务学习的心理援助热线来电者自杀危险评估模型的构建与检验.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+  "text_sha256": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度多任务学习的心理援助热线来电者自杀危险评估模型的构建与检验",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于深度多任务学习的心理援助热线来电者自杀危险评估模型的构建与检验",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82071546",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82071546",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京回龙观医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 北京回龙观医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "童永胜",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 童永胜",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82071546"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:25:41.136079+00:00",
+   "ended_at": "2026-12-04T03:26:02.775557+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0789ec218811b3a98fad941bb4bff22dc3e68da562df547a1b536ebe2475b56f",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:26:02.782471+00:00"
 }

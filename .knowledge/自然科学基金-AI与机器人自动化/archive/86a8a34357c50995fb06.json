@@ -1,379 +1,508 @@
 {
-  "doc_id": "86a8a34357c50995fb06",
-  "version": "42dd4df61c0ba83f5f0c",
-  "source_hash": "55d775f149fd580f39fe141a4052469f30771f1798e16227b1769edf6acab68c",
+ "doc_id": "86a8a34357c50995fb06",
+ "version": "42dd4df61c0ba83f5f0c",
+ "source_hash": "55d775f149fd580f39fe141a4052469f30771f1798e16227b1769edf6acab68c",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "local-extraction",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 0
+   "segment_chars": 6000,
+   "model_calls": 0
   },
   "generated_at": "2026-10-09T14:42:18.715424+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7e2e49271c2d",
-          "name": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定",
-          "desc": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
-          "evidence": [
-            {
-              "quote": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 653,
-                "end_char": 717
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5e6c4503a39d",
-          "name": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
-          "desc": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
-          "evidence": [
-            {
-              "quote": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 718,
-                "end_char": 760
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6dba015f0e4f",
-          "name": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务",
-          "desc": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
-          "evidence": [
-            {
-              "quote": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3471,
-                "end_char": 3665
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7e2e49271c2d",
+      "name": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定",
+      "desc": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
+      "evidence": [
+       {
+        "quote": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 653,
+         "end_char": 717
         },
-        {
-          "id": "item-11518c44741b",
-          "name": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
-          "desc": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
-          "evidence": [
-            {
-              "quote": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 857,
-                "end_char": 889
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "42dd4df61c0ba83f5f0c"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3a3b9d552640",
-          "name": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定",
-          "desc": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
-          "evidence": [
-            {
-              "quote": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 653,
-                "end_char": 717
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5e6c4503a39d",
+      "name": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
+      "desc": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
+      "evidence": [
+       {
+        "quote": "原因之一是当前水下跟踪器仅考虑局部帧、短时跟踪，缺乏全局长时跟踪预测，与场景交互不足。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 718,
+         "end_char": 760
         },
-        {
-          "id": "item-359494d5d399",
-          "name": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务",
-          "desc": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
-          "evidence": [
-            {
-              "quote": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3471,
-                "end_char": 3665
-              },
-              "version": "42dd4df61c0ba83f5f0c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
-        }
+        "version": "42dd4df61c0ba83f5f0c"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6dba015f0e4f",
+      "name": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务",
+      "desc": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
+      "evidence": [
+       {
+        "quote": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3471,
+         "end_char": 3665
+        },
+        "version": "42dd4df61c0ba83f5f0c"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-11518c44741b",
+      "name": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
+      "desc": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
+      "evidence": [
+       {
+        "quote": "其次，提出元跟踪动作决策网络及优化方法，使跟踪框顺序迭代定位目标。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 857,
+         "end_char": 889
+        },
+        "version": "42dd4df61c0ba83f5f0c"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3a3b9d552640",
+      "name": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定",
+      "desc": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
+      "evidence": [
+       {
+        "quote": "水下机器人在海洋科考、情报侦测等领域具有重要的应用价值，其低可见度的晃动工作环境如模糊、海雪、光照不均导致水下跟踪不稳定、易漂移。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 653,
+         "end_char": 717
+        },
+        "version": "42dd4df61c0ba83f5f0c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     },
+     {
+      "id": "item-359494d5d399",
+      "name": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务",
+      "desc": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
+      "evidence": [
+       {
+        "quote": "本项目从元深度多任务强化学习的视角研究水下目标跟踪，首先构建了水下弱小目标跟踪与检测真实图像数据集，之后分别提出了多任务目标跟踪特征决策网络，孪生元多任务跟踪决策策略，多任务目标跟踪模板更新时机和策略机制选择，基于空间注意力机制相关滤波跟踪决策网络、可变形注意力机制的Transformer决策网络等跟踪决策模型，通过水下目标跟踪器与跟踪场景的交互，提高了跟踪器的鲁棒性、定位精度与成功率。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3471,
+         "end_char": 3665
+        },
+        "version": "42dd4df61c0ba83f5f0c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种基于可抑制异常的时空通道约束相关滤波跟踪方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-6132a551365f",
-      "evidence": [
-        {
-          "quote": "一种基于可抑制异常的时空通道约束相关滤波跟踪方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3828,
-            "end_char": 3851
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Spatial Graph Regularized Multi-kernel Subtask Cross-correlation Tracker",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-49f7c0175417",
-      "evidence": [
-        {
-          "quote": "Spatial Graph Regularized Multi-kernel Subtask Cross-correlation Tracker",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3873,
-            "end_char": 3944
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种基于融合元分类器的判别性目标跟踪方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-11ff87b8a8ce",
-      "evidence": [
-        {
-          "quote": "一种基于融合元分类器的判别性目标跟踪方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3967,
-            "end_char": 3986
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "大型桥梁结构安全智能检测装备与应用",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-3ca7f79fb7c2",
-      "evidence": [
-        {
-          "quote": "大型桥梁结构安全智能检测装备与应用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4005,
-            "end_char": 4021
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "LOCALLY STRUCTURED MULTI-TASK MULTI-KERNEL TRACKER",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-dd2851982138",
-      "evidence": [
-        {
-          "quote": "LOCALLY STRUCTURED MULTI-TASK MULTI-KERNEL TRACKER",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4047,
-            "end_char": 4096
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Reliable Multi-Kernel Subtask Graph Correlation Tracker",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-5901c6239155",
-      "evidence": [
-        {
-          "quote": "Reliable Multi-Kernel Subtask Graph Correlation Tracker",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4121,
-            "end_char": 4175
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Dual Refinement Underwater Object Detection Network",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-4ce437d4dcf8",
-      "evidence": [
-        {
-          "quote": "Dual Refinement Underwater Object Detection Network",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4237,
-            "end_char": 4287
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Dynamic and reliable subtask tracker with general schatten p-norm regularization",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-380e73d24cb8",
-      "evidence": [
-        {
-          "quote": "Dynamic and reliable subtask tracker with general schatten p-norm regularization",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4346,
-            "end_char": 4425
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Discriminative Siamese Complementary Tracker With Flexible Update",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-f19af1d1c8ab",
-      "evidence": [
-        {
-          "quote": "Discriminative Siamese Complementary Tracker With Flexible Update",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4487,
-            "end_char": 4551
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Dual Aligned Siamese Dense Regression Tracker",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-9ea277342169",
-      "evidence": [
-        {
-          "quote": "Dual Aligned Siamese Dense Regression Tracker",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4613,
-            "end_char": 4657
-          },
-          "version": "42dd4df61c0ba83f5f0c"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种基于可抑制异常的时空通道约束相关滤波跟踪方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-6132a551365f",
+    "evidence": [
+     {
+      "quote": "一种基于可抑制异常的时空通道约束相关滤波跟踪方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3828,
+       "end_char": 3851
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Spatial Graph Regularized Multi-kernel Subtask Cross-correlation Tracker",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-49f7c0175417",
+    "evidence": [
+     {
+      "quote": "Spatial Graph Regularized Multi-kernel Subtask Cross-correlation Tracker",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3873,
+       "end_char": 3944
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种基于融合元分类器的判别性目标跟踪方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-11ff87b8a8ce",
+    "evidence": [
+     {
+      "quote": "一种基于融合元分类器的判别性目标跟踪方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3967,
+       "end_char": 3986
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "大型桥梁结构安全智能检测装备与应用",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-3ca7f79fb7c2",
+    "evidence": [
+     {
+      "quote": "大型桥梁结构安全智能检测装备与应用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4005,
+       "end_char": 4021
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "LOCALLY STRUCTURED MULTI-TASK MULTI-KERNEL TRACKER",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-dd2851982138",
+    "evidence": [
+     {
+      "quote": "LOCALLY STRUCTURED MULTI-TASK MULTI-KERNEL TRACKER",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4047,
+       "end_char": 4096
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Reliable Multi-Kernel Subtask Graph Correlation Tracker",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-5901c6239155",
+    "evidence": [
+     {
+      "quote": "Reliable Multi-Kernel Subtask Graph Correlation Tracker",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4121,
+       "end_char": 4175
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Dual Refinement Underwater Object Detection Network",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-4ce437d4dcf8",
+    "evidence": [
+     {
+      "quote": "Dual Refinement Underwater Object Detection Network",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4237,
+       "end_char": 4287
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Dynamic and reliable subtask tracker with general schatten p-norm regularization",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-380e73d24cb8",
+    "evidence": [
+     {
+      "quote": "Dynamic and reliable subtask tracker with general schatten p-norm regularization",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4346,
+       "end_char": 4425
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Discriminative Siamese Complementary Tracker With Flexible Update",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-f19af1d1c8ab",
+    "evidence": [
+     {
+      "quote": "Discriminative Siamese Complementary Tracker With Flexible Update",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4487,
+       "end_char": 4551
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Dual Aligned Siamese Dense Regression Tracker",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-9ea277342169",
+    "evidence": [
+     {
+      "quote": "Dual Aligned Siamese Dense Regression Tracker",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4613,
+       "end_char": 4657
+      },
+      "version": "42dd4df61c0ba83f5f0c"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 10,
-    "listed": 10,
-    "by_kind": {
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
+   "declared": 10,
+   "listed": 10,
+   "by_kind": {
+    "专利": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "42dd4df61c0ba83f5f0c",
+ "source": {
+  "rel": "2019_2022_61876092_范保杰_基于元注意力机制的水下机器人多任务跟踪决策研究.md",
+  "title": "2019_2022_61876092_范保杰_基于元注意力机制的水下机器人多任务跟踪决策研究",
+  "kind": "text",
+  "sha256": "55d775f149fd580f39fe141a4052469f30771f1798e16227b1769edf6acab68c",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:18.954888+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2022_61876092_范保杰_基于元注意力机制的水下机器人多任务跟踪决策研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "55d775f149fd580f39fe141a4052469f30771f1798e16227b1769edf6acab68c",
+  "text_sha256": "55d775f149fd580f39fe141a4052469f30771f1798e16227b1769edf6acab68c",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2019_2022_61876092_范保杰_基于元注意力机制的水下机器人多任务跟踪决策研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "61876092",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "范保杰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南京邮电大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:61876092"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "62.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:03.617772+00:00",
+   "ended_at": "2026-12-04T03:40:03.617784+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:03.623401+00:00"
 }

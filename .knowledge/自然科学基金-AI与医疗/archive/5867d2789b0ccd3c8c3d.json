@@ -1,142 +1,341 @@
 {
-  "doc_id": "5867d2789b0ccd3c8c3d",
-  "version": "52b1904b06264c3a4f19",
-  "source_hash": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+ "doc_id": "5867d2789b0ccd3c8c3d",
+ "version": "52b1904b06264c3a4f19",
+ "source_hash": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:43:06.281482+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-36da34258484",
-          "name": "局部晚期宫颈癌复发风险预测",
-          "desc": "同步放化疗后复发",
-          "evidence": [
-            {
-              "quote": "同步放化疗是局部晚期宫颈癌患者首选治疗方案，但复发率仍高达20%-50%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3570,
-                "end_char": 3605
-              },
-              "version": "52b1904b06264c3a4f19"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-90d747f117a4",
-          "name": "复发是阻碍宫颈癌患者长期生存的主要原因",
-          "desc": "缺乏精准复发风险预测",
-          "evidence": [
-            {
-              "quote": "肿瘤复发是阻碍宫颈癌患者长期生存的主要原因",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3631,
-                "end_char": 3651
-              },
-              "version": "52b1904b06264c3a4f19"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f1078b63e387",
-          "name": "生境-传统-瘤周影像组学与临床融合模型",
-          "desc": "预测PFS与复发风险",
-          "evidence": [
-            {
-              "quote": "本项目首选通过构建了一种集生境模型、传统影像组学模型、瘤周影像组学模型及临床模型于一体的融合模型，通过瘤内、瘤周及瘤内不同亚区域的影像组学特征，量化表征肿瘤瘤内异质性及空间异质性信息",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3715,
-                "end_char": 3805
-              },
-              "version": "52b1904b06264c3a4f19"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-36da34258484",
+      "name": "局部晚期宫颈癌复发风险预测",
+      "desc": "同步放化疗后复发",
+      "evidence": [
+       {
+        "quote": "同步放化疗是局部晚期宫颈癌患者首选治疗方案，但复发率仍高达20%-50%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3570,
+         "end_char": 3605
         },
-        {
-          "id": "item-59fdc0f24aa4",
-          "name": "瘤内瘤周影像组学融合临床-传统影像特征联合模型",
-          "desc": "预测FIGO IIIC期复发风险",
-          "evidence": [
-            {
-              "quote": "本项目针对该亚组患者构建了建立了瘤内、瘤周影像组学模型融合临床-传统影像特征的联合模型用于预测FIGOIIIC期患者的复发风险",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 4144,
-                "end_char": 4206
-              },
-              "version": "52b1904b06264c3a4f19"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "52b1904b06264c3a4f19"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-be833fc89599",
-          "name": "可疑转移淋巴结数目为独立危险因素",
-          "desc": "HR 3.433",
-          "evidence": [
-            {
-              "quote": "明确了基于MRI评估的可疑转移淋巴结数目是影响FIGOIIIC期患者PFS的独立危险因素（HR：3.433；95%CI：1.831-6.435，P<0.001）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 4238,
-                "end_char": 4317
-              },
-              "version": "52b1904b06264c3a4f19"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-90d747f117a4",
+      "name": "复发是阻碍宫颈癌患者长期生存的主要原因",
+      "desc": "缺乏精准复发风险预测",
+      "evidence": [
+       {
+        "quote": "肿瘤复发是阻碍宫颈癌患者长期生存的主要原因",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3631,
+         "end_char": 3651
+        },
+        "version": "52b1904b06264c3a4f19"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f1078b63e387",
+      "name": "生境-传统-瘤周影像组学与临床融合模型",
+      "desc": "预测PFS与复发风险",
+      "evidence": [
+       {
+        "quote": "本项目首选通过构建了一种集生境模型、传统影像组学模型、瘤周影像组学模型及临床模型于一体的融合模型，通过瘤内、瘤周及瘤内不同亚区域的影像组学特征，量化表征肿瘤瘤内异质性及空间异质性信息",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3715,
+         "end_char": 3805
+        },
+        "version": "52b1904b06264c3a4f19"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-59fdc0f24aa4",
+      "name": "瘤内瘤周影像组学融合临床-传统影像特征联合模型",
+      "desc": "预测FIGO IIIC期复发风险",
+      "evidence": [
+       {
+        "quote": "本项目针对该亚组患者构建了建立了瘤内、瘤周影像组学模型融合临床-传统影像特征的联合模型用于预测FIGOIIIC期患者的复发风险",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 4144,
+         "end_char": 4206
+        },
+        "version": "52b1904b06264c3a4f19"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-be833fc89599",
+      "name": "可疑转移淋巴结数目为独立危险因素",
+      "desc": "HR 3.433",
+      "evidence": [
+       {
+        "quote": "明确了基于MRI评估的可疑转移淋巴结数目是影响FIGOIIIC期患者PFS的独立危险因素（HR：3.433；95%CI：1.831-6.435，P<0.001）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 4238,
+         "end_char": 4317
+        },
+        "version": "52b1904b06264c3a4f19"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 0,
-    "listed": 0,
-    "by_kind": {},
-    "consistent": true
+   "declared": 0,
+   "listed": 0,
+   "by_kind": {},
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "52b1904b06264c3a4f19",
+ "source": {
+  "rel": "2023_2025_82202136_张琪_多模态MRI影像组学融合临床多类特征预测子宫颈癌复发风险及复发模式的精准化研究.md",
+  "title": "2023_2025_82202136_张琪_多模态MRI影像组学融合临床多类特征预测子宫颈癌复发风险及复发模式的精准化研究",
+  "kind": "text",
+  "sha256": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.762187+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202136_张琪_多模态MRI影像组学融合临床多类特征预测子宫颈癌复发风险及复发模式的精准化研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+  "text_sha256": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "多模态MRI影像组学融合临床多类特征预测子宫颈癌复发风险及复发模式的精准化研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "多模态MRI影像组学融合临床多类特征预测子宫颈癌复发风险及复发模式的精准化研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202136",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 82202136 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "medium",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 630 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院肿瘤医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 中国医学科学院肿瘤医院 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "张琪",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 张琪 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202136"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 30.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:01:11.447587+00:00",
+   "ended_at": "2026-12-04T03:01:27.032863+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "f6d079013c1b014573b5dcbd25f3c18f2753fddfa5b1b9f188bd971fa5a3ba38",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:01:27.048397+00:00"
 }

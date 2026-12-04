@@ -1,383 +1,512 @@
 {
-  "doc_id": "d20614570bb302b16dcd",
-  "version": "24b3f9102c1ff33a94df",
-  "source_hash": "01039af39ab710287e123ff922b96ef7bc474d9a4814985e7c54641150ca6b23",
+ "doc_id": "d20614570bb302b16dcd",
+ "version": "24b3f9102c1ff33a94df",
+ "source_hash": "01039af39ab710287e123ff922b96ef7bc474d9a4814985e7c54641150ca6b23",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:57:24.540755+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5c1f302ea446",
-          "name": "头颈癌与鼻咽癌预后预测",
-          "desc": "PET/CT影像组学",
-          "evidence": [
-            {
-              "quote": "头颈、鼻咽肿瘤的预后预测对个体化治疗方案制定极为重要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2857,
-                "end_char": 2882
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0172c4f38a2c",
-          "name": "欧式空间特征表达不足、多模态融合失效、多中心批次效应、缺乏动态预警",
-          "desc": "核心问题",
-          "evidence": [
-            {
-              "quote": "针对医学影像分析中欧式空间特征表达不足、多模态融合失效、多中心批次效应导致泛化能力弱、动态风险预警缺乏等核心问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2887,
-                "end_char": 2942
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-283339c8727e",
-          "name": "PET/CT功能-结构子区域图卷积网络",
-          "desc": "风险分层",
-          "evidence": [
-            {
-              "quote": "提出基于PET/CT功能-结构子区域图卷积网络的头颈癌精准风险分层新方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2963,
-                "end_char": 2998
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5c1f302ea446",
+      "name": "头颈癌与鼻咽癌预后预测",
+      "desc": "PET/CT影像组学",
+      "evidence": [
+       {
+        "quote": "头颈、鼻咽肿瘤的预后预测对个体化治疗方案制定极为重要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2857,
+         "end_char": 2882
         },
-        {
-          "id": "item-182e96b1055c",
-          "name": "双向注意力感知流体金字塔特征集成融合网络",
-          "desc": "跨模态交互",
-          "evidence": [
-            {
-              "quote": "提出一种具有跨模态交互的双向注意力感知流体金字塔特征集成融合网络",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3189,
-                "end_char": 3220
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ],
-          "role": "关键创新"
+        "version": "24b3f9102c1ff33a94df"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0172c4f38a2c",
+      "name": "欧式空间特征表达不足、多模态融合失效、多中心批次效应、缺乏动态预警",
+      "desc": "核心问题",
+      "evidence": [
+       {
+        "quote": "针对医学影像分析中欧式空间特征表达不足、多模态融合失效、多中心批次效应导致泛化能力弱、动态风险预警缺乏等核心问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2887,
+         "end_char": 2942
         },
-        {
-          "id": "item-7ee59fdd954c",
-          "name": "基于监督和非监督的批次均衡化方法",
-          "desc": "改善多中心泛化",
-          "evidence": [
-            {
-              "quote": "提出基于监督和非监督的批次均衡化方法，改善了多中心头颈癌预后模型的泛化性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3278,
-                "end_char": 3314
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "24b3f9102c1ff33a94df"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-dbc5f7e591a8",
-          "name": "鼻咽癌动态风险预测系统",
-          "desc": "云南省肿瘤医院科研试用",
-          "evidence": [
-            {
-              "quote": "本项目研发了一套鼻咽癌动态风险预测系统，可根据患者治疗过程中检测的动态EBV DNA信息，实现精准复发转移风险预测，为临床医师提供治疗决策辅助，该系统正在云南省肿瘤医院开展科研试用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3402,
-                "end_char": 3491
-              },
-              "version": "24b3f9102c1ff33a94df"
-            }
-          ],
-          "status": "在研",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-283339c8727e",
+      "name": "PET/CT功能-结构子区域图卷积网络",
+      "desc": "风险分层",
+      "evidence": [
+       {
+        "quote": "提出基于PET/CT功能-结构子区域图卷积网络的头颈癌精准风险分层新方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2963,
+         "end_char": 2998
+        },
+        "version": "24b3f9102c1ff33a94df"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-182e96b1055c",
+      "name": "双向注意力感知流体金字塔特征集成融合网络",
+      "desc": "跨模态交互",
+      "evidence": [
+       {
+        "quote": "提出一种具有跨模态交互的双向注意力感知流体金字塔特征集成融合网络",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3189,
+         "end_char": 3220
+        },
+        "version": "24b3f9102c1ff33a94df"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-7ee59fdd954c",
+      "name": "基于监督和非监督的批次均衡化方法",
+      "desc": "改善多中心泛化",
+      "evidence": [
+       {
+        "quote": "提出基于监督和非监督的批次均衡化方法，改善了多中心头颈癌预后模型的泛化性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3278,
+         "end_char": 3314
+        },
+        "version": "24b3f9102c1ff33a94df"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-dbc5f7e591a8",
+      "name": "鼻咽癌动态风险预测系统",
+      "desc": "云南省肿瘤医院科研试用",
+      "evidence": [
+       {
+        "quote": "本项目研发了一套鼻咽癌动态风险预测系统，可根据患者治疗过程中检测的动态EBV DNA信息，实现精准复发转移风险预测，为临床医师提供治疗决策辅助，该系统正在云南省肿瘤医院开展科研试用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3402,
+         "end_char": 3491
+        },
+        "version": "24b3f9102c1ff33a94df"
+       }
+      ],
+      "status": "在研",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "云南省“兴滇英才支持计划”青年人才",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "吕闻冰",
-      "id": "out-1c7cb5db24cd",
-      "evidence": [
-        {
-          "quote": "[奖励] 云南省“兴滇英才支持计划”青年人才 — 吕闻冰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3721,
-            "end_char": 3748
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Difference in Uptake Pattern Heterogeneity and Reproducibility of Radiomics Features Between FAPI and FDG PET/CT Imaging of Tumors",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tianmeng Xu;Yanchao Huang;Tingting Ang;Shuilin Chu;Peiyin Luo;Shunfang Wang;Yufeng Zhang;Lijun Lu;Ganghua Tang;Wenbing Lv",
-      "id": "out-b7932dd21316",
-      "evidence": [
-        {
-          "quote": "[会议论文] Difference in Uptake Pattern Heterogeneity and Reproducibility of Radiomics Features Between FAPI and FDG PET/CT Imaging of Tumors — Tianmeng Xu;Yanchao Huang;Tingting Ang;Shuilin Chu;Peiyin Luo;Shunfang Wang;Yufeng Zhang;Lijun Lu;Ganghua Tang;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3753,
-            "end_char": 4013
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-Level fusion graph neural network: Application to PET and CT imaging for risk stratification of head and neck cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junyi Peng;Lihong Peng;Zidong Zhou;Xu Han;Hui Xu;Lijun Lu;Wenbing Lv",
-      "id": "out-051935d92119",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-Level fusion graph neural network: Application to PET and CT imaging for risk stratification of head and neck cancer — Junyi Peng;Lihong Peng;Zidong Zhou;Xu Han;Hui Xu;Lijun Lu;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4018,
-            "end_char": 4217
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Encoding Temporal Change of Longitudinal EBV DNA for Dynamic Risk Prediction of Nasopharyngeal Carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fangfang Yang;Zicheng Zhen;Li Lin;Yuyu Liu;Rui Gao;Taoyu Zhang;Lijun Lu;Wenbing Lv",
-      "id": "out-19ea7dc3e8b2",
-      "evidence": [
-        {
-          "quote": "[会议论文] Encoding Temporal Change of Longitudinal EBV DNA for Dynamic Risk Prediction of Nasopharyngeal Carcinoma — Fangfang Yang;Zicheng Zhen;Li Lin;Yuyu Liu;Rui Gao;Taoyu Zhang;Lijun Lu;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4222,
-            "end_char": 4417
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "BAF-Net: bidirectional attention-aware fluid pyramid feature integrated multimodal fusion network for diagnosis and prognosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huiqin Wu;Lihong Peng;Dongyang Du;Hui Xu;Guoyu Lin;Zidong Zhou;Lijun Lu;Wenbing Lv",
-      "id": "out-83affd5661f2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] BAF-Net: bidirectional attention-aware fluid pyramid feature integrated multimodal fusion network for diagnosis and prognosis — Huiqin Wu;Lihong Peng;Dongyang Du;Hui Xu;Guoyu Lin;Zidong Zhou;Lijun Lu;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4422,
-            "end_char": 4638
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FSDA-DG: Improving cross-domain generalizability of medical image segmentation with few source domain annotations",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zanting Ye;Ke Wang;Wenbing Lv;Qianjin Feng;Lijun Lu",
-      "id": "out-75d3d53bfa80",
-      "evidence": [
-        {
-          "quote": "[期刊论文] FSDA-DG: Improving cross-domain generalizability of medical image segmentation with few source domain annotations — Zanting Ye;Ke Wang;Wenbing Lv;Qianjin Feng;Lijun Lu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4643,
-            "end_char": 4816
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Functional-structural Sub-region Graph Convolutional Network (FSGCN): Application to the Prognosis of Head and Neck Cancer with PET/CT imaging",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenbing Lv;Zidong Zhou;Junyi Peng;Lihong Peng;Guoyu Lin;Huiqin Wu;Hui Xu;Lijun Lu",
-      "id": "out-34692a6c6356",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Functional-structural Sub-region Graph Convolutional Network (FSGCN): Application to the Prognosis of Head and Neck Cancer with PET/CT imaging — Wenbing Lv;Zidong Zhou;Junyi Peng;Lihong Peng;Guoyu Lin;Huiqin Wu;Hui Xu;Lijun Lu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4821,
-            "end_char": 5053
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "LMSST-GCN: Longitudinal MRI sub-structural texture guided graph convolution network for improved progression prediction of knee osteoarthritis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenbing Lv;Junyi Peng;Jiaping Hu;Yijun Lu;Zidong Zhou;Hui Xu;Kongzai Xing;Xiaodong Zhang;Lijun Lu",
-      "id": "out-ddab3acc739f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] LMSST-GCN: Longitudinal MRI sub-structural texture guided graph convolution network for improved progression prediction of knee osteoarthritis — Wenbing Lv;Junyi Peng;Jiaping Hu;Yijun Lu;Zidong Zhou;Hui Xu;Kongzai Xing;Xiaodong Zhang;Lijun Lu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5058,
-            "end_char": 5306
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "RUIFAF_Net: Radiofrequency and Ultrasound Image Feature Attention and Fusion Network for Improved Breast Cancer Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhenxu Wu;Bo Li;Huajun Zhou;Xun Lang;Bingbing He;X Allen Li;Yufeng Zhang;Wenbing Lv",
-      "id": "out-dd1479d4fd8f",
-      "evidence": [
-        {
-          "quote": "[会议论文] RUIFAF_Net: Radiofrequency and Ultrasound Image Feature Attention and Fusion Network for Improved Breast Cancer Segmentation — Zhenxu Wu;Bo Li;Huajun Zhou;Xun Lang;Bingbing He;X Allen Li;Yufeng Zhang;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5311,
-            "end_char": 5527
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dynamics of habitat contour complexity in pre- and post-treatment MRI images for survival prediction of nasopharyngeal carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yali Wang;Rui Gao;Taoyu Zhang;Yuyu Liu;Yiran Kong;Lijun Lu;Wenbing Lv",
-      "id": "out-301847ce821e",
-      "evidence": [
-        {
-          "quote": "[会议论文] Dynamics of habitat contour complexity in pre- and post-treatment MRI images for survival prediction of nasopharyngeal carcinoma — Yali Wang;Rui Gao;Taoyu Zhang;Yuyu Liu;Yiran Kong;Lijun Lu;Wenbing Lv",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5533,
-            "end_char": 5739
-          },
-          "version": "24b3f9102c1ff33a94df"
-        }
-      ]
-    }
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "云南省“兴滇英才支持计划”青年人才",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "吕闻冰",
+    "id": "out-1c7cb5db24cd",
+    "evidence": [
+     {
+      "quote": "[奖励] 云南省“兴滇英才支持计划”青年人才 — 吕闻冰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3721,
+       "end_char": 3748
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Difference in Uptake Pattern Heterogeneity and Reproducibility of Radiomics Features Between FAPI and FDG PET/CT Imaging of Tumors",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tianmeng Xu;Yanchao Huang;Tingting Ang;Shuilin Chu;Peiyin Luo;Shunfang Wang;Yufeng Zhang;Lijun Lu;Ganghua Tang;Wenbing Lv",
+    "id": "out-b7932dd21316",
+    "evidence": [
+     {
+      "quote": "[会议论文] Difference in Uptake Pattern Heterogeneity and Reproducibility of Radiomics Features Between FAPI and FDG PET/CT Imaging of Tumors — Tianmeng Xu;Yanchao Huang;Tingting Ang;Shuilin Chu;Peiyin Luo;Shunfang Wang;Yufeng Zhang;Lijun Lu;Ganghua Tang;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3753,
+       "end_char": 4013
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-Level fusion graph neural network: Application to PET and CT imaging for risk stratification of head and neck cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junyi Peng;Lihong Peng;Zidong Zhou;Xu Han;Hui Xu;Lijun Lu;Wenbing Lv",
+    "id": "out-051935d92119",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-Level fusion graph neural network: Application to PET and CT imaging for risk stratification of head and neck cancer — Junyi Peng;Lihong Peng;Zidong Zhou;Xu Han;Hui Xu;Lijun Lu;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4018,
+       "end_char": 4217
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Encoding Temporal Change of Longitudinal EBV DNA for Dynamic Risk Prediction of Nasopharyngeal Carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fangfang Yang;Zicheng Zhen;Li Lin;Yuyu Liu;Rui Gao;Taoyu Zhang;Lijun Lu;Wenbing Lv",
+    "id": "out-19ea7dc3e8b2",
+    "evidence": [
+     {
+      "quote": "[会议论文] Encoding Temporal Change of Longitudinal EBV DNA for Dynamic Risk Prediction of Nasopharyngeal Carcinoma — Fangfang Yang;Zicheng Zhen;Li Lin;Yuyu Liu;Rui Gao;Taoyu Zhang;Lijun Lu;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4222,
+       "end_char": 4417
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "BAF-Net: bidirectional attention-aware fluid pyramid feature integrated multimodal fusion network for diagnosis and prognosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huiqin Wu;Lihong Peng;Dongyang Du;Hui Xu;Guoyu Lin;Zidong Zhou;Lijun Lu;Wenbing Lv",
+    "id": "out-83affd5661f2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] BAF-Net: bidirectional attention-aware fluid pyramid feature integrated multimodal fusion network for diagnosis and prognosis — Huiqin Wu;Lihong Peng;Dongyang Du;Hui Xu;Guoyu Lin;Zidong Zhou;Lijun Lu;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4422,
+       "end_char": 4638
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FSDA-DG: Improving cross-domain generalizability of medical image segmentation with few source domain annotations",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zanting Ye;Ke Wang;Wenbing Lv;Qianjin Feng;Lijun Lu",
+    "id": "out-75d3d53bfa80",
+    "evidence": [
+     {
+      "quote": "[期刊论文] FSDA-DG: Improving cross-domain generalizability of medical image segmentation with few source domain annotations — Zanting Ye;Ke Wang;Wenbing Lv;Qianjin Feng;Lijun Lu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4643,
+       "end_char": 4816
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Functional-structural Sub-region Graph Convolutional Network (FSGCN): Application to the Prognosis of Head and Neck Cancer with PET/CT imaging",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenbing Lv;Zidong Zhou;Junyi Peng;Lihong Peng;Guoyu Lin;Huiqin Wu;Hui Xu;Lijun Lu",
+    "id": "out-34692a6c6356",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Functional-structural Sub-region Graph Convolutional Network (FSGCN): Application to the Prognosis of Head and Neck Cancer with PET/CT imaging — Wenbing Lv;Zidong Zhou;Junyi Peng;Lihong Peng;Guoyu Lin;Huiqin Wu;Hui Xu;Lijun Lu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4821,
+       "end_char": 5053
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "LMSST-GCN: Longitudinal MRI sub-structural texture guided graph convolution network for improved progression prediction of knee osteoarthritis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenbing Lv;Junyi Peng;Jiaping Hu;Yijun Lu;Zidong Zhou;Hui Xu;Kongzai Xing;Xiaodong Zhang;Lijun Lu",
+    "id": "out-ddab3acc739f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] LMSST-GCN: Longitudinal MRI sub-structural texture guided graph convolution network for improved progression prediction of knee osteoarthritis — Wenbing Lv;Junyi Peng;Jiaping Hu;Yijun Lu;Zidong Zhou;Hui Xu;Kongzai Xing;Xiaodong Zhang;Lijun Lu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5058,
+       "end_char": 5306
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "RUIFAF_Net: Radiofrequency and Ultrasound Image Feature Attention and Fusion Network for Improved Breast Cancer Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhenxu Wu;Bo Li;Huajun Zhou;Xun Lang;Bingbing He;X Allen Li;Yufeng Zhang;Wenbing Lv",
+    "id": "out-dd1479d4fd8f",
+    "evidence": [
+     {
+      "quote": "[会议论文] RUIFAF_Net: Radiofrequency and Ultrasound Image Feature Attention and Fusion Network for Improved Breast Cancer Segmentation — Zhenxu Wu;Bo Li;Huajun Zhou;Xun Lang;Bingbing He;X Allen Li;Yufeng Zhang;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5311,
+       "end_char": 5527
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dynamics of habitat contour complexity in pre- and post-treatment MRI images for survival prediction of nasopharyngeal carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yali Wang;Rui Gao;Taoyu Zhang;Yuyu Liu;Yiran Kong;Lijun Lu;Wenbing Lv",
+    "id": "out-301847ce821e",
+    "evidence": [
+     {
+      "quote": "[会议论文] Dynamics of habitat contour complexity in pre- and post-treatment MRI images for survival prediction of nasopharyngeal carcinoma — Yali Wang;Rui Gao;Taoyu Zhang;Yuyu Liu;Yiran Kong;Lijun Lu;Wenbing Lv",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5533,
+       "end_char": 5739
+      },
+      "version": "24b3f9102c1ff33a94df"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 10,
-    "listed": 10,
-    "by_kind": {
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "会议论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      }
+   "declared": 10,
+   "listed": 10,
+   "by_kind": {
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 4,
+     "extracted": 4
+    },
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "24b3f9102c1ff33a94df",
+ "source": {
+  "rel": "2023_2025_62201245_吕闻冰_基于显著性检测与多层次融合的头颈癌PET-CT影像组学预后模型研究.md",
+  "title": "2023_2025_62201245_吕闻冰_基于显著性检测与多层次融合的头颈癌PET-CT影像组学预后模型研究",
+  "kind": "text",
+  "sha256": "01039af39ab710287e123ff922b96ef7bc474d9a4814985e7c54641150ca6b23",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.852541+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62201245_吕闻冰_基于显著性检测与多层次融合的头颈癌PET-CT影像组学预后模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "01039af39ab710287e123ff922b96ef7bc474d9a4814985e7c54641150ca6b23",
+  "text_sha256": "01039af39ab710287e123ff922b96ef7bc474d9a4814985e7c54641150ca6b23",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_62201245_吕闻冰_基于显著性检测与多层次融合的头颈癌PET-CT影像组学预后模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62201245",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "吕闻冰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62201245"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.812735+00:00",
+   "ended_at": "2026-12-04T03:39:59.812763+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.819136+00:00"
 }

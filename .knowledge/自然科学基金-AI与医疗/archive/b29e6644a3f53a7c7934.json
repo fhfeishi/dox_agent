@@ -1,370 +1,499 @@
 {
-  "doc_id": "b29e6644a3f53a7c7934",
-  "version": "8ed38fbe32633a7d128b",
-  "source_hash": "aa501d035e2fcc51b845d405904ba01a2e115e38eeab54d2360c37bb75b041ab",
+ "doc_id": "b29e6644a3f53a7c7934",
+ "version": "8ed38fbe32633a7d128b",
+ "source_hash": "aa501d035e2fcc51b845d405904ba01a2e115e38eeab54d2360c37bb75b041ab",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:35.825798+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-04732c851e2c",
-          "name": "无对比剂冠脉MRA冠心病诊断",
-          "desc": "唯一无创无辐射可不依赖对比剂的冠脉成像",
-          "evidence": [
-            {
-              "quote": "冠状动脉MR血管成像（MRA）是目前唯一无创、无辐射、可不依赖对比剂的冠状动脉成像方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 706,
-                "end_char": 748
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4ff2f2c670e9",
-          "name": "图像后处理复杂耗时、狭窄检测相对困难",
-          "desc": "临床应用限制",
-          "evidence": [
-            {
-              "quote": "有望解决冠脉MRA图像后处理复杂耗时、狭窄检测相对困难的限制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2784,
-                "end_char": 2813
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bea6c3483235",
-          "name": "迁移学习冠脉MRA血管树智能分割与拓扑分析",
-          "desc": "Dice 0.944/0.952",
-          "evidence": [
-            {
-              "quote": "开创性的基于迁移学习策略完成了AI模型对冠脉MRA血管树的智能分割提取、拓扑结构分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2842,
-                "end_char": 2883
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-04732c851e2c",
+      "name": "无对比剂冠脉MRA冠心病诊断",
+      "desc": "唯一无创无辐射可不依赖对比剂的冠脉成像",
+      "evidence": [
+       {
+        "quote": "冠状动脉MR血管成像（MRA）是目前唯一无创、无辐射、可不依赖对比剂的冠状动脉成像方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 706,
+         "end_char": 748
         },
-        {
-          "id": "item-da0bb6a61edd",
-          "name": "AI自动后处理与狭窄诊断",
-          "desc": "缩短后处理时间约88%",
-          "evidence": [
-            {
-              "quote": "AI自动后处理显著缩短后处理时间约88%，重建图像质量的评分与人工重建无显著差异",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2970,
-                "end_char": 3009
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8ed38fbe32633a7d128b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c014b7fc0a97",
-          "name": "与造影对照的冠心病诊断性能",
-          "desc": "敏感度94%，特异度71%，准确度88%",
-          "evidence": [
-            {
-              "quote": "与介入造影对照，基于AI处理冠脉MRA图像的冠心病诊断敏感度94%，特异度71%，准确度88%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3011,
-                "end_char": 3057
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4ff2f2c670e9",
+      "name": "图像后处理复杂耗时、狭窄检测相对困难",
+      "desc": "临床应用限制",
+      "evidence": [
+       {
+        "quote": "有望解决冠脉MRA图像后处理复杂耗时、狭窄检测相对困难的限制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2784,
+         "end_char": 2813
         },
-        {
-          "id": "item-646321d08aa5",
-          "name": "自动化定量化冠心病诊断软件",
-          "desc": "与公司合作开发并临床验证",
-          "evidence": [
-            {
-              "quote": "研究者与公司合作，开发了无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断软件，通过临床验证证实了其高效性、可靠性及对冠脉狭窄检测的高准确度",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3059,
-                "end_char": 3130
-              },
-              "version": "8ed38fbe32633a7d128b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8ed38fbe32633a7d128b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bea6c3483235",
+      "name": "迁移学习冠脉MRA血管树智能分割与拓扑分析",
+      "desc": "Dice 0.944/0.952",
+      "evidence": [
+       {
+        "quote": "开创性的基于迁移学习策略完成了AI模型对冠脉MRA血管树的智能分割提取、拓扑结构分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2842,
+         "end_char": 2883
+        },
+        "version": "8ed38fbe32633a7d128b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-da0bb6a61edd",
+      "name": "AI自动后处理与狭窄诊断",
+      "desc": "缩短后处理时间约88%",
+      "evidence": [
+       {
+        "quote": "AI自动后处理显著缩短后处理时间约88%，重建图像质量的评分与人工重建无显著差异",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2970,
+         "end_char": 3009
+        },
+        "version": "8ed38fbe32633a7d128b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c014b7fc0a97",
+      "name": "与造影对照的冠心病诊断性能",
+      "desc": "敏感度94%，特异度71%，准确度88%",
+      "evidence": [
+       {
+        "quote": "与介入造影对照，基于AI处理冠脉MRA图像的冠心病诊断敏感度94%，特异度71%，准确度88%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3011,
+         "end_char": 3057
+        },
+        "version": "8ed38fbe32633a7d128b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-646321d08aa5",
+      "name": "自动化定量化冠心病诊断软件",
+      "desc": "与公司合作开发并临床验证",
+      "evidence": [
+       {
+        "quote": "研究者与公司合作，开发了无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断软件，通过临床验证证实了其高效性、可靠性及对冠脉狭窄检测的高准确度",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3059,
+         "end_char": 3130
+        },
+        "version": "8ed38fbe32633a7d128b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "图像特征识别方法、装置、电子设备及计算机存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王怡宁;林路;曹剑;李潇;王健",
-      "id": "out-32ee60d10a56",
-      "evidence": [
-        {
-          "quote": "[专利] 图像特征识别方法、装置、电子设备及计算机存储介质 — 王怡宁;林路;曹剑;李潇;王健",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3176,
-            "end_char": 3222
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Behçet Disease Periaortic Pseudoaneurysms Connect with Pulmonary Artery",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lu Lin;Daming Zhang",
-      "id": "out-7d842e233666",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Behçet Disease Periaortic Pseudoaneurysms Connect with Pulmonary Artery — Lu Lin;Daming Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3227,
-            "end_char": 3326
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Free-breathing 3D high-resolution Dixon late gadolinium enhancement imaging for chronic myocardial infarction assessment at 3T",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yubo Guo;Shihai Zhao;Jing An;Michaela Schmidt;Karl-Philipp Kunze;Claudia Prieto;Lu Lin;Yining Wang",
-      "id": "out-e23918f4e42d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Free-breathing 3D high-resolution Dixon late gadolinium enhancement imaging for chronic myocardial infarction assessment at 3T — Yubo Guo;Shihai Zhao;Jing An;Michaela Schmidt;Karl-Philipp Kunze;Claudia Prieto;Lu Lin;Yining Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3331,
-            "end_char": 3564
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Myocardial native T1 and extracellular volume measurements at 5T: Feasibility study and initial experience",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guo Yubo;Lin Lu;Xu Keting;Zhao Shihai;Sun Gan;Chen Yuyan;Xue Ke;Yang Yuxin;Chen Shuo;Zhang Yan;Zhu Yanjie;Wang Yining",
-      "id": "out-174c2091388e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Myocardial native T1 and extracellular volume measurements at 5T: Feasibility study and initial experience — Guo Yubo;Lin Lu;Xu Keting;Zhao Shihai;Sun Gan;Chen Yuyan;Xue Ke;Yang Yuxin;Chen Shuo;Zhang Yan;Zhu Yanjie;Wang Yining",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3569,
-            "end_char": 3801
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Myocardial Fibrosis Assessment at 3-T versus 5-T Myocardial Late Gadolinium Enhancement MRI: Early Results",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yubo Guo;Lu Lin;Shihai Zhao;Gan Sun;Yuyan Chen;Ke Xue;Yuxin Yang;Shuo Chen;Yan Zhang;Guobin Li;Yanjie Zhu;Rozemarijn Vliegenthart;Yining Wang",
-      "id": "out-ea465c78ba36",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Myocardial Fibrosis Assessment at 3-T versus 5-T Myocardial Late Gadolinium Enhancement MRI: Early Results — Yubo Guo;Lu Lin;Shihai Zhao;Gan Sun;Yuyan Chen;Ke Xue;Yuxin Yang;Shuo Chen;Yan Zhang;Guobin Li;Yanjie Zhu;Rozemarijn Vliegenthart;Yining Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3806,
-            "end_char": 4062
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Automatic Vessel Segmentation and Reformation of Non-contrast Coronary Magnetic Resonance Angiography Using Transfer Learning-based 3D U-net with Attention Mechanism",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lu Lin;Yijia Zheng;Yanyu Li;Difei Jiang;Jian Cao;Jian Wang;Yueting Xiao;Xinsheng Mao;Chao Zheng;Yining Wang",
-      "id": "out-e81138feb064",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Automatic Vessel Segmentation and Reformation of Non-contrast Coronary Magnetic Resonance Angiography Using Transfer Learning-based 3D U-net with Attention Mechanism — Lu Lin;Yijia Zheng;Yanyu Li;Difei Jiang;Jian Cao;Jian Wang;Yueting Xiao;Xinsheng Mao;Chao Zheng;Yining Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4067,
-            "end_char": 4348
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "图像特征识别方法、装置、电子设备及计算机存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王怡宁;林路;曹剑;李潇;王健",
+    "id": "out-32ee60d10a56",
+    "evidence": [
+     {
+      "quote": "[专利] 图像特征识别方法、装置、电子设备及计算机存储介质 — 王怡宁;林路;曹剑;李潇;王健",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3176,
+       "end_char": 3222
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Behçet Disease Periaortic Pseudoaneurysms Connect with Pulmonary Artery",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lu Lin;Daming Zhang",
+    "id": "out-7d842e233666",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Behçet Disease Periaortic Pseudoaneurysms Connect with Pulmonary Artery — Lu Lin;Daming Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3227,
+       "end_char": 3326
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Free-breathing 3D high-resolution Dixon late gadolinium enhancement imaging for chronic myocardial infarction assessment at 3T",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yubo Guo;Shihai Zhao;Jing An;Michaela Schmidt;Karl-Philipp Kunze;Claudia Prieto;Lu Lin;Yining Wang",
+    "id": "out-e23918f4e42d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Free-breathing 3D high-resolution Dixon late gadolinium enhancement imaging for chronic myocardial infarction assessment at 3T — Yubo Guo;Shihai Zhao;Jing An;Michaela Schmidt;Karl-Philipp Kunze;Claudia Prieto;Lu Lin;Yining Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3331,
+       "end_char": 3564
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Myocardial native T1 and extracellular volume measurements at 5T: Feasibility study and initial experience",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guo Yubo;Lin Lu;Xu Keting;Zhao Shihai;Sun Gan;Chen Yuyan;Xue Ke;Yang Yuxin;Chen Shuo;Zhang Yan;Zhu Yanjie;Wang Yining",
+    "id": "out-174c2091388e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Myocardial native T1 and extracellular volume measurements at 5T: Feasibility study and initial experience — Guo Yubo;Lin Lu;Xu Keting;Zhao Shihai;Sun Gan;Chen Yuyan;Xue Ke;Yang Yuxin;Chen Shuo;Zhang Yan;Zhu Yanjie;Wang Yining",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3569,
+       "end_char": 3801
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Myocardial Fibrosis Assessment at 3-T versus 5-T Myocardial Late Gadolinium Enhancement MRI: Early Results",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yubo Guo;Lu Lin;Shihai Zhao;Gan Sun;Yuyan Chen;Ke Xue;Yuxin Yang;Shuo Chen;Yan Zhang;Guobin Li;Yanjie Zhu;Rozemarijn Vliegenthart;Yining Wang",
+    "id": "out-ea465c78ba36",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Myocardial Fibrosis Assessment at 3-T versus 5-T Myocardial Late Gadolinium Enhancement MRI: Early Results — Yubo Guo;Lu Lin;Shihai Zhao;Gan Sun;Yuyan Chen;Ke Xue;Yuxin Yang;Shuo Chen;Yan Zhang;Guobin Li;Yanjie Zhu;Rozemarijn Vliegenthart;Yining Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3806,
+       "end_char": 4062
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Automatic Vessel Segmentation and Reformation of Non-contrast Coronary Magnetic Resonance Angiography Using Transfer Learning-based 3D U-net with Attention Mechanism",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lu Lin;Yijia Zheng;Yanyu Li;Difei Jiang;Jian Cao;Jian Wang;Yueting Xiao;Xinsheng Mao;Chao Zheng;Yining Wang",
+    "id": "out-e81138feb064",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Automatic Vessel Segmentation and Reformation of Non-contrast Coronary Magnetic Resonance Angiography Using Transfer Learning-based 3D U-net with Attention Mechanism — Lu Lin;Yijia Zheng;Yanyu Li;Difei Jiang;Jian Cao;Jian Wang;Yueting Xiao;Xinsheng Mao;Chao Zheng;Yining Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4067,
+       "end_char": 4348
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "但其在临床应用中存在如下主要限制：1）图像后处理复杂耗时、自动化程度低；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c8f8e2446440",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "但其在临床应用中存在如下主要限制：1）图像后处理复杂耗时、自动化程度低；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 780,
-            "end_char": 815
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "最终研发以无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断方法，提升其诊断准确性及在冠心病诊疗路径中的临床应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-3bcdcea6c6bf",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "最终研发以无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断方法，提升其诊断准确性及在冠心病诊疗路径中的临床应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 1007,
-            "end_char": 1067
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "但其在临床应用中仍存在诸多限制。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-77ba7f45f4f1",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "但其在临床应用中仍存在诸多限制。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2699,
-            "end_char": 2714
-          },
-          "version": "8ed38fbe32633a7d128b"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "但其在临床应用中存在如下主要限制：1）图像后处理复杂耗时、自动化程度低；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c8f8e2446440",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "但其在临床应用中存在如下主要限制：1）图像后处理复杂耗时、自动化程度低；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 780,
+       "end_char": 815
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "最终研发以无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断方法，提升其诊断准确性及在冠心病诊疗路径中的临床应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-3bcdcea6c6bf",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "最终研发以无对比剂冠脉MRA检查为主体的自动化、定量化冠心病诊断方法，提升其诊断准确性及在冠心病诊疗路径中的临床应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 1007,
+       "end_char": 1067
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "但其在临床应用中仍存在诸多限制。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-77ba7f45f4f1",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "但其在临床应用中仍存在诸多限制。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2699,
+       "end_char": 2714
+      },
+      "version": "8ed38fbe32633a7d128b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 6,
-    "listed": 6,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      }
+   "declared": 6,
+   "listed": 6,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8ed38fbe32633a7d128b",
+ "source": {
+  "rel": "2023_2025_82202134_林路_基于深度学习的无对比剂冠状动脉MRA冠心病智能分级诊断方法研究.md",
+  "title": "2023_2025_82202134_林路_基于深度学习的无对比剂冠状动脉MRA冠心病智能分级诊断方法研究",
+  "kind": "text",
+  "sha256": "aa501d035e2fcc51b845d405904ba01a2e115e38eeab54d2360c37bb75b041ab",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.741647+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202134_林路_基于深度学习的无对比剂冠状动脉MRA冠心病智能分级诊断方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "aa501d035e2fcc51b845d405904ba01a2e115e38eeab54d2360c37bb75b041ab",
+  "text_sha256": "aa501d035e2fcc51b845d405904ba01a2e115e38eeab54d2360c37bb75b041ab",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202134_林路_基于深度学习的无对比剂冠状动脉MRA冠心病智能分级诊断方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202134",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "林路",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国医学科学院北京协和医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202134"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.984219+00:00",
+   "ended_at": "2026-12-04T03:39:58.984238+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.990524+00:00"
 }

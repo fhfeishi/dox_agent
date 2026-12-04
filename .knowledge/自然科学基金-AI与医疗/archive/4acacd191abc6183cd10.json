@@ -1,234 +1,433 @@
 {
-  "doc_id": "4acacd191abc6183cd10",
-  "version": "1287d16aa2a53f03b0e4",
-  "source_hash": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+ "doc_id": "4acacd191abc6183cd10",
+ "version": "1287d16aa2a53f03b0e4",
+ "source_hash": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:40:11.346142+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6c2b9e3186a1",
-          "name": "免疫组化细胞核自动检测",
-          "desc": "IHC图像分析",
-          "evidence": [
-            {
-              "quote": "本项目聚焦于免疫组织化学（IHC）图像分析中的核心挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2729,
-                "end_char": 2755
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fed94ee0cf7d",
-          "name": "IHC图像多染色分离和细胞核分割困难",
-          "desc": "核心挑战",
-          "evidence": [
-            {
-              "quote": "以应对IHC图像染色分离和细胞核分割的难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2774,
-                "end_char": 2794
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b6f7a811bd0a",
-          "name": "基于GAN的IHC染色分离方法",
-          "desc": "分离三种以上染色",
-          "evidence": [
-            {
-              "quote": "我们开发了基于生成对抗网络（GAN）的染色分离方法，实现了超过三种染色的有效分离，不依赖人工标注或复杂先验信息",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2812,
-                "end_char": 2866
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6c2b9e3186a1",
+      "name": "免疫组化细胞核自动检测",
+      "desc": "IHC图像分析",
+      "evidence": [
+       {
+        "quote": "本项目聚焦于免疫组织化学（IHC）图像分析中的核心挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2729,
+         "end_char": 2755
         },
-        {
-          "id": "item-e8eb5e86bfd1",
-          "name": "GeNSeg-Net通用细胞核分割框架",
-          "desc": "轻量生成模型与对抗网络增强图像",
-          "evidence": [
-            {
-              "quote": "我们提出了一种通用的细胞核分割框架（GeNSeg-Net），通过轻量级生成模型和对抗网络增强图像质量，将复杂的分割任务简化为形态统一的核分割问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2944,
-                "end_char": 3015
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "1287d16aa2a53f03b0e4"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e3835f4c72a8",
-          "name": "染色分离核通道分割性能",
-          "desc": "精度0.703、召回0.714、F1 0.709",
-          "evidence": [
-            {
-              "quote": "染色分离方法在细胞核通道分割实验中的精度、召回率及F1得分分别达到0.703、0.714和0.709",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3215,
-                "end_char": 3264
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fed94ee0cf7d",
+      "name": "IHC图像多染色分离和细胞核分割困难",
+      "desc": "核心挑战",
+      "evidence": [
+       {
+        "quote": "以应对IHC图像染色分离和细胞核分割的难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2774,
+         "end_char": 2794
         },
-        {
-          "id": "item-598c0672f784",
-          "name": "GeNSeg-Net分割性能",
-          "desc": "Dice提高约3%",
-          "evidence": [
-            {
-              "quote": "GeNSeg-Net在多个指标上也优于现有方法，在Dice系数上提高约3%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3275,
-                "end_char": 3311
-              },
-              "version": "1287d16aa2a53f03b0e4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "1287d16aa2a53f03b0e4"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b6f7a811bd0a",
+      "name": "基于GAN的IHC染色分离方法",
+      "desc": "分离三种以上染色",
+      "evidence": [
+       {
+        "quote": "我们开发了基于生成对抗网络（GAN）的染色分离方法，实现了超过三种染色的有效分离，不依赖人工标注或复杂先验信息",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2812,
+         "end_char": 2866
+        },
+        "version": "1287d16aa2a53f03b0e4"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-e8eb5e86bfd1",
+      "name": "GeNSeg-Net通用细胞核分割框架",
+      "desc": "轻量生成模型与对抗网络增强图像",
+      "evidence": [
+       {
+        "quote": "我们提出了一种通用的细胞核分割框架（GeNSeg-Net），通过轻量级生成模型和对抗网络增强图像质量，将复杂的分割任务简化为形态统一的核分割问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2944,
+         "end_char": 3015
+        },
+        "version": "1287d16aa2a53f03b0e4"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e3835f4c72a8",
+      "name": "染色分离核通道分割性能",
+      "desc": "精度0.703、召回0.714、F1 0.709",
+      "evidence": [
+       {
+        "quote": "染色分离方法在细胞核通道分割实验中的精度、召回率及F1得分分别达到0.703、0.714和0.709",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3215,
+         "end_char": 3264
+        },
+        "version": "1287d16aa2a53f03b0e4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-598c0672f784",
+      "name": "GeNSeg-Net分割性能",
+      "desc": "Dice提高约3%",
+      "evidence": [
+       {
+        "quote": "GeNSeg-Net在多个指标上也优于现有方法，在Dice系数上提高约3%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3275,
+         "end_char": 3311
+        },
+        "version": "1287d16aa2a53f03b0e4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep Adversarial Network Based Stain Unmixing for Brightfield Multiplex Immunohistochemistry Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Siyuan Xu;Guannan Li;Mingxue Gu;Qingli Li",
-      "id": "out-62dc57792e2b",
-      "evidence": [
-        {
-          "quote": "[会议论文] Deep Adversarial Network Based Stain Unmixing for Brightfield Multiplex Immunohistochemistry Images — Siyuan Xu;Guannan Li;Mingxue Gu;Qingli Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3402,
-            "end_char": 3551
-          },
-          "version": "1287d16aa2a53f03b0e4"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "GeNSeg-Net: A General Segmentation Framework for Any Nucleus in Immunohistochemistry Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Siyuan Xu;Guannan Li;Haofei Song;Jiansheng Wang;Yan Wang;Qingli Li",
-      "id": "out-0e8435dedd62",
-      "evidence": [
-        {
-          "quote": "[会议论文] GeNSeg-Net: A General Segmentation Framework for Any Nucleus in Immunohistochemistry Images — Siyuan Xu;Guannan Li;Haofei Song;Jiansheng Wang;Yan Wang;Qingli Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3556,
-            "end_char": 3722
-          },
-          "version": "1287d16aa2a53f03b0e4"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep Adversarial Network Based Stain Unmixing for Brightfield Multiplex Immunohistochemistry Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Siyuan Xu;Guannan Li;Mingxue Gu;Qingli Li",
+    "id": "out-62dc57792e2b",
+    "evidence": [
+     {
+      "quote": "[会议论文] Deep Adversarial Network Based Stain Unmixing for Brightfield Multiplex Immunohistochemistry Images — Siyuan Xu;Guannan Li;Mingxue Gu;Qingli Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3402,
+       "end_char": 3551
+      },
+      "version": "1287d16aa2a53f03b0e4"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "GeNSeg-Net: A General Segmentation Framework for Any Nucleus in Immunohistochemistry Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Siyuan Xu;Guannan Li;Haofei Song;Jiansheng Wang;Yan Wang;Qingli Li",
+    "id": "out-0e8435dedd62",
+    "evidence": [
+     {
+      "quote": "[会议论文] GeNSeg-Net: A General Segmentation Framework for Any Nucleus in Immunohistochemistry Images — Siyuan Xu;Guannan Li;Haofei Song;Jiansheng Wang;Yan Wang;Qingli Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3556,
+       "end_char": 3722
+      },
+      "version": "1287d16aa2a53f03b0e4"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "项目的研究成果发表于国际顶级会议，并被业内广泛引用，验证了其在病理学研究中的科学意义和实际应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-38875c9cd2b2",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目的研究成果发表于国际顶级会议，并被业内广泛引用，验证了其在病理学研究中的科学意义和实际应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3072,
-            "end_char": 3121
-          },
-          "version": "1287d16aa2a53f03b0e4"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "项目的研究成果发表于国际顶级会议，并被业内广泛引用，验证了其在病理学研究中的科学意义和实际应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-38875c9cd2b2",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目的研究成果发表于国际顶级会议，并被业内广泛引用，验证了其在病理学研究中的科学意义和实际应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3072,
+       "end_char": 3121
+      },
+      "version": "1287d16aa2a53f03b0e4"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "会议论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "会议论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "1287d16aa2a53f03b0e4",
+ "source": {
+  "rel": "2023_2024_82202254_李冠男_免疫组化的细胞核自动检测方法研究.md",
+  "title": "2023_2024_82202254_李冠男_免疫组化的细胞核自动检测方法研究",
+  "kind": "text",
+  "sha256": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.674625+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2024_82202254_李冠男_免疫组化的细胞核自动检测方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+  "text_sha256": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "免疫组化的细胞核自动检测方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "免疫组化的细胞核自动检测方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202254",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82202254",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "华东师范大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 华东师范大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "李冠男",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 李冠男",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202254"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "20.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 20.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:51:46.828789+00:00",
+   "ended_at": "2026-12-04T02:52:04.013114+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0f6510c34abe6bd94b2ac53daebceea3e2460472ecb315c0508fdb56fac993f2",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:52:04.019284+00:00"
 }

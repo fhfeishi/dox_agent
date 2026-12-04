@@ -1,209 +1,338 @@
 {
-  "doc_id": "df846a8097098a10c7e6",
-  "version": "8b218246cf3e1187e8b7",
-  "source_hash": "dce56170c1f2059424efc805549987734f1194a2c64ed641c9b71f5ebc9c9426",
+ "doc_id": "df846a8097098a10c7e6",
+ "version": "8b218246cf3e1187e8b7",
+ "source_hash": "dce56170c1f2059424efc805549987734f1194a2c64ed641c9b71f5ebc9c9426",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:56.165775+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d955ba35bec0",
-          "name": "NSCLC PD-1/PD-L1抑制剂疗效预后预测",
-          "desc": "CT影像组学与多模态MRI",
-          "evidence": [
-            {
-              "quote": "PD-1或PD-L1抑制剂成为无靶向治疗选择的NSCLC患者的主要治疗手段，仅少数患者获益",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2894,
-                "end_char": 2938
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-269328bac39b",
-          "name": "PD-L1与TMB等组织标志物受限",
-          "desc": "活检不足与异质性",
-          "evidence": [
-            {
-              "quote": "基于组织的生物学标志物（PD-L1表达和TMB）受到活检标本不足、肿瘤内时空异质性和高成本的限制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2940,
-                "end_char": 2987
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8aaa11efa589",
-          "name": "CT衍生深度学习集成模型",
-          "desc": "PFS与OS分层",
-          "evidence": [
-            {
-              "quote": "使用集成学习方案建立可靠的CT衍生的深度学习模型，以对患者在免疫检查点抑制剂治疗后的预后（PFS和OS）进行分层",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3158,
-                "end_char": 3213
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d955ba35bec0",
+      "name": "NSCLC PD-1/PD-L1抑制剂疗效预后预测",
+      "desc": "CT影像组学与多模态MRI",
+      "evidence": [
+       {
+        "quote": "PD-1或PD-L1抑制剂成为无靶向治疗选择的NSCLC患者的主要治疗手段，仅少数患者获益",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2894,
+         "end_char": 2938
         },
-        {
-          "id": "item-ece64af6028d",
-          "name": "肺腺癌影像组学预后模型与混合模型",
-          "desc": "TCIA 114例",
-          "evidence": [
-            {
-              "quote": "构建了预测肺腺癌患者术后预后的影像组学模型和临床-影像组学混合模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3314,
-                "end_char": 3346
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8b218246cf3e1187e8b7"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-276d434857ba",
-          "name": "预后模型AUC",
-          "desc": "影像组学0.728，混合模型0.739",
-          "evidence": [
-            {
-              "quote": "AUC分别为0.728、0.739",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3421,
-                "end_char": 3437
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-269328bac39b",
+      "name": "PD-L1与TMB等组织标志物受限",
+      "desc": "活检不足与异质性",
+      "evidence": [
+       {
+        "quote": "基于组织的生物学标志物（PD-L1表达和TMB）受到活检标本不足、肿瘤内时空异质性和高成本的限制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2940,
+         "end_char": 2987
         },
-        {
-          "id": "item-044463844109",
-          "name": "肺腺癌谱病变诊断模型",
-          "desc": "AUC 0.921、0.956、0.958",
-          "evidence": [
-            {
-              "quote": "发现其诊断效能与高年资医生相当（AUC分别为0.921、0.956和0.958）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3562,
-                "end_char": 3601
-              },
-              "version": "8b218246cf3e1187e8b7"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8b218246cf3e1187e8b7"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8aaa11efa589",
+      "name": "CT衍生深度学习集成模型",
+      "desc": "PFS与OS分层",
+      "evidence": [
+       {
+        "quote": "使用集成学习方案建立可靠的CT衍生的深度学习模型，以对患者在免疫检查点抑制剂治疗后的预后（PFS和OS）进行分层",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3158,
+         "end_char": 3213
+        },
+        "version": "8b218246cf3e1187e8b7"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ece64af6028d",
+      "name": "肺腺癌影像组学预后模型与混合模型",
+      "desc": "TCIA 114例",
+      "evidence": [
+       {
+        "quote": "构建了预测肺腺癌患者术后预后的影像组学模型和临床-影像组学混合模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3314,
+         "end_char": 3346
+        },
+        "version": "8b218246cf3e1187e8b7"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-276d434857ba",
+      "name": "预后模型AUC",
+      "desc": "影像组学0.728，混合模型0.739",
+      "evidence": [
+       {
+        "quote": "AUC分别为0.728、0.739",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3421,
+         "end_char": 3437
+        },
+        "version": "8b218246cf3e1187e8b7"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-044463844109",
+      "name": "肺腺癌谱病变诊断模型",
+      "desc": "AUC 0.921、0.956、0.958",
+      "evidence": [
+       {
+        "quote": "发现其诊断效能与高年资医生相当（AUC分别为0.921、0.956和0.958）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3562,
+         "end_char": 3601
+        },
+        "version": "8b218246cf3e1187e8b7"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Fibroblast growth factor 11 (FGF11) promotes non-small cell lung cancer (NSCLC) progression by regulating hypoxia signaling pathway",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaowei Wu;Minjie Li;Ying Li;Yu Deng;Shun Ke;Fan Li;Yujin Wang;Shuchang Zhou",
-      "id": "out-98f554afced2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Fibroblast growth factor 11 (FGF11) promotes non-small cell lung cancer (NSCLC) progression by regulating hypoxia signaling pathway — Xiaowei Wu;Minjie Li;Ying Li;Yu Deng;Shun Ke;Fan Li;Yujin Wang;Shuchang Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3849,
-            "end_char": 4065
-          },
-          "version": "8b218246cf3e1187e8b7"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "EGFR-TKIs plus stereotactic body radiation therapy (SBRT) for stage IV Non-small cell lung cancer (NSCLC): A prospective, multicenter, randomized, controlled phase II study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ping Peng;Juejun Gong;Yujie Zhang;Shuchang Zhou;Yichen Li;Guang Han;Rui Meng;Yongshun Chen;Ming Yang;Qian Shen;Qian Chu;Shu Xia;Peng Zhang;Lu Zhang;Yuan Chen;Li Zhang",
-      "id": "out-4b6fd490e50d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] EGFR-TKIs plus stereotactic body radiation therapy (SBRT) for stage IV Non-small cell lung cancer (NSCLC): A prospective, multicenter, randomized, controlled phase II study — Ping Peng;Juejun Gong;Yujie Zhang;Shuchang Zhou;Yichen Li;Guang Han;Rui Meng;Yongshun Chen;Ming Yang;Qian Shen;Qian Chu;Shu Xia;Peng Zhang;Lu Zhang;Yuan Chen;Li Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4070,
-            "end_char": 4417
-          },
-          "version": "8b218246cf3e1187e8b7"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Fibroblast growth factor 11 (FGF11) promotes non-small cell lung cancer (NSCLC) progression by regulating hypoxia signaling pathway",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaowei Wu;Minjie Li;Ying Li;Yu Deng;Shun Ke;Fan Li;Yujin Wang;Shuchang Zhou",
+    "id": "out-98f554afced2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Fibroblast growth factor 11 (FGF11) promotes non-small cell lung cancer (NSCLC) progression by regulating hypoxia signaling pathway — Xiaowei Wu;Minjie Li;Ying Li;Yu Deng;Shun Ke;Fan Li;Yujin Wang;Shuchang Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3849,
+       "end_char": 4065
+      },
+      "version": "8b218246cf3e1187e8b7"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "EGFR-TKIs plus stereotactic body radiation therapy (SBRT) for stage IV Non-small cell lung cancer (NSCLC): A prospective, multicenter, randomized, controlled phase II study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ping Peng;Juejun Gong;Yujie Zhang;Shuchang Zhou;Yichen Li;Guang Han;Rui Meng;Yongshun Chen;Ming Yang;Qian Shen;Qian Chu;Shu Xia;Peng Zhang;Lu Zhang;Yuan Chen;Li Zhang",
+    "id": "out-4b6fd490e50d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] EGFR-TKIs plus stereotactic body radiation therapy (SBRT) for stage IV Non-small cell lung cancer (NSCLC): A prospective, multicenter, randomized, controlled phase II study — Ping Peng;Juejun Gong;Yujie Zhang;Shuchang Zhou;Yichen Li;Guang Han;Rui Meng;Yongshun Chen;Ming Yang;Qian Shen;Qian Chu;Shu Xia;Peng Zhang;Lu Zhang;Yuan Chen;Li Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4070,
+       "end_char": 4417
+      },
+      "version": "8b218246cf3e1187e8b7"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8b218246cf3e1187e8b7",
+ "source": {
+  "rel": "2021_2023_82001785_周舒畅_基于三维影像组学的CT特征与多模态MRI指标对预测和评估非小细胞肺癌PD-1-PD-L1抑制剂疗效和预后的研究.md",
+  "title": "2021_2023_82001785_周舒畅_基于三维影像组学的CT特征与多模态MRI指标对预测和评估非小细胞肺癌PD-1-PD-L1抑制剂疗效和预后的研究",
+  "kind": "text",
+  "sha256": "dce56170c1f2059424efc805549987734f1194a2c64ed641c9b71f5ebc9c9426",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.197639+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001785_周舒畅_基于三维影像组学的CT特征与多模态MRI指标对预测和评估非小细胞肺癌PD-1-PD-L1抑制剂疗效和预后的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "dce56170c1f2059424efc805549987734f1194a2c64ed641c9b71f5ebc9c9426",
+  "text_sha256": "dce56170c1f2059424efc805549987734f1194a2c64ed641c9b71f5ebc9c9426",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_82001785_周舒畅_基于三维影像组学的CT特征与多模态MRI指标对预测和评估非小细胞肺癌PD-1-PD-L1抑制剂疗效和预后的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82001785",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "周舒畅",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "华中科技大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001785"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.132707+00:00",
+   "ended_at": "2026-12-04T03:40:00.132724+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.138622+00:00"
 }

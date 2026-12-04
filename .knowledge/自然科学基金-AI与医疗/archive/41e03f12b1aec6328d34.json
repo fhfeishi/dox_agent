@@ -1,279 +1,478 @@
 {
-  "doc_id": "41e03f12b1aec6328d34",
-  "version": "ebef06c8691cbf82ebf2",
-  "source_hash": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+ "doc_id": "41e03f12b1aec6328d34",
+ "version": "ebef06c8691cbf82ebf2",
+ "source_hash": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:38:32.173123+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b16a13d946bd",
-          "name": "乳腺癌新辅助治疗疗效评估",
-          "desc": "pCR对预后和治疗选择至关重要",
-          "evidence": [
-            {
-              "quote": "术前新辅助治疗是否达到病理学完全缓解（pCR）对预测患者预后及治疗方案的选择至关重要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 696,
-                "end_char": 737
-              },
-              "version": "ebef06c8691cbf82ebf2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8e4e800b8a58",
-          "name": "缺乏精准智能评价pCR的方法",
-          "desc": "治疗过程中",
-          "evidence": [
-            {
-              "quote": "但目前临床上尚无较好的方法在患者接受新辅助治疗过程中精准、智能地评价pCR",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 739,
-                "end_char": 775
-              },
-              "version": "ebef06c8691cbf82ebf2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4f60c24da784",
-          "name": "MR影像特征与病理TIL信息多尺度融合评估模型",
-          "desc": "影像特征谱、临床信息、病理TIL",
-          "evidence": [
-            {
-              "quote": "将影像特征谱、临床诊疗信息及病理TIL信息等多尺度信息融合，构建新辅助治疗疗效的评估模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2926,
-                "end_char": 2969
-              },
-              "version": "ebef06c8691cbf82ebf2"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b16a13d946bd",
+      "name": "乳腺癌新辅助治疗疗效评估",
+      "desc": "pCR对预后和治疗选择至关重要",
+      "evidence": [
+       {
+        "quote": "术前新辅助治疗是否达到病理学完全缓解（pCR）对预测患者预后及治疗方案的选择至关重要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 696,
+         "end_char": 737
         },
-        {
-          "id": "item-6f8be76553d6",
-          "name": "多时相影像特征差异比较",
-          "desc": "治疗前和治疗中",
-          "evidence": [
-            {
-              "quote": "对患者治疗前和治疗中多次影像学图像进行深层特征挖掘，并对同一特征在不同时期图像上的差异进行比较并加以利用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2974,
-                "end_char": 3025
-              },
-              "version": "ebef06c8691cbf82ebf2"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "ebef06c8691cbf82ebf2"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8e4e800b8a58",
+      "name": "缺乏精准智能评价pCR的方法",
+      "desc": "治疗过程中",
+      "evidence": [
+       {
+        "quote": "但目前临床上尚无较好的方法在患者接受新辅助治疗过程中精准、智能地评价pCR",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 739,
+         "end_char": 775
+        },
+        "version": "ebef06c8691cbf82ebf2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4f60c24da784",
+      "name": "MR影像特征与病理TIL信息多尺度融合评估模型",
+      "desc": "影像特征谱、临床信息、病理TIL",
+      "evidence": [
+       {
+        "quote": "将影像特征谱、临床诊疗信息及病理TIL信息等多尺度信息融合，构建新辅助治疗疗效的评估模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2926,
+         "end_char": 2969
+        },
+        "version": "ebef06c8691cbf82ebf2"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6f8be76553d6",
+      "name": "多时相影像特征差异比较",
+      "desc": "治疗前和治疗中",
+      "evidence": [
+       {
+        "quote": "对患者治疗前和治疗中多次影像学图像进行深层特征挖掘，并对同一特征在不同时期图像上的差异进行比较并加以利用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2974,
+         "end_char": 3025
+        },
+        "version": "ebef06c8691cbf82ebf2"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An MRI-based Scoring System for Preoperative Prediction of Axillary Response to Neoadjuvant Chemotherapy in Node-Positive Breast Cancer: A Multicenter Retrospective Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaomei Huang;Zhenwei Shi;Jinhai Mai;Chunling Liu;Chen Liu;Shuting Chen;Hong Lu;Yanbo Li;Bo He;Jun Li;Hanxue Cun;Chu Han;Xin Chen;Changhong Liang;Zaiyi Liu",
-      "id": "out-447318ebe24d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An MRI-based Scoring System for Preoperative Prediction of Axillary Response to Neoadjuvant Chemotherapy in Node-Positive Breast Cancer: A Multicenter Retrospective Study — Xiaomei Huang;Zhenwei Shi;Jinhai Mai;Chunling Liu;Chen Liu;Shuting Chen;Hong Lu;Yanbo Li;Bo He;Jun Li;Hanxue Cun;Chu Han;Xin Chen;Changhong Liang;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3124,
-            "end_char": 3458
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lei Wu;Weitao Ye;Yu Lu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
-      "id": "out-aedb26100426",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study — Lei Wu;Weitao Ye;Yu Lu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3463,
-            "end_char": 3828
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MRI characteristics of breast edema for assessing axillary lymph node burden in early-stage breast cancer: a retrospective bicentric study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zeyan Xu;Yingying Ding;Ke Zhao;Chu Han;Zhenwei Shi;Yanfen Cui;Chunling Liu;Huan Lin;Xipeng Pan;Pinxiong Li;Minglei Chen;Huihui Wang;Xiaohui Deng;Changhong Liang;Yu Xie;Zaiyi Liu",
-      "id": "out-b9d8a1e04bb4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MRI characteristics of breast edema for assessing axillary lymph node burden in early-stage breast cancer: a retrospective bicentric study — Zeyan Xu;Yingying Ding;Ke Zhao;Chu Han;Zhenwei Shi;Yanfen Cui;Chunling Liu;Huan Lin;Xipeng Pan;Pinxiong Li;Minglei Chen;Huihui Wang;Xiaohui Deng;Changhong Liang;Yu Xie;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3833,
-            "end_char": 4157
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肿瘤影像组学创新技术及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "梁长虹",
-      "id": "out-0159bf7201fe",
-      "evidence": [
-        {
-          "quote": "[奖励] 肿瘤影像组学创新技术及应用 — 梁长虹",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4162,
-            "end_char": 4185
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of machine learning models for predicting HER2-zero and HER2-low breast cancers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huang Xu;Wu Lei;Liu Yu;Xu Zeyan;Liu Chunling;Liu Zaiyi;Liang Changhong",
-      "id": "out-547bf1ac5014",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of machine learning models for predicting HER2-zero and HER2-low breast cancers — Huang Xu;Wu Lei;Liu Yu;Xu Zeyan;Liu Chunling;Liu Zaiyi;Liang Changhong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4190,
-            "end_char": 4375
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chu Han;Jiatai Lin;Jinhai Mai;Yi Wang;Qingling Zhang;Bingchao Zhao;Xin Chen;Xipeng Pan;Zhenwei Shi;Zeyan Xu;Su Yao;Lixu Yan;Huan Lin;Xiaomei Huang;Changhong Liang;Guoqiang Han;Zaiyi Liu",
-      "id": "out-60b4e0d24438",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels — Chu Han;Jiatai Lin;Jinhai Mai;Yi Wang;Qingling Zhang;Bingchao Zhao;Xin Chen;Xipeng Pan;Zhenwei Shi;Zeyan Xu;Su Yao;Lixu Yan;Huan Lin;Xiaomei Huang;Changhong Liang;Guoqiang Han;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4380,
-            "end_char": 4692
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
-      "id": "out-f8e84272b2dd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study — Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4697,
-            "end_char": 5111
-          },
-          "version": "ebef06c8691cbf82ebf2"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An MRI-based Scoring System for Preoperative Prediction of Axillary Response to Neoadjuvant Chemotherapy in Node-Positive Breast Cancer: A Multicenter Retrospective Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaomei Huang;Zhenwei Shi;Jinhai Mai;Chunling Liu;Chen Liu;Shuting Chen;Hong Lu;Yanbo Li;Bo He;Jun Li;Hanxue Cun;Chu Han;Xin Chen;Changhong Liang;Zaiyi Liu",
+    "id": "out-447318ebe24d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An MRI-based Scoring System for Preoperative Prediction of Axillary Response to Neoadjuvant Chemotherapy in Node-Positive Breast Cancer: A Multicenter Retrospective Study — Xiaomei Huang;Zhenwei Shi;Jinhai Mai;Chunling Liu;Chen Liu;Shuting Chen;Hong Lu;Yanbo Li;Bo He;Jun Li;Hanxue Cun;Chu Han;Xin Chen;Changhong Liang;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3124,
+       "end_char": 3458
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lei Wu;Weitao Ye;Yu Lu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
+    "id": "out-aedb26100426",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study — Lei Wu;Weitao Ye;Yu Lu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3463,
+       "end_char": 3828
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MRI characteristics of breast edema for assessing axillary lymph node burden in early-stage breast cancer: a retrospective bicentric study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zeyan Xu;Yingying Ding;Ke Zhao;Chu Han;Zhenwei Shi;Yanfen Cui;Chunling Liu;Huan Lin;Xipeng Pan;Pinxiong Li;Minglei Chen;Huihui Wang;Xiaohui Deng;Changhong Liang;Yu Xie;Zaiyi Liu",
+    "id": "out-b9d8a1e04bb4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MRI characteristics of breast edema for assessing axillary lymph node burden in early-stage breast cancer: a retrospective bicentric study — Zeyan Xu;Yingying Ding;Ke Zhao;Chu Han;Zhenwei Shi;Yanfen Cui;Chunling Liu;Huan Lin;Xipeng Pan;Pinxiong Li;Minglei Chen;Huihui Wang;Xiaohui Deng;Changhong Liang;Yu Xie;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3833,
+       "end_char": 4157
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肿瘤影像组学创新技术及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "梁长虹",
+    "id": "out-0159bf7201fe",
+    "evidence": [
+     {
+      "quote": "[奖励] 肿瘤影像组学创新技术及应用 — 梁长虹",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4162,
+       "end_char": 4185
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of machine learning models for predicting HER2-zero and HER2-low breast cancers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huang Xu;Wu Lei;Liu Yu;Xu Zeyan;Liu Chunling;Liu Zaiyi;Liang Changhong",
+    "id": "out-547bf1ac5014",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of machine learning models for predicting HER2-zero and HER2-low breast cancers — Huang Xu;Wu Lei;Liu Yu;Xu Zeyan;Liu Chunling;Liu Zaiyi;Liang Changhong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4190,
+       "end_char": 4375
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chu Han;Jiatai Lin;Jinhai Mai;Yi Wang;Qingling Zhang;Bingchao Zhao;Xin Chen;Xipeng Pan;Zhenwei Shi;Zeyan Xu;Su Yao;Lixu Yan;Huan Lin;Xiaomei Huang;Changhong Liang;Guoqiang Han;Zaiyi Liu",
+    "id": "out-60b4e0d24438",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-layer pseudo-supervision for histopathology tissue semantic segmentation using patch-level classification labels — Chu Han;Jiatai Lin;Jinhai Mai;Yi Wang;Qingling Zhang;Bingchao Zhao;Xin Chen;Xipeng Pan;Zhenwei Shi;Zeyan Xu;Su Yao;Lixu Yan;Huan Lin;Xiaomei Huang;Changhong Liang;Guoqiang Han;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4380,
+       "end_char": 4692
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
+    "id": "out-f8e84272b2dd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study — Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4697,
+       "end_char": 5111
+      },
+      "version": "ebef06c8691cbf82ebf2"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 7,
-    "listed": 7,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 6,
-        "extracted": 6
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 7,
+   "listed": 7,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 6,
+     "extracted": 6
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "ebef06c8691cbf82ebf2",
+ "source": {
+  "rel": "2021_2024_82071892_梁长虹_基于影像组学及肿瘤浸润淋巴细胞空间分布特征预测乳腺癌新辅助治疗疗效的研究.md",
+  "title": "2021_2024_82071892_梁长虹_基于影像组学及肿瘤浸润淋巴细胞空间分布特征预测乳腺癌新辅助治疗疗效的研究",
+  "kind": "text",
+  "sha256": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.309666+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82071892_梁长虹_基于影像组学及肿瘤浸润淋巴细胞空间分布特征预测乳腺癌新辅助治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+  "text_sha256": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于影像组学及肿瘤浸润淋巴细胞空间分布特征预测乳腺癌新辅助治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于影像组学及肿瘤浸润淋巴细胞空间分布特征预测乳腺癌新辅助治疗疗效的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82071892",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82071892",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 南方医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "梁长虹",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 梁长虹",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82071892"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "54.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 54.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:44:26.376747+00:00",
+   "ended_at": "2026-12-04T02:44:41.678190+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "12a80f3c03040bc9f298b24a3dd666c8cd8476bab388706b9d9f8d6e1dd843a0",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:44:41.684691+00:00"
 }

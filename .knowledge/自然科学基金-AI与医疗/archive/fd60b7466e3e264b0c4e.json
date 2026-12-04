@@ -1,281 +1,410 @@
 {
-  "doc_id": "fd60b7466e3e264b0c4e",
-  "version": "c84a918e9fa3fa67d057",
-  "source_hash": "bd9ce92af986b5ddf018bde17dc7f8fb2d092f19b5c534bec7689ebb9ad1cd39",
+ "doc_id": "fd60b7466e3e264b0c4e",
+ "version": "c84a918e9fa3fa67d057",
+ "source_hash": "bd9ce92af986b5ddf018bde17dc7f8fb2d092f19b5c534bec7689ebb9ad1cd39",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:45:04.300099+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-34154398903d",
-          "name": "慢阻肺病情进展早期预测",
-          "desc": "多维度分层数据",
-          "evidence": [
-            {
-              "quote": "慢阻肺多个层面的数据（肺功能、影像学、蛋白组学等）有助于实现对患者病情进展的早期预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2781,
-                "end_char": 2822
-              },
-              "version": "c84a918e9fa3fa67d057"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7be93da1f2a3",
-          "name": "不同层面数据差异大变量多",
-          "desc": "传统模型效果欠佳",
-          "evidence": [
-            {
-              "quote": "传统的统计模型或机器学习方法建模难以取得好的预测效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 816,
-                "end_char": 841
-              },
-              "version": "c84a918e9fa3fa67d057"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6d30234638c2",
-          "name": "多维度数据慢阻肺病情进展预测模型",
-          "desc": "外部验证",
-          "evidence": [
-            {
-              "quote": "本项目使用多维度数据建立了慢阻肺病情进展的预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2845,
-                "end_char": 2869
-              },
-              "version": "c84a918e9fa3fa67d057"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-34154398903d",
+      "name": "慢阻肺病情进展早期预测",
+      "desc": "多维度分层数据",
+      "evidence": [
+       {
+        "quote": "慢阻肺多个层面的数据（肺功能、影像学、蛋白组学等）有助于实现对患者病情进展的早期预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2781,
+         "end_char": 2822
         },
-        {
-          "id": "item-04442ac3744d",
-          "name": "痰液蛋白组学标志物",
-          "desc": "IGHV3-15、IGKV1D-33、IGKV4-1",
-          "evidence": [
-            {
-              "quote": "IGHV3-15、IGKV1D-33和IGKV4-1蛋白都是慢阻肺急性加重的诊断和预后标志物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3006,
-                "end_char": 3051
-              },
-              "version": "c84a918e9fa3fa67d057"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "c84a918e9fa3fa67d057"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-148532faf16e",
-          "name": "急性加重预测AUC",
-          "desc": "0.71",
-          "evidence": [
-            {
-              "quote": "对随访期间慢阻肺急性加重预测的AUC值为0.71",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2939,
-                "end_char": 2962
-              },
-              "version": "c84a918e9fa3fa67d057"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7be93da1f2a3",
+      "name": "不同层面数据差异大变量多",
+      "desc": "传统模型效果欠佳",
+      "evidence": [
+       {
+        "quote": "传统的统计模型或机器学习方法建模难以取得好的预测效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 816,
+         "end_char": 841
+        },
+        "version": "c84a918e9fa3fa67d057"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6d30234638c2",
+      "name": "多维度数据慢阻肺病情进展预测模型",
+      "desc": "外部验证",
+      "evidence": [
+       {
+        "quote": "本项目使用多维度数据建立了慢阻肺病情进展的预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2845,
+         "end_char": 2869
+        },
+        "version": "c84a918e9fa3fa67d057"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-04442ac3744d",
+      "name": "痰液蛋白组学标志物",
+      "desc": "IGHV3-15、IGKV1D-33、IGKV4-1",
+      "evidence": [
+       {
+        "quote": "IGHV3-15、IGKV1D-33和IGKV4-1蛋白都是慢阻肺急性加重的诊断和预后标志物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3006,
+         "end_char": 3051
+        },
+        "version": "c84a918e9fa3fa67d057"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-148532faf16e",
+      "name": "急性加重预测AUC",
+      "desc": "0.71",
+      "evidence": [
+       {
+        "quote": "对随访期间慢阻肺急性加重预测的AUC值为0.71",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2939,
+         "end_char": 2962
+        },
+        "version": "c84a918e9fa3fa67d057"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Longitudinal reciprocal association between rheumatoid arthritis and chronic obstructive pulmonary disease and mediation of inflammation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kai Yang;Lingwei Wang;Shuyu Chen;Rongchang Chen",
-      "id": "out-f72294b63ec5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Longitudinal reciprocal association between rheumatoid arthritis and chronic obstructive pulmonary disease and mediation of inflammation — Kai Yang;Lingwei Wang;Shuyu Chen;Rongchang Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3307,
-            "end_char": 3499
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Association between cooking fuel exposure and respiratory health: Longitudinal evidence from the China Health and Retirement Longitudinal Study (CHARLS)",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kai Yang;Rongchang Chen",
-      "id": "out-fe575c53013a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Association between cooking fuel exposure and respiratory health: Longitudinal evidence from the China Health and Retirement Longitudinal Study (CHARLS) — Kai Yang;Rongchang Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3504,
-            "end_char": 3688
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Early IL-17A Prevention Rather Than Late IL-17A Neutralization Attenuates Toluene Diisocyanate-Induced Mixed Granulocytic Asthma.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shuyu Chen;Li Yu;Yao Deng;Yuanyuan Liu;Lingwei Wang;Difei Li;Kai Yang;Shengming Liu;Ailin Tao;Rongchang Chen",
-      "id": "out-f5a8be918ebc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Early IL-17A Prevention Rather Than Late IL-17A Neutralization Attenuates Toluene Diisocyanate-Induced Mixed Granulocytic Asthma. — Shuyu Chen;Li Yu;Yao Deng;Yuanyuan Liu;Lingwei Wang;Difei Li;Kai Yang;Shengming Liu;Ailin Tao;Rongchang Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3693,
-            "end_char": 3939
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The value of radiomic features in chronic obstructive pulmonary disease assessment: a prospective study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kai Yang;Yuqiong Yang;Yan Kang;Zhenyu Liang;Fengyan Wang;Qiang Li;Jiaxuan Xu;Guoyan Tang;Rongchang Chen",
-      "id": "out-f0ef28430462",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The value of radiomic features in chronic obstructive pulmonary disease assessment: a prospective study — Kai Yang;Yuqiong Yang;Yan Kang;Zhenyu Liang;Fengyan Wang;Qiang Li;Jiaxuan Xu;Guoyan Tang;Rongchang Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3944,
-            "end_char": 4159
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Longitudinal reciprocal association between rheumatoid arthritis and chronic obstructive pulmonary disease and mediation of inflammation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kai Yang;Lingwei Wang;Shuyu Chen;Rongchang Chen",
+    "id": "out-f72294b63ec5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Longitudinal reciprocal association between rheumatoid arthritis and chronic obstructive pulmonary disease and mediation of inflammation — Kai Yang;Lingwei Wang;Shuyu Chen;Rongchang Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3307,
+       "end_char": 3499
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Association between cooking fuel exposure and respiratory health: Longitudinal evidence from the China Health and Retirement Longitudinal Study (CHARLS)",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kai Yang;Rongchang Chen",
+    "id": "out-fe575c53013a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Association between cooking fuel exposure and respiratory health: Longitudinal evidence from the China Health and Retirement Longitudinal Study (CHARLS) — Kai Yang;Rongchang Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3504,
+       "end_char": 3688
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Early IL-17A Prevention Rather Than Late IL-17A Neutralization Attenuates Toluene Diisocyanate-Induced Mixed Granulocytic Asthma.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shuyu Chen;Li Yu;Yao Deng;Yuanyuan Liu;Lingwei Wang;Difei Li;Kai Yang;Shengming Liu;Ailin Tao;Rongchang Chen",
+    "id": "out-f5a8be918ebc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Early IL-17A Prevention Rather Than Late IL-17A Neutralization Attenuates Toluene Diisocyanate-Induced Mixed Granulocytic Asthma. — Shuyu Chen;Li Yu;Yao Deng;Yuanyuan Liu;Lingwei Wang;Difei Li;Kai Yang;Shengming Liu;Ailin Tao;Rongchang Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3693,
+       "end_char": 3939
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The value of radiomic features in chronic obstructive pulmonary disease assessment: a prospective study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kai Yang;Yuqiong Yang;Yan Kang;Zhenyu Liang;Fengyan Wang;Qiang Li;Jiaxuan Xu;Guoyan Tang;Rongchang Chen",
+    "id": "out-f0ef28430462",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The value of radiomic features in chronic obstructive pulmonary disease assessment: a prospective study — Kai Yang;Yuqiong Yang;Yan Kang;Zhenyu Liang;Fengyan Wang;Qiang Li;Jiaxuan Xu;Guoyan Tang;Rongchang Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3944,
+       "end_char": 4159
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目将统计模型与队列实际数据结合，期望给出具有临床应用价值的COPD病情进展早期预测模型。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-4cecaa5d5df8",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目将统计模型与队列实际数据结合，期望给出具有临床应用价值的COPD病情进展早期预测模型。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 1015,
-            "end_char": 1060
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": ".本项目通过对慢阻肺患者多个层面的数据进行分析，发现了一系列与慢阻肺诊断和预后相关的多组学标志物群，可用于慢阻肺疾病严重程度、肺功能变化、未来急性加重风险评估，未来可能为慢阻肺的二级预防和预后改善提供帮助，具有一定的临床应用前景。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-6e1508078e59",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": ".本项目通过对慢阻肺患者多个层面的数据进行分析，发现了一系列与慢阻肺诊断和预后相关的多组学标志物群，可用于慢阻肺疾病严重程度、肺功能变化、未来急性加重风险评估，未来可能为慢阻肺的二级预防和预后改善提供帮助，具有一定的临床应用前景。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3175,
-            "end_char": 3289
-          },
-          "version": "c84a918e9fa3fa67d057"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目将统计模型与队列实际数据结合，期望给出具有临床应用价值的COPD病情进展早期预测模型。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-4cecaa5d5df8",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目将统计模型与队列实际数据结合，期望给出具有临床应用价值的COPD病情进展早期预测模型。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 1015,
+       "end_char": 1060
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": ".本项目通过对慢阻肺患者多个层面的数据进行分析，发现了一系列与慢阻肺诊断和预后相关的多组学标志物群，可用于慢阻肺疾病严重程度、肺功能变化、未来急性加重风险评估，未来可能为慢阻肺的二级预防和预后改善提供帮助，具有一定的临床应用前景。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-6e1508078e59",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": ".本项目通过对慢阻肺患者多个层面的数据进行分析，发现了一系列与慢阻肺诊断和预后相关的多组学标志物群，可用于慢阻肺疾病严重程度、肺功能变化、未来急性加重风险评估，未来可能为慢阻肺的二级预防和预后改善提供帮助，具有一定的临床应用前景。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3175,
+       "end_char": 3289
+      },
+      "version": "c84a918e9fa3fa67d057"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "c84a918e9fa3fa67d057",
+ "source": {
+  "rel": "2022_2024_82103941_杨凯_基于慢阻肺分层特征的深度神经网络模型及病情进展早期预测模型研究.md",
+  "title": "2022_2024_82103941_杨凯_基于慢阻肺分层特征的深度神经网络模型及病情进展早期预测模型研究",
+  "kind": "text",
+  "sha256": "bd9ce92af986b5ddf018bde17dc7f8fb2d092f19b5c534bec7689ebb9ad1cd39",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.936345+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82103941_杨凯_基于慢阻肺分层特征的深度神经网络模型及病情进展早期预测模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "bd9ce92af986b5ddf018bde17dc7f8fb2d092f19b5c534bec7689ebb9ad1cd39",
+  "text_sha256": "bd9ce92af986b5ddf018bde17dc7f8fb2d092f19b5c534bec7689ebb9ad1cd39",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_82103941_杨凯_基于慢阻肺分层特征的深度神经网络模型及病情进展早期预测模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82103941",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "杨凯",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "暨南大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82103941"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.775157+00:00",
+   "ended_at": "2026-12-04T03:40:00.775182+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.781476+00:00"
 }

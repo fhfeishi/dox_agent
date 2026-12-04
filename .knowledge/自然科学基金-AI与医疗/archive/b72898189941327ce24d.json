@@ -1,317 +1,446 @@
 {
-  "doc_id": "b72898189941327ce24d",
-  "version": "a55bb7c0f91143e8f1ac",
-  "source_hash": "2248cadccf90a0a3176671eaa6245d5b432fbd74b0a5efff577dd271b62fbe4d",
+ "doc_id": "b72898189941327ce24d",
+ "version": "a55bb7c0f91143e8f1ac",
+ "source_hash": "2248cadccf90a0a3176671eaa6245d5b432fbd74b0a5efff577dd271b62fbe4d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:36.062121+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ad0402eba2a9",
-          "name": "电子病历患者表示学习",
-          "desc": "海量电子病历真实世界数据",
-          "evidence": [
-            {
-              "quote": "医院信息化带来的海量电子病历是极具价值的真实世界数据",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 648,
-                "end_char": 673
-              },
-              "version": "a55bb7c0f91143e8f1ac"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-973e184ed9cd",
-          "name": "人为指定特征费时费力，模型受主观因素影响大",
-          "desc": "目前电子病历建模研究",
-          "evidence": [
-            {
-              "quote": "目前，很多电子病历建模研究都是从繁杂的临床指标中人为指定特征，这样不仅费时费力，而且模型的效率和性能受主观因素影响大",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 765,
-                "end_char": 822
-              },
-              "version": "a55bb7c0f91143e8f1ac"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-37f014b9ec5f",
-          "name": "基于Transformer与交叉注意力的动态-静态特征融合表示网络",
-          "desc": "动态结构化特征患者表示",
-          "evidence": [
-            {
-              "quote": "提出了一种基于Transformer和交叉注意力机制的动态-静态特征融合表示的神经网络框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3213,
-                "end_char": 3257
-              },
-              "version": "a55bb7c0f91143e8f1ac"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ad0402eba2a9",
+      "name": "电子病历患者表示学习",
+      "desc": "海量电子病历真实世界数据",
+      "evidence": [
+       {
+        "quote": "医院信息化带来的海量电子病历是极具价值的真实世界数据",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 648,
+         "end_char": 673
         },
-        {
-          "id": "item-bd697e16748a",
-          "name": "支持模态缺失的结构化数据、文本与图像多模态融合表示方法",
-          "desc": "多模态患者表示",
-          "evidence": [
-            {
-              "quote": "提出了一种支持模态缺失的结构化数据、文本、图像的多模态融合表示方法，同时提出了基于多模态注意力门控机制的时序文本和时序结构化数据的融合模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3327,
-                "end_char": 3395
-              },
-              "version": "a55bb7c0f91143e8f1ac"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "a55bb7c0f91143e8f1ac"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-973e184ed9cd",
+      "name": "人为指定特征费时费力，模型受主观因素影响大",
+      "desc": "目前电子病历建模研究",
+      "evidence": [
+       {
+        "quote": "目前，很多电子病历建模研究都是从繁杂的临床指标中人为指定特征，这样不仅费时费力，而且模型的效率和性能受主观因素影响大",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 765,
+         "end_char": 822
+        },
+        "version": "a55bb7c0f91143e8f1ac"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-37f014b9ec5f",
+      "name": "基于Transformer与交叉注意力的动态-静态特征融合表示网络",
+      "desc": "动态结构化特征患者表示",
+      "evidence": [
+       {
+        "quote": "提出了一种基于Transformer和交叉注意力机制的动态-静态特征融合表示的神经网络框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3213,
+         "end_char": 3257
+        },
+        "version": "a55bb7c0f91143e8f1ac"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-bd697e16748a",
+      "name": "支持模态缺失的结构化数据、文本与图像多模态融合表示方法",
+      "desc": "多模态患者表示",
+      "evidence": [
+       {
+        "quote": "提出了一种支持模态缺失的结构化数据、文本、图像的多模态融合表示方法，同时提出了基于多模态注意力门控机制的时序文本和时序结构化数据的融合模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3327,
+         "end_char": 3395
+        },
+        "version": "a55bb7c0f91143e8f1ac"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于量表序列相似性的艾滋病患者精神状态聚类分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王牧雨;王妮;黄晓婕;陈卉",
-      "id": "out-989697fcb7cb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于量表序列相似性的艾滋病患者精神状态聚类分析 — 王牧雨;王妮;黄晓婕;陈卉",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3556,
-            "end_char": 3601
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Research on Multimodal Fusion of Temporal Electronic Medical Records",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Moxuan Ma;Muyu Wang;Binyu Gao;Yichen Li;Jun Huang;Hui Chen",
-      "id": "out-2f88a65d5f0d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Research on Multimodal Fusion of Temporal Electronic Medical Records — Moxuan Ma;Muyu Wang;Binyu Gao;Yichen Li;Jun Huang;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3606,
-            "end_char": 3741
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "中文影像学报告中的命名实体识别研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张志强;徐岩;黄艳群;王妮;杨正汉;陈卉;刘红蕾",
-      "id": "out-405428b74579",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 中文影像学报告中的命名实体识别研究 — 张志强;徐岩;黄艳群;王妮;杨正汉;陈卉;刘红蕾",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3746,
-            "end_char": 3796
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于居民健康大数据的肥胖与常见慢病关联规则分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈晨;王妮;黄艳群;周阳;李盛俊;陈卉",
-      "id": "out-3755c429e9e7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于居民健康大数据的肥胖与常见慢病关联规则分析 — 陈晨;王妮;黄艳群;周阳;李盛俊;陈卉",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3801,
-            "end_char": 3852
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Representation of time-varying and time-invariant EMR data and its application in modeling outcome prediction for heart failure patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yanqun Huang;Muyu Wang;Zhimin Zheng;Moxuan Ma;Xiaolu Fei;Lan Wei;Hui Chen",
-      "id": "out-127a0f1b7190",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Representation of time-varying and time-invariant EMR data and its application in modeling outcome prediction for heart failure patients — Yanqun Huang;Muyu Wang;Zhimin Zheng;Moxuan Ma;Xiaolu Fei;Lan Wei;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3857,
-            "end_char": 4075
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Improving the Performance of Outcome Prediction for Inpatients With Acute Myocardial Infarction Based on Embedding Representation Learned From Electronic Medical Records: Development and Validation Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yanqun Huang;Zhimin Zheng;Moxuan Ma;Xin Xin;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
-      "id": "out-cd6d31889a94",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Improving the Performance of Outcome Prediction for Inpatients With Acute Myocardial Infarction Based on Embedding Representation Learned From Electronic Medical Records: Development and Validation Study — Yanqun Huang;Zhimin Zheng;Moxuan Ma;Xin Xin;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4080,
-            "end_char": 4375
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Study on the Semi-supervised Learning-based Patient Similarity from Heterogeneous Electronic Medical Records",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ni Wang;Yanqun Huang;Honglei Liu;Zhiqiang Zhang;Lan Wei;Xiaolu Fei;Hui Chen",
-      "id": "out-a827e0f8fe0a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Study on the Semi-supervised Learning-based Patient Similarity from Heterogeneous Electronic Medical Records — Ni Wang;Yanqun Huang;Honglei Liu;Zhiqiang Zhang;Lan Wei;Xiaolu Fei;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4380,
-            "end_char": 4572
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Patient Representation From Structured Electronic Medical Records Based on Embedding Technique: Development and Validation Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yanqun Huang;Ni Wang;Zhiqiang Zhang;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
-      "id": "out-d9005259df1b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Patient Representation From Structured Electronic Medical Records Based on Embedding Technique: Development and Validation Study — Yanqun Huang;Ni Wang;Zhiqiang Zhang;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4577,
-            "end_char": 4789
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Use of BERT (Bidirectional Encoder Representations from Transformers)-Based Deep Learning Method for Extracting Evidences in Chinese Radiology Reports: Development of a Computer-Aided Liver Cancer Diagnosis Framework",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "HongLei Liu;Zhiqiang Zhang;Yan Xu;Ni Wang;Yanqun Huang;Zhanghan Yang;Rui Jiang;Hui Chen",
-      "id": "out-231786400d44",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Use of BERT (Bidirectional Encoder Representations from Transformers)-Based Deep Learning Method for Extracting Evidences in Chinese Radiology Reports: Development of a Computer-Aided Liver Cancer Diagnosis Framework — HongLei Liu;Zhiqiang Zhang;Yan Xu;Ni Wang;Yanqun Huang;Zhanghan Yang;Rui Jiang;Hui Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4794,
-            "end_char": 5106
-          },
-          "version": "a55bb7c0f91143e8f1ac"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于量表序列相似性的艾滋病患者精神状态聚类分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王牧雨;王妮;黄晓婕;陈卉",
+    "id": "out-989697fcb7cb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于量表序列相似性的艾滋病患者精神状态聚类分析 — 王牧雨;王妮;黄晓婕;陈卉",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3556,
+       "end_char": 3601
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Research on Multimodal Fusion of Temporal Electronic Medical Records",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Moxuan Ma;Muyu Wang;Binyu Gao;Yichen Li;Jun Huang;Hui Chen",
+    "id": "out-2f88a65d5f0d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Research on Multimodal Fusion of Temporal Electronic Medical Records — Moxuan Ma;Muyu Wang;Binyu Gao;Yichen Li;Jun Huang;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3606,
+       "end_char": 3741
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "中文影像学报告中的命名实体识别研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张志强;徐岩;黄艳群;王妮;杨正汉;陈卉;刘红蕾",
+    "id": "out-405428b74579",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 中文影像学报告中的命名实体识别研究 — 张志强;徐岩;黄艳群;王妮;杨正汉;陈卉;刘红蕾",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3746,
+       "end_char": 3796
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于居民健康大数据的肥胖与常见慢病关联规则分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈晨;王妮;黄艳群;周阳;李盛俊;陈卉",
+    "id": "out-3755c429e9e7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于居民健康大数据的肥胖与常见慢病关联规则分析 — 陈晨;王妮;黄艳群;周阳;李盛俊;陈卉",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3801,
+       "end_char": 3852
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Representation of time-varying and time-invariant EMR data and its application in modeling outcome prediction for heart failure patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yanqun Huang;Muyu Wang;Zhimin Zheng;Moxuan Ma;Xiaolu Fei;Lan Wei;Hui Chen",
+    "id": "out-127a0f1b7190",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Representation of time-varying and time-invariant EMR data and its application in modeling outcome prediction for heart failure patients — Yanqun Huang;Muyu Wang;Zhimin Zheng;Moxuan Ma;Xiaolu Fei;Lan Wei;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3857,
+       "end_char": 4075
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Improving the Performance of Outcome Prediction for Inpatients With Acute Myocardial Infarction Based on Embedding Representation Learned From Electronic Medical Records: Development and Validation Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yanqun Huang;Zhimin Zheng;Moxuan Ma;Xin Xin;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
+    "id": "out-cd6d31889a94",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Improving the Performance of Outcome Prediction for Inpatients With Acute Myocardial Infarction Based on Embedding Representation Learned From Electronic Medical Records: Development and Validation Study — Yanqun Huang;Zhimin Zheng;Moxuan Ma;Xin Xin;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4080,
+       "end_char": 4375
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Study on the Semi-supervised Learning-based Patient Similarity from Heterogeneous Electronic Medical Records",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ni Wang;Yanqun Huang;Honglei Liu;Zhiqiang Zhang;Lan Wei;Xiaolu Fei;Hui Chen",
+    "id": "out-a827e0f8fe0a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Study on the Semi-supervised Learning-based Patient Similarity from Heterogeneous Electronic Medical Records — Ni Wang;Yanqun Huang;Honglei Liu;Zhiqiang Zhang;Lan Wei;Xiaolu Fei;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4380,
+       "end_char": 4572
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Patient Representation From Structured Electronic Medical Records Based on Embedding Technique: Development and Validation Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yanqun Huang;Ni Wang;Zhiqiang Zhang;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
+    "id": "out-d9005259df1b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Patient Representation From Structured Electronic Medical Records Based on Embedding Technique: Development and Validation Study — Yanqun Huang;Ni Wang;Zhiqiang Zhang;Honglei Liu;Xiaolu Fei;Lan Wei;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4577,
+       "end_char": 4789
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Use of BERT (Bidirectional Encoder Representations from Transformers)-Based Deep Learning Method for Extracting Evidences in Chinese Radiology Reports: Development of a Computer-Aided Liver Cancer Diagnosis Framework",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "HongLei Liu;Zhiqiang Zhang;Yan Xu;Ni Wang;Yanqun Huang;Zhanghan Yang;Rui Jiang;Hui Chen",
+    "id": "out-231786400d44",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Use of BERT (Bidirectional Encoder Representations from Transformers)-Based Deep Learning Method for Extracting Evidences in Chinese Radiology Reports: Development of a Computer-Aided Liver Cancer Diagnosis Framework — HongLei Liu;Zhiqiang Zhang;Yan Xu;Ni Wang;Yanqun Huang;Zhanghan Yang;Rui Jiang;Hui Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4794,
+       "end_char": 5106
+      },
+      "version": "a55bb7c0f91143e8f1ac"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 9,
-    "listed": 9,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 9,
-        "extracted": 9
-      }
-    },
-    "consistent": true
+   "declared": 9,
+   "listed": 9,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 9,
+     "extracted": 9
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "a55bb7c0f91143e8f1ac",
+ "source": {
+  "rel": "2020_2023_81971707_陈卉_基于深度学习的混合特征患者表示方法及应用研究.md",
+  "title": "2020_2023_81971707_陈卉_基于深度学习的混合特征患者表示方法及应用研究",
+  "kind": "text",
+  "sha256": "2248cadccf90a0a3176671eaa6245d5b432fbd74b0a5efff577dd271b62fbe4d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.455102+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2023_81971707_陈卉_基于深度学习的混合特征患者表示方法及应用研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "2248cadccf90a0a3176671eaa6245d5b432fbd74b0a5efff577dd271b62fbe4d",
+  "text_sha256": "2248cadccf90a0a3176671eaa6245d5b432fbd74b0a5efff577dd271b62fbe4d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2020_2023_81971707_陈卉_基于深度学习的混合特征患者表示方法及应用研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "81971707",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "陈卉",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "首都医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81971707"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "50.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.145650+00:00",
+   "ended_at": "2026-12-04T03:39:59.145666+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.151816+00:00"
 }

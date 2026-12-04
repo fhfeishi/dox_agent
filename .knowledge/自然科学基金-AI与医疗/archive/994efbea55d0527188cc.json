@@ -1,198 +1,397 @@
 {
-  "doc_id": "994efbea55d0527188cc",
-  "version": "4c072bf332b852d4527b",
-  "source_hash": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+ "doc_id": "994efbea55d0527188cc",
+ "version": "4c072bf332b852d4527b",
+ "source_hash": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:50:36.674120+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9a72a8bfeba9",
-          "name": "肺癌EGFR-TKI疗效预测",
-          "desc": "EGFR突变TKI为一线首选",
-          "evidence": [
-            {
-              "quote": "临床上肺癌表皮生长因子受体（EGFR）突变的酪氨酸激酶抑制剂（TKI）靶向治疗为突变患者的一线首选治疗，但患者间疗效差异较大",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2641,
-                "end_char": 2702
-              },
-              "version": "4c072bf332b852d4527b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c0c02ef8f38b",
-          "name": "患者间TKI疗效差异较大",
-          "desc": "早期预测可调整治疗",
-          "evidence": [
-            {
-              "quote": "但患者间疗效差异较大",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2693,
-                "end_char": 2702
-              },
-              "version": "4c072bf332b852d4527b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-916a9d4fd71f",
-          "name": "基于病理图像的深度学习TKI疗效预测模型",
-          "desc": "回顾性与前瞻性验证",
-          "evidence": [
-            {
-              "quote": "在回顾性数据中，我们所构建模型对一代TKI治疗疗效具有较好的预测价值；在前瞻性数据中，我们进一步验证了模型的准确性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2829,
-                "end_char": 2885
-              },
-              "version": "4c072bf332b852d4527b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9a72a8bfeba9",
+      "name": "肺癌EGFR-TKI疗效预测",
+      "desc": "EGFR突变TKI为一线首选",
+      "evidence": [
+       {
+        "quote": "临床上肺癌表皮生长因子受体（EGFR）突变的酪氨酸激酶抑制剂（TKI）靶向治疗为突变患者的一线首选治疗，但患者间疗效差异较大",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2641,
+         "end_char": 2702
         },
-        {
-          "id": "item-3ac2fa2418a9",
-          "name": "病理图像标准化预处理条件",
-          "desc": "保证模型重复性",
-          "evidence": [
-            {
-              "quote": "本研究对图像的预处理流程进行探索，并制定了标准化预处理条件",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2906,
-                "end_char": 2934
-              },
-              "version": "4c072bf332b852d4527b"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "4c072bf332b852d4527b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c0c02ef8f38b",
+      "name": "患者间TKI疗效差异较大",
+      "desc": "早期预测可调整治疗",
+      "evidence": [
+       {
+        "quote": "但患者间疗效差异较大",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2693,
+         "end_char": 2702
+        },
+        "version": "4c072bf332b852d4527b"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-916a9d4fd71f",
+      "name": "基于病理图像的深度学习TKI疗效预测模型",
+      "desc": "回顾性与前瞻性验证",
+      "evidence": [
+       {
+        "quote": "在回顾性数据中，我们所构建模型对一代TKI治疗疗效具有较好的预测价值；在前瞻性数据中，我们进一步验证了模型的准确性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2829,
+         "end_char": 2885
+        },
+        "version": "4c072bf332b852d4527b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3ac2fa2418a9",
+      "name": "病理图像标准化预处理条件",
+      "desc": "保证模型重复性",
+      "evidence": [
+       {
+        "quote": "本研究对图像的预处理流程进行探索，并制定了标准化预处理条件",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2906,
+         "end_char": 2934
+        },
+        "version": "4c072bf332b852d4527b"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intratumoural microbiota: a new frontier in cancer development and therapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cao yaqi;Xia hui;Tan xueyun;Shi chunwei;Ma yanling;Meng daquan;Zhou mengmeng;Lv zhilei;Wang sufei;Jin yang",
-      "id": "out-fb0e659946ab",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intratumoural microbiota: a new frontier in cancer development and therapy — Cao yaqi;Xia hui;Tan xueyun;Shi chunwei;Ma yanling;Meng daquan;Zhou mengmeng;Lv zhilei;Wang sufei;Jin yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3010,
-            "end_char": 3199
-          },
-          "version": "4c072bf332b852d4527b"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intratumoural microbiota: a new frontier in cancer development and therapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cao yaqi;Xia hui;Tan xueyun;Shi chunwei;Ma yanling;Meng daquan;Zhou mengmeng;Lv zhilei;Wang sufei;Jin yang",
+    "id": "out-fb0e659946ab",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intratumoural microbiota: a new frontier in cancer development and therapy — Cao yaqi;Xia hui;Tan xueyun;Shi chunwei;Ma yanling;Meng daquan;Zhou mengmeng;Lv zhilei;Wang sufei;Jin yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3010,
+       "end_char": 3199
+      },
+      "version": "4c072bf332b852d4527b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "前期运用小样本回顾性病例的病理图像，我们初步构建的深度学习模型显示出较好的TKI疗效预测准确率，但在临床推广应用前尚存在模型的优化、模型重复性、流程标准化的问题有待进一步解决。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-5094e3f7c106",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "前期运用小样本回顾性病例的病理图像，我们初步构建的深度学习模型显示出较好的TKI疗效预测准确率，但在临床推广应用前尚存在模型的优化、模型重复性、流程标准化的问题有待进一步解决。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 848,
-            "end_char": 935
-          },
-          "version": "4c072bf332b852d4527b"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "更进一步，为了模型推广应用中的重复性，本研究对图像的预处理流程进行探索，并制定了标准化预处理条件。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-a669ff334fba",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "更进一步，为了模型推广应用中的重复性，本研究对图像的预处理流程进行探索，并制定了标准化预处理条件。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2887,
-            "end_char": 2935
-          },
-          "version": "4c072bf332b852d4527b"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "前期运用小样本回顾性病例的病理图像，我们初步构建的深度学习模型显示出较好的TKI疗效预测准确率，但在临床推广应用前尚存在模型的优化、模型重复性、流程标准化的问题有待进一步解决。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-5094e3f7c106",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "前期运用小样本回顾性病例的病理图像，我们初步构建的深度学习模型显示出较好的TKI疗效预测准确率，但在临床推广应用前尚存在模型的优化、模型重复性、流程标准化的问题有待进一步解决。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 848,
+       "end_char": 935
+      },
+      "version": "4c072bf332b852d4527b"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "更进一步，为了模型推广应用中的重复性，本研究对图像的预处理流程进行探索，并制定了标准化预处理条件。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-a669ff334fba",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "更进一步，为了模型推广应用中的重复性，本研究对图像的预处理流程进行探索，并制定了标准化预处理条件。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2887,
+       "end_char": 2935
+      },
+      "version": "4c072bf332b852d4527b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 1,
-    "listed": 1,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
-    },
-    "consistent": true
+   "declared": 1,
+   "listed": 1,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "4c072bf332b852d4527b",
+ "source": {
+  "rel": "2021_2023_82001988_吕志磊_基于病理图像深度学习预测肺癌EGFR-TKI治疗疗效的研究.md",
+  "title": "2021_2023_82001988_吕志磊_基于病理图像深度学习预测肺癌EGFR-TKI治疗疗效的研究",
+  "kind": "text",
+  "sha256": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.440468+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001988_吕志磊_基于病理图像深度学习预测肺癌EGFR-TKI治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+  "text_sha256": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于病理图像深度学习预测肺癌EGFR-TKI治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于病理图像深度学习预测肺癌EGFR-TKI治疗疗效的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001988",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82001988",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "华中科技大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 华中科技大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "吕志磊",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 吕志磊",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001988"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:32:04.388804+00:00",
+   "ended_at": "2026-12-04T03:32:23.483236+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a6f5e564d4e667b8897e731043799f8138c1d0e65e40b17b22809d3a6048af66",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:32:23.493619+00:00"
 }

@@ -1,228 +1,357 @@
 {
-  "doc_id": "d54bcd6881e83ad74c27",
-  "version": "fc8b7ea87f0b2f15096a",
-  "source_hash": "06317b898fddb58bba7cbce0f9b1a87d5c48d4c54fce61af4d39cc6587aba63d",
+ "doc_id": "d54bcd6881e83ad74c27",
+ "version": "fc8b7ea87f0b2f15096a",
+ "source_hash": "06317b898fddb58bba7cbce0f9b1a87d5c48d4c54fce61af4d39cc6587aba63d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:55.842974+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e218dcb0dea1",
-          "name": "结直肠癌肝转移MR生境成像",
-          "desc": "组织学异质性可视化",
-          "evidence": [
-            {
-              "quote": "本研究围绕MR多模态生境成像，从手术风险评估、治疗反应预测、影像-病理关联及临床转化四方面展开",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3076,
-                "end_char": 3122
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b9815ed41597",
-          "name": "CRLM组织学异质性高",
-          "desc": "术前精准评估、疗效预测与个体化决策是难点",
-          "evidence": [
-            {
-              "quote": "结直肠癌肝转移（CRLM）组织学异质性高，术前精准评估、早期疗效预测及个体化决策是临床诊疗难点",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3028,
-                "end_char": 3074
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d0593636f4a0",
-          "name": "多参数MR生境影像组学模型",
-          "desc": "需扩大切缘高风险患者识别",
-          "evidence": [
-            {
-              "quote": "基于多参数MR构建生境影像组学模型，验证集AUC达0.72",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3189,
-                "end_char": 3217
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e218dcb0dea1",
+      "name": "结直肠癌肝转移MR生境成像",
+      "desc": "组织学异质性可视化",
+      "evidence": [
+       {
+        "quote": "本研究围绕MR多模态生境成像，从手术风险评估、治疗反应预测、影像-病理关联及临床转化四方面展开",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3076,
+         "end_char": 3122
         },
-        {
-          "id": "item-1e21ac56f472",
-          "name": "整合时空生境特征的混合模型",
-          "desc": "预后分层，联合单细胞RNA测序",
-          "evidence": [
-            {
-              "quote": "构建整合时空生境特征的混合模型，测试集AUC达0.865",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3303,
-                "end_char": 3330
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ],
-          "role": "关键创新"
+        "version": "fc8b7ea87f0b2f15096a"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b9815ed41597",
+      "name": "CRLM组织学异质性高",
+      "desc": "术前精准评估、疗效预测与个体化决策是难点",
+      "evidence": [
+       {
+        "quote": "结直肠癌肝转移（CRLM）组织学异质性高，术前精准评估、早期疗效预测及个体化决策是临床诊疗难点",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3028,
+         "end_char": 3074
         },
-        {
-          "id": "item-c5fc56d2867b",
-          "name": "扩散峰度影像组学模型",
-          "desc": "化疗疗效预测",
-          "evidence": [
-            {
-              "quote": "构建扩散峰度影像组学模型，干预验证集ORR达77.1%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3471,
-                "end_char": 3497
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "fc8b7ea87f0b2f15096a"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7f4010572f8a",
-          "name": "4项MRI形态学特征模型",
-          "desc": "AUC 0.94",
-          "evidence": [
-            {
-              "quote": "基于4项MRI形态学特征构建模型，AUC达0.94",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3387,
-                "end_char": 3411
-              },
-              "version": "fc8b7ea87f0b2f15096a"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d0593636f4a0",
+      "name": "多参数MR生境影像组学模型",
+      "desc": "需扩大切缘高风险患者识别",
+      "evidence": [
+       {
+        "quote": "基于多参数MR构建生境影像组学模型，验证集AUC达0.72",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3189,
+         "end_char": 3217
+        },
+        "version": "fc8b7ea87f0b2f15096a"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-1e21ac56f472",
+      "name": "整合时空生境特征的混合模型",
+      "desc": "预后分层，联合单细胞RNA测序",
+      "evidence": [
+       {
+        "quote": "构建整合时空生境特征的混合模型，测试集AUC达0.865",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3303,
+         "end_char": 3330
+        },
+        "version": "fc8b7ea87f0b2f15096a"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c5fc56d2867b",
+      "name": "扩散峰度影像组学模型",
+      "desc": "化疗疗效预测",
+      "evidence": [
+       {
+        "quote": "构建扩散峰度影像组学模型，干预验证集ORR达77.1%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3471,
+         "end_char": 3497
+        },
+        "version": "fc8b7ea87f0b2f15096a"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7f4010572f8a",
+      "name": "4项MRI形态学特征模型",
+      "desc": "AUC 0.94",
+      "evidence": [
+       {
+        "quote": "基于4项MRI形态学特征构建模型，AUC达0.94",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3387,
+         "end_char": 3411
+        },
+        "version": "fc8b7ea87f0b2f15096a"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Whole tumor based texture analysis of magnetic resonance diffusion imaging for colorectal liver metastases: A prospective study for diffusion model comparison and early response biomarker",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yue Li;Huan Zhang;Lei Yue;Caixia Fu;Robert Grimm;Wenhua Li;Weijian Guo;Tong Tong",
-      "id": "out-a8c4b32b40b8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Whole tumor based texture analysis of magnetic resonance diffusion imaging for colorectal liver metastases: A prospective study for diffusion model comparison and early response biomarker — Yue Li;Huan Zhang;Lei Yue;Caixia Fu;Robert Grimm;Wenhua Li;Weijian Guo;Tong Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3668,
-            "end_char": 3944
-          },
-          "version": "fc8b7ea87f0b2f15096a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Improved treatment of colorectal liver metastases by early response evaluation and regimen adjustment: a prospective study of clinical functional MR-based modeling",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Wenhua;Zhang Huan;Gong Zhe;Li Yue;Chen Zhiyu;Zhu Xiaodong;Huang Mingzhu;Zhang Zhe;Wang Chenchen;Qiu Lixin;Geng Qirong;Chang Jinjia;Zhao Xiaoying;Sheng Xuedan;Zhang Wen;Tong Tong;Guo Weijian",
-      "id": "out-dc1c6ae070b2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Improved treatment of colorectal liver metastases by early response evaluation and regimen adjustment: a prospective study of clinical functional MR-based modeling — Li Wenhua;Zhang Huan;Gong Zhe;Li Yue;Chen Zhiyu;Zhu Xiaodong;Huang Mingzhu;Zhang Zhe;Wang Chenchen;Qiu Lixin;Geng Qirong;Chang Jinjia;Zhao Xiaoying;Sheng Xuedan;Zhang Wen;Tong Tong;Guo Weijian",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3949,
-            "end_char": 4313
-          },
-          "version": "fc8b7ea87f0b2f15096a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CapeOX as neoadjuvant chemotherapy for locally advanced rectal cancer: might less be more?",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guo Tianan;Liu Kai;Guo Yang;Zhang Huan;Zhu Zhonglin;Huang Dan;Cai Sanjun;Tong Tong;Zhou Xiaoyan;Xu Ye",
-      "id": "out-37250e13e90d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CapeOX as neoadjuvant chemotherapy for locally advanced rectal cancer: might less be more? — Guo Tianan;Liu Kai;Guo Yang;Zhang Huan;Zhu Zhonglin;Huang Dan;Cai Sanjun;Tong Tong;Zhou Xiaoyan;Xu Ye",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4318,
-            "end_char": 4518
-          },
-          "version": "fc8b7ea87f0b2f15096a"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Whole tumor based texture analysis of magnetic resonance diffusion imaging for colorectal liver metastases: A prospective study for diffusion model comparison and early response biomarker",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yue Li;Huan Zhang;Lei Yue;Caixia Fu;Robert Grimm;Wenhua Li;Weijian Guo;Tong Tong",
+    "id": "out-a8c4b32b40b8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Whole tumor based texture analysis of magnetic resonance diffusion imaging for colorectal liver metastases: A prospective study for diffusion model comparison and early response biomarker — Yue Li;Huan Zhang;Lei Yue;Caixia Fu;Robert Grimm;Wenhua Li;Weijian Guo;Tong Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3668,
+       "end_char": 3944
+      },
+      "version": "fc8b7ea87f0b2f15096a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Improved treatment of colorectal liver metastases by early response evaluation and regimen adjustment: a prospective study of clinical functional MR-based modeling",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Wenhua;Zhang Huan;Gong Zhe;Li Yue;Chen Zhiyu;Zhu Xiaodong;Huang Mingzhu;Zhang Zhe;Wang Chenchen;Qiu Lixin;Geng Qirong;Chang Jinjia;Zhao Xiaoying;Sheng Xuedan;Zhang Wen;Tong Tong;Guo Weijian",
+    "id": "out-dc1c6ae070b2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Improved treatment of colorectal liver metastases by early response evaluation and regimen adjustment: a prospective study of clinical functional MR-based modeling — Li Wenhua;Zhang Huan;Gong Zhe;Li Yue;Chen Zhiyu;Zhu Xiaodong;Huang Mingzhu;Zhang Zhe;Wang Chenchen;Qiu Lixin;Geng Qirong;Chang Jinjia;Zhao Xiaoying;Sheng Xuedan;Zhang Wen;Tong Tong;Guo Weijian",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3949,
+       "end_char": 4313
+      },
+      "version": "fc8b7ea87f0b2f15096a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CapeOX as neoadjuvant chemotherapy for locally advanced rectal cancer: might less be more?",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guo Tianan;Liu Kai;Guo Yang;Zhang Huan;Zhu Zhonglin;Huang Dan;Cai Sanjun;Tong Tong;Zhou Xiaoyan;Xu Ye",
+    "id": "out-37250e13e90d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CapeOX as neoadjuvant chemotherapy for locally advanced rectal cancer: might less be more? — Guo Tianan;Liu Kai;Guo Yang;Zhang Huan;Zhu Zhonglin;Huang Dan;Cai Sanjun;Tong Tong;Zhou Xiaoyan;Xu Ye",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4318,
+       "end_char": 4518
+      },
+      "version": "fc8b7ea87f0b2f15096a"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "fc8b7ea87f0b2f15096a",
+ "source": {
+  "rel": "2023_2025_82202101_张换_基于MR多模态生境成像的结直肠癌肝转移组织学异质性可视化分析及预后预测模型构建.md",
+  "title": "2023_2025_82202101_张换_基于MR多模态生境成像的结直肠癌肝转移组织学异质性可视化分析及预后预测模型构建",
+  "kind": "text",
+  "sha256": "06317b898fddb58bba7cbce0f9b1a87d5c48d4c54fce61af4d39cc6587aba63d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.637570+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202101_张换_基于MR多模态生境成像的结直肠癌肝转移组织学异质性可视化分析及预后预测模型构建.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "06317b898fddb58bba7cbce0f9b1a87d5c48d4c54fce61af4d39cc6587aba63d",
+  "text_sha256": "06317b898fddb58bba7cbce0f9b1a87d5c48d4c54fce61af4d39cc6587aba63d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202101_张换_基于MR多模态生境成像的结直肠癌肝转移组织学异质性可视化分析及预后预测模型构建",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202101",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "张换",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202101"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.892197+00:00",
+   "ended_at": "2026-12-04T03:39:59.892220+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.899137+00:00"
 }

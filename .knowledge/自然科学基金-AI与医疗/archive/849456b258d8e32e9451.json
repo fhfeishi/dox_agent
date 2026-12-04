@@ -1,434 +1,633 @@
 {
-  "doc_id": "849456b258d8e32e9451",
-  "version": "bedb708f989c6a38f0e6",
-  "source_hash": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+ "doc_id": "849456b258d8e32e9451",
+ "version": "bedb708f989c6a38f0e6",
+ "source_hash": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:47:16.938885+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-506853d36753",
-          "name": "脑胶质瘤瘤内基因异质性",
-          "desc": "时空异质性导致预后差异",
-          "evidence": [
-            {
-              "quote": "中枢神经系统恶性胶质瘤存在明显的肿瘤内基因时空异质性，这是导致患者预后差异大、放化疗效果不均一、靶向治疗疗效不持久的主要原因",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 655,
-                "end_char": 716
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-67fbfc5a99f8",
-          "name": "无创显示胶质瘤内基因异质性的技术缺失",
-          "desc": "精准诊疗技术难点",
-          "evidence": [
-            {
-              "quote": "目前，对于脑胶质瘤异质性的了解局限于对肿瘤样本的多点采样后测序，尚没有一种技术能够无创显示胶质瘤内基因异质性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 718,
-                "end_char": 771
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2d60fd6892af",
-          "name": "多中心磁共振影像规范化系统",
-          "desc": "统一模态、灰度分布和层间距",
-          "evidence": [
-            {
-              "quote": "针对脑胶质瘤磁共振影像的数据不规范性，提出了影像规范化系统，此系统可以将多中心磁共振影像重建为一个有着完整模态、一致的灰度分布以及统一的层间距的数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3126,
-                "end_char": 3200
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-506853d36753",
+      "name": "脑胶质瘤瘤内基因异质性",
+      "desc": "时空异质性导致预后差异",
+      "evidence": [
+       {
+        "quote": "中枢神经系统恶性胶质瘤存在明显的肿瘤内基因时空异质性，这是导致患者预后差异大、放化疗效果不均一、靶向治疗疗效不持久的主要原因",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 655,
+         "end_char": 716
         },
-        {
-          "id": "item-ece27f468f6b",
-          "name": "迁移学习影像组学建模与模拟退火超参数寻优",
-          "desc": "影像数据量不足",
-          "evidence": [
-            {
-              "quote": "针对影像数据量不充足情况下的建模问题，提出了迁移学习影像组学建模方案，并结合传统机器学习中的模拟退火算法解决模型训练中的超参数空间寻优问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3291,
-                "end_char": 3359
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "bedb708f989c6a38f0e6"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-26fb2716fec1",
-          "name": "规范化提升效果",
-          "desc": "分割Dice提高9%，分级AUC提高32%，IDH1预测提高25%",
-          "evidence": [
-            {
-              "quote": "规范化可使胶质瘤分割的Dice系数提高9%（P<.001），病理分级的AUC提高32%（P<.001），IDH1状态预测提高25%（P<.001）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3217,
-                "end_char": 3289
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-67fbfc5a99f8",
+      "name": "无创显示胶质瘤内基因异质性的技术缺失",
+      "desc": "精准诊疗技术难点",
+      "evidence": [
+       {
+        "quote": "目前，对于脑胶质瘤异质性的了解局限于对肿瘤样本的多点采样后测序，尚没有一种技术能够无创显示胶质瘤内基因异质性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 718,
+         "end_char": 771
         },
-        {
-          "id": "item-ccdcdc981e6e",
-          "name": "专利与转化",
-          "desc": "授权发明专利7项，第一期转化金额100万元",
-          "evidence": [
-            {
-              "quote": "已授权发明专利7项，脑胶质瘤无创基因诊断软件体系已进入临床转化，第一期转化金额100万元",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3506,
-                "end_char": 3549
-              },
-              "version": "bedb708f989c6a38f0e6"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "bedb708f989c6a38f0e6"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2d60fd6892af",
+      "name": "多中心磁共振影像规范化系统",
+      "desc": "统一模态、灰度分布和层间距",
+      "evidence": [
+       {
+        "quote": "针对脑胶质瘤磁共振影像的数据不规范性，提出了影像规范化系统，此系统可以将多中心磁共振影像重建为一个有着完整模态、一致的灰度分布以及统一的层间距的数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3126,
+         "end_char": 3200
+        },
+        "version": "bedb708f989c6a38f0e6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ece27f468f6b",
+      "name": "迁移学习影像组学建模与模拟退火超参数寻优",
+      "desc": "影像数据量不足",
+      "evidence": [
+       {
+        "quote": "针对影像数据量不充足情况下的建模问题，提出了迁移学习影像组学建模方案，并结合传统机器学习中的模拟退火算法解决模型训练中的超参数空间寻优问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3291,
+         "end_char": 3359
+        },
+        "version": "bedb708f989c6a38f0e6"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-26fb2716fec1",
+      "name": "规范化提升效果",
+      "desc": "分割Dice提高9%，分级AUC提高32%，IDH1预测提高25%",
+      "evidence": [
+       {
+        "quote": "规范化可使胶质瘤分割的Dice系数提高9%（P<.001），病理分级的AUC提高32%（P<.001），IDH1状态预测提高25%（P<.001）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3217,
+         "end_char": 3289
+        },
+        "version": "bedb708f989c6a38f0e6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ccdcdc981e6e",
+      "name": "专利与转化",
+      "desc": "授权发明专利7项，第一期转化金额100万元",
+      "evidence": [
+       {
+        "quote": "已授权发明专利7项，脑胶质瘤无创基因诊断软件体系已进入临床转化，第一期转化金额100万元",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3506,
+         "end_char": 3549
+        },
+        "version": "bedb708f989c6a38f0e6"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A novel image signature-based radiomics method to achieve precise diagnosis and prognostic stratification of gliomas",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huigao Luo;Qiyuan Zhuang;Yuanyuan Wang;Aibaidula Abudumijiti;Kuangyu Shi;Axel Rominger;Hong Chen;Zhong Yang;Vanessa Tran;Guoqing Wu;Zeju Li;Zhen Fan;Zengxin Qi;Yuxiao Guo;Jinhu Yu;Zhifeng Shi",
-      "id": "out-8931dce15d25",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A novel image signature-based radiomics method to achieve precise diagnosis and prognostic stratification of gliomas — Huigao Luo;Qiyuan Zhuang;Yuanyuan Wang;Aibaidula Abudumijiti;Kuangyu Shi;Axel Rominger;Hong Chen;Zhong Yang;Vanessa Tran;Guoqing Wu;Zeju Li;Zhen Fan;Zengxin Qi;Yuxiao Guo;Jinhu Yu;Zhifeng Shi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3569,
-            "end_char": 3885
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种脑胶质瘤浸润区域pH值测定方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "余锦华;李聪;隋安",
-      "id": "out-b0edbd13a15c",
-      "evidence": [
-        {
-          "quote": "[专利] 一种脑胶质瘤浸润区域pH值测定方法及系统 — 余锦华;李聪;隋安",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3890,
-            "end_char": 3926
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "组织病理图像细胞核分割以及染色风格规范化方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "周国辉;杨植若;余锦华",
-      "id": "out-f9e42385de38",
-      "evidence": [
-        {
-          "quote": "[专利] 组织病理图像细胞核分割以及染色风格规范化方法 — 周国辉;杨植若;余锦华",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3931,
-            "end_char": 3971
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MIL Normalization —— Prerequisites for Accurate MRI Radiomics Analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhaoyu Hu;Qiyuan Zhuang;YangXiao;Guoqing Wu;Zhifeng Shi;Liang Chen;Yuanyuan Wang;Jinhua Yu",
-      "id": "out-2ea1353b7cea",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MIL Normalization —— Prerequisites for Accurate MRI Radiomics Analysis — Zhaoyu Hu;Qiyuan Zhuang;YangXiao;Guoqing Wu;Zhifeng Shi;Liang Chen;Yuanyuan Wang;Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3976,
-            "end_char": 4145
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "中国生物医学工程竞赛——基于深度影像数据挖掘的脑胶质瘤精准诊断系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "余锦华;胡朝煜;陈茜;谢璇",
-      "id": "out-2b85dd9b7d14",
-      "evidence": [
-        {
-          "quote": "[奖励] 中国生物医学工程竞赛——基于深度影像数据挖掘的脑胶质瘤精准诊断系统 — 余锦华;胡朝煜;陈茜;谢璇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4150,
-            "end_char": 4203
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Automated quantitative analysis of blood flow in extracranial-intracranial arterial bypass based on indocyanine green angiography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhuoyun Jiang;Yu Lei;Liqiong Zhang;Wei Ni;Chao Gao;Xinjie Gao;Heng Yang;Jiabin Su;Weiping Xiao;Jinhua Yu;Yuxiang Gu",
-      "id": "out-99caea9b02ec",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Automated quantitative analysis of blood flow in extracranial-intracranial arterial bypass based on indocyanine green angiography — Zhuoyun Jiang;Yu Lei;Liqiong Zhang;Wei Ni;Chao Gao;Xinjie Gao;Heng Yang;Jiabin Su;Weiping Xiao;Jinhua Yu;Yuxiang Gu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4208,
-            "end_char": 4461
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Lymph node metastasis prediction of papillary thyroid carcinoma based on transfer learning radiomics",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jinhua Yu;Yinhui Deng;Tongtong Liu;Jin Zhou;Xiaohong Jia;Tianlei Xiao;Shicong Zhou;Jiawei Li;Yi Guo;Yuanyuan Wang;Jianqiao Zhou;Cai Chang",
-      "id": "out-41c5b911b27a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Lymph node metastasis prediction of papillary thyroid carcinoma based on transfer learning radiomics — Jinhua Yu;Yinhui Deng;Tongtong Liu;Jin Zhou;Xiaohong Jia;Tianlei Xiao;Shicong Zhou;Jiawei Li;Yi Guo;Yuanyuan Wang;Jianqiao Zhou;Cai Chang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4466,
-            "end_char": 4712
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Low‐rank fusion convolutional neural network for prediction of remission after stereotactic radiosurgery in patients with acromegaly: a proof‐of‐concept study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Nidan Qiao;Damin Yu;Guoqing Wu;Qilin Zhang;Boyuan Yao;Min He;Hongying Ye;Zhaoyun Zhang;Yongfei Wang;Hanfeng Wu;Yao Zhao;Jinhua Yu",
-      "id": "out-12ee9d7d6f6f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Low‐rank fusion convolutional neural network for prediction of remission after stereotactic radiosurgery in patients with acromegaly: a proof‐of‐concept study — Nidan Qiao;Damin Yu;Guoqing Wu;Qilin Zhang;Boyuan Yao;Min He;Hongying Ye;Zhaoyun Zhang;Yongfei Wang;Hanfeng Wu;Yao Zhao;Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4717,
-            "end_char": 5013
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "European Radiology高被引论文奖-Noninvasive IDH1 mutation estimation based on quantitative radiomics approach for grade II glioma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jinhua Yu",
-      "id": "out-2667b1c53902",
-      "evidence": [
-        {
-          "quote": "[奖励] European Radiology高被引论文奖-Noninvasive IDH1 mutation estimation based on quantitative radiomics approach for grade II glioma — Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5018,
-            "end_char": 5156
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Automatic multi-plaque tracking and segmentation in ultrasonic videos",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Leyin Li;Zhaoyu Hu;Yunqian Huang;Wenqian Zhu;Yuanyuan Wang;Man Chen;Jinhua Yu",
-      "id": "out-399fb1e30f3a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Automatic multi-plaque tracking and segmentation in ultrasonic videos — Leyin Li;Zhaoyu Hu;Yunqian Huang;Wenqian Zhu;Yuanyuan Wang;Man Chen;Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5162,
-            "end_char": 5317
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A novel image signature-based radiomics method to achieve precise diagnosis and prognostic stratification of gliomas",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huigao Luo;Qiyuan Zhuang;Yuanyuan Wang;Aibaidula Abudumijiti;Kuangyu Shi;Axel Rominger;Hong Chen;Zhong Yang;Vanessa Tran;Guoqing Wu;Zeju Li;Zhen Fan;Zengxin Qi;Yuxiao Guo;Jinhu Yu;Zhifeng Shi",
+    "id": "out-8931dce15d25",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A novel image signature-based radiomics method to achieve precise diagnosis and prognostic stratification of gliomas — Huigao Luo;Qiyuan Zhuang;Yuanyuan Wang;Aibaidula Abudumijiti;Kuangyu Shi;Axel Rominger;Hong Chen;Zhong Yang;Vanessa Tran;Guoqing Wu;Zeju Li;Zhen Fan;Zengxin Qi;Yuxiao Guo;Jinhu Yu;Zhifeng Shi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3569,
+       "end_char": 3885
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种脑胶质瘤浸润区域pH值测定方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "余锦华;李聪;隋安",
+    "id": "out-b0edbd13a15c",
+    "evidence": [
+     {
+      "quote": "[专利] 一种脑胶质瘤浸润区域pH值测定方法及系统 — 余锦华;李聪;隋安",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3890,
+       "end_char": 3926
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "组织病理图像细胞核分割以及染色风格规范化方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "周国辉;杨植若;余锦华",
+    "id": "out-f9e42385de38",
+    "evidence": [
+     {
+      "quote": "[专利] 组织病理图像细胞核分割以及染色风格规范化方法 — 周国辉;杨植若;余锦华",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3931,
+       "end_char": 3971
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MIL Normalization —— Prerequisites for Accurate MRI Radiomics Analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhaoyu Hu;Qiyuan Zhuang;YangXiao;Guoqing Wu;Zhifeng Shi;Liang Chen;Yuanyuan Wang;Jinhua Yu",
+    "id": "out-2ea1353b7cea",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MIL Normalization —— Prerequisites for Accurate MRI Radiomics Analysis — Zhaoyu Hu;Qiyuan Zhuang;YangXiao;Guoqing Wu;Zhifeng Shi;Liang Chen;Yuanyuan Wang;Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3976,
+       "end_char": 4145
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "中国生物医学工程竞赛——基于深度影像数据挖掘的脑胶质瘤精准诊断系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "余锦华;胡朝煜;陈茜;谢璇",
+    "id": "out-2b85dd9b7d14",
+    "evidence": [
+     {
+      "quote": "[奖励] 中国生物医学工程竞赛——基于深度影像数据挖掘的脑胶质瘤精准诊断系统 — 余锦华;胡朝煜;陈茜;谢璇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4150,
+       "end_char": 4203
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Automated quantitative analysis of blood flow in extracranial-intracranial arterial bypass based on indocyanine green angiography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhuoyun Jiang;Yu Lei;Liqiong Zhang;Wei Ni;Chao Gao;Xinjie Gao;Heng Yang;Jiabin Su;Weiping Xiao;Jinhua Yu;Yuxiang Gu",
+    "id": "out-99caea9b02ec",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Automated quantitative analysis of blood flow in extracranial-intracranial arterial bypass based on indocyanine green angiography — Zhuoyun Jiang;Yu Lei;Liqiong Zhang;Wei Ni;Chao Gao;Xinjie Gao;Heng Yang;Jiabin Su;Weiping Xiao;Jinhua Yu;Yuxiang Gu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4208,
+       "end_char": 4461
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Lymph node metastasis prediction of papillary thyroid carcinoma based on transfer learning radiomics",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jinhua Yu;Yinhui Deng;Tongtong Liu;Jin Zhou;Xiaohong Jia;Tianlei Xiao;Shicong Zhou;Jiawei Li;Yi Guo;Yuanyuan Wang;Jianqiao Zhou;Cai Chang",
+    "id": "out-41c5b911b27a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Lymph node metastasis prediction of papillary thyroid carcinoma based on transfer learning radiomics — Jinhua Yu;Yinhui Deng;Tongtong Liu;Jin Zhou;Xiaohong Jia;Tianlei Xiao;Shicong Zhou;Jiawei Li;Yi Guo;Yuanyuan Wang;Jianqiao Zhou;Cai Chang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4466,
+       "end_char": 4712
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Low‐rank fusion convolutional neural network for prediction of remission after stereotactic radiosurgery in patients with acromegaly: a proof‐of‐concept study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Nidan Qiao;Damin Yu;Guoqing Wu;Qilin Zhang;Boyuan Yao;Min He;Hongying Ye;Zhaoyun Zhang;Yongfei Wang;Hanfeng Wu;Yao Zhao;Jinhua Yu",
+    "id": "out-12ee9d7d6f6f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Low‐rank fusion convolutional neural network for prediction of remission after stereotactic radiosurgery in patients with acromegaly: a proof‐of‐concept study — Nidan Qiao;Damin Yu;Guoqing Wu;Qilin Zhang;Boyuan Yao;Min He;Hongying Ye;Zhaoyun Zhang;Yongfei Wang;Hanfeng Wu;Yao Zhao;Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4717,
+       "end_char": 5013
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "European Radiology高被引论文奖-Noninvasive IDH1 mutation estimation based on quantitative radiomics approach for grade II glioma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jinhua Yu",
+    "id": "out-2667b1c53902",
+    "evidence": [
+     {
+      "quote": "[奖励] European Radiology高被引论文奖-Noninvasive IDH1 mutation estimation based on quantitative radiomics approach for grade II glioma — Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5018,
+       "end_char": 5156
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Automatic multi-plaque tracking and segmentation in ultrasonic videos",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Leyin Li;Zhaoyu Hu;Yunqian Huang;Wenqian Zhu;Yuanyuan Wang;Man Chen;Jinhua Yu",
+    "id": "out-399fb1e30f3a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Automatic multi-plaque tracking and segmentation in ultrasonic videos — Leyin Li;Zhaoyu Hu;Yunqian Huang;Wenqian Zhu;Yuanyuan Wang;Man Chen;Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5162,
+       "end_char": 5317
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": ".项目在影像组学建模、多中心临床应用、多基因诊断体系建立三个方面取得了代表性研究成果。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-014f9ad94aa1",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": ".项目在影像组学建模、多中心临床应用、多基因诊断体系建立三个方面取得了代表性研究成果。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3083,
-            "end_char": 3125
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": ".发表受本项目资助标注论文9篇，研究成果除受到国内外同行积极引用及正面评价外，还获得了一系列国内外科技奖项：胶质瘤影像组学建模论文获得欧洲放射高被引论文奖；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c3911a413b8e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": ".发表受本项目资助标注论文9篇，研究成果除受到国内外同行积极引用及正面评价外，还获得了一系列国内外科技奖项：胶质瘤影像组学建模论文获得欧洲放射高被引论文奖；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3387,
-            "end_char": 3464
-          },
-          "version": "bedb708f989c6a38f0e6"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": ".项目在影像组学建模、多中心临床应用、多基因诊断体系建立三个方面取得了代表性研究成果。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-014f9ad94aa1",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": ".项目在影像组学建模、多中心临床应用、多基因诊断体系建立三个方面取得了代表性研究成果。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3083,
+       "end_char": 3125
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": ".发表受本项目资助标注论文9篇，研究成果除受到国内外同行积极引用及正面评价外，还获得了一系列国内外科技奖项：胶质瘤影像组学建模论文获得欧洲放射高被引论文奖；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c3911a413b8e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": ".发表受本项目资助标注论文9篇，研究成果除受到国内外同行积极引用及正面评价外，还获得了一系列国内外科技奖项：胶质瘤影像组学建模论文获得欧洲放射高被引论文奖；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3387,
+       "end_char": 3464
+      },
+      "version": "bedb708f989c6a38f0e6"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 10,
-    "listed": 10,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 6,
-        "extracted": 6
-      },
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "奖励/专著": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 10,
+   "listed": 10,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 6,
+     "extracted": 6
     },
-    "consistent": true
+    "专利": {
+     "listed": 2,
+     "extracted": 2
+    },
+    "奖励/专著": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "bedb708f989c6a38f0e6",
+ "source": {
+  "rel": "2020_2022_91959127_余锦华_基于影像组学的脑胶质瘤内基因异质性可视化及定量化研究.md",
+  "title": "2020_2022_91959127_余锦华_基于影像组学的脑胶质瘤内基因异质性可视化及定量化研究",
+  "kind": "text",
+  "sha256": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.695730+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2022_91959127_余锦华_基于影像组学的脑胶质瘤内基因异质性可视化及定量化研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+  "text_sha256": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于影像组学的脑胶质瘤内基因异质性可视化及定量化研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于影像组学的脑胶质瘤内基因异质性可视化及定量化研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "91959127",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 91959127",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "339",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 339",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 复旦大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "余锦华",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 余锦华",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2020-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2020-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:91959127"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "80.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 80.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:22:43.777432+00:00",
+   "ended_at": "2026-12-04T03:23:03.534592+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "8a6c50be6110202888bbe324442bf30fec6e1260e471b27c487c8c6c441ea7ca",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:23:03.541694+00:00"
 }

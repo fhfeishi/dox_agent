@@ -1,300 +1,499 @@
 {
-  "doc_id": "3803bc10909ca7323edc",
-  "version": "d02df289c2f213d6995f",
-  "source_hash": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+ "doc_id": "3803bc10909ca7323edc",
+ "version": "d02df289c2f213d6995f",
+ "source_hash": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:37:20.020043+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-05fc629ded56",
-          "name": "主动脉瓣狭窄超声心动图评估",
-          "desc": "关键影像技术",
-          "evidence": [
-            {
-              "quote": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2601,
-                "end_char": 2626
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a719d757fbf9",
-          "name": "评估依赖专业知识且耗时",
-          "desc": "临床应用瓶颈",
-          "evidence": [
-            {
-              "quote": "该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2629,
-                "end_char": 2662
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d75a8f6b2fba",
-          "name": "深度学习切面分类与AS检测框架",
-          "desc": "自动分类超声切面并检测AS",
-          "evidence": [
-            {
-              "quote": "本研究开发的深度学习框架，首先自动对超声心动图切面进行分类，检测主动脉瓣狭窄的存在",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2741,
-                "end_char": 2781
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-05fc629ded56",
+      "name": "主动脉瓣狭窄超声心动图评估",
+      "desc": "关键影像技术",
+      "evidence": [
+       {
+        "quote": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2601,
+         "end_char": 2626
         },
-        {
-          "id": "item-249df785e88f",
-          "name": "单一PLAX切面AS分级方法",
-          "desc": "避免依赖多普勒数据",
-          "evidence": [
-            {
-              "quote": "基于单个二维（2D）胸骨旁长轴（PLAX）视图对主动脉瓣狭窄进行分类，避免了对多普勒数据的依赖",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2835,
-                "end_char": 2881
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "d02df289c2f213d6995f"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7e889402503a",
-          "name": "AS检测性能",
-          "desc": "AUC 0.942，灵敏度0.904，特异性0.923",
-          "evidence": [
-            {
-              "quote": "曲线下面积（AUC）为0.942，灵敏度为0.904，特异性为0.923，准确性为0.922",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2991,
-                "end_char": 3036
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a719d757fbf9",
+      "name": "评估依赖专业知识且耗时",
+      "desc": "临床应用瓶颈",
+      "evidence": [
+       {
+        "quote": "该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2629,
+         "end_char": 2662
         },
-        {
-          "id": "item-59e61a918238",
-          "name": "严重AS分级AUC",
-          "desc": "0.976",
-          "evidence": [
-            {
-              "quote": "严重AS的AUC最高，为0.976（95%CI:0.953，1.0）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3220,
-                "end_char": 3253
-              },
-              "version": "d02df289c2f213d6995f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "d02df289c2f213d6995f"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d75a8f6b2fba",
+      "name": "深度学习切面分类与AS检测框架",
+      "desc": "自动分类超声切面并检测AS",
+      "evidence": [
+       {
+        "quote": "本研究开发的深度学习框架，首先自动对超声心动图切面进行分类，检测主动脉瓣狭窄的存在",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2741,
+         "end_char": 2781
+        },
+        "version": "d02df289c2f213d6995f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-249df785e88f",
+      "name": "单一PLAX切面AS分级方法",
+      "desc": "避免依赖多普勒数据",
+      "evidence": [
+       {
+        "quote": "基于单个二维（2D）胸骨旁长轴（PLAX）视图对主动脉瓣狭窄进行分类，避免了对多普勒数据的依赖",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2835,
+         "end_char": 2881
+        },
+        "version": "d02df289c2f213d6995f"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7e889402503a",
+      "name": "AS检测性能",
+      "desc": "AUC 0.942，灵敏度0.904，特异性0.923",
+      "evidence": [
+       {
+        "quote": "曲线下面积（AUC）为0.942，灵敏度为0.904，特异性为0.923，准确性为0.922",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2991,
+         "end_char": 3036
+        },
+        "version": "d02df289c2f213d6995f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-59e61a918238",
+      "name": "严重AS分级AUC",
+      "desc": "0.976",
+      "evidence": [
+       {
+        "quote": "严重AS的AUC最高，为0.976（95%CI:0.953，1.0）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3220,
+         "end_char": 3253
+        },
+        "version": "d02df289c2f213d6995f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-7e889402503a"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-7e889402503a"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-d75a8f6b2fba"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "曲线下面积（AUC）为0.942，灵敏度为0.904，特异性为0.923，准确性为0.922",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2991,
+       "end_char": 3036
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-d75a8f6b2fba"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "曲线下面积（AUC）为0.942，灵敏度为0.904，特异性为0.923，准确性为0.922",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2991,
-            "end_char": 3036
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    }
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Echocardiography-based AI for detection and quantification of atrial septal defect",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lin Xixiang;Yang Feifei;Chen Yixin;Chen Xu;Wang Wenjun;Li Wenxiu;Wang Qiushuang;Zhang Liwei;Li Xin;Deng Yujiao;Pu Haitao;Chen Xiaotian;Wang Xiao;Luo Dong;Zhang Peifang;Burkhoff Daniel;He Kunlun",
-      "id": "out-7d979b40f3a9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Echocardiography-based AI for detection and quantification of atrial septal defect — Lin Xixiang;Yang Feifei;Chen Yixin;Chen Xu;Wang Wenjun;Li Wenxiu;Wang Qiushuang;Zhang Liwei;Li Xin;Deng Yujiao;Pu Haitao;Chen Xiaotian;Wang Xiao;Luo Dong;Zhang Peifang;Burkhoff Daniel;He Kunlun",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3405,
-            "end_char": 3689
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning-assisted aortic stenosis detection and grading based on multiview versus single-view echocardiography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yang Feifei;Zhang Yongming;Gao Yufei;Wang Baoquan;Lin Xixiang;Chen Xu;Wang Qiushuang;Zhang Meiqing;Li Xin;Liu Bohan;Zhang Peifang;He Kunlun;Zhang Liwei",
-      "id": "out-97bd263fd1a6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning-assisted aortic stenosis detection and grading based on multiview versus single-view echocardiography — Yang Feifei;Zhang Yongming;Gao Yufei;Wang Baoquan;Lin Xixiang;Chen Xu;Wang Qiushuang;Zhang Meiqing;Li Xin;Liu Bohan;Zhang Peifang;He Kunlun;Zhang Liwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3694,
-            "end_char": 3969
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "不同严重程度主动脉瓣狭窄患者超声心动图参数进展的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "马佳;张丽伟;王秋霜;马永江;杨菲菲",
-      "id": "out-ab069ad7e165",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 不同严重程度主动脉瓣狭窄患者超声心动图参数进展的研究 — 马佳;张丽伟;王秋霜;马永江;杨菲菲",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3974,
-            "end_char": 4027
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于深度学习的超声心动图自动识别瓣膜反流",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "郭马特;宋艳杰;石婵;孙诗敏;马佳;刘博罕;王秋霜;张丽伟;杨菲菲",
-      "id": "out-b177ed2545ab",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于深度学习的超声心动图自动识别瓣膜反流 — 郭马特;宋艳杰;石婵;孙诗敏;马佳;刘博罕;王秋霜;张丽伟;杨菲菲",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4032,
-            "end_char": 4094
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Echocardiography-based AI for detection and quantification of atrial septal defect",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lin Xixiang;Yang Feifei;Chen Yixin;Chen Xu;Wang Wenjun;Li Wenxiu;Wang Qiushuang;Zhang Liwei;Li Xin;Deng Yujiao;Pu Haitao;Chen Xiaotian;Wang Xiao;Luo Dong;Zhang Peifang;Burkhoff Daniel;He Kunlun",
+    "id": "out-7d979b40f3a9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Echocardiography-based AI for detection and quantification of atrial septal defect — Lin Xixiang;Yang Feifei;Chen Yixin;Chen Xu;Wang Wenjun;Li Wenxiu;Wang Qiushuang;Zhang Liwei;Li Xin;Deng Yujiao;Pu Haitao;Chen Xiaotian;Wang Xiao;Luo Dong;Zhang Peifang;Burkhoff Daniel;He Kunlun",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3405,
+       "end_char": 3689
+      },
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning-assisted aortic stenosis detection and grading based on multiview versus single-view echocardiography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yang Feifei;Zhang Yongming;Gao Yufei;Wang Baoquan;Lin Xixiang;Chen Xu;Wang Qiushuang;Zhang Meiqing;Li Xin;Liu Bohan;Zhang Peifang;He Kunlun;Zhang Liwei",
+    "id": "out-97bd263fd1a6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning-assisted aortic stenosis detection and grading based on multiview versus single-view echocardiography — Yang Feifei;Zhang Yongming;Gao Yufei;Wang Baoquan;Lin Xixiang;Chen Xu;Wang Qiushuang;Zhang Meiqing;Li Xin;Liu Bohan;Zhang Peifang;He Kunlun;Zhang Liwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3694,
+       "end_char": 3969
+      },
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "不同严重程度主动脉瓣狭窄患者超声心动图参数进展的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "马佳;张丽伟;王秋霜;马永江;杨菲菲",
+    "id": "out-ab069ad7e165",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 不同严重程度主动脉瓣狭窄患者超声心动图参数进展的研究 — 马佳;张丽伟;王秋霜;马永江;杨菲菲",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3974,
+       "end_char": 4027
+      },
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于深度学习的超声心动图自动识别瓣膜反流",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "郭马特;宋艳杰;石婵;孙诗敏;马佳;刘博罕;王秋霜;张丽伟;杨菲菲",
+    "id": "out-b177ed2545ab",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于深度学习的超声心动图自动识别瓣膜反流 — 郭马特;宋艳杰;石婵;孙诗敏;马佳;刘博罕;王秋霜;张丽伟;杨菲菲",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4032,
+       "end_char": 4094
+      },
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术，但该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-61f158a89cd0",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术，但该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2601,
-            "end_char": 2663
-          },
-          "version": "d02df289c2f213d6995f"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术，但该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-61f158a89cd0",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "超声心动图是目前诊断和评估主动脉瓣狭窄的关键影像技术，但该技术需要专业知识和相当长的处理时间，导致其在临床应用中存在一些瓶颈。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2601,
+       "end_char": 2663
+      },
+      "version": "d02df289c2f213d6995f"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "d02df289c2f213d6995f",
+ "source": {
+  "rel": "2023_2025_82202265_杨菲菲_基于深度学习的超声心动图精准评估主动脉瓣狭窄的技术研究.md",
+  "title": "2023_2025_82202265_杨菲菲_基于深度学习的超声心动图精准评估主动脉瓣狭窄的技术研究",
+  "kind": "text",
+  "sha256": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.538969+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202265_杨菲菲_基于深度学习的超声心动图精准评估主动脉瓣狭窄的技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+  "text_sha256": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度学习的超声心动图精准评估主动脉瓣狭窄的技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于深度学习的超声心动图精准评估主动脉瓣狭窄的技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202265",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82202265",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国人民解放军总医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国人民解放军总医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "杨菲菲",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 杨菲菲",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202265"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:37:38.099508+00:00",
+   "ended_at": "2026-12-04T02:38:02.751561+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "661426e2fe50a87bdd39e59c7827274dbc000456faf4d3be7025730b312bd496",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:38:02.757657+00:00"
 }

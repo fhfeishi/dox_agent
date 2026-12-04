@@ -1,232 +1,361 @@
 {
-  "doc_id": "b95b2d7148da2ae1095c",
-  "version": "7f0b1681ad1e348022c7",
-  "source_hash": "9dab0f66aa90cad1036e28311a74870b2b6ccc1173c7447a79b365cdb79bc3e5",
+ "doc_id": "b95b2d7148da2ae1095c",
+ "version": "7f0b1681ad1e348022c7",
+ "source_hash": "9dab0f66aa90cad1036e28311a74870b2b6ccc1173c7447a79b365cdb79bc3e5",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:36.100313+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e5db7055fb23",
-          "name": "HCC术后早期复发预测",
-          "desc": "手术切除是首选治疗",
-          "evidence": [
-            {
-              "quote": "手术切除是早期肝细胞癌（HCC）患者首选治疗方案，但术后复发率高",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2935,
-                "end_char": 2966
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7006583d6446",
-          "name": "临床缺乏精准预测早期复发的方法",
-          "desc": "个性化治疗与随访",
-          "evidence": [
-            {
-              "quote": "精准预测早期HCC术后早期复发风险，对个性化治疗及随访策略的制定具有重要科学意义，但目前临床缺乏精准预测的方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2968,
-                "end_char": 3022
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-93edfed93770",
-          "name": "生境影像高阶相互作用模型",
-          "desc": "基于肿瘤增强CT，复发风险分层",
-          "evidence": [
-            {
-              "quote": "结果显示，利用肿瘤增强CT图像构建的生境影像高阶相互作用模型显示了显著的复发风险分层能力",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3356,
-                "end_char": 3399
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e5db7055fb23",
+      "name": "HCC术后早期复发预测",
+      "desc": "手术切除是首选治疗",
+      "evidence": [
+       {
+        "quote": "手术切除是早期肝细胞癌（HCC）患者首选治疗方案，但术后复发率高",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2935,
+         "end_char": 2966
         },
-        {
-          "id": "item-f3dc520cdff5",
-          "name": "基于深度学习的多模态融合模型",
-          "desc": "CT与病理WSI融合",
-          "evidence": [
-            {
-              "quote": "基于深度学习算法的多模态融合模型也展现了不错的预后预测性能（验证集AUC=0.84）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3404,
-                "end_char": 3445
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ],
-          "role": "关键创新"
+        "version": "7f0b1681ad1e348022c7"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7006583d6446",
+      "name": "临床缺乏精准预测早期复发的方法",
+      "desc": "个性化治疗与随访",
+      "evidence": [
+       {
+        "quote": "精准预测早期HCC术后早期复发风险，对个性化治疗及随访策略的制定具有重要科学意义，但目前临床缺乏精准预测的方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2968,
+         "end_char": 3022
         },
-        {
-          "id": "item-afc60e674486",
-          "name": "CellViT++病理WSI细胞核分割与分类",
-          "desc": "量化细胞核水平不均匀性",
-          "evidence": [
-            {
-              "quote": "采用CellViT++对病理WSIs进行细胞核分割和分类，利用全面的手工病理特征来量化细胞核水平的不均匀性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3225,
-                "end_char": 3277
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "7f0b1681ad1e348022c7"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2be67bc8a552",
-          "name": "多模态融合模型验证集AUC",
-          "desc": "0.84",
-          "evidence": [
-            {
-              "quote": "基于深度学习算法的多模态融合模型也展现了不错的预后预测性能（验证集AUC=0.84）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3404,
-                "end_char": 3445
-              },
-              "version": "7f0b1681ad1e348022c7"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-93edfed93770",
+      "name": "生境影像高阶相互作用模型",
+      "desc": "基于肿瘤增强CT，复发风险分层",
+      "evidence": [
+       {
+        "quote": "结果显示，利用肿瘤增强CT图像构建的生境影像高阶相互作用模型显示了显著的复发风险分层能力",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3356,
+         "end_char": 3399
+        },
+        "version": "7f0b1681ad1e348022c7"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-f3dc520cdff5",
+      "name": "基于深度学习的多模态融合模型",
+      "desc": "CT与病理WSI融合",
+      "evidence": [
+       {
+        "quote": "基于深度学习算法的多模态融合模型也展现了不错的预后预测性能（验证集AUC=0.84）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3404,
+         "end_char": 3445
+        },
+        "version": "7f0b1681ad1e348022c7"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-afc60e674486",
+      "name": "CellViT++病理WSI细胞核分割与分类",
+      "desc": "量化细胞核水平不均匀性",
+      "evidence": [
+       {
+        "quote": "采用CellViT++对病理WSIs进行细胞核分割和分类，利用全面的手工病理特征来量化细胞核水平的不均匀性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3225,
+         "end_char": 3277
+        },
+        "version": "7f0b1681ad1e348022c7"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2be67bc8a552",
+      "name": "多模态融合模型验证集AUC",
+      "desc": "0.84",
+      "evidence": [
+       {
+        "quote": "基于深度学习算法的多模态融合模型也展现了不错的预后预测性能（验证集AUC=0.84）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3404,
+         "end_char": 3445
+        },
+        "version": "7f0b1681ad1e348022c7"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Preoperative contrast-enhanced CT for predicting the macrotrabecular-massive subtype and its prognostic significance in hepatocellular carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Pinxiong;Yang Chuanyan;Pan Liping;Guo Qingxi;Han Pan;Luo Zeren;Cheng Zhitao;Leng Yanlin;Yang Lu;Tang Yong;Shu Jian",
-      "id": "out-c2a7b9799641",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Preoperative contrast-enhanced CT for predicting the macrotrabecular-massive subtype and its prognostic significance in hepatocellular carcinoma — Li Pinxiong;Yang Chuanyan;Pan Liping;Guo Qingxi;Han Pan;Luo Zeren;Cheng Zhitao;Leng Yanlin;Yang Lu;Tang Yong;Shu Jian",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3668,
-            "end_char": 3938
-          },
-          "version": "7f0b1681ad1e348022c7"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CT feature of irregular extensive ulceration as a predictor of liver metastasis in gastric gastrointestinal stromal tumours",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jinqiu Ruan;Yinfu He;Qingwan Li;Mingxia Song;Zhaojuan Jiang;Keyu Mao;Jing Ai;Ruiling Yang;Guangjun Yang;Pinxiong Li;Depei Gao;Zhenhui Li",
-      "id": "out-a384e65f1847",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CT feature of irregular extensive ulceration as a predictor of liver metastasis in gastric gastrointestinal stromal tumours — Jinqiu Ruan;Yinfu He;Qingwan Li;Mingxia Song;Zhaojuan Jiang;Keyu Mao;Jing Ai;Ruiling Yang;Guangjun Yang;Pinxiong Li;Depei Gao;Zhenhui Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3943,
-            "end_char": 4211
-          },
-          "version": "7f0b1681ad1e348022c7"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Preoperative contrast-enhanced CT for predicting the macrotrabecular-massive subtype and its prognostic significance in hepatocellular carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Pinxiong;Yang Chuanyan;Pan Liping;Guo Qingxi;Han Pan;Luo Zeren;Cheng Zhitao;Leng Yanlin;Yang Lu;Tang Yong;Shu Jian",
+    "id": "out-c2a7b9799641",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Preoperative contrast-enhanced CT for predicting the macrotrabecular-massive subtype and its prognostic significance in hepatocellular carcinoma — Li Pinxiong;Yang Chuanyan;Pan Liping;Guo Qingxi;Han Pan;Luo Zeren;Cheng Zhitao;Leng Yanlin;Yang Lu;Tang Yong;Shu Jian",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3668,
+       "end_char": 3938
+      },
+      "version": "7f0b1681ad1e348022c7"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CT feature of irregular extensive ulceration as a predictor of liver metastasis in gastric gastrointestinal stromal tumours",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jinqiu Ruan;Yinfu He;Qingwan Li;Mingxia Song;Zhaojuan Jiang;Keyu Mao;Jing Ai;Ruiling Yang;Guangjun Yang;Pinxiong Li;Depei Gao;Zhenhui Li",
+    "id": "out-a384e65f1847",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CT feature of irregular extensive ulceration as a predictor of liver metastasis in gastric gastrointestinal stromal tumours — Jinqiu Ruan;Yinfu He;Qingwan Li;Mingxia Song;Zhaojuan Jiang;Keyu Mao;Jing Ai;Ruiling Yang;Guangjun Yang;Pinxiong Li;Depei Gao;Zhenhui Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3943,
+       "end_char": 4211
+      },
+      "version": "7f0b1681ad1e348022c7"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "在本项目的资助下，在肿瘤影像学研究方面，项目组对肿瘤的常规临床检查中所蕴含的信息进行充分挖掘，为肿瘤的病理表型预测、疗效预测及预后预测提供了更多的参考和思路，具有一定的临床应用价值和研究意义。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-2b12edb2112e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "在本项目的资助下，在肿瘤影像学研究方面，项目组对肿瘤的常规临床检查中所蕴含的信息进行充分挖掘，为肿瘤的病理表型预测、疗效预测及预后预测提供了更多的参考和思路，具有一定的临床应用价值和研究意义。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3528,
-            "end_char": 3623
-          },
-          "version": "7f0b1681ad1e348022c7"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "在本项目的资助下，在肿瘤影像学研究方面，项目组对肿瘤的常规临床检查中所蕴含的信息进行充分挖掘，为肿瘤的病理表型预测、疗效预测及预后预测提供了更多的参考和思路，具有一定的临床应用价值和研究意义。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-2b12edb2112e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "在本项目的资助下，在肿瘤影像学研究方面，项目组对肿瘤的常规临床检查中所蕴含的信息进行充分挖掘，为肿瘤的病理表型预测、疗效预测及预后预测提供了更多的参考和思路，具有一定的临床应用价值和研究意义。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3528,
+       "end_char": 3623
+      },
+      "version": "7f0b1681ad1e348022c7"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "7f0b1681ad1e348022c7",
+ "source": {
+  "rel": "2023_2025_82202143_李品雄_基于CT多任务深度学习联合肿瘤免疫细胞空间分布预测HCC术后早期复发的研究.md",
+  "title": "2023_2025_82202143_李品雄_基于CT多任务深度学习联合肿瘤免疫细胞空间分布预测HCC术后早期复发的研究",
+  "kind": "text",
+  "sha256": "9dab0f66aa90cad1036e28311a74870b2b6ccc1173c7447a79b365cdb79bc3e5",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.851261+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202143_李品雄_基于CT多任务深度学习联合肿瘤免疫细胞空间分布预测HCC术后早期复发的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "9dab0f66aa90cad1036e28311a74870b2b6ccc1173c7447a79b365cdb79bc3e5",
+  "text_sha256": "9dab0f66aa90cad1036e28311a74870b2b6ccc1173c7447a79b365cdb79bc3e5",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202143_李品雄_基于CT多任务深度学习联合肿瘤免疫细胞空间分布预测HCC术后早期复发的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202143",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李品雄",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "西南医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202143"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.168726+00:00",
+   "ended_at": "2026-12-04T03:39:59.168746+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.174858+00:00"
 }

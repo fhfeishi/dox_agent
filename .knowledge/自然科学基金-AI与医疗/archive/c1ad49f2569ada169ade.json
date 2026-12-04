@@ -1,410 +1,539 @@
 {
-  "doc_id": "c1ad49f2569ada169ade",
-  "version": "542abd48a6153170052b",
-  "source_hash": "765f71e63797d64158e5f11caf04cd440440ee37ce188cb7ae0a450fe50c3fb8",
+ "doc_id": "c1ad49f2569ada169ade",
+ "version": "542abd48a6153170052b",
+ "source_hash": "765f71e63797d64158e5f11caf04cd440440ee37ce188cb7ae0a450fe50c3fb8",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:10.090358+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d6b6767258b7",
-          "name": "白癜风智能辅助诊断与病情评估",
-          "desc": "皮肤镜与多模态数据",
-          "evidence": [
-            {
-              "quote": "白癜风是以皮肤色素脱失为主要表现的常见皮肤疾病，临床上极易与其他皮肤白斑混淆导致误诊",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2871,
-                "end_char": 2912
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-082fcd2162ec",
-          "name": "易误诊且病情评估缺乏客观标准",
-          "desc": "治疗困难",
-          "evidence": [
-            {
-              "quote": "病情评估缺乏客观标准，导致治疗非常困难",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2915,
-                "end_char": 2933
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f1edded4ba86",
-          "name": "Swin Transformer Large皮肤镜分类框架",
-          "desc": "区分白癜风与其他色素减退性皮肤病",
-          "evidence": [
-            {
-              "quote": "创建了基于白癜风皮肤镜图像分类诊断的深度学习框架，其中Swin Transformer Large模型的分类性能最好",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3066,
-                "end_char": 3123
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d6b6767258b7",
+      "name": "白癜风智能辅助诊断与病情评估",
+      "desc": "皮肤镜与多模态数据",
+      "evidence": [
+       {
+        "quote": "白癜风是以皮肤色素脱失为主要表现的常见皮肤疾病，临床上极易与其他皮肤白斑混淆导致误诊",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2871,
+         "end_char": 2912
         },
-        {
-          "id": "item-e00067eadde3",
-          "name": "HSV转换与生成模型模拟Wood灯图像",
-          "desc": "缓解Wood灯数据稀缺",
-          "evidence": [
-            {
-              "quote": "利用HSV色彩转换和生成模型，实现了将白癜风患者原始图像转换为模拟临床Wood灯下的拍摄效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3313,
-                "end_char": 3358
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "542abd48a6153170052b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4b6a9ac43d10",
-          "name": "Swin Transformer Large分类性能",
-          "desc": "AUC 0.94，准确率93.82%",
-          "evidence": [
-            {
-              "quote": "其AUC值、准确率、灵敏度和特异度分别达0.94、93.82%、94.02% 和93.50%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3125,
-                "end_char": 3170
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-082fcd2162ec",
+      "name": "易误诊且病情评估缺乏客观标准",
+      "desc": "治疗困难",
+      "evidence": [
+       {
+        "quote": "病情评估缺乏客观标准，导致治疗非常困难",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2915,
+         "end_char": 2933
         },
-        {
-          "id": "item-0334dc57e7b1",
-          "name": "辅助诊断系统",
-          "desc": "皮肤镜辅助诊断系统与云裳智能皮肤病诊断系统",
-          "evidence": [
-            {
-              "quote": "开发了白癜风皮肤镜辅助诊断系统、云裳智能皮肤病诊断系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3380,
-                "end_char": 3406
-              },
-              "version": "542abd48a6153170052b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "542abd48a6153170052b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f1edded4ba86",
+      "name": "Swin Transformer Large皮肤镜分类框架",
+      "desc": "区分白癜风与其他色素减退性皮肤病",
+      "evidence": [
+       {
+        "quote": "创建了基于白癜风皮肤镜图像分类诊断的深度学习框架，其中Swin Transformer Large模型的分类性能最好",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3066,
+         "end_char": 3123
+        },
+        "version": "542abd48a6153170052b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-e00067eadde3",
+      "name": "HSV转换与生成模型模拟Wood灯图像",
+      "desc": "缓解Wood灯数据稀缺",
+      "evidence": [
+       {
+        "quote": "利用HSV色彩转换和生成模型，实现了将白癜风患者原始图像转换为模拟临床Wood灯下的拍摄效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3313,
+         "end_char": 3358
+        },
+        "version": "542abd48a6153170052b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4b6a9ac43d10",
+      "name": "Swin Transformer Large分类性能",
+      "desc": "AUC 0.94，准确率93.82%",
+      "evidence": [
+       {
+        "quote": "其AUC值、准确率、灵敏度和特异度分别达0.94、93.82%、94.02% 和93.50%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3125,
+         "end_char": 3170
+        },
+        "version": "542abd48a6153170052b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-0334dc57e7b1",
+      "name": "辅助诊断系统",
+      "desc": "皮肤镜辅助诊断系统与云裳智能皮肤病诊断系统",
+      "evidence": [
+       {
+        "quote": "开发了白癜风皮肤镜辅助诊断系统、云裳智能皮肤病诊断系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3380,
+         "end_char": 3406
+        },
+        "version": "542abd48a6153170052b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于迁移学习的皮肤镜图像分类模型的装置及训练方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李春英;李舒丽;郭森;陈健儒;贺楷乔;钟凡;张军鹏",
-      "id": "out-8aa975ce0718",
-      "evidence": [
-        {
-          "quote": "[专利] 基于迁移学习的皮肤镜图像分类模型的装置及训练方法 — 李春英;李舒丽;郭森;陈健儒;贺楷乔;钟凡;张军鹏",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3604,
-            "end_char": 3660
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "白癜风光疗复色模式的临床观察及其影响因素分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "贺楷乔;李舒丽;李柏樟;刘玲;李春英",
-      "id": "out-183423654ac0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 白癜风光疗复色模式的临床观察及其影响因素分析 — 贺楷乔;李舒丽;李柏樟;刘玲;李春英",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3665,
-            "end_char": 3714
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "转录因子TFAP2B在健康人及白癜风患者表皮黑色素细胞中的表达模式",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "马晶晶;亢盼;郭森;坚哲;李春英;李舒丽",
-      "id": "out-51ab7e86eb68",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 转录因子TFAP2B在健康人及白癜风患者表皮黑色素细胞中的表达模式 — 马晶晶;亢盼;郭森;坚哲;李春英;李舒丽",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3719,
-            "end_char": 3781
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Recent Advancements and Perspectives in the Diagnosis of Skin Diseases Using Machine Learning and Deep Learning: A Review",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junpeng Zhang;Fan Zhong;Kaiqiao He;Mengqi Ji;Shuli Li;Chunying Li",
-      "id": "out-70a9796770d8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Recent Advancements and Perspectives in the Diagnosis of Skin Diseases Using Machine Learning and Deep Learning: A Review — Junpeng Zhang;Fan Zhong;Kaiqiao He;Mengqi Ji;Shuli Li;Chunying Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3786,
-            "end_char": 3981
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Metabolomics Signature and Potential Application of Serum Polyunsaturated Fatty Acids Metabolism in Patients With Vitiligo.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhubiao Ye;Jianru Chen;Pengran Du;Qingrong Ni;Baizhang Li;Zhe Zhang;Qi Wang;Tingting Cui;Xiuli Yi;Chunying Li;Shuli Li",
-      "id": "out-503e71799ac2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Metabolomics Signature and Potential Application of Serum Polyunsaturated Fatty Acids Metabolism in Patients With Vitiligo. — Zhubiao Ye;Jianru Chen;Pengran Du;Qingrong Ni;Baizhang Li;Zhe Zhang;Qi Wang;Tingting Cui;Xiuli Yi;Chunying Li;Shuli Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3986,
-            "end_char": 4236
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CO 2点阵激光联合氟尿嘧啶/复方倍他米松注射液导入治疗白癜风的临床观察",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张倩;张金娥;郭森;宋璞;高琳;李春英",
-      "id": "out-c1d765b9bb9a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CO 2点阵激光联合氟尿嘧啶/复方倍他米松注射液导入治疗白癜风的临床观察 — 张倩;张金娥;郭森;宋璞;高琳;李春英",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4241,
-            "end_char": 4305
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "白癜风代谢重塑:进展和未来",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李春英;陈健儒;李舒丽",
-      "id": "out-4583e3fb09ec",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 白癜风代谢重塑:进展和未来 — 李春英;陈健儒;李舒丽",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4310,
-            "end_char": 4343
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Pharmacological inhibition of demethylzeylasteral on JAK-STAT signaling ameliorates vitiligo",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuqian Chang;Pan Kang;Tingting Cui;Weinan Guo;Weigang Zhang;Pengran Du;Xiuli Yi;Sen Guo;Tianwen Gao;Chunying Li;Shuli Li",
-      "id": "out-534170601b1b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Pharmacological inhibition of demethylzeylasteral on JAK-STAT signaling ameliorates vitiligo — Yuqian Chang;Pan Kang;Tingting Cui;Weinan Guo;Weigang Zhang;Pengran Du;Xiuli Yi;Sen Guo;Tianwen Gao;Chunying Li;Shuli Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4348,
-            "end_char": 4569
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Influences of vitiligo-associated characteristics on the occurrence of diabetes mellitus: Interactive analysis of a cross-sectional study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Baizhang Li;Guannan Zhu;Pan Kang;Jianru Chen;Kaiqiao He;Xinju Wang;Tianwen Gao;Chunying Li;Shuli Li",
-      "id": "out-8c43e8f27c03",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Influences of vitiligo-associated characteristics on the occurrence of diabetes mellitus: Interactive analysis of a cross-sectional study — Baizhang Li;Guannan Zhu;Pan Kang;Jianru Chen;Kaiqiao He;Xinju Wang;Tianwen Gao;Chunying Li;Shuli Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4574,
-            "end_char": 4819
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "白癜风黑素细胞损伤的关键机制与治疗新技术",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李春英;李舒丽;坚哲;石琼;刘玲;郭伟楠;易秀莉;郭森;宋璞;亢盼;高天文",
-      "id": "out-cb6f4c715ad9",
-      "evidence": [
-        {
-          "quote": "[奖励] 白癜风黑素细胞损伤的关键机制与治疗新技术 — 李春英;李舒丽;坚哲;石琼;刘玲;郭伟楠;易秀莉;郭森;宋璞;亢盼;高天文",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4825,
-            "end_char": 4889
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于迁移学习的皮肤镜图像分类模型的装置及训练方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李春英;李舒丽;郭森;陈健儒;贺楷乔;钟凡;张军鹏",
+    "id": "out-8aa975ce0718",
+    "evidence": [
+     {
+      "quote": "[专利] 基于迁移学习的皮肤镜图像分类模型的装置及训练方法 — 李春英;李舒丽;郭森;陈健儒;贺楷乔;钟凡;张军鹏",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3604,
+       "end_char": 3660
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "白癜风光疗复色模式的临床观察及其影响因素分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "贺楷乔;李舒丽;李柏樟;刘玲;李春英",
+    "id": "out-183423654ac0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 白癜风光疗复色模式的临床观察及其影响因素分析 — 贺楷乔;李舒丽;李柏樟;刘玲;李春英",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3665,
+       "end_char": 3714
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "转录因子TFAP2B在健康人及白癜风患者表皮黑色素细胞中的表达模式",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "马晶晶;亢盼;郭森;坚哲;李春英;李舒丽",
+    "id": "out-51ab7e86eb68",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 转录因子TFAP2B在健康人及白癜风患者表皮黑色素细胞中的表达模式 — 马晶晶;亢盼;郭森;坚哲;李春英;李舒丽",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3719,
+       "end_char": 3781
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Recent Advancements and Perspectives in the Diagnosis of Skin Diseases Using Machine Learning and Deep Learning: A Review",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junpeng Zhang;Fan Zhong;Kaiqiao He;Mengqi Ji;Shuli Li;Chunying Li",
+    "id": "out-70a9796770d8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Recent Advancements and Perspectives in the Diagnosis of Skin Diseases Using Machine Learning and Deep Learning: A Review — Junpeng Zhang;Fan Zhong;Kaiqiao He;Mengqi Ji;Shuli Li;Chunying Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3786,
+       "end_char": 3981
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Metabolomics Signature and Potential Application of Serum Polyunsaturated Fatty Acids Metabolism in Patients With Vitiligo.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhubiao Ye;Jianru Chen;Pengran Du;Qingrong Ni;Baizhang Li;Zhe Zhang;Qi Wang;Tingting Cui;Xiuli Yi;Chunying Li;Shuli Li",
+    "id": "out-503e71799ac2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Metabolomics Signature and Potential Application of Serum Polyunsaturated Fatty Acids Metabolism in Patients With Vitiligo. — Zhubiao Ye;Jianru Chen;Pengran Du;Qingrong Ni;Baizhang Li;Zhe Zhang;Qi Wang;Tingting Cui;Xiuli Yi;Chunying Li;Shuli Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3986,
+       "end_char": 4236
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CO 2点阵激光联合氟尿嘧啶/复方倍他米松注射液导入治疗白癜风的临床观察",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张倩;张金娥;郭森;宋璞;高琳;李春英",
+    "id": "out-c1d765b9bb9a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CO 2点阵激光联合氟尿嘧啶/复方倍他米松注射液导入治疗白癜风的临床观察 — 张倩;张金娥;郭森;宋璞;高琳;李春英",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4241,
+       "end_char": 4305
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "白癜风代谢重塑:进展和未来",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李春英;陈健儒;李舒丽",
+    "id": "out-4583e3fb09ec",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 白癜风代谢重塑:进展和未来 — 李春英;陈健儒;李舒丽",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4310,
+       "end_char": 4343
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Pharmacological inhibition of demethylzeylasteral on JAK-STAT signaling ameliorates vitiligo",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuqian Chang;Pan Kang;Tingting Cui;Weinan Guo;Weigang Zhang;Pengran Du;Xiuli Yi;Sen Guo;Tianwen Gao;Chunying Li;Shuli Li",
+    "id": "out-534170601b1b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Pharmacological inhibition of demethylzeylasteral on JAK-STAT signaling ameliorates vitiligo — Yuqian Chang;Pan Kang;Tingting Cui;Weinan Guo;Weigang Zhang;Pengran Du;Xiuli Yi;Sen Guo;Tianwen Gao;Chunying Li;Shuli Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4348,
+       "end_char": 4569
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Influences of vitiligo-associated characteristics on the occurrence of diabetes mellitus: Interactive analysis of a cross-sectional study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Baizhang Li;Guannan Zhu;Pan Kang;Jianru Chen;Kaiqiao He;Xinju Wang;Tianwen Gao;Chunying Li;Shuli Li",
+    "id": "out-8c43e8f27c03",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Influences of vitiligo-associated characteristics on the occurrence of diabetes mellitus: Interactive analysis of a cross-sectional study — Baizhang Li;Guannan Zhu;Pan Kang;Jianru Chen;Kaiqiao He;Xinju Wang;Tianwen Gao;Chunying Li;Shuli Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4574,
+       "end_char": 4819
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "白癜风黑素细胞损伤的关键机制与治疗新技术",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李春英;李舒丽;坚哲;石琼;刘玲;郭伟楠;易秀莉;郭森;宋璞;亢盼;高天文",
+    "id": "out-cb6f4c715ad9",
+    "evidence": [
+     {
+      "quote": "[奖励] 白癜风黑素细胞损伤的关键机制与治疗新技术 — 李春英;李舒丽;坚哲;石琼;刘玲;郭伟楠;易秀莉;郭森;宋璞;亢盼;高天文",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4825,
+       "end_char": 4889
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目申请方致力于白癜风的临床应用研究，积累了大量优质影像数据资源，合作团队在医学图像智能分析、病历文本挖掘和分类、生理数据采集系统研发等方面有扎实的技术储备。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c31fe1502262",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目申请方致力于白癜风的临床应用研究，积累了大量优质影像数据资源，合作团队在医学图像智能分析、病历文本挖掘和分类、生理数据采集系统研发等方面有扎实的技术储备。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 816,
-            "end_char": 895
-          },
-          "version": "542abd48a6153170052b"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目申请方致力于白癜风的临床应用研究，积累了大量优质影像数据资源，合作团队在医学图像智能分析、病历文本挖掘和分类、生理数据采集系统研发等方面有扎实的技术储备。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c31fe1502262",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目申请方致力于白癜风的临床应用研究，积累了大量优质影像数据资源，合作团队在医学图像智能分析、病历文本挖掘和分类、生理数据采集系统研发等方面有扎实的技术储备。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 816,
+       "end_char": 895
+      },
+      "version": "542abd48a6153170052b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 10,
-    "listed": 10,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 10,
+   "listed": 10,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "542abd48a6153170052b",
+ "source": {
+  "rel": "2022_2023_12126606_李春英_皮肤病智能辅助诊断的数学方法与系统.md",
+  "title": "2022_2023_12126606_李春英_皮肤病智能辅助诊断的数学方法与系统",
+  "kind": "text",
+  "sha256": "765f71e63797d64158e5f11caf04cd440440ee37ce188cb7ae0a450fe50c3fb8",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.872963+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2023_12126606_李春英_皮肤病智能辅助诊断的数学方法与系统.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "765f71e63797d64158e5f11caf04cd440440ee37ce188cb7ae0a450fe50c3fb8",
+  "text_sha256": "765f71e63797d64158e5f11caf04cd440440ee37ce188cb7ae0a450fe50c3fb8",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2023_12126606_李春英_皮肤病智能辅助诊断的数学方法与系统",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "12126606",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "80",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李春英",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第四军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:12126606"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "100.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.363233+00:00",
+   "ended_at": "2026-12-04T03:39:59.363249+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.369944+00:00"
 }

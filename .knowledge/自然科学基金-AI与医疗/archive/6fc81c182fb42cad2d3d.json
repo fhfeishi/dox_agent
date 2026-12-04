@@ -1,209 +1,408 @@
 {
-  "doc_id": "6fc81c182fb42cad2d3d",
-  "version": "147ba1a4087ab9588246",
-  "source_hash": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+ "doc_id": "6fc81c182fb42cad2d3d",
+ "version": "147ba1a4087ab9588246",
+ "source_hash": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:45:44.126948+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cff1c8475989",
-          "name": "肝细胞癌上皮间质转化无创评估",
-          "desc": "EMT是关键机制",
-          "evidence": [
-            {
-              "quote": "上皮间质转化（EMT）是其关键机制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2670,
-                "end_char": 2686
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-be86aab8b545",
-          "name": "缺乏预测HCC EMT的非侵入性方法",
-          "desc": "需识别EMT并抗EMT靶向治疗",
-          "evidence": [
-            {
-              "quote": "识别HCC是否发生EMT并采取抗EMT分子靶向治疗，是实现个体化诊疗新途径",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2688,
-                "end_char": 2724
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e516cb3df8d7",
-          "name": "MRI影像组学HCC EMT预测模型",
-          "desc": "裸鼠皮下移植瘤",
-          "evidence": [
-            {
-              "quote": "利用影像组学技术构建HCC EMT预测模型，结果显示模型可鉴别HCC EMT状态，验证集ROC曲线下面积（AUC值）为0.743",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2871,
-                "end_char": 2934
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cff1c8475989",
+      "name": "肝细胞癌上皮间质转化无创评估",
+      "desc": "EMT是关键机制",
+      "evidence": [
+       {
+        "quote": "上皮间质转化（EMT）是其关键机制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2670,
+         "end_char": 2686
         },
-        {
-          "id": "item-dcfd97081218",
-          "name": "microRNA-125b治疗疗效评估",
-          "desc": "Rad-Score",
-          "evidence": [
-            {
-              "quote": "进行荷瘤裸鼠microRNA-125b治疗实验，分析治疗后MRI图像，结果显示放射组学评分（Rad - Score）在治疗组和对照组间差异显著（P =0.025）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2986,
-                "end_char": 3066
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "147ba1a4087ab9588246"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6c669cdc8b20",
-          "name": "EMT预测模型验证集AUC",
-          "desc": "0.743",
-          "evidence": [
-            {
-              "quote": "验证集ROC曲线下面积（AUC值）为0.743",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2912,
-                "end_char": 2934
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-be86aab8b545",
+      "name": "缺乏预测HCC EMT的非侵入性方法",
+      "desc": "需识别EMT并抗EMT靶向治疗",
+      "evidence": [
+       {
+        "quote": "识别HCC是否发生EMT并采取抗EMT分子靶向治疗，是实现个体化诊疗新途径",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2688,
+         "end_char": 2724
         },
-        {
-          "id": "item-5c2190faad90",
-          "name": "Rad-Score与EMT标志物相关",
-          "desc": "E-cadherin负相关，Snail1正相关",
-          "evidence": [
-            {
-              "quote": "Rad - Score与E - cadherin染色评分显著负相关（相关系数=-0.39，p=0.012），与Snail1染色评分显著正相关（相关系数=0.34，p=0.031）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3068,
-                "end_char": 3156
-              },
-              "version": "147ba1a4087ab9588246"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "147ba1a4087ab9588246"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e516cb3df8d7",
+      "name": "MRI影像组学HCC EMT预测模型",
+      "desc": "裸鼠皮下移植瘤",
+      "evidence": [
+       {
+        "quote": "利用影像组学技术构建HCC EMT预测模型，结果显示模型可鉴别HCC EMT状态，验证集ROC曲线下面积（AUC值）为0.743",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2871,
+         "end_char": 2934
+        },
+        "version": "147ba1a4087ab9588246"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-dcfd97081218",
+      "name": "microRNA-125b治疗疗效评估",
+      "desc": "Rad-Score",
+      "evidence": [
+       {
+        "quote": "进行荷瘤裸鼠microRNA-125b治疗实验，分析治疗后MRI图像，结果显示放射组学评分（Rad - Score）在治疗组和对照组间差异显著（P =0.025）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2986,
+         "end_char": 3066
+        },
+        "version": "147ba1a4087ab9588246"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6c669cdc8b20",
+      "name": "EMT预测模型验证集AUC",
+      "desc": "0.743",
+      "evidence": [
+       {
+        "quote": "验证集ROC曲线下面积（AUC值）为0.743",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2912,
+         "end_char": 2934
+        },
+        "version": "147ba1a4087ab9588246"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-5c2190faad90",
+      "name": "Rad-Score与EMT标志物相关",
+      "desc": "E-cadherin负相关，Snail1正相关",
+      "evidence": [
+       {
+        "quote": "Rad - Score与E - cadherin染色评分显著负相关（相关系数=-0.39，p=0.012），与Snail1染色评分显著正相关（相关系数=0.34，p=0.031）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3068,
+         "end_char": 3156
+        },
+        "version": "147ba1a4087ab9588246"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development of a hepatocellular carcinoma imaging database and structured imaging reports based on PACS, HIS, and repository",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shi Yushu;Tao Yufeng;Li Jing;Li Zhi;Zhang Rui;Chen Feng",
-      "id": "out-736e9d82a917",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development of a hepatocellular carcinoma imaging database and structured imaging reports based on PACS, HIS, and repository — Shi Yushu;Tao Yufeng;Li Jing;Li Zhi;Zhang Rui;Chen Feng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3239,
-            "end_char": 3427
-          },
-          "version": "147ba1a4087ab9588246"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dynamic radiomics based on contrast-enhanced MRI for predicting microvascular invasion in hepatocellular carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Rui;Wang Yao;Li Zhi;Shi Yushu;Yu Danping;Huang Qiang;Chen Feng;Xiao Wenbo;Hong Yuan;Feng Zhan",
-      "id": "out-6716ef72e33d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Dynamic radiomics based on contrast-enhanced MRI for predicting microvascular invasion in hepatocellular carcinoma — Zhang Rui;Wang Yao;Li Zhi;Shi Yushu;Yu Danping;Huang Qiang;Chen Feng;Xiao Wenbo;Hong Yuan;Feng Zhan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3432,
-            "end_char": 3654
-          },
-          "version": "147ba1a4087ab9588246"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development of a hepatocellular carcinoma imaging database and structured imaging reports based on PACS, HIS, and repository",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shi Yushu;Tao Yufeng;Li Jing;Li Zhi;Zhang Rui;Chen Feng",
+    "id": "out-736e9d82a917",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development of a hepatocellular carcinoma imaging database and structured imaging reports based on PACS, HIS, and repository — Shi Yushu;Tao Yufeng;Li Jing;Li Zhi;Zhang Rui;Chen Feng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3239,
+       "end_char": 3427
+      },
+      "version": "147ba1a4087ab9588246"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dynamic radiomics based on contrast-enhanced MRI for predicting microvascular invasion in hepatocellular carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Rui;Wang Yao;Li Zhi;Shi Yushu;Yu Danping;Huang Qiang;Chen Feng;Xiao Wenbo;Hong Yuan;Feng Zhan",
+    "id": "out-6716ef72e33d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Dynamic radiomics based on contrast-enhanced MRI for predicting microvascular invasion in hepatocellular carcinoma — Zhang Rui;Wang Yao;Li Zhi;Shi Yushu;Yu Danping;Huang Qiang;Chen Feng;Xiao Wenbo;Hong Yuan;Feng Zhan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3432,
+       "end_char": 3654
+      },
+      "version": "147ba1a4087ab9588246"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "147ba1a4087ab9588246",
+ "source": {
+  "rel": "2022_2024_82101982_张瑞_基于MR影像组学预测肝细胞癌上皮间质转化及microRNA-125b靶向治疗疗效的实验研究.md",
+  "title": "2022_2024_82101982_张瑞_基于MR影像组学预测肝细胞癌上皮间质转化及microRNA-125b靶向治疗疗效的实验研究",
+  "kind": "text",
+  "sha256": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.299693+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82101982_张瑞_基于MR影像组学预测肝细胞癌上皮间质转化及microRNA-125b靶向治疗疗效的实验研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+  "text_sha256": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于MR影像组学预测肝细胞癌上皮间质转化及microRNA-125b靶向治疗疗效的实验研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于MR影像组学预测肝细胞癌上皮间质转化及microRNA-125b靶向治疗疗效的实验研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82101982",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82101982",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "浙江大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 浙江大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "张瑞",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 张瑞",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82101982"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:13:01.542030+00:00",
+   "ended_at": "2026-12-04T03:13:23.368889+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "4f186a5c54d904c9f64fa234d33528ec2081988063b0c943bbc92431d81a34ac",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:13:23.375281+00:00"
 }

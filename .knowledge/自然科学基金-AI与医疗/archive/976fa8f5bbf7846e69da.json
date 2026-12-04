@@ -1,312 +1,511 @@
 {
-  "doc_id": "976fa8f5bbf7846e69da",
-  "version": "53fd48a32dbe2994fcdb",
-  "source_hash": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+ "doc_id": "976fa8f5bbf7846e69da",
+ "version": "53fd48a32dbe2994fcdb",
+ "source_hash": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:50:36.579720+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f30111db999a",
-          "name": "局部进展期宫颈癌同步放化疗疗效预测",
-          "desc": "约30%患者治疗失败",
-          "evidence": [
-            {
-              "quote": "同步放化疗是局部进展期宫颈癌（LACC）的标准治疗方案，但仍有约30%的患者治疗失败",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2527,
-                "end_char": 2568
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b39598346395",
-          "name": "缺乏早期精准预测疗效的方法",
-          "desc": "临床",
-          "evidence": [
-            {
-              "quote": "目前临床上仍缺乏早期精准预测疗效的方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2570,
-                "end_char": 2588
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-71a08e6285f9",
-          "name": "跨模态无监督腹部多器官自动分割软件",
-          "desc": "盆腔结构与病灶精准高效分割",
-          "evidence": [
-            {
-              "quote": "研发“跨模态无监督腹部多器官自动分割软件”，实现盆腔结构与病灶的精准、高效自动分割",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2651,
-                "end_char": 2691
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f30111db999a",
+      "name": "局部进展期宫颈癌同步放化疗疗效预测",
+      "desc": "约30%患者治疗失败",
+      "evidence": [
+       {
+        "quote": "同步放化疗是局部进展期宫颈癌（LACC）的标准治疗方案，但仍有约30%的患者治疗失败",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2527,
+         "end_char": 2568
         },
-        {
-          "id": "item-6cfa406f4919",
-          "name": "淋巴结转移风险评分系统CeNScore",
-          "desc": "基于常规MRI并结合Node-RADS",
-          "evidence": [
-            {
-              "quote": "基于常规MRI构建淋巴结转移风险评分系统（CeNScore），并创新性提出与Node‑RADS结合的整合分层策略",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2696,
-                "end_char": 2751
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-49ff6eafc8af",
-          "name": "多模态影像与临床信息可解释机器学习疗效预测模型",
-          "desc": "同步放化疗疗效",
-          "evidence": [
-            {
-              "quote": "融合多模态影像特征与临床信息，构建可解释机器学习模型用于预测同步放化疗疗效",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2775,
-                "end_char": 2811
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "53fd48a32dbe2994fcdb"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-40c9d97e57cd",
-          "name": "CeNScore预测性能",
-          "desc": "训练集AUC 0.847，验证集0.818",
-          "evidence": [
-            {
-              "quote": "CeNScore系统在训练集和验证集中均表现出良好预测性能（AUC分别为0.847和0.818）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2858,
-                "end_char": 2905
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b39598346395",
+      "name": "缺乏早期精准预测疗效的方法",
+      "desc": "临床",
+      "evidence": [
+       {
+        "quote": "目前临床上仍缺乏早期精准预测疗效的方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2570,
+         "end_char": 2588
         },
-        {
-          "id": "item-7358db72337b",
-          "name": "疗效预测模型训练集AUC",
-          "desc": "0.837",
-          "evidence": [
-            {
-              "quote": "疗效预测模型在训练集中的AUC达0.837",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2907,
-                "end_char": 2927
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-26abd83cb0d0",
-          "name": "自动分割软件",
-          "desc": "获国家软件著作权1项",
-          "evidence": [
-            {
-              "quote": "研发的自动分割软件已获国家软件著作权1项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2837,
-                "end_char": 2856
-              },
-              "version": "53fd48a32dbe2994fcdb"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "53fd48a32dbe2994fcdb"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-71a08e6285f9",
+      "name": "跨模态无监督腹部多器官自动分割软件",
+      "desc": "盆腔结构与病灶精准高效分割",
+      "evidence": [
+       {
+        "quote": "研发“跨模态无监督腹部多器官自动分割软件”，实现盆腔结构与病灶的精准、高效自动分割",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2651,
+         "end_char": 2691
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6cfa406f4919",
+      "name": "淋巴结转移风险评分系统CeNScore",
+      "desc": "基于常规MRI并结合Node-RADS",
+      "evidence": [
+       {
+        "quote": "基于常规MRI构建淋巴结转移风险评分系统（CeNScore），并创新性提出与Node‑RADS结合的整合分层策略",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2696,
+         "end_char": 2751
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-49ff6eafc8af",
+      "name": "多模态影像与临床信息可解释机器学习疗效预测模型",
+      "desc": "同步放化疗疗效",
+      "evidence": [
+       {
+        "quote": "融合多模态影像特征与临床信息，构建可解释机器学习模型用于预测同步放化疗疗效",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2775,
+         "end_char": 2811
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-40c9d97e57cd",
+      "name": "CeNScore预测性能",
+      "desc": "训练集AUC 0.847，验证集0.818",
+      "evidence": [
+       {
+        "quote": "CeNScore系统在训练集和验证集中均表现出良好预测性能（AUC分别为0.847和0.818）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2858,
+         "end_char": 2905
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-7358db72337b",
+      "name": "疗效预测模型训练集AUC",
+      "desc": "0.837",
+      "evidence": [
+       {
+        "quote": "疗效预测模型在训练集中的AUC达0.837",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2907,
+         "end_char": 2927
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-26abd83cb0d0",
+      "name": "自动分割软件",
+      "desc": "获国家软件著作权1项",
+      "evidence": [
+       {
+        "quote": "研发的自动分割软件已获国家软件著作权1项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2837,
+         "end_char": 2856
+        },
+        "version": "53fd48a32dbe2994fcdb"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and evaluation of the mrTE scoring system for MRI-detected tumor deposits and extramural venous invasion in rectal cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haitao Huang;Weixiong Xu;Lili Feng;Min-Er Zhong;Yunrui Ye;Yulin Liu;Huifen Ye;Zhenhui Li;Yanfen Cui;Zaiyi Liu;Ke Zhao;Lifen Yan;Changhong Liang",
-      "id": "out-791978612941",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and evaluation of the mrTE scoring system for MRI-detected tumor deposits and extramural venous invasion in rectal cancer — Haitao Huang;Weixiong Xu;Lili Feng;Min-Er Zhong;Yunrui Ye;Yulin Liu;Huifen Ye;Zhenhui Li;Yanfen Cui;Zaiyi Liu;Ke Zhao;Lifen Yan;Changhong Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3026,
-            "end_char": 3311
-          },
-          "version": "53fd48a32dbe2994fcdb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of interpretable machine learning model for pretreatment predicting the response to targeted and immune therapy in hepatocellular carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huang Runqian;Liu Kaicai;Yan Lifen;Liu Zaiyi;Wu Lei;Wu Xingwang;Liang Changhong",
-      "id": "out-baef4ca97e69",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of interpretable machine learning model for pretreatment predicting the response to targeted and immune therapy in hepatocellular carcinoma — Huang Runqian;Liu Kaicai;Yan Lifen;Liu Zaiyi;Wu Lei;Wu Xingwang;Liang Changhong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3316,
-            "end_char": 3570
-          },
-          "version": "53fd48a32dbe2994fcdb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning-based prediction of axillary pathological complete response in patients with breast cancer using longitudinal multiregional ultrasound",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Yu;Wang Ying;Huang Jiaxin;Pei Shufang;Wang Yuxiang;Cui Yanfen;Yan Lifen;Yao Mengxia;Wang Yumeng;Zhu Zejun;Huang Chunwang;Liu Zaiyi;Liang Changhong;Shi Jiayao;Li Zhenhui;Pei Xiaoqing;Wu Lei",
-      "id": "out-834f4dc5ffbb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning-based prediction of axillary pathological complete response in patients with breast cancer using longitudinal multiregional ultrasound — Liu Yu;Wang Ying;Huang Jiaxin;Pei Shufang;Wang Yuxiang;Cui Yanfen;Yan Lifen;Yao Mengxia;Wang Yumeng;Zhu Zejun;Huang Chunwang;Liu Zaiyi;Liang Changhong;Shi Jiayao;Li Zhenhui;Pei Xiaoqing;Wu Lei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3575,
-            "end_char": 3924
-          },
-          "version": "53fd48a32dbe2994fcdb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Imaging findings of primary hepatic leiomyosarcoma: a case report and literature review",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lifen Yan;Runqian Huang;Shuting Chen;Jiawei Chen;Jinglei Li",
-      "id": "out-0ba1acb87619",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Imaging findings of primary hepatic leiomyosarcoma: a case report and literature review — Lifen Yan;Runqian Huang;Shuting Chen;Jiawei Chen;Jinglei Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3929,
-            "end_char": 4084
-          },
-          "version": "53fd48a32dbe2994fcdb"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and evaluation of the mrTE scoring system for MRI-detected tumor deposits and extramural venous invasion in rectal cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haitao Huang;Weixiong Xu;Lili Feng;Min-Er Zhong;Yunrui Ye;Yulin Liu;Huifen Ye;Zhenhui Li;Yanfen Cui;Zaiyi Liu;Ke Zhao;Lifen Yan;Changhong Liang",
+    "id": "out-791978612941",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and evaluation of the mrTE scoring system for MRI-detected tumor deposits and extramural venous invasion in rectal cancer — Haitao Huang;Weixiong Xu;Lili Feng;Min-Er Zhong;Yunrui Ye;Yulin Liu;Huifen Ye;Zhenhui Li;Yanfen Cui;Zaiyi Liu;Ke Zhao;Lifen Yan;Changhong Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3026,
+       "end_char": 3311
+      },
+      "version": "53fd48a32dbe2994fcdb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of interpretable machine learning model for pretreatment predicting the response to targeted and immune therapy in hepatocellular carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huang Runqian;Liu Kaicai;Yan Lifen;Liu Zaiyi;Wu Lei;Wu Xingwang;Liang Changhong",
+    "id": "out-baef4ca97e69",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of interpretable machine learning model for pretreatment predicting the response to targeted and immune therapy in hepatocellular carcinoma — Huang Runqian;Liu Kaicai;Yan Lifen;Liu Zaiyi;Wu Lei;Wu Xingwang;Liang Changhong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3316,
+       "end_char": 3570
+      },
+      "version": "53fd48a32dbe2994fcdb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning-based prediction of axillary pathological complete response in patients with breast cancer using longitudinal multiregional ultrasound",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Yu;Wang Ying;Huang Jiaxin;Pei Shufang;Wang Yuxiang;Cui Yanfen;Yan Lifen;Yao Mengxia;Wang Yumeng;Zhu Zejun;Huang Chunwang;Liu Zaiyi;Liang Changhong;Shi Jiayao;Li Zhenhui;Pei Xiaoqing;Wu Lei",
+    "id": "out-834f4dc5ffbb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning-based prediction of axillary pathological complete response in patients with breast cancer using longitudinal multiregional ultrasound — Liu Yu;Wang Ying;Huang Jiaxin;Pei Shufang;Wang Yuxiang;Cui Yanfen;Yan Lifen;Yao Mengxia;Wang Yumeng;Zhu Zejun;Huang Chunwang;Liu Zaiyi;Liang Changhong;Shi Jiayao;Li Zhenhui;Pei Xiaoqing;Wu Lei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3575,
+       "end_char": 3924
+      },
+      "version": "53fd48a32dbe2994fcdb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Imaging findings of primary hepatic leiomyosarcoma: a case report and literature review",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lifen Yan;Runqian Huang;Shuting Chen;Jiawei Chen;Jinglei Li",
+    "id": "out-0ba1acb87619",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Imaging findings of primary hepatic leiomyosarcoma: a case report and literature review — Lifen Yan;Runqian Huang;Shuting Chen;Jiawei Chen;Jinglei Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3929,
+       "end_char": 4084
+      },
+      "version": "53fd48a32dbe2994fcdb"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目通过整合影像组学与临床信息，结合自主工具研发与分层评估体系，为LACC疗效早期预测与个体化治疗提供了新的研究方法和技术支持，具有明确的临床应用与转化潜力。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-21cbef53f4c1",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目通过整合影像组学与临床信息，结合自主工具研发与分层评估体系，为LACC疗效早期预测与个体化治疗提供了新的研究方法和技术支持，具有明确的临床应用与转化潜力。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2929,
-            "end_char": 3008
-          },
-          "version": "53fd48a32dbe2994fcdb"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目通过整合影像组学与临床信息，结合自主工具研发与分层评估体系，为LACC疗效早期预测与个体化治疗提供了新的研究方法和技术支持，具有明确的临床应用与转化潜力。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-21cbef53f4c1",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目通过整合影像组学与临床信息，结合自主工具研发与分层评估体系，为LACC疗效早期预测与个体化治疗提供了新的研究方法和技术支持，具有明确的临床应用与转化潜力。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2929,
+       "end_char": 3008
+      },
+      "version": "53fd48a32dbe2994fcdb"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "53fd48a32dbe2994fcdb",
+ "source": {
+  "rel": "2023_2025_82202095_颜丽芬_基于MR影像组学和病理TILs特征精准预测局部进展期宫颈癌同步放化疗疗效的研究.md",
+  "title": "2023_2025_82202095_颜丽芬_基于MR影像组学和病理TILs特征精准预测局部进展期宫颈癌同步放化疗疗效的研究",
+  "kind": "text",
+  "sha256": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.617891+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202095_颜丽芬_基于MR影像组学和病理TILs特征精准预测局部进展期宫颈癌同步放化疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+  "text_sha256": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于MR影像组学和病理TILs特征精准预测局部进展期宫颈癌同步放化疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于MR影像组学和病理TILs特征精准预测局部进展期宫颈癌同步放化疗疗效的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202095",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82202095",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 南方医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "颜丽芬",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 颜丽芬",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202095"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:31:18.739209+00:00",
+   "ended_at": "2026-12-04T03:31:31.317082+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "b19a74312c79230efc759add54efd0d706ea3a81c8535540655b799874151d14",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:31:31.324621+00:00"
 }

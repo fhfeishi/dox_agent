@@ -1,278 +1,407 @@
 {
-  "doc_id": "fccf1cf46439806086f3",
-  "version": "3ab72fc660290bcd1e4e",
-  "source_hash": "c2ab6b8e77229feeb465792e17d15057a2b4ee940b9046209a179547b9811595",
+ "doc_id": "fccf1cf46439806086f3",
+ "version": "3ab72fc660290bcd1e4e",
+ "source_hash": "c2ab6b8e77229feeb465792e17d15057a2b4ee940b9046209a179547b9811595",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:45:04.228576+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b9b84147da82",
-          "name": "NE-GBM无创诊断",
-          "desc": "IDH野生-TERT启动子突变",
-          "evidence": [
-            {
-              "quote": "本课题紧随指南更新，通过对MRI数据行影像组学分析来实现NE-GBM无创性诊断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2584,
-                "end_char": 2622
-              },
-              "version": "3ab72fc660290bcd1e4e"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b9b84147da82",
+      "name": "NE-GBM无创诊断",
+      "desc": "IDH野生-TERT启动子突变",
+      "evidence": [
+       {
+        "quote": "本课题紧随指南更新，通过对MRI数据行影像组学分析来实现NE-GBM无创性诊断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2584,
+         "end_char": 2622
+        },
+        "version": "3ab72fc660290bcd1e4e"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1a993545a641",
-          "name": "非增强GBM难以与低级别星形细胞瘤鉴别",
-          "desc": "分子诊断GBM",
-          "evidence": [
-            {
-              "quote": "此类“分子诊断”的GBM在术前MRI上经常表现为非增强形式（NE-GBM），使之难以同低级别星形细胞瘤（LGA）鉴别",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2503,
-                "end_char": 2560
-              },
-              "version": "3ab72fc660290bcd1e4e"
-            }
-          ]
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1a993545a641",
+      "name": "非增强GBM难以与低级别星形细胞瘤鉴别",
+      "desc": "分子诊断GBM",
+      "evidence": [
+       {
+        "quote": "此类“分子诊断”的GBM在术前MRI上经常表现为非增强形式（NE-GBM），使之难以同低级别星形细胞瘤（LGA）鉴别",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2503,
+         "end_char": 2560
+        },
+        "version": "3ab72fc660290bcd1e4e"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-312ede5c5803",
-          "name": "LASSO特征筛选与多分类器影像组学模型",
-          "desc": "T1、T2、FLAIR、ADC，54个特征与年龄",
-          "evidence": [
-            {
-              "quote": "其中LASSO回归方法表现最优，其筛选出54个影像组学特征和年龄用于模型构建",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3054,
-                "end_char": 3091
-              },
-              "version": "3ab72fc660290bcd1e4e"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2d16d4f684db",
-          "name": "测试集性能",
-          "desc": "天坛测试集AUC 0.935，三博测试集0.969",
-          "evidence": [
-            {
-              "quote": "在天坛测试集上分别达到0.935和0.910；在三博测试集中分别为0.969和0.900",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3232,
-                "end_char": 3275
-              },
-              "version": "3ab72fc660290bcd1e4e"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-312ede5c5803",
+      "name": "LASSO特征筛选与多分类器影像组学模型",
+      "desc": "T1、T2、FLAIR、ADC，54个特征与年龄",
+      "evidence": [
+       {
+        "quote": "其中LASSO回归方法表现最优，其筛选出54个影像组学特征和年龄用于模型构建",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3054,
+         "end_char": 3091
+        },
+        "version": "3ab72fc660290bcd1e4e"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2d16d4f684db",
+      "name": "测试集性能",
+      "desc": "天坛测试集AUC 0.935，三博测试集0.969",
+      "evidence": [
+       {
+        "quote": "在天坛测试集上分别达到0.935和0.910；在三博测试集中分别为0.969和0.900",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3232,
+         "end_char": 3275
+        },
+        "version": "3ab72fc660290bcd1e4e"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Depression, anxiety and health-related quality of life in paediatric intracranial germ cell tumor survivors",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenyi Lv;Bo Li;Jin Feng;Li Chen;Xiaoguang Qiu;Shuai Liu",
-      "id": "out-449aade41928",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Depression, anxiety and health-related quality of life in paediatric intracranial germ cell tumor survivors — Wenyi Lv;Bo Li;Jin Feng;Li Chen;Xiaoguang Qiu;Shuai Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3393,
-            "end_char": 3564
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Segmentation Framework With Unsupervised Learning-Based Label Mapper for the Ventricular Target of Intracranial Germ Cell Tumor",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xianyu Wang;Shuai Liu;Ne Yang;Fang Chen;Longfei Ma;Guochen Ning;Hui Zhang;Xiaoguang Qiu;Hongen Liao",
-      "id": "out-bf82c0eb1c39",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Segmentation Framework With Unsupervised Learning-Based Label Mapper for the Ventricular Target of Intracranial Germ Cell Tumor — Xianyu Wang;Shuai Liu;Ne Yang;Fang Chen;Longfei Ma;Guochen Ning;Hui Zhang;Xiaoguang Qiu;Hongen Liao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3569,
-            "end_char": 3806
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The usefulness of [68Ga]Ga-DOTA-JR11 PET/CT in patients with meningioma: comparison with MRI",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peipei Wang;Shuai Liu;Xiaojie Li;Xing Liu;Shaowu Li;Zhen Wu;Xin Cheng",
-      "id": "out-59de3e2cc647",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The usefulness of [68Ga]Ga-DOTA-JR11 PET/CT in patients with meningioma: comparison with MRI — Peipei Wang;Shuai Liu;Xiaojie Li;Xing Liu;Shaowu Li;Zhen Wu;Xin Cheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3811,
-            "end_char": 3981
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "T-Cell Exhaustion Status Under High and Low Levels of Hypoxia-Inducible Factor 1α Expression in Glioma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shuai Liu;Xing Liu;Chuanbao Zhang;Wei Shan;Xiaoguang Qiu",
-      "id": "out-072f37e46aa8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] T-Cell Exhaustion Status Under High and Low Levels of Hypoxia-Inducible Factor 1α Expression in Glioma — Shuai Liu;Xing Liu;Chuanbao Zhang;Wei Shan;Xiaoguang Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3986,
-            "end_char": 4153
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "High-dose radiation associated with improved survival in IDH-wildtype low-grade glioma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shuai Liu;Yanwei Liu;Guanzhang Li;Jin Feng;Li Chen;Xiaoguang Qiu",
-      "id": "out-d159633dd5bc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] High-dose radiation associated with improved survival in IDH-wildtype low-grade glioma — Shuai Liu;Yanwei Liu;Guanzhang Li;Jin Feng;Li Chen;Xiaoguang Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4158,
-            "end_char": 4317
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "不同ATM基因表达水平的小脑幕上弥漫性胶质瘤中放射治疗剂量与生存预后的关系",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘帅;刘彦伟;刘幸;李一鸣;邱晓光",
-      "id": "out-5cbc67c4cd0a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 不同ATM基因表达水平的小脑幕上弥漫性胶质瘤中放射治疗剂量与生存预后的关系 — 刘帅;刘彦伟;刘幸;李一鸣;邱晓光",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4322,
-            "end_char": 4385
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Association of high‐dose radiotherapy with improved survival in patients with newly diagnosed low‐grade gliomas",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yanwei Liu;Shuai Liu;Guanzhang Li;Yanong Li;Li Chen;Jin Feng;Yong Yang;Tao Jiang;Xiaoguang Qiu",
-      "id": "out-df7c5bb95000",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Association of high‐dose radiotherapy with improved survival in patients with newly diagnosed low‐grade gliomas — Yanwei Liu;Shuai Liu;Guanzhang Li;Yanong Li;Li Chen;Jin Feng;Yong Yang;Tao Jiang;Xiaoguang Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4390,
-            "end_char": 4604
-          },
-          "version": "3ab72fc660290bcd1e4e"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Depression, anxiety and health-related quality of life in paediatric intracranial germ cell tumor survivors",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenyi Lv;Bo Li;Jin Feng;Li Chen;Xiaoguang Qiu;Shuai Liu",
+    "id": "out-449aade41928",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Depression, anxiety and health-related quality of life in paediatric intracranial germ cell tumor survivors — Wenyi Lv;Bo Li;Jin Feng;Li Chen;Xiaoguang Qiu;Shuai Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3393,
+       "end_char": 3564
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Segmentation Framework With Unsupervised Learning-Based Label Mapper for the Ventricular Target of Intracranial Germ Cell Tumor",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xianyu Wang;Shuai Liu;Ne Yang;Fang Chen;Longfei Ma;Guochen Ning;Hui Zhang;Xiaoguang Qiu;Hongen Liao",
+    "id": "out-bf82c0eb1c39",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Segmentation Framework With Unsupervised Learning-Based Label Mapper for the Ventricular Target of Intracranial Germ Cell Tumor — Xianyu Wang;Shuai Liu;Ne Yang;Fang Chen;Longfei Ma;Guochen Ning;Hui Zhang;Xiaoguang Qiu;Hongen Liao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3569,
+       "end_char": 3806
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The usefulness of [68Ga]Ga-DOTA-JR11 PET/CT in patients with meningioma: comparison with MRI",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peipei Wang;Shuai Liu;Xiaojie Li;Xing Liu;Shaowu Li;Zhen Wu;Xin Cheng",
+    "id": "out-59de3e2cc647",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The usefulness of [68Ga]Ga-DOTA-JR11 PET/CT in patients with meningioma: comparison with MRI — Peipei Wang;Shuai Liu;Xiaojie Li;Xing Liu;Shaowu Li;Zhen Wu;Xin Cheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3811,
+       "end_char": 3981
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "T-Cell Exhaustion Status Under High and Low Levels of Hypoxia-Inducible Factor 1α Expression in Glioma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shuai Liu;Xing Liu;Chuanbao Zhang;Wei Shan;Xiaoguang Qiu",
+    "id": "out-072f37e46aa8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] T-Cell Exhaustion Status Under High and Low Levels of Hypoxia-Inducible Factor 1α Expression in Glioma — Shuai Liu;Xing Liu;Chuanbao Zhang;Wei Shan;Xiaoguang Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3986,
+       "end_char": 4153
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "High-dose radiation associated with improved survival in IDH-wildtype low-grade glioma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shuai Liu;Yanwei Liu;Guanzhang Li;Jin Feng;Li Chen;Xiaoguang Qiu",
+    "id": "out-d159633dd5bc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] High-dose radiation associated with improved survival in IDH-wildtype low-grade glioma — Shuai Liu;Yanwei Liu;Guanzhang Li;Jin Feng;Li Chen;Xiaoguang Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4158,
+       "end_char": 4317
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "不同ATM基因表达水平的小脑幕上弥漫性胶质瘤中放射治疗剂量与生存预后的关系",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘帅;刘彦伟;刘幸;李一鸣;邱晓光",
+    "id": "out-5cbc67c4cd0a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 不同ATM基因表达水平的小脑幕上弥漫性胶质瘤中放射治疗剂量与生存预后的关系 — 刘帅;刘彦伟;刘幸;李一鸣;邱晓光",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4322,
+       "end_char": 4385
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Association of high‐dose radiotherapy with improved survival in patients with newly diagnosed low‐grade gliomas",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yanwei Liu;Shuai Liu;Guanzhang Li;Yanong Li;Li Chen;Jin Feng;Yong Yang;Tao Jiang;Xiaoguang Qiu",
+    "id": "out-df7c5bb95000",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Association of high‐dose radiotherapy with improved survival in patients with newly diagnosed low‐grade gliomas — Yanwei Liu;Shuai Liu;Guanzhang Li;Yanong Li;Li Chen;Jin Feng;Yong Yang;Tao Jiang;Xiaoguang Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4390,
+       "end_char": 4604
+      },
+      "version": "3ab72fc660290bcd1e4e"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 7,
-    "listed": 7,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      }
-    },
-    "consistent": true
+   "declared": 7,
+   "listed": 7,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "3ab72fc660290bcd1e4e",
+ "source": {
+  "rel": "2021_2023_82001778_刘帅_基于机器学习的多模态影像组学鉴别IDH野生-TERT启动子突变型较低级别胶质瘤.md",
+  "title": "2021_2023_82001778_刘帅_基于机器学习的多模态影像组学鉴别IDH野生-TERT启动子突变型较低级别胶质瘤",
+  "kind": "text",
+  "sha256": "c2ab6b8e77229feeb465792e17d15057a2b4ee940b9046209a179547b9811595",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.140186+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001778_刘帅_基于机器学习的多模态影像组学鉴别IDH野生-TERT启动子突变型较低级别胶质瘤.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "c2ab6b8e77229feeb465792e17d15057a2b4ee940b9046209a179547b9811595",
+  "text_sha256": "c2ab6b8e77229feeb465792e17d15057a2b4ee940b9046209a179547b9811595",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_82001778_刘帅_基于机器学习的多模态影像组学鉴别IDH野生-TERT启动子突变型较低级别胶质瘤",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82001778",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "刘帅",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "北京市神经外科研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001778"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.754239+00:00",
+   "ended_at": "2026-12-04T03:40:00.754256+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.760192+00:00"
 }

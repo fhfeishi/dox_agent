@@ -1,272 +1,401 @@
 {
-  "doc_id": "d525ea006fd7db71dccc",
-  "version": "3e7a85e1b47bd2d9ffd2",
-  "source_hash": "60c12705597d9820ff9c18eafd79a94ed10c3b8e85785a7be3ac6c80f5d01f2e",
+ "doc_id": "d525ea006fd7db71dccc",
+ "version": "3e7a85e1b47bd2d9ffd2",
+ "source_hash": "60c12705597d9820ff9c18eafd79a94ed10c3b8e85785a7be3ac6c80f5d01f2e",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:55.791410+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-acc4f4727bef",
-          "name": "肝癌消融术评估与LTP预测",
-          "desc": "增强MRI肝胆特异期",
-          "evidence": [
-            {
-              "quote": "本项目围绕此开展多模态影像深度学习技术研发",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2377,
-                "end_char": 2397
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d6ae852314db",
-          "name": "消融后局部肿瘤进展",
-          "desc": "精准分割与形变配准两大核心挑战",
-          "evidence": [
-            {
-              "quote": "早期肝癌消融治疗虽有一定成效，但术后局部肿瘤进展等问题影响治疗效果与患者生存质量",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2298,
-                "end_char": 2337
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6ea56ca70e4b",
-          "name": "基于SAM的跨模态分割方案",
-          "desc": "仅用单模态标注",
-          "evidence": [
-            {
-              "quote": "提出基于 SAM 模型构建跨模态分割方案",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2452,
-                "end_char": 2471
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-acc4f4727bef",
+      "name": "肝癌消融术评估与LTP预测",
+      "desc": "增强MRI肝胆特异期",
+      "evidence": [
+       {
+        "quote": "本项目围绕此开展多模态影像深度学习技术研发",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2377,
+         "end_char": 2397
         },
-        {
-          "id": "item-00b4c2b671cb",
-          "name": "DRRA - MaskVC刚柔混合配准方法",
-          "desc": "注意力引导特征屏蔽与体积保持约束",
-          "evidence": [
-            {
-              "quote": "创新性提出基于注意力引导特征屏蔽与体积保持约束的刚柔混合配准方法（DRRA - MaskVC）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2642,
-                "end_char": 2688
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-e296c76dd887",
-          "name": "术前影像组学评分系统I - score",
-          "desc": "钆塞酸增强MRI",
-          "evidence": [
-            {
-              "quote": "开发基于钆塞酸增强 MRI 的术前影像组学评分系统（I - score）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2837,
-                "end_char": 2872
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-586c76d02429",
-          "name": "分割DSC",
-          "desc": "88.1 ± 5.1，减少70%人工标注工作量",
-          "evidence": [
-            {
-              "quote": "DSC 达到 88.1 ± 5.1，NSD 为 89.9 ± 6.7，显著优于其他方法，且减少 70%人工标注工作量",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2550,
-                "end_char": 2607
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d6ae852314db",
+      "name": "消融后局部肿瘤进展",
+      "desc": "精准分割与形变配准两大核心挑战",
+      "evidence": [
+       {
+        "quote": "早期肝癌消融治疗虽有一定成效，但术后局部肿瘤进展等问题影响治疗效果与患者生存质量",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2298,
+         "end_char": 2337
         },
-        {
-          "id": "item-476dc178cdac",
-          "name": "I-score AUC",
-          "desc": "0.93、0.86、0.84",
-          "evidence": [
-            {
-              "quote": "在训练集与两个外部验证集中效能优异（AUC = 0.93，0.86，0.84）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2914,
-                "end_char": 2952
-              },
-              "version": "3e7a85e1b47bd2d9ffd2"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6ea56ca70e4b",
+      "name": "基于SAM的跨模态分割方案",
+      "desc": "仅用单模态标注",
+      "evidence": [
+       {
+        "quote": "提出基于 SAM 模型构建跨模态分割方案",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2452,
+         "end_char": 2471
+        },
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-00b4c2b671cb",
+      "name": "DRRA - MaskVC刚柔混合配准方法",
+      "desc": "注意力引导特征屏蔽与体积保持约束",
+      "evidence": [
+       {
+        "quote": "创新性提出基于注意力引导特征屏蔽与体积保持约束的刚柔混合配准方法（DRRA - MaskVC）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2642,
+         "end_char": 2688
+        },
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-e296c76dd887",
+      "name": "术前影像组学评分系统I - score",
+      "desc": "钆塞酸增强MRI",
+      "evidence": [
+       {
+        "quote": "开发基于钆塞酸增强 MRI 的术前影像组学评分系统（I - score）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2837,
+         "end_char": 2872
+        },
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-586c76d02429",
+      "name": "分割DSC",
+      "desc": "88.1 ± 5.1，减少70%人工标注工作量",
+      "evidence": [
+       {
+        "quote": "DSC 达到 88.1 ± 5.1，NSD 为 89.9 ± 6.7，显著优于其他方法，且减少 70%人工标注工作量",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2550,
+         "end_char": 2607
+        },
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-476dc178cdac",
+      "name": "I-score AUC",
+      "desc": "0.93、0.86、0.84",
+      "evidence": [
+       {
+        "quote": "在训练集与两个外部验证集中效能优异（AUC = 0.93，0.86，0.84）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2914,
+         "end_char": 2952
+        },
+        "version": "3e7a85e1b47bd2d9ffd2"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Unsupervised Cross-Modality MR Image Segmentation Via Prompt-Driven Foundation Model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenao Ma;Kan He;Jingfeng Zhang;Hongbin Wang;Lei Zhang;Kun Zhang;Qi Yang;Lap Yin Wong;Wen Shen;Huimao Zhang;Qi Dou",
-      "id": "out-399458d3d7c4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Unsupervised Cross-Modality MR Image Segmentation Via Prompt-Driven Foundation Model — Wenao Ma;Kan He;Jingfeng Zhang;Hongbin Wang;Lei Zhang;Kun Zhang;Qi Yang;Lap Yin Wong;Wen Shen;Huimao Zhang;Qi Dou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3101,
-            "end_char": 3307
-          },
-          "version": "3e7a85e1b47bd2d9ffd2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Gadoxetic Acid-enhanced MRI Scoring Model to Predict Pathologic Features of Hepatocellular Carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Kun;He Kan;Zhang Lei;Li Wen-Cui;Xie Shuang-Shuang;Cui Ying-Zhu;Lin Li-Ying;Shen Zhi-Wei;Xia Shuang;Su Xiao-Min;Zhang Hui-Mao;Ye Zhao-Xiang;Shen Wen",
-      "id": "out-9c0e42f04da0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Gadoxetic Acid-enhanced MRI Scoring Model to Predict Pathologic Features of Hepatocellular Carcinoma — Zhang Kun;He Kan;Zhang Lei;Li Wen-Cui;Xie Shuang-Shuang;Cui Ying-Zhu;Lin Li-Ying;Shen Zhi-Wei;Xia Shuang;Su Xiao-Min;Zhang Hui-Mao;Ye Zhao-Xiang;Shen Wen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3312,
-            "end_char": 3574
-          },
-          "version": "3e7a85e1b47bd2d9ffd2"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Conventional and artificial intelligence-based computed tomography and magnetic resonance imaging quantitative techniques for non-invasive liver fibrosis staging",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shuang Zheng;Kan He;Lei Zhang;Mingyang Li;Huimao Zhang;Pujun Gao",
-      "id": "out-04633f582ee3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Conventional and artificial intelligence-based computed tomography and magnetic resonance imaging quantitative techniques for non-invasive liver fibrosis staging — Shuang Zheng;Kan He;Lei Zhang;Mingyang Li;Huimao Zhang;Pujun Gao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3579,
-            "end_char": 3813
-          },
-          "version": "3e7a85e1b47bd2d9ffd2"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Unsupervised Cross-Modality MR Image Segmentation Via Prompt-Driven Foundation Model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenao Ma;Kan He;Jingfeng Zhang;Hongbin Wang;Lei Zhang;Kun Zhang;Qi Yang;Lap Yin Wong;Wen Shen;Huimao Zhang;Qi Dou",
+    "id": "out-399458d3d7c4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Unsupervised Cross-Modality MR Image Segmentation Via Prompt-Driven Foundation Model — Wenao Ma;Kan He;Jingfeng Zhang;Hongbin Wang;Lei Zhang;Kun Zhang;Qi Yang;Lap Yin Wong;Wen Shen;Huimao Zhang;Qi Dou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3101,
+       "end_char": 3307
+      },
+      "version": "3e7a85e1b47bd2d9ffd2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Gadoxetic Acid-enhanced MRI Scoring Model to Predict Pathologic Features of Hepatocellular Carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Kun;He Kan;Zhang Lei;Li Wen-Cui;Xie Shuang-Shuang;Cui Ying-Zhu;Lin Li-Ying;Shen Zhi-Wei;Xia Shuang;Su Xiao-Min;Zhang Hui-Mao;Ye Zhao-Xiang;Shen Wen",
+    "id": "out-9c0e42f04da0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Gadoxetic Acid-enhanced MRI Scoring Model to Predict Pathologic Features of Hepatocellular Carcinoma — Zhang Kun;He Kan;Zhang Lei;Li Wen-Cui;Xie Shuang-Shuang;Cui Ying-Zhu;Lin Li-Ying;Shen Zhi-Wei;Xia Shuang;Su Xiao-Min;Zhang Hui-Mao;Ye Zhao-Xiang;Shen Wen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3312,
+       "end_char": 3574
+      },
+      "version": "3e7a85e1b47bd2d9ffd2"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Conventional and artificial intelligence-based computed tomography and magnetic resonance imaging quantitative techniques for non-invasive liver fibrosis staging",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shuang Zheng;Kan He;Lei Zhang;Mingyang Li;Huimao Zhang;Pujun Gao",
+    "id": "out-04633f582ee3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Conventional and artificial intelligence-based computed tomography and magnetic resonance imaging quantitative techniques for non-invasive liver fibrosis staging — Shuang Zheng;Kan He;Lei Zhang;Mingyang Li;Huimao Zhang;Pujun Gao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3579,
+       "end_char": 3813
+      },
+      "version": "3e7a85e1b47bd2d9ffd2"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "此方法在计算效率上仅需 0.21s，肝脏配准精度（DSC = 0.97）、肿瘤配准误差（CMD = 6.78mm）达到最优，血管分割精度（DSC = 0.53）稳定，还将最小消融边界（MAM）评估准确率提升至 85%，在配准效率与精度间实现良好平衡，具备临床应用潜力。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-8728803271b0",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "此方法在计算效率上仅需 0.21s，肝脏配准精度（DSC = 0.97）、肿瘤配准误差（CMD = 6.78mm）达到最优，血管分割精度（DSC = 0.53）稳定，还将最小消融边界（MAM）评估准确率提升至 85%，在配准效率与精度间实现良好平衡，具备临床应用潜力。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2690,
-            "end_char": 2823
-          },
-          "version": "3e7a85e1b47bd2d9ffd2"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "此方法在计算效率上仅需 0.21s，肝脏配准精度（DSC = 0.97）、肿瘤配准误差（CMD = 6.78mm）达到最优，血管分割精度（DSC = 0.53）稳定，还将最小消融边界（MAM）评估准确率提升至 85%，在配准效率与精度间实现良好平衡，具备临床应用潜力。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-8728803271b0",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "此方法在计算效率上仅需 0.21s，肝脏配准精度（DSC = 0.97）、肿瘤配准误差（CMD = 6.78mm）达到最优，血管分割精度（DSC = 0.53）稳定，还将最小消融边界（MAM）评估准确率提升至 85%，在配准效率与精度间实现良好平衡，具备临床应用潜力。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2690,
+       "end_char": 2823
+      },
+      "version": "3e7a85e1b47bd2d9ffd2"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "3e7a85e1b47bd2d9ffd2",
+ "source": {
+  "rel": "2023_2025_82202256_何刊_基于增强MRI肝胆特异期图像的深度学习技术量化肝癌消融手术有效性及预后预测模型的研究.md",
+  "title": "2023_2025_82202256_何刊_基于增强MRI肝胆特异期图像的深度学习技术量化肝癌消融手术有效性及预后预测模型的研究",
+  "kind": "text",
+  "sha256": "60c12705597d9820ff9c18eafd79a94ed10c3b8e85785a7be3ac6c80f5d01f2e",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.517514+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202256_何刊_基于增强MRI肝胆特异期图像的深度学习技术量化肝癌消融手术有效性及预后预测模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "60c12705597d9820ff9c18eafd79a94ed10c3b8e85785a7be3ac6c80f5d01f2e",
+  "text_sha256": "60c12705597d9820ff9c18eafd79a94ed10c3b8e85785a7be3ac6c80f5d01f2e",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202256_何刊_基于增强MRI肝胆特异期图像的深度学习技术量化肝癌消融手术有效性及预后预测模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202256",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "何刊",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "吉林大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202256"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.879370+00:00",
+   "ended_at": "2026-12-04T03:39:59.879392+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.886087+00:00"
 }

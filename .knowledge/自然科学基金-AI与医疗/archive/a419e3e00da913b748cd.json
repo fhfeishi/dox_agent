@@ -1,213 +1,342 @@
 {
-  "doc_id": "a419e3e00da913b748cd",
-  "version": "0f558283cb7966a7b5a4",
-  "source_hash": "84c659276076d90480c17198c57670682888cf1537efc1f54cd8858e9075a10d",
+ "doc_id": "a419e3e00da913b748cd",
+ "version": "0f558283cb7966a7b5a4",
+ "source_hash": "84c659276076d90480c17198c57670682888cf1537efc1f54cd8858e9075a10d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.144922+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-15cabf054fa2",
-          "name": "结直肠癌淋巴结隐匿转移灶识别与再分期",
-          "desc": "N分期是预后与治疗方案重要决定因素",
-          "evidence": [
-            {
-              "quote": "对于无转移的结直肠癌，淋巴结受累与否(N分期)是评估患者预后和选择治疗方案的重要决定因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 676,
-                "end_char": 719
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2cdfdfd6e765",
-          "name": "常规H&E病理难以识别隐匿转移灶",
-          "desc": "OTC漏诊率接近25%",
-          "evidence": [
-            {
-              "quote": "以H&E染色为基础的常规病理分析多不能有效识别OTC",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 782,
-                "end_char": 807
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-51dd170d8066",
-          "name": "基于注意力机制的多示例深度学习模型",
-          "desc": "分类不同转移状态淋巴结并定位转移灶",
-          "evidence": [
-            {
-              "quote": "我们首先探索建立了基于注意力机制的多示例深度学习模型，顺利实现了对不同转移状态（Negative，ITC，MM和MacroM）淋巴结的分类，并通过对注意力评分的可视化实现了对转移灶的精准定位",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2956,
-                "end_char": 3050
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-15cabf054fa2",
+      "name": "结直肠癌淋巴结隐匿转移灶识别与再分期",
+      "desc": "N分期是预后与治疗方案重要决定因素",
+      "evidence": [
+       {
+        "quote": "对于无转移的结直肠癌，淋巴结受累与否(N分期)是评估患者预后和选择治疗方案的重要决定因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 676,
+         "end_char": 719
         },
-        {
-          "id": "item-151f93865c8a",
-          "name": "虚拟免疫组化与虚拟多标记物染色体系",
-          "desc": "基于生成对抗深度学习框架",
-          "evidence": [
-            {
-              "quote": "训练了基于生成对抗深度学习框架的模型，实现了通过常规H&E染色图像生成用于解析结直肠癌肿瘤微环境的常用分子标志物的IHC图像，图像质量通过了视觉图灵测试",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3272,
-                "end_char": 3347
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "0f558283cb7966a7b5a4"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-89d71e79b487",
-          "name": "最大的结直肠癌H&E与IHC配对图像数据集",
-          "desc": "通用精确配准流程",
-          "evidence": [
-            {
-              "quote": "建立了可用于不同模态病理图像的通用精确配准流程，并以之为基础建立了目前最大的结直肠癌H&E和IHC配对图像数据集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3213,
-                "end_char": 3268
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2cdfdfd6e765",
+      "name": "常规H&E病理难以识别隐匿转移灶",
+      "desc": "OTC漏诊率接近25%",
+      "evidence": [
+       {
+        "quote": "以H&E染色为基础的常规病理分析多不能有效识别OTC",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 782,
+         "end_char": 807
         },
-        {
-          "id": "item-3f92b7658518",
-          "name": "深度学习校正后OTC诊断效能未超越现行分类体系",
-          "desc": "临床队列生存分析",
-          "evidence": [
-            {
-              "quote": "但是，临床队列生存数据分析显示纳入深度学习模型校正后的OTC诊断效能并没有超越其对结直肠癌风险预测的现行分类体系",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3052,
-                "end_char": 3107
-              },
-              "version": "0f558283cb7966a7b5a4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "0f558283cb7966a7b5a4"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-51dd170d8066",
+      "name": "基于注意力机制的多示例深度学习模型",
+      "desc": "分类不同转移状态淋巴结并定位转移灶",
+      "evidence": [
+       {
+        "quote": "我们首先探索建立了基于注意力机制的多示例深度学习模型，顺利实现了对不同转移状态（Negative，ITC，MM和MacroM）淋巴结的分类，并通过对注意力评分的可视化实现了对转移灶的精准定位",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2956,
+         "end_char": 3050
+        },
+        "version": "0f558283cb7966a7b5a4"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-151f93865c8a",
+      "name": "虚拟免疫组化与虚拟多标记物染色体系",
+      "desc": "基于生成对抗深度学习框架",
+      "evidence": [
+       {
+        "quote": "训练了基于生成对抗深度学习框架的模型，实现了通过常规H&E染色图像生成用于解析结直肠癌肿瘤微环境的常用分子标志物的IHC图像，图像质量通过了视觉图灵测试",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3272,
+         "end_char": 3347
+        },
+        "version": "0f558283cb7966a7b5a4"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-89d71e79b487",
+      "name": "最大的结直肠癌H&E与IHC配对图像数据集",
+      "desc": "通用精确配准流程",
+      "evidence": [
+       {
+        "quote": "建立了可用于不同模态病理图像的通用精确配准流程，并以之为基础建立了目前最大的结直肠癌H&E和IHC配对图像数据集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3213,
+         "end_char": 3268
+        },
+        "version": "0f558283cb7966a7b5a4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-3f92b7658518",
+      "name": "深度学习校正后OTC诊断效能未超越现行分类体系",
+      "desc": "临床队列生存分析",
+      "evidence": [
+       {
+        "quote": "但是，临床队列生存数据分析显示纳入深度学习模型校正后的OTC诊断效能并没有超越其对结直肠癌风险预测的现行分类体系",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3052,
+         "end_char": 3107
+        },
+        "version": "0f558283cb7966a7b5a4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Rapid, Efficient, and Universally Applicable Genetic Engineering of Intestinal Organoid with a Sequential Monolayer to Three-Dimensional Strategy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Han Weili;Lu Guofang;Zhao Sheng;Wang Rui;Zhang Haohao;Liu Kun;Nie Yongzhan;Dong Jiaqiang",
-      "id": "out-b3d720477fe2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Rapid, Efficient, and Universally Applicable Genetic Engineering of Intestinal Organoid with a Sequential Monolayer to Three-Dimensional Strategy — Han Weili;Lu Guofang;Zhao Sheng;Wang Rui;Zhang Haohao;Liu Kun;Nie Yongzhan;Dong Jiaqiang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3584,
-            "end_char": 3826
-          },
-          "version": "0f558283cb7966a7b5a4"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Rapid, Efficient, and Universally Applicable Genetic Engineering of Intestinal Organoid with a Sequential Monolayer to Three-Dimensional Strategy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Han Weili;Lu Guofang;Zhao Sheng;Wang Rui;Zhang Haohao;Liu Kun;Nie Yongzhan;Dong Jiaqiang",
+    "id": "out-b3d720477fe2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Rapid, Efficient, and Universally Applicable Genetic Engineering of Intestinal Organoid with a Sequential Monolayer to Three-Dimensional Strategy — Han Weili;Lu Guofang;Zhao Sheng;Wang Rui;Zhang Haohao;Liu Kun;Nie Yongzhan;Dong Jiaqiang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3584,
+       "end_char": 3826
+      },
+      "version": "0f558283cb7966a7b5a4"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "4.通过对虚拟多标志物图像进行单细胞分割和空间组学分析，获得了可用于预测直肠癌风险的空间分子标志物，实现了患者复发转移风险的预测。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-9fde49b48cd2",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "4.通过对虚拟多标志物图像进行单细胞分割和空间组学分析，获得了可用于预测直肠癌风险的空间分子标志物，实现了患者复发转移风险的预测。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3392,
-            "end_char": 3456
-          },
-          "version": "0f558283cb7966a7b5a4"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "4.通过对虚拟多标志物图像进行单细胞分割和空间组学分析，获得了可用于预测直肠癌风险的空间分子标志物，实现了患者复发转移风险的预测。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-9fde49b48cd2",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "4.通过对虚拟多标志物图像进行单细胞分割和空间组学分析，获得了可用于预测直肠癌风险的空间分子标志物，实现了患者复发转移风险的预测。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3392,
+       "end_char": 3456
+      },
+      "version": "0f558283cb7966a7b5a4"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 1,
-    "listed": 1,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
-    },
-    "consistent": true
+   "declared": 1,
+   "listed": 1,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "0f558283cb7966a7b5a4",
+ "source": {
+  "rel": "2022_2025_82172562_董加强_自监督对比学习识别淋巴结隐匿转移灶对结直肠癌再分期的研究.md",
+  "title": "2022_2025_82172562_董加强_自监督对比学习识别淋巴结隐匿转移灶对结直肠癌再分期的研究",
+  "kind": "text",
+  "sha256": "84c659276076d90480c17198c57670682888cf1537efc1f54cd8858e9075a10d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.351107+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82172562_董加强_自监督对比学习识别淋巴结隐匿转移灶对结直肠癌再分期的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "84c659276076d90480c17198c57670682888cf1537efc1f54cd8858e9075a10d",
+  "text_sha256": "84c659276076d90480c17198c57670682888cf1537efc1f54cd8858e9075a10d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82172562_董加强_自监督对比学习识别淋巴结隐匿转移灶对结直肠癌再分期的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82172562",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "董加强",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第四军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82172562"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.538027+00:00",
+   "ended_at": "2026-12-04T03:39:58.538056+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.545112+00:00"
 }

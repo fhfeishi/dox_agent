@@ -1,370 +1,499 @@
 {
-  "doc_id": "f367788c82b411fbd29e",
-  "version": "f67aaf26632f0608c51f",
-  "source_hash": "95e76f7bc3bffe8453fa71b77aea1fd674b8a8b0597147479dfd936bde269df1",
+ "doc_id": "f367788c82b411fbd29e",
+ "version": "f67aaf26632f0608c51f",
+ "source_hash": "95e76f7bc3bffe8453fa71b77aea1fd674b8a8b0597147479dfd936bde269df1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.439992+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e1758b0a169b",
-          "name": "数字病理癌细胞检测与分割",
-          "desc": "弱监督学习",
-          "evidence": [
-            {
-              "quote": "本项目研究基于弱监督学习的数字病理图像癌细胞检测与分割方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2952,
-                "end_char": 2980
-              },
-              "version": "f67aaf26632f0608c51f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-81a3e3cc5b77",
-          "name": "缺少大规模标记数据",
-          "desc": "细胞粘连重叠",
-          "evidence": [
-            {
-              "quote": "在数字病理图像癌细胞检测与分割的研究中，缺少大规模标记数据的问题依然没有解决",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2901,
-                "end_char": 2938
-              },
-              "version": "f67aaf26632f0608c51f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a9f2f45fbbcf",
-          "name": "细胞核半自动标注系统",
-          "desc": "自动识别并标注细胞核实例",
-          "evidence": [
-            {
-              "quote": "其核心研究项细胞核半自动标注系统可以自动识别并标注图像中的细胞核实例，使用者只需要在此基础上进行简要修改就可以完成细胞核图像整图的标注",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3246,
-                "end_char": 3312
-              },
-              "version": "f67aaf26632f0608c51f"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e1758b0a169b",
+      "name": "数字病理癌细胞检测与分割",
+      "desc": "弱监督学习",
+      "evidence": [
+       {
+        "quote": "本项目研究基于弱监督学习的数字病理图像癌细胞检测与分割方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2952,
+         "end_char": 2980
         },
-        {
-          "id": "item-477ec3148cb2",
-          "name": "点标注弱监督腺体实例分割算法",
-          "desc": "",
-          "evidence": [
-            {
-              "quote": "基于点标注的弱监督腺体实例分割算法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3212,
-                "end_char": 3228
-              },
-              "version": "f67aaf26632f0608c51f"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "f67aaf26632f0608c51f"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7c871a61b34e",
-          "name": "肺部病理图像分析与诊断系统与厦门乳腺病理AI辅助诊断平台",
-          "desc": "已部署医院",
-          "evidence": [
-            {
-              "quote": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3354,
-                "end_char": 3423
-              },
-              "version": "f67aaf26632f0608c51f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-81a3e3cc5b77",
+      "name": "缺少大规模标记数据",
+      "desc": "细胞粘连重叠",
+      "evidence": [
+       {
+        "quote": "在数字病理图像癌细胞检测与分割的研究中，缺少大规模标记数据的问题依然没有解决",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2901,
+         "end_char": 2938
+        },
+        "version": "f67aaf26632f0608c51f"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a9f2f45fbbcf",
+      "name": "细胞核半自动标注系统",
+      "desc": "自动识别并标注细胞核实例",
+      "evidence": [
+       {
+        "quote": "其核心研究项细胞核半自动标注系统可以自动识别并标注图像中的细胞核实例，使用者只需要在此基础上进行简要修改就可以完成细胞核图像整图的标注",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3246,
+         "end_char": 3312
+        },
+        "version": "f67aaf26632f0608c51f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-477ec3148cb2",
+      "name": "点标注弱监督腺体实例分割算法",
+      "desc": "",
+      "evidence": [
+       {
+        "quote": "基于点标注的弱监督腺体实例分割算法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3212,
+         "end_char": 3228
+        },
+        "version": "f67aaf26632f0608c51f"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7c871a61b34e",
+      "name": "肺部病理图像分析与诊断系统与厦门乳腺病理AI辅助诊断平台",
+      "desc": "已部署医院",
+      "evidence": [
+       {
+        "quote": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3354,
+         "end_char": 3423
+        },
+        "version": "f67aaf26632f0608c51f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Detecting urban hot regions by using massive geo-tagged image data",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Dahan;Li Jianmin;Zhu Shunzhi",
-      "id": "out-75c5bf503c37",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Detecting urban hot regions by using massive geo-tagged image data — Wang Dahan;Li Jianmin;Zhu Shunzhi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3442,
-            "end_char": 3550
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Few-labeled visual recognition for self-driving using multi-view visual-semantic representation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Da-Han;Li Jianmin;Zhu Shunzhi",
-      "id": "out-01cce6f9f3a3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Few-labeled visual recognition for self-driving using multi-view visual-semantic representation — Wang Da-Han;Li Jianmin;Zhu Shunzhi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3555,
-            "end_char": 3693
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于域对抗自监督学习的病理图像分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王大寒",
-      "id": "out-f60ce57c80d9",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于域对抗自监督学习的病理图像分割方法 — 王大寒",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3698,
-            "end_char": 3729
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于图卷积网络的数字 病理图像的分割与分类方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王大寒",
-      "id": "out-775768209c44",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于图卷积网络的数字 病理图像的分割与分类方法 — 王大寒",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3734,
-            "end_char": 3769
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Weakly-Supervised Gland Instance Segmentation based on Point Labeling",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王大寒",
-      "id": "out-fb315e7e2e41",
-      "evidence": [
-        {
-          "quote": "[会议论文] Weakly-Supervised Gland Instance Segmentation based on Point Labeling — 王大寒",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3774,
-            "end_char": 3855
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Improving Histopathological Image Segmentation and Classification using Graph Convolution Network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haili Ye;Da-Han Wang;Jianmin Li;Shunzhi Zhu;Chenyan Zhu",
-      "id": "out-535a3468ddc8",
-      "evidence": [
-        {
-          "quote": "[会议论文] Improving Histopathological Image Segmentation and Classification using Graph Convolution Network — Haili Ye;Da-Han Wang;Jianmin Li;Shunzhi Zhu;Chenyan Zhu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3860,
-            "end_char": 4021
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于深度学习的肺部病理图像分类与 分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王大寒",
-      "id": "out-2defd3c51b38",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于深度学习的肺部病理图像分类与 分割方法 — 王大寒",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4026,
-            "end_char": 4059
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于点标注的弱监督腺体实例分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王大寒;李建敏;叶海礼;朱晨雁;朱顺痣",
-      "id": "out-ffab123e83e3",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于点标注的弱监督腺体实例分割方法 — 王大寒;李建敏;叶海礼;朱晨雁;朱顺痣",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4064,
-            "end_char": 4109
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Exploring Misclassification Information for Fine-Grained Image Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Da-Han;Zhou Wei;Li Jianmin;Wu Yun;Zhu Shunzhi",
-      "id": "out-0f2ed45a07c0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Exploring Misclassification Information for Fine-Grained Image Classification — Wang Da-Han;Zhou Wei;Li Jianmin;Wu Yun;Zhu Shunzhi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4114,
-            "end_char": 4250
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Detecting urban hot regions by using massive geo-tagged image data",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Dahan;Li Jianmin;Zhu Shunzhi",
+    "id": "out-75c5bf503c37",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Detecting urban hot regions by using massive geo-tagged image data — Wang Dahan;Li Jianmin;Zhu Shunzhi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3442,
+       "end_char": 3550
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Few-labeled visual recognition for self-driving using multi-view visual-semantic representation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Da-Han;Li Jianmin;Zhu Shunzhi",
+    "id": "out-01cce6f9f3a3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Few-labeled visual recognition for self-driving using multi-view visual-semantic representation — Wang Da-Han;Li Jianmin;Zhu Shunzhi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3555,
+       "end_char": 3693
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于域对抗自监督学习的病理图像分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王大寒",
+    "id": "out-f60ce57c80d9",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于域对抗自监督学习的病理图像分割方法 — 王大寒",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3698,
+       "end_char": 3729
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于图卷积网络的数字 病理图像的分割与分类方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王大寒",
+    "id": "out-775768209c44",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于图卷积网络的数字 病理图像的分割与分类方法 — 王大寒",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3734,
+       "end_char": 3769
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Weakly-Supervised Gland Instance Segmentation based on Point Labeling",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王大寒",
+    "id": "out-fb315e7e2e41",
+    "evidence": [
+     {
+      "quote": "[会议论文] Weakly-Supervised Gland Instance Segmentation based on Point Labeling — 王大寒",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3774,
+       "end_char": 3855
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Improving Histopathological Image Segmentation and Classification using Graph Convolution Network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haili Ye;Da-Han Wang;Jianmin Li;Shunzhi Zhu;Chenyan Zhu",
+    "id": "out-535a3468ddc8",
+    "evidence": [
+     {
+      "quote": "[会议论文] Improving Histopathological Image Segmentation and Classification using Graph Convolution Network — Haili Ye;Da-Han Wang;Jianmin Li;Shunzhi Zhu;Chenyan Zhu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3860,
+       "end_char": 4021
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于深度学习的肺部病理图像分类与 分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王大寒",
+    "id": "out-2defd3c51b38",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于深度学习的肺部病理图像分类与 分割方法 — 王大寒",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4026,
+       "end_char": 4059
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于点标注的弱监督腺体实例分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王大寒;李建敏;叶海礼;朱晨雁;朱顺痣",
+    "id": "out-ffab123e83e3",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于点标注的弱监督腺体实例分割方法 — 王大寒;李建敏;叶海礼;朱晨雁;朱顺痣",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4064,
+       "end_char": 4109
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Exploring Misclassification Information for Fine-Grained Image Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Da-Han;Zhou Wei;Li Jianmin;Wu Yun;Zhu Shunzhi",
+    "id": "out-0f2ed45a07c0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Exploring Misclassification Information for Fine-Grained Image Classification — Wang Da-Han;Zhou Wei;Li Jianmin;Wu Yun;Zhu Shunzhi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4114,
+       "end_char": 4250
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-529b142981ab",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3354,
-            "end_char": 3424
-          },
-          "version": "f67aaf26632f0608c51f"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-529b142981ab",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "研究组所开发的肺部病理图像分析与诊断系统与厦门乳腺病理AI 辅助诊断平台对临床辅助诊断具有重大意义，并已部署于医院与医疗大数据中心等医疗机构。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3354,
+       "end_char": 3424
+      },
+      "version": "f67aaf26632f0608c51f"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 9,
-    "listed": 9,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "专利": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "会议论文": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 9,
+   "listed": 9,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "专利": {
+     "listed": 4,
+     "extracted": 4
+    },
+    "会议论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "f67aaf26632f0608c51f",
+ "source": {
+  "rel": "2019_2021_61806173_李建敏_基于弱监督学习的数字病理图像癌细胞检测与分割方法研究.md",
+  "title": "2019_2021_61806173_李建敏_基于弱监督学习的数字病理图像癌细胞检测与分割方法研究",
+  "kind": "text",
+  "sha256": "95e76f7bc3bffe8453fa71b77aea1fd674b8a8b0597147479dfd936bde269df1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:58.986498+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2021_61806173_李建敏_基于弱监督学习的数字病理图像癌细胞检测与分割方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "95e76f7bc3bffe8453fa71b77aea1fd674b8a8b0597147479dfd936bde269df1",
+  "text_sha256": "95e76f7bc3bffe8453fa71b77aea1fd674b8a8b0597147479dfd936bde269df1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2019_2021_61806173_李建敏_基于弱监督学习的数字病理图像癌细胞检测与分割方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "61806173",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李建敏",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "厦门理工学院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2021-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:61806173"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "25.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.525099+00:00",
+   "ended_at": "2026-12-04T03:40:00.525127+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.534645+00:00"
 }

@@ -1,234 +1,433 @@
 {
-  "doc_id": "3c078f40de9bfeac30ee",
-  "version": "8a27981d3eea22b76d03",
-  "source_hash": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+ "doc_id": "3c078f40de9bfeac30ee",
+ "version": "8a27981d3eea22b76d03",
+ "source_hash": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:38:32.046857+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2c9b0131c81c",
-          "name": "食源性疾病发病率预测",
-          "desc": "跨地区、跨人群、跨疾病种类",
-          "evidence": [
-            {
-              "quote": "公共卫生领域中对跨地区、跨人群、跨疾病种类的发病率进行精准预测的实际需求",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2672,
-                "end_char": 2707
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b1989c428107",
-          "name": "迁移学习跨大跨度领域性能显著下降",
-          "desc": "领域跨度大",
-          "evidence": [
-            {
-              "quote": "本项目针对迁移学习在跨大跨度领域时模型性能显著下降的挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2641,
-                "end_char": 2668
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-664e9b8ac3dc",
-          "name": "子域跨度（迁移难度）度量方法",
-          "desc": "基于特征集层次敏感度分析",
-          "evidence": [
-            {
-              "quote": "首先提出了基于机器学习特征集的子域跨度（迁移难度）度量方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2786,
-                "end_char": 2814
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2c9b0131c81c",
+      "name": "食源性疾病发病率预测",
+      "desc": "跨地区、跨人群、跨疾病种类",
+      "evidence": [
+       {
+        "quote": "公共卫生领域中对跨地区、跨人群、跨疾病种类的发病率进行精准预测的实际需求",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2672,
+         "end_char": 2707
         },
-        {
-          "id": "item-01819c5991a6",
-          "name": "分解与归并的迁移合成方法",
-          "desc": "高阶迁移路径规划建模为置换优化问题",
-          "evidence": [
-            {
-              "quote": "项目提出了分解与归并相结合的迁移合成方法，并通过将高阶迁移路径规划建模为置换优化问题，设计了遗传算法与蚁群算法进行求解",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2898,
-                "end_char": 2956
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8a27981d3eea22b76d03"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2dd31184dee9",
-          "name": "特定人群胃肠道疾病与肝炎发病率预测模型",
-          "desc": "外卖消费人群、夜班人群",
-          "evidence": [
-            {
-              "quote": "项目成功构建了针对外卖消费人群、夜班人群等特定群体的胃肠道疾病与肝炎发病率预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3002,
-                "end_char": 3042
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b1989c428107",
+      "name": "迁移学习跨大跨度领域性能显著下降",
+      "desc": "领域跨度大",
+      "evidence": [
+       {
+        "quote": "本项目针对迁移学习在跨大跨度领域时模型性能显著下降的挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2641,
+         "end_char": 2668
         },
-        {
-          "id": "item-fd624f8bf770",
-          "name": "软件原型被杭州市卫健部门采纳",
-          "desc": "用于流行性肝病风险预警",
-          "evidence": [
-            {
-              "quote": "该原型系统已被杭州市卫健委疾病预防控制与职业健康部门采纳，用于流行性肝病风险预警与特定人群健康干预",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3072,
-                "end_char": 3120
-              },
-              "version": "8a27981d3eea22b76d03"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8a27981d3eea22b76d03"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-664e9b8ac3dc",
+      "name": "子域跨度（迁移难度）度量方法",
+      "desc": "基于特征集层次敏感度分析",
+      "evidence": [
+       {
+        "quote": "首先提出了基于机器学习特征集的子域跨度（迁移难度）度量方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2786,
+         "end_char": 2814
+        },
+        "version": "8a27981d3eea22b76d03"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-01819c5991a6",
+      "name": "分解与归并的迁移合成方法",
+      "desc": "高阶迁移路径规划建模为置换优化问题",
+      "evidence": [
+       {
+        "quote": "项目提出了分解与归并相结合的迁移合成方法，并通过将高阶迁移路径规划建模为置换优化问题，设计了遗传算法与蚁群算法进行求解",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2898,
+         "end_char": 2956
+        },
+        "version": "8a27981d3eea22b76d03"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2dd31184dee9",
+      "name": "特定人群胃肠道疾病与肝炎发病率预测模型",
+      "desc": "外卖消费人群、夜班人群",
+      "evidence": [
+       {
+        "quote": "项目成功构建了针对外卖消费人群、夜班人群等特定群体的胃肠道疾病与肝炎发病率预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3002,
+         "end_char": 3042
+        },
+        "version": "8a27981d3eea22b76d03"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-fd624f8bf770",
+      "name": "软件原型被杭州市卫健部门采纳",
+      "desc": "用于流行性肝病风险预警",
+      "evidence": [
+       {
+        "quote": "该原型系统已被杭州市卫健委疾病预防控制与职业健康部门采纳，用于流行性肝病风险预警与特定人群健康干预",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3072,
+         "end_char": 3120
+        },
+        "version": "8a27981d3eea22b76d03"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The association between low-concentration heavy metal exposure and chronic kidney disease risk through α-klotho",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sishi Liu;Hao Wang;Yifei Cao;Liping Lu;Yinyin Wu;Fuzhi Lian;Jun Yang;Qin Song",
-      "id": "out-8af19ca5469c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The association between low-concentration heavy metal exposure and chronic kidney disease risk through α-klotho — Sishi Liu;Hao Wang;Yifei Cao;Liping Lu;Yinyin Wu;Fuzhi Lian;Jun Yang;Qin Song",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3216,
-            "end_char": 3413
-          },
-          "version": "8a27981d3eea22b76d03"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Morbidity prediction and risk analysis of second primary malignancies of lung cancer patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sishi Liu;Hao Wang;Yifei Cao;Qin Song",
-      "id": "out-eefe07a3e8a8",
-      "evidence": [
-        {
-          "quote": "[会议论文] Morbidity prediction and risk analysis of second primary malignancies of lung cancer patients — Sishi Liu;Hao Wang;Yifei Cao;Qin Song",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3418,
-            "end_char": 3557
-          },
-          "version": "8a27981d3eea22b76d03"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The Safety and Antiaging Effects of Nicotinamide Mononucleotide in Human Clinical Trials: an Update",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qin Song;Xiaofeng Zhou;Kexin Xu;Sishi Liu;Xinqiang Zhu;Jun Yang",
-      "id": "out-78630724dc03",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The Safety and Antiaging Effects of Nicotinamide Mononucleotide in Human Clinical Trials: an Update — Qin Song;Xiaofeng Zhou;Kexin Xu;Sishi Liu;Xinqiang Zhu;Jun Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3562,
-            "end_char": 3733
-          },
-          "version": "8a27981d3eea22b76d03"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The association between low-concentration heavy metal exposure and chronic kidney disease risk through α-klotho",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sishi Liu;Hao Wang;Yifei Cao;Liping Lu;Yinyin Wu;Fuzhi Lian;Jun Yang;Qin Song",
+    "id": "out-8af19ca5469c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The association between low-concentration heavy metal exposure and chronic kidney disease risk through α-klotho — Sishi Liu;Hao Wang;Yifei Cao;Liping Lu;Yinyin Wu;Fuzhi Lian;Jun Yang;Qin Song",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3216,
+       "end_char": 3413
+      },
+      "version": "8a27981d3eea22b76d03"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Morbidity prediction and risk analysis of second primary malignancies of lung cancer patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sishi Liu;Hao Wang;Yifei Cao;Qin Song",
+    "id": "out-eefe07a3e8a8",
+    "evidence": [
+     {
+      "quote": "[会议论文] Morbidity prediction and risk analysis of second primary malignancies of lung cancer patients — Sishi Liu;Hao Wang;Yifei Cao;Qin Song",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3418,
+       "end_char": 3557
+      },
+      "version": "8a27981d3eea22b76d03"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The Safety and Antiaging Effects of Nicotinamide Mononucleotide in Human Clinical Trials: an Update",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qin Song;Xiaofeng Zhou;Kexin Xu;Sishi Liu;Xinqiang Zhu;Jun Yang",
+    "id": "out-78630724dc03",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The Safety and Antiaging Effects of Nicotinamide Mononucleotide in Human Clinical Trials: an Update — Qin Song;Xiaofeng Zhou;Kexin Xu;Sishi Liu;Xinqiang Zhu;Jun Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3562,
+       "end_char": 3733
+      },
+      "version": "8a27981d3eea22b76d03"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8a27981d3eea22b76d03",
+ "source": {
+  "rel": "2023_2025_62202136_宋琴_基于跨域合成迁移学习的食源性疾病发病率预测技术.md",
+  "title": "2023_2025_62202136_宋琴_基于跨域合成迁移学习的食源性疾病发病率预测技术",
+  "kind": "text",
+  "sha256": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.016259+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62202136_宋琴_基于跨域合成迁移学习的食源性疾病发病率预测技术.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+  "text_sha256": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于跨域合成迁移学习的食源性疾病发病率预测技术",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于跨域合成迁移学习的食源性疾病发病率预测技术",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62202136",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62202136",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "杭州师范大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 杭州师范大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "宋琴",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 宋琴",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62202136"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:41:58.071838+00:00",
+   "ended_at": "2026-12-04T02:42:07.468646+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "e5a5f96f8946ff945bdab389af3cbe3daaf8968657e8b4a4f7ccd7dee34b151e",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:42:07.474707+00:00"
 }

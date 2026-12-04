@@ -1,313 +1,512 @@
 {
-  "doc_id": "71fa9fc0b8a396b5d64f",
-  "version": "c62cfb9040399f581ee3",
-  "source_hash": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+ "doc_id": "71fa9fc0b8a396b5d64f",
+ "version": "c62cfb9040399f581ee3",
+ "source_hash": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:45:44.161111+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9dcfb935df1b",
-          "name": "早期肺癌影像组学定性定量",
-          "desc": "磨玻璃结节侵袭性预测",
-          "evidence": [
-            {
-              "quote": "通过改善扫描参数，使用靶体侧位或斜位扫描的U-HRCT改善图像质量",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2832,
-                "end_char": 2864
-              },
-              "version": "c62cfb9040399f581ee3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cc37255fb270",
-          "name": "肿瘤异质性与不规则性使影像组学面临挑战",
-          "desc": "特征提取和区域分割",
-          "evidence": [
-            {
-              "quote": "肿瘤异质性和不规则性使得通过特征数据提取和肿瘤区域分割等方法的影像组学面临巨大挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 666,
-                "end_char": 706
-              },
-              "version": "c62cfb9040399f581ee3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-da971e3e9fb3",
-          "name": "U-HRCT靶扫描预测磨玻璃结节侵袭性",
-          "desc": "最大直径和代表性衰减",
-          "evidence": [
-            {
-              "quote": "我们的研究证明基于靶体侧位或斜位扫描的U-HRCT扫描的影像学特征可以有效预测PGGN的组织学侵袭性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3051,
-                "end_char": 3100
-              },
-              "version": "c62cfb9040399f581ee3"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9dcfb935df1b",
+      "name": "早期肺癌影像组学定性定量",
+      "desc": "磨玻璃结节侵袭性预测",
+      "evidence": [
+       {
+        "quote": "通过改善扫描参数，使用靶体侧位或斜位扫描的U-HRCT改善图像质量",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2832,
+         "end_char": 2864
         },
-        {
-          "id": "item-07cca7ecafa8",
-          "name": "放射组学列线图预测磨玻璃结节2年生长",
-          "desc": "结合临床参数",
-          "evidence": [
-            {
-              "quote": "研究通过将放射组学特征与临床参数相结合，开发了一种放射组学列线图，可以很容易地用于CT不确定的小肺结节的个体化两年生长预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3177,
-                "end_char": 3237
-              },
-              "version": "c62cfb9040399f581ee3"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-87e6ca939750",
-          "name": "CT放射组学与临床列线图预测EGFR突变",
-          "desc": "I至III期肺腺癌",
-          "evidence": [
-            {
-              "quote": "建立基于CT放射组学和临床特征的列线图预测早期肺腺癌表皮生长因子受体(EGFR)突变",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3242,
-                "end_char": 3283
-              },
-              "version": "c62cfb9040399f581ee3"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "c62cfb9040399f581ee3"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cc37255fb270",
+      "name": "肿瘤异质性与不规则性使影像组学面临挑战",
+      "desc": "特征提取和区域分割",
+      "evidence": [
+       {
+        "quote": "肿瘤异质性和不规则性使得通过特征数据提取和肿瘤区域分割等方法的影像组学面临巨大挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 666,
+         "end_char": 706
+        },
+        "version": "c62cfb9040399f581ee3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-da971e3e9fb3",
+      "name": "U-HRCT靶扫描预测磨玻璃结节侵袭性",
+      "desc": "最大直径和代表性衰减",
+      "evidence": [
+       {
+        "quote": "我们的研究证明基于靶体侧位或斜位扫描的U-HRCT扫描的影像学特征可以有效预测PGGN的组织学侵袭性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3051,
+         "end_char": 3100
+        },
+        "version": "c62cfb9040399f581ee3"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-07cca7ecafa8",
+      "name": "放射组学列线图预测磨玻璃结节2年生长",
+      "desc": "结合临床参数",
+      "evidence": [
+       {
+        "quote": "研究通过将放射组学特征与临床参数相结合，开发了一种放射组学列线图，可以很容易地用于CT不确定的小肺结节的个体化两年生长预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3177,
+         "end_char": 3237
+        },
+        "version": "c62cfb9040399f581ee3"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-87e6ca939750",
+      "name": "CT放射组学与临床列线图预测EGFR突变",
+      "desc": "I至III期肺腺癌",
+      "evidence": [
+       {
+        "quote": "建立基于CT放射组学和临床特征的列线图预测早期肺腺癌表皮生长因子受体(EGFR)突变",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3242,
+         "end_char": 3283
+        },
+        "version": "c62cfb9040399f581ee3"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A predictive nomogram for two-year growth of CT-indeterminate small pulmonary nodules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Min Xue;Ying Li;Yu Zhang;Shu Chao Wang;Ran Ying Zhang;Jian Ding Ye;Hong Yu;Jin Wei Qiang",
-      "id": "out-5076df7b13b2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A predictive nomogram for two-year growth of CT-indeterminate small pulmonary nodules — Li Min Xue;Ying Li;Yu Zhang;Shu Chao Wang;Ran Ying Zhang;Jian Ding Ye;Hong Yu;Jin Wei Qiang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3569,
-            "end_char": 3754
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Accurate prediction of epidermal growth factor receptor mutation status in early-stage lung adenocarcinoma, using radiomics and clinical features.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huiyuan Zhu;Yueqiang Song;Zike Huang;Lian Zhang;Yanqing Chen;Guangyu Tao;Yunlang She;Xiwen Sun;Hong Yu",
-      "id": "out-f588cc32c317",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Accurate prediction of epidermal growth factor receptor mutation status in early-stage lung adenocarcinoma, using radiomics and clinical features. — Huiyuan Zhu;Yueqiang Song;Zike Huang;Lian Zhang;Yanqing Chen;Guangyu Tao;Yunlang She;Xiwen Sun;Hong Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3759,
-            "end_char": 4016
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prognostic and predictive value of radiomic signature in stage I lung adenocarcinomas following complete lobectomy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wei Nie;Guangyu Tao;Zhenghai Lu;Jie Qian;Yaqiong Ge;Shuyuan Wang;Xueyan Zhang;Hua Zhong;Hong Yu",
-      "id": "out-05ad63d9cc33",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prognostic and predictive value of radiomic signature in stage I lung adenocarcinomas following complete lobectomy — Wei Nie;Guangyu Tao;Zhenghai Lu;Jie Qian;Yaqiong Ge;Shuyuan Wang;Xueyan Zhang;Hua Zhong;Hong Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4021,
-            "end_char": 4239
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Longitudinal prediction of lung nodule invasiveness by sequential modelling with common clinical computed tomography (CT) measurements: a prediction accuracy study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guangyu Tao;Dejun Shi;Lingming Yu;Chunji Chen;Zheng Zhang;Chang Min Park;Edyta Szurowska;Yinan Chen;Rui Wang;Hong Yu",
-      "id": "out-77ab3e6d9432",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Longitudinal prediction of lung nodule invasiveness by sequential modelling with common clinical computed tomography (CT) measurements: a prediction accuracy study — Guangyu Tao;Dejun Shi;Lingming Yu;Chunji Chen;Zheng Zhang;Chang Min Park;Edyta Szurowska;Yinan Chen;Rui Wang;Hong Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4244,
-            "end_char": 4532
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The critical role of RasGRP4 in the growth of diffuse large B cell lymphoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhu Lin;Xia Chunyan;Wu Lin;Zhang Yuxuan;Liu Junling;Chen Yinan;Liu Jing;Xiao Yongxin;Nie Kai;Huang Liyu;Qu Ning;Yu Hong",
-      "id": "out-b0814243e11c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The critical role of RasGRP4 in the growth of diffuse large B cell lymphoma — Zhu Lin;Xia Chunyan;Wu Lin;Zhang Yuxuan;Liu Junling;Chen Yinan;Liu Jing;Xiao Yongxin;Nie Kai;Huang Liyu;Qu Ning;Yu Hong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4537,
-            "end_char": 4740
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prediction of future imagery of lung nodule as growth modeling with follow-up computed tomography scans using deep learning: a retrospective cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guangyu Tao;Li Zhu;Qunhui Chen;Lekang Yin;Yamin Li;Jiancheng Yang;Bingbing Ni;Zheng Zhang;Chi Wan Koo;Pradnya D. Patil;Yinan Chen;Hong Yu;Yi Xu;Xiaodan Ye",
-      "id": "out-e56373d3634a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prediction of future imagery of lung nodule as growth modeling with follow-up computed tomography scans using deep learning: a retrospective cohort study — Guangyu Tao;Li Zhu;Qunhui Chen;Lekang Yin;Yamin Li;Jiancheng Yang;Bingbing Ni;Zheng Zhang;Chi Wan Koo;Pradnya D. Patil;Yinan Chen;Hong Yu;Yi Xu;Xiaodan Ye",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4745,
-            "end_char": 5061
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting the histological invasiveness of pulmonary adenocarcinoma manifesting as persistent pure ground-glass nodules by ultra-high-resolution CT target scanning in the lateral or oblique body position",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ren Hua;Liu Fufu;Xu Lei;Sun Fan;Cai Jing;Yu Lingwei;Guan Wenbin;Xiao Haibo;Li Huimin;Yu Hong",
-      "id": "out-e3b74944d684",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting the histological invasiveness of pulmonary adenocarcinoma manifesting as persistent pure ground-glass nodules by ultra-high-resolution CT target scanning in the lateral or oblique body position — Ren Hua;Liu Fufu;Xu Lei;Sun Fan;Cai Jing;Yu Lingwei;Guan Wenbin;Xiao Haibo;Li Huimin;Yu Hong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5066,
-            "end_char": 5371
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dependence of radiomic features on pixel size affects the diagnostic performance of radiomic signature for the invasiveness of pulmonary ground-glass nodule",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tao Guangyu;Yin Lekang;Shi Dejun;Ye Jianding;Lu Zhenghai;Zhou Zhen;Yu Yizhou;Ye Xiaodan;Yu Hong",
-      "id": "out-c60594425206",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Dependence of radiomic features on pixel size affects the diagnostic performance of radiomic signature for the invasiveness of pulmonary ground-glass nodule — Tao Guangyu;Yin Lekang;Shi Dejun;Ye Jianding;Lu Zhenghai;Zhou Zhen;Yu Yizhou;Ye Xiaodan;Yu Hong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5376,
-            "end_char": 5636
-          },
-          "version": "c62cfb9040399f581ee3"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A predictive nomogram for two-year growth of CT-indeterminate small pulmonary nodules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Min Xue;Ying Li;Yu Zhang;Shu Chao Wang;Ran Ying Zhang;Jian Ding Ye;Hong Yu;Jin Wei Qiang",
+    "id": "out-5076df7b13b2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A predictive nomogram for two-year growth of CT-indeterminate small pulmonary nodules — Li Min Xue;Ying Li;Yu Zhang;Shu Chao Wang;Ran Ying Zhang;Jian Ding Ye;Hong Yu;Jin Wei Qiang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3569,
+       "end_char": 3754
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Accurate prediction of epidermal growth factor receptor mutation status in early-stage lung adenocarcinoma, using radiomics and clinical features.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huiyuan Zhu;Yueqiang Song;Zike Huang;Lian Zhang;Yanqing Chen;Guangyu Tao;Yunlang She;Xiwen Sun;Hong Yu",
+    "id": "out-f588cc32c317",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Accurate prediction of epidermal growth factor receptor mutation status in early-stage lung adenocarcinoma, using radiomics and clinical features. — Huiyuan Zhu;Yueqiang Song;Zike Huang;Lian Zhang;Yanqing Chen;Guangyu Tao;Yunlang She;Xiwen Sun;Hong Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3759,
+       "end_char": 4016
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prognostic and predictive value of radiomic signature in stage I lung adenocarcinomas following complete lobectomy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wei Nie;Guangyu Tao;Zhenghai Lu;Jie Qian;Yaqiong Ge;Shuyuan Wang;Xueyan Zhang;Hua Zhong;Hong Yu",
+    "id": "out-05ad63d9cc33",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prognostic and predictive value of radiomic signature in stage I lung adenocarcinomas following complete lobectomy — Wei Nie;Guangyu Tao;Zhenghai Lu;Jie Qian;Yaqiong Ge;Shuyuan Wang;Xueyan Zhang;Hua Zhong;Hong Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4021,
+       "end_char": 4239
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Longitudinal prediction of lung nodule invasiveness by sequential modelling with common clinical computed tomography (CT) measurements: a prediction accuracy study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guangyu Tao;Dejun Shi;Lingming Yu;Chunji Chen;Zheng Zhang;Chang Min Park;Edyta Szurowska;Yinan Chen;Rui Wang;Hong Yu",
+    "id": "out-77ab3e6d9432",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Longitudinal prediction of lung nodule invasiveness by sequential modelling with common clinical computed tomography (CT) measurements: a prediction accuracy study — Guangyu Tao;Dejun Shi;Lingming Yu;Chunji Chen;Zheng Zhang;Chang Min Park;Edyta Szurowska;Yinan Chen;Rui Wang;Hong Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4244,
+       "end_char": 4532
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The critical role of RasGRP4 in the growth of diffuse large B cell lymphoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhu Lin;Xia Chunyan;Wu Lin;Zhang Yuxuan;Liu Junling;Chen Yinan;Liu Jing;Xiao Yongxin;Nie Kai;Huang Liyu;Qu Ning;Yu Hong",
+    "id": "out-b0814243e11c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The critical role of RasGRP4 in the growth of diffuse large B cell lymphoma — Zhu Lin;Xia Chunyan;Wu Lin;Zhang Yuxuan;Liu Junling;Chen Yinan;Liu Jing;Xiao Yongxin;Nie Kai;Huang Liyu;Qu Ning;Yu Hong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4537,
+       "end_char": 4740
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prediction of future imagery of lung nodule as growth modeling with follow-up computed tomography scans using deep learning: a retrospective cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guangyu Tao;Li Zhu;Qunhui Chen;Lekang Yin;Yamin Li;Jiancheng Yang;Bingbing Ni;Zheng Zhang;Chi Wan Koo;Pradnya D. Patil;Yinan Chen;Hong Yu;Yi Xu;Xiaodan Ye",
+    "id": "out-e56373d3634a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prediction of future imagery of lung nodule as growth modeling with follow-up computed tomography scans using deep learning: a retrospective cohort study — Guangyu Tao;Li Zhu;Qunhui Chen;Lekang Yin;Yamin Li;Jiancheng Yang;Bingbing Ni;Zheng Zhang;Chi Wan Koo;Pradnya D. Patil;Yinan Chen;Hong Yu;Yi Xu;Xiaodan Ye",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4745,
+       "end_char": 5061
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting the histological invasiveness of pulmonary adenocarcinoma manifesting as persistent pure ground-glass nodules by ultra-high-resolution CT target scanning in the lateral or oblique body position",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ren Hua;Liu Fufu;Xu Lei;Sun Fan;Cai Jing;Yu Lingwei;Guan Wenbin;Xiao Haibo;Li Huimin;Yu Hong",
+    "id": "out-e3b74944d684",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting the histological invasiveness of pulmonary adenocarcinoma manifesting as persistent pure ground-glass nodules by ultra-high-resolution CT target scanning in the lateral or oblique body position — Ren Hua;Liu Fufu;Xu Lei;Sun Fan;Cai Jing;Yu Lingwei;Guan Wenbin;Xiao Haibo;Li Huimin;Yu Hong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5066,
+       "end_char": 5371
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dependence of radiomic features on pixel size affects the diagnostic performance of radiomic signature for the invasiveness of pulmonary ground-glass nodule",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tao Guangyu;Yin Lekang;Shi Dejun;Ye Jianding;Lu Zhenghai;Zhou Zhen;Yu Yizhou;Ye Xiaodan;Yu Hong",
+    "id": "out-c60594425206",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Dependence of radiomic features on pixel size affects the diagnostic performance of radiomic signature for the invasiveness of pulmonary ground-glass nodule — Tao Guangyu;Yin Lekang;Shi Dejun;Ye Jianding;Lu Zhenghai;Zhou Zhen;Yu Yizhou;Ye Xiaodan;Yu Hong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5376,
+       "end_char": 5636
+      },
+      "version": "c62cfb9040399f581ee3"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      }
-    },
-    "consistent": true
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "c62cfb9040399f581ee3",
+ "source": {
+  "rel": "2019_2022_81871353_于红_构建影像组学空间与亚区域特征识别数据模型对早期肺癌定性定量研究.md",
+  "title": "2019_2022_81871353_于红_构建影像组学空间与亚区域特征识别数据模型对早期肺癌定性定量研究",
+  "kind": "text",
+  "sha256": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.189244+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2022_81871353_于红_构建影像组学空间与亚区域特征识别数据模型对早期肺癌定性定量研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+  "text_sha256": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "构建影像组学空间与亚区域特征识别数据模型对早期肺癌定性定量研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 构建影像组学空间与亚区域特征识别数据模型对早期肺癌定性定量研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "81871353",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 81871353",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 218 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 上海交通大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "于红",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 于红",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2019-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2019-01-01 00:00:00.0到2022-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81871353"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "53.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 53.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:13:44.170505+00:00",
+   "ended_at": "2026-12-04T03:14:03.622856+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "c6fd4b9925001373fb13e8f01219775eebdb0454a4c90342530b0e5b67321da4",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:14:03.635989+00:00"
 }

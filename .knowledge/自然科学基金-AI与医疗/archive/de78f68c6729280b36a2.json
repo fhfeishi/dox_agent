@@ -1,404 +1,533 @@
 {
-  "doc_id": "de78f68c6729280b36a2",
-  "version": "606e71187e6d4554880f",
-  "source_hash": "c519f9bdbfac6fe2f69c3c3e17619231857eed38bdb64b93043ed497353e5536",
+ "doc_id": "de78f68c6729280b36a2",
+ "version": "606e71187e6d4554880f",
+ "source_hash": "c519f9bdbfac6fe2f69c3c3e17619231857eed38bdb64b93043ed497353e5536",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 2
+   "segment_chars": 6000,
+   "model_calls": 2
   },
   "generated_at": "2026-10-09T11:41:56.149137+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 2,
-      "total": 2,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 2,
+    "total": 2,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-97521494c49d",
-          "name": "急性基底动脉闭塞血运重建预后预测",
-          "desc": "影像组学",
-          "evidence": [
-            {
-              "quote": "急性基底动脉闭塞（ABAO）是致死致残率极高的缺血性卒中类型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2843,
-                "end_char": 2872
-              },
-              "version": "606e71187e6d4554880f"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-97521494c49d",
+      "name": "急性基底动脉闭塞血运重建预后预测",
+      "desc": "影像组学",
+      "evidence": [
+       {
+        "quote": "急性基底动脉闭塞（ABAO）是致死致残率极高的缺血性卒中类型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2843,
+         "end_char": 2872
+        },
+        "version": "606e71187e6d4554880f"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e8e5a34edf19",
-          "name": "缺乏ABAO血运重建预后精准评估筛选方法",
-          "desc": "前循环评估模式不适用",
-          "evidence": [
-            {
-              "quote": "而急性基底动脉闭塞仍在探索之中",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2932,
-                "end_char": 2946
-              },
-              "version": "606e71187e6d4554880f"
-            }
-          ]
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e8e5a34edf19",
+      "name": "缺乏ABAO血运重建预后精准评估筛选方法",
+      "desc": "前循环评估模式不适用",
+      "evidence": [
+       {
+        "quote": "而急性基底动脉闭塞仍在探索之中",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2932,
+         "end_char": 2946
+        },
+        "version": "606e71187e6d4554880f"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d3d3035549ac",
-          "name": "影像组学与传统危险因素综合预测模型",
-          "desc": "BASILAR数据库",
-          "evidence": [
-            {
-              "quote": "构建基于影像组学和血运重建治疗传统危险因素的综合预测模型，发现影像组学提取的特征确实能预测血运重建后的良好预后",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3201,
-                "end_char": 3255
-              },
-              "version": "606e71187e6d4554880f"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f3648d33812b",
-          "name": "组学模型预测性能",
-          "desc": "准确率77.4%，敏感性78.9%，特异性75%",
-          "evidence": [
-            {
-              "quote": "组学模型预测的准确率为77.4%，敏感性为78.9%，特异性为75%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3257,
-                "end_char": 3290
-              },
-              "version": "606e71187e6d4554880f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d3d3035549ac",
+      "name": "影像组学与传统危险因素综合预测模型",
+      "desc": "BASILAR数据库",
+      "evidence": [
+       {
+        "quote": "构建基于影像组学和血运重建治疗传统危险因素的综合预测模型，发现影像组学提取的特征确实能预测血运重建后的良好预后",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3201,
+         "end_char": 3255
+        },
+        "version": "606e71187e6d4554880f"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f3648d33812b",
+      "name": "组学模型预测性能",
+      "desc": "准确率77.4%，敏感性78.9%，特异性75%",
+      "evidence": [
+       {
+        "quote": "组学模型预测的准确率为77.4%，敏感性为78.9%，特异性为75%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3257,
+         "end_char": 3290
+        },
+        "version": "606e71187e6d4554880f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Association of Procedure Time With Clinical and Procedural Outcome in Patients With Basilar Occlusion Undergoing Embolectomy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Changwei Guo;Jiaxing Song;Linyu Li;Jie Yang;Jiacheng Huang;Dongjing Xie;Chengsong Yue;Weilin Kong;Weidong Luo;Shuai Liu;Xiaoman Wang;Zhouzhou Peng;Shitao Fan;Yuqian Xie;Ali Mostafa Alawieh;Alejandro M Spiotta;Fengli Li;Wenjie Zi",
-      "id": "out-8ec4114afdac",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Association of Procedure Time With Clinical and Procedural Outcome in Patients With Basilar Occlusion Undergoing Embolectomy — Changwei Guo;Jiaxing Song;Linyu Li;Jie Yang;Jiacheng Huang;Dongjing Xie;Chengsong Yue;Weilin Kong;Weidong Luo;Shuai Liu;Xiaoman Wang;Zhouzhou Peng;Shitao Fan;Yuqian Xie;Ali Mostafa Alawieh;Alejandro M Spiotta;Fengli Li;Wenjie Zi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3512,
-            "end_char": 3873
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Endovascular treatment in patients with coma that developed secondary to acute basilar artery occlusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yue Chengsong;Deng Wei;Liu Juan;Luo Xiaojun;Miao Jian;Liu Jincheng;Zheng Bo;Du Jie;Zhang Yuxian;Yang Shunyu;Zi Wenjie;Li Fengli",
-      "id": "out-da36fa55e2dc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Endovascular treatment in patients with coma that developed secondary to acute basilar artery occlusion — Yue Chengsong;Deng Wei;Liu Juan;Luo Xiaojun;Miao Jian;Liu Jincheng;Zheng Bo;Du Jie;Zhang Yuxian;Yang Shunyu;Zi Wenjie;Li Fengli",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3878,
-            "end_char": 4117
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Effect of collateral status on the outcomes of endovascular treatment of acute basilar artery occlusion due to large-artery atherosclerosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuan Xingyun;Zhao Haojin;Shan Yuanjun;Huang Jiacheng;Hu Jinrong;Yang Jie;Peng Zhouzhou;Kong Weilin;Guo Changwei;Zi Wenjie;Yu Nizhen",
-      "id": "out-08dbfb248214",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Effect of collateral status on the outcomes of endovascular treatment of acute basilar artery occlusion due to large-artery atherosclerosis — Yuan Xingyun;Zhao Haojin;Shan Yuanjun;Huang Jiacheng;Hu Jinrong;Yang Jie;Peng Zhouzhou;Kong Weilin;Guo Changwei;Zi Wenjie;Yu Nizhen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4122,
-            "end_char": 4401
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Effect of atrial fibrillation on outcomes after mechanical thrombectomy and long-term ischemic recurrence in patients with acute basilar artery occlusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao Chenhao;Luo Weidong;Liu Xing;Luo Jun;Song Jiaxing;Yuan Junjie;Liu Shuai;Huang Jiacheng;Kong Weilin;Hu Jinrong;Yang Jie;Sun Ruidi;Yue Chengsong;Xie Dongjing;Li Linyu;Sang Hongfei;Qiu Zhongming;Li Fengli;Wu Deping;Zi Wenjie;Yang Qingwu",
-      "id": "out-363569141983",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Effect of atrial fibrillation on outcomes after mechanical thrombectomy and long-term ischemic recurrence in patients with acute basilar artery occlusion — Zhao Chenhao;Luo Weidong;Liu Xing;Luo Jun;Song Jiaxing;Yuan Junjie;Liu Shuai;Huang Jiacheng;Kong Weilin;Hu Jinrong;Yang Jie;Sun Ruidi;Yue Chengsong;Xie Dongjing;Li Linyu;Sang Hongfei;Qiu Zhongming;Li Fengli;Wu Deping;Zi Wenjie;Yang Qingwu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4406,
-            "end_char": 4806
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Basilar artery on computed tomography angiography score and clinical outcomes in acute basilar artery occlusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Song Kangjia;Li Fengli;Shi Mingchao;Yue Feixue;Li Chao;Qi Shuang;Wu Youlin;Yuan Zhengzhou;Shi Qiang;Fu Xinmin;Wan Yue;Pu Jie;He Wencheng;Zeng Guoyong;Guo Zhangbao;Zi Wenjie;Wang Shouchun",
-      "id": "out-70ef06b2b084",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Basilar artery on computed tomography angiography score and clinical outcomes in acute basilar artery occlusion — Song Kangjia;Li Fengli;Shi Mingchao;Yue Feixue;Li Chao;Qi Shuang;Wu Youlin;Yuan Zhengzhou;Shi Qiang;Fu Xinmin;Wan Yue;Pu Jie;He Wencheng;Zeng Guoyong;Guo Zhangbao;Zi Wenjie;Wang Shouchun",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4811,
-            "end_char": 5117
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of machine learning-based model for mortality prediction in patients with acute basilar artery occlusion receiving endovascular treatment: multicentric cohort analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Chang;Huang Jiacheng;Kong Weilin;Chen Liyuan;Song Jiaxing;Yang Jie;Li Fengli;Zi Wenjie",
-      "id": "out-390a3267c610",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of machine learning-based model for mortality prediction in patients with acute basilar artery occlusion receiving endovascular treatment: multicentric cohort analysis — Liu Chang;Huang Jiacheng;Kong Weilin;Chen Liyuan;Song Jiaxing;Yang Jie;Li Fengli;Zi Wenjie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5122,
-            "end_char": 5415
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Severe Brain Atrophy Predicts Poor Clinical Outcome After Endovascular Treatment of Acute Basilar Artery Occlusion: An Automated Volumetric Analysis of a Nationwide Registry",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Chang;Liu Hansheng;Wu Deping;Zhou Zhiming;Huang WenGuo;Wu Zhilin;Zi Wenjie;Yang Qingwu",
-      "id": "out-74c2f42643de",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Severe Brain Atrophy Predicts Poor Clinical Outcome After Endovascular Treatment of Acute Basilar Artery Occlusion: An Automated Volumetric Analysis of a Nationwide Registry — Liu Chang;Liu Hansheng;Wu Deping;Zhou Zhiming;Huang WenGuo;Wu Zhilin;Zi Wenjie;Yang Qingwu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5420,
-            "end_char": 5692
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Endovascular intervention for basilar artery occlusion in the elderly",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Luo Weidong;Huang Wenguo;Zhang Min;Liu Xing;Guo Zhangbao;Zhou Peiyang;Wang Li;Fu Xinmin;Yang Shiquan;Zhang Shuai;Zhou Zhiming;Zhang Min;Yuan Junjie;Liu Shuai;Song Jiaxing;Qiu Zhongming;Sang Hongfei;Li Fengli;Zi Wenjie;Wu Deping;Liu Wenhua;Yang Qingwu",
-      "id": "out-33b3478338fe",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Endovascular intervention for basilar artery occlusion in the elderly — Luo Weidong;Huang Wenguo;Zhang Min;Liu Xing;Guo Zhangbao;Zhou Peiyang;Wang Li;Fu Xinmin;Yang Shiquan;Zhang Shuai;Zhou Zhiming;Zhang Min;Yuan Junjie;Liu Shuai;Song Jiaxing;Qiu Zhongming;Sang Hongfei;Li Fengli;Zi Wenjie;Wu Deping;Liu Wenhua;Yang Qingwu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5697,
-            "end_char": 6025
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DWI-Based Radiomics Predicts the Functional Outcome of Endovascular Treatment in Acute Basilar Artery Occlusion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang X.;Miao J.;Yang J.;Liu C.;Huang J.;Song J.;Xie D.;Yue C.;Kong W.;Hu J.;Luo W.;Liu S.;Li F.;Zi W.",
-      "id": "out-953eda4b2cc8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] DWI-Based Radiomics Predicts the Functional Outcome of Endovascular Treatment in Acute Basilar Artery Occlusion — Zhang X.;Miao J.;Yang J.;Liu C.;Huang J.;Song J.;Xie D.;Yue C.;Kong W.;Hu J.;Luo W.;Liu S.;Li F.;Zi W.",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6030,
-            "end_char": 6252
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Outcomes of Endovascular Therapy in Acute Basilar Artery Occlusion With Severe Symptoms",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kong Weilin;Yuan Junjie;Huang Jiacheng;Song Jiaxing;Zhao Chenhao;Sang Hongfei;Luo Weidong;Xie Dongjing;Gao Fei;Li Huagang;Luo Jun;Liu Shudong;Xue Dongzhang;Yu Yinquan;Li Fengli;Qiu Zhongming;Zi Wenjie;Yang Qingwu",
-      "id": "out-97cddf23adc7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Outcomes of Endovascular Therapy in Acute Basilar Artery Occlusion With Severe Symptoms — Kong Weilin;Yuan Junjie;Huang Jiacheng;Song Jiaxing;Zhao Chenhao;Sang Hongfei;Luo Weidong;Xie Dongjing;Gao Fei;Li Huagang;Luo Jun;Liu Shudong;Xue Dongzhang;Yu Yinquan;Li Fengli;Qiu Zhongming;Zi Wenjie;Yang Qingwu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6258,
-            "end_char": 6566
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "First-pass effect in patients with acute basilar artery occlusions undergoing stent retriever thrombectomy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao Chenhao;Hu Ting;Kong Weilin;Yang De;Wan Junfang;Lv Kefeng;Liao Jiasheng;Chen Zhao;Jiang He;Wu Deping;Yang Ping;Zi Wenjie;Li Fengli;Yang Qingwu",
-      "id": "out-705da92397f6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] First-pass effect in patients with acute basilar artery occlusions undergoing stent retriever thrombectomy — Zhao Chenhao;Hu Ting;Kong Weilin;Yang De;Wan Junfang;Lv Kefeng;Liao Jiasheng;Chen Zhao;Jiang He;Wu Deping;Yang Ping;Zi Wenjie;Li Fengli;Yang Qingwu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6572,
-            "end_char": 6834
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Neutrophil Count Predicts Malignant Cerebellar Edema and Poor Outcome in Acute Basilar Artery Occlusion Receiving Endovascular Treatment: A Nationwide Registry-Based Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chang Liu;Fengli Li;Shuai Liu;Qiong Chen;Hongfei Sang;Qingwu Yang;Kai Zhou;Wenji Zi",
-      "id": "out-8bfd4481d3f2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Neutrophil Count Predicts Malignant Cerebellar Edema and Poor Outcome in Acute Basilar Artery Occlusion Receiving Endovascular Treatment: A Nationwide Registry-Based Study — Chang Liu;Fengli Li;Shuai Liu;Qiong Chen;Hongfei Sang;Qingwu Yang;Kai Zhou;Wenji Zi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6840,
-            "end_char": 7103
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Endovascular treatment for distal basilar artery occlusion stroke",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Song Jiaxing;Yu Zhou;Wang Jian;Luo Xiaojun;Du Jie;Tian Zhengxuan;Yang Shunyu;Xie Weihua;Peng Yuqi;Mu Jinlin;Zi Wenjie;Huang Shuchun;Yang Mei",
-      "id": "out-cfcb7c0dd502",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Endovascular treatment for distal basilar artery occlusion stroke — Song Jiaxing;Yu Zhou;Wang Jian;Luo Xiaojun;Du Jie;Tian Zhengxuan;Yang Shunyu;Xie Weihua;Peng Yuqi;Mu Jinlin;Zi Wenjie;Huang Shuchun;Yang Mei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7109,
-            "end_char": 7323
-          },
-          "version": "606e71187e6d4554880f"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Association of Procedure Time With Clinical and Procedural Outcome in Patients With Basilar Occlusion Undergoing Embolectomy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Changwei Guo;Jiaxing Song;Linyu Li;Jie Yang;Jiacheng Huang;Dongjing Xie;Chengsong Yue;Weilin Kong;Weidong Luo;Shuai Liu;Xiaoman Wang;Zhouzhou Peng;Shitao Fan;Yuqian Xie;Ali Mostafa Alawieh;Alejandro M Spiotta;Fengli Li;Wenjie Zi",
+    "id": "out-8ec4114afdac",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Association of Procedure Time With Clinical and Procedural Outcome in Patients With Basilar Occlusion Undergoing Embolectomy — Changwei Guo;Jiaxing Song;Linyu Li;Jie Yang;Jiacheng Huang;Dongjing Xie;Chengsong Yue;Weilin Kong;Weidong Luo;Shuai Liu;Xiaoman Wang;Zhouzhou Peng;Shitao Fan;Yuqian Xie;Ali Mostafa Alawieh;Alejandro M Spiotta;Fengli Li;Wenjie Zi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3512,
+       "end_char": 3873
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Endovascular treatment in patients with coma that developed secondary to acute basilar artery occlusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yue Chengsong;Deng Wei;Liu Juan;Luo Xiaojun;Miao Jian;Liu Jincheng;Zheng Bo;Du Jie;Zhang Yuxian;Yang Shunyu;Zi Wenjie;Li Fengli",
+    "id": "out-da36fa55e2dc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Endovascular treatment in patients with coma that developed secondary to acute basilar artery occlusion — Yue Chengsong;Deng Wei;Liu Juan;Luo Xiaojun;Miao Jian;Liu Jincheng;Zheng Bo;Du Jie;Zhang Yuxian;Yang Shunyu;Zi Wenjie;Li Fengli",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3878,
+       "end_char": 4117
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Effect of collateral status on the outcomes of endovascular treatment of acute basilar artery occlusion due to large-artery atherosclerosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuan Xingyun;Zhao Haojin;Shan Yuanjun;Huang Jiacheng;Hu Jinrong;Yang Jie;Peng Zhouzhou;Kong Weilin;Guo Changwei;Zi Wenjie;Yu Nizhen",
+    "id": "out-08dbfb248214",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Effect of collateral status on the outcomes of endovascular treatment of acute basilar artery occlusion due to large-artery atherosclerosis — Yuan Xingyun;Zhao Haojin;Shan Yuanjun;Huang Jiacheng;Hu Jinrong;Yang Jie;Peng Zhouzhou;Kong Weilin;Guo Changwei;Zi Wenjie;Yu Nizhen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4122,
+       "end_char": 4401
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Effect of atrial fibrillation on outcomes after mechanical thrombectomy and long-term ischemic recurrence in patients with acute basilar artery occlusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao Chenhao;Luo Weidong;Liu Xing;Luo Jun;Song Jiaxing;Yuan Junjie;Liu Shuai;Huang Jiacheng;Kong Weilin;Hu Jinrong;Yang Jie;Sun Ruidi;Yue Chengsong;Xie Dongjing;Li Linyu;Sang Hongfei;Qiu Zhongming;Li Fengli;Wu Deping;Zi Wenjie;Yang Qingwu",
+    "id": "out-363569141983",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Effect of atrial fibrillation on outcomes after mechanical thrombectomy and long-term ischemic recurrence in patients with acute basilar artery occlusion — Zhao Chenhao;Luo Weidong;Liu Xing;Luo Jun;Song Jiaxing;Yuan Junjie;Liu Shuai;Huang Jiacheng;Kong Weilin;Hu Jinrong;Yang Jie;Sun Ruidi;Yue Chengsong;Xie Dongjing;Li Linyu;Sang Hongfei;Qiu Zhongming;Li Fengli;Wu Deping;Zi Wenjie;Yang Qingwu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4406,
+       "end_char": 4806
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Basilar artery on computed tomography angiography score and clinical outcomes in acute basilar artery occlusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Song Kangjia;Li Fengli;Shi Mingchao;Yue Feixue;Li Chao;Qi Shuang;Wu Youlin;Yuan Zhengzhou;Shi Qiang;Fu Xinmin;Wan Yue;Pu Jie;He Wencheng;Zeng Guoyong;Guo Zhangbao;Zi Wenjie;Wang Shouchun",
+    "id": "out-70ef06b2b084",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Basilar artery on computed tomography angiography score and clinical outcomes in acute basilar artery occlusion — Song Kangjia;Li Fengli;Shi Mingchao;Yue Feixue;Li Chao;Qi Shuang;Wu Youlin;Yuan Zhengzhou;Shi Qiang;Fu Xinmin;Wan Yue;Pu Jie;He Wencheng;Zeng Guoyong;Guo Zhangbao;Zi Wenjie;Wang Shouchun",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4811,
+       "end_char": 5117
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of machine learning-based model for mortality prediction in patients with acute basilar artery occlusion receiving endovascular treatment: multicentric cohort analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Chang;Huang Jiacheng;Kong Weilin;Chen Liyuan;Song Jiaxing;Yang Jie;Li Fengli;Zi Wenjie",
+    "id": "out-390a3267c610",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of machine learning-based model for mortality prediction in patients with acute basilar artery occlusion receiving endovascular treatment: multicentric cohort analysis — Liu Chang;Huang Jiacheng;Kong Weilin;Chen Liyuan;Song Jiaxing;Yang Jie;Li Fengli;Zi Wenjie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5122,
+       "end_char": 5415
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Severe Brain Atrophy Predicts Poor Clinical Outcome After Endovascular Treatment of Acute Basilar Artery Occlusion: An Automated Volumetric Analysis of a Nationwide Registry",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Chang;Liu Hansheng;Wu Deping;Zhou Zhiming;Huang WenGuo;Wu Zhilin;Zi Wenjie;Yang Qingwu",
+    "id": "out-74c2f42643de",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Severe Brain Atrophy Predicts Poor Clinical Outcome After Endovascular Treatment of Acute Basilar Artery Occlusion: An Automated Volumetric Analysis of a Nationwide Registry — Liu Chang;Liu Hansheng;Wu Deping;Zhou Zhiming;Huang WenGuo;Wu Zhilin;Zi Wenjie;Yang Qingwu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5420,
+       "end_char": 5692
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Endovascular intervention for basilar artery occlusion in the elderly",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Luo Weidong;Huang Wenguo;Zhang Min;Liu Xing;Guo Zhangbao;Zhou Peiyang;Wang Li;Fu Xinmin;Yang Shiquan;Zhang Shuai;Zhou Zhiming;Zhang Min;Yuan Junjie;Liu Shuai;Song Jiaxing;Qiu Zhongming;Sang Hongfei;Li Fengli;Zi Wenjie;Wu Deping;Liu Wenhua;Yang Qingwu",
+    "id": "out-33b3478338fe",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Endovascular intervention for basilar artery occlusion in the elderly — Luo Weidong;Huang Wenguo;Zhang Min;Liu Xing;Guo Zhangbao;Zhou Peiyang;Wang Li;Fu Xinmin;Yang Shiquan;Zhang Shuai;Zhou Zhiming;Zhang Min;Yuan Junjie;Liu Shuai;Song Jiaxing;Qiu Zhongming;Sang Hongfei;Li Fengli;Zi Wenjie;Wu Deping;Liu Wenhua;Yang Qingwu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5697,
+       "end_char": 6025
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DWI-Based Radiomics Predicts the Functional Outcome of Endovascular Treatment in Acute Basilar Artery Occlusion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang X.;Miao J.;Yang J.;Liu C.;Huang J.;Song J.;Xie D.;Yue C.;Kong W.;Hu J.;Luo W.;Liu S.;Li F.;Zi W.",
+    "id": "out-953eda4b2cc8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] DWI-Based Radiomics Predicts the Functional Outcome of Endovascular Treatment in Acute Basilar Artery Occlusion — Zhang X.;Miao J.;Yang J.;Liu C.;Huang J.;Song J.;Xie D.;Yue C.;Kong W.;Hu J.;Luo W.;Liu S.;Li F.;Zi W.",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6030,
+       "end_char": 6252
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Outcomes of Endovascular Therapy in Acute Basilar Artery Occlusion With Severe Symptoms",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kong Weilin;Yuan Junjie;Huang Jiacheng;Song Jiaxing;Zhao Chenhao;Sang Hongfei;Luo Weidong;Xie Dongjing;Gao Fei;Li Huagang;Luo Jun;Liu Shudong;Xue Dongzhang;Yu Yinquan;Li Fengli;Qiu Zhongming;Zi Wenjie;Yang Qingwu",
+    "id": "out-97cddf23adc7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Outcomes of Endovascular Therapy in Acute Basilar Artery Occlusion With Severe Symptoms — Kong Weilin;Yuan Junjie;Huang Jiacheng;Song Jiaxing;Zhao Chenhao;Sang Hongfei;Luo Weidong;Xie Dongjing;Gao Fei;Li Huagang;Luo Jun;Liu Shudong;Xue Dongzhang;Yu Yinquan;Li Fengli;Qiu Zhongming;Zi Wenjie;Yang Qingwu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6258,
+       "end_char": 6566
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "First-pass effect in patients with acute basilar artery occlusions undergoing stent retriever thrombectomy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao Chenhao;Hu Ting;Kong Weilin;Yang De;Wan Junfang;Lv Kefeng;Liao Jiasheng;Chen Zhao;Jiang He;Wu Deping;Yang Ping;Zi Wenjie;Li Fengli;Yang Qingwu",
+    "id": "out-705da92397f6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] First-pass effect in patients with acute basilar artery occlusions undergoing stent retriever thrombectomy — Zhao Chenhao;Hu Ting;Kong Weilin;Yang De;Wan Junfang;Lv Kefeng;Liao Jiasheng;Chen Zhao;Jiang He;Wu Deping;Yang Ping;Zi Wenjie;Li Fengli;Yang Qingwu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6572,
+       "end_char": 6834
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Neutrophil Count Predicts Malignant Cerebellar Edema and Poor Outcome in Acute Basilar Artery Occlusion Receiving Endovascular Treatment: A Nationwide Registry-Based Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chang Liu;Fengli Li;Shuai Liu;Qiong Chen;Hongfei Sang;Qingwu Yang;Kai Zhou;Wenji Zi",
+    "id": "out-8bfd4481d3f2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Neutrophil Count Predicts Malignant Cerebellar Edema and Poor Outcome in Acute Basilar Artery Occlusion Receiving Endovascular Treatment: A Nationwide Registry-Based Study — Chang Liu;Fengli Li;Shuai Liu;Qiong Chen;Hongfei Sang;Qingwu Yang;Kai Zhou;Wenji Zi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6840,
+       "end_char": 7103
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Endovascular treatment for distal basilar artery occlusion stroke",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Song Jiaxing;Yu Zhou;Wang Jian;Luo Xiaojun;Du Jie;Tian Zhengxuan;Yang Shunyu;Xie Weihua;Peng Yuqi;Mu Jinlin;Zi Wenjie;Huang Shuchun;Yang Mei",
+    "id": "out-cfcb7c0dd502",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Endovascular treatment for distal basilar artery occlusion stroke — Song Jiaxing;Yu Zhou;Wang Jian;Luo Xiaojun;Du Jie;Tian Zhengxuan;Yang Shunyu;Xie Weihua;Peng Yuqi;Mu Jinlin;Zi Wenjie;Huang Shuchun;Yang Mei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7109,
+       "end_char": 7323
+      },
+      "version": "606e71187e6d4554880f"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 13,
-    "listed": 13,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 13,
-        "extracted": 13
-      }
-    },
-    "consistent": true
+   "declared": 13,
+   "listed": 13,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 13,
+     "extracted": 13
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "606e71187e6d4554880f",
+ "source": {
+  "rel": "2021_2024_82071323_资文杰_基于影像组学构建急性基底动脉闭塞血运重建预后综合预测模型的研究.md",
+  "title": "2021_2024_82071323_资文杰_基于影像组学构建急性基底动脉闭塞血运重建预后综合预测模型的研究",
+  "kind": "text",
+  "sha256": "c519f9bdbfac6fe2f69c3c3e17619231857eed38bdb64b93043ed497353e5536",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.139400+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82071323_资文杰_基于影像组学构建急性基底动脉闭塞血运重建预后综合预测模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "c519f9bdbfac6fe2f69c3c3e17619231857eed38bdb64b93043ed497353e5536",
+  "text_sha256": "c519f9bdbfac6fe2f69c3c3e17619231857eed38bdb64b93043ed497353e5536",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2024_82071323_资文杰_基于影像组学构建急性基底动脉闭塞血运重建预后综合预测模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82071323",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "资文杰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第三军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82071323"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.119395+00:00",
+   "ended_at": "2026-12-04T03:40:00.119434+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.127646+00:00"
 }

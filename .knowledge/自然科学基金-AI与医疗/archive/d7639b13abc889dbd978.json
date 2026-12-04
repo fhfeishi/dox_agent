@@ -1,379 +1,508 @@
 {
-  "doc_id": "d7639b13abc889dbd978",
-  "version": "4fb02b49d14e068c07cb",
-  "source_hash": "e5452b68af54a057e7cb673127a2df210388d429d5535fcf81c2a648a23d18aa",
+ "doc_id": "d7639b13abc889dbd978",
+ "version": "4fb02b49d14e068c07cb",
+ "source_hash": "e5452b68af54a057e7cb673127a2df210388d429d5535fcf81c2a648a23d18aa",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:55.933895+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b0af55175d18",
-          "name": "早期浸润性肺腺癌分化级别与复发风险预测",
-          "desc": "低剂量CT",
-          "evidence": [
-            {
-              "quote": "在我国人群中早期肺癌以腺癌为主",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 752,
-                "end_char": 766
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7207057c0d74",
-          "name": "早期肺腺癌肿瘤异质性",
-          "desc": "高危结节早期精准风险预测",
-          "evidence": [
-            {
-              "quote": "如何在肺癌筛查中识别和量化早期肺腺癌的肿瘤异质性，实现高危肺结节的早期精准风险预测是当前亟待解决的关键科学问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3231,
-                "end_char": 3285
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-441386031274",
-          "name": "低剂量CT影像组学模型",
-          "desc": "不同分化级别诊断",
-          "evidence": [
-            {
-              "quote": "低剂量CT影像组学模型及三维实性成分体积分数可以精准诊断不同分化级别的早期肺腺癌",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3438,
-                "end_char": 3477
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b0af55175d18",
+      "name": "早期浸润性肺腺癌分化级别与复发风险预测",
+      "desc": "低剂量CT",
+      "evidence": [
+       {
+        "quote": "在我国人群中早期肺癌以腺癌为主",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 752,
+         "end_char": 766
         },
-        {
-          "id": "item-b7d7b8b97cc2",
-          "name": "生境亚区体积特征",
-          "desc": "同时预测浸润性和分化级别",
-          "evidence": [
-            {
-              "quote": "生境亚区体积特征可以同时预测早期肺腺癌浸润性和分化级别",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3560,
-                "end_char": 3586
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ],
-          "role": "关键创新"
+        "version": "4fb02b49d14e068c07cb"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7207057c0d74",
+      "name": "早期肺腺癌肿瘤异质性",
+      "desc": "高危结节早期精准风险预测",
+      "evidence": [
+       {
+        "quote": "如何在肺癌筛查中识别和量化早期肺腺癌的肿瘤异质性，实现高危肺结节的早期精准风险预测是当前亟待解决的关键科学问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3231,
+         "end_char": 3285
         },
-        {
-          "id": "item-63b643fbd827",
-          "name": "术前CT身体成分指数",
-          "desc": "预测术后患者报告结局",
-          "evidence": [
-            {
-              "quote": "基于术前CT的身体成分指数可以预测肺癌患者胸腔镜术后的早期患者报告结局",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3591,
-                "end_char": 3625
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "4fb02b49d14e068c07cb"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8ba20bed8250",
-          "name": "低剂量CT早期肺腺癌多中心数据库",
-          "desc": "建立",
-          "evidence": [
-            {
-              "quote": "建立低剂量CT早期肺腺癌多中心数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3308,
-                "end_char": 3325
-              },
-              "version": "4fb02b49d14e068c07cb"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-441386031274",
+      "name": "低剂量CT影像组学模型",
+      "desc": "不同分化级别诊断",
+      "evidence": [
+       {
+        "quote": "低剂量CT影像组学模型及三维实性成分体积分数可以精准诊断不同分化级别的早期肺腺癌",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3438,
+         "end_char": 3477
+        },
+        "version": "4fb02b49d14e068c07cb"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-b7d7b8b97cc2",
+      "name": "生境亚区体积特征",
+      "desc": "同时预测浸润性和分化级别",
+      "evidence": [
+       {
+        "quote": "生境亚区体积特征可以同时预测早期肺腺癌浸润性和分化级别",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3560,
+         "end_char": 3586
+        },
+        "version": "4fb02b49d14e068c07cb"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-63b643fbd827",
+      "name": "术前CT身体成分指数",
+      "desc": "预测术后患者报告结局",
+      "evidence": [
+       {
+        "quote": "基于术前CT的身体成分指数可以预测肺癌患者胸腔镜术后的早期患者报告结局",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3591,
+         "end_char": 3625
+        },
+        "version": "4fb02b49d14e068c07cb"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8ba20bed8250",
+      "name": "低剂量CT早期肺腺癌多中心数据库",
+      "desc": "建立",
+      "evidence": [
+       {
+        "quote": "建立低剂量CT早期肺腺癌多中心数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3308,
+         "end_char": 3325
+        },
+        "version": "4fb02b49d14e068c07cb"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting High-risk Lung Adenocarcinoma in Solid and Part-solid Nodules on Low-dose CT: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jieke Liu;Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Ling Guo;Haomiao Qing;Peng Zhou",
-      "id": "out-7335fd8dfdd8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting High-risk Lung Adenocarcinoma in Solid and Part-solid Nodules on Low-dose CT: A Multicenter Study — Jieke Liu;Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Ling Guo;Haomiao Qing;Peng Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3810,
-            "end_char": 4020
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Ternary-Classification Habitat Model for Invasiveness and Grade of Lung Adenocarcinoma Presenting as a Subsolid Nodule on Low-Dose Chest CT: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Haomiao Qing;Peng Zhou;Jieke Liu",
-      "id": "out-3beb7d939cc3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Ternary-Classification Habitat Model for Invasiveness and Grade of Lung Adenocarcinoma Presenting as a Subsolid Nodule on Low-Dose Chest CT: A Multicenter Study — Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Haomiao Qing;Peng Zhou;Jieke Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4025,
-            "end_char": 4278
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting the Invasiveness of Pulmonary Adenocarcinomas in Pure Ground-Glass Nodules Using the Nodule Diameter: A Systematic Review, Meta-Analysis, and Validation in an Independent Cohort",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jieke Liu;Xi Yang;Yong Li;Hao Xu;Changjiu He;Peng Zhou;Haomiao Qing",
-      "id": "out-71245b44c7ce",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting the Invasiveness of Pulmonary Adenocarcinomas in Pure Ground-Glass Nodules Using the Nodule Diameter: A Systematic Review, Meta-Analysis, and Validation in an Independent Cohort — Jieke Liu;Xi Yang;Yong Li;Hao Xu;Changjiu He;Peng Zhou;Haomiao Qing",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4283,
-            "end_char": 4547
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能辅助的CT影像质量增强与噪声降低方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘杰克;林礼波;李勇;胥豪;青浩渺;周鹏",
-      "id": "out-56e0502dff1a",
-      "evidence": [
-        {
-          "quote": "[专利] 人工智能辅助的CT影像质量增强与噪声降低方法 — 刘杰克;林礼波;李勇;胥豪;青浩渺;周鹏",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4552,
-            "end_char": 4601
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Early Postoperative Patient-Reported Outcomes of Sarcopenia Versus Nonsarcopenia in Patients Undergoing Video-Assisted Thoracoscopic Surgery for Lung Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jieke Liu;Dongyan Li;Huijie Ma;Yong Li;Xing Wei;Wei Dai;Qiuling Shi;Qiang Li;Peng Zhou;Xiang Wang;Haomiao Qing",
-      "id": "out-290eb3efece7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Early Postoperative Patient-Reported Outcomes of Sarcopenia Versus Nonsarcopenia in Patients Undergoing Video-Assisted Thoracoscopic Surgery for Lung Cancer — Jieke Liu;Dongyan Li;Huijie Ma;Yong Li;Xing Wei;Wei Dai;Qiuling Shi;Qiang Li;Peng Zhou;Xiang Wang;Haomiao Qing",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4606,
-            "end_char": 4881
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The solid component within part-solid nodules: 3-dimensional quantification, correlation with the malignant grade of nonmucinous pulmonary adenocarcinomas, and comparisons with 2-dimentional measures and semantic features in low-dose computed tomography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jieke Liu;Chaolian Xie;Yong Li;Hao Xu;Changjiu He;Haomiao Qing;Peng Zhou",
-      "id": "out-b5aaeec654b1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The solid component within part-solid nodules: 3-dimensional quantification, correlation with the malignant grade of nonmucinous pulmonary adenocarcinomas, and comparisons with 2-dimentional measures and semantic features in low-dose computed tomography — Jieke Liu;Chaolian Xie;Yong Li;Hao Xu;Changjiu He;Haomiao Qing;Peng Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4886,
-            "end_char": 5220
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomic and quantitative-semantic models of low-dose computed tomography for predicting the poorly differentiated invasive non-mucinous pulmonary adenocarcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yong Li;Jieke Liu;Xi Yang;Fuyang Xu;Lu Wang;Changjiu He;Libo Lin;Haomiao Qing;Jing Ren;Peng Zhou",
-      "id": "out-a6fcb6cb5d78",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomic and quantitative-semantic models of low-dose computed tomography for predicting the poorly differentiated invasive non-mucinous pulmonary adenocarcinoma — Yong Li;Jieke Liu;Xi Yang;Fuyang Xu;Lu Wang;Changjiu He;Libo Lin;Haomiao Qing;Jing Ren;Peng Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5225,
-            "end_char": 5491
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于低剂量CT定量-定性特征预测低分化浸润性非黏液肺腺癌",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王璐;刘杰克;徐富阳;李勇;青浩渺;何长久;林礼波;周鹏",
-      "id": "out-fccd5478e458",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于低剂量CT定量-定性特征预测低分化浸润性非黏液肺腺癌 — 王璐;刘杰克;徐富阳;李勇;青浩渺;何长久;林礼波;周鹏",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5496,
-            "end_char": 5561
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于三维影像组学特征的肺结节识别系统和方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘杰克;李勇;胥豪;林礼波;何长久;青浩渺;周鹏;周红艳",
-      "id": "out-f3e4647ce749",
-      "evidence": [
-        {
-          "quote": "[专利] 基于三维影像组学特征的肺结节识别系统和方法 — 刘杰克;李勇;胥豪;林礼波;何长久;青浩渺;周鹏;周红艳",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5566,
-            "end_char": 5622
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Early Post-discharge Pain Trajectories After Thoracoscopic Sublobar Resection for Stage IA Non-small Cell Lung Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jieke Liu;Huijie Ma;Dongyan Li;Yong Li;Haomiao Qing;Xing Wei;Qiuling Shi;Qiang Li;Wei Dai;Peng Zhou",
-      "id": "out-73cc16a1d714",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Early Post-discharge Pain Trajectories After Thoracoscopic Sublobar Resection for Stage IA Non-small Cell Lung Cancer — Jieke Liu;Huijie Ma;Dongyan Li;Yong Li;Haomiao Qing;Xing Wei;Qiuling Shi;Qiang Li;Wei Dai;Peng Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5628,
-            "end_char": 5853
-          },
-          "version": "4fb02b49d14e068c07cb"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting High-risk Lung Adenocarcinoma in Solid and Part-solid Nodules on Low-dose CT: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jieke Liu;Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Ling Guo;Haomiao Qing;Peng Zhou",
+    "id": "out-7335fd8dfdd8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting High-risk Lung Adenocarcinoma in Solid and Part-solid Nodules on Low-dose CT: A Multicenter Study — Jieke Liu;Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Ling Guo;Haomiao Qing;Peng Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3810,
+       "end_char": 4020
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Ternary-Classification Habitat Model for Invasiveness and Grade of Lung Adenocarcinoma Presenting as a Subsolid Nodule on Low-Dose Chest CT: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Haomiao Qing;Peng Zhou;Jieke Liu",
+    "id": "out-3beb7d939cc3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Ternary-Classification Habitat Model for Invasiveness and Grade of Lung Adenocarcinoma Presenting as a Subsolid Nodule on Low-Dose Chest CT: A Multicenter Study — Yong Li;Yu Long;Yongji Zheng;Junqiang Liang;Wei Lin;Haomiao Qing;Peng Zhou;Jieke Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4025,
+       "end_char": 4278
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting the Invasiveness of Pulmonary Adenocarcinomas in Pure Ground-Glass Nodules Using the Nodule Diameter: A Systematic Review, Meta-Analysis, and Validation in an Independent Cohort",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jieke Liu;Xi Yang;Yong Li;Hao Xu;Changjiu He;Peng Zhou;Haomiao Qing",
+    "id": "out-71245b44c7ce",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting the Invasiveness of Pulmonary Adenocarcinomas in Pure Ground-Glass Nodules Using the Nodule Diameter: A Systematic Review, Meta-Analysis, and Validation in an Independent Cohort — Jieke Liu;Xi Yang;Yong Li;Hao Xu;Changjiu He;Peng Zhou;Haomiao Qing",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4283,
+       "end_char": 4547
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能辅助的CT影像质量增强与噪声降低方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘杰克;林礼波;李勇;胥豪;青浩渺;周鹏",
+    "id": "out-56e0502dff1a",
+    "evidence": [
+     {
+      "quote": "[专利] 人工智能辅助的CT影像质量增强与噪声降低方法 — 刘杰克;林礼波;李勇;胥豪;青浩渺;周鹏",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4552,
+       "end_char": 4601
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Early Postoperative Patient-Reported Outcomes of Sarcopenia Versus Nonsarcopenia in Patients Undergoing Video-Assisted Thoracoscopic Surgery for Lung Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jieke Liu;Dongyan Li;Huijie Ma;Yong Li;Xing Wei;Wei Dai;Qiuling Shi;Qiang Li;Peng Zhou;Xiang Wang;Haomiao Qing",
+    "id": "out-290eb3efece7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Early Postoperative Patient-Reported Outcomes of Sarcopenia Versus Nonsarcopenia in Patients Undergoing Video-Assisted Thoracoscopic Surgery for Lung Cancer — Jieke Liu;Dongyan Li;Huijie Ma;Yong Li;Xing Wei;Wei Dai;Qiuling Shi;Qiang Li;Peng Zhou;Xiang Wang;Haomiao Qing",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4606,
+       "end_char": 4881
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The solid component within part-solid nodules: 3-dimensional quantification, correlation with the malignant grade of nonmucinous pulmonary adenocarcinomas, and comparisons with 2-dimentional measures and semantic features in low-dose computed tomography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jieke Liu;Chaolian Xie;Yong Li;Hao Xu;Changjiu He;Haomiao Qing;Peng Zhou",
+    "id": "out-b5aaeec654b1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The solid component within part-solid nodules: 3-dimensional quantification, correlation with the malignant grade of nonmucinous pulmonary adenocarcinomas, and comparisons with 2-dimentional measures and semantic features in low-dose computed tomography — Jieke Liu;Chaolian Xie;Yong Li;Hao Xu;Changjiu He;Haomiao Qing;Peng Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4886,
+       "end_char": 5220
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomic and quantitative-semantic models of low-dose computed tomography for predicting the poorly differentiated invasive non-mucinous pulmonary adenocarcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yong Li;Jieke Liu;Xi Yang;Fuyang Xu;Lu Wang;Changjiu He;Libo Lin;Haomiao Qing;Jing Ren;Peng Zhou",
+    "id": "out-a6fcb6cb5d78",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomic and quantitative-semantic models of low-dose computed tomography for predicting the poorly differentiated invasive non-mucinous pulmonary adenocarcinoma — Yong Li;Jieke Liu;Xi Yang;Fuyang Xu;Lu Wang;Changjiu He;Libo Lin;Haomiao Qing;Jing Ren;Peng Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5225,
+       "end_char": 5491
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于低剂量CT定量-定性特征预测低分化浸润性非黏液肺腺癌",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王璐;刘杰克;徐富阳;李勇;青浩渺;何长久;林礼波;周鹏",
+    "id": "out-fccd5478e458",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于低剂量CT定量-定性特征预测低分化浸润性非黏液肺腺癌 — 王璐;刘杰克;徐富阳;李勇;青浩渺;何长久;林礼波;周鹏",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5496,
+       "end_char": 5561
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于三维影像组学特征的肺结节识别系统和方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘杰克;李勇;胥豪;林礼波;何长久;青浩渺;周鹏;周红艳",
+    "id": "out-f3e4647ce749",
+    "evidence": [
+     {
+      "quote": "[专利] 基于三维影像组学特征的肺结节识别系统和方法 — 刘杰克;李勇;胥豪;林礼波;何长久;青浩渺;周鹏;周红艳",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5566,
+       "end_char": 5622
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Early Post-discharge Pain Trajectories After Thoracoscopic Sublobar Resection for Stage IA Non-small Cell Lung Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jieke Liu;Huijie Ma;Dongyan Li;Yong Li;Haomiao Qing;Xing Wei;Qiuling Shi;Qiang Li;Wei Dai;Peng Zhou",
+    "id": "out-73cc16a1d714",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Early Post-discharge Pain Trajectories After Thoracoscopic Sublobar Resection for Stage IA Non-small Cell Lung Cancer — Jieke Liu;Huijie Ma;Dongyan Li;Yong Li;Haomiao Qing;Xing Wei;Qiuling Shi;Qiang Li;Wei Dai;Peng Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5628,
+       "end_char": 5853
+      },
+      "version": "4fb02b49d14e068c07cb"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 10,
-    "listed": 10,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      },
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 10,
+   "listed": 10,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
     },
-    "consistent": true
+    "专利": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "4fb02b49d14e068c07cb",
+ "source": {
+  "rel": "2023_2025_82202141_刘杰克_基于低剂量CT肿瘤-瘤周影像组学预测早期浸润性肺腺癌分化级别及术后复发转移风险的研究.md",
+  "title": "2023_2025_82202141_刘杰克_基于低剂量CT肿瘤-瘤周影像组学预测早期浸润性肺腺癌分化级别及术后复发转移风险的研究",
+  "kind": "text",
+  "sha256": "e5452b68af54a057e7cb673127a2df210388d429d5535fcf81c2a648a23d18aa",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.809902+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202141_刘杰克_基于低剂量CT肿瘤-瘤周影像组学预测早期浸润性肺腺癌分化级别及术后复发转移风险的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "e5452b68af54a057e7cb673127a2df210388d429d5535fcf81c2a648a23d18aa",
+  "text_sha256": "e5452b68af54a057e7cb673127a2df210388d429d5535fcf81c2a648a23d18aa",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202141_刘杰克_基于低剂量CT肿瘤-瘤周影像组学预测早期浸润性肺腺癌分化级别及术后复发转移风险的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202141",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "刘杰克",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "电子科技大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202141"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.957532+00:00",
+   "ended_at": "2026-12-04T03:39:59.957552+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.964513+00:00"
 }

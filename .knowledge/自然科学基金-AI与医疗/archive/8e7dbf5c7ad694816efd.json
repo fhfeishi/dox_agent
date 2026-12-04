@@ -1,349 +1,548 @@
 {
-  "doc_id": "8e7dbf5c7ad694816efd",
-  "version": "83c31973dbaea511a49e",
-  "source_hash": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+ "doc_id": "8e7dbf5c7ad694816efd",
+ "version": "83c31973dbaea511a49e",
+ "source_hash": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:49:05.385947+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1bce7dc2dd10",
-          "name": "颈动脉症状性狭窄预测",
-          "desc": "血管周围脂肪组织免疫微环境",
-          "evidence": [
-            {
-              "quote": "在动脉粥样硬化发病过程中，血管周围脂肪组织（perivascular adipose tissue,PVAT）的免疫细胞与其分泌的细胞因子相互作用构成的免疫微环境受到影响",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 688,
-                "end_char": 772
-              },
-              "version": "83c31973dbaea511a49e"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9e486dece619",
-          "name": "PVAT影像组学特征与免疫微环境关系及机制不明",
-          "desc": "颈动脉症状性狭窄中的作用",
-          "evidence": [
-            {
-              "quote": "然而，PVAT的影像组学特征与PVAT免疫微环境的关系，以及在颈动脉症状性狭窄中的作用机制尚不明确",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 875,
-                "end_char": 923
-              },
-              "version": "83c31973dbaea511a49e"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-16bbcf130aec",
-          "name": "颈动脉周围脂肪影像组学特征PCaFRP与影像组学分数",
-          "desc": "LASSO特征选择",
-          "evidence": [
-            {
-              "quote": "提取颈动脉周围脂肪影像组学特征（PCaFRP），使用最小绝对收缩和选择算子（LASSO）方法进行特征选择，建立影像组学分数",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2423,
-                "end_char": 2483
-              },
-              "version": "83c31973dbaea511a49e"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1bce7dc2dd10",
+      "name": "颈动脉症状性狭窄预测",
+      "desc": "血管周围脂肪组织免疫微环境",
+      "evidence": [
+       {
+        "quote": "在动脉粥样硬化发病过程中，血管周围脂肪组织（perivascular adipose tissue,PVAT）的免疫细胞与其分泌的细胞因子相互作用构成的免疫微环境受到影响",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 688,
+         "end_char": 772
         },
-        {
-          "id": "item-f1f8cc88e42d",
-          "name": "深度学习重建DLR优化头颈CTA",
-          "desc": "降低噪声、提高小分支显示",
-          "evidence": [
-            {
-              "quote": "采用深度学习重建（DLR）技术优化头颈CTA扫描的图像质量",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3060,
-                "end_char": 3088
-              },
-              "version": "83c31973dbaea511a49e"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "83c31973dbaea511a49e"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ed5bfbdd2de4",
-          "name": "影像组学分数模型区分症状性与无症状狭窄",
-          "desc": "验证队列AUC 0.921，测试队列0.801",
-          "evidence": [
-            {
-              "quote": "影像组学分数模型在验证队列中的表现（AUC为0.921）和测试队列（AUC为0.801）优于仅基于临床特征或PFD的模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2554,
-                "end_char": 2613
-              },
-              "version": "83c31973dbaea511a49e"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9e486dece619",
+      "name": "PVAT影像组学特征与免疫微环境关系及机制不明",
+      "desc": "颈动脉症状性狭窄中的作用",
+      "evidence": [
+       {
+        "quote": "然而，PVAT的影像组学特征与PVAT免疫微环境的关系，以及在颈动脉症状性狭窄中的作用机制尚不明确",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 875,
+         "end_char": 923
+        },
+        "version": "83c31973dbaea511a49e"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-16bbcf130aec",
+      "name": "颈动脉周围脂肪影像组学特征PCaFRP与影像组学分数",
+      "desc": "LASSO特征选择",
+      "evidence": [
+       {
+        "quote": "提取颈动脉周围脂肪影像组学特征（PCaFRP），使用最小绝对收缩和选择算子（LASSO）方法进行特征选择，建立影像组学分数",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2423,
+         "end_char": 2483
+        },
+        "version": "83c31973dbaea511a49e"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-f1f8cc88e42d",
+      "name": "深度学习重建DLR优化头颈CTA",
+      "desc": "降低噪声、提高小分支显示",
+      "evidence": [
+       {
+        "quote": "采用深度学习重建（DLR）技术优化头颈CTA扫描的图像质量",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3060,
+         "end_char": 3088
+        },
+        "version": "83c31973dbaea511a49e"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ed5bfbdd2de4",
+      "name": "影像组学分数模型区分症状性与无症状狭窄",
+      "desc": "验证队列AUC 0.921，测试队列0.801",
+      "evidence": [
+       {
+        "quote": "影像组学分数模型在验证队列中的表现（AUC为0.921）和测试队列（AUC为0.801）优于仅基于临床特征或PFD的模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2554,
+         "end_char": 2613
+        },
+        "version": "83c31973dbaea511a49e"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The effect of deep learning-based reconstruction on cerebral CT perfusion: cerebral parameters and imaging quality",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈钰;王彦玲;徐敏;王剑;陆晓平;金征宇",
-      "id": "out-18b8d3f2789f",
-      "evidence": [
-        {
-          "quote": "[会议论文] The effect of deep learning-based reconstruction on cerebral CT perfusion: cerebral parameters and imaging quality — 陈钰;王彦玲;徐敏;王剑;陆晓平;金征宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3244,
-            "end_char": 3387
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dark-blood computed tomography angiography combined with deep learning reconstruction for carotid artery wall imaging in Takayasu arteries patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "苏童;张哲;陈钰;金征宇",
-      "id": "out-7da20ef66cb9",
-      "evidence": [
-        {
-          "quote": "[会议论文] Dark-blood computed tomography angiography combined with deep learning reconstruction for carotid artery wall imaging in Takayasu arteries patients — 苏童;张哲;陈钰;金征宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3392,
-            "end_char": 3560
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "100kVp条件下全模型迭代技术对头颈CTA图像质量的影响",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陆晓平;王沄;徐敏;马壮飞;王彦玲;付海鸿;陈钰;金征宇",
-      "id": "out-03b0e98da2ca",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 100kVp条件下全模型迭代技术对头颈CTA图像质量的影响 — 陆晓平;王沄;徐敏;马壮飞;王彦玲;付海鸿;陈钰;金征宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3565,
-            "end_char": 3631
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "100kVp条件下深度学习重建算法对头颈CT血管造影图像质量的影响",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陆晓平;王沄;陈钰;王彦玲;徐敏;金征宇",
-      "id": "out-131275034216",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 100kVp条件下深度学习重建算法对头颈CT血管造影图像质量的影响 — 陆晓平;王沄;陈钰;王彦玲;徐敏;金征宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3636,
-            "end_char": 3698
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种带支架的头托",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李玉梅;陈钰;金征宇;张洪芝",
-      "id": "out-fa321b7708f6",
-      "evidence": [
-        {
-          "quote": "[专利] 一种带支架的头托 — 李玉梅;陈钰;金征宇;张洪芝",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3876,
-            "end_char": 3905
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "深度学习重建算法对80kVp、低对比剂用量的头颈CTA图像质量的影响",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张欣玥;陈钰;王沄",
-      "id": "out-acd5fb82ff98",
-      "evidence": [
-        {
-          "quote": "[会议论文] 深度学习重建算法对80kVp、低对比剂用量的头颈CTA图像质量的影响 — 张欣玥;陈钰;王沄",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3910,
-            "end_char": 3962
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "深度学习重建算法对头CT灌注重建参数及图像质量影响探讨",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈钰;王彦玲;苏童;徐敏;闫静;王剑;陆晓平;王沄;李玉梅;金征宇",
-      "id": "out-f09e14729966",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 深度学习重建算法对头CT灌注重建参数及图像质量影响探讨 — 陈钰;王彦玲;苏童;徐敏;闫静;王剑;陆晓平;王沄;李玉梅;金征宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3967,
-            "end_char": 4036
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning reconstruction improves the image quality of CT angiography derived from 80-kVp cerebral CT perfusion data.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu Chen;Yanling Wang;Tong Su;Min Xu;Jing Yan;Jian Wang;Haozhe Liu;Xiaoping Lu;Yun Wang;Zhengyu Jin",
-      "id": "out-f7f3b9fd7fce",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning reconstruction improves the image quality of CT angiography derived from 80-kVp cerebral CT perfusion data. — Yu Chen;Yanling Wang;Tong Su;Min Xu;Jing Yan;Jian Wang;Haozhe Liu;Xiaoping Lu;Yun Wang;Zhengyu Jin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4041,
-            "end_char": 4269
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The effect of deep learning-based reconstruction on cerebral CT perfusion: cerebral parameters and imaging quality",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈钰;王彦玲;徐敏;王剑;陆晓平;金征宇",
+    "id": "out-18b8d3f2789f",
+    "evidence": [
+     {
+      "quote": "[会议论文] The effect of deep learning-based reconstruction on cerebral CT perfusion: cerebral parameters and imaging quality — 陈钰;王彦玲;徐敏;王剑;陆晓平;金征宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3244,
+       "end_char": 3387
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dark-blood computed tomography angiography combined with deep learning reconstruction for carotid artery wall imaging in Takayasu arteries patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "苏童;张哲;陈钰;金征宇",
+    "id": "out-7da20ef66cb9",
+    "evidence": [
+     {
+      "quote": "[会议论文] Dark-blood computed tomography angiography combined with deep learning reconstruction for carotid artery wall imaging in Takayasu arteries patients — 苏童;张哲;陈钰;金征宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3392,
+       "end_char": 3560
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "100kVp条件下全模型迭代技术对头颈CTA图像质量的影响",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陆晓平;王沄;徐敏;马壮飞;王彦玲;付海鸿;陈钰;金征宇",
+    "id": "out-03b0e98da2ca",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 100kVp条件下全模型迭代技术对头颈CTA图像质量的影响 — 陆晓平;王沄;徐敏;马壮飞;王彦玲;付海鸿;陈钰;金征宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3565,
+       "end_char": 3631
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "100kVp条件下深度学习重建算法对头颈CT血管造影图像质量的影响",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陆晓平;王沄;陈钰;王彦玲;徐敏;金征宇",
+    "id": "out-131275034216",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 100kVp条件下深度学习重建算法对头颈CT血管造影图像质量的影响 — 陆晓平;王沄;陈钰;王彦玲;徐敏;金征宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3636,
+       "end_char": 3698
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种带支架的头托",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李玉梅;陈钰;金征宇;张洪芝",
+    "id": "out-fa321b7708f6",
+    "evidence": [
+     {
+      "quote": "[专利] 一种带支架的头托 — 李玉梅;陈钰;金征宇;张洪芝",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3876,
+       "end_char": 3905
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "深度学习重建算法对80kVp、低对比剂用量的头颈CTA图像质量的影响",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张欣玥;陈钰;王沄",
+    "id": "out-acd5fb82ff98",
+    "evidence": [
+     {
+      "quote": "[会议论文] 深度学习重建算法对80kVp、低对比剂用量的头颈CTA图像质量的影响 — 张欣玥;陈钰;王沄",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3910,
+       "end_char": 3962
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "深度学习重建算法对头CT灌注重建参数及图像质量影响探讨",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈钰;王彦玲;苏童;徐敏;闫静;王剑;陆晓平;王沄;李玉梅;金征宇",
+    "id": "out-f09e14729966",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 深度学习重建算法对头CT灌注重建参数及图像质量影响探讨 — 陈钰;王彦玲;苏童;徐敏;闫静;王剑;陆晓平;王沄;李玉梅;金征宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3967,
+       "end_char": 4036
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning reconstruction improves the image quality of CT angiography derived from 80-kVp cerebral CT perfusion data.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu Chen;Yanling Wang;Tong Su;Min Xu;Jing Yan;Jian Wang;Haozhe Liu;Xiaoping Lu;Yun Wang;Zhengyu Jin",
+    "id": "out-f7f3b9fd7fce",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning reconstruction improves the image quality of CT angiography derived from 80-kVp cerebral CT perfusion data. — Yu Chen;Yanling Wang;Tong Su;Min Xu;Jing Yan;Jian Wang;Haozhe Liu;Xiaoping Lu;Yun Wang;Zhengyu Jin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4041,
+       "end_char": 4269
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "拓展了深度学习重建的人工智能技术在头颈部血管病变中的临床应用范围。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-46dfc09ce3ee",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "拓展了深度学习重建的人工智能技术在头颈部血管病变中的临床应用范围。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3194,
-            "end_char": 3226
-          },
-          "version": "83c31973dbaea511a49e"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "拓展了深度学习重建的人工智能技术在头颈部血管病变中的临床应用范围。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-46dfc09ce3ee",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "拓展了深度学习重建的人工智能技术在头颈部血管病变中的临床应用范围。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3194,
+       "end_char": 3226
+      },
+      "version": "83c31973dbaea511a49e"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 9,
-    "listed": 9,
-    "by_kind": {
-      "会议论文": {
-        "listed": 4,
-        "extracted": 3
-      },
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 9,
+   "listed": 9,
+   "by_kind": {
+    "会议论文": {
+     "listed": 4,
+     "extracted": 3
     },
-    "consistent": false
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    },
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": false
   }
+ },
+ "record_version": 1,
+ "doc_version": "83c31973dbaea511a49e",
+ "source": {
+  "rel": "2021_2023_82001814_陈钰_基于深度学习的颈动脉周围脂肪免疫微环境影像组学特征预测症状性狭窄的研究.md",
+  "title": "2021_2023_82001814_陈钰_基于深度学习的颈动脉周围脂肪免疫微环境影像组学特征预测症状性狭窄的研究",
+  "kind": "text",
+  "sha256": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.238900+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001814_陈钰_基于深度学习的颈动脉周围脂肪免疫微环境影像组学特征预测症状性狭窄的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+  "text_sha256": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度学习的颈动脉周围脂肪免疫微环境影像组学特征预测症状性狭窄的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于深度学习的颈动脉周围脂肪免疫微环境影像组学特征预测症状性狭窄的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001814",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "82001814",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院北京协和医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国医学科学院北京协和医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "陈钰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 陈钰",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001814"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:26:17.987393+00:00",
+   "ended_at": "2026-12-04T03:26:30.436560+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "d26e6d03101cf5602a09fcf58d79d35897c5e6ebdea2a38280e49488109ad5af",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:26:30.443918+00:00"
 }

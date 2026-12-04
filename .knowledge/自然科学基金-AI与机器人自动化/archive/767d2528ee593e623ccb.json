@@ -1,840 +1,969 @@
 {
-  "doc_id": "767d2528ee593e623ccb",
-  "version": "461e1251f6290582a47d",
-  "source_hash": "e0ea5830a2ed17d87939cb2a4f0282d8a699a7f0e5d4f491c948c6dab20c09a4",
+ "doc_id": "767d2528ee593e623ccb",
+ "version": "461e1251f6290582a47d",
+ "source_hash": "e0ea5830a2ed17d87939cb2a4f0282d8a699a7f0e5d4f491c948c6dab20c09a4",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "local-extraction",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 0
+   "segment_chars": 6000,
+   "model_calls": 0
   },
   "generated_at": "2026-10-09T14:42:18.590444+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-dd3da9d45415",
-          "name": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-          "desc": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-          "evidence": [
-            {
-              "quote": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 633,
-                "end_char": 674
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ]
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-dd3da9d45415",
+      "name": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+      "desc": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+      "evidence": [
+       {
+        "quote": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 633,
+         "end_char": 674
         },
-        {
-          "id": "item-3d63264b88ed",
-          "name": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
-          "desc": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
-          "evidence": [
-            {
-              "quote": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3426,
-                "end_char": 3482
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ]
-        }
+        "version": "461e1251f6290582a47d"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3b432d01e6c8",
-          "name": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为",
-          "desc": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
-          "evidence": [
-            {
-              "quote": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2720,
-                "end_char": 2837
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fbf3373ce235",
-          "name": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-t",
-          "desc": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
-          "evidence": [
-            {
-              "quote": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2838,
-                "end_char": 3054
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-3d63264b88ed",
+      "name": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
+      "desc": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
+      "evidence": [
+       {
+        "quote": "研究成果为航天及高端装备制造领域的智能装配规划、柔性抓取与认知决策提供了理论与原型系统支撑，具有良好工程应用前景。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3426,
+         "end_char": 3482
         },
-        {
-          "id": "item-c2e281530f99",
-          "name": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GP",
-          "desc": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GPD抓取优化方法，设计多维感知融合驱动的两阶段抓取策略，实现复杂非结构化场景下零件的高精度识别、位姿估计与自适应抓取，并搭建Baxter+ROS机器人灵活智能装配实验平台。",
-          "evidence": [
-            {
-              "quote": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GPD抓取优化方法，设计多维感知融合驱动的两阶段抓取策略，实现复杂非结构化场景下零件的高精度识别、位姿估计与自适应抓取，并搭建Baxter+ROS机器人灵活智能装配实验平台。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3055,
-                "end_char": 3199
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "461e1251f6290582a47d"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2983296e3a02",
-          "name": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-          "desc": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-          "evidence": [
-            {
-              "quote": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 633,
-                "end_char": 674
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3b432d01e6c8",
+      "name": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为",
+      "desc": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
+      "evidence": [
+       {
+        "quote": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2720,
+         "end_char": 2837
         },
-        {
-          "id": "item-d1f7d0859341",
-          "name": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为",
-          "desc": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
-          "evidence": [
-            {
-              "quote": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2720,
-                "end_char": 2837
-              },
-              "version": "461e1251f6290582a47d"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
-        }
+        "version": "461e1251f6290582a47d"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fbf3373ce235",
+      "name": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-t",
+      "desc": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
+      "evidence": [
+       {
+        "quote": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2838,
+         "end_char": 3054
+        },
+        "version": "461e1251f6290582a47d"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c2e281530f99",
+      "name": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GP",
+      "desc": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GPD抓取优化方法，设计多维感知融合驱动的两阶段抓取策略，实现复杂非结构化场景下零件的高精度识别、位姿估计与自适应抓取，并搭建Baxter+ROS机器人灵活智能装配实验平台。",
+      "evidence": [
+       {
+        "quote": "感知与操作层面，提出改进Mask R-CNN目标检测与分割方法，建立基于RGB-D点云的6D抓取姿态检测模型与MR-GPD抓取优化方法，设计多维感知融合驱动的两阶段抓取策略，实现复杂非结构化场景下零件的高精度识别、位姿估计与自适应抓取，并搭建Baxter+ROS机器人灵活智能装配实验平台。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3055,
+         "end_char": 3199
+        },
+        "version": "461e1251f6290582a47d"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2983296e3a02",
+      "name": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+      "desc": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+      "evidence": [
+       {
+        "quote": "装配是机械制造中必不可少的环节，机械产品的装配工作量占其制造工作量的20%-70%。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 633,
+         "end_char": 674
+        },
+        "version": "461e1251f6290582a47d"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     },
+     {
+      "id": "item-d1f7d0859341",
+      "name": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为",
+      "desc": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
+      "evidence": [
+       {
+        "quote": "面向机电产品装配知识分散、装配方案依赖人工经验以及机器人装配智能性与灵活性不足等问题，本项目以空心杯电机/永磁同步电机为对象，开展认知视域下机器人装配行为关键技术研究，形成“知识驱动—感知融合—认知决策—自学习进化”的智能装配技术体系。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2720,
+         "end_char": 2837
+        },
+        "version": "461e1251f6290582a47d"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "A multi-strategy enhanced northern goshawk optimization algorithm for global optimization and engineering design problems",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-16d33f780438",
-      "evidence": [
-        {
-          "quote": "A multi-strategy enhanced northern goshawk optimization algorithm for global optimization and engineering design problems",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3508,
-            "end_char": 3628
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种基于数字孪生的机械臂多目标轨迹规划方法及系统",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-fea17d81ab9f",
-      "evidence": [
-        {
-          "quote": "一种基于数字孪生的机械臂多目标轨迹规划方法及系统",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3703,
-            "end_char": 3726
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "20 M W级四象限级联中压变频调速装置关键技术及应用",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-ef9dd4c3d585",
-      "evidence": [
-        {
-          "quote": "20 M W级四象限级联中压变频调速装置关键技术及应用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3742,
-            "end_char": 3768
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "火工品高可靠制造关键技术及应用",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-4c0c4fe25e7a",
-      "evidence": [
-        {
-          "quote": "火工品高可靠制造关键技术及应用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3784,
-            "end_char": 3798
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "柔性供应链协同的制造质量管控关键技术研究及应用",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-cd5bdaa4233b",
-      "evidence": [
-        {
-          "quote": "柔性供应链协同的制造质量管控关键技术研究及应用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3846,
-            "end_char": 3868
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "通感融合服务的智慧专网高效传输与资源管控理论和方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-5aca4bee971c",
-      "evidence": [
-        {
-          "quote": "通感融合服务的智慧专网高效传输与资源管控理论和方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3928,
-            "end_char": 3952
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种基于保守自适应采样的铲齿车刀磨损状态监测方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-57542f29490b",
-      "evidence": [
-        {
-          "quote": "一种基于保守自适应采样的铲齿车刀磨损状态监测方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3983,
-            "end_char": 4006
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "基于离散沙猫群优化算法的焊接路径规划",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-2a15246bfa6b",
-      "evidence": [
-        {
-          "quote": "基于离散沙猫群优化算法的焊接路径规划",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4036,
-            "end_char": 4053
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "改进霜冰优化算法用于无人机三维路径规划",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-d0928b98d0d4",
-      "evidence": [
-        {
-          "quote": "改进霜冰优化算法用于无人机三维路径规划",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4083,
-            "end_char": 4101
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "改进YOLOv8轻量化轴孔检测算法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-aeb5d7e55b23",
-      "evidence": [
-        {
-          "quote": "改进YOLOv8轻量化轴孔检测算法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4128,
-            "end_char": 4144
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Differential evolution with multi-strategies for UAV trajectory planning and point cloud registration",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-3147b2f78497",
-      "evidence": [
-        {
-          "quote": "Differential evolution with multi-strategies for UAV trajectory planning and point cloud registration",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4166,
-            "end_char": 4266
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "基于改进A-DWA算法的移动机器人路径规划",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-e6536cca3e35",
-      "evidence": [
-        {
-          "quote": "基于改进A-DWA算法的移动机器人路径规划",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4328,
-            "end_char": 4348
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "基于改进樽海鞘群算法的机械臂多目标轨迹规划研究",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-e4e0a03b16b6",
-      "evidence": [
-        {
-          "quote": "基于改进樽海鞘群算法的机械臂多目标轨迹规划研究",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4387,
-            "end_char": 4409
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Practical finite-/fixed-time improved command-filtered backstepping control for nonlinear systems via immersion and invariance",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-29965316e7ac",
-      "evidence": [
-        {
-          "quote": "Practical finite-/fixed-time improved command-filtered backstepping control for nonlinear systems via immersion and invariance",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4443,
-            "end_char": 4568
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "An improved sparrow search algorithm based on quantum computations and multi-strategy enhancement",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-0879770e76ad",
-      "evidence": [
-        {
-          "quote": "An improved sparrow search algorithm based on quantum computations and multi-strategy enhancement",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4639,
-            "end_char": 4735
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种基于深度学习的三维重建方法和系统",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-529c0b4186e5",
-      "evidence": [
-        {
-          "quote": "一种基于深度学习的三维重建方法和系统",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4822,
-            "end_char": 4839
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "拆装机器人的自适应数字孪生控制与交互系统",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-44975fbe089f",
-      "evidence": [
-        {
-          "quote": "拆装机器人的自适应数字孪生控制与交互系统",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4875,
-            "end_char": 4894
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Modified LSHADE-SPACMA with new mutation strategy and external archive mechanism for numerical optimization and point cloud registration",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-85257255426f",
-      "evidence": [
-        {
-          "quote": "Modified LSHADE-SPACMA with new mutation strategy and external archive mechanism for numerical optimization and point cloud registration",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4932,
-            "end_char": 5067
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Improved dwarf mongoose optimization algorithm using novel nonlinear control and exploration strategies",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-97d1e165caa2",
-      "evidence": [
-        {
-          "quote": "Improved dwarf mongoose optimization algorithm using novel nonlinear control and exploration strategies",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5185,
-            "end_char": 5287
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "IMWMOTE: A novel oversampling technique for fault diagnosis in heterogeneous imbalanced data",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-1e86e48e51c9",
-      "evidence": [
-        {
-          "quote": "IMWMOTE: A novel oversampling technique for fault diagnosis in heterogeneous imbalanced data",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5365,
-            "end_char": 5456
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Multi-strategy improved artificial rabbit optimization algorithm based on fusion centroid and elite guidance mechanisms",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-1fbf1d6525fe",
-      "evidence": [
-        {
-          "quote": "Multi-strategy improved artificial rabbit optimization algorithm based on fusion centroid and elite guidance mechanisms",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5557,
-            "end_char": 5675
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "基于“一体两翼三融”的装备制造卓越人才培养改革与实践",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-5ec7206283bf",
-      "evidence": [
-        {
-          "quote": "基于“一体两翼三融”的装备制造卓越人才培养改革与实践",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5765,
-            "end_char": 5790
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "自适应分割的直方图均衡化处理图像增强算法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-800522ce6e28",
-      "evidence": [
-        {
-          "quote": "自适应分割的直方图均衡化处理图像增强算法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5807,
-            "end_char": 5826
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Grey wolf optimizer based on Aquila exploration method",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-fd4a32255c3d",
-      "evidence": [
-        {
-          "quote": "Grey wolf optimizer based on Aquila exploration method",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5868,
-            "end_char": 5921
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Fusion prediction strategy-based dynamic multi-objective sparrow search algorithm",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-6381e7439f99",
-      "evidence": [
-        {
-          "quote": "Fusion prediction strategy-based dynamic multi-objective sparrow search algorithm",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6002,
-            "end_char": 6082
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Novel imbalanced multi-class fault diagnosis method using transfer learning and oversampling strategies-based multi-layer support vector machines (ML-SVMs)",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-fbe7ecdec27e",
-      "evidence": [
-        {
-          "quote": "Novel imbalanced multi-class fault diagnosis method using transfer learning and oversampling strategies-based multi-layer support vector machines (ML-SVMs)",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6187,
-            "end_char": 6341
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "智慧供应链的制造质量管控关键技术及应用",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-3eaff2abba69",
-      "evidence": [
-        {
-          "quote": "智慧供应链的制造质量管控关键技术及应用",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6423,
-            "end_char": 6441
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "面向目标检测的改进轻量型YOLOX-nano模型及检测方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-fb0e5df94f3b",
-      "evidence": [
-        {
-          "quote": "面向目标检测的改进轻量型YOLOX-nano模型及检测方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6458,
-            "end_char": 6486
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "MLLMs-MR: Multi-modal recognition based on multi-modal large language models",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-93ca7f84e996",
-      "evidence": [
-        {
-          "quote": "MLLMs-MR: Multi-modal recognition based on multi-modal large language models",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6531,
-            "end_char": 6606
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "ISO: An improved snake optimizer with multi-strategy enhancement for engineering optimization",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-41548920599a",
-      "evidence": [
-        {
-          "quote": "ISO: An improved snake optimizer with multi-strategy enhancement for engineering optimization",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6687,
-            "end_char": 6779
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "A multi-strategy enhanced northern goshawk optimization algorithm for global optimization and engineering design problems",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-16d33f780438",
+    "evidence": [
+     {
+      "quote": "A multi-strategy enhanced northern goshawk optimization algorithm for global optimization and engineering design problems",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3508,
+       "end_char": 3628
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种基于数字孪生的机械臂多目标轨迹规划方法及系统",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-fea17d81ab9f",
+    "evidence": [
+     {
+      "quote": "一种基于数字孪生的机械臂多目标轨迹规划方法及系统",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3703,
+       "end_char": 3726
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "20 M W级四象限级联中压变频调速装置关键技术及应用",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-ef9dd4c3d585",
+    "evidence": [
+     {
+      "quote": "20 M W级四象限级联中压变频调速装置关键技术及应用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3742,
+       "end_char": 3768
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "火工品高可靠制造关键技术及应用",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-4c0c4fe25e7a",
+    "evidence": [
+     {
+      "quote": "火工品高可靠制造关键技术及应用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3784,
+       "end_char": 3798
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "柔性供应链协同的制造质量管控关键技术研究及应用",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-cd5bdaa4233b",
+    "evidence": [
+     {
+      "quote": "柔性供应链协同的制造质量管控关键技术研究及应用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3846,
+       "end_char": 3868
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "通感融合服务的智慧专网高效传输与资源管控理论和方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-5aca4bee971c",
+    "evidence": [
+     {
+      "quote": "通感融合服务的智慧专网高效传输与资源管控理论和方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3928,
+       "end_char": 3952
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种基于保守自适应采样的铲齿车刀磨损状态监测方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-57542f29490b",
+    "evidence": [
+     {
+      "quote": "一种基于保守自适应采样的铲齿车刀磨损状态监测方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3983,
+       "end_char": 4006
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "基于离散沙猫群优化算法的焊接路径规划",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-2a15246bfa6b",
+    "evidence": [
+     {
+      "quote": "基于离散沙猫群优化算法的焊接路径规划",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4036,
+       "end_char": 4053
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "改进霜冰优化算法用于无人机三维路径规划",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-d0928b98d0d4",
+    "evidence": [
+     {
+      "quote": "改进霜冰优化算法用于无人机三维路径规划",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4083,
+       "end_char": 4101
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "改进YOLOv8轻量化轴孔检测算法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-aeb5d7e55b23",
+    "evidence": [
+     {
+      "quote": "改进YOLOv8轻量化轴孔检测算法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4128,
+       "end_char": 4144
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Differential evolution with multi-strategies for UAV trajectory planning and point cloud registration",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-3147b2f78497",
+    "evidence": [
+     {
+      "quote": "Differential evolution with multi-strategies for UAV trajectory planning and point cloud registration",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4166,
+       "end_char": 4266
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "基于改进A-DWA算法的移动机器人路径规划",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-e6536cca3e35",
+    "evidence": [
+     {
+      "quote": "基于改进A-DWA算法的移动机器人路径规划",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4328,
+       "end_char": 4348
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "基于改进樽海鞘群算法的机械臂多目标轨迹规划研究",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-e4e0a03b16b6",
+    "evidence": [
+     {
+      "quote": "基于改进樽海鞘群算法的机械臂多目标轨迹规划研究",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4387,
+       "end_char": 4409
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Practical finite-/fixed-time improved command-filtered backstepping control for nonlinear systems via immersion and invariance",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-29965316e7ac",
+    "evidence": [
+     {
+      "quote": "Practical finite-/fixed-time improved command-filtered backstepping control for nonlinear systems via immersion and invariance",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4443,
+       "end_char": 4568
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "An improved sparrow search algorithm based on quantum computations and multi-strategy enhancement",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-0879770e76ad",
+    "evidence": [
+     {
+      "quote": "An improved sparrow search algorithm based on quantum computations and multi-strategy enhancement",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4639,
+       "end_char": 4735
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种基于深度学习的三维重建方法和系统",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-529c0b4186e5",
+    "evidence": [
+     {
+      "quote": "一种基于深度学习的三维重建方法和系统",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4822,
+       "end_char": 4839
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "拆装机器人的自适应数字孪生控制与交互系统",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-44975fbe089f",
+    "evidence": [
+     {
+      "quote": "拆装机器人的自适应数字孪生控制与交互系统",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4875,
+       "end_char": 4894
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Modified LSHADE-SPACMA with new mutation strategy and external archive mechanism for numerical optimization and point cloud registration",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-85257255426f",
+    "evidence": [
+     {
+      "quote": "Modified LSHADE-SPACMA with new mutation strategy and external archive mechanism for numerical optimization and point cloud registration",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4932,
+       "end_char": 5067
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Improved dwarf mongoose optimization algorithm using novel nonlinear control and exploration strategies",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-97d1e165caa2",
+    "evidence": [
+     {
+      "quote": "Improved dwarf mongoose optimization algorithm using novel nonlinear control and exploration strategies",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5185,
+       "end_char": 5287
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "IMWMOTE: A novel oversampling technique for fault diagnosis in heterogeneous imbalanced data",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-1e86e48e51c9",
+    "evidence": [
+     {
+      "quote": "IMWMOTE: A novel oversampling technique for fault diagnosis in heterogeneous imbalanced data",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5365,
+       "end_char": 5456
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Multi-strategy improved artificial rabbit optimization algorithm based on fusion centroid and elite guidance mechanisms",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-1fbf1d6525fe",
+    "evidence": [
+     {
+      "quote": "Multi-strategy improved artificial rabbit optimization algorithm based on fusion centroid and elite guidance mechanisms",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5557,
+       "end_char": 5675
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "基于“一体两翼三融”的装备制造卓越人才培养改革与实践",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-5ec7206283bf",
+    "evidence": [
+     {
+      "quote": "基于“一体两翼三融”的装备制造卓越人才培养改革与实践",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5765,
+       "end_char": 5790
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "自适应分割的直方图均衡化处理图像增强算法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-800522ce6e28",
+    "evidence": [
+     {
+      "quote": "自适应分割的直方图均衡化处理图像增强算法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5807,
+       "end_char": 5826
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Grey wolf optimizer based on Aquila exploration method",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-fd4a32255c3d",
+    "evidence": [
+     {
+      "quote": "Grey wolf optimizer based on Aquila exploration method",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5868,
+       "end_char": 5921
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Fusion prediction strategy-based dynamic multi-objective sparrow search algorithm",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-6381e7439f99",
+    "evidence": [
+     {
+      "quote": "Fusion prediction strategy-based dynamic multi-objective sparrow search algorithm",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6002,
+       "end_char": 6082
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Novel imbalanced multi-class fault diagnosis method using transfer learning and oversampling strategies-based multi-layer support vector machines (ML-SVMs)",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-fbe7ecdec27e",
+    "evidence": [
+     {
+      "quote": "Novel imbalanced multi-class fault diagnosis method using transfer learning and oversampling strategies-based multi-layer support vector machines (ML-SVMs)",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6187,
+       "end_char": 6341
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "智慧供应链的制造质量管控关键技术及应用",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-3eaff2abba69",
+    "evidence": [
+     {
+      "quote": "智慧供应链的制造质量管控关键技术及应用",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6423,
+       "end_char": 6441
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "面向目标检测的改进轻量型YOLOX-nano模型及检测方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-fb0e5df94f3b",
+    "evidence": [
+     {
+      "quote": "面向目标检测的改进轻量型YOLOX-nano模型及检测方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6458,
+       "end_char": 6486
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "MLLMs-MR: Multi-modal recognition based on multi-modal large language models",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-93ca7f84e996",
+    "evidence": [
+     {
+      "quote": "MLLMs-MR: Multi-modal recognition based on multi-modal large language models",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6531,
+       "end_char": 6606
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "ISO: An improved snake optimizer with multi-strategy enhancement for engineering optimization",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-41548920599a",
+    "evidence": [
+     {
+      "quote": "ISO: An improved snake optimizer with multi-strategy enhancement for engineering optimization",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6687,
+       "end_char": 6779
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "试验",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-5f58f31bb75b",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2838,
-            "end_char": 3054
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    },
-    {
-      "type": "专利授权",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "项目圆满完成任务书指标：发表论文25篇（SCI 14篇、EI 4篇），申请专利12项（授权发明6项），软件著作权4项，培养博士3名、硕士15名。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-3589e9d9214e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目圆满完成任务书指标：发表论文25篇（SCI 14篇、EI 4篇），申请专利12项（授权发明6项），软件著作权4项，培养博士3名、硕士15名。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3354,
-            "end_char": 3425
-          },
-          "version": "461e1251f6290582a47d"
-        }
-      ]
-    }
+   {
+    "type": "试验",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-5f58f31bb75b",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "装配知识层面，面向工艺文件、技术标准、专利与说明书等多源异构非结构化数据，构建电机装配领域数据集MAdata，提出P-tuning-MacBERT-Biaffine命名实体识别方法与CasRel联合抽取流程，建立装配本体与关系体系，构建并存储电机装配知识图谱（Neo4j），在此基础上结合装配约束、装配规则与大语言模型推理机制，实现装配关系理解、装配步骤推理与装配序列生成，研发空心杯电机装配序列智能推理原型系统并在企业场景完成验证。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2838,
+       "end_char": 3054
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   },
+   {
+    "type": "专利授权",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "项目圆满完成任务书指标：发表论文25篇（SCI 14篇、EI 4篇），申请专利12项（授权发明6项），软件著作权4项，培养博士3名、硕士15名。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-3589e9d9214e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目圆满完成任务书指标：发表论文25篇（SCI 14篇、EI 4篇），申请专利12项（授权发明6项），软件著作权4项，培养博士3名、硕士15名。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3354,
+       "end_char": 3425
+      },
+      "version": "461e1251f6290582a47d"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 30,
-    "listed": 30,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 18,
-        "extracted": 18
-      },
-      "专利": {
-        "listed": 5,
-        "extracted": 5
-      },
-      "奖励/专著": {
-        "listed": 7,
-        "extracted": 7
-      }
+   "declared": 30,
+   "listed": 30,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 18,
+     "extracted": 18
     },
-    "consistent": true
+    "专利": {
+     "listed": 5,
+     "extracted": 5
+    },
+    "奖励/专著": {
+     "listed": 7,
+     "extracted": 7
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "461e1251f6290582a47d",
+ "source": {
+  "rel": "2022_2025_52165063_黄海松_认知视域下的机器人装配行为研究.md",
+  "title": "2022_2025_52165063_黄海松_认知视域下的机器人装配行为研究",
+  "kind": "text",
+  "sha256": "e0ea5830a2ed17d87939cb2a4f0282d8a699a7f0e5d4f491c948c6dab20c09a4",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:23.136923+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_52165063_黄海松_认知视域下的机器人装配行为研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "e0ea5830a2ed17d87939cb2a4f0282d8a699a7f0e5d4f491c948c6dab20c09a4",
+  "text_sha256": "e0ea5830a2ed17d87939cb2a4f0282d8a699a7f0e5d4f491c948c6dab20c09a4",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_52165063_黄海松_认知视域下的机器人装配行为研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "52165063",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "631",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "黄海松",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "贵州大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:52165063"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "36.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:03.339735+00:00",
+   "ended_at": "2026-12-04T03:40:03.339749+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:03.345784+00:00"
 }

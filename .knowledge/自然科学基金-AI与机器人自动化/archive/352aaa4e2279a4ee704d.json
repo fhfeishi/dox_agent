@@ -1,755 +1,884 @@
 {
-  "doc_id": "352aaa4e2279a4ee704d",
-  "version": "872c0bde12c57aa76702",
-  "source_hash": "79136beb4dc45b403cdfe806f6b5b0a0fab0eaf97d468eb3280913533f63c9eb",
+ "doc_id": "352aaa4e2279a4ee704d",
+ "version": "872c0bde12c57aa76702",
+ "source_hash": "79136beb4dc45b403cdfe806f6b5b0a0fab0eaf97d468eb3280913533f63c9eb",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "local-extraction",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 0
+   "segment_chars": 6000,
+   "model_calls": 0
   },
   "generated_at": "2026-10-09T14:42:18.001417+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-55e7ae99c66a",
-          "name": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足",
-          "desc": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
-          "evidence": [
-            {
-              "quote": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 653,
-                "end_char": 722
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-222b1c425ffe",
-          "name": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡",
-          "desc": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
-          "evidence": [
-            {
-              "quote": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2746,
-                "end_char": 2823
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6bbe546305ac",
-          "name": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线",
-          "desc": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线路典型目标的多尺度快速发现及环境精确感知；",
-          "evidence": [
-            {
-              "quote": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线路典型目标的多尺度快速发现及环境精确感知；",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3089,
-                "end_char": 3169
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-55e7ae99c66a",
+      "name": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足",
+      "desc": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
+      "evidence": [
+       {
+        "quote": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 653,
+         "end_char": 722
         },
-        {
-          "id": "item-59180acf22bc",
-          "name": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
-          "desc": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
-          "evidence": [
-            {
-              "quote": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3170,
-                "end_char": 3215
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "872c0bde12c57aa76702"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08018bef397b",
-          "name": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足",
-          "desc": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
-          "evidence": [
-            {
-              "quote": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 653,
-                "end_char": 722
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-222b1c425ffe",
+      "name": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡",
+      "desc": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
+      "evidence": [
+       {
+        "quote": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2746,
+         "end_char": 2823
         },
-        {
-          "id": "item-81e07d73e7f7",
-          "name": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡",
-          "desc": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
-          "evidence": [
-            {
-              "quote": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2746,
-                "end_char": 2823
-              },
-              "version": "872c0bde12c57aa76702"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
-        }
+        "version": "872c0bde12c57aa76702"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6bbe546305ac",
+      "name": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线",
+      "desc": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线路典型目标的多尺度快速发现及环境精确感知；",
+      "evidence": [
+       {
+        "quote": ".在自主性方面，基于多传感信息融合技术，对机器人环境感知、定位、运动规划与导航等进行了深入研究：基于GAN网络，实现了线路典型目标的多尺度快速发现及环境精确感知；",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3089,
+         "end_char": 3169
+        },
+        "version": "872c0bde12c57aa76702"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-59180acf22bc",
+      "name": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
+      "desc": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
+      "evidence": [
+       {
+        "quote": "基于改进的扩展卡尔曼滤波方法，通过Lidar+IMU数据融合实现机器人的高精定位和稳定控制；",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3170,
+         "end_char": 3215
+        },
+        "version": "872c0bde12c57aa76702"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08018bef397b",
+      "name": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足",
+      "desc": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
+      "evidence": [
+       {
+        "quote": "输电线路巡检机器人可提高线路巡检效率、降低劳动强度，而目前巡检机器人在跨越线上障碍、线路环境感知、缺陷自主检测方面的不足制约了其应用和推广。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 653,
+         "end_char": 722
+        },
+        "version": "872c0bde12c57aa76702"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     },
+     {
+      "id": "item-81e07d73e7f7",
+      "name": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡",
+      "desc": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
+      "evidence": [
+       {
+        "quote": "目前的架空输电线路巡检手段在巡检精度、速度、续航能力、防护能力及自主性方面均存在不足之处，亟需一种新型巡检方式和智能化巡检技术，提升架空线路巡检智能化水平。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2746,
+         "end_char": 2823
+        },
+        "version": "872c0bde12c57aa76702"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Object Reconstruction Based on Attentive Recurrent Network from Single and Multiple Images",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-02505499a5bf",
-      "evidence": [
-        {
-          "quote": "Object Reconstruction Based on Attentive Recurrent Network from Single and Multiple Images",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3587,
-            "end_char": 3676
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "High-Voltage Power Transmission Tower Detection Based on Faster R-CNN and YOLO-V3",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-c63b8c71cb29",
-      "evidence": [
-        {
-          "quote": "High-Voltage Power Transmission Tower Detection Based on Faster R-CNN and YOLO-V3",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3758,
-            "end_char": 3838
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Design of a Dual-core Processor Based Controller with RTOS-GPOS Dual Operating System",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-38c2956da5e2",
-      "evidence": [
-        {
-          "quote": "Design of a Dual-core Processor Based Controller with RTOS-GPOS Dual Operating System",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3913,
-            "end_char": 3997
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Research on Obstacle Avoidance Path Planning Algorithm for Six-axis Robot",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-886d2f7136f9",
-      "evidence": [
-        {
-          "quote": "Research on Obstacle Avoidance Path Planning Algorithm for Six-axis Robot",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4062,
-            "end_char": 4134
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Efficient Parallel Branch Network With Multi-Scale Feature Fusion for Real-Time Overhead Power Line Segmentation",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-b486ef8e6503",
-      "evidence": [
-        {
-          "quote": "Efficient Parallel Branch Network With Multi-Scale Feature Fusion for Real-Time Overhead Power Line Segmentation",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4193,
-            "end_char": 4304
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "基于目标检测网络的多标签物体检测方法、系统、装置",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-05abd00665dd",
-      "evidence": [
-        {
-          "quote": "基于目标检测网络的多标签物体检测方法、系统、装置",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4364,
-            "end_char": 4387
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种具有垂直性负载的再生制动能量回收装置及机器人",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-b1e263c1d4ce",
-      "evidence": [
-        {
-          "quote": "一种具有垂直性负载的再生制动能量回收装置及机器人",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4436,
-            "end_char": 4459
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "Method, system and device for multi-label object detection based on an object detection network",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-9e8e05a1c1ed",
-      "evidence": [
-        {
-          "quote": "Method, system and device for multi-label object detection based on an object detection network",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4482,
-            "end_char": 4576
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Design and Tension Modeling of a Novel Cable-Driven Rigid Snake-Like Manipulator",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-c0003590c035",
-      "evidence": [
-        {
-          "quote": "Design and Tension Modeling of a Novel Cable-Driven Rigid Snake-Like Manipulator",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4694,
-            "end_char": 4773
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Learning Insulators Segmentation from Synthetic Samples",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-ea5b33dfb889",
-      "evidence": [
-        {
-          "quote": "Learning Insulators Segmentation from Synthetic Samples",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4824,
-            "end_char": 4878
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Design of the tip state estimator for hybrid-structured flexible manipulator based on SDFT and FLAKF",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-bd41663475c9",
-      "evidence": [
-        {
-          "quote": "Design of the tip state estimator for hybrid-structured flexible manipulator based on SDFT and FLAKF",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4943,
-            "end_char": 5042
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "A Novel Design of a Wall-Climbing Robot and Experimental Study on Magnetic Wheels",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-c6a9f010cc32",
-      "evidence": [
-        {
-          "quote": "A Novel Design of a Wall-Climbing Robot and Experimental Study on Magnetic Wheels",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5105,
-            "end_char": 5185
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "基于改进的条件生成对抗网络的绝缘子分割方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-c97da04d55ab",
-      "evidence": [
-        {
-          "quote": "基于改进的条件生成对抗网络的绝缘子分割方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5250,
-            "end_char": 5270
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "基于混合式自组网结构的环境监测系统、方法和装置",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-8d1bc12fa9ab",
-      "evidence": [
-        {
-          "quote": "基于混合式自组网结构的环境监测系统、方法和装置",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5328,
-            "end_char": 5350
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Design of an Inspection Robot System with Hybrid Operation Modes for Power Transmission Lines",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-8e892ca31a47",
-      "evidence": [
-        {
-          "quote": "Design of an Inspection Robot System with Hybrid Operation Modes for Power Transmission Lines",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5402,
-            "end_char": 5494
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Pipeline Scene Reconstruction Based on Image Mosaicing",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-63847a73cd4b",
-      "evidence": [
-        {
-          "quote": "Pipeline Scene Reconstruction Based on Image Mosaicing",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5545,
-            "end_char": 5598
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "曲面抛光打磨装置",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-6ae21eaa1acd",
-      "evidence": [
-        {
-          "quote": "曲面抛光打磨装置",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5647,
-            "end_char": 5654
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "基于三维激光雷达的无人机场景建模",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-254f875c531f",
-      "evidence": [
-        {
-          "quote": "基于三维激光雷达的无人机场景建模",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5688,
-            "end_char": 5703
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Compact Multispectral Camera Using RGB LED and Optimization",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-cf9001e9ddf2",
-      "evidence": [
-        {
-          "quote": "Compact Multispectral Camera Using RGB LED and Optimization",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5739,
-            "end_char": 5797
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Study on High-Efficient Derusting Method for Vision-Based Derusting Robot",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-59159e5aa4b3",
-      "evidence": [
-        {
-          "quote": "Study on High-Efficient Derusting Method for Vision-Based Derusting Robot",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5858,
-            "end_char": 5930
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Object Reconstruction with Deep Learning: A Survey",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-1acb9cc6bd51",
-      "evidence": [
-        {
-          "quote": "Object Reconstruction with Deep Learning: A Survey",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5977,
-            "end_char": 6026
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "用于线上行走的运载机构",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-a12c793b475e",
-      "evidence": [
-        {
-          "quote": "用于线上行走的运载机构",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6122,
-            "end_char": 6132
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "架空输电线路的巡检机器人",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-db1399c861c2",
-      "evidence": [
-        {
-          "quote": "架空输电线路的巡检机器人",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6194,
-            "end_char": 6205
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Diagnosis of Typical Apple Diseases: A Deep Learning Method Based on Multi-Scale Dense Classification Network",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-5a87c9b28b77",
-      "evidence": [
-        {
-          "quote": "Diagnosis of Typical Apple Diseases: A Deep Learning Method Based on Multi-Scale Dense Classification Network",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6253,
-            "end_char": 6361
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "CARRIER MECHANISM FOR WALKING ON LINE",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-ad12ae5d5976",
-      "evidence": [
-        {
-          "quote": "CARRIER MECHANISM FOR WALKING ON LINE",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6430,
-            "end_char": 6466
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Learning Single-view Object Reconstruction with Scaling Volume-View Supervision",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-b6e3212e81d0",
-      "evidence": [
-        {
-          "quote": "Learning Single-view Object Reconstruction with Scaling Volume-View Supervision",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6536,
-            "end_char": 6614
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Environmental Monitoring System Based on Hybrid Mode Network Structure",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-f7d7ffd43c4e",
-      "evidence": [
-        {
-          "quote": "Environmental Monitoring System Based on Hybrid Mode Network Structure",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6669,
-            "end_char": 6738
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "火车自动摘钩机器人及系统",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-cbd3873a8777",
-      "evidence": [
-        {
-          "quote": "火车自动摘钩机器人及系统",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6792,
-            "end_char": 6803
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Automatic extraction and identification of narrow butt joint based on ANFIS before GMAW",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-06d988a5f650",
-      "evidence": [
-        {
-          "quote": "Automatic extraction and identification of narrow butt joint based on ANFIS before GMAW",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6837,
-            "end_char": 6923
-          },
-          "version": "872c0bde12c57aa76702"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Object Reconstruction Based on Attentive Recurrent Network from Single and Multiple Images",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-02505499a5bf",
+    "evidence": [
+     {
+      "quote": "Object Reconstruction Based on Attentive Recurrent Network from Single and Multiple Images",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3587,
+       "end_char": 3676
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "High-Voltage Power Transmission Tower Detection Based on Faster R-CNN and YOLO-V3",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-c63b8c71cb29",
+    "evidence": [
+     {
+      "quote": "High-Voltage Power Transmission Tower Detection Based on Faster R-CNN and YOLO-V3",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3758,
+       "end_char": 3838
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Design of a Dual-core Processor Based Controller with RTOS-GPOS Dual Operating System",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-38c2956da5e2",
+    "evidence": [
+     {
+      "quote": "Design of a Dual-core Processor Based Controller with RTOS-GPOS Dual Operating System",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3913,
+       "end_char": 3997
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Research on Obstacle Avoidance Path Planning Algorithm for Six-axis Robot",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-886d2f7136f9",
+    "evidence": [
+     {
+      "quote": "Research on Obstacle Avoidance Path Planning Algorithm for Six-axis Robot",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4062,
+       "end_char": 4134
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Efficient Parallel Branch Network With Multi-Scale Feature Fusion for Real-Time Overhead Power Line Segmentation",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-b486ef8e6503",
+    "evidence": [
+     {
+      "quote": "Efficient Parallel Branch Network With Multi-Scale Feature Fusion for Real-Time Overhead Power Line Segmentation",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4193,
+       "end_char": 4304
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "基于目标检测网络的多标签物体检测方法、系统、装置",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-05abd00665dd",
+    "evidence": [
+     {
+      "quote": "基于目标检测网络的多标签物体检测方法、系统、装置",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4364,
+       "end_char": 4387
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种具有垂直性负载的再生制动能量回收装置及机器人",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-b1e263c1d4ce",
+    "evidence": [
+     {
+      "quote": "一种具有垂直性负载的再生制动能量回收装置及机器人",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4436,
+       "end_char": 4459
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "Method, system and device for multi-label object detection based on an object detection network",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-9e8e05a1c1ed",
+    "evidence": [
+     {
+      "quote": "Method, system and device for multi-label object detection based on an object detection network",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4482,
+       "end_char": 4576
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Design and Tension Modeling of a Novel Cable-Driven Rigid Snake-Like Manipulator",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-c0003590c035",
+    "evidence": [
+     {
+      "quote": "Design and Tension Modeling of a Novel Cable-Driven Rigid Snake-Like Manipulator",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4694,
+       "end_char": 4773
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Learning Insulators Segmentation from Synthetic Samples",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-ea5b33dfb889",
+    "evidence": [
+     {
+      "quote": "Learning Insulators Segmentation from Synthetic Samples",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4824,
+       "end_char": 4878
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Design of the tip state estimator for hybrid-structured flexible manipulator based on SDFT and FLAKF",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-bd41663475c9",
+    "evidence": [
+     {
+      "quote": "Design of the tip state estimator for hybrid-structured flexible manipulator based on SDFT and FLAKF",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4943,
+       "end_char": 5042
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "A Novel Design of a Wall-Climbing Robot and Experimental Study on Magnetic Wheels",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-c6a9f010cc32",
+    "evidence": [
+     {
+      "quote": "A Novel Design of a Wall-Climbing Robot and Experimental Study on Magnetic Wheels",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5105,
+       "end_char": 5185
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "基于改进的条件生成对抗网络的绝缘子分割方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-c97da04d55ab",
+    "evidence": [
+     {
+      "quote": "基于改进的条件生成对抗网络的绝缘子分割方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5250,
+       "end_char": 5270
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "基于混合式自组网结构的环境监测系统、方法和装置",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-8d1bc12fa9ab",
+    "evidence": [
+     {
+      "quote": "基于混合式自组网结构的环境监测系统、方法和装置",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5328,
+       "end_char": 5350
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Design of an Inspection Robot System with Hybrid Operation Modes for Power Transmission Lines",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-8e892ca31a47",
+    "evidence": [
+     {
+      "quote": "Design of an Inspection Robot System with Hybrid Operation Modes for Power Transmission Lines",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5402,
+       "end_char": 5494
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Pipeline Scene Reconstruction Based on Image Mosaicing",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-63847a73cd4b",
+    "evidence": [
+     {
+      "quote": "Pipeline Scene Reconstruction Based on Image Mosaicing",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5545,
+       "end_char": 5598
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "曲面抛光打磨装置",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-6ae21eaa1acd",
+    "evidence": [
+     {
+      "quote": "曲面抛光打磨装置",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5647,
+       "end_char": 5654
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "基于三维激光雷达的无人机场景建模",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-254f875c531f",
+    "evidence": [
+     {
+      "quote": "基于三维激光雷达的无人机场景建模",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5688,
+       "end_char": 5703
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Compact Multispectral Camera Using RGB LED and Optimization",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-cf9001e9ddf2",
+    "evidence": [
+     {
+      "quote": "Compact Multispectral Camera Using RGB LED and Optimization",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5739,
+       "end_char": 5797
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Study on High-Efficient Derusting Method for Vision-Based Derusting Robot",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-59159e5aa4b3",
+    "evidence": [
+     {
+      "quote": "Study on High-Efficient Derusting Method for Vision-Based Derusting Robot",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5858,
+       "end_char": 5930
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Object Reconstruction with Deep Learning: A Survey",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-1acb9cc6bd51",
+    "evidence": [
+     {
+      "quote": "Object Reconstruction with Deep Learning: A Survey",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5977,
+       "end_char": 6026
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "用于线上行走的运载机构",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-a12c793b475e",
+    "evidence": [
+     {
+      "quote": "用于线上行走的运载机构",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6122,
+       "end_char": 6132
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "架空输电线路的巡检机器人",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-db1399c861c2",
+    "evidence": [
+     {
+      "quote": "架空输电线路的巡检机器人",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6194,
+       "end_char": 6205
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Diagnosis of Typical Apple Diseases: A Deep Learning Method Based on Multi-Scale Dense Classification Network",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-5a87c9b28b77",
+    "evidence": [
+     {
+      "quote": "Diagnosis of Typical Apple Diseases: A Deep Learning Method Based on Multi-Scale Dense Classification Network",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6253,
+       "end_char": 6361
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "CARRIER MECHANISM FOR WALKING ON LINE",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-ad12ae5d5976",
+    "evidence": [
+     {
+      "quote": "CARRIER MECHANISM FOR WALKING ON LINE",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6430,
+       "end_char": 6466
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Learning Single-view Object Reconstruction with Scaling Volume-View Supervision",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-b6e3212e81d0",
+    "evidence": [
+     {
+      "quote": "Learning Single-view Object Reconstruction with Scaling Volume-View Supervision",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6536,
+       "end_char": 6614
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Environmental Monitoring System Based on Hybrid Mode Network Structure",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-f7d7ffd43c4e",
+    "evidence": [
+     {
+      "quote": "Environmental Monitoring System Based on Hybrid Mode Network Structure",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6669,
+       "end_char": 6738
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "火车自动摘钩机器人及系统",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-cbd3873a8777",
+    "evidence": [
+     {
+      "quote": "火车自动摘钩机器人及系统",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6792,
+       "end_char": 6803
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Automatic extraction and identification of narrow butt joint based on ANFIS before GMAW",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-06d988a5f650",
+    "evidence": [
+     {
+      "quote": "Automatic extraction and identification of narrow butt joint based on ANFIS before GMAW",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6837,
+       "end_char": 6923
+      },
+      "version": "872c0bde12c57aa76702"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 29,
-    "listed": 29,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "会议论文": {
-        "listed": 12,
-        "extracted": 12
-      },
-      "专利": {
-        "listed": 10,
-        "extracted": 10
-      }
+   "declared": 29,
+   "listed": 29,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 12,
+     "extracted": 12
+    },
+    "专利": {
+     "listed": 10,
+     "extracted": 10
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "872c0bde12c57aa76702",
+ "source": {
+  "rel": "2018_2021_U1713224_梁自泽_架空输电线路巡检机器人关键技术研究.md",
+  "title": "2018_2021_U1713224_梁自泽_架空输电线路巡检机器人关键技术研究",
+  "kind": "text",
+  "sha256": "79136beb4dc45b403cdfe806f6b5b0a0fab0eaf97d468eb3280913533f63c9eb",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:18.092927+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2018_2021_U1713224_梁自泽_架空输电线路巡检机器人关键技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "79136beb4dc45b403cdfe806f6b5b0a0fab0eaf97d468eb3280913533f63c9eb",
+  "text_sha256": "79136beb4dc45b403cdfe806f6b5b0a0fab0eaf97d468eb3280913533f63c9eb",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2018_2021_U1713224_梁自泽_架空输电线路巡检机器人关键技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "U1713224",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "579",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "梁自泽",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国科学院自动化研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2018-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2021-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:U1713224"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "306.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:01.770495+00:00",
+   "ended_at": "2026-12-04T03:40:01.770508+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:01.776457+00:00"
 }

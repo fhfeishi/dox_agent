@@ -1,251 +1,380 @@
 {
-  "doc_id": "a87898b480887b4546f0",
-  "version": "395866b781815177fdc1",
-  "source_hash": "2b93a1b6d36bbef8ed8e26734e749f670c40a13430deaa0d923273edd2d6b8d1",
+ "doc_id": "a87898b480887b4546f0",
+ "version": "395866b781815177fdc1",
+ "source_hash": "2b93a1b6d36bbef8ed8e26734e749f670c40a13430deaa0d923273edd2d6b8d1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.370226+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3f7a2dc08a75",
-          "name": "胆管癌免疫分型与预后预测",
-          "desc": "免疫联合化疗是晚期胆管癌一线新标准",
-          "evidence": [
-            {
-              "quote": "免疫联合化疗是晚期胆管癌一线治疗新标准，也为胆管癌新辅助与转化治疗带来新希望",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2797,
-                "end_char": 2834
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a74c9ec35c9b",
-          "name": "治疗响应不一、获益提升靶点不明",
-          "desc": "免疫评估依赖有创活检与高通量测序",
-          "evidence": [
-            {
-              "quote": "肿瘤免疫微环境的异质性与疾病进展、免疫逃逸和化疗抵抗密切相关，但其评估依赖有创的组织活检与昂贵的高通量测序",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2858,
-                "end_char": 2910
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ff9f3e123205",
-          "name": "3基因免疫相关评分IRS",
-          "desc": "PLAUR、CD40LG、FGFR4",
-          "evidence": [
-            {
-              "quote": "我们发现了3基因（PLAUR、CD40LG和FGFR4）构成的IRS，其下调与更好的预后和对免疫联合化疗敏感相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3186,
-                "end_char": 3241
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3f7a2dc08a75",
+      "name": "胆管癌免疫分型与预后预测",
+      "desc": "免疫联合化疗是晚期胆管癌一线新标准",
+      "evidence": [
+       {
+        "quote": "免疫联合化疗是晚期胆管癌一线治疗新标准，也为胆管癌新辅助与转化治疗带来新希望",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2797,
+         "end_char": 2834
         },
-        {
-          "id": "item-a8df477d8652",
-          "name": "3特征影像基因组学标志物",
-          "desc": "机器学习映射影像组学特征到空间特异性IRS",
-          "evidence": [
-            {
-              "quote": "基于机器学习分析，我们建立了由3特征构成的影像基因组学标志物，在基于免疫组化的分子队列中得到了较好的验证",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3284,
-                "end_char": 3335
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "395866b781815177fdc1"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2d7ea7cb4f6d",
-          "name": "免疫化疗队列治疗反应预测",
-          "desc": "AUC高达0.84",
-          "evidence": [
-            {
-              "quote": "并在免疫化学疗法队列中较准确地预测了治疗反应（AUC值高达0.84）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3373,
-                "end_char": 3406
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a74c9ec35c9b",
+      "name": "治疗响应不一、获益提升靶点不明",
+      "desc": "免疫评估依赖有创活检与高通量测序",
+      "evidence": [
+       {
+        "quote": "肿瘤免疫微环境的异质性与疾病进展、免疫逃逸和化疗抵抗密切相关，但其评估依赖有创的组织活检与昂贵的高通量测序",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2858,
+         "end_char": 2910
         },
-        {
-          "id": "item-47ba8c436821",
-          "name": "外科切除队列预后预测",
-          "desc": "C-index超过0.64",
-          "evidence": [
-            {
-              "quote": "在外科切除队列中显示出良好的预后预测效能（C-index超过0.64）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3337,
-                "end_char": 3371
-              },
-              "version": "395866b781815177fdc1"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "395866b781815177fdc1"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ff9f3e123205",
+      "name": "3基因免疫相关评分IRS",
+      "desc": "PLAUR、CD40LG、FGFR4",
+      "evidence": [
+       {
+        "quote": "我们发现了3基因（PLAUR、CD40LG和FGFR4）构成的IRS，其下调与更好的预后和对免疫联合化疗敏感相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3186,
+         "end_char": 3241
+        },
+        "version": "395866b781815177fdc1"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a8df477d8652",
+      "name": "3特征影像基因组学标志物",
+      "desc": "机器学习映射影像组学特征到空间特异性IRS",
+      "evidence": [
+       {
+        "quote": "基于机器学习分析，我们建立了由3特征构成的影像基因组学标志物，在基于免疫组化的分子队列中得到了较好的验证",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3284,
+         "end_char": 3335
+        },
+        "version": "395866b781815177fdc1"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2d7ea7cb4f6d",
+      "name": "免疫化疗队列治疗反应预测",
+      "desc": "AUC高达0.84",
+      "evidence": [
+       {
+        "quote": "并在免疫化学疗法队列中较准确地预测了治疗反应（AUC值高达0.84）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3373,
+         "end_char": 3406
+        },
+        "version": "395866b781815177fdc1"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-47ba8c436821",
+      "name": "外科切除队列预后预测",
+      "desc": "C-index超过0.64",
+      "evidence": [
+       {
+        "quote": "在外科切除队列中显示出良好的预后预测效能（C-index超过0.64）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3337,
+         "end_char": 3371
+        },
+        "version": "395866b781815177fdc1"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Translating imaging traits of mass-forming intrahepatic cholangiocarcinoma into the clinic: From prognostic to therapeutic insights",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Gu-Wei Ji;Qing Xu;Chen-Yu Jiao;Ming Lu;Zheng-Gang Xu;Biao Zhang;Yue Yang;Ke Wang;Xiang-Cheng Li;Xue-Hao Wang",
-      "id": "out-63dbedc31cf8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Translating imaging traits of mass-forming intrahepatic cholangiocarcinoma into the clinic: From prognostic to therapeutic insights — Gu-Wei Ji;Qing Xu;Chen-Yu Jiao;Ming Lu;Zheng-Gang Xu;Biao Zhang;Yue Yang;Ke Wang;Xiang-Cheng Li;Xue-Hao Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3591,
-            "end_char": 3839
-          },
-          "version": "395866b781815177fdc1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CT-based clinico-radiological nomograms for prognosis prediction in patients with intrahepatic mass-forming cholangiocarcinoma: a multi-institutional study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Yu Jiao;Hui Zhang;Gu Wei Ji;Qing Xu;Ming Lu;Biao Zhang;Yue Yang;Xue Hao Wang;Xiang Cheng Li",
-      "id": "out-e1a71896d73a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CT-based clinico-radiological nomograms for prognosis prediction in patients with intrahepatic mass-forming cholangiocarcinoma: a multi-institutional study — Chen Yu Jiao;Hui Zhang;Gu Wei Ji;Qing Xu;Ming Lu;Biao Zhang;Yue Yang;Xue Hao Wang;Xiang Cheng Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3844,
-            "end_char": 4104
-          },
-          "version": "395866b781815177fdc1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Surgical Strategy for Resecting Hepatocellular Carcinoma in the Caudate Lobe: Isolated or Combined Lobectomy? A Single-Center Study and Meta-Analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zheng-Gang Xu;Fei-Hong Zhang;Dong-Wei Sun;Qi-Tong Zheng;Gu-Wei Ji;Ke Wang",
-      "id": "out-343dbab1d69b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Surgical Strategy for Resecting Hepatocellular Carcinoma in the Caudate Lobe: Isolated or Combined Lobectomy? A Single-Center Study and Meta-Analysis — Zheng-Gang Xu;Fei-Hong Zhang;Dong-Wei Sun;Qi-Tong Zheng;Gu-Wei Ji;Ke Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4109,
-            "end_char": 4340
-          },
-          "version": "395866b781815177fdc1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of a gradient boosting machine to predict prognosis after liver resection for intrahepatic cholangiocarcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Gu-Wei Ji;Chen-Yu Jiao;Zheng-Gang Xu;Xiang-Cheng Li;Ke Wang;Xue-Hao Wang",
-      "id": "out-16ac8aa43468",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of a gradient boosting machine to predict prognosis after liver resection for intrahepatic cholangiocarcinoma — Gu-Wei Ji;Chen-Yu Jiao;Zheng-Gang Xu;Xiang-Cheng Li;Ke Wang;Xue-Hao Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4345,
-            "end_char": 4562
-          },
-          "version": "395866b781815177fdc1"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Translating imaging traits of mass-forming intrahepatic cholangiocarcinoma into the clinic: From prognostic to therapeutic insights",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Gu-Wei Ji;Qing Xu;Chen-Yu Jiao;Ming Lu;Zheng-Gang Xu;Biao Zhang;Yue Yang;Ke Wang;Xiang-Cheng Li;Xue-Hao Wang",
+    "id": "out-63dbedc31cf8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Translating imaging traits of mass-forming intrahepatic cholangiocarcinoma into the clinic: From prognostic to therapeutic insights — Gu-Wei Ji;Qing Xu;Chen-Yu Jiao;Ming Lu;Zheng-Gang Xu;Biao Zhang;Yue Yang;Ke Wang;Xiang-Cheng Li;Xue-Hao Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3591,
+       "end_char": 3839
+      },
+      "version": "395866b781815177fdc1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CT-based clinico-radiological nomograms for prognosis prediction in patients with intrahepatic mass-forming cholangiocarcinoma: a multi-institutional study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Yu Jiao;Hui Zhang;Gu Wei Ji;Qing Xu;Ming Lu;Biao Zhang;Yue Yang;Xue Hao Wang;Xiang Cheng Li",
+    "id": "out-e1a71896d73a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CT-based clinico-radiological nomograms for prognosis prediction in patients with intrahepatic mass-forming cholangiocarcinoma: a multi-institutional study — Chen Yu Jiao;Hui Zhang;Gu Wei Ji;Qing Xu;Ming Lu;Biao Zhang;Yue Yang;Xue Hao Wang;Xiang Cheng Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3844,
+       "end_char": 4104
+      },
+      "version": "395866b781815177fdc1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Surgical Strategy for Resecting Hepatocellular Carcinoma in the Caudate Lobe: Isolated or Combined Lobectomy? A Single-Center Study and Meta-Analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zheng-Gang Xu;Fei-Hong Zhang;Dong-Wei Sun;Qi-Tong Zheng;Gu-Wei Ji;Ke Wang",
+    "id": "out-343dbab1d69b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Surgical Strategy for Resecting Hepatocellular Carcinoma in the Caudate Lobe: Isolated or Combined Lobectomy? A Single-Center Study and Meta-Analysis — Zheng-Gang Xu;Fei-Hong Zhang;Dong-Wei Sun;Qi-Tong Zheng;Gu-Wei Ji;Ke Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4109,
+       "end_char": 4340
+      },
+      "version": "395866b781815177fdc1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of a gradient boosting machine to predict prognosis after liver resection for intrahepatic cholangiocarcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Gu-Wei Ji;Chen-Yu Jiao;Zheng-Gang Xu;Xiang-Cheng Li;Ke Wang;Xue-Hao Wang",
+    "id": "out-16ac8aa43468",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of a gradient boosting machine to predict prognosis after liver resection for intrahepatic cholangiocarcinoma — Gu-Wei Ji;Chen-Yu Jiao;Zheng-Gang Xu;Xiang-Cheng Li;Ke Wang;Xue-Hao Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4345,
+       "end_char": 4562
+      },
+      "version": "395866b781815177fdc1"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "395866b781815177fdc1",
+ "source": {
+  "rel": "2022_2024_82102150_季顾惟_基于影像组学与机器学习预测胆道恶性肿瘤免疫分型及手术预后的研究.md",
+  "title": "2022_2024_82102150_季顾惟_基于影像组学与机器学习预测胆道恶性肿瘤免疫分型及手术预后的研究",
+  "kind": "text",
+  "sha256": "2b93a1b6d36bbef8ed8e26734e749f670c40a13430deaa0d923273edd2d6b8d1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.722293+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82102150_季顾惟_基于影像组学与机器学习预测胆道恶性肿瘤免疫分型及手术预后的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "2b93a1b6d36bbef8ed8e26734e749f670c40a13430deaa0d923273edd2d6b8d1",
+  "text_sha256": "2b93a1b6d36bbef8ed8e26734e749f670c40a13430deaa0d923273edd2d6b8d1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_82102150_季顾惟_基于影像组学与机器学习预测胆道恶性肿瘤免疫分型及手术预后的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82102150",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "季顾惟",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南京医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102150"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.658916+00:00",
+   "ended_at": "2026-12-04T03:39:58.658946+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.665666+00:00"
 }

@@ -1,494 +1,623 @@
 {
-  "doc_id": "ea2e42215fce95bba8b5",
-  "version": "185efbd66b9c3be2621a",
-  "source_hash": "0f75f1348de86da9fc0835ef09782ff07d430e6859b237fab00bbd79d57bfcd9",
+ "doc_id": "ea2e42215fce95bba8b5",
+ "version": "185efbd66b9c3be2621a",
+ "source_hash": "0f75f1348de86da9fc0835ef09782ff07d430e6859b237fab00bbd79d57bfcd9",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:43:07.493590+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-aff2bbca0c3a",
-          "name": "胎儿颅脑畸形产前诊断",
-          "desc": "三维超声AI",
-          "evidence": [
-            {
-              "quote": "本项目以解决先天性颅脑畸形产前诊断中的关键技术瓶颈为目标",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3036,
-                "end_char": 3063
-              },
-              "version": "185efbd66b9c3be2621a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c86c0aee0814",
-          "name": "诊断依赖操作者经验",
-          "desc": "颅脑畸形产前诊断效能",
-          "evidence": [
-            {
-              "quote": "三维超声诊断模型对提升颅脑畸形诊断水平有重要价值，但仍具操作者经验依赖性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 718,
-                "end_char": 753
-              },
-              "version": "185efbd66b9c3be2621a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b9d0b42e5afc",
-          "name": "3D CNN+Transformer混合网络与专家监督学习",
-          "desc": "高精度自动识别",
-          "evidence": [
-            {
-              "quote": "通过将\"3D CNN+Transformer\"混合网络架构与专家监督学习机制深度结合，实现了对胎儿颅脑畸形的高精度自动识别与诊断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3093,
-                "end_char": 3156
-              },
-              "version": "185efbd66b9c3be2621a"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b21e79a95bf0",
-          "name": "三维超声数据库",
-          "desc": "2440例",
-          "evidence": [
-            {
-              "quote": "项目建立了包含2440例经病理或随访验证的高质量三维超声数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3166,
-                "end_char": 3196
-              },
-              "version": "185efbd66b9c3be2621a"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-aff2bbca0c3a",
+      "name": "胎儿颅脑畸形产前诊断",
+      "desc": "三维超声AI",
+      "evidence": [
+       {
+        "quote": "本项目以解决先天性颅脑畸形产前诊断中的关键技术瓶颈为目标",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3036,
+         "end_char": 3063
         },
-        {
-          "id": "item-950a289e0160",
-          "name": "辅助提升医师诊断",
-          "desc": "准确率73%提升至82%，AUC 0.85至0.90",
-          "evidence": [
-            {
-              "quote": "所构建的智能识别系统可使超声医师的诊断准确率从73%显著提升至82%，AUC从0.85提升至0.90",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3278,
-                "end_char": 3327
-              },
-              "version": "185efbd66b9c3be2621a"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "185efbd66b9c3be2621a"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c86c0aee0814",
+      "name": "诊断依赖操作者经验",
+      "desc": "颅脑畸形产前诊断效能",
+      "evidence": [
+       {
+        "quote": "三维超声诊断模型对提升颅脑畸形诊断水平有重要价值，但仍具操作者经验依赖性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 718,
+         "end_char": 753
+        },
+        "version": "185efbd66b9c3be2621a"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b9d0b42e5afc",
+      "name": "3D CNN+Transformer混合网络与专家监督学习",
+      "desc": "高精度自动识别",
+      "evidence": [
+       {
+        "quote": "通过将\"3D CNN+Transformer\"混合网络架构与专家监督学习机制深度结合，实现了对胎儿颅脑畸形的高精度自动识别与诊断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3093,
+         "end_char": 3156
+        },
+        "version": "185efbd66b9c3be2621a"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b21e79a95bf0",
+      "name": "三维超声数据库",
+      "desc": "2440例",
+      "evidence": [
+       {
+        "quote": "项目建立了包含2440例经病理或随访验证的高质量三维超声数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3166,
+         "end_char": 3196
+        },
+        "version": "185efbd66b9c3be2621a"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-950a289e0160",
+      "name": "辅助提升医师诊断",
+      "desc": "准确率73%提升至82%，AUC 0.85至0.90",
+      "evidence": [
+       {
+        "quote": "所构建的智能识别系统可使超声医师的诊断准确率从73%显著提升至82%，AUC从0.85提升至0.90",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3278,
+         "end_char": 3327
+        },
+        "version": "185efbd66b9c3be2621a"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "三维超声成像评估胎儿颅内神经节隆起",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "曾晓静;姜雨汀;雷婷;张立鹤;谢红宁",
-      "id": "out-a33bd46a7fd4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 三维超声成像评估胎儿颅内神经节隆起 — 曾晓静;姜雨汀;雷婷;张立鹤;谢红宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3618,
-            "end_char": 3662
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Enhancing trainee performance in obstetric ultrasound through an artificial intelligence system: randomized controlled trial",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lei T.;Zheng Q.;Feng J.;Zhang L.;Zhou Q.;He M.;Lin M.;Xie H. N.",
-      "id": "out-94549c5e819b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Enhancing trainee performance in obstetric ultrasound through an artificial intelligence system: randomized controlled trial — Lei T.;Zheng Q.;Feng J.;Zhang L.;Zhou Q.;He M.;Lin M.;Xie H. N.",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3667,
-            "end_char": 3863
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "结构特征的自动检测方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪南;严亚飞;唐井飞;谢红宁",
-      "id": "out-8c1c74793950",
-      "evidence": [
-        {
-          "quote": "[专利] 结构特征的自动检测方法及装置 — 汪南;严亚飞;唐井飞;谢红宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3868,
-            "end_char": 3903
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Disproportion of Corpus Callosum in Fetuses With Malformations of Cortical Development",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiang Yu-Ting;Zeng Xiao-Jing;He Miao;Lei Ting;Xie Hong-Ning",
-      "id": "out-084b2ca6e8d7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Disproportion of Corpus Callosum in Fetuses With Malformations of Cortical Development — Jiang Yu-Ting;Zeng Xiao-Jing;He Miao;Lei Ting;Xie Hong-Ning",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3908,
-            "end_char": 4062
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于卷积神经网络的胎儿超声关键切面识别方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢红宁;雷婷",
-      "id": "out-acab0c34c1a1",
-      "evidence": [
-        {
-          "quote": "[专利] 基于卷积神经网络的胎儿超声关键切面识别方法及装置 — 谢红宁;雷婷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4067,
-            "end_char": 4104
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于三维卷积神经网络胎儿颅脑超声结构分割方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢红宁;雷婷",
-      "id": "out-788fb45b5de2",
-      "evidence": [
-        {
-          "quote": "[专利] 基于三维卷积神经网络胎儿颅脑超声结构分割方法及装置 — 谢红宁;雷婷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4109,
-            "end_char": 4147
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Use of real‐time artificial intelligence in detection of abnormal image patterns in standard sonographic reference planes in screening for fetal intracranial malformations",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "M. LIN;X. HE;H. GUO;M. HE;L. ZHANG;J. XIAN;T. LEI;Q. XU;J. ZHENG;J. FENG;C. HAO;Y. YANG;N. WANG;H. XIE",
-      "id": "out-1724485e908a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Use of real‐time artificial intelligence in detection of abnormal image patterns in standard sonographic reference planes in screening for fetal intracranial malformations — M. LIN;X. HE;H. GUO;M. HE;L. ZHANG;J. XIAN;T. LEI;Q. XU;J. ZHENG;J. FENG;C. HAO;Y. YANG;N. WANG;H. XIE",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4152,
-            "end_char": 4434
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Frontal lobe development in fetuses with growth restriction by using ultrasound: a case-control study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peng Ruan;Zheng Qiao;Wu Li-Hong;Yin Xia;Zheng Ju;Xie Hong-Ning",
-      "id": "out-0c0d038e6f4c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Frontal lobe development in fetuses with growth restriction by using ultrasound: a case-control study — Peng Ruan;Zheng Qiao;Wu Li-Hong;Yin Xia;Zheng Ju;Xie Hong-Ning",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4439,
-            "end_char": 4611
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DeepGA for automatically estimating fetal gestational age through ultrasound imaging",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dan TT;Chen XJ;He M;Guo HM;He XQ;Chen JZ;Xian JB;Hu Y;Zhang B;Wang N;Xie HN;Cai HM",
-      "id": "out-c494b49426eb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] DeepGA for automatically estimating fetal gestational age through ultrasound imaging — Dan TT;Chen XJ;He M;Guo HM;He XQ;Chen JZ;Xian JB;Hu Y;Zhang B;Wang N;Xie HN;Cai HM",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4616,
-            "end_char": 4791
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of an artificial intelligence assisted prenatal ultrasonography screening system for trainees",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lei T;Feng JL;Lin MF;Xie BH;Zhou Q;Wang N;Zheng Q;Yang YD;Guo HM;Xie HN",
-      "id": "out-2d4dbbc25971",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of an artificial intelligence assisted prenatal ultrasonography screening system for trainees — Lei T;Feng JL;Lin MF;Xie BH;Zhou Q;Wang N;Zheng Q;Yang YD;Guo HM;Xie HN",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4797,
-            "end_char": 4997
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于超声波动态影像的胎儿断面成像方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "广州爱孕记信息科技有限公司",
-      "id": "out-11a529504e4c",
-      "evidence": [
-        {
-          "quote": "[专利] 基于超声波动态影像的胎儿断面成像方法及装置 — 广州爱孕记信息科技有限公司",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5003,
-            "end_char": 5044
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能在产前超声领域的应用进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "雷婷;谢红宁",
-      "id": "out-9f3bf981b229",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能在产前超声领域的应用进展 — 雷婷;谢红宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5050,
-            "end_char": 5081
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "早孕期超声图像质量控制人工智能模型的 建立与验证",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "姜雨汀;郑巧;黄彩欣;雷婷;谢红宁",
-      "id": "out-f48ff984df5f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 早孕期超声图像质量控制人工智能模型的 建立与验证 — 姜雨汀;郑巧;黄彩欣;雷婷;谢红宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5087,
-            "end_char": 5137
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning system improved detection efficacy of fetal intracranial malformations in a randomized controlled trial",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meifang Lin;Qian Zhou;Ting Lei;Ning Shang;Qiao zheng;Xiaoqin He;Nan Wang;Hongning Xie",
-      "id": "out-b20d976604bd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning system improved detection efficacy of fetal intracranial malformations in a randomized controlled trial — Meifang Lin;Qian Zhou;Ting Lei;Ning Shang;Qiao zheng;Xiaoqin He;Nan Wang;Hongning Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5143,
-            "end_char": 5354
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "妇产科超声诊断学第二版",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢红宁;郑菊;雷婷;冯洁玲;杜柳;应涛;尚建红;彭软",
-      "id": "out-86af7893adaa",
-      "evidence": [
-        {
-          "quote": "[专著] 妇产科超声诊断学第二版 — 谢红宁;郑菊;雷婷;冯洁玲;杜柳;应涛;尚建红;彭软",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5360,
-            "end_char": 5404
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能驱动的产前超声革新:技术进展与 临床价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢红宁;雷婷",
-      "id": "out-21efd360a548",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能驱动的产前超声革新:技术进展与 临床价值 — 谢红宁;雷婷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5410,
-            "end_char": 5449
-          },
-          "version": "185efbd66b9c3be2621a"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "三维超声成像评估胎儿颅内神经节隆起",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "曾晓静;姜雨汀;雷婷;张立鹤;谢红宁",
+    "id": "out-a33bd46a7fd4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 三维超声成像评估胎儿颅内神经节隆起 — 曾晓静;姜雨汀;雷婷;张立鹤;谢红宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3618,
+       "end_char": 3662
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Enhancing trainee performance in obstetric ultrasound through an artificial intelligence system: randomized controlled trial",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lei T.;Zheng Q.;Feng J.;Zhang L.;Zhou Q.;He M.;Lin M.;Xie H. N.",
+    "id": "out-94549c5e819b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Enhancing trainee performance in obstetric ultrasound through an artificial intelligence system: randomized controlled trial — Lei T.;Zheng Q.;Feng J.;Zhang L.;Zhou Q.;He M.;Lin M.;Xie H. N.",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3667,
+       "end_char": 3863
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "结构特征的自动检测方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪南;严亚飞;唐井飞;谢红宁",
+    "id": "out-8c1c74793950",
+    "evidence": [
+     {
+      "quote": "[专利] 结构特征的自动检测方法及装置 — 汪南;严亚飞;唐井飞;谢红宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3868,
+       "end_char": 3903
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Disproportion of Corpus Callosum in Fetuses With Malformations of Cortical Development",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiang Yu-Ting;Zeng Xiao-Jing;He Miao;Lei Ting;Xie Hong-Ning",
+    "id": "out-084b2ca6e8d7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Disproportion of Corpus Callosum in Fetuses With Malformations of Cortical Development — Jiang Yu-Ting;Zeng Xiao-Jing;He Miao;Lei Ting;Xie Hong-Ning",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3908,
+       "end_char": 4062
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于卷积神经网络的胎儿超声关键切面识别方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢红宁;雷婷",
+    "id": "out-acab0c34c1a1",
+    "evidence": [
+     {
+      "quote": "[专利] 基于卷积神经网络的胎儿超声关键切面识别方法及装置 — 谢红宁;雷婷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4067,
+       "end_char": 4104
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于三维卷积神经网络胎儿颅脑超声结构分割方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢红宁;雷婷",
+    "id": "out-788fb45b5de2",
+    "evidence": [
+     {
+      "quote": "[专利] 基于三维卷积神经网络胎儿颅脑超声结构分割方法及装置 — 谢红宁;雷婷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4109,
+       "end_char": 4147
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Use of real‐time artificial intelligence in detection of abnormal image patterns in standard sonographic reference planes in screening for fetal intracranial malformations",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "M. LIN;X. HE;H. GUO;M. HE;L. ZHANG;J. XIAN;T. LEI;Q. XU;J. ZHENG;J. FENG;C. HAO;Y. YANG;N. WANG;H. XIE",
+    "id": "out-1724485e908a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Use of real‐time artificial intelligence in detection of abnormal image patterns in standard sonographic reference planes in screening for fetal intracranial malformations — M. LIN;X. HE;H. GUO;M. HE;L. ZHANG;J. XIAN;T. LEI;Q. XU;J. ZHENG;J. FENG;C. HAO;Y. YANG;N. WANG;H. XIE",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4152,
+       "end_char": 4434
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Frontal lobe development in fetuses with growth restriction by using ultrasound: a case-control study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peng Ruan;Zheng Qiao;Wu Li-Hong;Yin Xia;Zheng Ju;Xie Hong-Ning",
+    "id": "out-0c0d038e6f4c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Frontal lobe development in fetuses with growth restriction by using ultrasound: a case-control study — Peng Ruan;Zheng Qiao;Wu Li-Hong;Yin Xia;Zheng Ju;Xie Hong-Ning",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4439,
+       "end_char": 4611
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DeepGA for automatically estimating fetal gestational age through ultrasound imaging",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dan TT;Chen XJ;He M;Guo HM;He XQ;Chen JZ;Xian JB;Hu Y;Zhang B;Wang N;Xie HN;Cai HM",
+    "id": "out-c494b49426eb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] DeepGA for automatically estimating fetal gestational age through ultrasound imaging — Dan TT;Chen XJ;He M;Guo HM;He XQ;Chen JZ;Xian JB;Hu Y;Zhang B;Wang N;Xie HN;Cai HM",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4616,
+       "end_char": 4791
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of an artificial intelligence assisted prenatal ultrasonography screening system for trainees",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lei T;Feng JL;Lin MF;Xie BH;Zhou Q;Wang N;Zheng Q;Yang YD;Guo HM;Xie HN",
+    "id": "out-2d4dbbc25971",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of an artificial intelligence assisted prenatal ultrasonography screening system for trainees — Lei T;Feng JL;Lin MF;Xie BH;Zhou Q;Wang N;Zheng Q;Yang YD;Guo HM;Xie HN",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4797,
+       "end_char": 4997
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于超声波动态影像的胎儿断面成像方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "广州爱孕记信息科技有限公司",
+    "id": "out-11a529504e4c",
+    "evidence": [
+     {
+      "quote": "[专利] 基于超声波动态影像的胎儿断面成像方法及装置 — 广州爱孕记信息科技有限公司",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5003,
+       "end_char": 5044
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能在产前超声领域的应用进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "雷婷;谢红宁",
+    "id": "out-9f3bf981b229",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能在产前超声领域的应用进展 — 雷婷;谢红宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5050,
+       "end_char": 5081
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "早孕期超声图像质量控制人工智能模型的 建立与验证",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "姜雨汀;郑巧;黄彩欣;雷婷;谢红宁",
+    "id": "out-f48ff984df5f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 早孕期超声图像质量控制人工智能模型的 建立与验证 — 姜雨汀;郑巧;黄彩欣;雷婷;谢红宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5087,
+       "end_char": 5137
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning system improved detection efficacy of fetal intracranial malformations in a randomized controlled trial",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meifang Lin;Qian Zhou;Ting Lei;Ning Shang;Qiao zheng;Xiaoqin He;Nan Wang;Hongning Xie",
+    "id": "out-b20d976604bd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning system improved detection efficacy of fetal intracranial malformations in a randomized controlled trial — Meifang Lin;Qian Zhou;Ting Lei;Ning Shang;Qiao zheng;Xiaoqin He;Nan Wang;Hongning Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5143,
+       "end_char": 5354
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "妇产科超声诊断学第二版",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢红宁;郑菊;雷婷;冯洁玲;杜柳;应涛;尚建红;彭软",
+    "id": "out-86af7893adaa",
+    "evidence": [
+     {
+      "quote": "[专著] 妇产科超声诊断学第二版 — 谢红宁;郑菊;雷婷;冯洁玲;杜柳;应涛;尚建红;彭软",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5360,
+       "end_char": 5404
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能驱动的产前超声革新:技术进展与 临床价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢红宁;雷婷",
+    "id": "out-21efd360a548",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能驱动的产前超声革新:技术进展与 临床价值 — 谢红宁;雷婷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5410,
+       "end_char": 5449
+      },
+      "version": "185efbd66b9c3be2621a"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 16,
-    "listed": 16,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 11,
-        "extracted": 11
-      },
-      "专利": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 16,
+   "listed": 16,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 11,
+     "extracted": 11
     },
-    "consistent": true
+    "专利": {
+     "listed": 4,
+     "extracted": 4
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "185efbd66b9c3be2621a",
+ "source": {
+  "rel": "2022_2025_82171938_谢红宁_建立基于三维超声数据的胎儿颅脑畸形人工智能诊断体系.md",
+  "title": "2022_2025_82171938_谢红宁_建立基于三维超声数据的胎儿颅脑畸形人工智能诊断体系",
+  "kind": "text",
+  "sha256": "0f75f1348de86da9fc0835ef09782ff07d430e6859b237fab00bbd79d57bfcd9",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.901485+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171938_谢红宁_建立基于三维超声数据的胎儿颅脑畸形人工智能诊断体系.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0f75f1348de86da9fc0835ef09782ff07d430e6859b237fab00bbd79d57bfcd9",
+  "text_sha256": "0f75f1348de86da9fc0835ef09782ff07d430e6859b237fab00bbd79d57bfcd9",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82171938_谢红宁_建立基于三维超声数据的胎儿颅脑畸形人工智能诊断体系",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82171938",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "谢红宁",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171938"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.304569+00:00",
+   "ended_at": "2026-12-04T03:40:00.304595+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.311078+00:00"
 }

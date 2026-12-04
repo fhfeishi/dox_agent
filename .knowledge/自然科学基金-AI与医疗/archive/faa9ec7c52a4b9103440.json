@@ -1,320 +1,449 @@
 {
-  "doc_id": "faa9ec7c52a4b9103440",
-  "version": "44cab8a506471fbabd07",
-  "source_hash": "e4fc5fcb623b3a71b7299b73287fb69a062b413baafb682ea03487d1fafd823d",
+ "doc_id": "faa9ec7c52a4b9103440",
+ "version": "44cab8a506471fbabd07",
+ "source_hash": "e4fc5fcb623b3a71b7299b73287fb69a062b413baafb682ea03487d1fafd823d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.729903+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-07edf7541f73",
-          "name": "病理图像细胞检测与分割",
-          "desc": "弱监督与域泛化",
-          "evidence": [
-            {
-              "quote": "本项目主要研究病理图像中的细胞检测与分割问题，致力于解决病理图像分析中的关键技术挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2572,
-                "end_char": 2613
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2b444dc2a5da",
-          "name": "病理图像异质性、前景细胞特征混杂、细胞稀疏标注",
-          "desc": "三个关键问题",
-          "evidence": [
-            {
-              "quote": "病理图像异质性问题、前景细胞特征混杂问题以及细胞稀疏标注问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 806,
-                "end_char": 835
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b21b8a285f2b",
-          "name": "点级监督细胞核与细胞膜分割方法",
-          "desc": "摆脱像素级标注依赖",
-          "evidence": [
-            {
-              "quote": "本项目提出了一种基于点级监督的细胞核与细胞膜分割方法，解决了传统方法依赖于像素级标注的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2668,
-                "end_char": 2712
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-07edf7541f73",
+      "name": "病理图像细胞检测与分割",
+      "desc": "弱监督与域泛化",
+      "evidence": [
+       {
+        "quote": "本项目主要研究病理图像中的细胞检测与分割问题，致力于解决病理图像分析中的关键技术挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2572,
+         "end_char": 2613
         },
-        {
-          "id": "item-318e07161835",
-          "name": "随机特征增强域泛化方法",
-          "desc": "跨医院跨设备",
-          "evidence": [
-            {
-              "quote": "项目提出了基于随机特征增强的域泛化方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2717,
-                "end_char": 2735
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ],
-          "role": "关键创新"
+        "version": "44cab8a506471fbabd07"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2b444dc2a5da",
+      "name": "病理图像异质性、前景细胞特征混杂、细胞稀疏标注",
+      "desc": "三个关键问题",
+      "evidence": [
+       {
+        "quote": "病理图像异质性问题、前景细胞特征混杂问题以及细胞稀疏标注问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 806,
+         "end_char": 835
         },
-        {
-          "id": "item-0261b4d7ba47",
-          "name": "稀疏标注损失校准策略",
-          "desc": "",
-          "evidence": [
-            {
-              "quote": "项目针对稀疏标注带来的挑战，还提出了一种损失校准策略",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2830,
-                "end_char": 2855
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "44cab8a506471fbabd07"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-960b2bac5780",
-          "name": "专利",
-          "desc": "3项国家发明专利",
-          "evidence": [
-            {
-              "quote": "获得了3项国家发明专利",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2994,
-                "end_char": 3004
-              },
-              "version": "44cab8a506471fbabd07"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b21b8a285f2b",
+      "name": "点级监督细胞核与细胞膜分割方法",
+      "desc": "摆脱像素级标注依赖",
+      "evidence": [
+       {
+        "quote": "本项目提出了一种基于点级监督的细胞核与细胞膜分割方法，解决了传统方法依赖于像素级标注的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2668,
+         "end_char": 2712
+        },
+        "version": "44cab8a506471fbabd07"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-318e07161835",
+      "name": "随机特征增强域泛化方法",
+      "desc": "跨医院跨设备",
+      "evidence": [
+       {
+        "quote": "项目提出了基于随机特征增强的域泛化方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2717,
+         "end_char": 2735
+        },
+        "version": "44cab8a506471fbabd07"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-0261b4d7ba47",
+      "name": "稀疏标注损失校准策略",
+      "desc": "",
+      "evidence": [
+       {
+        "quote": "项目针对稀疏标注带来的挑战，还提出了一种损失校准策略",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2830,
+         "end_char": 2855
+        },
+        "version": "44cab8a506471fbabd07"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-960b2bac5780",
+      "name": "专利",
+      "desc": "3项国家发明专利",
+      "evidence": [
+       {
+        "quote": "获得了3项国家发明专利",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2994,
+         "end_char": 3004
+        },
+        "version": "44cab8a506471fbabd07"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于深度学习的肺癌病理图像中主肿瘤分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "崔磊;王亚栋;刘苗;亢宇鑫;张育;杨林",
-      "id": "out-49f6d4bfe2d3",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于深度学习的肺癌病理图像中主肿瘤分割方法 — 崔磊;王亚栋;刘苗;亢宇鑫;张育;杨林",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3055,
-            "end_char": 3104
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting the Cell-level PD-L1 Expression Status from H&E-stained Histopathological Slide",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Mo Zhou;Hansheng Li;Zhizezhang Gao;Mengxin Lu;Xiao Zhang;Yuxin Kang;Lei Cui;Jun Feng;Lin Yang",
-      "id": "out-cfefcc28d5f8",
-      "evidence": [
-        {
-          "quote": "[会议论文] Predicting the Cell-level PD-L1 Expression Status from H&E-stained Histopathological Slide — Mo Zhou;Hansheng Li;Zhizezhang Gao;Mengxin Lu;Xiao Zhang;Yuxin Kang;Lei Cui;Jun Feng;Lin Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3109,
-            "end_char": 3301
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "多中心病理图像细胞检测深度学习模型构建方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "崔磊;赵璇;亢宇鑫;李涵生",
-      "id": "out-9ecf85647d1b",
-      "evidence": [
-        {
-          "quote": "[专利] 多中心病理图像细胞检测深度学习模型构建方法 — 崔磊;赵璇;亢宇鑫;李涵生",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3306,
-            "end_char": 3347
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Invariant Content Synergistic Learning for Domain Generalization on Medical Image Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuxin Kang;Hansheng Li;Xuan Zhao;Xiaoshuang Shi;Feihong Liu;Qingguo Yan;Ying Guo;Lei Cui;Jun Feng;Lin Yang",
-      "id": "out-a55f23a6e2d4",
-      "evidence": [
-        {
-          "quote": "[会议论文] Invariant Content Synergistic Learning for Domain Generalization on Medical Image Segmentation — Yuxin Kang;Hansheng Li;Xuan Zhao;Xiaoshuang Shi;Feihong Liu;Qingguo Yan;Ying Guo;Lei Cui;Jun Feng;Lin Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3352,
-            "end_char": 3561
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Random Feature Augmentation for Domain Generalization in Medical Image Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xuan Zhao;Yuxin Kang;Hansheng Li;Jiayu Luo;Lei Cui;Jun Feng;Lin Yang",
-      "id": "out-bfe1a8425f28",
-      "evidence": [
-        {
-          "quote": "[会议论文] A Random Feature Augmentation for Domain Generalization in Medical Image Segmentation — Xuan Zhao;Yuxin Kang;Hansheng Li;Jiayu Luo;Lei Cui;Jun Feng;Lin Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3566,
-            "end_char": 3728
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Hard example mining in Multi-Instance Learning for Whole-Slide Image Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xianglong Du;JiaQi Guo;Zehang Xing;Miao Liu;Zhengyang Xu;Chenglin Ruan;Yuting Wen;Yi Wang;Lei Cui;Hansheng Li",
-      "id": "out-df3ae1609238",
-      "evidence": [
-        {
-          "quote": "[会议论文] Hard example mining in Multi-Instance Learning for Whole-Slide Image Classification — Xianglong Du;JiaQi Guo;Zehang Xing;Miao Liu;Zhengyang Xu;Chenglin Ruan;Yuting Wen;Yi Wang;Lei Cui;Hansheng Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3733,
-            "end_char": 3934
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于深度学习的肺癌病理图像中主肿瘤分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "崔磊;王亚栋;刘苗;亢宇鑫;张育;杨林",
+    "id": "out-49f6d4bfe2d3",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于深度学习的肺癌病理图像中主肿瘤分割方法 — 崔磊;王亚栋;刘苗;亢宇鑫;张育;杨林",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3055,
+       "end_char": 3104
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting the Cell-level PD-L1 Expression Status from H&E-stained Histopathological Slide",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Mo Zhou;Hansheng Li;Zhizezhang Gao;Mengxin Lu;Xiao Zhang;Yuxin Kang;Lei Cui;Jun Feng;Lin Yang",
+    "id": "out-cfefcc28d5f8",
+    "evidence": [
+     {
+      "quote": "[会议论文] Predicting the Cell-level PD-L1 Expression Status from H&E-stained Histopathological Slide — Mo Zhou;Hansheng Li;Zhizezhang Gao;Mengxin Lu;Xiao Zhang;Yuxin Kang;Lei Cui;Jun Feng;Lin Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3109,
+       "end_char": 3301
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "多中心病理图像细胞检测深度学习模型构建方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "崔磊;赵璇;亢宇鑫;李涵生",
+    "id": "out-9ecf85647d1b",
+    "evidence": [
+     {
+      "quote": "[专利] 多中心病理图像细胞检测深度学习模型构建方法 — 崔磊;赵璇;亢宇鑫;李涵生",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3306,
+       "end_char": 3347
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Invariant Content Synergistic Learning for Domain Generalization on Medical Image Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuxin Kang;Hansheng Li;Xuan Zhao;Xiaoshuang Shi;Feihong Liu;Qingguo Yan;Ying Guo;Lei Cui;Jun Feng;Lin Yang",
+    "id": "out-a55f23a6e2d4",
+    "evidence": [
+     {
+      "quote": "[会议论文] Invariant Content Synergistic Learning for Domain Generalization on Medical Image Segmentation — Yuxin Kang;Hansheng Li;Xuan Zhao;Xiaoshuang Shi;Feihong Liu;Qingguo Yan;Ying Guo;Lei Cui;Jun Feng;Lin Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3352,
+       "end_char": 3561
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Random Feature Augmentation for Domain Generalization in Medical Image Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xuan Zhao;Yuxin Kang;Hansheng Li;Jiayu Luo;Lei Cui;Jun Feng;Lin Yang",
+    "id": "out-bfe1a8425f28",
+    "evidence": [
+     {
+      "quote": "[会议论文] A Random Feature Augmentation for Domain Generalization in Medical Image Segmentation — Xuan Zhao;Yuxin Kang;Hansheng Li;Jiayu Luo;Lei Cui;Jun Feng;Lin Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3566,
+       "end_char": 3728
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Hard example mining in Multi-Instance Learning for Whole-Slide Image Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xianglong Du;JiaQi Guo;Zehang Xing;Miao Liu;Zhengyang Xu;Chenglin Ruan;Yuting Wen;Yi Wang;Lei Cui;Hansheng Li",
+    "id": "out-df3ae1609238",
+    "evidence": [
+     {
+      "quote": "[会议论文] Hard example mining in Multi-Instance Learning for Whole-Slide Image Classification — Xianglong Du;JiaQi Guo;Zehang Xing;Miao Liu;Zhengyang Xu;Chenglin Ruan;Yuting Wen;Yi Wang;Lei Cui;Hansheng Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3733,
+       "end_char": 3934
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "在临床应用方面，项目还提出了通过常规染色切片预测细胞蛋白表达的方法，解决了临床诊断中的一些实际问题，在癌症早期筛查和治疗方案制定中具有重要意义。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-1ef25c542bd5",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "在临床应用方面，项目还提出了通过常规染色切片预测细胞蛋白表达的方法，解决了临床诊断中的一些实际问题，在癌症早期筛查和治疗方案制定中具有重要意义。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2879,
-            "end_char": 2950
-          },
-          "version": "44cab8a506471fbabd07"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "在临床应用方面，项目还提出了通过常规染色切片预测细胞蛋白表达的方法，解决了临床诊断中的一些实际问题，在癌症早期筛查和治疗方案制定中具有重要意义。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-1ef25c542bd5",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "在临床应用方面，项目还提出了通过常规染色切片预测细胞蛋白表达的方法，解决了临床诊断中的一些实际问题，在癌症早期筛查和治疗方案制定中具有重要意义。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2879,
+       "end_char": 2950
+      },
+      "version": "44cab8a506471fbabd07"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 6,
-    "listed": 6,
-    "by_kind": {
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 4,
-        "extracted": 4
-      }
+   "declared": 6,
+   "listed": 6,
+   "by_kind": {
+    "专利": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "44cab8a506471fbabd07",
+ "source": {
+  "rel": "2022_2024_62106198_崔磊_病理图像细胞检测关键问题研究.md",
+  "title": "2022_2024_62106198_崔磊_病理图像细胞检测关键问题研究",
+  "kind": "text",
+  "sha256": "e4fc5fcb623b3a71b7299b73287fb69a062b413baafb682ea03487d1fafd823d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.160317+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_62106198_崔磊_病理图像细胞检测关键问题研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "e4fc5fcb623b3a71b7299b73287fb69a062b413baafb682ea03487d1fafd823d",
+  "text_sha256": "e4fc5fcb623b3a71b7299b73287fb69a062b413baafb682ea03487d1fafd823d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_62106198_崔磊_病理图像细胞检测关键问题研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62106198",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "崔磊",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "西北大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62106198"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.717555+00:00",
+   "ended_at": "2026-12-04T03:40:00.717566+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.723123+00:00"
 }

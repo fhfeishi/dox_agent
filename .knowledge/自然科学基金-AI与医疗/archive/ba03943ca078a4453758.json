@@ -1,321 +1,450 @@
 {
-  "doc_id": "ba03943ca078a4453758",
-  "version": "00e9b9d56092d1cb0695",
-  "source_hash": "be593c245ef41e3c7d173e8eb518ce4fefcfdded0a626a9f034c02fabbf31a5b",
+ "doc_id": "ba03943ca078a4453758",
+ "version": "00e9b9d56092d1cb0695",
+ "source_hash": "be593c245ef41e3c7d173e8eb518ce4fefcfdded0a626a9f034c02fabbf31a5b",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:09.777813+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fa05441fdccc",
-          "name": "鼻咽癌复发动态监测",
-          "desc": "时序MRI随访",
-          "evidence": [
-            {
-              "quote": "本项目核心目标为基于时序MR影像构建复发动态监测AI辅助模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2613,
-                "end_char": 2642
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a9a3cfe7e4cf",
-          "name": "复发鼻咽癌早期诊断率偏低",
-          "desc": "早期复发病灶影像特征不典型",
-          "evidence": [
-            {
-              "quote": "目前复发患者早期诊断率偏低，因此提升复发早诊率成为临床亟待解决的关键难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2481,
-                "end_char": 2516
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2046353a9748",
-          "name": "MODERN模型",
-          "desc": "3D-DenseNet自动检测复发灶并可视化定位",
-          "evidence": [
-            {
-              "quote": "基于3D-DenseNet架构开发MODERN模型，可自动检测复发灶并实现可视化定位",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2694,
-                "end_char": 2735
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fa05441fdccc",
+      "name": "鼻咽癌复发动态监测",
+      "desc": "时序MRI随访",
+      "evidence": [
+       {
+        "quote": "本项目核心目标为基于时序MR影像构建复发动态监测AI辅助模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2613,
+         "end_char": 2642
         },
-        {
-          "id": "item-31269e7038b6",
-          "name": "RAINMAN半自动化工作流",
-          "desc": "ResNet18与Transformer，三级分流策略",
-          "evidence": [
-            {
-              "quote": "研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2826,
-                "end_char": 2884
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-2945efbc11fd",
-          "name": "DARNDEST分层策略",
-          "desc": "整合非增强与增强MRI",
-          "evidence": [
-            {
-              "quote": "构建基于3D-DenseNet架构的DARNDEST分层策略，整合非增强与增强MRI实现复发高敏检测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2959,
-                "end_char": 3008
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "00e9b9d56092d1cb0695"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7bd1f9c085c6",
-          "name": "MODERN内外部AUC",
-          "desc": "0.88、0.85，独立诊断准确率84.1%",
-          "evidence": [
-            {
-              "quote": "该模型内部与外部ROC-AUC分别达0.88、0.85，独立诊断准确率84.1%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2737,
-                "end_char": 2776
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a9a3cfe7e4cf",
+      "name": "复发鼻咽癌早期诊断率偏低",
+      "desc": "早期复发病灶影像特征不典型",
+      "evidence": [
+       {
+        "quote": "目前复发患者早期诊断率偏低，因此提升复发早诊率成为临床亟待解决的关键难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2481,
+         "end_char": 2516
         },
-        {
-          "id": "item-7af4a6b2f84a",
-          "name": "RAINMAN减少人工复核量",
-          "desc": "76.2%~83.6%，已获中国发明专利授权",
-          "evidence": [
-            {
-              "quote": "不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2886,
-                "end_char": 2954
-              },
-              "version": "00e9b9d56092d1cb0695"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "00e9b9d56092d1cb0695"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2046353a9748",
+      "name": "MODERN模型",
+      "desc": "3D-DenseNet自动检测复发灶并可视化定位",
+      "evidence": [
+       {
+        "quote": "基于3D-DenseNet架构开发MODERN模型，可自动检测复发灶并实现可视化定位",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2694,
+         "end_char": 2735
+        },
+        "version": "00e9b9d56092d1cb0695"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-31269e7038b6",
+      "name": "RAINMAN半自动化工作流",
+      "desc": "ResNet18与Transformer，三级分流策略",
+      "evidence": [
+       {
+        "quote": "研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2826,
+         "end_char": 2884
+        },
+        "version": "00e9b9d56092d1cb0695"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-2945efbc11fd",
+      "name": "DARNDEST分层策略",
+      "desc": "整合非增强与增强MRI",
+      "evidence": [
+       {
+        "quote": "构建基于3D-DenseNet架构的DARNDEST分层策略，整合非增强与增强MRI实现复发高敏检测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2959,
+         "end_char": 3008
+        },
+        "version": "00e9b9d56092d1cb0695"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7bd1f9c085c6",
+      "name": "MODERN内外部AUC",
+      "desc": "0.88、0.85，独立诊断准确率84.1%",
+      "evidence": [
+       {
+        "quote": "该模型内部与外部ROC-AUC分别达0.88、0.85，独立诊断准确率84.1%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2737,
+         "end_char": 2776
+        },
+        "version": "00e9b9d56092d1cb0695"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-7af4a6b2f84a",
+      "name": "RAINMAN减少人工复核量",
+      "desc": "76.2%~83.6%，已获中国发明专利授权",
+      "evidence": [
+       {
+        "quote": "不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2886,
+         "end_char": 2954
+        },
+        "version": "00e9b9d56092d1cb0695"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "动态分析时序MR图像的方法、系统、设备和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "吕星;邓一术;经秉中;陈浩华;柯梁汝;李超峰;谢传淼;孙颖",
-      "id": "out-17ad740581c7",
-      "evidence": [
-        {
-          "quote": "[专利] 动态分析时序MR图像的方法、系统、设备和存储介质 — 吕星;邓一术;经秉中;陈浩华;柯梁汝;李超峰;谢传淼;孙颖",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3259,
-            "end_char": 3319
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A deep learning-based semiautomated workflow for triaging follow-up MR scans in treated nasopharyngeal carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huang Ying-Ying;Deng Yi-Shu;Liu Yang;Qiang Meng-Yun;Qiu Wen-Ze;Xia Wei-Xiong;Jing Bing-Zhong;Feng Chen-Yang;Chen Hao-Hua;Cao Xun;Zhou Jia-Yu;Huang Hao-Yang;Zhan Ze-Jiang;Deng Ying;Tang Lin-Quan;Mai Hai-Qiang;Sun Ying;Xie Chuan-Miao;Guo Xiang;Ke Liang-Ru;Lv Xing;Li Chao-Feng",
-      "id": "out-cb8a181c5ceb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A deep learning-based semiautomated workflow for triaging follow-up MR scans in treated nasopharyngeal carcinoma — Huang Ying-Ying;Deng Yi-Shu;Liu Yang;Qiang Meng-Yun;Qiu Wen-Ze;Xia Wei-Xiong;Jing Bing-Zhong;Feng Chen-Yang;Chen Hao-Hua;Cao Xun;Zhou Jia-Yu;Huang Hao-Yang;Zhan Ze-Jiang;Deng Ying;Tang Lin-Quan;Mai Hai-Qiang;Sun Ying;Xie Chuan-Miao;Guo Xiang;Ke Liang-Ru;Lv Xing;Li Chao-Feng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3324,
-            "end_char": 3719
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning-based recurrence detector on magnetic resonance scans in nasopharyngeal carcinoma: A multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Deng Yishu;Huang Yingying;Jing Bingzhong;Wu Haijun;Qiu Wenze;Chen Haohua;Li Bin;Guo Xiang;Xie Chuanmiao;Sun Ying;Dai Xianhua;Lv Xing;Li Chaofeng;Ke Liangru",
-      "id": "out-607e20bf83de",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning-based recurrence detector on magnetic resonance scans in nasopharyngeal carcinoma: A multicenter study — Deng Yishu;Huang Yingying;Jing Bingzhong;Wu Haijun;Qiu Wenze;Chen Haohua;Li Bin;Guo Xiang;Xie Chuanmiao;Sun Ying;Dai Xianhua;Lv Xing;Li Chaofeng;Ke Liangru",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3724,
-            "end_char": 4004
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Establishment of a deep-learning-assisted recurrent nasopharyngeal carcinoma detecting simultaneous tactic (DARNDEST) with high cost-effectiveness based on magnetic resonance images: a multicenter study in an endemic area",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Deng Yishu;Huang Yingying;Wu Haijun;He Dongxia;Qiu Wenze;Jing Bingzhong;Lv Xing;Xia Weixiong;Li Bin;Sun Ying;Li Chaofeng;Xie Chuanmiao;Ke Liangru",
-      "id": "out-787cb8d1d162",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Establishment of a deep-learning-assisted recurrent nasopharyngeal carcinoma detecting simultaneous tactic (DARNDEST) with high cost-effectiveness based on magnetic resonance images: a multicenter study in an endemic area — Deng Yishu;Huang Yingying;Wu Haijun;He Dongxia;Qiu Wenze;Jing Bingzhong;Lv Xing;Xia Weixiong;Li Bin;Sun Ying;Li Chaofeng;Xie Chuanmiao;Ke Liangru",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4009,
-            "end_char": 4384
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "动态分析时序MR图像的方法、系统、设备和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "吕星;邓一术;经秉中;陈浩华;柯梁汝;李超峰;谢传淼;孙颖",
+    "id": "out-17ad740581c7",
+    "evidence": [
+     {
+      "quote": "[专利] 动态分析时序MR图像的方法、系统、设备和存储介质 — 吕星;邓一术;经秉中;陈浩华;柯梁汝;李超峰;谢传淼;孙颖",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3259,
+       "end_char": 3319
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A deep learning-based semiautomated workflow for triaging follow-up MR scans in treated nasopharyngeal carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huang Ying-Ying;Deng Yi-Shu;Liu Yang;Qiang Meng-Yun;Qiu Wen-Ze;Xia Wei-Xiong;Jing Bing-Zhong;Feng Chen-Yang;Chen Hao-Hua;Cao Xun;Zhou Jia-Yu;Huang Hao-Yang;Zhan Ze-Jiang;Deng Ying;Tang Lin-Quan;Mai Hai-Qiang;Sun Ying;Xie Chuan-Miao;Guo Xiang;Ke Liang-Ru;Lv Xing;Li Chao-Feng",
+    "id": "out-cb8a181c5ceb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A deep learning-based semiautomated workflow for triaging follow-up MR scans in treated nasopharyngeal carcinoma — Huang Ying-Ying;Deng Yi-Shu;Liu Yang;Qiang Meng-Yun;Qiu Wen-Ze;Xia Wei-Xiong;Jing Bing-Zhong;Feng Chen-Yang;Chen Hao-Hua;Cao Xun;Zhou Jia-Yu;Huang Hao-Yang;Zhan Ze-Jiang;Deng Ying;Tang Lin-Quan;Mai Hai-Qiang;Sun Ying;Xie Chuan-Miao;Guo Xiang;Ke Liang-Ru;Lv Xing;Li Chao-Feng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3324,
+       "end_char": 3719
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning-based recurrence detector on magnetic resonance scans in nasopharyngeal carcinoma: A multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Deng Yishu;Huang Yingying;Jing Bingzhong;Wu Haijun;Qiu Wenze;Chen Haohua;Li Bin;Guo Xiang;Xie Chuanmiao;Sun Ying;Dai Xianhua;Lv Xing;Li Chaofeng;Ke Liangru",
+    "id": "out-607e20bf83de",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning-based recurrence detector on magnetic resonance scans in nasopharyngeal carcinoma: A multicenter study — Deng Yishu;Huang Yingying;Jing Bingzhong;Wu Haijun;Qiu Wenze;Chen Haohua;Li Bin;Guo Xiang;Xie Chuanmiao;Sun Ying;Dai Xianhua;Lv Xing;Li Chaofeng;Ke Liangru",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3724,
+       "end_char": 4004
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Establishment of a deep-learning-assisted recurrent nasopharyngeal carcinoma detecting simultaneous tactic (DARNDEST) with high cost-effectiveness based on magnetic resonance images: a multicenter study in an endemic area",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Deng Yishu;Huang Yingying;Wu Haijun;He Dongxia;Qiu Wenze;Jing Bingzhong;Lv Xing;Xia Weixiong;Li Bin;Sun Ying;Li Chaofeng;Xie Chuanmiao;Ke Liangru",
+    "id": "out-787cb8d1d162",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Establishment of a deep-learning-assisted recurrent nasopharyngeal carcinoma detecting simultaneous tactic (DARNDEST) with high cost-effectiveness based on magnetic resonance images: a multicenter study in an endemic area — Deng Yishu;Huang Yingying;Wu Haijun;He Dongxia;Qiu Wenze;Jing Bingzhong;Lv Xing;Xia Weixiong;Li Bin;Sun Ying;Li Chaofeng;Xie Chuanmiao;Ke Liangru",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4009,
+       "end_char": 4384
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "专利授权",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "其二，研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描，不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-62433edb88bb",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "其二，研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描，不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2823,
-            "end_char": 2955
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目成果为复发鼻咽癌早诊早治提供了实时、精准的决策工具，既缓解了影像科医师的工作负荷，也推动了AI技术在肿瘤随访领域的临床转化，对延长患者生存时间、提升生活质量具有重要的科学意义与临床应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-de0328072e2f",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目成果为复发鼻咽癌早诊早治提供了实时、精准的决策工具，既缓解了影像科医师的工作负荷，也推动了AI技术在肿瘤随访领域的临床转化，对延长患者生存时间、提升生活质量具有重要的科学意义与临床应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3144,
-            "end_char": 3241
-          },
-          "version": "00e9b9d56092d1cb0695"
-        }
-      ]
-    }
+   {
+    "type": "专利授权",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "其二，研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描，不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-62433edb88bb",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "其二，研发整合ResNet18与Transformer的RAINMAN半自动化工作流，通过三级分流策略分析内外部中心随访扫描，不仅减少76.2%~83.6%的人工复核量，还同步提升诊断敏感度1.5%~3.2%、特异度0.3%~2.9%，相关技术已获中国发明专利授权。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2823,
+       "end_char": 2955
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目成果为复发鼻咽癌早诊早治提供了实时、精准的决策工具，既缓解了影像科医师的工作负荷，也推动了AI技术在肿瘤随访领域的临床转化，对延长患者生存时间、提升生活质量具有重要的科学意义与临床应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-de0328072e2f",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目成果为复发鼻咽癌早诊早治提供了实时、精准的决策工具，既缓解了影像科医师的工作负荷，也推动了AI技术在肿瘤随访领域的临床转化，对延长患者生存时间、提升生活质量具有重要的科学意义与临床应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3144,
+       "end_char": 3241
+      },
+      "version": "00e9b9d56092d1cb0695"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "00e9b9d56092d1cb0695",
+ "source": {
+  "rel": "2022_2025_82172862_李超峰_利用深度学习挖掘时间序列磁共振成像特征构建鼻咽癌复发动态监测模型.md",
+  "title": "2022_2025_82172862_李超峰_利用深度学习挖掘时间序列磁共振成像特征构建鼻咽癌复发动态监测模型",
+  "kind": "text",
+  "sha256": "be593c245ef41e3c7d173e8eb518ce4fefcfdded0a626a9f034c02fabbf31a5b",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.002194+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82172862_李超峰_利用深度学习挖掘时间序列磁共振成像特征构建鼻咽癌复发动态监测模型.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "be593c245ef41e3c7d173e8eb518ce4fefcfdded0a626a9f034c02fabbf31a5b",
+  "text_sha256": "be593c245ef41e3c7d173e8eb518ce4fefcfdded0a626a9f034c02fabbf31a5b",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82172862_李超峰_利用深度学习挖掘时间序列磁共振成像特征构建鼻咽癌复发动态监测模型",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82172862",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李超峰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82172862"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.192837+00:00",
+   "ended_at": "2026-12-04T03:39:59.192858+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.198961+00:00"
 }

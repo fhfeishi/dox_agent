@@ -1,211 +1,340 @@
 {
-  "doc_id": "e4a8f0ea1c3ab3eb3602",
-  "version": "5cbd109b4fe91e26d654",
-  "source_hash": "c09bfa8e64141553c58bfcdc33780c762025202cbe8435b691e40e861f7e9361",
+ "doc_id": "e4a8f0ea1c3ab3eb3602",
+ "version": "5cbd109b4fe91e26d654",
+ "source_hash": "c09bfa8e64141553c58bfcdc33780c762025202cbe8435b691e40e861f7e9361",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:43:07.388622+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-25bcc70cda97",
-          "name": "表皮肿瘤病理AI良恶性识别",
-          "desc": "四种高发表皮肿瘤WSI",
-          "evidence": [
-            {
-              "quote": "四种来源于表皮细胞的肿瘤：脂溢性角化症、Bowen氏病、基底细胞癌和鳞状细胞癌是最常见的皮肤肿瘤",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2923,
-                "end_char": 2970
-              },
-              "version": "5cbd109b4fe91e26d654"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-02337e22eb91",
-          "name": "易混淆误诊且缺乏标准化数字病理诊断方法",
-          "desc": "皮肤病理医生稀缺",
-          "evidence": [
-            {
-              "quote": "它们发病部位和临床特点相近，易被混淆和误诊，需要组织病理检查进行良恶性识别和恶性程度分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 746,
-                "end_char": 789
-              },
-              "version": "5cbd109b4fe91e26d654"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-311d88b81898",
-          "name": "MSA-SAM细胞核细粒度分割微调框架",
-          "desc": "仅微调少量参数",
-          "evidence": [
-            {
-              "quote": "我们开发了细胞核细粒度特征分割方法—MSA-SAM，这是一种专门用于细胞核分割的高效微调框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3218,
-                "end_char": 3263
-              },
-              "version": "5cbd109b4fe91e26d654"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-25bcc70cda97",
+      "name": "表皮肿瘤病理AI良恶性识别",
+      "desc": "四种高发表皮肿瘤WSI",
+      "evidence": [
+       {
+        "quote": "四种来源于表皮细胞的肿瘤：脂溢性角化症、Bowen氏病、基底细胞癌和鳞状细胞癌是最常见的皮肤肿瘤",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2923,
+         "end_char": 2970
         },
-        {
-          "id": "item-ae7069c885fe",
-          "name": "多实例表皮肿瘤良恶性智能识别方法",
-          "desc": "结构型式分析法",
-          "evidence": [
-            {
-              "quote": "创新性地构建了基于多实例方法的表皮肿瘤良恶性智能识别方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3363,
-                "end_char": 3390
-              },
-              "version": "5cbd109b4fe91e26d654"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "5cbd109b4fe91e26d654"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-664370c4fa7a",
-          "name": "四种表皮肿瘤病理图像数据集",
-          "desc": "多位不同年资医生精细标注",
-          "evidence": [
-            {
-              "quote": "建立了这四种高发的良恶性表皮肿瘤皮肤病理图像数据集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3160,
-                "end_char": 3184
-              },
-              "version": "5cbd109b4fe91e26d654"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-02337e22eb91",
+      "name": "易混淆误诊且缺乏标准化数字病理诊断方法",
+      "desc": "皮肤病理医生稀缺",
+      "evidence": [
+       {
+        "quote": "它们发病部位和临床特点相近，易被混淆和误诊，需要组织病理检查进行良恶性识别和恶性程度分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 746,
+         "end_char": 789
+        },
+        "version": "5cbd109b4fe91e26d654"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-311d88b81898",
+      "name": "MSA-SAM细胞核细粒度分割微调框架",
+      "desc": "仅微调少量参数",
+      "evidence": [
+       {
+        "quote": "我们开发了细胞核细粒度特征分割方法—MSA-SAM，这是一种专门用于细胞核分割的高效微调框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3218,
+         "end_char": 3263
+        },
+        "version": "5cbd109b4fe91e26d654"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ae7069c885fe",
+      "name": "多实例表皮肿瘤良恶性智能识别方法",
+      "desc": "结构型式分析法",
+      "evidence": [
+       {
+        "quote": "创新性地构建了基于多实例方法的表皮肿瘤良恶性智能识别方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3363,
+         "end_char": 3390
+        },
+        "version": "5cbd109b4fe91e26d654"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-664370c4fa7a",
+      "name": "四种表皮肿瘤病理图像数据集",
+      "desc": "多位不同年资医生精细标注",
+      "evidence": [
+       {
+        "quote": "建立了这四种高发的良恶性表皮肿瘤皮肤病理图像数据集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3160,
+         "end_char": 3184
+        },
+        "version": "5cbd109b4fe91e26d654"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SPMLD: A skin pathological image dataset for non-melanoma with detailed lesion area annotation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haozhen Lv;Wentao Li;Zhengda Lu;Xiaoman Gao;Qiuli Zhang;Yingqiu Bao;Yu Fu;Jun Xiao",
-      "id": "out-16fb8d9377ee",
-      "evidence": [
-        {
-          "quote": "[期刊论文] SPMLD: A skin pathological image dataset for non-melanoma with detailed lesion area annotation — Haozhen Lv;Wentao Li;Zhengda Lu;Xiaoman Gao;Qiuli Zhang;Yingqiu Bao;Yu Fu;Jun Xiao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3512,
-            "end_char": 3697
-          },
-          "version": "5cbd109b4fe91e26d654"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Role of hippo pathway and cuproptosis-related genes in immune infiltration and prognosis of skin cutaneous melanoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haozhen Lv;Lin Liu;Yuexi He;Kun Yang;Yu Fu;Yingqiu Bao",
-      "id": "out-791015944b02",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Role of hippo pathway and cuproptosis-related genes in immune infiltration and prognosis of skin cutaneous melanoma — Haozhen Lv;Lin Liu;Yuexi He;Kun Yang;Yu Fu;Yingqiu Bao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3702,
-            "end_char": 3880
-          },
-          "version": "5cbd109b4fe91e26d654"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Subungual Amelanotic Melanoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fang Xing;Gao Tianjing;Fu Yu",
-      "id": "out-c0f8216f90f6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Subungual Amelanotic Melanoma — Fang Xing;Gao Tianjing;Fu Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3885,
-            "end_char": 3951
-          },
-          "version": "5cbd109b4fe91e26d654"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SPMLD: A skin pathological image dataset for non-melanoma with detailed lesion area annotation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haozhen Lv;Wentao Li;Zhengda Lu;Xiaoman Gao;Qiuli Zhang;Yingqiu Bao;Yu Fu;Jun Xiao",
+    "id": "out-16fb8d9377ee",
+    "evidence": [
+     {
+      "quote": "[期刊论文] SPMLD: A skin pathological image dataset for non-melanoma with detailed lesion area annotation — Haozhen Lv;Wentao Li;Zhengda Lu;Xiaoman Gao;Qiuli Zhang;Yingqiu Bao;Yu Fu;Jun Xiao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3512,
+       "end_char": 3697
+      },
+      "version": "5cbd109b4fe91e26d654"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Role of hippo pathway and cuproptosis-related genes in immune infiltration and prognosis of skin cutaneous melanoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haozhen Lv;Lin Liu;Yuexi He;Kun Yang;Yu Fu;Yingqiu Bao",
+    "id": "out-791015944b02",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Role of hippo pathway and cuproptosis-related genes in immune infiltration and prognosis of skin cutaneous melanoma — Haozhen Lv;Lin Liu;Yuexi He;Kun Yang;Yu Fu;Yingqiu Bao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3702,
+       "end_char": 3880
+      },
+      "version": "5cbd109b4fe91e26d654"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Subungual Amelanotic Melanoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fang Xing;Gao Tianjing;Fu Yu",
+    "id": "out-c0f8216f90f6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Subungual Amelanotic Melanoma — Fang Xing;Gao Tianjing;Fu Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3885,
+       "end_char": 3951
+      },
+      "version": "5cbd109b4fe91e26d654"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5cbd109b4fe91e26d654",
+ "source": {
+  "rel": "2022_2025_82172867_傅裕_常见表皮肿瘤组织病理人工智能技术辅助良恶性识别以及恶性程度分析.md",
+  "title": "2022_2025_82172867_傅裕_常见表皮肿瘤组织病理人工智能技术辅助良恶性识别以及恶性程度分析",
+  "kind": "text",
+  "sha256": "c09bfa8e64141553c58bfcdc33780c762025202cbe8435b691e40e861f7e9361",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.023541+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82172867_傅裕_常见表皮肿瘤组织病理人工智能技术辅助良恶性识别以及恶性程度分析.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "c09bfa8e64141553c58bfcdc33780c762025202cbe8435b691e40e861f7e9361",
+  "text_sha256": "c09bfa8e64141553c58bfcdc33780c762025202cbe8435b691e40e861f7e9361",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82172867_傅裕_常见表皮肿瘤组织病理人工智能技术辅助良恶性识别以及恶性程度分析",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82172867",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "傅裕",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "北京医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82172867"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.236816+00:00",
+   "ended_at": "2026-12-04T03:40:00.236838+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.242848+00:00"
 }

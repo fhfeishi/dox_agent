@@ -1,852 +1,1051 @@
 {
-  "doc_id": "3900d2cd686b026b4cdd",
-  "version": "519663d5d91335aea880",
-  "source_hash": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+ "doc_id": "3900d2cd686b026b4cdd",
+ "version": "519663d5d91335aea880",
+ "source_hash": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 2
+   "segment_chars": 6000,
+   "model_calls": 2
   },
   "generated_at": "2026-10-09T10:37:20.074757+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 2,
-      "total": 2,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 2,
+    "total": 2,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c5f3a18ded1d",
-          "name": "乳腺癌非前哨淋巴结转移预测",
-          "desc": "前哨淋巴结1~2枚阳性患者",
-          "evidence": [
-            {
-              "quote": "针对乳腺癌腋窝前哨淋巴结1~2枚阳性患者的非前哨淋巴结转移难以准确预测的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2486,
-                "end_char": 2523
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-68286333068e",
-          "name": "非前哨淋巴结转移难以准确预测",
-          "desc": "影响腋窝处理方案",
-          "evidence": [
-            {
-              "quote": "针对乳腺癌腋窝前哨淋巴结1~2枚阳性患者的非前哨淋巴结转移难以准确预测的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2486,
-                "end_char": 2523
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3e68383632a6",
-          "name": "DenseNet-201+LSTM时序深度学习模型",
-          "desc": "基于DCE-MRI时间序列",
-          "evidence": [
-            {
-              "quote": "通过深度学习网络DenseNet-201提取深度特征，输入长短时程记忆（long-short term memory，LSTM）网络构建基于时间序列的深度学习模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 922,
-                "end_char": 1002
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c5f3a18ded1d",
+      "name": "乳腺癌非前哨淋巴结转移预测",
+      "desc": "前哨淋巴结1~2枚阳性患者",
+      "evidence": [
+       {
+        "quote": "针对乳腺癌腋窝前哨淋巴结1~2枚阳性患者的非前哨淋巴结转移难以准确预测的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2486,
+         "end_char": 2523
         },
-        {
-          "id": "item-1ae72f0ba904",
-          "name": "多种影像组学与深度学习模型",
-          "desc": "融合临床、病理信息并独立验证",
-          "evidence": [
-            {
-              "quote": "构建多种影像组学及深度学习模型，选择最优模型并利用独立的数据集进行验证和优化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2633,
-                "end_char": 2670
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "519663d5d91335aea880"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-04494ed8695f",
-          "name": "DCE-MRI深度学习模型效能",
-          "desc": "预测非前哨淋巴结转移良好",
-          "evidence": [
-            {
-              "quote": "基于DCE-MRI的深度学习模型在预测腋窝前哨淋巴结1~2枚阳性乳腺癌患者的非前哨淋巴结转移方面具有良好的效能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2679,
-                "end_char": 2733
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-68286333068e",
+      "name": "非前哨淋巴结转移难以准确预测",
+      "desc": "影响腋窝处理方案",
+      "evidence": [
+       {
+        "quote": "针对乳腺癌腋窝前哨淋巴结1~2枚阳性患者的非前哨淋巴结转移难以准确预测的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2486,
+         "end_char": 2523
         },
-        {
-          "id": "item-ef4c800e8243",
-          "name": "论文产出",
-          "desc": "课题相关文章19篇，SCI 14篇",
-          "evidence": [
-            {
-              "quote": "本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2799,
-                "end_char": 2836
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-335087cea997",
-          "name": "发明专利申请",
-          "desc": "3项",
-          "evidence": [
-            {
-              "quote": "申请国家发明专利3项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3023,
-                "end_char": 3032
-              },
-              "version": "519663d5d91335aea880"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "519663d5d91335aea880"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3e68383632a6",
+      "name": "DenseNet-201+LSTM时序深度学习模型",
+      "desc": "基于DCE-MRI时间序列",
+      "evidence": [
+       {
+        "quote": "通过深度学习网络DenseNet-201提取深度特征，输入长短时程记忆（long-short term memory，LSTM）网络构建基于时间序列的深度学习模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 922,
+         "end_char": 1002
+        },
+        "version": "519663d5d91335aea880"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-1ae72f0ba904",
+      "name": "多种影像组学与深度学习模型",
+      "desc": "融合临床、病理信息并独立验证",
+      "evidence": [
+       {
+        "quote": "构建多种影像组学及深度学习模型，选择最优模型并利用独立的数据集进行验证和优化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2633,
+         "end_char": 2670
+        },
+        "version": "519663d5d91335aea880"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-04494ed8695f",
+      "name": "DCE-MRI深度学习模型效能",
+      "desc": "预测非前哨淋巴结转移良好",
+      "evidence": [
+       {
+        "quote": "基于DCE-MRI的深度学习模型在预测腋窝前哨淋巴结1~2枚阳性乳腺癌患者的非前哨淋巴结转移方面具有良好的效能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2679,
+         "end_char": 2733
+        },
+        "version": "519663d5d91335aea880"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ef4c800e8243",
+      "name": "论文产出",
+      "desc": "课题相关文章19篇，SCI 14篇",
+      "evidence": [
+       {
+        "quote": "本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2799,
+         "end_char": 2836
+        },
+        "version": "519663d5d91335aea880"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-335087cea997",
+      "name": "发明专利申请",
+      "desc": "3项",
+      "evidence": [
+       {
+        "quote": "申请国家发明专利3项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3023,
+         "end_char": 3032
+        },
+        "version": "519663d5d91335aea880"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "乳腺磁共振图像自动分割方法、系统、电子设备及介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "毛宁;周恒;张海程;华臻;马恒;陈玉倩;林凡;谢海柱;高婧;王琪",
-      "id": "out-88b3f307ce8b",
-      "evidence": [
-        {
-          "quote": "[专利] 乳腺磁共振图像自动分割方法、系统、电子设备及介质 — 毛宁;周恒;张海程;华臻;马恒;陈玉倩;林凡;谢海柱;高婧;王琪",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3344,
-            "end_char": 3407
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于对比增强能谱乳腺X线摄影病变内部与周围区域影像组学联合临床因素预测乳腺影像报告和数据系统4类乳腺病变良性与恶性的价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张诗杰;毛宁;张海程;林凡;王思敏;高婧;张涵;王中一;顾雅佳;谢海柱",
-      "id": "out-79bb4f41fd5f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于对比增强能谱乳腺X线摄影病变内部与周围区域影像组学联合临床因素预测乳腺影像报告和数据系统4类乳腺病变良性与恶性的价值 — 张诗杰;毛宁;张海程;林凡;王思敏;高婧;张涵;王中一;顾雅佳;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3412,
-            "end_char": 3516
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intratumoral and peritumoral radiomics for preoperative prediction of neoadjuvant chemotherapy effect in breast cancer based on contrast-enhanced spectral mammography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ning Mao;Yinghong Shi;Chun Lian;Zhongyi Wang;Kun Zhang;Haizhu Xie;Haicheng Zhang;Qianqian Chen;Guanxun Cheng;Cong Xu;Yi Dai",
-      "id": "out-d8cde3c5204f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intratumoral and peritumoral radiomics for preoperative prediction of neoadjuvant chemotherapy effect in breast cancer based on contrast-enhanced spectral mammography — Ning Mao;Yinghong Shi;Chun Lian;Zhongyi Wang;Kun Zhang;Haizhu Xie;Haicheng Zhang;Qianqian Chen;Guanxun Cheng;Cong Xu;Yi Dai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3521,
-            "end_char": 3819
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于DCR-MRI影像组学预测乳腺癌患者新辅助化疗后腋窝淋巴结状态",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "董春桐;毛宁;谢海柱;王培源",
-      "id": "out-e7834b439b15",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于DCR-MRI影像组学预测乳腺癌患者新辅助化疗后腋窝淋巴结状态 — 董春桐;毛宁;谢海柱;王培源",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3824,
-            "end_char": 3880
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Mammography-based radiomics for predicting the risk of breast cancer recurrence: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ning Mao;Ping Yin;Haicheng Zhang;Kun Zhang;Xicheng Song;Dong Xing;Tongpeng Chu",
-      "id": "out-c9d0d5bbcbbd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Mammography-based radiomics for predicting the risk of breast cancer recurrence: a multicenter study — Ning Mao;Ping Yin;Haicheng Zhang;Kun Zhang;Xicheng Song;Dong Xing;Tongpeng Chu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3885,
-            "end_char": 4072
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intratumoral and peritumoral radiomics for preoperatively predicting the axillary Non-sentinel lymph node metastasis in breast cancer on the basis of Contrast-Enhanced mammography: A multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fan Lin;Qin Li;Zhongyi Wang;Yinghong Shi;Heng Ma;Haicheng Zhang;Kun Zhang;Ping Yang;Ran Zhang;Shaofeng Duan;Yajia Gu;Ning Mao;Haizhu Xie",
-      "id": "out-8ce5294e2e43",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intratumoral and peritumoral radiomics for preoperatively predicting the axillary Non-sentinel lymph node metastasis in breast cancer on the basis of Contrast-Enhanced mammography: A multicenter study — Fan Lin;Qin Li;Zhongyi Wang;Yinghong Shi;Heng Ma;Haicheng Zhang;Kun Zhang;Ping Yang;Ran Zhang;Shaofeng Duan;Yajia Gu;Ning Mao;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4077,
-            "end_char": 4422
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Application of Combined Convolution Neural Network and Graph Convolution Network for Predicting Axillary Lymph Node Metastasis in Breast Cancer Based on Dynamic Contrast-enhanced MRI: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "戴懿;成官迅;张海程;谢海柱;毛宁",
-      "id": "out-0d503631f686",
-      "evidence": [
-        {
-          "quote": "[会议论文] Application of Combined Convolution Neural Network and Graph Convolution Network for Predicting Axillary Lymph Node Metastasis in Breast Cancer Based on Dynamic Contrast-enhanced MRI: A Multicenter Study — 戴懿;成官迅;张海程;谢海柱;毛宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4427,
-            "end_char": 4656
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomic analysis on magnetic resonance diffusion weighted image in distinguishing triple-negative breast cancer from other subtypes: a feasibility study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qinglin Wang;Ning Mao;Meijie Liu;Yinghong Shi;Heng Ma;Jianjun Dong;Xuexi Zhang;Shaofeng Duan;Bin Wang;Haizhu Xie",
-      "id": "out-8979153383ad",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomic analysis on magnetic resonance diffusion weighted image in distinguishing triple-negative breast cancer from other subtypes: a feasibility study — Qinglin Wang;Ning Mao;Meijie Liu;Yinghong Shi;Heng Ma;Jianjun Dong;Xuexi Zhang;Shaofeng Duan;Bin Wang;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4661,
-            "end_char": 4935
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于CESM病变内部与周围区域影像组学及临床因素预测BI-RADS 4类乳腺病变良恶性的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张诗杰;张海程;毛宁",
-      "id": "out-7e162b93f8c7",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于CESM病变内部与周围区域影像组学及临床因素预测BI-RADS 4类乳腺病变良恶性的研究 — 张诗杰;张海程;毛宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4940,
-            "end_char": 5005
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于深度学习的全自动化管道系统在CEM图像病灶分割和分类中的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "郑甜甜;张海程;林凡;毛宁",
-      "id": "out-877349a4f006",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于深度学习的全自动化管道系统在CEM图像病灶分割和分类中的研究 — 郑甜甜;张海程;林凡;毛宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5011,
-            "end_char": 5065
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于多任务深度学习的全过程系统可自动诊断乳腺病变和预测腋窝淋巴结转移:多中心研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "周恒;华臻;张海程;毛宁",
-      "id": "out-44a23a142faf",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于多任务深度学习的全过程系统可自动诊断乳腺病变和预测腋窝淋巴结转移:多中心研究 — 周恒;华臻;张海程;毛宁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5071,
-            "end_char": 5132
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于注意力机制的深度学习在DCE-MRI中术前预测乳腺癌腋窝淋巴结转移的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "高婧;毛宁;张海程;谢海柱",
-      "id": "out-4247eb877fb0",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于注意力机制的深度学习在DCE-MRI中术前预测乳腺癌腋窝淋巴结转移的研究 — 高婧;毛宁;张海程;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5138,
-            "end_char": 5198
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于CEM瘤内及瘤周影像组学预测乳腺癌HER2状态",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张诗杰;毛宁;谢海柱;张海程",
-      "id": "out-4b47653e129e",
-      "evidence": [
-        {
-          "quote": "[会议论文] 基于CEM瘤内及瘤周影像组学预测乳腺癌HER2状态 — 张诗杰;毛宁;谢海柱;张海程",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5204,
-            "end_char": 5252
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于对比增强能谱X线摄影影像组学模型预测三阴性乳腺癌的价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "黄程;毛宁;李天平;张涵;张永霞;谢海柱",
-      "id": "out-d32955c66d9f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于对比增强能谱X线摄影影像组学模型预测三阴性乳腺癌的价值 — 黄程;毛宁;李天平;张涵;张永霞;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5258,
-            "end_char": 5316
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "影像组学及深度学习在预测乳腺癌新辅助化疗疗效中的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "董春桐;毛宁;谢海柱;王培源",
-      "id": "out-69f7a2be20bd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 影像组学及深度学习在预测乳腺癌新辅助化疗疗效中的研究进展 — 董春桐;毛宁;谢海柱;王培源",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5322,
-            "end_char": 5373
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomics of contrast-enhanced spectral mammography for prediction of pathological complete response to neoadjuvant chemotherapy in breast cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kun Zhang;Jun Lin;Fan Lin;Zhongyi Wang;Haicheng Zhang;Shijie Zhang;Ning Mao;Guangdong Qiao",
-      "id": "out-861a164bf10a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomics of contrast-enhanced spectral mammography for prediction of pathological complete response to neoadjuvant chemotherapy in breast cancer — Kun Zhang;Jun Lin;Fan Lin;Zhongyi Wang;Haicheng Zhang;Shijie Zhang;Ning Mao;Guangdong Qiao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5379,
-            "end_char": 5623
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Preoperative prediction of histologic grade in invasive breast cancer by using contrast-enhanced spectral mammography-based radiomics",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ning Mao;Zimei Jiao;Shaofeng Duan;Cong Xu;Haizhu Xie",
-      "id": "out-dc5b062dae39",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Preoperative prediction of histologic grade in invasive breast cancer by using contrast-enhanced spectral mammography-based radiomics — Ning Mao;Zimei Jiao;Shaofeng Duan;Cong Xu;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5629,
-            "end_char": 5823
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intra- and peritumoral radiomics of contrast-enhanced mammography predicts axillary lymph node metastasis in patients with breast cancer: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhongyi Wang;Haicheng Zhang;Fan Lin;Ran Zhang;Heng Ma;Yinghong Shi;Ping Yang;Kun Zhang;Feng Zhao;Ning Mao;Haizhu Xie",
-      "id": "out-5fb631553542",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intra- and peritumoral radiomics of contrast-enhanced mammography predicts axillary lymph node metastasis in patients with breast cancer: a multicenter study — Zhongyi Wang;Haicheng Zhang;Fan Lin;Ran Zhang;Heng Ma;Yinghong Shi;Ping Yang;Kun Zhang;Feng Zhao;Ning Mao;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5829,
-            "end_char": 6111
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "乳腺癌MRI影像组学的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王中一;毛宁;谢海柱",
-      "id": "out-f41f2e5d4e46",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 乳腺癌MRI影像组学的研究进展 — 王中一;毛宁;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6117,
-            "end_char": 6151
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Attention-based deep learning for breast lesions classification on contrast enhanced spectral mammography: a multicentre study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ning Mao;Haicheng Zhang;Yi Dai;Qin Li;Fan Lin;Jing Gao;Tiantian Zheng;Feng Zhao;Haizhu Xie;Cong Xu;Heng Ma",
-      "id": "out-76240de69546",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Attention-based deep learning for breast lesions classification on contrast enhanced spectral mammography: a multicentre study — Ning Mao;Haicheng Zhang;Yi Dai;Qin Li;Fan Lin;Jing Gao;Tiantian Zheng;Feng Zhao;Haizhu Xie;Cong Xu;Heng Ma",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6157,
-            "end_char": 6398
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于深度学习的乳腺CEM图像病灶识别系统及设备",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "毛宁;陈玉倩;张海程;华臻;周恒;林凡;郑甜甜;谢海柱;马恒;王琪",
-      "id": "out-56d067e089af",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于深度学习的乳腺CEM图像病灶识别系统及设备 — 毛宁;陈玉倩;张海程;华臻;周恒;林凡;郑甜甜;谢海柱;马恒;王琪",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6404,
-            "end_char": 6469
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Artificial intelligence model for diagnosis of breast lesions in contrast enhanced mammography: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张海程;毛宁;谢海柱",
-      "id": "out-78bb5b060ea6",
-      "evidence": [
-        {
-          "quote": "[会议论文] Artificial intelligence model for diagnosis of breast lesions in contrast enhanced mammography: a multicenter study — 张海程;毛宁;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6475,
-            "end_char": 6609
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Qualitative assessments of density and background parenchymal enhancement on contrast-enhanced spectral mammography associated with breast cancer risk in high-risk women",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Cong Xu;Meiping Jiang;Fan Lin;Kun Zhang;Haizhu Xie;Wei Lv;Haixia Ji;Ning Mao",
-      "id": "out-7aa434beb890",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Qualitative assessments of density and background parenchymal enhancement on contrast-enhanced spectral mammography associated with breast cancer risk in high-risk women — Cong Xu;Meiping Jiang;Fan Lin;Kun Zhang;Haizhu Xie;Wei Lv;Haixia Ji;Ning Mao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6615,
-            "end_char": 6869
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Contrast-Enhanced Spectral Mammography-Based Radiomics Nomogram for the Prediction of Neoadjuvant Chemotherapy-Insensitive Breast Cancers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhongyi Wang;Fan Lin;Heng Ma;Yinghong Shi;Jianjun Dong;Ping Yang;Kun Zhang;Na Guo;Ran Zhang;Jingjing Cui;Shaofeng Duan;Ning Mao;Haizhu Xie",
-      "id": "out-6a56f6b0f7b2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Contrast-Enhanced Spectral Mammography-Based Radiomics Nomogram for the Prediction of Neoadjuvant Chemotherapy-Insensitive Breast Cancers — Zhongyi Wang;Fan Lin;Heng Ma;Yinghong Shi;Jianjun Dong;Ping Yang;Kun Zhang;Na Guo;Ran Zhang;Jingjing Cui;Shaofeng Duan;Ning Mao;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6875,
-            "end_char": 7159
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "对比增强能谱乳腺X线摄影的应用与研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "林凡;毛宁;谢海柱",
-      "id": "out-7ebffc757e1b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 对比增强能谱乳腺X线摄影的应用与研究进展 — 林凡;毛宁;谢海柱",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7165,
-            "end_char": 7203
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intra- and peritumoral radiomics for predicting malignant BiRADS category 4 breast lesions on contrast-enhanced spectral mammography: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shijie Zhang;Huafei Shao;Wenjuan Li;Haicheng Zhang;Fan Lin;Qianqian Zhang;Han Zhang;Zhongyi Wang;Jing Gao;Ran Zhang;Yajia Gu;Yunqiang Wang;Ning Mao;Haizhu Xie",
-      "id": "out-77c5b037f88b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intra- and peritumoral radiomics for predicting malignant BiRADS category 4 breast lesions on contrast-enhanced spectral mammography: a multicenter study — Shijie Zhang;Huafei Shao;Wenjuan Li;Haicheng Zhang;Fan Lin;Qianqian Zhang;Han Zhang;Zhongyi Wang;Jing Gao;Ran Zhang;Yajia Gu;Yunqiang Wang;Ning Mao;Haizhu Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7209,
-            "end_char": 7529
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种多模态乳腺磁共振图像分类方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "毛宁;张海程;谢海柱;林凡;高婧",
-      "id": "out-6e519a645cc1",
-      "evidence": [
-        {
-          "quote": "[专利] 一种多模态乳腺磁共振图像分类方法及系统 — 毛宁;张海程;谢海柱;林凡;高婧",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7535,
-            "end_char": 7577
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Deep learning-enabled fully automated pipeline system for segmentation and classification of single-mass breast lesions using contrast-enhanced mammography: a prospective, multicentre study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tiantian Zheng;Fan Lin;Xianglin Li;Tongpeng Chu;Jing Gao;Shijie Zhang;Ziyin Li;Yajia Gu;Simin Wang;Feng Zhao;Heng Ma;Haizhu Xie;Cong Xu;Haicheng Zhang;Ning Mao",
-      "id": "out-1528795f7aad",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Deep learning-enabled fully automated pipeline system for segmentation and classification of single-mass breast lesions using contrast-enhanced mammography: a prospective, multicentre study — Tiantian Zheng;Fan Lin;Xianglin Li;Tongpeng Chu;Jing Gao;Shijie Zhang;Ziyin Li;Yajia Gu;Simin Wang;Feng Zhao;Heng Ma;Haizhu Xie;Cong Xu;Haicheng Zhang;Ning Mao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7583,
-            "end_char": 7940
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multitask Deep Learning-Based Whole-Process System for Automatic Diagnosis of Breast Lesions and Axillary Lymph Node Metastasis Discrimination from Dynamic Contrast-Enhanced-MRI: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Heng Zhou;Zhen Hua;Jing Gao;Fan Lin;Yuqian Chen;Shijie Zhang;Tiantian Zheng;Zhongyi Wang;Huafei Shao;Wenjuan Li;Fengjie Liu;Qin Li;Jingjing Chen;Ximing Wang;Feng Zhao;Nina Qu;Haizhu Xie;Heng Ma;Haicheng Zhang;Ning Mao",
-      "id": "out-febf95706c4a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multitask Deep Learning-Based Whole-Process System for Automatic Diagnosis of Breast Lesions and Axillary Lymph Node Metastasis Discrimination from Dynamic Contrast-Enhanced-MRI: A Multicenter Study — Heng Zhou;Zhen Hua;Jing Gao;Fan Lin;Yuqian Chen;Shijie Zhang;Tiantian Zheng;Zhongyi Wang;Huafei Shao;Wenjuan Li;Fengjie Liu;Qin Li;Jingjing Chen;Ximing Wang;Feng Zhao;Nina Qu;Haizhu Xie;Heng Ma;Haicheng Zhang;Ning Mao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7946,
-            "end_char": 8370
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "乳腺磁共振图像自动分割方法、系统、电子设备及介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "毛宁;周恒;张海程;华臻;马恒;陈玉倩;林凡;谢海柱;高婧;王琪",
+    "id": "out-88b3f307ce8b",
+    "evidence": [
+     {
+      "quote": "[专利] 乳腺磁共振图像自动分割方法、系统、电子设备及介质 — 毛宁;周恒;张海程;华臻;马恒;陈玉倩;林凡;谢海柱;高婧;王琪",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3344,
+       "end_char": 3407
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于对比增强能谱乳腺X线摄影病变内部与周围区域影像组学联合临床因素预测乳腺影像报告和数据系统4类乳腺病变良性与恶性的价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张诗杰;毛宁;张海程;林凡;王思敏;高婧;张涵;王中一;顾雅佳;谢海柱",
+    "id": "out-79bb4f41fd5f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于对比增强能谱乳腺X线摄影病变内部与周围区域影像组学联合临床因素预测乳腺影像报告和数据系统4类乳腺病变良性与恶性的价值 — 张诗杰;毛宁;张海程;林凡;王思敏;高婧;张涵;王中一;顾雅佳;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3412,
+       "end_char": 3516
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intratumoral and peritumoral radiomics for preoperative prediction of neoadjuvant chemotherapy effect in breast cancer based on contrast-enhanced spectral mammography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ning Mao;Yinghong Shi;Chun Lian;Zhongyi Wang;Kun Zhang;Haizhu Xie;Haicheng Zhang;Qianqian Chen;Guanxun Cheng;Cong Xu;Yi Dai",
+    "id": "out-d8cde3c5204f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intratumoral and peritumoral radiomics for preoperative prediction of neoadjuvant chemotherapy effect in breast cancer based on contrast-enhanced spectral mammography — Ning Mao;Yinghong Shi;Chun Lian;Zhongyi Wang;Kun Zhang;Haizhu Xie;Haicheng Zhang;Qianqian Chen;Guanxun Cheng;Cong Xu;Yi Dai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3521,
+       "end_char": 3819
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于DCR-MRI影像组学预测乳腺癌患者新辅助化疗后腋窝淋巴结状态",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "董春桐;毛宁;谢海柱;王培源",
+    "id": "out-e7834b439b15",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于DCR-MRI影像组学预测乳腺癌患者新辅助化疗后腋窝淋巴结状态 — 董春桐;毛宁;谢海柱;王培源",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3824,
+       "end_char": 3880
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Mammography-based radiomics for predicting the risk of breast cancer recurrence: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ning Mao;Ping Yin;Haicheng Zhang;Kun Zhang;Xicheng Song;Dong Xing;Tongpeng Chu",
+    "id": "out-c9d0d5bbcbbd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Mammography-based radiomics for predicting the risk of breast cancer recurrence: a multicenter study — Ning Mao;Ping Yin;Haicheng Zhang;Kun Zhang;Xicheng Song;Dong Xing;Tongpeng Chu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3885,
+       "end_char": 4072
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intratumoral and peritumoral radiomics for preoperatively predicting the axillary Non-sentinel lymph node metastasis in breast cancer on the basis of Contrast-Enhanced mammography: A multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fan Lin;Qin Li;Zhongyi Wang;Yinghong Shi;Heng Ma;Haicheng Zhang;Kun Zhang;Ping Yang;Ran Zhang;Shaofeng Duan;Yajia Gu;Ning Mao;Haizhu Xie",
+    "id": "out-8ce5294e2e43",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intratumoral and peritumoral radiomics for preoperatively predicting the axillary Non-sentinel lymph node metastasis in breast cancer on the basis of Contrast-Enhanced mammography: A multicenter study — Fan Lin;Qin Li;Zhongyi Wang;Yinghong Shi;Heng Ma;Haicheng Zhang;Kun Zhang;Ping Yang;Ran Zhang;Shaofeng Duan;Yajia Gu;Ning Mao;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4077,
+       "end_char": 4422
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Application of Combined Convolution Neural Network and Graph Convolution Network for Predicting Axillary Lymph Node Metastasis in Breast Cancer Based on Dynamic Contrast-enhanced MRI: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "戴懿;成官迅;张海程;谢海柱;毛宁",
+    "id": "out-0d503631f686",
+    "evidence": [
+     {
+      "quote": "[会议论文] Application of Combined Convolution Neural Network and Graph Convolution Network for Predicting Axillary Lymph Node Metastasis in Breast Cancer Based on Dynamic Contrast-enhanced MRI: A Multicenter Study — 戴懿;成官迅;张海程;谢海柱;毛宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4427,
+       "end_char": 4656
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomic analysis on magnetic resonance diffusion weighted image in distinguishing triple-negative breast cancer from other subtypes: a feasibility study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qinglin Wang;Ning Mao;Meijie Liu;Yinghong Shi;Heng Ma;Jianjun Dong;Xuexi Zhang;Shaofeng Duan;Bin Wang;Haizhu Xie",
+    "id": "out-8979153383ad",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomic analysis on magnetic resonance diffusion weighted image in distinguishing triple-negative breast cancer from other subtypes: a feasibility study — Qinglin Wang;Ning Mao;Meijie Liu;Yinghong Shi;Heng Ma;Jianjun Dong;Xuexi Zhang;Shaofeng Duan;Bin Wang;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4661,
+       "end_char": 4935
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于CESM病变内部与周围区域影像组学及临床因素预测BI-RADS 4类乳腺病变良恶性的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张诗杰;张海程;毛宁",
+    "id": "out-7e162b93f8c7",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于CESM病变内部与周围区域影像组学及临床因素预测BI-RADS 4类乳腺病变良恶性的研究 — 张诗杰;张海程;毛宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4940,
+       "end_char": 5005
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于深度学习的全自动化管道系统在CEM图像病灶分割和分类中的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "郑甜甜;张海程;林凡;毛宁",
+    "id": "out-877349a4f006",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于深度学习的全自动化管道系统在CEM图像病灶分割和分类中的研究 — 郑甜甜;张海程;林凡;毛宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5011,
+       "end_char": 5065
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于多任务深度学习的全过程系统可自动诊断乳腺病变和预测腋窝淋巴结转移:多中心研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "周恒;华臻;张海程;毛宁",
+    "id": "out-44a23a142faf",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于多任务深度学习的全过程系统可自动诊断乳腺病变和预测腋窝淋巴结转移:多中心研究 — 周恒;华臻;张海程;毛宁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5071,
+       "end_char": 5132
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于注意力机制的深度学习在DCE-MRI中术前预测乳腺癌腋窝淋巴结转移的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "高婧;毛宁;张海程;谢海柱",
+    "id": "out-4247eb877fb0",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于注意力机制的深度学习在DCE-MRI中术前预测乳腺癌腋窝淋巴结转移的研究 — 高婧;毛宁;张海程;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5138,
+       "end_char": 5198
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于CEM瘤内及瘤周影像组学预测乳腺癌HER2状态",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张诗杰;毛宁;谢海柱;张海程",
+    "id": "out-4b47653e129e",
+    "evidence": [
+     {
+      "quote": "[会议论文] 基于CEM瘤内及瘤周影像组学预测乳腺癌HER2状态 — 张诗杰;毛宁;谢海柱;张海程",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5204,
+       "end_char": 5252
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于对比增强能谱X线摄影影像组学模型预测三阴性乳腺癌的价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "黄程;毛宁;李天平;张涵;张永霞;谢海柱",
+    "id": "out-d32955c66d9f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于对比增强能谱X线摄影影像组学模型预测三阴性乳腺癌的价值 — 黄程;毛宁;李天平;张涵;张永霞;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5258,
+       "end_char": 5316
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "影像组学及深度学习在预测乳腺癌新辅助化疗疗效中的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "董春桐;毛宁;谢海柱;王培源",
+    "id": "out-69f7a2be20bd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 影像组学及深度学习在预测乳腺癌新辅助化疗疗效中的研究进展 — 董春桐;毛宁;谢海柱;王培源",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5322,
+       "end_char": 5373
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomics of contrast-enhanced spectral mammography for prediction of pathological complete response to neoadjuvant chemotherapy in breast cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kun Zhang;Jun Lin;Fan Lin;Zhongyi Wang;Haicheng Zhang;Shijie Zhang;Ning Mao;Guangdong Qiao",
+    "id": "out-861a164bf10a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomics of contrast-enhanced spectral mammography for prediction of pathological complete response to neoadjuvant chemotherapy in breast cancer — Kun Zhang;Jun Lin;Fan Lin;Zhongyi Wang;Haicheng Zhang;Shijie Zhang;Ning Mao;Guangdong Qiao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5379,
+       "end_char": 5623
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Preoperative prediction of histologic grade in invasive breast cancer by using contrast-enhanced spectral mammography-based radiomics",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ning Mao;Zimei Jiao;Shaofeng Duan;Cong Xu;Haizhu Xie",
+    "id": "out-dc5b062dae39",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Preoperative prediction of histologic grade in invasive breast cancer by using contrast-enhanced spectral mammography-based radiomics — Ning Mao;Zimei Jiao;Shaofeng Duan;Cong Xu;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5629,
+       "end_char": 5823
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intra- and peritumoral radiomics of contrast-enhanced mammography predicts axillary lymph node metastasis in patients with breast cancer: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhongyi Wang;Haicheng Zhang;Fan Lin;Ran Zhang;Heng Ma;Yinghong Shi;Ping Yang;Kun Zhang;Feng Zhao;Ning Mao;Haizhu Xie",
+    "id": "out-5fb631553542",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intra- and peritumoral radiomics of contrast-enhanced mammography predicts axillary lymph node metastasis in patients with breast cancer: a multicenter study — Zhongyi Wang;Haicheng Zhang;Fan Lin;Ran Zhang;Heng Ma;Yinghong Shi;Ping Yang;Kun Zhang;Feng Zhao;Ning Mao;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5829,
+       "end_char": 6111
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "乳腺癌MRI影像组学的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王中一;毛宁;谢海柱",
+    "id": "out-f41f2e5d4e46",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 乳腺癌MRI影像组学的研究进展 — 王中一;毛宁;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6117,
+       "end_char": 6151
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Attention-based deep learning for breast lesions classification on contrast enhanced spectral mammography: a multicentre study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ning Mao;Haicheng Zhang;Yi Dai;Qin Li;Fan Lin;Jing Gao;Tiantian Zheng;Feng Zhao;Haizhu Xie;Cong Xu;Heng Ma",
+    "id": "out-76240de69546",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Attention-based deep learning for breast lesions classification on contrast enhanced spectral mammography: a multicentre study — Ning Mao;Haicheng Zhang;Yi Dai;Qin Li;Fan Lin;Jing Gao;Tiantian Zheng;Feng Zhao;Haizhu Xie;Cong Xu;Heng Ma",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6157,
+       "end_char": 6398
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于深度学习的乳腺CEM图像病灶识别系统及设备",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "毛宁;陈玉倩;张海程;华臻;周恒;林凡;郑甜甜;谢海柱;马恒;王琪",
+    "id": "out-56d067e089af",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于深度学习的乳腺CEM图像病灶识别系统及设备 — 毛宁;陈玉倩;张海程;华臻;周恒;林凡;郑甜甜;谢海柱;马恒;王琪",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6404,
+       "end_char": 6469
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Artificial intelligence model for diagnosis of breast lesions in contrast enhanced mammography: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张海程;毛宁;谢海柱",
+    "id": "out-78bb5b060ea6",
+    "evidence": [
+     {
+      "quote": "[会议论文] Artificial intelligence model for diagnosis of breast lesions in contrast enhanced mammography: a multicenter study — 张海程;毛宁;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6475,
+       "end_char": 6609
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Qualitative assessments of density and background parenchymal enhancement on contrast-enhanced spectral mammography associated with breast cancer risk in high-risk women",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Cong Xu;Meiping Jiang;Fan Lin;Kun Zhang;Haizhu Xie;Wei Lv;Haixia Ji;Ning Mao",
+    "id": "out-7aa434beb890",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Qualitative assessments of density and background parenchymal enhancement on contrast-enhanced spectral mammography associated with breast cancer risk in high-risk women — Cong Xu;Meiping Jiang;Fan Lin;Kun Zhang;Haizhu Xie;Wei Lv;Haixia Ji;Ning Mao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6615,
+       "end_char": 6869
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Contrast-Enhanced Spectral Mammography-Based Radiomics Nomogram for the Prediction of Neoadjuvant Chemotherapy-Insensitive Breast Cancers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhongyi Wang;Fan Lin;Heng Ma;Yinghong Shi;Jianjun Dong;Ping Yang;Kun Zhang;Na Guo;Ran Zhang;Jingjing Cui;Shaofeng Duan;Ning Mao;Haizhu Xie",
+    "id": "out-6a56f6b0f7b2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Contrast-Enhanced Spectral Mammography-Based Radiomics Nomogram for the Prediction of Neoadjuvant Chemotherapy-Insensitive Breast Cancers — Zhongyi Wang;Fan Lin;Heng Ma;Yinghong Shi;Jianjun Dong;Ping Yang;Kun Zhang;Na Guo;Ran Zhang;Jingjing Cui;Shaofeng Duan;Ning Mao;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6875,
+       "end_char": 7159
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "对比增强能谱乳腺X线摄影的应用与研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "林凡;毛宁;谢海柱",
+    "id": "out-7ebffc757e1b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 对比增强能谱乳腺X线摄影的应用与研究进展 — 林凡;毛宁;谢海柱",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7165,
+       "end_char": 7203
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intra- and peritumoral radiomics for predicting malignant BiRADS category 4 breast lesions on contrast-enhanced spectral mammography: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shijie Zhang;Huafei Shao;Wenjuan Li;Haicheng Zhang;Fan Lin;Qianqian Zhang;Han Zhang;Zhongyi Wang;Jing Gao;Ran Zhang;Yajia Gu;Yunqiang Wang;Ning Mao;Haizhu Xie",
+    "id": "out-77c5b037f88b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intra- and peritumoral radiomics for predicting malignant BiRADS category 4 breast lesions on contrast-enhanced spectral mammography: a multicenter study — Shijie Zhang;Huafei Shao;Wenjuan Li;Haicheng Zhang;Fan Lin;Qianqian Zhang;Han Zhang;Zhongyi Wang;Jing Gao;Ran Zhang;Yajia Gu;Yunqiang Wang;Ning Mao;Haizhu Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7209,
+       "end_char": 7529
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种多模态乳腺磁共振图像分类方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "毛宁;张海程;谢海柱;林凡;高婧",
+    "id": "out-6e519a645cc1",
+    "evidence": [
+     {
+      "quote": "[专利] 一种多模态乳腺磁共振图像分类方法及系统 — 毛宁;张海程;谢海柱;林凡;高婧",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7535,
+       "end_char": 7577
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Deep learning-enabled fully automated pipeline system for segmentation and classification of single-mass breast lesions using contrast-enhanced mammography: a prospective, multicentre study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tiantian Zheng;Fan Lin;Xianglin Li;Tongpeng Chu;Jing Gao;Shijie Zhang;Ziyin Li;Yajia Gu;Simin Wang;Feng Zhao;Heng Ma;Haizhu Xie;Cong Xu;Haicheng Zhang;Ning Mao",
+    "id": "out-1528795f7aad",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Deep learning-enabled fully automated pipeline system for segmentation and classification of single-mass breast lesions using contrast-enhanced mammography: a prospective, multicentre study — Tiantian Zheng;Fan Lin;Xianglin Li;Tongpeng Chu;Jing Gao;Shijie Zhang;Ziyin Li;Yajia Gu;Simin Wang;Feng Zhao;Heng Ma;Haizhu Xie;Cong Xu;Haicheng Zhang;Ning Mao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7583,
+       "end_char": 7940
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multitask Deep Learning-Based Whole-Process System for Automatic Diagnosis of Breast Lesions and Axillary Lymph Node Metastasis Discrimination from Dynamic Contrast-Enhanced-MRI: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Heng Zhou;Zhen Hua;Jing Gao;Fan Lin;Yuqian Chen;Shijie Zhang;Tiantian Zheng;Zhongyi Wang;Huafei Shao;Wenjuan Li;Fengjie Liu;Qin Li;Jingjing Chen;Ximing Wang;Feng Zhao;Nina Qu;Haizhu Xie;Heng Ma;Haicheng Zhang;Ning Mao",
+    "id": "out-febf95706c4a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multitask Deep Learning-Based Whole-Process System for Automatic Diagnosis of Breast Lesions and Axillary Lymph Node Metastasis Discrimination from Dynamic Contrast-Enhanced-MRI: A Multicenter Study — Heng Zhou;Zhen Hua;Jing Gao;Fan Lin;Yuqian Chen;Shijie Zhang;Tiantian Zheng;Zhongyi Wang;Huafei Shao;Wenjuan Li;Fengjie Liu;Qin Li;Jingjing Chen;Ximing Wang;Feng Zhao;Nina Qu;Haizhu Xie;Heng Ma;Haicheng Zhang;Ning Mao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7946,
+       "end_char": 8370
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "基于乳腺癌影像组学及深度学习研究，本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分，包括柳叶刀子刊《eClinicalMedicine》1篇（影响因子：15.1），肿瘤学领域高水平期刊《British Journal of Cancer》1篇（影响因子：8.8），影像学领域高水平期刊《European Radiology》2篇（影响因子：5.9）、《Journal of Magnetic Resonance Imaging》2篇（影响因子：4.4）；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-239136ca0682",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "基于乳腺癌影像组学及深度学习研究，本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分，包括柳叶刀子刊《eClinicalMedicine》1篇（影响因子：15.1），肿瘤学领域高水平期刊《British Journal of Cancer》1篇（影响因子：8.8），影像学领域高水平期刊《European Radiology》2篇（影响因子：5.9）、《Journal of Magnetic Resonance Imaging》2篇（影响因子：4.4）；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2782,
-            "end_char": 3022
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "其中，在乳腺癌新辅助化疗疗效预测方面，项目组利用现代图像信息处理技术，深度挖掘乳腺MRI及病理图像中的相关因素，基于深度学习方法构建个体化疗效预测模型，并进一步利用转录组学探讨模型的生物学机制，增强深度学习的可解释性，为预测乳腺癌患者的新辅助化疗疗效提供更多参考信息，有较高的临床应用价值和科研意义。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-13bc92c8df1b",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "其中，在乳腺癌新辅助化疗疗效预测方面，项目组利用现代图像信息处理技术，深度挖掘乳腺MRI及病理图像中的相关因素，基于深度学习方法构建个体化疗效预测模型，并进一步利用转录组学探讨模型的生物学机制，增强深度学习的可解释性，为预测乳腺癌患者的新辅助化疗疗效提供更多参考信息，有较高的临床应用价值和科研意义。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3113,
-            "end_char": 3262
-          },
-          "version": "519663d5d91335aea880"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "基于乳腺癌影像组学及深度学习研究，本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分，包括柳叶刀子刊《eClinicalMedicine》1篇（影响因子：15.1），肿瘤学领域高水平期刊《British Journal of Cancer》1篇（影响因子：8.8），影像学领域高水平期刊《European Radiology》2篇（影响因子：5.9）、《Journal of Magnetic Resonance Imaging》2篇（影响因子：4.4）；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-239136ca0682",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "基于乳腺癌影像组学及深度学习研究，本项目组发表课题相关文章19篇，其中SCI文章14篇，累计影响因子70.4分，包括柳叶刀子刊《eClinicalMedicine》1篇（影响因子：15.1），肿瘤学领域高水平期刊《British Journal of Cancer》1篇（影响因子：8.8），影像学领域高水平期刊《European Radiology》2篇（影响因子：5.9）、《Journal of Magnetic Resonance Imaging》2篇（影响因子：4.4）；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2782,
+       "end_char": 3022
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "其中，在乳腺癌新辅助化疗疗效预测方面，项目组利用现代图像信息处理技术，深度挖掘乳腺MRI及病理图像中的相关因素，基于深度学习方法构建个体化疗效预测模型，并进一步利用转录组学探讨模型的生物学机制，增强深度学习的可解释性，为预测乳腺癌患者的新辅助化疗疗效提供更多参考信息，有较高的临床应用价值和科研意义。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-13bc92c8df1b",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "其中，在乳腺癌新辅助化疗疗效预测方面，项目组利用现代图像信息处理技术，深度挖掘乳腺MRI及病理图像中的相关因素，基于深度学习方法构建个体化疗效预测模型，并进一步利用转录组学探讨模型的生物学机制，增强深度学习的可解释性，为预测乳腺癌患者的新辅助化疗疗效提供更多参考信息，有较高的临床应用价值和科研意义。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3113,
+       "end_char": 3262
+      },
+      "version": "519663d5d91335aea880"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 29,
-    "listed": 29,
-    "by_kind": {
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "期刊论文": {
-        "listed": 18,
-        "extracted": 18
-      },
-      "会议论文": {
-        "listed": 8,
-        "extracted": 8
-      }
+   "declared": 29,
+   "listed": 29,
+   "by_kind": {
+    "专利": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 18,
+     "extracted": 18
+    },
+    "会议论文": {
+     "listed": 8,
+     "extracted": 8
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "519663d5d91335aea880",
+ "source": {
+  "rel": "2021_2023_82001775_毛宁_基于DCE-MRI影像组学和深度学习预测乳腺癌非前哨淋巴结转移的研究.md",
+  "title": "2021_2023_82001775_毛宁_基于DCE-MRI影像组学和深度学习预测乳腺癌非前哨淋巴结转移的研究",
+  "kind": "text",
+  "sha256": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.076974+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001775_毛宁_基于DCE-MRI影像组学和深度学习预测乳腺癌非前哨淋巴结转移的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+  "text_sha256": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于DCE-MRI影像组学和深度学习预测乳腺癌非前哨淋巴结转移的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于DCE-MRI影像组学和深度学习预测乳腺癌非前哨淋巴结转移的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001775",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82001775",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "青岛大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 青岛大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "毛宁",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 毛宁",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001775"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:38:29.510679+00:00",
+   "ended_at": "2026-12-04T02:39:02.799936+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "5cec00e4c27c91ac9c2b02d0857a765aa10845f46c059c65ea6cdebf25a5dca6",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:39:02.810312+00:00"
 }

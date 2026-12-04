@@ -1,344 +1,473 @@
 {
-  "doc_id": "ca5d3b0bbc3c45c8a208",
-  "version": "c6d705261fe23dae882b",
-  "source_hash": "2cfb57fb03843c200614ec4310247653a6e729127440e70de4b49df3932df4cf",
+ "doc_id": "ca5d3b0bbc3c45c8a208",
+ "version": "c6d705261fe23dae882b",
+ "source_hash": "2cfb57fb03843c200614ec4310247653a6e729127440e70de4b49df3932df4cf",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "local-extraction",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 0
+   "segment_chars": 6000,
+   "model_calls": 0
   },
   "generated_at": "2026-10-09T14:42:19.430388+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7b431b6de386",
-          "name": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-          "desc": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-          "evidence": [
-            {
-              "quote": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 664,
-                "end_char": 710
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8a5fd12ddb01",
-          "name": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问",
-          "desc": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
-          "evidence": [
-            {
-              "quote": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2611,
-                "end_char": 2725
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d13caa009b83",
-          "name": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训",
-          "desc": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训练自适应强扰动抑制网络。",
-          "evidence": [
-            {
-              "quote": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训练自适应强扰动抑制网络。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 783,
-                "end_char": 854
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7b431b6de386",
+      "name": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+      "desc": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+      "evidence": [
+       {
+        "quote": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 664,
+         "end_char": 710
         },
-        {
-          "id": "item-57b3741ab659",
-          "name": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦",
-          "desc": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦的扰动模型在线估计；",
-          "evidence": [
-            {
-              "quote": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦的扰动模型在线估计；",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2726,
-                "end_char": 2795
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "c6d705261fe23dae882b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-24b0cfb944ff",
-          "name": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-          "desc": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-          "evidence": [
-            {
-              "quote": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 664,
-                "end_char": 710
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8a5fd12ddb01",
+      "name": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问",
+      "desc": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
+      "evidence": [
+       {
+        "quote": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2611,
+         "end_char": 2725
         },
-        {
-          "id": "item-b8bc317c0932",
-          "name": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问",
-          "desc": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
-          "evidence": [
-            {
-              "quote": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2611,
-                "end_char": 2725
-              },
-              "version": "c6d705261fe23dae882b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": true
-        }
+        "version": "c6d705261fe23dae882b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d13caa009b83",
+      "name": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训",
+      "desc": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训练自适应强扰动抑制网络。",
+      "evidence": [
+       {
+        "quote": "本项目针对强水流扰动下的饱和约束控制系统，建立基于压缩感知的扰动模型观测网络，设计混合状态扰动模型感知强化学习算法，以训练自适应强扰动抑制网络。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 783,
+         "end_char": 854
+        },
+        "version": "c6d705261fe23dae882b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-57b3741ab659",
+      "name": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦",
+      "desc": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦的扰动模型在线估计；",
+      "evidence": [
+       {
+        "quote": "（1）设计了扰动模型超参估计网络和提出了基于扰动模型观测的控制网络训练方法，通过数据驱动实现了系统不确定性与外部扰动解耦的扰动模型在线估计；",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2726,
+         "end_char": 2795
+        },
+        "version": "c6d705261fe23dae882b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-24b0cfb944ff",
+      "name": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+      "desc": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+      "evidence": [
+       {
+        "quote": "目前已有控制算法在恶劣多变水流环境中的可靠性仍不足，这很大程度上限制了水下机器人更广泛的应用。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 664,
+         "end_char": 710
+        },
+        "version": "c6d705261fe23dae882b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     },
+     {
+      "id": "item-b8bc317c0932",
+      "name": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问",
+      "desc": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
+      "evidence": [
+       {
+        "quote": "项目针对复杂多变水流环境下机器人因受限于控制饱和而控制不稳定、不确定系统控制器设计困难、强化学习缺乏理论稳定保证等难点问题，以谐振分析与李雅普诺夫稳定基础理论为支撑，开展强扰动下受控制饱和约束的不确定系统强化学习及其稳定控制研究。",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2611,
+         "end_char": 2725
+        },
+        "version": "c6d705261fe23dae882b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": true
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "一种模型预测方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-0f4d551bf4b0",
-      "evidence": [
-        {
-          "quote": "一种模型预测方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3080,
-            "end_char": 3087
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Disturbance-aware reinforcement learning for rejecting excessive disturbances",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-7b103f889820",
-      "evidence": [
-        {
-          "quote": "Disturbance-aware reinforcement learning for rejecting excessive disturbances",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3109,
-            "end_char": 3185
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Dynamics-Aligned Transfer Reinforcement Learning For Autonomous Underwater Vehicle Control",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-2c8ee9ec730c",
-      "evidence": [
-        {
-          "quote": "Dynamics-Aligned Transfer Reinforcement Learning For Autonomous Underwater Vehicle Control",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3219,
-            "end_char": 3308
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Reinforcement Learning for Underwater Navigation Subject to Infrequent Position Measurements",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-021587c46546",
-      "evidence": [
-        {
-          "quote": "Reinforcement Learning for Underwater Navigation Subject to Infrequent Position Measurements",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3364,
-            "end_char": 3455
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Reinforcement Learning for Autonomous Underwater Vehicles via Data-Informed Domain Randomization",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-0d897f7c3e08",
-      "evidence": [
-        {
-          "quote": "Reinforcement Learning for Autonomous Underwater Vehicles via Data-Informed Domain Randomization",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3511,
-            "end_char": 3606
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "授权",
-      "title": "基于凸多边形树的多机器人最优编队路径规划方法",
-      "status_raw": "",
-      "identifiers": {},
-      "id": "out-e0c6419ce65c",
-      "evidence": [
-        {
-          "quote": "基于凸多边形树的多机器人最优编队路径规划方法",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3648,
-            "end_char": 3669
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "一种模型预测方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-0f4d551bf4b0",
+    "evidence": [
+     {
+      "quote": "一种模型预测方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3080,
+       "end_char": 3087
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Disturbance-aware reinforcement learning for rejecting excessive disturbances",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-7b103f889820",
+    "evidence": [
+     {
+      "quote": "Disturbance-aware reinforcement learning for rejecting excessive disturbances",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3109,
+       "end_char": 3185
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Dynamics-Aligned Transfer Reinforcement Learning For Autonomous Underwater Vehicle Control",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-2c8ee9ec730c",
+    "evidence": [
+     {
+      "quote": "Dynamics-Aligned Transfer Reinforcement Learning For Autonomous Underwater Vehicle Control",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3219,
+       "end_char": 3308
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Reinforcement Learning for Underwater Navigation Subject to Infrequent Position Measurements",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-021587c46546",
+    "evidence": [
+     {
+      "quote": "Reinforcement Learning for Underwater Navigation Subject to Infrequent Position Measurements",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3364,
+       "end_char": 3455
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Reinforcement Learning for Autonomous Underwater Vehicles via Data-Informed Domain Randomization",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-0d897f7c3e08",
+    "evidence": [
+     {
+      "quote": "Reinforcement Learning for Autonomous Underwater Vehicles via Data-Informed Domain Randomization",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3511,
+       "end_char": 3606
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "授权",
+    "title": "基于凸多边形树的多机器人最优编队路径规划方法",
+    "status_raw": "",
+    "identifiers": {},
+    "id": "out-e0c6419ce65c",
+    "evidence": [
+     {
+      "quote": "基于凸多边形树的多机器人最优编队路径规划方法",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3648,
+       "end_char": 3669
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "试验",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "最后建立了适合本项目的水下机器人验证平台完成了实验验证。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c07b42d090a3",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "最后建立了适合本项目的水下机器人验证平台完成了实验验证。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2949,
-            "end_char": 2976
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "通过以上研究，发表了标注该基金的论文成果6篇，其中SCI期刊4篇，会议2篇，获批发明专利1项，另受理发明专利1项。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-fced32a70aaf",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "通过以上研究，发表了标注该基金的论文成果6篇，其中SCI期刊4篇，会议2篇，获批发明专利1项，另受理发明专利1项。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2977,
-            "end_char": 3033
-          },
-          "version": "c6d705261fe23dae882b"
-        }
-      ]
-    }
+   {
+    "type": "试验",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "最后建立了适合本项目的水下机器人验证平台完成了实验验证。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c07b42d090a3",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "最后建立了适合本项目的水下机器人验证平台完成了实验验证。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2949,
+       "end_char": 2976
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "通过以上研究，发表了标注该基金的论文成果6篇，其中SCI期刊4篇，会议2篇，获批发明专利1项，另受理发明专利1项。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-fced32a70aaf",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "通过以上研究，发表了标注该基金的论文成果6篇，其中SCI期刊4篇，会议2篇，获批发明专利1项，另受理发明专利1项。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2977,
+       "end_char": 3033
+      },
+      "version": "c6d705261fe23dae882b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 6,
-    "listed": 6,
-    "by_kind": {
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 6,
+   "listed": 6,
+   "by_kind": {
+    "专利": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    },
+    "会议论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "c6d705261fe23dae882b",
+ "source": {
+  "rel": "2021_2023_62003110_陆文杰_基于扰动模型感知强化学习的自适应强扰动抑制及其稳定性分析.md",
+  "title": "2021_2023_62003110_陆文杰_基于扰动模型感知强化学习的自适应强扰动抑制及其稳定性分析",
+  "kind": "text",
+  "sha256": "2cfb57fb03843c200614ec4310247653a6e729127440e70de4b49df3932df4cf",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:20.947739+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_62003110_陆文杰_基于扰动模型感知强化学习的自适应强扰动抑制及其稳定性分析.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "2cfb57fb03843c200614ec4310247653a6e729127440e70de4b49df3932df4cf",
+  "text_sha256": "2cfb57fb03843c200614ec4310247653a6e729127440e70de4b49df3932df4cf",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_62003110_陆文杰_基于扰动模型感知强化学习的自适应强扰动抑制及其稳定性分析",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62003110",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "陆文杰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "哈尔滨工业大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62003110"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:05.440662+00:00",
+   "ended_at": "2026-12-04T03:40:05.440681+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:05.447309+00:00"
 }

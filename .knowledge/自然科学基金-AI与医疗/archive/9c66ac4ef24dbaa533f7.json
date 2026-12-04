@@ -1,125 +1,324 @@
 {
-  "doc_id": "9c66ac4ef24dbaa533f7",
-  "version": "9f48847b8066b6516590",
-  "source_hash": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+ "doc_id": "9c66ac4ef24dbaa533f7",
+ "version": "9f48847b8066b6516590",
+ "source_hash": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:50:36.764865+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8465df531fea",
-          "name": "局部晚期鼻咽癌预后预测",
-          "desc": "多组学",
-          "evidence": [
-            {
-              "quote": "建立准确的鼻咽癌预后预测模型是实现其精准治疗决策的重要基础",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2168,
-                "end_char": 2196
-              },
-              "version": "9f48847b8066b6516590"
-            }
-          ]
-        }
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8465df531fea",
+      "name": "局部晚期鼻咽癌预后预测",
+      "desc": "多组学",
+      "evidence": [
+       {
+        "quote": "建立准确的鼻咽癌预后预测模型是实现其精准治疗决策的重要基础",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2168,
+         "end_char": 2196
+        },
+        "version": "9f48847b8066b6516590"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b4281be6c4bb",
-          "name": "需精准识别易复发转移的局部晚期患者",
-          "desc": "预后模型",
-          "evidence": [
-            {
-              "quote": "该模型能够精准识别易复发转移的高危患者",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2321,
-                "end_char": 2339
-              },
-              "version": "9f48847b8066b6516590"
-            }
-          ]
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b4281be6c4bb",
+      "name": "需精准识别易复发转移的局部晚期患者",
+      "desc": "预后模型",
+      "evidence": [
+       {
+        "quote": "该模型能够精准识别易复发转移的高危患者",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2321,
+         "end_char": 2339
+        },
+        "version": "9f48847b8066b6516590"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e5a6834834a4",
-          "name": "影像-病理-代谢多组学融合预后预测模型",
-          "desc": "人工智能筛选关键预后特征",
-          "evidence": [
-            {
-              "quote": "本研究基于人工智能技术，深度挖掘并筛选影像组学、病理组学与代谢组学中的关键预后特征，成功构建了多组学融合的局部晚期鼻咽癌预后预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2254,
-                "end_char": 2319
-              },
-              "version": "9f48847b8066b6516590"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4e6a56fa11ba",
-          "name": "多组学融合预后预测模型",
-          "desc": "可筛选出无需诱导化疗的低风险人群",
-          "evidence": [
-            {
-              "quote": "该模型能够精准识别易复发转移的高危患者，并可进一步结合治疗方案分析，筛选出无需接受诱导化疗的低风险人群",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2321,
-                "end_char": 2371
-              },
-              "version": "9f48847b8066b6516590"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e5a6834834a4",
+      "name": "影像-病理-代谢多组学融合预后预测模型",
+      "desc": "人工智能筛选关键预后特征",
+      "evidence": [
+       {
+        "quote": "本研究基于人工智能技术，深度挖掘并筛选影像组学、病理组学与代谢组学中的关键预后特征，成功构建了多组学融合的局部晚期鼻咽癌预后预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2254,
+         "end_char": 2319
+        },
+        "version": "9f48847b8066b6516590"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4e6a56fa11ba",
+      "name": "多组学融合预后预测模型",
+      "desc": "可筛选出无需诱导化疗的低风险人群",
+      "evidence": [
+       {
+        "quote": "该模型能够精准识别易复发转移的高危患者，并可进一步结合治疗方案分析，筛选出无需接受诱导化疗的低风险人群",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2321,
+         "end_char": 2371
+        },
+        "version": "9f48847b8066b6516590"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 0,
-    "listed": 0,
-    "by_kind": {},
-    "consistent": true
+   "declared": 0,
+   "listed": 0,
+   "by_kind": {},
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "9f48847b8066b6516590",
+ "source": {
+  "rel": "2023_2025_82203194_强梦云_人工智能辅助下多组学局部晚期鼻咽癌预后预测模型的研究.md",
+  "title": "2023_2025_82203194_强梦云_人工智能辅助下多组学局部晚期鼻咽癌预后预测模型的研究",
+  "kind": "text",
+  "sha256": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+  "page_count": 1,
+  "captured_at": "2026-09-24T06:11:42.915495+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82203194_强梦云_人工智能辅助下多组学局部晚期鼻咽癌预后预测模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+  "text_sha256": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "人工智能辅助下多组学局部晚期鼻咽癌预后预测模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 人工智能辅助下多组学局部晚期鼻咽癌预后预测模型的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82203194",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82203194",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "浙江省肿瘤医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 浙江省肿瘤医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "强梦云",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 强梦云",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82203194"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:33:35.153095+00:00",
+   "ended_at": "2026-12-04T03:33:47.860308+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "790cf7bef11f346ed6f5447cad55e226512db0bd27b11a5b04656425a7cf603e",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:33:47.868879+00:00"
 }

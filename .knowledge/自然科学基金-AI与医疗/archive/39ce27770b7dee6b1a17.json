@@ -1,192 +1,391 @@
 {
-  "doc_id": "39ce27770b7dee6b1a17",
-  "version": "7fa9b88c7fbefd849db5",
-  "source_hash": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+ "doc_id": "39ce27770b7dee6b1a17",
+ "version": "7fa9b88c7fbefd849db5",
+ "source_hash": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:38:31.892636+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ca7f112b18b9",
-          "name": "肾癌癌栓侵袭血管壁预测",
-          "desc": "分子特征对生物学行为和药物选择重要",
-          "evidence": [
-            {
-              "quote": "肾细胞癌的分子特征对其生物学行为及药物选择至关重要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 710,
-                "end_char": 734
-              },
-              "version": "7fa9b88c7fbefd849db5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ea4bcd45f907",
-          "name": "难获取组织用于测序",
-          "desc": "影像信息未被充分利用",
-          "evidence": [
-            {
-              "quote": "但常难以获取用于测序的组织",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 736,
-                "end_char": 748
-              },
-              "version": "7fa9b88c7fbefd849db5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-10c51f878aa3",
-          "name": "癌栓侵袭血管壁基因影像联合预测模型",
-          "desc": "13个影像特征与6个基因特征",
-          "evidence": [
-            {
-              "quote": "经过特征筛选和相关性分析后获得13个影像特征和6个基因特征与癌栓侵袭有关，构建了癌栓侵袭血管壁的基因影像联合预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3070,
-                "end_char": 3127
-              },
-              "version": "7fa9b88c7fbefd849db5"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-966461bc48b8",
-          "name": "联合预测模型性能",
-          "desc": "验证集AUC 0.922，测试集AUC 0.838",
-          "evidence": [
-            {
-              "quote": "在验证集中AUC高达0.922，在测试集中AUC也可达到0.838",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3129,
-                "end_char": 3161
-              },
-              "version": "7fa9b88c7fbefd849db5"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ca7f112b18b9",
+      "name": "肾癌癌栓侵袭血管壁预测",
+      "desc": "分子特征对生物学行为和药物选择重要",
+      "evidence": [
+       {
+        "quote": "肾细胞癌的分子特征对其生物学行为及药物选择至关重要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 710,
+         "end_char": 734
         },
-        {
-          "id": "item-05b61dc8da97",
-          "name": "癌栓CT与转录组数据",
-          "desc": "202例CT、73例标本测序",
-          "evidence": [
-            {
-              "quote": "共采集202例癌栓患者的CT影像，进行影像组学研究，采集相对应的73例癌栓标本进行了转录组学测序",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3021,
-                "end_char": 3068
-              },
-              "version": "7fa9b88c7fbefd849db5"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "7fa9b88c7fbefd849db5"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ea4bcd45f907",
+      "name": "难获取组织用于测序",
+      "desc": "影像信息未被充分利用",
+      "evidence": [
+       {
+        "quote": "但常难以获取用于测序的组织",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 736,
+         "end_char": 748
+        },
+        "version": "7fa9b88c7fbefd849db5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-10c51f878aa3",
+      "name": "癌栓侵袭血管壁基因影像联合预测模型",
+      "desc": "13个影像特征与6个基因特征",
+      "evidence": [
+       {
+        "quote": "经过特征筛选和相关性分析后获得13个影像特征和6个基因特征与癌栓侵袭有关，构建了癌栓侵袭血管壁的基因影像联合预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3070,
+         "end_char": 3127
+        },
+        "version": "7fa9b88c7fbefd849db5"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-966461bc48b8",
+      "name": "联合预测模型性能",
+      "desc": "验证集AUC 0.922，测试集AUC 0.838",
+      "evidence": [
+       {
+        "quote": "在验证集中AUC高达0.922，在测试集中AUC也可达到0.838",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3129,
+         "end_char": 3161
+        },
+        "version": "7fa9b88c7fbefd849db5"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-05b61dc8da97",
+      "name": "癌栓CT与转录组数据",
+      "desc": "202例CT、73例标本测序",
+      "evidence": [
+       {
+        "quote": "共采集202例癌栓患者的CT影像，进行影像组学研究，采集相对应的73例癌栓标本进行了转录组学测序",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3021,
+         "end_char": 3068
+        },
+        "version": "7fa9b88c7fbefd849db5"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "TPM2 attenuates progression of prostate cancer by blocking PDLIM7-mediated nuclear translocation of YAP1",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wu Zonglong;Ge Liyuan;Ma Lulin;Lu Min;Song Yimeng;Deng Shaohui;Duan Peichen;Du Tan;Wu Yaqian;Zhang Zhanyi;Zhang Shudong",
-      "id": "out-a2000aeef5fb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] TPM2 attenuates progression of prostate cancer by blocking PDLIM7-mediated nuclear translocation of YAP1 — Wu Zonglong;Ge Liyuan;Ma Lulin;Lu Min;Song Yimeng;Deng Shaohui;Duan Peichen;Du Tan;Wu Yaqian;Zhang Zhanyi;Zhang Shudong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3196,
-            "end_char": 3428
-          },
-          "version": "7fa9b88c7fbefd849db5"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "L1CAM deployed perivascular tumor niche promotes vessel wall invasion of tumor thrombus and metastasis of renal cell carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wu Zonglong;Wu Yaqian;Liu Zhuo;Song Yimeng;Ge Liyuan;Du Tan;Liu Yunchong;Liu Li;Liu Cheng;Ma Lulin",
-      "id": "out-339ff196478d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] L1CAM deployed perivascular tumor niche promotes vessel wall invasion of tumor thrombus and metastasis of renal cell carcinoma — Wu Zonglong;Wu Yaqian;Liu Zhuo;Song Yimeng;Ge Liyuan;Du Tan;Liu Yunchong;Liu Li;Liu Cheng;Ma Lulin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3433,
-            "end_char": 3666
-          },
-          "version": "7fa9b88c7fbefd849db5"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "TPM2 attenuates progression of prostate cancer by blocking PDLIM7-mediated nuclear translocation of YAP1",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wu Zonglong;Ge Liyuan;Ma Lulin;Lu Min;Song Yimeng;Deng Shaohui;Duan Peichen;Du Tan;Wu Yaqian;Zhang Zhanyi;Zhang Shudong",
+    "id": "out-a2000aeef5fb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] TPM2 attenuates progression of prostate cancer by blocking PDLIM7-mediated nuclear translocation of YAP1 — Wu Zonglong;Ge Liyuan;Ma Lulin;Lu Min;Song Yimeng;Deng Shaohui;Duan Peichen;Du Tan;Wu Yaqian;Zhang Zhanyi;Zhang Shudong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3196,
+       "end_char": 3428
+      },
+      "version": "7fa9b88c7fbefd849db5"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "L1CAM deployed perivascular tumor niche promotes vessel wall invasion of tumor thrombus and metastasis of renal cell carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wu Zonglong;Wu Yaqian;Liu Zhuo;Song Yimeng;Ge Liyuan;Du Tan;Liu Yunchong;Liu Li;Liu Cheng;Ma Lulin",
+    "id": "out-339ff196478d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] L1CAM deployed perivascular tumor niche promotes vessel wall invasion of tumor thrombus and metastasis of renal cell carcinoma — Wu Zonglong;Wu Yaqian;Liu Zhuo;Song Yimeng;Ge Liyuan;Du Tan;Liu Yunchong;Liu Li;Liu Cheng;Ma Lulin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3433,
+       "end_char": 3666
+      },
+      "version": "7fa9b88c7fbefd849db5"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "7fa9b88c7fbefd849db5",
+ "source": {
+  "rel": "2022_2025_82173385_马潞林_基于深度学习的影像组学特征与基因-转录组学特征的相关性及相关机制----肾癌癌栓侵袭血管壁的基因影像组学研究.md",
+  "title": "2022_2025_82173385_马潞林_基于深度学习的影像组学特征与基因-转录组学特征的相关性及相关机制----肾癌癌栓侵袭血管壁的基因影像组学研究",
+  "kind": "text",
+  "sha256": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.473034+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82173385_马潞林_基于深度学习的影像组学特征与基因-转录组学特征的相关性及相关机制----肾癌癌栓侵袭血管壁的基因影像组学研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+  "text_sha256": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度学习的影像组学特征与基因/转录组学特征的相关性及相关机制----肾癌癌栓侵袭血管壁的基因影像组学研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于深度学习的影像组学特征与基因/转录组学特征的相关性及相关机制----肾癌癌栓侵袭血管壁的基因影像组学研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82173385",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82173385",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 北京大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "马潞林",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 马潞林",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82173385"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "54.7",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 54.7",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:40:03.135170+00:00",
+   "ended_at": "2026-12-04T02:40:32.859846+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "78679b38ec1499563dd42dbaec30baa0a83bfc0cd2042b40378f96baa0672fec",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:40:32.865939+00:00"
 }

@@ -1,169 +1,298 @@
 {
-  "doc_id": "c492309224e9490986c8",
-  "version": "686847b592f9649bdb4b",
-  "source_hash": "4b5e49a9ef75e35e5d3048c4541c909b33d33e4c7667e225f30c25084e740ea1",
+ "doc_id": "c492309224e9490986c8",
+ "version": "686847b592f9649bdb4b",
+ "source_hash": "4b5e49a9ef75e35e5d3048c4541c909b33d33e4c7667e225f30c25084e740ea1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:10.182853+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9d0443135f8d",
-          "name": "胶质母细胞瘤替莫唑胺疗效预测",
-          "desc": "影像组学",
-          "evidence": [
-            {
-              "quote": "然而，由于肿瘤遗传的高度异质性，替莫唑胺的治疗效果因人而异，差异巨大",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 741,
-                "end_char": 774
-              },
-              "version": "686847b592f9649bdb4b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6b7fe5c32d75",
-          "name": "替莫唑胺疗效因人而异",
-          "desc": "缺乏精准预测方法",
-          "evidence": [
-            {
-              "quote": "因此，找到一种能够精准预测替莫唑胺疗效的方法至关重要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 776,
-                "end_char": 801
-              },
-              "version": "686847b592f9649bdb4b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-879930091ecd",
-          "name": "卷积神经网络结合迁移学习影像特征提取",
-          "desc": "与传统特征结合",
-          "evidence": [
-            {
-              "quote": "本项目采用卷积神经网络结合迁移学习对胶质母细胞瘤的影像学特征进行提取，并与传统方法提取的图像特征进行结合",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2771,
-                "end_char": 2822
-              },
-              "version": "686847b592f9649bdb4b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9d0443135f8d",
+      "name": "胶质母细胞瘤替莫唑胺疗效预测",
+      "desc": "影像组学",
+      "evidence": [
+       {
+        "quote": "然而，由于肿瘤遗传的高度异质性，替莫唑胺的治疗效果因人而异，差异巨大",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 741,
+         "end_char": 774
         },
-        {
-          "id": "item-33a1e7ef1d1a",
-          "name": "17个影像组学特征预测模型",
-          "desc": "OS与PFS预测",
-          "evidence": [
-            {
-              "quote": "由17个影像组学特征组成的影像射组学预测模型在胶质瘤患者总生存期和无进展生存期预测中显示出高度的稳定性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2919,
-                "end_char": 2969
-              },
-              "version": "686847b592f9649bdb4b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "686847b592f9649bdb4b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7b7232330f03",
-          "name": "胶质母细胞瘤与胶质肉瘤无创鉴别",
-          "desc": "影像组学与机器学习",
-          "evidence": [
-            {
-              "quote": "本研究应用影像组学方法分别从胶质母细胞瘤和胶质肉瘤影像中提取信息，并用机器学习将两种肿瘤进行无创鉴别",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3057,
-                "end_char": 3106
-              },
-              "version": "686847b592f9649bdb4b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6b7fe5c32d75",
+      "name": "替莫唑胺疗效因人而异",
+      "desc": "缺乏精准预测方法",
+      "evidence": [
+       {
+        "quote": "因此，找到一种能够精准预测替莫唑胺疗效的方法至关重要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 776,
+         "end_char": 801
+        },
+        "version": "686847b592f9649bdb4b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-879930091ecd",
+      "name": "卷积神经网络结合迁移学习影像特征提取",
+      "desc": "与传统特征结合",
+      "evidence": [
+       {
+        "quote": "本项目采用卷积神经网络结合迁移学习对胶质母细胞瘤的影像学特征进行提取，并与传统方法提取的图像特征进行结合",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2771,
+         "end_char": 2822
+        },
+        "version": "686847b592f9649bdb4b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-33a1e7ef1d1a",
+      "name": "17个影像组学特征预测模型",
+      "desc": "OS与PFS预测",
+      "evidence": [
+       {
+        "quote": "由17个影像组学特征组成的影像射组学预测模型在胶质瘤患者总生存期和无进展生存期预测中显示出高度的稳定性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2919,
+         "end_char": 2969
+        },
+        "version": "686847b592f9649bdb4b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7b7232330f03",
+      "name": "胶质母细胞瘤与胶质肉瘤无创鉴别",
+      "desc": "影像组学与机器学习",
+      "evidence": [
+       {
+        "quote": "本研究应用影像组学方法分别从胶质母细胞瘤和胶质肉瘤影像中提取信息，并用机器学习将两种肿瘤进行无创鉴别",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3057,
+         "end_char": 3106
+        },
+        "version": "686847b592f9649bdb4b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Machine Learning-Based Analysis of Magnetic Resonance Radiomics for the Classification of Gliosarcoma and Glioblastoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zenghui Qian;Lingling Zhang;Jie Hu;Shuguang Chen;Hongyan Chen;Huicong Shen;Fei Zheng;Yuying Zang;Xuzhu Chen",
-      "id": "out-4d9d4f1a864f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Machine Learning-Based Analysis of Magnetic Resonance Radiomics for the Classification of Gliosarcoma and Glioblastoma — Zenghui Qian;Lingling Zhang;Jie Hu;Shuguang Chen;Hongyan Chen;Huicong Shen;Fei Zheng;Yuying Zang;Xuzhu Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3214,
-            "end_char": 3448
-          },
-          "version": "686847b592f9649bdb4b"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Machine Learning-Based Analysis of Magnetic Resonance Radiomics for the Classification of Gliosarcoma and Glioblastoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zenghui Qian;Lingling Zhang;Jie Hu;Shuguang Chen;Hongyan Chen;Huicong Shen;Fei Zheng;Yuying Zang;Xuzhu Chen",
+    "id": "out-4d9d4f1a864f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Machine Learning-Based Analysis of Magnetic Resonance Radiomics for the Classification of Gliosarcoma and Glioblastoma — Zenghui Qian;Lingling Zhang;Jie Hu;Shuguang Chen;Hongyan Chen;Huicong Shen;Fei Zheng;Yuying Zang;Xuzhu Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3214,
+       "end_char": 3448
+      },
+      "version": "686847b592f9649bdb4b"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 1,
-    "listed": 1,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
-    },
-    "consistent": true
+   "declared": 1,
+   "listed": 1,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "686847b592f9649bdb4b",
+ "source": {
+  "rel": "2021_2023_82001897_钱增辉_基于卷积神经网络和迁移学习的胶质母细胞瘤替莫唑胺疗效预测研究.md",
+  "title": "2021_2023_82001897_钱增辉_基于卷积神经网络和迁移学习的胶质母细胞瘤替莫唑胺疗效预测研究",
+  "kind": "text",
+  "sha256": "4b5e49a9ef75e35e5d3048c4541c909b33d33e4c7667e225f30c25084e740ea1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.281817+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001897_钱增辉_基于卷积神经网络和迁移学习的胶质母细胞瘤替莫唑胺疗效预测研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "4b5e49a9ef75e35e5d3048c4541c909b33d33e4c7667e225f30c25084e740ea1",
+  "text_sha256": "4b5e49a9ef75e35e5d3048c4541c909b33d33e4c7667e225f30c25084e740ea1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_82001897_钱增辉_基于卷积神经网络和迁移学习的胶质母细胞瘤替莫唑胺疗效预测研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82001897",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "钱增辉",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "首都医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001897"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.423084+00:00",
+   "ended_at": "2026-12-04T03:39:59.423100+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.428975+00:00"
 }

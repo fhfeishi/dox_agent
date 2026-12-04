@@ -1,967 +1,1214 @@
 {
-  "doc_id": "91cf48d66089215d72c4",
-  "version": "a464e91d9f479983caf3",
-  "source_hash": "9403f3232e13a98f730b4169d8783fddcbd4813416326ebcf00e662dad6c2133",
+ "doc_id": "91cf48d66089215d72c4",
+ "version": "a464e91d9f479983caf3",
+ "source_hash": "9403f3232e13a98f730b4169d8783fddcbd4813416326ebcf00e662dad6c2133",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "local-extraction",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 0
+   "segment_chars": 6000,
+   "model_calls": 0
   },
   "generated_at": "2026-10-09T12:07:44.858702+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 13,
-      "total": 13,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 13,
+    "total": 13,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ef2cbffa497f",
-          "name": "儿童喘息症状辅助诊断",
-          "desc": "儿童喘息病因复杂，早期精准诊断困难，临床亟需高可解释性的辅助诊断技术",
-          "evidence": [
-            {
-              "quote": "儿童喘息发病率极高且持续上升。年幼时喘息控制不佳，会影响成年时的肺功能",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 1,
-                "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ef2cbffa497f",
+      "name": "儿童喘息症状辅助诊断",
+      "desc": "儿童喘息病因复杂，早期精准诊断困难，临床亟需高可解释性的辅助诊断技术",
+      "evidence": [
+       {
+        "quote": "儿童喘息发病率极高且持续上升。年幼时喘息控制不佳，会影响成年时的肺功能",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 1,
+         "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
         },
-        {
-          "id": "item-fd78d0ccf980",
-          "name": "难治性肺炎支原体肺炎早期预警",
-          "desc": "以RMPP为例，构建覆盖多中心影像数据的多模态数据库并做早期风险分层",
-          "evidence": [
-            {
-              "quote": "融合多中心医学影像数据与人工智能方法，构建了覆盖2000余例患儿的多模态数据库",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
-        },
-        {
-          "id": "item-94e202dfc128",
-          "name": "儿童支气管镜与激素个体化治疗决策",
-          "desc": "分析支气管镜介入治疗与糖皮质激素疗效的异质性效应，识别获益人群",
-          "evidence": [
-            {
-              "quote": "利用因果森林算法，分析支气管镜介入治疗的异质性效应，识别获益患者亚群",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
-        }
+        "version": "a464e91d9f479983caf3"
+       }
       ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-698d0b48caba",
-          "name": "儿科经验依赖与诊断培训不足",
-          "desc": "诊断过程严重依赖临床经验丰富的儿科专家，我国儿科医生极度缺乏且多数缺少规范培训",
-          "evidence": [
-            {
-              "quote": "因其病因复杂，诊断过程严重依赖临床经验丰富的儿科专家。然而，我国儿科医生极度缺乏且多数缺少规范的喘息症状诊断培训，难以完成准确诊断",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 1,
-                "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
+     },
+     {
+      "id": "item-fd78d0ccf980",
+      "name": "难治性肺炎支原体肺炎早期预警",
+      "desc": "以RMPP为例，构建覆盖多中心影像数据的多模态数据库并做早期风险分层",
+      "evidence": [
+       {
+        "quote": "融合多中心医学影像数据与人工智能方法，构建了覆盖2000余例患儿的多模态数据库",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
         },
-        {
-          "id": "item-24b57a5f0ee6",
-          "name": "AI诊断黑盒且不可解释",
-          "desc": "既有AI诊断过程黑盒、难以控制，且缺乏可解释性",
-          "evidence": [
-            {
-              "quote": "人工智能（AI）技术有望提高儿科医生对喘息症状的诊断能力，但相关研究尚处于起步阶段，诊断过程黑盒、难以控制，且缺乏可解释性",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 1,
-                "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
-        },
-        {
-          "id": "item-f97ba47136fa",
-          "name": "RMPP微循环障碍机制不清",
-          "desc": "需验证儿童肺炎微循环障碍假说并明确肺血容量重分布规律",
-          "evidence": [
-            {
-              "quote": "首先发现RMPP患儿存在特征性“微血管减少（BV5%降低）伴大血管相对扩张”的肺血容量重分布",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 3,
-                "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ]
-        }
+        "version": "a464e91d9f479983caf3"
+       }
       ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1ae78ba3a564",
-          "name": "定量CT肺血管体积分析",
-          "desc": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
-          "evidence": [
-            {
-              "quote": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "role": "关键创新"
+     },
+     {
+      "id": "item-94e202dfc128",
+      "name": "儿童支气管镜与激素个体化治疗决策",
+      "desc": "分析支气管镜介入治疗与糖皮质激素疗效的异质性效应，识别获益人群",
+      "evidence": [
+       {
+        "quote": "利用因果森林算法，分析支气管镜介入治疗的异质性效应，识别获益患者亚群",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
         },
-        {
-          "id": "item-95224478a9bf",
-          "name": "Trans-DLF端到端预警模型",
-          "desc": "基于Transformer架构的全自动端到端预警模型，实现基于基线CT的早期RMPP风险分层",
-          "evidence": [
-            {
-              "quote": "构建基于Transformer架构的全自动端到端预警模型（Trans-DLF），实现基于基线CT的早期RMPP风险分层",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 2,
-                "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-c63d1add3b79",
-          "name": "因果森林异质性效应分析",
-          "desc": "用因果森林分析支气管镜与激素疗效异质性，识别获益亚群",
-          "evidence": [
-            {
-              "quote": "因果模型识别出的获益亚群，经支气管镜治疗后发热时长显著缩短（平均缩短1.16天），而非获益亚群无效，为精准干预提供依据",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 3,
-                "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-c98d166ebc5d",
-          "name": "U-Net CT量化分析",
-          "desc": "基于U-Net网络CT量化分析预测病毒性肺炎感染后间质性肺异常的发生",
-          "evidence": [
-            {
-              "quote": "基于U-Net网络CT量化分析预测病毒性肺炎感染后间质性肺异常的发生",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 51,
-                "chunk_id": "8380fed653624c6181d9710221ccd50f6fb850f3"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "role": "配套-验证"
-        },
-        {
-          "id": "item-12e954784b71",
-          "name": "文本-影像多模态融合模型",
-          "desc": "基于多模态临床自由文本描述与结构化检验数据融合识别儿童肺炎支原体",
-          "evidence": [
-            {
-              "quote": "Identification of mycoplasma pneumonia in children based on fusion of multi-modal clinical free-text description and structured test data",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 46,
-                "chunk_id": "1f1faf1d32335c96d681a1214717d833c18dbee9"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "role": "配套-数据"
-        }
+        "version": "a464e91d9f479983caf3"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5ae8418e7786",
-          "name": "Trans-DLF早期预警模型",
-          "desc": "内外测试集AUC达0.89-0.90，决策热图与临床关注病灶吻合",
-          "evidence": [
-            {
-              "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90），决策热图与临床关注病灶吻合，具良好可解释性与泛化能力",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 3,
-                "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "表现稳健",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-698d0b48caba",
+      "name": "儿科经验依赖与诊断培训不足",
+      "desc": "诊断过程严重依赖临床经验丰富的儿科专家，我国儿科医生极度缺乏且多数缺少规范培训",
+      "evidence": [
+       {
+        "quote": "因其病因复杂，诊断过程严重依赖临床经验丰富的儿科专家。然而，我国儿科医生极度缺乏且多数缺少规范的喘息症状诊断培训，难以完成准确诊断",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 1,
+         "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
         },
-        {
-          "id": "item-95d1b87a9d8a",
-          "name": "支气管镜获益亚群精准识别",
-          "desc": "获益亚群经支气管镜治疗后发热时长平均缩短1.16天",
-          "evidence": [
-            {
-              "quote": "经支气管镜治疗后发热时长显著缩短（平均缩短1.16天）",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 3,
-                "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "显著缩短",
-          "self_reported": false
-        },
-        {
-          "id": "item-597faf4bc24a",
-          "name": "COVID-19肺血容量重分布规律复现",
-          "desc": "证实小血管占比BV5%对临床结局具高预测价值（AUC=0.79）",
-          "evidence": [
-            {
-              "quote": "而在COVID-19患者中复现了类似肺血容量重分布规律，并证实小血管占比（BV5%）对临床结局具高预测价值（AUC=0.79）",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 3,
-                "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "证实",
-          "self_reported": false
-        },
-        {
-          "id": "item-64b36c51ee02",
-          "name": "RMPP预测模型相关专利",
-          "desc": "难治性肺炎支原体肺炎预测模型构建方法、肺微血管变化预测方法等发明专利申请",
-          "evidence": [
-            {
-              "quote": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1",
-              "locator": {
-                "basis": "pdf_page",
-                "page": 46,
-                "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
-              },
-              "version": "a464e91d9f479983caf3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "优先审查中",
-          "self_reported": false
-        }
+        "version": "a464e91d9f479983caf3"
+       }
       ]
-    }
+     },
+     {
+      "id": "item-24b57a5f0ee6",
+      "name": "AI诊断黑盒且不可解释",
+      "desc": "既有AI诊断过程黑盒、难以控制，且缺乏可解释性",
+      "evidence": [
+       {
+        "quote": "人工智能（AI）技术有望提高儿科医生对喘息症状的诊断能力，但相关研究尚处于起步阶段，诊断过程黑盒、难以控制，且缺乏可解释性",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 1,
+         "chunk_id": "f0af87fc2cb0f392070e5d243f208d47ca0cc486"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ]
+     },
+     {
+      "id": "item-f97ba47136fa",
+      "name": "RMPP微循环障碍机制不清",
+      "desc": "需验证儿童肺炎微循环障碍假说并明确肺血容量重分布规律",
+      "evidence": [
+       {
+        "quote": "首先发现RMPP患儿存在特征性“微血管减少（BV5%降低）伴大血管相对扩张”的肺血容量重分布",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 3,
+         "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1ae78ba3a564",
+      "name": "定量CT肺血管体积分析",
+      "desc": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
+      "evidence": [
+       {
+        "quote": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-95224478a9bf",
+      "name": "Trans-DLF端到端预警模型",
+      "desc": "基于Transformer架构的全自动端到端预警模型，实现基于基线CT的早期RMPP风险分层",
+      "evidence": [
+       {
+        "quote": "构建基于Transformer架构的全自动端到端预警模型（Trans-DLF），实现基于基线CT的早期RMPP风险分层",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 2,
+         "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c63d1add3b79",
+      "name": "因果森林异质性效应分析",
+      "desc": "用因果森林分析支气管镜与激素疗效异质性，识别获益亚群",
+      "evidence": [
+       {
+        "quote": "因果模型识别出的获益亚群，经支气管镜治疗后发热时长显著缩短（平均缩短1.16天），而非获益亚群无效，为精准干预提供依据",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 3,
+         "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c98d166ebc5d",
+      "name": "U-Net CT量化分析",
+      "desc": "基于U-Net网络CT量化分析预测病毒性肺炎感染后间质性肺异常的发生",
+      "evidence": [
+       {
+        "quote": "基于U-Net网络CT量化分析预测病毒性肺炎感染后间质性肺异常的发生",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 51,
+         "chunk_id": "8380fed653624c6181d9710221ccd50f6fb850f3"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "role": "配套-验证"
+     },
+     {
+      "id": "item-12e954784b71",
+      "name": "文本-影像多模态融合模型",
+      "desc": "基于多模态临床自由文本描述与结构化检验数据融合识别儿童肺炎支原体",
+      "evidence": [
+       {
+        "quote": "Identification of mycoplasma pneumonia in children based on fusion of multi-modal clinical free-text description and structured test data",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 46,
+         "chunk_id": "1f1faf1d32335c96d681a1214717d833c18dbee9"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "role": "配套-数据"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5ae8418e7786",
+      "name": "Trans-DLF早期预警模型",
+      "desc": "内外测试集AUC达0.89-0.90，决策热图与临床关注病灶吻合",
+      "evidence": [
+       {
+        "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90），决策热图与临床关注病灶吻合，具良好可解释性与泛化能力",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 3,
+         "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "表现稳健",
+      "self_reported": false
+     },
+     {
+      "id": "item-95d1b87a9d8a",
+      "name": "支气管镜获益亚群精准识别",
+      "desc": "获益亚群经支气管镜治疗后发热时长平均缩短1.16天",
+      "evidence": [
+       {
+        "quote": "经支气管镜治疗后发热时长显著缩短（平均缩短1.16天）",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 3,
+         "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "显著缩短",
+      "self_reported": false
+     },
+     {
+      "id": "item-597faf4bc24a",
+      "name": "COVID-19肺血容量重分布规律复现",
+      "desc": "证实小血管占比BV5%对临床结局具高预测价值（AUC=0.79）",
+      "evidence": [
+       {
+        "quote": "而在COVID-19患者中复现了类似肺血容量重分布规律，并证实小血管占比（BV5%）对临床结局具高预测价值（AUC=0.79）",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 3,
+         "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "证实",
+      "self_reported": false
+     },
+     {
+      "id": "item-64b36c51ee02",
+      "name": "RMPP预测模型相关专利",
+      "desc": "难治性肺炎支原体肺炎预测模型构建方法、肺微血管变化预测方法等发明专利申请",
+      "evidence": [
+       {
+        "quote": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1",
+        "locator": {
+         "basis": "pdf_page",
+         "page": 46,
+         "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
+        },
+        "version": "a464e91d9f479983caf3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "优先审查中",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-95224478a9bf"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-24b57a5f0ee6"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "构建基于Transformer架构的全自动端到端预警模型（Trans-DLF），实现基于基线CT的早期RMPP风险分层",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 2,
-            "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-95224478a9bf"
     },
-    {
-      "from": {
-        "dimension": "技术",
-        "item_id": "item-1ae78ba3a564"
-      },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-f97ba47136fa"
-      },
-      "type": "针对",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 2,
-            "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-24b57a5f0ee6"
     },
-    {
-      "from": {
-        "dimension": "场景",
-        "item_id": "item-94e202dfc128"
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "构建基于Transformer架构的全自动端到端预警模型（Trans-DLF），实现基于基线CT的早期RMPP风险分层",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 2,
+       "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
       },
-      "to": {
-        "dimension": "问题",
-        "item_id": "item-698d0b48caba"
-      },
-      "type": "场景-问题",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "临床亟需高可解释性的辅助诊断技术",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 2,
-            "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "技术",
+     "item_id": "item-1ae78ba3a564"
     },
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-5ae8418e7786"
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-f97ba47136fa"
+    },
+    "type": "针对",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "应用定量CT技术揭示RMPP肺微血管重塑模式，验证微循环障碍假说",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 2,
+       "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-95224478a9bf"
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "场景",
+     "item_id": "item-94e202dfc128"
+    },
+    "to": {
+     "dimension": "问题",
+     "item_id": "item-698d0b48caba"
+    },
+    "type": "场景-问题",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "临床亟需高可解释性的辅助诊断技术",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 2,
+       "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
       },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90）",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 3,
-            "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    }
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-5ae8418e7786"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-95224478a9bf"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90）",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 3,
+       "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Application of artificial intelligence in pediatric wheezing illnesses",
-      "status_raw": "2025",
-      "year": "2025",
-      "identifiers": {},
-      "venue": "Chinese Journal of Academic Radiology",
-      "id": "out-2340cc1246eb",
-      "evidence": [
-        {
-          "quote": "Application of artificial intelligence in pediatric wheezing illnesses, Chinese Journal of Academic Radiology, 2025，8(2):89-102. 第一标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 48,
-            "chunk_id": "8d21537af57ec1f89c7c095ace0a3b4c130b0b8f"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "A causal forest model integrating quantitative CT scores to predict benefit from flexible bronchoscopy in pediatric Mycoplasma pneumoniae pneumonia: a two-center retrospective study",
-      "status_raw": "2025",
-      "year": "2025",
-      "identifiers": {},
-      "venue": "Respiratory Research",
-      "id": "out-6680128bea19",
-      "evidence": [
-        {
-          "quote": "A causal forest model integrating quantitative CT scores to predict benefit from flexible bronchoscopy in pediatric Mycoplasma pneumoniae pneumonia: a two-center retrospective study, Respiratory Research, 2025, 27(1): 18-18. 第一标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 49,
-            "chunk_id": "8e8bf2474e11d31210206801b957885e75da1e09"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Pulmonary blood volume redistribution in COVID-19 patients of different severity and its predictive value for six-month outcomes in the less pathogenic Omicron variant",
-      "status_raw": "2026",
-      "year": "2026",
-      "identifiers": {},
-      "venue": "Pulmonology",
-      "id": "out-671136d63d90",
-      "evidence": [
-        {
-          "quote": "Pulmonary blood volume redistribution in COVID-19 patients of different severity and its predictive value for six-month outcomes in the less pathogenic Omicron variant, Pulmonology, 2026，32(1):2607932. 第二标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 49,
-            "chunk_id": "8e8bf2474e11d31210206801b957885e75da1e09"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "U-Net-based computed tomography quantification of viral pneumonia can predict fibrotic interstitial lung abnormalities at 3-month follow-up",
-      "status_raw": "2024",
-      "year": "2024",
-      "identifiers": {},
-      "venue": "Frontiers in Medicine",
-      "id": "out-0c8503841604",
-      "evidence": [
-        {
-          "quote": "U-Net-based computed tomography quantification of viral pneumonia can predict fibrotic interstitial lung abnormalities at 3-month follow-up, Frontiers in Medicine, 2024, 11(无). 第二标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 50,
-            "chunk_id": "e01cddf6e85164c8b319709f1775e478b955730b"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Quantitative analysis of pulmonary vascular alterations in children with refractory Mycoplasma pneumoniae pneumonia",
-      "status_raw": "2025",
-      "year": "2025",
-      "identifiers": {},
-      "id": "out-92a80d40d96a",
-      "evidence": [
-        {
-          "quote": "Quantitative analysis of pulmonary vascular alterations in children with refractory Mycoplasma pneumoniae pneumonia, Quantita tive Imaging In Medicine and Surgery, 2025, 15(11). 第一标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 50,
-            "chunk_id": "37c6bd9a4691fc33a5d24ed3a4f11c9857163fb1"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Value of deep learning reconstruction of chest low-dose CT for image quality improvement and lung parenchyma assessment on lung window",
-      "status_raw": "2024",
-      "year": "2024",
-      "identifiers": {},
-      "venue": "EUROPEAN RADIOLOGY",
-      "id": "out-3b1fcedd34f2",
-      "evidence": [
-        {
-          "quote": "Value of deep learning reconstruction of chest low-dose CT for image quality improvement and lung parenchyma assessment on lung window, EUROPEAN RADIOLOGY, 2024，34(2):1053-1064. 第一标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 50,
-            "chunk_id": "e01cddf6e85164c8b319709f1775e478b955730b"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "已发表",
-      "title": "Assessing the Heterogeneous Treatment Effects of Glucocorticoids in Infants and Toddlers with Severe Pneumonia",
-      "status_raw": "2025",
-      "year": "2025",
-      "identifiers": {},
-      "venue": "Biomedicines",
-      "id": "out-d723cb8ae604",
-      "evidence": [
-        {
-          "quote": "Assessing the Heterogeneous Treatment Effects of Glucocorticoids in Infants and Toddlers with Severe Pneumonia, Biomedicines, 2025， 13(10). 第一标注 1",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 50,
-            "chunk_id": "37c6bd9a4691fc33a5d24ed3a4f11c9857163fb1"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "申请",
-      "title": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备",
-      "status_raw": "优先审查中",
-      "year": "2025",
-      "identifiers": {
-        "application_no": "202510660348.1"
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Application of artificial intelligence in pediatric wheezing illnesses",
+    "status_raw": "2025",
+    "year": "2025",
+    "identifiers": {},
+    "venue": "Chinese Journal of Academic Radiology",
+    "id": "out-2340cc1246eb",
+    "evidence": [
+     {
+      "quote": "Application of artificial intelligence in pediatric wheezing illnesses, Chinese Journal of Academic Radiology, 2025，8(2):89-102. 第一标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 48,
+       "chunk_id": "8d21537af57ec1f89c7c095ace0a3b4c130b0b8f"
       },
-      "id": "out-0a56f8624088",
-      "evidence": [
-        {
-          "quote": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日）",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 46,
-            "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "申请",
-      "title": "基于肺微血管变化预测 RMPP的方法、设备、介质和程序产品",
-      "status_raw": "2025-05-21",
-      "year": "2025",
-      "identifiers": {
-        "application_no": "202510660210.1"
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "A causal forest model integrating quantitative CT scores to predict benefit from flexible bronchoscopy in pediatric Mycoplasma pneumoniae pneumonia: a two-center retrospective study",
+    "status_raw": "2025",
+    "year": "2025",
+    "identifiers": {},
+    "venue": "Respiratory Research",
+    "id": "out-6680128bea19",
+    "evidence": [
+     {
+      "quote": "A causal forest model integrating quantitative CT scores to predict benefit from flexible bronchoscopy in pediatric Mycoplasma pneumoniae pneumonia: a two-center retrospective study, Respiratory Research, 2025, 27(1): 18-18. 第一标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 49,
+       "chunk_id": "8e8bf2474e11d31210206801b957885e75da1e09"
       },
-      "id": "out-13df52cfd4eb",
-      "evidence": [
-        {
-          "quote": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:\n\n202510660210.1",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 47293,
-            "end_char": 47371
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Pulmonary blood volume redistribution in COVID-19 patients of different severity and its predictive value for six-month outcomes in the less pathogenic Omicron variant",
+    "status_raw": "2026",
+    "year": "2026",
+    "identifiers": {},
+    "venue": "Pulmonology",
+    "id": "out-671136d63d90",
+    "evidence": [
+     {
+      "quote": "Pulmonary blood volume redistribution in COVID-19 patients of different severity and its predictive value for six-month outcomes in the less pathogenic Omicron variant, Pulmonology, 2026，32(1):2607932. 第二标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 49,
+       "chunk_id": "8e8bf2474e11d31210206801b957885e75da1e09"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "U-Net-based computed tomography quantification of viral pneumonia can predict fibrotic interstitial lung abnormalities at 3-month follow-up",
+    "status_raw": "2024",
+    "year": "2024",
+    "identifiers": {},
+    "venue": "Frontiers in Medicine",
+    "id": "out-0c8503841604",
+    "evidence": [
+     {
+      "quote": "U-Net-based computed tomography quantification of viral pneumonia can predict fibrotic interstitial lung abnormalities at 3-month follow-up, Frontiers in Medicine, 2024, 11(无). 第二标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 50,
+       "chunk_id": "e01cddf6e85164c8b319709f1775e478b955730b"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Quantitative analysis of pulmonary vascular alterations in children with refractory Mycoplasma pneumoniae pneumonia",
+    "status_raw": "2025",
+    "year": "2025",
+    "identifiers": {},
+    "id": "out-92a80d40d96a",
+    "evidence": [
+     {
+      "quote": "Quantitative analysis of pulmonary vascular alterations in children with refractory Mycoplasma pneumoniae pneumonia, Quantita tive Imaging In Medicine and Surgery, 2025, 15(11). 第一标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 50,
+       "chunk_id": "37c6bd9a4691fc33a5d24ed3a4f11c9857163fb1"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Value of deep learning reconstruction of chest low-dose CT for image quality improvement and lung parenchyma assessment on lung window",
+    "status_raw": "2024",
+    "year": "2024",
+    "identifiers": {},
+    "venue": "EUROPEAN RADIOLOGY",
+    "id": "out-3b1fcedd34f2",
+    "evidence": [
+     {
+      "quote": "Value of deep learning reconstruction of chest low-dose CT for image quality improvement and lung parenchyma assessment on lung window, EUROPEAN RADIOLOGY, 2024，34(2):1053-1064. 第一标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 50,
+       "chunk_id": "e01cddf6e85164c8b319709f1775e478b955730b"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "已发表",
+    "title": "Assessing the Heterogeneous Treatment Effects of Glucocorticoids in Infants and Toddlers with Severe Pneumonia",
+    "status_raw": "2025",
+    "year": "2025",
+    "identifiers": {},
+    "venue": "Biomedicines",
+    "id": "out-d723cb8ae604",
+    "evidence": [
+     {
+      "quote": "Assessing the Heterogeneous Treatment Effects of Glucocorticoids in Infants and Toddlers with Severe Pneumonia, Biomedicines, 2025， 13(10). 第一标注 1",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 50,
+       "chunk_id": "37c6bd9a4691fc33a5d24ed3a4f11c9857163fb1"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "申请",
+    "title": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备",
+    "status_raw": "优先审查中",
+    "year": "2025",
+    "identifiers": {
+     "application_no": "202510660348.1"
     },
-    {
-      "kind": "平台/基地",
-      "attribution": "本项目",
-      "status": "已取得",
-      "title": "覆盖2000余例患儿的多模态数据库",
-      "status_raw": "构建",
-      "identifiers": {},
-      "id": "out-dcaab90a8414",
-      "evidence": [
-        {
-          "quote": "构建了覆盖2000余例患儿的多模态数据库",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 2,
-            "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    }
+    "id": "out-0a56f8624088",
+    "evidence": [
+     {
+      "quote": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日）",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 46,
+       "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "申请",
+    "title": "基于肺微血管变化预测 RMPP的方法、设备、介质和程序产品",
+    "status_raw": "2025-05-21",
+    "year": "2025",
+    "identifiers": {
+     "application_no": "202510660210.1"
+    },
+    "id": "out-13df52cfd4eb",
+    "evidence": [
+     {
+      "quote": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:\n\n202510660210.1",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 47293,
+       "end_char": 47371
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "kind": "平台/基地",
+    "attribution": "本项目",
+    "status": "已取得",
+    "title": "覆盖2000余例患儿的多模态数据库",
+    "status_raw": "构建",
+    "identifiers": {},
+    "id": "out-dcaab90a8414",
+    "evidence": [
+     {
+      "quote": "构建了覆盖2000余例患儿的多模态数据库",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 2,
+       "chunk_id": "52129af1e78d732753b73e18e18b8ebbf6935f77"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "2025",
-      "precision": "年",
-      "desc": "应用人工智能在儿科喘息性疾病中的研究成果发表综述论文",
-      "result": "Chinese Journal of Academic Radiology 2025第8卷第2期",
-      "environment": "",
-      "self_reported": false,
-      "id": "evt-aef6ef87d399",
-      "tech_ids": [],
-      "output_ids": [
-        "out-2340cc1246eb"
-      ],
-      "evidence": [
-        {
-          "quote": "Application of artificial intelligence in pediatric wheezing illnesses, Chinese Journal of Academic Radiology, 2025，8(2):89-102. 第一标注",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 48,
-            "chunk_id": "8d21537af57ec1f89c7c095ace0a3b4c130b0b8f"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "2025-05-21",
-      "precision": "日",
-      "desc": "提交基于肺微血管变化预测RMPP的方法专利申请",
-      "result": "",
-      "environment": "",
-      "self_reported": false,
-      "id": "evt-428d352ab705",
-      "tech_ids": [
-        "item-1ae78ba3a564"
-      ],
-      "output_ids": [
-        "out-0a56f8624088"
-      ],
-      "evidence": [
-        {
-          "quote": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 46,
-            "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "试验",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "Trans-DLF模型在内外测试集上完成验证",
-      "result": "曲线下面积AUC达0.89-0.90",
-      "environment": "",
-      "self_reported": false,
-      "id": "evt-bb82cb03f0b0",
-      "tech_ids": [
-        "item-95224478a9bf"
-      ],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90）",
-          "locator": {
-            "basis": "pdf_page",
-            "page": 3,
-            "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "2025-05-21",
-      "precision": "日",
-      "desc": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c82117000e3b",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 47158,
-            "end_char": 47290
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "2025-05-21",
-      "precision": "日",
-      "desc": "202510660210.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-33a13783f16b",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "202510660210.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 47358,
-            "end_char": 47434
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "专利授权",
-      "status": "已取得",
-      "date": "2023-04-25",
-      "precision": "日",
-      "desc": "iii.发明人:金征宇;毛丽;李秀丽;宋兰;俞益洲;李一鸣;乔昕.一种类别预测模型的生成方法及装置.专利号:ZL202110332831.9，类型:发明，授权公告日:2023年04月25日，授权公告号:CN113077427B，专利权人:北京深睿博联科技有限责任公司、杭州深睿博联科技有限公司",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-eb7b9c5e4a29",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "iii.发明人:金征宇;毛丽;李秀丽;宋兰;俞益洲;李一鸣;乔昕.一种类别预测模型的生成方法及装置.专利号:ZL202110332831.9，类型:发明，授权公告日:2023年04月25日，授权公告号:CN113077427B，专利权人:北京深睿博联科技有限责任公司、杭州深睿博联科技有限公司",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 47437,
-            "end_char": 47582
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "试验",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "③完成系统性验证，证实广泛适用潜力:为确证其可靠性与推广价值，本项目完成了严格的多中心、多场景回顾性验证。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-07fd39e8e52b",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "③完成系统性验证，证实广泛适用潜力:为确证其可靠性与推广价值，本项目完成了严格的多中心、多场景回顾性验证。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 11344,
-            "end_char": 11396
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "针对现有模型临床部署困难的瓶颈，本研究成功开发了一款仅基于单次平扫CT的端到端深度学习预警系统（Trans-DLF）。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-3694f15922b1",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "针对现有模型临床部署困难的瓶颈，本研究成功开发了一款仅基于单次平扫CT的端到端深度学习预警系统（Trans-DLF）。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 18161,
-            "end_char": 18219
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "试验",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "所有模型均在训练集完成拟合后，在验证集、内部测试集及两个独立外部测试队列中进行系统效能评估。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-15ef093086e8",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "所有模型均在训练集完成拟合后，在验证集、内部测试集及两个独立外部测试队列中进行系统效能评估。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 18858,
-            "end_char": 18903
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "第四、临床部署存在壁垒:现有模型对计算资源存在一定依赖，如因果森林等模型依赖于高精度的定量CT 分割数据，而Trans-DLF模型基于复杂的深度神经网络架构。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-cd89c5f1e616",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "第四、临床部署存在壁垒:现有模型对计算资源存在一定依赖，如因果森林等模型依赖于高精度的定量CT 分割数据，而Trans-DLF模型基于复杂的深度神经网络架构。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 42422,
-            "end_char": 42500
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "第四、探索轻量化部署方案:研发模型压缩算法、云端协同计算等技术方案，降低模型对本地计算资源的需求，突破硬件与系统限制， 推动技术在基层医疗机构等资源有限场景的应用。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-e3c7f76f4df0",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "第四、探索轻量化部署方案:研发模型压缩算法、云端协同计算等技术方案，降低模型对本地计算资源的需求，突破硬件与系统限制， 推动技术在基层医疗机构等资源有限场景的应用。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 42856,
-            "end_char": 42937
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目在学术论文发表、辅助诊断模型构建及临床应用探索方面取得了一定成果:",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-1d5bdf610101",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目在学术论文发表、辅助诊断模型构建及临床应用探索方面取得了一定成果:",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 43023,
-            "end_char": 43058
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "a）学术论文产出: 完成了11篇论文的撰写和发表工作（其中10篇已正式发表或正式接收，且7篇为SCI论著），内容主要包含RMPP的定量影像学机制研究、AI早期预警工具构建、因果推断治疗决策支持、肺血管定量分析技术在COVID-19肺炎中的拓展应用等以及2篇综述，系统评述了人工智能在儿科喘息性疾病中的应用前沿及在儿童喘息症状鉴别诊断中的作用。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-9e3dc6beaa1d",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "a）学术论文产出: 完成了11篇论文的撰写和发表工作（其中10篇已正式发表或正式接收，且7篇为SCI论著），内容主要包含RMPP的定量影像学机制研究、AI早期预警工具构建、因果推断治疗决策支持、肺血管定量分析技术在COVID-19肺炎中的拓展应用等以及2篇综述，系统评述了人工智能在儿科喘息性疾病中的应用前沿及在儿童喘息症状鉴别诊断中的作用。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 43061,
-            "end_char": 43231
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    },
-    {
-      "type": "专利申请",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-bd1b274a9cf9",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 47293,
-            "end_char": 47355
-          },
-          "version": "a464e91d9f479983caf3"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "2025",
+    "precision": "年",
+    "desc": "应用人工智能在儿科喘息性疾病中的研究成果发表综述论文",
+    "result": "Chinese Journal of Academic Radiology 2025第8卷第2期",
+    "environment": "",
+    "self_reported": false,
+    "id": "evt-aef6ef87d399",
+    "tech_ids": [],
+    "output_ids": [
+     "out-2340cc1246eb"
+    ],
+    "evidence": [
+     {
+      "quote": "Application of artificial intelligence in pediatric wheezing illnesses, Chinese Journal of Academic Radiology, 2025，8(2):89-102. 第一标注",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 48,
+       "chunk_id": "8d21537af57ec1f89c7c095ace0a3b4c130b0b8f"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "2025-05-21",
+    "precision": "日",
+    "desc": "提交基于肺微血管变化预测RMPP的方法专利申请",
+    "result": "",
+    "environment": "",
+    "self_reported": false,
+    "id": "evt-428d352ab705",
+    "tech_ids": [
+     "item-1ae78ba3a564"
+    ],
+    "output_ids": [
+     "out-0a56f8624088"
+    ],
+    "evidence": [
+     {
+      "quote": "一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 46,
+       "chunk_id": "79aa1f0ac12854918455fe69d17d9ce3132d63d6"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "试验",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "Trans-DLF模型在内外测试集上完成验证",
+    "result": "曲线下面积AUC达0.89-0.90",
+    "environment": "",
+    "self_reported": false,
+    "id": "evt-bb82cb03f0b0",
+    "tech_ids": [
+     "item-95224478a9bf"
+    ],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "所构建的Trans-DLF模型在内外测试集上均表现稳健（曲线下面积[AUC]达0.89-0.90）",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 3,
+       "chunk_id": "76c1068187c87eaedfbde4308c2f972a7e5dad4d"
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "2025-05-21",
+    "precision": "日",
+    "desc": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c82117000e3b",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "发明人:宋兰，应周梦，朱振宸，胡歌，周振，谭卫雄.一种难治性肺炎支原体肺炎预测模型的构建方法、设备.专利申请号:202510660348.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 47158,
+       "end_char": 47290
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "2025-05-21",
+    "precision": "日",
+    "desc": "202510660210.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-33a13783f16b",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "202510660210.1，类型:发明，申请日期:2025.05.21，专利状态:优先审查中（2026年1月14日），申请人:中国医学科学院北京协和医院",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 47358,
+       "end_char": 47434
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "专利授权",
+    "status": "已取得",
+    "date": "2023-04-25",
+    "precision": "日",
+    "desc": "iii.发明人:金征宇;毛丽;李秀丽;宋兰;俞益洲;李一鸣;乔昕.一种类别预测模型的生成方法及装置.专利号:ZL202110332831.9，类型:发明，授权公告日:2023年04月25日，授权公告号:CN113077427B，专利权人:北京深睿博联科技有限责任公司、杭州深睿博联科技有限公司",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-eb7b9c5e4a29",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "iii.发明人:金征宇;毛丽;李秀丽;宋兰;俞益洲;李一鸣;乔昕.一种类别预测模型的生成方法及装置.专利号:ZL202110332831.9，类型:发明，授权公告日:2023年04月25日，授权公告号:CN113077427B，专利权人:北京深睿博联科技有限责任公司、杭州深睿博联科技有限公司",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 47437,
+       "end_char": 47582
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "试验",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "③完成系统性验证，证实广泛适用潜力:为确证其可靠性与推广价值，本项目完成了严格的多中心、多场景回顾性验证。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-07fd39e8e52b",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "③完成系统性验证，证实广泛适用潜力:为确证其可靠性与推广价值，本项目完成了严格的多中心、多场景回顾性验证。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 11344,
+       "end_char": 11396
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "针对现有模型临床部署困难的瓶颈，本研究成功开发了一款仅基于单次平扫CT的端到端深度学习预警系统（Trans-DLF）。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-3694f15922b1",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "针对现有模型临床部署困难的瓶颈，本研究成功开发了一款仅基于单次平扫CT的端到端深度学习预警系统（Trans-DLF）。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 18161,
+       "end_char": 18219
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "试验",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "所有模型均在训练集完成拟合后，在验证集、内部测试集及两个独立外部测试队列中进行系统效能评估。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-15ef093086e8",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "所有模型均在训练集完成拟合后，在验证集、内部测试集及两个独立外部测试队列中进行系统效能评估。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 18858,
+       "end_char": 18903
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "第四、临床部署存在壁垒:现有模型对计算资源存在一定依赖，如因果森林等模型依赖于高精度的定量CT 分割数据，而Trans-DLF模型基于复杂的深度神经网络架构。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-cd89c5f1e616",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "第四、临床部署存在壁垒:现有模型对计算资源存在一定依赖，如因果森林等模型依赖于高精度的定量CT 分割数据，而Trans-DLF模型基于复杂的深度神经网络架构。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 42422,
+       "end_char": 42500
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "第四、探索轻量化部署方案:研发模型压缩算法、云端协同计算等技术方案，降低模型对本地计算资源的需求，突破硬件与系统限制， 推动技术在基层医疗机构等资源有限场景的应用。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-e3c7f76f4df0",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "第四、探索轻量化部署方案:研发模型压缩算法、云端协同计算等技术方案，降低模型对本地计算资源的需求，突破硬件与系统限制， 推动技术在基层医疗机构等资源有限场景的应用。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 42856,
+       "end_char": 42937
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目在学术论文发表、辅助诊断模型构建及临床应用探索方面取得了一定成果:",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-1d5bdf610101",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目在学术论文发表、辅助诊断模型构建及临床应用探索方面取得了一定成果:",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 43023,
+       "end_char": 43058
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "a）学术论文产出: 完成了11篇论文的撰写和发表工作（其中10篇已正式发表或正式接收，且7篇为SCI论著），内容主要包含RMPP的定量影像学机制研究、AI早期预警工具构建、因果推断治疗决策支持、肺血管定量分析技术在COVID-19肺炎中的拓展应用等以及2篇综述，系统评述了人工智能在儿科喘息性疾病中的应用前沿及在儿童喘息症状鉴别诊断中的作用。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-9e3dc6beaa1d",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "a）学术论文产出: 完成了11篇论文的撰写和发表工作（其中10篇已正式发表或正式接收，且7篇为SCI论著），内容主要包含RMPP的定量影像学机制研究、AI早期预警工具构建、因果推断治疗决策支持、肺血管定量分析技术在COVID-19肺炎中的拓展应用等以及2篇综述，系统评述了人工智能在儿科喘息性疾病中的应用前沿及在儿童喘息症状鉴别诊断中的作用。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 43061,
+       "end_char": 43231
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   },
+   {
+    "type": "专利申请",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-bd1b274a9cf9",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "ii.发明人:宋兰，应周梦，胡歌，朱振宸，周振，谭卫雄.基于肺微血管变化预测RMPP的方法、设备、介质和程序产品.专利申请号:",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 47293,
+       "end_char": 47355
+      },
+      "version": "a464e91d9f479983caf3"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": null
+ },
+ "record_version": 1,
+ "doc_version": "a464e91d9f479983caf3",
+ "source": {
+  "rel": "2022_2025_82171934_宋兰_面向儿童喘息症状辅助诊断的可解释性人工智能技术研究.pdf",
+  "title": "2022_2025_82171934_宋兰_面向儿童喘息症状辅助诊断的可解释性人工智能技术研究",
+  "kind": "pdf",
+  "sha256": "9403f3232e13a98f730b4169d8783fddcbd4813416326ebcf00e662dad6c2133",
+  "page_count": 59,
+  "captured_at": "2026-09-24T06:11:41.978742+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171934_宋兰_面向儿童喘息症状辅助诊断的可解释性人工智能技术研究.pdf",
+  "profile": "legacy-unverified",
+  "parser": "mineru",
+  "source_sha256": "9403f3232e13a98f730b4169d8783fddcbd4813416326ebcf00e662dad6c2133",
+  "text_sha256": "85c91014c2fb4f1dadd978e77be415762614762da25492ac2ec652b44515dbf5",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 59,
+   "parsed_pages": 59,
+   "pages_with_text": 59,
+   "coverage": 1.0,
+   "chars": 61463,
+   "unreadable_chars": 0,
+   "sparse_pages": 2,
+   "page_count_checked": true
+  },
+  "grade": null,
+  "parsed_at": "2026-11-04T07:51:40.921389+00:00",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "面向儿童喘息症状辅助诊断的可解释性人工智能技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目名称:面向儿童喘息症状辅助诊断的可解释性人工智能技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82171934",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目批准号:82171934",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 54
+      }
+     }
+    ]
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "国家自然科学基金",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "面上项目",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "资助类别:面上项目",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国医学科学院北京协和医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位: 中国医学科学院北京协和医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "宋兰",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人:宋兰",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "执行年限: 2022.01-2025.12",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "month"
+   },
+   "end_date": {
+    "value": "2025-12",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "执行年限: 2022.01-2025.12",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "month"
+   },
+   "identity": "NSFC:82171934"
+  },
+  "funding": [
+   {
+    "term": "total",
+    "term_raw": "项目总经费",
+    "amount": "69.7000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "项目总经费</td><td>69.7000",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 54
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "direct",
+    "term_raw": "直接费用",
+    "amount": "55.0000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "直接费用:55.0000（万元）",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   },
+   {
+    "term": "indirect",
+    "term_raw": "项目间接费用",
+    "amount": "14.7000",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "项目间接费用</td><td>14.7000",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 54
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:28:41.741102+00:00",
+   "ended_at": "2026-12-04T03:28:59.185077+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "85c91014c2fb4f1dadd978e77be415762614762da25492ac2ec652b44515dbf5",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:28:59.197280+00:00"
 }

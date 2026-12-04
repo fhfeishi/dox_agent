@@ -1,404 +1,533 @@
 {
-  "doc_id": "a725fa7148e27c6a41d1",
-  "version": "aac9f2ec4b1a01424862",
-  "source_hash": "38ac81bee2030f6ba13215fa178d4249706e5faeaa0ca9dc7fe3c7053072de0d",
+ "doc_id": "a725fa7148e27c6a41d1",
+ "version": "aac9f2ec4b1a01424862",
+ "source_hash": "38ac81bee2030f6ba13215fa178d4249706e5faeaa0ca9dc7fe3c7053072de0d",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.180377+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5ef99d0b0024",
-          "name": "轻度认知障碍辅助诊断",
-          "desc": "MCI是阿尔茨海默症前期阶段",
-          "evidence": [
-            {
-              "quote": "轻度认知障碍（MCI）是阿尔茨海默症发展的前期阶段，其症状轻微且传统诊断方法在准确性和敏感性上存在局限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2454,
-                "end_char": 2504
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f90eb9948808",
-          "name": "MCI症状轻微，传统诊断方法准确性和敏感性有限",
-          "desc": "缺乏可靠辅助诊断技术",
-          "evidence": [
-            {
-              "quote": "其症状轻微且传统诊断方法在准确性和敏感性上存在局限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2480,
-                "end_char": 2504
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-352def504fe5",
-          "name": "深度分割模型分割皮层表面与海马亚区",
-          "desc": "为脑网络构建提供节点信息",
-          "evidence": [
-            {
-              "quote": "提出了系列深度分割模型，实现了对大脑皮层表面及海马亚区的快速准确分割，为脑网络构建提供可靠的节点信息",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2580,
-                "end_char": 2629
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5ef99d0b0024",
+      "name": "轻度认知障碍辅助诊断",
+      "desc": "MCI是阿尔茨海默症前期阶段",
+      "evidence": [
+       {
+        "quote": "轻度认知障碍（MCI）是阿尔茨海默症发展的前期阶段，其症状轻微且传统诊断方法在准确性和敏感性上存在局限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2454,
+         "end_char": 2504
         },
-        {
-          "id": "item-44b6e776f2e8",
-          "name": "深度展开与空间约束皮尔逊相关脑网络构建",
-          "desc": "优化脑网络结构估计",
-          "evidence": [
-            {
-              "quote": "建立了基于深度展开技术、空间约束皮尔逊相关的脑网络构建新方法，优化脑网络的结构估计，从而提高了基于脑网络的疾病诊断准确性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2633,
-                "end_char": 2692
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ],
-          "role": "关键创新"
+        "version": "aac9f2ec4b1a01424862"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f90eb9948808",
+      "name": "MCI症状轻微，传统诊断方法准确性和敏感性有限",
+      "desc": "缺乏可靠辅助诊断技术",
+      "evidence": [
+       {
+        "quote": "其症状轻微且传统诊断方法在准确性和敏感性上存在局限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2480,
+         "end_char": 2504
         },
-        {
-          "id": "item-ca419384aab2",
-          "name": "基于脑网络梯度的疾病诊断方法",
-          "desc": "MCI个体形态学脑网络异常梯度模式",
-          "evidence": [
-            {
-              "quote": "深入探索了MCI患者个体形态学脑网络的异常梯度模式，并据此设计了基于脑网络梯度的疾病诊断方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2696,
-                "end_char": 2741
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "aac9f2ec4b1a01424862"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "论文8篇（SCI 6篇），专利申请6件",
-          "evidence": [
-            {
-              "quote": "项目负责人以第一作者或通讯作者（含同等贡献）发表学术论文8篇（SCI 6篇，IF>5的3篇）；以第一发明人申请国家发明专利6件",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2880,
-                "end_char": 2942
-              },
-              "version": "aac9f2ec4b1a01424862"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-352def504fe5",
+      "name": "深度分割模型分割皮层表面与海马亚区",
+      "desc": "为脑网络构建提供节点信息",
+      "evidence": [
+       {
+        "quote": "提出了系列深度分割模型，实现了对大脑皮层表面及海马亚区的快速准确分割，为脑网络构建提供可靠的节点信息",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2580,
+         "end_char": 2629
+        },
+        "version": "aac9f2ec4b1a01424862"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-44b6e776f2e8",
+      "name": "深度展开与空间约束皮尔逊相关脑网络构建",
+      "desc": "优化脑网络结构估计",
+      "evidence": [
+       {
+        "quote": "建立了基于深度展开技术、空间约束皮尔逊相关的脑网络构建新方法，优化脑网络的结构估计，从而提高了基于脑网络的疾病诊断准确性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2633,
+         "end_char": 2692
+        },
+        "version": "aac9f2ec4b1a01424862"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-ca419384aab2",
+      "name": "基于脑网络梯度的疾病诊断方法",
+      "desc": "MCI个体形态学脑网络异常梯度模式",
+      "evidence": [
+       {
+        "quote": "深入探索了MCI患者个体形态学脑网络的异常梯度模式，并据此设计了基于脑网络梯度的疾病诊断方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2696,
+         "end_char": 2741
+        },
+        "version": "aac9f2ec4b1a01424862"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "论文8篇（SCI 6篇），专利申请6件",
+      "evidence": [
+       {
+        "quote": "项目负责人以第一作者或通讯作者（含同等贡献）发表学术论文8篇（SCI 6篇，IF>5的3篇）；以第一发明人申请国家发明专利6件",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2880,
+         "end_char": 2942
+        },
+        "version": "aac9f2ec4b1a01424862"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Anatomically constrained squeeze-and-excitation graph attention network for cortical surface parcellation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xinwei;Tan Jia;Wang Panyu;Liu Hong;Li Zhangyong;Wang Wei",
-      "id": "out-d9fb6cbebf2d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Anatomically constrained squeeze-and-excitation graph attention network for cortical surface parcellation — Li Xinwei;Tan Jia;Wang Panyu;Liu Hong;Li Zhangyong;Wang Wei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3038,
-            "end_char": 3211
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于超高场7T磁共振图像合成的海马亚区半监督自动分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李欣蔚;王林金;沈俊烨;谭然;胥吴玥熙;朱秋颐;陈彦琳;徐梓仟",
-      "id": "out-11110e20f436",
-      "evidence": [
-        {
-          "quote": "[专利] 基于超高场7T磁共振图像合成的海马亚区半监督自动分割方法 — 李欣蔚;王林金;沈俊烨;谭然;胥吴玥熙;朱秋颐;陈彦琳;徐梓仟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3216,
-            "end_char": 3282
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Autism spectrum disorder diagnosis based on deep unrolling-based spatial constraint representation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dajiang Lei;Tao Zhang;Yue Wu;Weisheng Li;Xinwei Li",
-      "id": "out-15f5bf8be674",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Autism spectrum disorder diagnosis based on deep unrolling-based spatial constraint representation — Dajiang Lei;Tao Zhang;Yue Wu;Weisheng Li;Xinwei Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3287,
-            "end_char": 3444
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An auxiliary diagnosis method for mild cognitive impairment based on structural magnetic resonance image",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Haiming Li;Linjin Wang;Jiangtao He;Xinwei Li",
-      "id": "out-746e34f56119",
-      "evidence": [
-        {
-          "quote": "[会议论文] An auxiliary diagnosis method for mild cognitive impairment based on structural magnetic resonance image — Haiming Li;Linjin Wang;Jiangtao He;Xinwei Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3449,
-            "end_char": 3606
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "联合图像配准的脑卒中病灶自动分割方法研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李欣蔚;许炜鑫;陈勇;秦对;张冰玉;李章勇;王伟",
-      "id": "out-d9eae35a15c7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 联合图像配准的脑卒中病灶自动分割方法研究 — 李欣蔚;许炜鑫;陈勇;秦对;张冰玉;李章勇;王伟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3611,
-            "end_char": 3664
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Bone age assessment based on deep neural networks with annotation-free cascaded critical bone region extraction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Zhangyong;Chen Wang;Ju Yang;Chen Yong;Hou Zhengjun;Li Xinwei;Jiang Yuhao",
-      "id": "out-6d50a898532c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Bone age assessment based on deep neural networks with annotation-free cascaded critical bone region extraction — Li Zhangyong;Chen Wang;Ju Yang;Chen Yong;Hou Zhengjun;Li Xinwei;Jiang Yuhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3669,
-            "end_char": 3864
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于图注意力网络的脑网络结构和相似度的联合学习方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李欣蔚;李海铭;王林金;许国美;王安康;刘艳平",
-      "id": "out-eed4561638a5",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于图注意力网络的脑网络结构和相似度的联合学习方法 — 李欣蔚;李海铭;王林金;许国美;王安康;刘艳平",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3869,
-            "end_char": 3926
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Aberrant intra- and inter-network functional connectivity patterns of the anterior and posterior hippocampal networks in Schizophrenia",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xinwei;Liu Hong;Deng Yuanyang;Li Zhangyong;Jiang Yuhao;Li Deyu;Li Shuyu",
-      "id": "out-3fdba9533d9f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Aberrant intra- and inter-network functional connectivity patterns of the anterior and posterior hippocampal networks in Schizophrenia — Li Xinwei;Liu Hong;Deng Yuanyang;Li Zhangyong;Jiang Yuhao;Li Deyu;Li Shuyu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3931,
-            "end_char": 4148
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Syn_SegNet: A joint deep neural network for ultrahigh-field 7T MRI synthesis and hippocampal subfield segmentation in routine 3T MRI",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xinwei;Wang Linjin;Liu Hong;Ma Baoqiang;Chu Lei;Dong Xiaoxi;Zeng Debin;Che Tongtong;Jiang Xiaoming;Wang Wei;Hu Jun;Li Shuyu",
-      "id": "out-60b39e51a095",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Syn_SegNet: A joint deep neural network for ultrahigh-field 7T MRI synthesis and hippocampal subfield segmentation in routine 3T MRI — Li Xinwei;Wang Linjin;Liu Hong;Ma Baoqiang;Chu Lei;Dong Xiaoxi;Zeng Debin;Che Tongtong;Jiang Xiaoming;Wang Wei;Hu Jun;Li Shuyu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4153,
-            "end_char": 4420
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Three autism subtypes based on single-subject gray matter network revealed by semi-supervised machine learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Guomei;Geng Guohong;Wang Ankang;Li Zhangyong;Liu Zhichao;Liu Yanping;Hu Jun;Wang Wei;Li Xinwei",
-      "id": "out-ec4e05d7e949",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Three autism subtypes based on single-subject gray matter network revealed by semi-supervised machine learning — Xu Guomei;Geng Guohong;Wang Ankang;Li Zhangyong;Liu Zhichao;Liu Yanping;Hu Jun;Wang Wei;Li Xinwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4426,
-            "end_char": 4642
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种脑沟异常的预测系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李欣蔚;刘洪;刘志超;王伟;李章勇;陈望;陈勇",
-      "id": "out-477184bb918f",
-      "evidence": [
-        {
-          "quote": "[专利] 一种脑沟异常的预测系统 — 李欣蔚;刘洪;刘志超;王伟;李章勇;陈望;陈勇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4648,
-            "end_char": 4689
-          },
-          "version": "aac9f2ec4b1a01424862"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Anatomically constrained squeeze-and-excitation graph attention network for cortical surface parcellation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xinwei;Tan Jia;Wang Panyu;Liu Hong;Li Zhangyong;Wang Wei",
+    "id": "out-d9fb6cbebf2d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Anatomically constrained squeeze-and-excitation graph attention network for cortical surface parcellation — Li Xinwei;Tan Jia;Wang Panyu;Liu Hong;Li Zhangyong;Wang Wei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3038,
+       "end_char": 3211
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于超高场7T磁共振图像合成的海马亚区半监督自动分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李欣蔚;王林金;沈俊烨;谭然;胥吴玥熙;朱秋颐;陈彦琳;徐梓仟",
+    "id": "out-11110e20f436",
+    "evidence": [
+     {
+      "quote": "[专利] 基于超高场7T磁共振图像合成的海马亚区半监督自动分割方法 — 李欣蔚;王林金;沈俊烨;谭然;胥吴玥熙;朱秋颐;陈彦琳;徐梓仟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3216,
+       "end_char": 3282
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Autism spectrum disorder diagnosis based on deep unrolling-based spatial constraint representation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dajiang Lei;Tao Zhang;Yue Wu;Weisheng Li;Xinwei Li",
+    "id": "out-15f5bf8be674",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Autism spectrum disorder diagnosis based on deep unrolling-based spatial constraint representation — Dajiang Lei;Tao Zhang;Yue Wu;Weisheng Li;Xinwei Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3287,
+       "end_char": 3444
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An auxiliary diagnosis method for mild cognitive impairment based on structural magnetic resonance image",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Haiming Li;Linjin Wang;Jiangtao He;Xinwei Li",
+    "id": "out-746e34f56119",
+    "evidence": [
+     {
+      "quote": "[会议论文] An auxiliary diagnosis method for mild cognitive impairment based on structural magnetic resonance image — Haiming Li;Linjin Wang;Jiangtao He;Xinwei Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3449,
+       "end_char": 3606
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "联合图像配准的脑卒中病灶自动分割方法研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李欣蔚;许炜鑫;陈勇;秦对;张冰玉;李章勇;王伟",
+    "id": "out-d9eae35a15c7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 联合图像配准的脑卒中病灶自动分割方法研究 — 李欣蔚;许炜鑫;陈勇;秦对;张冰玉;李章勇;王伟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3611,
+       "end_char": 3664
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Bone age assessment based on deep neural networks with annotation-free cascaded critical bone region extraction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Zhangyong;Chen Wang;Ju Yang;Chen Yong;Hou Zhengjun;Li Xinwei;Jiang Yuhao",
+    "id": "out-6d50a898532c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Bone age assessment based on deep neural networks with annotation-free cascaded critical bone region extraction — Li Zhangyong;Chen Wang;Ju Yang;Chen Yong;Hou Zhengjun;Li Xinwei;Jiang Yuhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3669,
+       "end_char": 3864
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于图注意力网络的脑网络结构和相似度的联合学习方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李欣蔚;李海铭;王林金;许国美;王安康;刘艳平",
+    "id": "out-eed4561638a5",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于图注意力网络的脑网络结构和相似度的联合学习方法 — 李欣蔚;李海铭;王林金;许国美;王安康;刘艳平",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3869,
+       "end_char": 3926
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Aberrant intra- and inter-network functional connectivity patterns of the anterior and posterior hippocampal networks in Schizophrenia",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xinwei;Liu Hong;Deng Yuanyang;Li Zhangyong;Jiang Yuhao;Li Deyu;Li Shuyu",
+    "id": "out-3fdba9533d9f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Aberrant intra- and inter-network functional connectivity patterns of the anterior and posterior hippocampal networks in Schizophrenia — Li Xinwei;Liu Hong;Deng Yuanyang;Li Zhangyong;Jiang Yuhao;Li Deyu;Li Shuyu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3931,
+       "end_char": 4148
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Syn_SegNet: A joint deep neural network for ultrahigh-field 7T MRI synthesis and hippocampal subfield segmentation in routine 3T MRI",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xinwei;Wang Linjin;Liu Hong;Ma Baoqiang;Chu Lei;Dong Xiaoxi;Zeng Debin;Che Tongtong;Jiang Xiaoming;Wang Wei;Hu Jun;Li Shuyu",
+    "id": "out-60b39e51a095",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Syn_SegNet: A joint deep neural network for ultrahigh-field 7T MRI synthesis and hippocampal subfield segmentation in routine 3T MRI — Li Xinwei;Wang Linjin;Liu Hong;Ma Baoqiang;Chu Lei;Dong Xiaoxi;Zeng Debin;Che Tongtong;Jiang Xiaoming;Wang Wei;Hu Jun;Li Shuyu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4153,
+       "end_char": 4420
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Three autism subtypes based on single-subject gray matter network revealed by semi-supervised machine learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Guomei;Geng Guohong;Wang Ankang;Li Zhangyong;Liu Zhichao;Liu Yanping;Hu Jun;Wang Wei;Li Xinwei",
+    "id": "out-ec4e05d7e949",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Three autism subtypes based on single-subject gray matter network revealed by semi-supervised machine learning — Xu Guomei;Geng Guohong;Wang Ankang;Li Zhangyong;Liu Zhichao;Liu Yanping;Hu Jun;Wang Wei;Li Xinwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4426,
+       "end_char": 4642
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种脑沟异常的预测系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李欣蔚;刘洪;刘志超;王伟;李章勇;陈望;陈勇",
+    "id": "out-477184bb918f",
+    "evidence": [
+     {
+      "quote": "[专利] 一种脑沟异常的预测系统 — 李欣蔚;刘洪;刘志超;王伟;李章勇;陈望;陈勇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4648,
+       "end_char": 4689
+      },
+      "version": "aac9f2ec4b1a01424862"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 11,
-    "listed": 11,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 11,
+   "listed": 11,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "专利": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "aac9f2ec4b1a01424862",
+ "source": {
+  "rel": "2022_2024_62106032_李欣蔚_面向轻度认知障碍准确辅诊的个体形态学脑网络构建方法研究.md",
+  "title": "2022_2024_62106032_李欣蔚_面向轻度认知障碍准确辅诊的个体形态学脑网络构建方法研究",
+  "kind": "text",
+  "sha256": "38ac81bee2030f6ba13215fa178d4249706e5faeaa0ca9dc7fe3c7053072de0d",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.120893+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_62106032_李欣蔚_面向轻度认知障碍准确辅诊的个体形态学脑网络构建方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "38ac81bee2030f6ba13215fa178d4249706e5faeaa0ca9dc7fe3c7053072de0d",
+  "text_sha256": "38ac81bee2030f6ba13215fa178d4249706e5faeaa0ca9dc7fe3c7053072de0d",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_62106032_李欣蔚_面向轻度认知障碍准确辅诊的个体形态学脑网络构建方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62106032",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李欣蔚",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "重庆邮电大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62106032"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.563388+00:00",
+   "ended_at": "2026-12-04T03:39:58.563418+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.570888+00:00"
 }

@@ -1,423 +1,552 @@
 {
-  "doc_id": "bc8646d9711e6e1518f2",
-  "version": "1eaba0a32ee81e3c9b4c",
-  "source_hash": "94f86028fa3716809b34f9b9ddc2ed58bd96288ab022e9b3f07239dd449940af",
+ "doc_id": "bc8646d9711e6e1518f2",
+ "version": "1eaba0a32ee81e3c9b4c",
+ "source_hash": "94f86028fa3716809b34f9b9ddc2ed58bd96288ab022e9b3f07239dd449940af",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:09.909860+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-715cffa7741b",
-          "name": "肺亚实性结节预后与随诊决策",
-          "desc": "基于预后的AI辅助",
-          "evidence": [
-            {
-              "quote": "本项目围绕着肺亚实性结节（SSN）的预后展开",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2545,
-                "end_char": 2566
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4506320e58c8",
-          "name": "SSN处理分歧较大，可能过度治疗",
-          "desc": "随诊干预时点不明",
-          "evidence": [
-            {
-              "quote": "目前的现状是对于SSN的处理依然分歧较大，可能会存在过度治疗问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 765,
-                "end_char": 796
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2cbe56b11682",
-          "name": "基于CNN的SSN预后预测",
-          "desc": "训练与验证",
-          "evidence": [
-            {
-              "quote": "本项目重点进行了基于深度卷积神经网络（CNN）肺SSN预后预测的训练与验证，实现了高性能的预测诊断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3058,
-                "end_char": 3106
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-715cffa7741b",
+      "name": "肺亚实性结节预后与随诊决策",
+      "desc": "基于预后的AI辅助",
+      "evidence": [
+       {
+        "quote": "本项目围绕着肺亚实性结节（SSN）的预后展开",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2545,
+         "end_char": 2566
         },
-        {
-          "id": "item-98734ff8bb3e",
-          "name": "多因素SSN预后预测模型",
-          "desc": "整合临床、影像和病理信息",
-          "evidence": [
-            {
-              "quote": "本研究构建了多因素SSN预后预测模型，该模型整合了临床、影像和病理信息",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2999,
-                "end_char": 3033
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5a0e958f9a6a",
-          "name": "AI辅助肺SSN影像精准及个体化随诊决策系统",
-          "desc": "已建立",
-          "evidence": [
-            {
-              "quote": "进而建立了基于预后的人工智能辅助肺SSN 影像精准及个体化随诊决策系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3108,
-                "end_char": 3142
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4506320e58c8",
+      "name": "SSN处理分歧较大，可能过度治疗",
+      "desc": "随诊干预时点不明",
+      "evidence": [
+       {
+        "quote": "目前的现状是对于SSN的处理依然分歧较大，可能会存在过度治疗问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 765,
+         "end_char": 796
         },
-        {
-          "id": "item-8352bbfed774",
-          "name": "干预时点影像阈值",
-          "desc": "实性部分最长径>9.1mm，CTR＞39.4%",
-          "evidence": [
-            {
-              "quote": "影像表现出现深分叶征、实性部分最长径>9.1mm或CTR＞39.4%时可以考虑进行手术干预",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2928,
-                "end_char": 2972
-              },
-              "version": "1eaba0a32ee81e3c9b4c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2cbe56b11682",
+      "name": "基于CNN的SSN预后预测",
+      "desc": "训练与验证",
+      "evidence": [
+       {
+        "quote": "本项目重点进行了基于深度卷积神经网络（CNN）肺SSN预后预测的训练与验证，实现了高性能的预测诊断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3058,
+         "end_char": 3106
+        },
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-98734ff8bb3e",
+      "name": "多因素SSN预后预测模型",
+      "desc": "整合临床、影像和病理信息",
+      "evidence": [
+       {
+        "quote": "本研究构建了多因素SSN预后预测模型，该模型整合了临床、影像和病理信息",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2999,
+         "end_char": 3033
+        },
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5a0e958f9a6a",
+      "name": "AI辅助肺SSN影像精准及个体化随诊决策系统",
+      "desc": "已建立",
+      "evidence": [
+       {
+        "quote": "进而建立了基于预后的人工智能辅助肺SSN 影像精准及个体化随诊决策系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3108,
+         "end_char": 3142
+        },
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-8352bbfed774",
+      "name": "干预时点影像阈值",
+      "desc": "实性部分最长径>9.1mm，CTR＞39.4%",
+      "evidence": [
+       {
+        "quote": "影像表现出现深分叶征、实性部分最长径>9.1mm或CTR＞39.4%时可以考虑进行手术干预",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2928,
+         "end_char": 2972
+        },
+        "version": "1eaba0a32ee81e3c9b4c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "双层探测器光谱CT定量参数对非小细胞肺癌EGFR突变的预测价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李凤兰;齐琳琳;程赛楠;刘嘉宁;刘佳琪;崔舒蕾;王建卫",
-      "id": "out-40e322cc0c9e",
-      "evidence": [
-        {
-          "quote": "[会议论文] 双层探测器光谱CT定量参数对非小细胞肺癌EGFR突变的预测价值 — 李凤兰;齐琳琳;程赛楠;刘嘉宁;刘佳琪;崔舒蕾;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3487,
-            "end_char": 3554
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于深度学习的人工智能技术对肺亚实性结节检出与诊断的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李凤兰;齐琳琳;刘嘉宁;王建卫",
-      "id": "out-20920f0fd91d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于深度学习的人工智能技术对肺亚实性结节检出与诊断的研究进展 — 李凤兰;齐琳琳;刘嘉宁;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3559,
-            "end_char": 3613
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development of a combined radiomics and CT feature-based model for differentiating malignant from benign subcentimeter solid pulmonary nodules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Shulei Cui;Sainan Cheng;Zhen Zhou;Lin Li;Jianwei Wang",
-      "id": "out-6b18c01808ea",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development of a combined radiomics and CT feature-based model for differentiating malignant from benign subcentimeter solid pulmonary nodules — Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Shulei Cui;Sainan Cheng;Zhen Zhou;Lin Li;Jianwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3618,
-            "end_char": 3877
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Imaging characteristics and diagnosis of primary middle mediastinal lesion",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "J. Chen;L. Qi;J. Wang;L. Xue;Q. Xue;J. Jia;G. Zhang;J. Liu;F. Li",
-      "id": "out-a81cac9ac76c",
-      "evidence": [
-        {
-          "quote": "[会议论文] Imaging characteristics and diagnosis of primary middle mediastinal lesion — J. Chen;L. Qi;J. Wang;L. Xue;Q. Xue;J. Jia;G. Zhang;J. Liu;F. Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3882,
-            "end_char": 4029
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Diagnostic performance of a deep learning-based method in the differential diagnosis of benign and malignant subcentimeter solid pulmonary nodules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianing Liu;Jianwei Wang",
-      "id": "out-75a86663c15e",
-      "evidence": [
-        {
-          "quote": "[会议论文] Diagnostic performance of a deep learning-based method in the differential diagnosis of benign and malignant subcentimeter solid pulmonary nodules — Jianing Liu;Jianwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4034,
-            "end_char": 4213
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "实性肺结节良恶性分析方法的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘嘉宁;王建卫",
-      "id": "out-8da09feb4a3b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 实性肺结节良恶性分析方法的研究进展 — 刘嘉宁;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4218,
-            "end_char": 4251
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肺磨玻璃结节干预策略",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "崔舒蕾;王建卫",
-      "id": "out-648deef7c0ec",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 肺磨玻璃结节干预策略 — 崔舒蕾;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4256,
-            "end_char": 4282
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "细支气管腺瘤的CT影像特征",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李凤兰;齐琳琳;李琳;王建卫",
-      "id": "out-512c6ea8d384",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 细支气管腺瘤的CT影像特征 — 李凤兰;齐琳琳;李琳;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4287,
-            "end_char": 4323
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "双层探测器光谱CT定量参数检测肺腺癌中的表皮生长因子受体突变的价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李凤兰;齐琳琳;程赛楠;王建卫",
-      "id": "out-073f123a07f4",
-      "evidence": [
-        {
-          "quote": "[会议论文] 双层探测器光谱CT定量参数检测肺腺癌中的表皮生长因子受体突变的价值 — 李凤兰;齐琳琳;程赛楠;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4328,
-            "end_char": 4385
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Diagnostic performance of a deep learning-based method in differentiating malignant from benign subcentimeter (≤10 mm) solid pulmonary nodules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Sainan Cheng;Zhen Zhou;Yizhou Yu;Jianwei Wang",
-      "id": "out-19119a55b9df",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Diagnostic performance of a deep learning-based method in differentiating malignant from benign subcentimeter (≤10 mm) solid pulmonary nodules — Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Sainan Cheng;Zhen Zhou;Yizhou Yu;Jianwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4391,
-            "end_char": 4642
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "持续存在肺磨玻璃结节预后的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈佳琪;王建卫",
-      "id": "out-1702fe5284df",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 持续存在肺磨玻璃结节预后的研究进展 — 陈佳琪;王建卫",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4648,
-            "end_char": 4681
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Longitudinal assessment of cardiac parameters through MRI in breast cancer patients treated with anti-HER2 therapy.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sainan Cheng;Jianwei Wang;Yawen Wang;Linlin Qi;Fenglan Li;Jianing Liu;Jiaqi Chen;Yang Fan;Lizhi Xie",
-      "id": "out-6910083ff18c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Longitudinal assessment of cardiac parameters through MRI in breast cancer patients treated with anti-HER2 therapy. — Sainan Cheng;Jianwei Wang;Yawen Wang;Linlin Qi;Fenglan Li;Jianing Liu;Jiaqi Chen;Yang Fan;Lizhi Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4687,
-            "end_char": 4910
-          },
-          "version": "1eaba0a32ee81e3c9b4c"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "双层探测器光谱CT定量参数对非小细胞肺癌EGFR突变的预测价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李凤兰;齐琳琳;程赛楠;刘嘉宁;刘佳琪;崔舒蕾;王建卫",
+    "id": "out-40e322cc0c9e",
+    "evidence": [
+     {
+      "quote": "[会议论文] 双层探测器光谱CT定量参数对非小细胞肺癌EGFR突变的预测价值 — 李凤兰;齐琳琳;程赛楠;刘嘉宁;刘佳琪;崔舒蕾;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3487,
+       "end_char": 3554
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于深度学习的人工智能技术对肺亚实性结节检出与诊断的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李凤兰;齐琳琳;刘嘉宁;王建卫",
+    "id": "out-20920f0fd91d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于深度学习的人工智能技术对肺亚实性结节检出与诊断的研究进展 — 李凤兰;齐琳琳;刘嘉宁;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3559,
+       "end_char": 3613
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development of a combined radiomics and CT feature-based model for differentiating malignant from benign subcentimeter solid pulmonary nodules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Shulei Cui;Sainan Cheng;Zhen Zhou;Lin Li;Jianwei Wang",
+    "id": "out-6b18c01808ea",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development of a combined radiomics and CT feature-based model for differentiating malignant from benign subcentimeter solid pulmonary nodules — Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Shulei Cui;Sainan Cheng;Zhen Zhou;Lin Li;Jianwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3618,
+       "end_char": 3877
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Imaging characteristics and diagnosis of primary middle mediastinal lesion",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "J. Chen;L. Qi;J. Wang;L. Xue;Q. Xue;J. Jia;G. Zhang;J. Liu;F. Li",
+    "id": "out-a81cac9ac76c",
+    "evidence": [
+     {
+      "quote": "[会议论文] Imaging characteristics and diagnosis of primary middle mediastinal lesion — J. Chen;L. Qi;J. Wang;L. Xue;Q. Xue;J. Jia;G. Zhang;J. Liu;F. Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3882,
+       "end_char": 4029
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Diagnostic performance of a deep learning-based method in the differential diagnosis of benign and malignant subcentimeter solid pulmonary nodules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianing Liu;Jianwei Wang",
+    "id": "out-75a86663c15e",
+    "evidence": [
+     {
+      "quote": "[会议论文] Diagnostic performance of a deep learning-based method in the differential diagnosis of benign and malignant subcentimeter solid pulmonary nodules — Jianing Liu;Jianwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4034,
+       "end_char": 4213
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "实性肺结节良恶性分析方法的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘嘉宁;王建卫",
+    "id": "out-8da09feb4a3b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 实性肺结节良恶性分析方法的研究进展 — 刘嘉宁;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4218,
+       "end_char": 4251
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肺磨玻璃结节干预策略",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "崔舒蕾;王建卫",
+    "id": "out-648deef7c0ec",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 肺磨玻璃结节干预策略 — 崔舒蕾;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4256,
+       "end_char": 4282
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "细支气管腺瘤的CT影像特征",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李凤兰;齐琳琳;李琳;王建卫",
+    "id": "out-512c6ea8d384",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 细支气管腺瘤的CT影像特征 — 李凤兰;齐琳琳;李琳;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4287,
+       "end_char": 4323
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "双层探测器光谱CT定量参数检测肺腺癌中的表皮生长因子受体突变的价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李凤兰;齐琳琳;程赛楠;王建卫",
+    "id": "out-073f123a07f4",
+    "evidence": [
+     {
+      "quote": "[会议论文] 双层探测器光谱CT定量参数检测肺腺癌中的表皮生长因子受体突变的价值 — 李凤兰;齐琳琳;程赛楠;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4328,
+       "end_char": 4385
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Diagnostic performance of a deep learning-based method in differentiating malignant from benign subcentimeter (≤10 mm) solid pulmonary nodules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Sainan Cheng;Zhen Zhou;Yizhou Yu;Jianwei Wang",
+    "id": "out-19119a55b9df",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Diagnostic performance of a deep learning-based method in differentiating malignant from benign subcentimeter (≤10 mm) solid pulmonary nodules — Jianing Liu;Linlin Qi;Yawen Wang;Fenglan Li;Jiaqi Chen;Sainan Cheng;Zhen Zhou;Yizhou Yu;Jianwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4391,
+       "end_char": 4642
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "持续存在肺磨玻璃结节预后的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈佳琪;王建卫",
+    "id": "out-1702fe5284df",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 持续存在肺磨玻璃结节预后的研究进展 — 陈佳琪;王建卫",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4648,
+       "end_char": 4681
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Longitudinal assessment of cardiac parameters through MRI in breast cancer patients treated with anti-HER2 therapy.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sainan Cheng;Jianwei Wang;Yawen Wang;Linlin Qi;Fenglan Li;Jianing Liu;Jiaqi Chen;Yang Fan;Lizhi Xie",
+    "id": "out-6910083ff18c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Longitudinal assessment of cardiac parameters through MRI in breast cancer patients treated with anti-HER2 therapy. — Sainan Cheng;Jianwei Wang;Yawen Wang;Linlin Qi;Fenglan Li;Jianing Liu;Jiaqi Chen;Yang Fan;Lizhi Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4687,
+       "end_char": 4910
+      },
+      "version": "1eaba0a32ee81e3c9b4c"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 12,
-    "listed": 12,
-    "by_kind": {
-      "会议论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      }
+   "declared": 12,
+   "listed": 12,
+   "by_kind": {
+    "会议论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "1eaba0a32ee81e3c9b4c",
+ "source": {
+  "rel": "2020_2023_81971616_王建卫_基于预后的肺亚实性结节人工智能辅助影像决策系统的建立.md",
+  "title": "2020_2023_81971616_王建卫_基于预后的肺亚实性结节人工智能辅助影像决策系统的建立",
+  "kind": "text",
+  "sha256": "94f86028fa3716809b34f9b9ddc2ed58bd96288ab022e9b3f07239dd449940af",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.263000+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2023_81971616_王建卫_基于预后的肺亚实性结节人工智能辅助影像决策系统的建立.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "94f86028fa3716809b34f9b9ddc2ed58bd96288ab022e9b3f07239dd449940af",
+  "text_sha256": "94f86028fa3716809b34f9b9ddc2ed58bd96288ab022e9b3f07239dd449940af",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2020_2023_81971616_王建卫_基于预后的肺亚实性结节人工智能辅助影像决策系统的建立",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "81971616",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "王建卫",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国医学科学院肿瘤医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81971616"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "53.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.247345+00:00",
+   "ended_at": "2026-12-04T03:39:59.247358+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.253043+00:00"
 }

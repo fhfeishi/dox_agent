@@ -1,213 +1,412 @@
 {
-  "doc_id": "8aeae74c4e1f28208613",
-  "version": "042402e3a7f5b0b075a3",
-  "source_hash": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+ "doc_id": "8aeae74c4e1f28208613",
+ "version": "042402e3a7f5b0b075a3",
+ "source_hash": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:49:05.326592+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7a8ae3f461cc",
-          "name": "胰腺癌新辅助治疗疗效评估",
-          "desc": "系统治疗提高手术率与R0切除率",
-          "evidence": [
-            {
-              "quote": "胰腺癌作为一种全身性疾病，目前指南推荐有限进行系统治疗以提高胰腺癌患者手术率以及R0切除率",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2648,
-                "end_char": 2692
-              },
-              "version": "042402e3a7f5b0b075a3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-efc0102b0275",
-          "name": "现有疗效评估标准缺陷多、临床评估常有偏差",
-          "desc": "影像学评估结合肿瘤标志物",
-          "evidence": [
-            {
-              "quote": "目前临床上常用的系统治疗疗效评估标准为影像学评估结合肿瘤标志物的方法，但是存在诸多缺陷，因而临床评估常常存在偏差",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2713,
-                "end_char": 2768
-              },
-              "version": "042402e3a7f5b0b075a3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c8c0298dfc6e",
-          "name": "分区域影像组学机器学习疗效评估模型",
-          "desc": "整体肿瘤、核心、边缘及周围区域，治疗前后特征变化",
-          "evidence": [
-            {
-              "quote": "从腹部增强CT门脉期图像中分割出整体肿瘤、肿瘤核心、肿瘤边缘以及肿瘤周围区域。通过提取治疗前后放射学特征的变化来创建机器学习模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2831,
-                "end_char": 2894
-              },
-              "version": "042402e3a7f5b0b075a3"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b7355de6749f",
-          "name": "影像组学模型评估效果最佳",
-          "desc": "优于临床影像学评估及肿瘤标志物变化评估",
-          "evidence": [
-            {
-              "quote": "与临床影像学评估及肿瘤标志物变化评估方法对比，影像组学模型评估效果最佳",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3006,
-                "end_char": 3040
-              },
-              "version": "042402e3a7f5b0b075a3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7a8ae3f461cc",
+      "name": "胰腺癌新辅助治疗疗效评估",
+      "desc": "系统治疗提高手术率与R0切除率",
+      "evidence": [
+       {
+        "quote": "胰腺癌作为一种全身性疾病，目前指南推荐有限进行系统治疗以提高胰腺癌患者手术率以及R0切除率",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2648,
+         "end_char": 2692
         },
-        {
-          "id": "item-95eba015cd1b",
-          "name": "系统治疗后手术胰腺癌队列",
-          "desc": "122名",
-          "evidence": [
-            {
-              "quote": "本项目共纳入122名完成系统治疗后并接受手术治疗的胰腺癌患者",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2770,
-                "end_char": 2799
-              },
-              "version": "042402e3a7f5b0b075a3"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "042402e3a7f5b0b075a3"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-efc0102b0275",
+      "name": "现有疗效评估标准缺陷多、临床评估常有偏差",
+      "desc": "影像学评估结合肿瘤标志物",
+      "evidence": [
+       {
+        "quote": "目前临床上常用的系统治疗疗效评估标准为影像学评估结合肿瘤标志物的方法，但是存在诸多缺陷，因而临床评估常常存在偏差",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2713,
+         "end_char": 2768
+        },
+        "version": "042402e3a7f5b0b075a3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c8c0298dfc6e",
+      "name": "分区域影像组学机器学习疗效评估模型",
+      "desc": "整体肿瘤、核心、边缘及周围区域，治疗前后特征变化",
+      "evidence": [
+       {
+        "quote": "从腹部增强CT门脉期图像中分割出整体肿瘤、肿瘤核心、肿瘤边缘以及肿瘤周围区域。通过提取治疗前后放射学特征的变化来创建机器学习模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2831,
+         "end_char": 2894
+        },
+        "version": "042402e3a7f5b0b075a3"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b7355de6749f",
+      "name": "影像组学模型评估效果最佳",
+      "desc": "优于临床影像学评估及肿瘤标志物变化评估",
+      "evidence": [
+       {
+        "quote": "与临床影像学评估及肿瘤标志物变化评估方法对比，影像组学模型评估效果最佳",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3006,
+         "end_char": 3040
+        },
+        "version": "042402e3a7f5b0b075a3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-95eba015cd1b",
+      "name": "系统治疗后手术胰腺癌队列",
+      "desc": "122名",
+      "evidence": [
+       {
+        "quote": "本项目共纳入122名完成系统治疗后并接受手术治疗的胰腺癌患者",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2770,
+         "end_char": 2799
+        },
+        "version": "042402e3a7f5b0b075a3"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "18F-FAPI-04 Outperforms 18F-FDG PET/CT in Clinical Assessments of Patients with Pancreatic Adenocarcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Li;Na Lu;Lili Lin;Yiwen Chen;Shuye Yang;Huatao Wang;Xinyuan Liu;Chengyi Wu;Xing Xue;Xinhui Su;Xueli Bai;Tingbo Liang",
-      "id": "out-043f458c5343",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 18F-FAPI-04 Outperforms 18F-FDG PET/CT in Clinical Assessments of Patients with Pancreatic Adenocarcinoma — Xiang Li;Na Lu;Lili Lin;Yiwen Chen;Shuye Yang;Huatao Wang;Xinyuan Liu;Chengyi Wu;Xing Xue;Xinhui Su;Xueli Bai;Tingbo Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3178,
-            "end_char": 3414
-          },
-          "version": "042402e3a7f5b0b075a3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Efficacy and safety of envafolimab plus lenvatinib combined with TACE in unresectable hepatocellular carcinoma: An open-label, single-arm, phase 2 study—The CISLD-12 study.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tingbo Liang;Yiwen Chen;Xin Huang;Wendi Hu;Xiang Li;Junhui Sun;Yan Shen;Min Zhang;Jian Wu;Shunliang Gao;Jun Yu;Risheng Que;Yun Zhang;Fuchun Yang;Weiliang Xia;Aibin Zhang;Xiaofeng Tang;Xueli Bai",
-      "id": "out-7201d9580536",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Efficacy and safety of envafolimab plus lenvatinib combined with TACE in unresectable hepatocellular carcinoma: An open-label, single-arm, phase 2 study—The CISLD-12 study. — Tingbo Liang;Yiwen Chen;Xin Huang;Wendi Hu;Xiang Li;Junhui Sun;Yan Shen;Min Zhang;Jian Wu;Shunliang Gao;Jun Yu;Risheng Que;Yun Zhang;Fuchun Yang;Weiliang Xia;Aibin Zhang;Xiaofeng Tang;Xueli Bai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3419,
-            "end_char": 3793
-          },
-          "version": "042402e3a7f5b0b075a3"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Computed tomography-based delta-radiomics of tumor core_edge combination for systemic treatment response evaluation in pancreatic cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Li;Na Lu;Peijun Hu;Yiwen Chen;Liying Liu;Xinyuan Liu;Chengxiang Guo;Wenbo Xiao;Ke Sun;Jingsong Li;Xueli Bai;Tingbo Liang",
-      "id": "out-fd534736a22f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Computed tomography-based delta-radiomics of tumor core_edge combination for systemic treatment response evaluation in pancreatic cancer — Xiang Li;Na Lu;Peijun Hu;Yiwen Chen;Liying Liu;Xinyuan Liu;Chengxiang Guo;Wenbo Xiao;Ke Sun;Jingsong Li;Xueli Bai;Tingbo Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3798,
-            "end_char": 4069
-          },
-          "version": "042402e3a7f5b0b075a3"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "18F-FAPI-04 Outperforms 18F-FDG PET/CT in Clinical Assessments of Patients with Pancreatic Adenocarcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Li;Na Lu;Lili Lin;Yiwen Chen;Shuye Yang;Huatao Wang;Xinyuan Liu;Chengyi Wu;Xing Xue;Xinhui Su;Xueli Bai;Tingbo Liang",
+    "id": "out-043f458c5343",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 18F-FAPI-04 Outperforms 18F-FDG PET/CT in Clinical Assessments of Patients with Pancreatic Adenocarcinoma — Xiang Li;Na Lu;Lili Lin;Yiwen Chen;Shuye Yang;Huatao Wang;Xinyuan Liu;Chengyi Wu;Xing Xue;Xinhui Su;Xueli Bai;Tingbo Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3178,
+       "end_char": 3414
+      },
+      "version": "042402e3a7f5b0b075a3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Efficacy and safety of envafolimab plus lenvatinib combined with TACE in unresectable hepatocellular carcinoma: An open-label, single-arm, phase 2 study—The CISLD-12 study.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tingbo Liang;Yiwen Chen;Xin Huang;Wendi Hu;Xiang Li;Junhui Sun;Yan Shen;Min Zhang;Jian Wu;Shunliang Gao;Jun Yu;Risheng Que;Yun Zhang;Fuchun Yang;Weiliang Xia;Aibin Zhang;Xiaofeng Tang;Xueli Bai",
+    "id": "out-7201d9580536",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Efficacy and safety of envafolimab plus lenvatinib combined with TACE in unresectable hepatocellular carcinoma: An open-label, single-arm, phase 2 study—The CISLD-12 study. — Tingbo Liang;Yiwen Chen;Xin Huang;Wendi Hu;Xiang Li;Junhui Sun;Yan Shen;Min Zhang;Jian Wu;Shunliang Gao;Jun Yu;Risheng Que;Yun Zhang;Fuchun Yang;Weiliang Xia;Aibin Zhang;Xiaofeng Tang;Xueli Bai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3419,
+       "end_char": 3793
+      },
+      "version": "042402e3a7f5b0b075a3"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Computed tomography-based delta-radiomics of tumor core_edge combination for systemic treatment response evaluation in pancreatic cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Li;Na Lu;Peijun Hu;Yiwen Chen;Liying Liu;Xinyuan Liu;Chengxiang Guo;Wenbo Xiao;Ke Sun;Jingsong Li;Xueli Bai;Tingbo Liang",
+    "id": "out-fd534736a22f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Computed tomography-based delta-radiomics of tumor core_edge combination for systemic treatment response evaluation in pancreatic cancer — Xiang Li;Na Lu;Peijun Hu;Yiwen Chen;Liying Liu;Xinyuan Liu;Chengxiang Guo;Wenbo Xiao;Ke Sun;Jingsong Li;Xueli Bai;Tingbo Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3798,
+       "end_char": 4069
+      },
+      "version": "042402e3a7f5b0b075a3"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "042402e3a7f5b0b075a3",
+ "source": {
+  "rel": "2021_2024_82071916_李想_影像组学联合液体活检技术评估胰腺癌新辅助治疗疗效的应用研究.md",
+  "title": "2021_2024_82071916_李想_影像组学联合液体活检技术评估胰腺癌新辅助治疗疗效的应用研究",
+  "kind": "text",
+  "sha256": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.330924+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_82071916_李想_影像组学联合液体活检技术评估胰腺癌新辅助治疗疗效的应用研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+  "text_sha256": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "影像组学联合液体活检技术评估胰腺癌新辅助治疗疗效的应用研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 影像组学联合液体活检技术评估胰腺癌新辅助治疗疗效的应用研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82071916",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82071916",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "浙江大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 浙江大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "李想",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 李想",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82071916"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "medium"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:25:23.827457+00:00",
+   "ended_at": "2026-12-04T03:25:41.120104+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a0c5895043d2ae54e71e66bfcf732028da9b7e863def1c855b75c0c3788cf260",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:25:41.126255+00:00"
 }

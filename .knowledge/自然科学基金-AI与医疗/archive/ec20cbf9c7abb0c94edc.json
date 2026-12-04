@@ -1,451 +1,580 @@
 {
-  "doc_id": "ec20cbf9c7abb0c94edc",
-  "version": "9bb81921b828867beec8",
-  "source_hash": "84c50c4f12f86519ae0513fe68e7644d114e41ece48ef32e52fc090832a10ede",
+ "doc_id": "ec20cbf9c7abb0c94edc",
+ "version": "9bb81921b828867beec8",
+ "source_hash": "84c50c4f12f86519ae0513fe68e7644d114e41ece48ef32e52fc090832a10ede",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 2
+   "segment_chars": 6000,
+   "model_calls": 2
   },
   "generated_at": "2026-10-09T11:43:07.545180+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 2,
-      "total": 2,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 2,
+    "total": 2,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-79013f6b286d",
-          "name": "晚期NSCLC免疫治疗预后与不良事件预测",
-          "desc": "PET/CT影像组学",
-          "evidence": [
-            {
-              "quote": "本项目采用多模态人工智能影像组学方法，基于国际多中心的回顾性和前瞻性影像数据",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3004,
-                "end_char": 3041
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b1558fa0dff1",
-          "name": "原发性耐药、超进展、免疫相关不良反应或恶病质",
-          "desc": "严重影响预后",
-          "evidence": [
-            {
-              "quote": "然而临床实践中存在原发性耐药、超进展、免疫相关不良反应或恶病质等临床不良事件，严重影响患者预后",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2912,
-                "end_char": 2958
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a8ad977a4087",
-          "name": "任务驱动双判别器生成对抗网络",
-          "desc": "PET/CT可视化PD-L1",
-          "evidence": [
-            {
-              "quote": "构建任务驱动的双判别器生成对抗网络，基于常规18F-FDG PET/CT成像实现PD-L1等关键分子标志物的可视化及无创精准评估",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3053,
-                "end_char": 3116
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-79013f6b286d",
+      "name": "晚期NSCLC免疫治疗预后与不良事件预测",
+      "desc": "PET/CT影像组学",
+      "evidence": [
+       {
+        "quote": "本项目采用多模态人工智能影像组学方法，基于国际多中心的回顾性和前瞻性影像数据",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3004,
+         "end_char": 3041
         },
-        {
-          "id": "item-934e7d82d8d2",
-          "name": "全身PET/CT原发耐药预测模型",
-          "desc": "突破单一病灶局限",
-          "evidence": [
-            {
-              "quote": "利用全身PET/CT影像构建原发耐药预测模型，突破现有研究局限于单一病灶的瓶颈",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3185,
-                "end_char": 3223
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "9bb81921b828867beec8"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-569c1bbbc3f5",
-          "name": "PD-L1表达预测AUC",
-          "desc": "0.88",
-          "evidence": [
-            {
-              "quote": "双判别器生成对抗网络模型实现PD-L1表达准确预测（AUC=0.88）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3235,
-                "end_char": 3269
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b1558fa0dff1",
+      "name": "原发性耐药、超进展、免疫相关不良反应或恶病质",
+      "desc": "严重影响预后",
+      "evidence": [
+       {
+        "quote": "然而临床实践中存在原发性耐药、超进展、免疫相关不良反应或恶病质等临床不良事件，严重影响患者预后",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2912,
+         "end_char": 2958
         },
-        {
-          "id": "item-61a8c1230b6f",
-          "name": "论文专利软著",
-          "desc": "论文13篇，专利2项，软著3项，团体标准1项",
-          "evidence": [
-            {
-              "quote": "累计发表论文13篇，授权受理国家发明专利2项，获软件著作权3项，牵头制定团体标准1项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3461,
-                "end_char": 3502
-              },
-              "version": "9bb81921b828867beec8"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "9bb81921b828867beec8"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a8ad977a4087",
+      "name": "任务驱动双判别器生成对抗网络",
+      "desc": "PET/CT可视化PD-L1",
+      "evidence": [
+       {
+        "quote": "构建任务驱动的双判别器生成对抗网络，基于常规18F-FDG PET/CT成像实现PD-L1等关键分子标志物的可视化及无创精准评估",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3053,
+         "end_char": 3116
+        },
+        "version": "9bb81921b828867beec8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-934e7d82d8d2",
+      "name": "全身PET/CT原发耐药预测模型",
+      "desc": "突破单一病灶局限",
+      "evidence": [
+       {
+        "quote": "利用全身PET/CT影像构建原发耐药预测模型，突破现有研究局限于单一病灶的瓶颈",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3185,
+         "end_char": 3223
+        },
+        "version": "9bb81921b828867beec8"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-569c1bbbc3f5",
+      "name": "PD-L1表达预测AUC",
+      "desc": "0.88",
+      "evidence": [
+       {
+        "quote": "双判别器生成对抗网络模型实现PD-L1表达准确预测（AUC=0.88）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3235,
+         "end_char": 3269
+        },
+        "version": "9bb81921b828867beec8"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-61a8c1230b6f",
+      "name": "论文专利软著",
+      "desc": "论文13篇，专利2项，软著3项，团体标准1项",
+      "evidence": [
+       {
+        "quote": "累计发表论文13篇，授权受理国家发明专利2项，获软件著作权3项，牵头制定团体标准1项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3461,
+         "end_char": 3502
+        },
+        "version": "9bb81921b828867beec8"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Wiley中国高贡献作者奖",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wei Mu",
-      "id": "out-08c2b6246fff",
-      "evidence": [
-        {
-          "quote": "[奖励] Wiley中国高贡献作者奖 — Wei Mu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3551,
-            "end_char": 3577
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of an integrated system for lung cancer screening and post-screening pulmonary nodules management: a proof-of-concept study (ASCEND-LUNG)",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yichen Jin;Wei Mu;Yezhen Shi;Qingyi Qi;Wenxiang Wang;Yue He;Xiaoran Sun;Bo Yang;Peng Cui;Chengcheng Li;Fang Liu;Yuxia Liu;Guoqiang Wang;Jing Zhao;Yuzi Zhang;Shuaitong Zhang;Caifang Cao;Chao Sun;Nan Hong;Shangli Cai;Jie Tian;Fan Yang;Kezhong Chen",
-      "id": "out-c57529d51f6c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of an integrated system for lung cancer screening and post-screening pulmonary nodules management: a proof-of-concept study (ASCEND-LUNG) — Yichen Jin;Wei Mu;Yezhen Shi;Qingyi Qi;Wenxiang Wang;Yue He;Xiaoran Sun;Bo Yang;Peng Cui;Chengcheng Li;Fang Liu;Yuxia Liu;Guoqiang Wang;Jing Zhao;Yuzi Zhang;Shuaitong Zhang;Caifang Cao;Chao Sun;Nan Hong;Shangli Cai;Jie Tian;Fan Yang;Kezhong Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3582,
-            "end_char": 4000
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Rethinking the Fourier Transform: Frequency Split-Enhance Network for Fast System Matrix Calibration in Magnetic Particle Image",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Weixin;Zhai Penghua;Bian Zhongwei;Fu Yao;Wu Yukun;Yang Chaojuan;Tian Jie;Mu Wei",
-      "id": "out-26f57cabc8ea",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Rethinking the Fourier Transform: Frequency Split-Enhance Network for Fast System Matrix Calibration in Magnetic Particle Image — Xu Weixin;Zhai Penghua;Bian Zhongwei;Fu Yao;Wu Yukun;Yang Chaojuan;Tian Jie;Mu Wei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4005,
-            "end_char": 4223
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种术中影像分析系统及其方法和应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "牟玮;周健;许昊;曹偲芳;卢一诺;田捷",
-      "id": "out-dbbeceac1dac",
-      "evidence": [
-        {
-          "quote": "[专利] 一种术中影像分析系统及其方法和应用 — 牟玮;周健;许昊;曹偲芳;卢一诺;田捷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4228,
-            "end_char": 4271
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "From Signal to Knowledge: The Diagnostic Value of Raw Data in the Artificial Intelligence Prediction of Human Data for the First Time",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "id": "out-df2410e7d9b6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] From Signal to Knowledge: The Diagnostic Value of Raw Data in the Artificial Intelligence Prediction of Human Data for the First Time — He Bingxi;Guo Yu;Zhu Yongbei;Tong Lixia;Kong Boyu;Wang Kun;Sun Caixia;Li Hailin;Huang Feng;Wu Liwei;Wang Meng;Meng Fanyang;Dou Le;Shao Lizhi;Sun Kai;Tong Tong;Liu Zhenyu;Wei Ziqi;Mu Wei;Wang Shuo;Tang Zhenchao;Zhang Shuaitong;Wei Jingwei;Fang Mengjie;Li Juntao;Zhu Shouping;Zhou Lili;Dong Di;Zhang Huimao;Tian Jie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4276,
-            "end_char": 4731
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "青岛市青年科技奖",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "牟玮",
-      "id": "out-9bcd3aa1b56a",
-      "evidence": [
-        {
-          "quote": "[奖励] 青岛市青年科技奖 — 牟玮",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4736,
-            "end_char": 4753
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of the variability and diagnostic efficacy of respiratory-gated PET/CT based radiomics features with ungated PET/CT in lung lesions",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shengyun Huang;Caifang Cao;Linna Guo;Chengze Li;Feng Zhang;Yiluo Li;Ying Liang;Wei Mu",
-      "id": "out-9d40f9321832",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of the variability and diagnostic efficacy of respiratory-gated PET/CT based radiomics features with ungated PET/CT in lung lesions — Shengyun Huang;Caifang Cao;Linna Guo;Chengze Li;Feng Zhang;Yiluo Li;Ying Liang;Wei Mu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4758,
-            "end_char": 4994
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Imaging biomarkers related to tumor-associated macrophage in immunotherapy treatment planning for non-small cell lung cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shanshan Li;Yao Fu;Shuangshuang Ma;Fang Shi;Lingfei Liu;Jia Liu;Zengzhen Wang;Yuanyuan Yan;Wei Mu",
-      "id": "out-de511380af19",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Imaging biomarkers related to tumor-associated macrophage in immunotherapy treatment planning for non-small cell lung cancer — Shanshan Li;Yao Fu;Shuangshuang Ma;Fang Shi;Lingfei Liu;Jia Liu;Zengzhen Wang;Yuanyuan Yan;Wei Mu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4999,
-            "end_char": 5229
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "原发性耐药预测系统及方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "牟玮;田捷;付瑶;卢一诺;吴毓坤;齐明昕",
-      "id": "out-c7fa2e585237",
-      "evidence": [
-        {
-          "quote": "[专利] 原发性耐药预测系统及方法 — 牟玮;田捷;付瑶;卢一诺;吴毓坤;齐明昕",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5234,
-            "end_char": 5273
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MAPLE: Multi-scale Attribute-enhanced Prompt Learning for Few-shot Whole Slide Image Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junjie Zhou;Wei Shao;Yagao Yue;Wei Mu;Peng Wan;Qi Zhu;Daoqiang Zhang",
-      "id": "out-77345b9c3368",
-      "evidence": [
-        {
-          "quote": "[会议论文] MAPLE: Multi-scale Attribute-enhanced Prompt Learning for Few-shot Whole Slide Image Classification — Junjie Zhou;Wei Shao;Yagao Yue;Wei Mu;Peng Wan;Qi Zhu;Daoqiang Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5279,
-            "end_char": 5455
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PET/ CT、SPECT/ CT影像组学:沟通宏观影像和微观分子的桥梁",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "牟玮;田捷",
-      "id": "out-a9131d8313f3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PET/ CT、SPECT/ CT影像组学:沟通宏观影像和微观分子的桥梁 — 牟玮;田捷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5461,
-            "end_char": 5511
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ASO Author Reflections: Artificial Intelligence–Driven Thoracoscopic Video Analysis for Intraoperative Visceral Pleural Invasion Prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yukun Wu;Hao Xu;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
-      "id": "out-0e04499d56fc",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ASO Author Reflections: Artificial Intelligence–Driven Thoracoscopic Video Analysis for Intraoperative Visceral Pleural Invasion Prediction — Yukun Wu;Hao Xu;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5517,
-            "end_char": 5715
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and Validation of an Artificial Intelligence Surgical Video Analysis Model for Predicting Visceral Pleural Invasion in Lung Cancer Surgery: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yukun Wu;Hao Xu;Xinghua Cheng;Pengchong Li;Jiantao Li;Ruiheng Jiang;Fengwei Li;Songjing Zhao;Yuxuan Wang;Shenrui Zhang;Zewen Sun;Sida Cheng;Tian Guan;Hao Li;Xiuyuan Chen;Feng Yang;Guanchao Jiang;Shanshan Li;Jun Wang;Yun Li;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
-      "id": "out-b71c5018b645",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and Validation of an Artificial Intelligence Surgical Video Analysis Model for Predicting Visceral Pleural Invasion in Lung Cancer Surgery: A Multicenter Study — Yukun Wu;Hao Xu;Xinghua Cheng;Pengchong Li;Jiantao Li;Ruiheng Jiang;Fengwei Li;Songjing Zhao;Yuxuan Wang;Shenrui Zhang;Zewen Sun;Sida Cheng;Tian Guan;Hao Li;Xiuyuan Chen;Feng Yang;Guanchao Jiang;Shanshan Li;Jun Wang;Yun Li;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5721,
-            "end_char": 6158
-          },
-          "version": "9bb81921b828867beec8"
-        }
-      ]
-    }
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Wiley中国高贡献作者奖",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wei Mu",
+    "id": "out-08c2b6246fff",
+    "evidence": [
+     {
+      "quote": "[奖励] Wiley中国高贡献作者奖 — Wei Mu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3551,
+       "end_char": 3577
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of an integrated system for lung cancer screening and post-screening pulmonary nodules management: a proof-of-concept study (ASCEND-LUNG)",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yichen Jin;Wei Mu;Yezhen Shi;Qingyi Qi;Wenxiang Wang;Yue He;Xiaoran Sun;Bo Yang;Peng Cui;Chengcheng Li;Fang Liu;Yuxia Liu;Guoqiang Wang;Jing Zhao;Yuzi Zhang;Shuaitong Zhang;Caifang Cao;Chao Sun;Nan Hong;Shangli Cai;Jie Tian;Fan Yang;Kezhong Chen",
+    "id": "out-c57529d51f6c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of an integrated system for lung cancer screening and post-screening pulmonary nodules management: a proof-of-concept study (ASCEND-LUNG) — Yichen Jin;Wei Mu;Yezhen Shi;Qingyi Qi;Wenxiang Wang;Yue He;Xiaoran Sun;Bo Yang;Peng Cui;Chengcheng Li;Fang Liu;Yuxia Liu;Guoqiang Wang;Jing Zhao;Yuzi Zhang;Shuaitong Zhang;Caifang Cao;Chao Sun;Nan Hong;Shangli Cai;Jie Tian;Fan Yang;Kezhong Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3582,
+       "end_char": 4000
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Rethinking the Fourier Transform: Frequency Split-Enhance Network for Fast System Matrix Calibration in Magnetic Particle Image",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Weixin;Zhai Penghua;Bian Zhongwei;Fu Yao;Wu Yukun;Yang Chaojuan;Tian Jie;Mu Wei",
+    "id": "out-26f57cabc8ea",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Rethinking the Fourier Transform: Frequency Split-Enhance Network for Fast System Matrix Calibration in Magnetic Particle Image — Xu Weixin;Zhai Penghua;Bian Zhongwei;Fu Yao;Wu Yukun;Yang Chaojuan;Tian Jie;Mu Wei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4005,
+       "end_char": 4223
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种术中影像分析系统及其方法和应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "牟玮;周健;许昊;曹偲芳;卢一诺;田捷",
+    "id": "out-dbbeceac1dac",
+    "evidence": [
+     {
+      "quote": "[专利] 一种术中影像分析系统及其方法和应用 — 牟玮;周健;许昊;曹偲芳;卢一诺;田捷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4228,
+       "end_char": 4271
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "From Signal to Knowledge: The Diagnostic Value of Raw Data in the Artificial Intelligence Prediction of Human Data for the First Time",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "id": "out-df2410e7d9b6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] From Signal to Knowledge: The Diagnostic Value of Raw Data in the Artificial Intelligence Prediction of Human Data for the First Time — He Bingxi;Guo Yu;Zhu Yongbei;Tong Lixia;Kong Boyu;Wang Kun;Sun Caixia;Li Hailin;Huang Feng;Wu Liwei;Wang Meng;Meng Fanyang;Dou Le;Shao Lizhi;Sun Kai;Tong Tong;Liu Zhenyu;Wei Ziqi;Mu Wei;Wang Shuo;Tang Zhenchao;Zhang Shuaitong;Wei Jingwei;Fang Mengjie;Li Juntao;Zhu Shouping;Zhou Lili;Dong Di;Zhang Huimao;Tian Jie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4276,
+       "end_char": 4731
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "青岛市青年科技奖",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "牟玮",
+    "id": "out-9bcd3aa1b56a",
+    "evidence": [
+     {
+      "quote": "[奖励] 青岛市青年科技奖 — 牟玮",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4736,
+       "end_char": 4753
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of the variability and diagnostic efficacy of respiratory-gated PET/CT based radiomics features with ungated PET/CT in lung lesions",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shengyun Huang;Caifang Cao;Linna Guo;Chengze Li;Feng Zhang;Yiluo Li;Ying Liang;Wei Mu",
+    "id": "out-9d40f9321832",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of the variability and diagnostic efficacy of respiratory-gated PET/CT based radiomics features with ungated PET/CT in lung lesions — Shengyun Huang;Caifang Cao;Linna Guo;Chengze Li;Feng Zhang;Yiluo Li;Ying Liang;Wei Mu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4758,
+       "end_char": 4994
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Imaging biomarkers related to tumor-associated macrophage in immunotherapy treatment planning for non-small cell lung cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shanshan Li;Yao Fu;Shuangshuang Ma;Fang Shi;Lingfei Liu;Jia Liu;Zengzhen Wang;Yuanyuan Yan;Wei Mu",
+    "id": "out-de511380af19",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Imaging biomarkers related to tumor-associated macrophage in immunotherapy treatment planning for non-small cell lung cancer — Shanshan Li;Yao Fu;Shuangshuang Ma;Fang Shi;Lingfei Liu;Jia Liu;Zengzhen Wang;Yuanyuan Yan;Wei Mu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4999,
+       "end_char": 5229
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "原发性耐药预测系统及方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "牟玮;田捷;付瑶;卢一诺;吴毓坤;齐明昕",
+    "id": "out-c7fa2e585237",
+    "evidence": [
+     {
+      "quote": "[专利] 原发性耐药预测系统及方法 — 牟玮;田捷;付瑶;卢一诺;吴毓坤;齐明昕",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5234,
+       "end_char": 5273
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MAPLE: Multi-scale Attribute-enhanced Prompt Learning for Few-shot Whole Slide Image Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junjie Zhou;Wei Shao;Yagao Yue;Wei Mu;Peng Wan;Qi Zhu;Daoqiang Zhang",
+    "id": "out-77345b9c3368",
+    "evidence": [
+     {
+      "quote": "[会议论文] MAPLE: Multi-scale Attribute-enhanced Prompt Learning for Few-shot Whole Slide Image Classification — Junjie Zhou;Wei Shao;Yagao Yue;Wei Mu;Peng Wan;Qi Zhu;Daoqiang Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5279,
+       "end_char": 5455
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PET/ CT、SPECT/ CT影像组学:沟通宏观影像和微观分子的桥梁",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "牟玮;田捷",
+    "id": "out-a9131d8313f3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PET/ CT、SPECT/ CT影像组学:沟通宏观影像和微观分子的桥梁 — 牟玮;田捷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5461,
+       "end_char": 5511
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ASO Author Reflections: Artificial Intelligence–Driven Thoracoscopic Video Analysis for Intraoperative Visceral Pleural Invasion Prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yukun Wu;Hao Xu;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
+    "id": "out-0e04499d56fc",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ASO Author Reflections: Artificial Intelligence–Driven Thoracoscopic Video Analysis for Intraoperative Visceral Pleural Invasion Prediction — Yukun Wu;Hao Xu;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5517,
+       "end_char": 5715
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and Validation of an Artificial Intelligence Surgical Video Analysis Model for Predicting Visceral Pleural Invasion in Lung Cancer Surgery: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yukun Wu;Hao Xu;Xinghua Cheng;Pengchong Li;Jiantao Li;Ruiheng Jiang;Fengwei Li;Songjing Zhao;Yuxuan Wang;Shenrui Zhang;Zewen Sun;Sida Cheng;Tian Guan;Hao Li;Xiuyuan Chen;Feng Yang;Guanchao Jiang;Shanshan Li;Jun Wang;Yun Li;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
+    "id": "out-b71c5018b645",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and Validation of an Artificial Intelligence Surgical Video Analysis Model for Predicting Visceral Pleural Invasion in Lung Cancer Surgery: A Multicenter Study — Yukun Wu;Hao Xu;Xinghua Cheng;Pengchong Li;Jiantao Li;Ruiheng Jiang;Fengwei Li;Songjing Zhao;Yuxuan Wang;Shenrui Zhang;Zewen Sun;Sida Cheng;Tian Guan;Hao Li;Xiuyuan Chen;Feng Yang;Guanchao Jiang;Shanshan Li;Jun Wang;Yun Li;Fan Yang;Jie Tian;Wei Mu;Jian Zhou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5721,
+       "end_char": 6158
+      },
+      "version": "9bb81921b828867beec8"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 13,
-    "listed": 13,
-    "by_kind": {
-      "奖励/专著": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      },
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 13,
+   "listed": 13,
+   "by_kind": {
+    "奖励/专著": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
+    },
+    "专利": {
+     "listed": 2,
+     "extracted": 2
+    },
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "9bb81921b828867beec8",
+ "source": {
+  "rel": "2022_2025_62176013_牟玮_基于PET-CT解析多分子标志物与临床事件的晚期肺癌免疫治疗预后评估.md",
+  "title": "2022_2025_62176013_牟玮_基于PET-CT解析多分子标志物与临床事件的晚期肺癌免疫治疗预后评估",
+  "kind": "text",
+  "sha256": "84c50c4f12f86519ae0513fe68e7644d114e41ece48ef32e52fc090832a10ede",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.504250+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_62176013_牟玮_基于PET-CT解析多分子标志物与临床事件的晚期肺癌免疫治疗预后评估.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "84c50c4f12f86519ae0513fe68e7644d114e41ece48ef32e52fc090832a10ede",
+  "text_sha256": "84c50c4f12f86519ae0513fe68e7644d114e41ece48ef32e52fc090832a10ede",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_62176013_牟玮_基于PET-CT解析多分子标志物与临床事件的晚期肺癌免疫治疗预后评估",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62176013",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "牟玮",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "北京航空航天大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62176013"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "53.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.342826+00:00",
+   "ended_at": "2026-12-04T03:40:00.342843+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.349103+00:00"
 }

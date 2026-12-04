@@ -408,6 +408,9 @@ class TargetExtractRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     doc_ids: list[str] = Field(min_length=1, max_length=20)
     force: bool = False
+    # 抽取方式（2026-12-04）：``rule`` 读解析出的项目信息表格，不调模型；``model`` 走
+    # project_facts。规则能覆盖模板化资料（实测 1000/1000），省下 API 费用。
+    method: Literal["model", "rule"] = "model"
 
     @field_validator("doc_ids")
     @classmethod

@@ -1,337 +1,466 @@
 {
-  "doc_id": "b15ece840ac5887e6dd9",
-  "version": "3fb736a9241a1fe51256",
-  "source_hash": "7a6f2caf6f1d9855f9a4d1f6f0661e6cfb439dcafa35e75a05a991b16bc3cb00",
+ "doc_id": "b15ece840ac5887e6dd9",
+ "version": "3fb736a9241a1fe51256",
+ "source_hash": "7a6f2caf6f1d9855f9a4d1f6f0661e6cfb439dcafa35e75a05a991b16bc3cb00",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:35.754060+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2dbe8966758b",
-          "name": "脓毒症表型与精准治疗",
-          "desc": "高度异质性综合征",
-          "evidence": [
-            {
-              "quote": "脓毒症是一种高度异质性的综合征，其临床表现、治疗反应及预后有差异显著",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2761,
-                "end_char": 2794
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8dc0985848f5",
-          "name": "需建立稳定可推广的临床分型",
-          "desc": "探索机制并指导精准治疗",
-          "evidence": [
-            {
-              "quote": "本项目旨在建立稳定、可推广的临床分型，并探索其背后的机制，指导脓毒症的精准化治疗",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2796,
-                "end_char": 2835
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4f4d7df7fed6",
-          "name": "时序数据k均值聚类脓毒症三亚型",
-          "desc": "MIMIC-IV诊断24小时内21项指标",
-          "evidence": [
-            {
-              "quote": "基于MIMIC-IV数据库中脓毒症患者诊断24小时之内的21项临床易获取的指标，采用时序数据k均值聚类方法建立了三种新的脓毒症亚型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2847,
-                "end_char": 2911
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2dbe8966758b",
+      "name": "脓毒症表型与精准治疗",
+      "desc": "高度异质性综合征",
+      "evidence": [
+       {
+        "quote": "脓毒症是一种高度异质性的综合征，其临床表现、治疗反应及预后有差异显著",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2761,
+         "end_char": 2794
         },
-        {
-          "id": "item-91b3703ea2a6",
-          "name": "21基因诊断探针",
-          "desc": "多LASSO回归区分亚型",
-          "evidence": [
-            {
-              "quote": "通过多LASSO回归，建立了一个由21个基因组成的诊断基因探针，可准确区分不同脓毒症亚型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3126,
-                "end_char": 3169
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ],
-          "role": "关键创新"
+        "version": "3fb736a9241a1fe51256"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8dc0985848f5",
+      "name": "需建立稳定可推广的临床分型",
+      "desc": "探索机制并指导精准治疗",
+      "evidence": [
+       {
+        "quote": "本项目旨在建立稳定、可推广的临床分型，并探索其背后的机制，指导脓毒症的精准化治疗",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2796,
+         "end_char": 2835
         },
-        {
-          "id": "item-27a23bdd22a5",
-          "name": "离线强化学习与深度机器学习脓毒症治疗AI决策模型",
-          "desc": "液体复苏与血管活性药物决策",
-          "evidence": [
-            {
-              "quote": "融合离线强化学习与深度机器学习方法，构建了脓毒症治疗AI决策模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3231,
-                "end_char": 3262
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "3fb736a9241a1fe51256"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cc831a785dc7",
-          "name": "亚型在本院ICU与前瞻性队列复现",
-          "desc": "外部验证与二次验证",
-          "evidence": [
-            {
-              "quote": "在本院ICU数据库中对该分型体系进行了外部验证，证实其良好的稳定性和可重复性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2956,
-                "end_char": 2993
-              },
-              "version": "3fb736a9241a1fe51256"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4f4d7df7fed6",
+      "name": "时序数据k均值聚类脓毒症三亚型",
+      "desc": "MIMIC-IV诊断24小时内21项指标",
+      "evidence": [
+       {
+        "quote": "基于MIMIC-IV数据库中脓毒症患者诊断24小时之内的21项临床易获取的指标，采用时序数据k均值聚类方法建立了三种新的脓毒症亚型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2847,
+         "end_char": 2911
+        },
+        "version": "3fb736a9241a1fe51256"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-91b3703ea2a6",
+      "name": "21基因诊断探针",
+      "desc": "多LASSO回归区分亚型",
+      "evidence": [
+       {
+        "quote": "通过多LASSO回归，建立了一个由21个基因组成的诊断基因探针，可准确区分不同脓毒症亚型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3126,
+         "end_char": 3169
+        },
+        "version": "3fb736a9241a1fe51256"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-27a23bdd22a5",
+      "name": "离线强化学习与深度机器学习脓毒症治疗AI决策模型",
+      "desc": "液体复苏与血管活性药物决策",
+      "evidence": [
+       {
+        "quote": "融合离线强化学习与深度机器学习方法，构建了脓毒症治疗AI决策模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3231,
+         "end_char": 3262
+        },
+        "version": "3fb736a9241a1fe51256"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cc831a785dc7",
+      "name": "亚型在本院ICU与前瞻性队列复现",
+      "desc": "外部验证与二次验证",
+      "evidence": [
+       {
+        "quote": "在本院ICU数据库中对该分型体系进行了外部验证，证实其良好的稳定性和可重复性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2956,
+         "end_char": 2993
+        },
+        "version": "3fb736a9241a1fe51256"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Phenotypes and Lung Microbiota Signatures of Immunocompromised Patients with Pneumonia-Related Acute Respiratory Distress Syndrome",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hu Yan;Shen Jiawei;An Youzhong;Jiang Yanwen;Zhao Huiying",
-      "id": "out-6a45269dd323",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Phenotypes and Lung Microbiota Signatures of Immunocompromised Patients with Pneumonia-Related Acute Respiratory Distress Syndrome — Hu Yan;Shen Jiawei;An Youzhong;Jiang Yanwen;Zhao Huiying",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3627,
-            "end_char": 3822
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "上肢扩胸康复器",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵慧颖;朱磊杰;安友仲;王玥",
-      "id": "out-1ea5b158d2e7",
-      "evidence": [
-        {
-          "quote": "[专利] 上肢扩胸康复器 — 赵慧颖;朱磊杰;安友仲;王玥",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3827,
-            "end_char": 3855
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Risk factor analysis and predictive modeling of kidney stone disease in the United States population: a propensity score matching cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sun Y.;Xu F.;Xiao Z.;An Y.;Zhao H.",
-      "id": "out-f96d4acb580b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Risk factor analysis and predictive modeling of kidney stone disease in the United States population: a propensity score matching cohort study — Sun Y.;Xu F.;Xiao Z.;An Y.;Zhao H.",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3860,
-            "end_char": 4045
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Interpretable machine learning model for predicting myocardial injury in intensive care unit patients using SHapley Additive exPlanations analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Xiaojiang;Chen Guanyang;Hao Chenxiao;An Youzhong;Zhao Huiying",
-      "id": "out-7fcbb0f46f84",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Interpretable machine learning model for predicting myocardial injury in intensive care unit patients using SHapley Additive exPlanations analysis — Liu Xiaojiang;Chen Guanyang;Hao Chenxiao;An Youzhong;Zhao Huiying",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4050,
-            "end_char": 4270
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Risk factors and predictive modeling in a US population with sarcopenia: a propensity score cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sun Yao;Yang Shuguang;Xiao Zengli;An Youzhong;Zhao Huiying",
-      "id": "out-b01f4f1c069d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Risk factors and predictive modeling in a US population with sarcopenia: a propensity score cohort study — Sun Yao;Yang Shuguang;Xiao Zengli;An Youzhong;Zhao Huiying",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4275,
-            "end_char": 4446
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Exploring the Mediating Role of Multiple Organ Dysfunction in Sepsis-Induced Disseminated Intravascular Coagulation and Its Impact on Worsening Prognosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Guangjie;Hao Chenxiao;Yao Sun;Wang Yiqin;Xu Zongtao;Zhao Huiying;An Youzhong",
-      "id": "out-6d1af8756e01",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Exploring the Mediating Role of Multiple Organ Dysfunction in Sepsis-Induced Disseminated Intravascular Coagulation and Its Impact on Worsening Prognosis — Wang Guangjie;Hao Chenxiao;Yao Sun;Wang Yiqin;Xu Zongtao;Zhao Huiying;An Youzhong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4451,
-            "end_char": 4694
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Impact of Glucocorticoid Therapy on 28-Day Mortality in Patients Having Severe Fever with Thrombocytopenia Syndrome in an Intensive Care Unit: A Retrospective Analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Guangjie;Liu Puhui;Xie Hui;Niu Chuanzhen;Lyu Jie;An Youzhong;Zhao Huiying",
-      "id": "out-86a356260224",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Impact of Glucocorticoid Therapy on 28-Day Mortality in Patients Having Severe Fever with Thrombocytopenia Syndrome in an Intensive Care Unit: A Retrospective Analysis — Wang Guangjie;Liu Puhui;Xie Hui;Niu Chuanzhen;Lyu Jie;An Youzhong;Zhao Huiying",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4699,
-            "end_char": 4953
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Commentary: Comparative efficacies of various corticosteroids for preventing postextubation stridor and reintubation: a systematic review and network meta-analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yao Sun;Huiying Zhao;Ye Ma;Youzhong An",
-      "id": "out-d4fadfcb7d0e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Commentary: Comparative efficacies of various corticosteroids for preventing postextubation stridor and reintubation: a systematic review and network meta-analysis — Yao Sun;Huiying Zhao;Ye Ma;Youzhong An",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4958,
-            "end_char": 5168
-          },
-          "version": "3fb736a9241a1fe51256"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Phenotypes and Lung Microbiota Signatures of Immunocompromised Patients with Pneumonia-Related Acute Respiratory Distress Syndrome",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hu Yan;Shen Jiawei;An Youzhong;Jiang Yanwen;Zhao Huiying",
+    "id": "out-6a45269dd323",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Phenotypes and Lung Microbiota Signatures of Immunocompromised Patients with Pneumonia-Related Acute Respiratory Distress Syndrome — Hu Yan;Shen Jiawei;An Youzhong;Jiang Yanwen;Zhao Huiying",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3627,
+       "end_char": 3822
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "上肢扩胸康复器",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵慧颖;朱磊杰;安友仲;王玥",
+    "id": "out-1ea5b158d2e7",
+    "evidence": [
+     {
+      "quote": "[专利] 上肢扩胸康复器 — 赵慧颖;朱磊杰;安友仲;王玥",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3827,
+       "end_char": 3855
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Risk factor analysis and predictive modeling of kidney stone disease in the United States population: a propensity score matching cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sun Y.;Xu F.;Xiao Z.;An Y.;Zhao H.",
+    "id": "out-f96d4acb580b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Risk factor analysis and predictive modeling of kidney stone disease in the United States population: a propensity score matching cohort study — Sun Y.;Xu F.;Xiao Z.;An Y.;Zhao H.",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3860,
+       "end_char": 4045
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Interpretable machine learning model for predicting myocardial injury in intensive care unit patients using SHapley Additive exPlanations analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Xiaojiang;Chen Guanyang;Hao Chenxiao;An Youzhong;Zhao Huiying",
+    "id": "out-7fcbb0f46f84",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Interpretable machine learning model for predicting myocardial injury in intensive care unit patients using SHapley Additive exPlanations analysis — Liu Xiaojiang;Chen Guanyang;Hao Chenxiao;An Youzhong;Zhao Huiying",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4050,
+       "end_char": 4270
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Risk factors and predictive modeling in a US population with sarcopenia: a propensity score cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sun Yao;Yang Shuguang;Xiao Zengli;An Youzhong;Zhao Huiying",
+    "id": "out-b01f4f1c069d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Risk factors and predictive modeling in a US population with sarcopenia: a propensity score cohort study — Sun Yao;Yang Shuguang;Xiao Zengli;An Youzhong;Zhao Huiying",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4275,
+       "end_char": 4446
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Exploring the Mediating Role of Multiple Organ Dysfunction in Sepsis-Induced Disseminated Intravascular Coagulation and Its Impact on Worsening Prognosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Guangjie;Hao Chenxiao;Yao Sun;Wang Yiqin;Xu Zongtao;Zhao Huiying;An Youzhong",
+    "id": "out-6d1af8756e01",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Exploring the Mediating Role of Multiple Organ Dysfunction in Sepsis-Induced Disseminated Intravascular Coagulation and Its Impact on Worsening Prognosis — Wang Guangjie;Hao Chenxiao;Yao Sun;Wang Yiqin;Xu Zongtao;Zhao Huiying;An Youzhong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4451,
+       "end_char": 4694
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Impact of Glucocorticoid Therapy on 28-Day Mortality in Patients Having Severe Fever with Thrombocytopenia Syndrome in an Intensive Care Unit: A Retrospective Analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Guangjie;Liu Puhui;Xie Hui;Niu Chuanzhen;Lyu Jie;An Youzhong;Zhao Huiying",
+    "id": "out-86a356260224",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Impact of Glucocorticoid Therapy on 28-Day Mortality in Patients Having Severe Fever with Thrombocytopenia Syndrome in an Intensive Care Unit: A Retrospective Analysis — Wang Guangjie;Liu Puhui;Xie Hui;Niu Chuanzhen;Lyu Jie;An Youzhong;Zhao Huiying",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4699,
+       "end_char": 4953
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Commentary: Comparative efficacies of various corticosteroids for preventing postextubation stridor and reintubation: a systematic review and network meta-analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yao Sun;Huiying Zhao;Ye Ma;Youzhong An",
+    "id": "out-d4fadfcb7d0e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Commentary: Comparative efficacies of various corticosteroids for preventing postextubation stridor and reintubation: a systematic review and network meta-analysis — Yao Sun;Huiying Zhao;Ye Ma;Youzhong An",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4958,
+       "end_char": 5168
+      },
+      "version": "3fb736a9241a1fe51256"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "3fb736a9241a1fe51256",
+ "source": {
+  "rel": "2023_2025_82202366_赵慧颖_基于早期临床数据-基因组学和机器学习算法研究脓毒症表型的构建、机制及治疗.md",
+  "title": "2023_2025_82202366_赵慧颖_基于早期临床数据-基因组学和机器学习算法研究脓毒症表型的构建、机制及治疗",
+  "kind": "text",
+  "sha256": "7a6f2caf6f1d9855f9a4d1f6f0661e6cfb439dcafa35e75a05a991b16bc3cb00",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:07.163235+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202366_赵慧颖_基于早期临床数据-基因组学和机器学习算法研究脓毒症表型的构建、机制及治疗.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7a6f2caf6f1d9855f9a4d1f6f0661e6cfb439dcafa35e75a05a991b16bc3cb00",
+  "text_sha256": "7a6f2caf6f1d9855f9a4d1f6f0661e6cfb439dcafa35e75a05a991b16bc3cb00",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202366_赵慧颖_基于早期临床数据-基因组学和机器学习算法研究脓毒症表型的构建、机制及治疗",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202366",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "赵慧颖",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "北京大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202366"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.938002+00:00",
+   "ended_at": "2026-12-04T03:39:58.938019+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.944051+00:00"
 }

@@ -1,447 +1,646 @@
 {
-  "doc_id": "45eda759b7237cbf5755",
-  "version": "80b1e418647bb58201f1",
-  "source_hash": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+ "doc_id": "45eda759b7237cbf5755",
+ "version": "80b1e418647bb58201f1",
+ "source_hash": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:40:11.158748+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d4b5addc65f0",
-          "name": "化合物-蛋白质作用预测",
-          "desc": "加速药物发现",
-          "evidence": [
-            {
-              "quote": "计算辅助的化合物–蛋白质作用预测是药物发现中的重要技术手段",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2859,
-                "end_char": 2887
-              },
-              "version": "80b1e418647bb58201f1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-149cc68787b6",
-          "name": "序列与分子表示、知识利用及作用机制建模不足",
-          "desc": "现有方法",
-          "evidence": [
-            {
-              "quote": "现有方法在序列与分子表示、功能知识利用以及复杂作用机制建模等方面仍存在不足",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2890,
-                "end_char": 2926
-              },
-              "version": "80b1e418647bb58201f1"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f92bf208ffc1",
-          "name": "自监督序列语义表示学习",
-          "desc": "蛋白质序列与化合物SMILES",
-          "evidence": [
-            {
-              "quote": "面向蛋白质序列与化合物 SMILES 的自监督语义表示学习方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2991,
-                "end_char": 3021
-              },
-              "version": "80b1e418647bb58201f1"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d4b5addc65f0",
+      "name": "化合物-蛋白质作用预测",
+      "desc": "加速药物发现",
+      "evidence": [
+       {
+        "quote": "计算辅助的化合物–蛋白质作用预测是药物发现中的重要技术手段",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2859,
+         "end_char": 2887
         },
-        {
-          "id": "item-9c8a02ead783",
-          "name": "蛋白质基因本体知识嵌入",
-          "desc": "预训练语言模型与图结构建模",
-          "evidence": [
-            {
-              "quote": "基于预训练语言模型与图结构建模的蛋白质基因本体知识嵌入方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3026,
-                "end_char": 3054
-              },
-              "version": "80b1e418647bb58201f1"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-fb51584b08fb",
-          "name": "多层次交互表示建模与多视角深度预测模型",
-          "desc": "融合序列、结构与交互信息",
-          "evidence": [
-            {
-              "quote": "融合序列、结构与交互信息的多视角化合物–蛋白质作用深度预测模型构建",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3090,
-                "end_char": 3122
-              },
-              "version": "80b1e418647bb58201f1"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "80b1e418647bb58201f1"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-149cc68787b6",
+      "name": "序列与分子表示、知识利用及作用机制建模不足",
+      "desc": "现有方法",
+      "evidence": [
+       {
+        "quote": "现有方法在序列与分子表示、功能知识利用以及复杂作用机制建模等方面仍存在不足",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2890,
+         "end_char": 2926
+        },
+        "version": "80b1e418647bb58201f1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f92bf208ffc1",
+      "name": "自监督序列语义表示学习",
+      "desc": "蛋白质序列与化合物SMILES",
+      "evidence": [
+       {
+        "quote": "面向蛋白质序列与化合物 SMILES 的自监督语义表示学习方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2991,
+         "end_char": 3021
+        },
+        "version": "80b1e418647bb58201f1"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-9c8a02ead783",
+      "name": "蛋白质基因本体知识嵌入",
+      "desc": "预训练语言模型与图结构建模",
+      "evidence": [
+       {
+        "quote": "基于预训练语言模型与图结构建模的蛋白质基因本体知识嵌入方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3026,
+         "end_char": 3054
+        },
+        "version": "80b1e418647bb58201f1"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fb51584b08fb",
+      "name": "多层次交互表示建模与多视角深度预测模型",
+      "desc": "融合序列、结构与交互信息",
+      "evidence": [
+       {
+        "quote": "融合序列、结构与交互信息的多视角化合物–蛋白质作用深度预测模型构建",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3090,
+         "end_char": 3122
+        },
+        "version": "80b1e418647bb58201f1"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Structure-Aware Heterogeneous Information Fusion Framework for Protein--Ligand Binding Affinity Prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhu·Yan;Wang·Chunyu;Wang·Junjie;Zhao·Lingling;Zou·Quan",
-      "id": "out-da2be4f6ba96",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Structure-Aware Heterogeneous Information Fusion Framework for Protein--Ligand Binding Affinity Prediction — Zhu·Yan;Wang·Chunyu;Wang·Junjie;Zhao·Lingling;Zou·Quan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3209,
-            "end_char": 3378
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于层次图建模的蛋白质相互作用调节剂预测方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王春宇;张梓童;王俊杰;赵玲玲",
-      "id": "out-8bbb1926169c",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于层次图建模的蛋白质相互作用调节剂预测方法 — 王春宇;张梓童;王俊杰;赵玲玲",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3383,
-            "end_char": 3429
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Cross‐Domain Ontology Semantic Representation Based on NCBI‐BlueBERT Embedding",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lingling ZHAO;Junjie WANG;Chunyu WANG;Maozu GUO",
-      "id": "out-6be5dee94a5a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Cross‐Domain Ontology Semantic Representation Based on NCBI‐BlueBERT Embedding — Lingling ZHAO;Junjie WANG;Chunyu WANG;Maozu GUO",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3434,
-            "end_char": 3570
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Modeling DTA by Combining Multiple-Instance Learning with a Private-Public Mechanism",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Chunyu;Chen Yuanlong;Zhao Lingling;Wang Junjie;Wen Naifeng",
-      "id": "out-516c4c24c8a9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Modeling DTA by Combining Multiple-Instance Learning with a Private-Public Mechanism — Wang Chunyu;Chen Yuanlong;Zhao Lingling;Wang Junjie;Wen Naifeng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3575,
-            "end_char": 3731
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Drug-Target Binding Affinity Prediction In A Continuous Latent Space Using Variational Autoencoders",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lingling Zhao;Yan Zhu;Naifeng Wen;Chunyu Wang;Junjie Wang;Yongfeng Yuan",
-      "id": "out-ef493e245e3f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Drug-Target Binding Affinity Prediction In A Continuous Latent Space Using Variational Autoencoders — Lingling Zhao;Yan Zhu;Naifeng Wen;Chunyu Wang;Junjie Wang;Yongfeng Yuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3736,
-            "end_char": 3915
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Learning representations for gene ontology terms by jointly encoding graph structure and textual node descriptors",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lingling Zhao;Huiting Sun;Xinyi Cao;Naifeng Wen;Junjie Wang;Chunyu Wang",
-      "id": "out-389abd081eba",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Learning representations for gene ontology terms by jointly encoding graph structure and textual node descriptors — Lingling Zhao;Huiting Sun;Xinyi Cao;Naifeng Wen;Junjie Wang;Chunyu Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3920,
-            "end_char": 4113
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于结构感知的蛋白质-配体结合亲和力预测方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王春宇;朱燕;赵玲玲;王俊杰",
-      "id": "out-1f6fbbfd117b",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于结构感知的蛋白质-配体结合亲和力预测方法及系统 — 王春宇;朱燕;赵玲玲;王俊杰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4118,
-            "end_char": 4166
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PPII-AEAT: Prediction of protein-protein interaction inhibitors based on autoencoders with adversarial training",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zitong Zhang;Lingling Zhao;Mengyao Gao;Yuanlong Chen;Junjie Wang;Chunyu Wang",
-      "id": "out-7aed23ed9422",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PPII-AEAT: Prediction of protein-protein interaction inhibitors based on autoencoders with adversarial training — Zitong Zhang;Lingling Zhao;Mengyao Gao;Yuanlong Chen;Junjie Wang;Chunyu Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4171,
-            "end_char": 4367
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Using a Stacked Ensemble Learning Framework to Predict Modulators of Protein–Protein Interactions",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Mengyao Gao;Lingling Zhao;Zitong Zhang;Junjie Wang;Chunyu Wang",
-      "id": "out-15abee646212",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Using a Stacked Ensemble Learning Framework to Predict Modulators of Protein–Protein Interactions — Mengyao Gao;Lingling Zhao;Zitong Zhang;Junjie Wang;Chunyu Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4372,
-            "end_char": 4540
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multimodal Contrastive Learning for Protein-Protein Interaction Inhibitor Prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Zitong;Wang Zhixian;Zhao Lingling;Wang Junjie;Wang Chunyu",
-      "id": "out-5ff47b691a34",
-      "evidence": [
-        {
-          "quote": "[会议论文] Multimodal Contrastive Learning for Protein-Protein Interaction Inhibitor Prediction — Zhang Zitong;Wang Zhixian;Zhao Lingling;Wang Junjie;Wang Chunyu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4546,
-            "end_char": 4702
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DataDTA: a multi-feature and dual-interaction aggregation framework for drug-target binding affinity prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yan Zhu;Lingling Zhao;Naifeng Wen;Junjie Wang;Chunyu Wang",
-      "id": "out-e5c9dff22f9e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] DataDTA: a multi-feature and dual-interaction aggregation framework for drug-target binding affinity prediction — Yan Zhu;Lingling Zhao;Naifeng Wen;Junjie Wang;Chunyu Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4708,
-            "end_char": 4885
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于对抗训练自编码器架构的分子属性预测方法及设备",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王春宇;张梓童;赵玲玲;王俊杰",
-      "id": "out-80524b54081f",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于对抗训练自编码器架构的分子属性预测方法及设备 — 王春宇;张梓童;赵玲玲;王俊杰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4891,
-            "end_char": 4939
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ELECTRA-DTA: a new compound-protein binding affinity prediction model based on the contextualized sequence encoding",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Junjie;Wen Naifeng;Wang Chunyu;Zhao Lingling;Cheng Liang",
-      "id": "out-dbf7ee6cd7d0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ELECTRA-DTA: a new compound-protein binding affinity prediction model based on the contextualized sequence encoding — Wang Junjie;Wen Naifeng;Wang Chunyu;Zhao Lingling;Cheng Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4945,
-            "end_char": 5130
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Brief Review of Protein--Ligand Interaction Prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Lingling;Zhu·Yan;Wang·Junjie;Wen·Naifeng;Wang·Chunyu;Cheng·Liang",
-      "id": "out-9c30b2752b4b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Brief Review of Protein--Ligand Interaction Prediction — Zhao·Lingling;Zhu·Yan;Wang·Junjie;Wen·Naifeng;Wang·Chunyu;Cheng·Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5136,
-            "end_char": 5270
-          },
-          "version": "80b1e418647bb58201f1"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Structure-Aware Heterogeneous Information Fusion Framework for Protein--Ligand Binding Affinity Prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhu·Yan;Wang·Chunyu;Wang·Junjie;Zhao·Lingling;Zou·Quan",
+    "id": "out-da2be4f6ba96",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Structure-Aware Heterogeneous Information Fusion Framework for Protein--Ligand Binding Affinity Prediction — Zhu·Yan;Wang·Chunyu;Wang·Junjie;Zhao·Lingling;Zou·Quan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3209,
+       "end_char": 3378
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于层次图建模的蛋白质相互作用调节剂预测方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王春宇;张梓童;王俊杰;赵玲玲",
+    "id": "out-8bbb1926169c",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于层次图建模的蛋白质相互作用调节剂预测方法 — 王春宇;张梓童;王俊杰;赵玲玲",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3383,
+       "end_char": 3429
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Cross‐Domain Ontology Semantic Representation Based on NCBI‐BlueBERT Embedding",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lingling ZHAO;Junjie WANG;Chunyu WANG;Maozu GUO",
+    "id": "out-6be5dee94a5a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Cross‐Domain Ontology Semantic Representation Based on NCBI‐BlueBERT Embedding — Lingling ZHAO;Junjie WANG;Chunyu WANG;Maozu GUO",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3434,
+       "end_char": 3570
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Modeling DTA by Combining Multiple-Instance Learning with a Private-Public Mechanism",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Chunyu;Chen Yuanlong;Zhao Lingling;Wang Junjie;Wen Naifeng",
+    "id": "out-516c4c24c8a9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Modeling DTA by Combining Multiple-Instance Learning with a Private-Public Mechanism — Wang Chunyu;Chen Yuanlong;Zhao Lingling;Wang Junjie;Wen Naifeng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3575,
+       "end_char": 3731
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Drug-Target Binding Affinity Prediction In A Continuous Latent Space Using Variational Autoencoders",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lingling Zhao;Yan Zhu;Naifeng Wen;Chunyu Wang;Junjie Wang;Yongfeng Yuan",
+    "id": "out-ef493e245e3f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Drug-Target Binding Affinity Prediction In A Continuous Latent Space Using Variational Autoencoders — Lingling Zhao;Yan Zhu;Naifeng Wen;Chunyu Wang;Junjie Wang;Yongfeng Yuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3736,
+       "end_char": 3915
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Learning representations for gene ontology terms by jointly encoding graph structure and textual node descriptors",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lingling Zhao;Huiting Sun;Xinyi Cao;Naifeng Wen;Junjie Wang;Chunyu Wang",
+    "id": "out-389abd081eba",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Learning representations for gene ontology terms by jointly encoding graph structure and textual node descriptors — Lingling Zhao;Huiting Sun;Xinyi Cao;Naifeng Wen;Junjie Wang;Chunyu Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3920,
+       "end_char": 4113
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于结构感知的蛋白质-配体结合亲和力预测方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王春宇;朱燕;赵玲玲;王俊杰",
+    "id": "out-1f6fbbfd117b",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于结构感知的蛋白质-配体结合亲和力预测方法及系统 — 王春宇;朱燕;赵玲玲;王俊杰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4118,
+       "end_char": 4166
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PPII-AEAT: Prediction of protein-protein interaction inhibitors based on autoencoders with adversarial training",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zitong Zhang;Lingling Zhao;Mengyao Gao;Yuanlong Chen;Junjie Wang;Chunyu Wang",
+    "id": "out-7aed23ed9422",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PPII-AEAT: Prediction of protein-protein interaction inhibitors based on autoencoders with adversarial training — Zitong Zhang;Lingling Zhao;Mengyao Gao;Yuanlong Chen;Junjie Wang;Chunyu Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4171,
+       "end_char": 4367
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Using a Stacked Ensemble Learning Framework to Predict Modulators of Protein–Protein Interactions",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Mengyao Gao;Lingling Zhao;Zitong Zhang;Junjie Wang;Chunyu Wang",
+    "id": "out-15abee646212",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Using a Stacked Ensemble Learning Framework to Predict Modulators of Protein–Protein Interactions — Mengyao Gao;Lingling Zhao;Zitong Zhang;Junjie Wang;Chunyu Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4372,
+       "end_char": 4540
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multimodal Contrastive Learning for Protein-Protein Interaction Inhibitor Prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Zitong;Wang Zhixian;Zhao Lingling;Wang Junjie;Wang Chunyu",
+    "id": "out-5ff47b691a34",
+    "evidence": [
+     {
+      "quote": "[会议论文] Multimodal Contrastive Learning for Protein-Protein Interaction Inhibitor Prediction — Zhang Zitong;Wang Zhixian;Zhao Lingling;Wang Junjie;Wang Chunyu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4546,
+       "end_char": 4702
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DataDTA: a multi-feature and dual-interaction aggregation framework for drug-target binding affinity prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yan Zhu;Lingling Zhao;Naifeng Wen;Junjie Wang;Chunyu Wang",
+    "id": "out-e5c9dff22f9e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] DataDTA: a multi-feature and dual-interaction aggregation framework for drug-target binding affinity prediction — Yan Zhu;Lingling Zhao;Naifeng Wen;Junjie Wang;Chunyu Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4708,
+       "end_char": 4885
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于对抗训练自编码器架构的分子属性预测方法及设备",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王春宇;张梓童;赵玲玲;王俊杰",
+    "id": "out-80524b54081f",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于对抗训练自编码器架构的分子属性预测方法及设备 — 王春宇;张梓童;赵玲玲;王俊杰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4891,
+       "end_char": 4939
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ELECTRA-DTA: a new compound-protein binding affinity prediction model based on the contextualized sequence encoding",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Junjie;Wen Naifeng;Wang Chunyu;Zhao Lingling;Cheng Liang",
+    "id": "out-dbf7ee6cd7d0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ELECTRA-DTA: a new compound-protein binding affinity prediction model based on the contextualized sequence encoding — Wang Junjie;Wen Naifeng;Wang Chunyu;Zhao Lingling;Cheng Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4945,
+       "end_char": 5130
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Brief Review of Protein--Ligand Interaction Prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Lingling;Zhu·Yan;Wang·Junjie;Wen·Naifeng;Wang·Chunyu;Cheng·Liang",
+    "id": "out-9c30b2752b4b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Brief Review of Protein--Ligand Interaction Prediction — Zhao·Lingling;Zhu·Yan;Wang·Junjie;Wen·Naifeng;Wang·Chunyu;Cheng·Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5136,
+       "end_char": 5270
+      },
+      "version": "80b1e418647bb58201f1"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 14,
-    "listed": 14,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 10,
-        "extracted": 10
-      },
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 14,
+   "listed": 14,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 10,
+     "extracted": 10
     },
-    "consistent": true
+    "专利": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "80b1e418647bb58201f1",
+ "source": {
+  "rel": "2022_2025_62171164_赵玲玲_面向药物发现的多视角化合物-蛋白质作用表示与预测.md",
+  "title": "2022_2025_62171164_赵玲玲_面向药物发现的多视角化合物-蛋白质作用表示与预测",
+  "kind": "text",
+  "sha256": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.589954+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_62171164_赵玲玲_面向药物发现的多视角化合物-蛋白质作用表示与预测.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+  "text_sha256": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "面向药物发现的多视角化合物-蛋白质作用表示与预测",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 面向药物发现的多视角化合物-蛋白质作用表示与预测",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62171164",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 62171164",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "哈尔滨工业大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 哈尔滨工业大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "赵玲玲",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 赵玲玲",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62171164"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "57.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 57.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:47:56.569888+00:00",
+   "ended_at": "2026-12-04T02:48:16.667334+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "0b9d5ab18166204ba0646bd62270d3ab841d65ae720a85afe1fde1f702e0000b",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:48:16.672665+00:00"
 }

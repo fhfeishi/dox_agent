@@ -1,255 +1,454 @@
 {
-  "doc_id": "6f68e1d236ec5c31eff5",
-  "version": "0e9567e36d954d9d0f51",
-  "source_hash": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+ "doc_id": "6f68e1d236ec5c31eff5",
+ "version": "0e9567e36d954d9d0f51",
+ "source_hash": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:45:44.051396+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-be7410ac812c",
-          "name": "甲状腺相关眼病辅助诊断",
-          "desc": "TAO是最常见的眼眶病",
-          "evidence": [
-            {
-              "quote": "甲状腺相关眼病（TAO）是最常见的眼眶病，属自身免疫疾病",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 670,
-                "end_char": 697
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-13759ccc7663",
-          "name": "非专业医师易漏诊误诊误治",
-          "desc": "难以早期诊断和准确分期分度",
-          "evidence": [
-            {
-              "quote": "易被非此专业的医师漏诊、误诊、误治，主要是难以早期诊断和准确分期、分度",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 769,
-                "end_char": 803
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e3f1963fcac7",
-          "name": "眼睛定位与角膜巩膜分割模型",
-          "desc": "U-Net",
-          "evidence": [
-            {
-              "quote": "对于角膜/巩膜的语义分割，U-Net分割模型的准确率分别达到0.93和0.87",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3387,
-                "end_char": 3425
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-be7410ac812c",
+      "name": "甲状腺相关眼病辅助诊断",
+      "desc": "TAO是最常见的眼眶病",
+      "evidence": [
+       {
+        "quote": "甲状腺相关眼病（TAO）是最常见的眼眶病，属自身免疫疾病",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 670,
+         "end_char": 697
         },
-        {
-          "id": "item-fa2fe48c906b",
-          "name": "TAO多体征诊断系统",
-          "desc": "7种体征识别",
-          "evidence": [
-            {
-              "quote": "通过多个阶段的深度学习模型预测，能够有效地识别7种TAO体征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3428,
-                "end_char": 3457
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-80707e86892e",
-          "name": "眼眶CT二维图像诊断",
-          "desc": "仍需更多数据",
-          "evidence": [
-            {
-              "quote": "基于二维CT图像的人工智能诊断TAO诊断系统仍需要更多的数据和训练来提高其诊断性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3828,
-                "end_char": 3868
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "0e9567e36d954d9d0f51"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8d0cb2c0a58c",
-          "name": "眼睛定位模型准确度",
-          "desc": "0.98",
-          "evidence": [
-            {
-              "quote": "在阈值IoU>0.5的情况下，眼睛定位模型的准确度达到0.98",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3325,
-                "end_char": 3355
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-13759ccc7663",
+      "name": "非专业医师易漏诊误诊误治",
+      "desc": "难以早期诊断和准确分期分度",
+      "evidence": [
+       {
+        "quote": "易被非此专业的医师漏诊、误诊、误治，主要是难以早期诊断和准确分期、分度",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 769,
+         "end_char": 803
         },
-        {
-          "id": "item-2840e95670a6",
-          "name": "TAO体征识别性能",
-          "desc": "总平均AUC>0.85，F1 score>0.80",
-          "evidence": [
-            {
-              "quote": "总平均AUCs>0.85（95%CI），F1 score>0.80",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3550,
-                "end_char": 3582
-              },
-              "version": "0e9567e36d954d9d0f51"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "0e9567e36d954d9d0f51"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e3f1963fcac7",
+      "name": "眼睛定位与角膜巩膜分割模型",
+      "desc": "U-Net",
+      "evidence": [
+       {
+        "quote": "对于角膜/巩膜的语义分割，U-Net分割模型的准确率分别达到0.93和0.87",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3387,
+         "end_char": 3425
+        },
+        "version": "0e9567e36d954d9d0f51"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fa2fe48c906b",
+      "name": "TAO多体征诊断系统",
+      "desc": "7种体征识别",
+      "evidence": [
+       {
+        "quote": "通过多个阶段的深度学习模型预测，能够有效地识别7种TAO体征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3428,
+         "end_char": 3457
+        },
+        "version": "0e9567e36d954d9d0f51"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-80707e86892e",
+      "name": "眼眶CT二维图像诊断",
+      "desc": "仍需更多数据",
+      "evidence": [
+       {
+        "quote": "基于二维CT图像的人工智能诊断TAO诊断系统仍需要更多的数据和训练来提高其诊断性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3828,
+         "end_char": 3868
+        },
+        "version": "0e9567e36d954d9d0f51"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8d0cb2c0a58c",
+      "name": "眼睛定位模型准确度",
+      "desc": "0.98",
+      "evidence": [
+       {
+        "quote": "在阈值IoU>0.5的情况下，眼睛定位模型的准确度达到0.98",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3325,
+         "end_char": 3355
+        },
+        "version": "0e9567e36d954d9d0f51"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-2840e95670a6",
+      "name": "TAO体征识别性能",
+      "desc": "总平均AUC>0.85，F1 score>0.80",
+      "evidence": [
+       {
+        "quote": "总平均AUCs>0.85（95%CI），F1 score>0.80",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3550,
+         "end_char": 3582
+        },
+        "version": "0e9567e36d954d9d0f51"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于外观照的甲状腺相关眼病及体征识别系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "黄潇;魏锐利;琚烈;杨志文;熊健皓;王欣;赵昕;戈宗元;陈羽中;和超;张大磊",
-      "id": "out-324360d89f19",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于外观照的甲状腺相关眼病及体征识别系统 — 黄潇;魏锐利;琚烈;杨志文;熊健皓;王欣;赵昕;戈宗元;陈羽中;和超;张大磊",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3997,
-            "end_char": 4064
-          },
-          "version": "0e9567e36d954d9d0f51"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "甲状腺相关眼病一本通",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "魏锐利;黄潇;陆燕;王浩",
-      "id": "out-172900ef9c2d",
-      "evidence": [
-        {
-          "quote": "[专著] 甲状腺相关眼病一本通 — 魏锐利;黄潇;陆燕;王浩",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4069,
-            "end_char": 4098
-          },
-          "version": "0e9567e36d954d9d0f51"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A novel homozygous mutation (p.N958K) ofSLC12A3in Gitelman syndrome is associated with endoplasmic reticulum stress",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang W.;Huang X.;Liu Y.;Lv Q.;Li T.;Song Y.;Zhang X.;Chen X.;Shi Y.",
-      "id": "out-a22d02b62932",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A novel homozygous mutation (p.N958K) ofSLC12A3in Gitelman syndrome is associated with endoplasmic reticulum stress — Tang W.;Huang X.;Liu Y.;Lv Q.;Li T.;Song Y.;Zhang X.;Chen X.;Shi Y.",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4103,
-            "end_char": 4294
-          },
-          "version": "0e9567e36d954d9d0f51"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于外观照的甲状腺相关眼病及体征识别系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "黄潇;魏锐利;琚烈;杨志文;熊健皓;王欣;赵昕;戈宗元;陈羽中;和超;张大磊",
+    "id": "out-324360d89f19",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于外观照的甲状腺相关眼病及体征识别系统 — 黄潇;魏锐利;琚烈;杨志文;熊健皓;王欣;赵昕;戈宗元;陈羽中;和超;张大磊",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3997,
+       "end_char": 4064
+      },
+      "version": "0e9567e36d954d9d0f51"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "甲状腺相关眼病一本通",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "魏锐利;黄潇;陆燕;王浩",
+    "id": "out-172900ef9c2d",
+    "evidence": [
+     {
+      "quote": "[专著] 甲状腺相关眼病一本通 — 魏锐利;黄潇;陆燕;王浩",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4069,
+       "end_char": 4098
+      },
+      "version": "0e9567e36d954d9d0f51"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A novel homozygous mutation (p.N958K) ofSLC12A3in Gitelman syndrome is associated with endoplasmic reticulum stress",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang W.;Huang X.;Liu Y.;Lv Q.;Li T.;Song Y.;Zhang X.;Chen X.;Shi Y.",
+    "id": "out-a22d02b62932",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A novel homozygous mutation (p.N958K) ofSLC12A3in Gitelman syndrome is associated with endoplasmic reticulum stress — Tang W.;Huang X.;Liu Y.;Lv Q.;Li T.;Song Y.;Zhang X.;Chen X.;Shi Y.",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4103,
+       "end_char": 4294
+      },
+      "version": "0e9567e36d954d9d0f51"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "0e9567e36d954d9d0f51",
+ "source": {
+  "rel": "2019_2021_81800865_黄潇_基于大数据深度学习的甲状腺相关眼病辅助诊断算法的研究.md",
+  "title": "2019_2021_81800865_黄潇_基于大数据深度学习的甲状腺相关眼病辅助诊断算法的研究",
+  "kind": "text",
+  "sha256": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.016240+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2021_81800865_黄潇_基于大数据深度学习的甲状腺相关眼病辅助诊断算法的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+  "text_sha256": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于大数据深度学习的甲状腺相关眼病辅助诊断算法的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于大数据深度学习的甲状腺相关眼病辅助诊断算法的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "81800865",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 81800865",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第二军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国人民解放军第二军医大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "黄潇",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 黄潇",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2019-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2021-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81800865"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "21.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 21.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:12:23.524240+00:00",
+   "ended_at": "2026-12-04T03:12:39.206762+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "7dea20adcd6b056058881c0491cef41e88e7e1a8fa57509192d955de96904efd",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:12:39.213252+00:00"
 }

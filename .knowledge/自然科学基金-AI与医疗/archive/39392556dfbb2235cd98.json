@@ -1,342 +1,541 @@
 {
-  "doc_id": "39392556dfbb2235cd98",
-  "version": "44c06c04cbb8a1eef6c6",
-  "source_hash": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+ "doc_id": "39392556dfbb2235cd98",
+ "version": "44c06c04cbb8a1eef6c6",
+ "source_hash": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:38:31.856228+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a4168afb6d42",
-          "name": "癫痫多源数据辅助诊断",
-          "desc": "癫痫早期诊断依赖经验丰富的医生",
-          "evidence": [
-            {
-              "quote": "目前癫痫早期诊断还是依赖经验丰富的医生人工给出，存在主观性强、效率低等问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2916,
-                "end_char": 2952
-              },
-              "version": "44c06c04cbb8a1eef6c6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-68c26b59dbaf",
-          "name": "目标域标注样本不足致性能下降",
-          "desc": "癫痫诊断标注稀缺",
-          "evidence": [
-            {
-              "quote": "从源域迁移有用知识以解决目标域标注训练样本严重不足导致性能下降的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3124,
-                "end_char": 3157
-              },
-              "version": "44c06c04cbb8a1eef6c6"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cb20b831e892",
-          "name": "基于核岭回归的归纳式纵向迁移学习",
-          "desc": "迁移源域知识",
-          "evidence": [
-            {
-              "quote": "提出基于核岭回归的归纳式迁移学习方法，从源域迁移有用知识以解决目标域标注训练样本严重不足导致性能下降的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3105,
-                "end_char": 3157
-              },
-              "version": "44c06c04cbb8a1eef6c6"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a4168afb6d42",
+      "name": "癫痫多源数据辅助诊断",
+      "desc": "癫痫早期诊断依赖经验丰富的医生",
+      "evidence": [
+       {
+        "quote": "目前癫痫早期诊断还是依赖经验丰富的医生人工给出，存在主观性强、效率低等问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2916,
+         "end_char": 2952
         },
-        {
-          "id": "item-fcdc7517d8e0",
-          "name": "基于扩展LSR的广义归纳式迁移学习框架",
-          "desc": "兼容神经网络、TSK模糊系统、核方法",
-          "evidence": [
-            {
-              "quote": "研究设计基于扩展LSR的广义归纳式迁移学习框架，兼容神经网络、TSK模糊系统、核方法等多种基模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3166,
-                "end_char": 3213
-              },
-              "version": "44c06c04cbb8a1eef6c6"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-da652d56ab85",
-          "name": "基于互监督效用的多视角学习",
-          "desc": "横向迁移",
-          "evidence": [
-            {
-              "quote": "研究构建基于互监督效用的多视角学习方法，引入划分级辅助信息与视角间互监督机制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3244,
-                "end_char": 3281
-              },
-              "version": "44c06c04cbb8a1eef6c6"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "44c06c04cbb8a1eef6c6"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-68c26b59dbaf",
+      "name": "目标域标注样本不足致性能下降",
+      "desc": "癫痫诊断标注稀缺",
+      "evidence": [
+       {
+        "quote": "从源域迁移有用知识以解决目标域标注训练样本严重不足导致性能下降的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3124,
+         "end_char": 3157
+        },
+        "version": "44c06c04cbb8a1eef6c6"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cb20b831e892",
+      "name": "基于核岭回归的归纳式纵向迁移学习",
+      "desc": "迁移源域知识",
+      "evidence": [
+       {
+        "quote": "提出基于核岭回归的归纳式迁移学习方法，从源域迁移有用知识以解决目标域标注训练样本严重不足导致性能下降的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3105,
+         "end_char": 3157
+        },
+        "version": "44c06c04cbb8a1eef6c6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fcdc7517d8e0",
+      "name": "基于扩展LSR的广义归纳式迁移学习框架",
+      "desc": "兼容神经网络、TSK模糊系统、核方法",
+      "evidence": [
+       {
+        "quote": "研究设计基于扩展LSR的广义归纳式迁移学习框架，兼容神经网络、TSK模糊系统、核方法等多种基模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3166,
+         "end_char": 3213
+        },
+        "version": "44c06c04cbb8a1eef6c6"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-da652d56ab85",
+      "name": "基于互监督效用的多视角学习",
+      "desc": "横向迁移",
+      "evidence": [
+       {
+        "quote": "研究构建基于互监督效用的多视角学习方法，引入划分级辅助信息与视角间互监督机制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3244,
+         "end_char": 3281
+        },
+        "version": "44c06c04cbb8a1eef6c6"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Weighted adaptively ensemble clustering method based on fuzzy Co-association matrix",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "卞则康;瞿佳;周洁;姜志彬;王士同",
-      "id": "out-d12a29ce796f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Weighted adaptively ensemble clustering method based on fuzzy Co-association matrix — 卞则康;瞿佳;周洁;姜志彬;王士同",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3463,
-            "end_char": 3572
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An Improved Ensemble Learning Regression Algorithm for Electricity Demand Forecasting with Symmetric Experimental Evaluation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "周洁;闫培盛;卞则康;姜志彬;余冬华",
-      "id": "out-744a41f84a1d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An Improved Ensemble Learning Regression Algorithm for Electricity Demand Forecasting with Symmetric Experimental Evaluation — 周洁;闫培盛;卞则康;姜志彬;余冬华",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3577,
-            "end_char": 3728
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Motor Imagery EEG Identification Using Kernel-Ridge Regression-Based Inductive Transfer Learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiang Zhibin;Zhang Ning;Chen Guanghai;Yu Donghua;Zhou Jie",
-      "id": "out-2adf75911e66",
-      "evidence": [
-        {
-          "quote": "[会议论文] Motor Imagery EEG Identification Using Kernel-Ridge Regression-Based Inductive Transfer Learning — Jiang Zhibin;Zhang Ning;Chen Guanghai;Yu Donghua;Zhou Jie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3733,
-            "end_char": 3895
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Divide-and-Merge Parallel Hierarchical Ensemble DNNs with Local Knowledge Augmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "姜志彬;董帅;刘凯宁;周洁;张雄涛",
-      "id": "out-8aa974d781d4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Divide-and-Merge Parallel Hierarchical Ensemble DNNs with Local Knowledge Augmentation — 姜志彬;董帅;刘凯宁;周洁;张雄涛",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3900,
-            "end_char": 4012
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Recognition of MI-EEG signals using extended-LSR-based inductive transfer learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "姜志彬;胡珂立;瞿佳;卞则康;余冬华;周洁",
-      "id": "out-a22bcc4c0588",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Recognition of MI-EEG signals using extended-LSR-based inductive transfer learning — 姜志彬;胡珂立;瞿佳;卞则康;余冬华;周洁",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4017,
-            "end_char": 4129
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Fuzzy Ensemble Clustering Method via Learning Enhanced Fuzzy Connective Matrices",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Bian Zekang;Dai Qidong;Qu Jia;Zhang Te;Jiang Zhibin;Zhou Jie;Deng Zhaohong;Wang Shitong",
-      "id": "out-43189015d860",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Fuzzy Ensemble Clustering Method via Learning Enhanced Fuzzy Connective Matrices — Bian Zekang;Dai Qidong;Qu Jia;Zhang Te;Jiang Zhibin;Zhou Jie;Deng Zhaohong;Wang Shitong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4134,
-            "end_char": 4310
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Takagi–Sugeno–Kang Fuzzy Clustering by Direct Fuzzy Inference on Fuzzy Rules",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Gu Suhang;Chou Yongxin;Zhou Jie;Jiang Zhibin;Lu Mingli",
-      "id": "out-c94bce2cca46",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Takagi–Sugeno–Kang Fuzzy Clustering by Direct Fuzzy Inference on Fuzzy Rules — Gu Suhang;Chou Yongxin;Zhou Jie;Jiang Zhibin;Lu Mingli",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4315,
-            "end_char": 4454
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-View Utility-Based Clustering: A Mutually Supervised Perspective",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "姜志彬;周洁;王士同",
-      "id": "out-f70dabcff686",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-View Utility-Based Clustering: A Mutually Supervised Perspective — 姜志彬;周洁;王士同",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4459,
-            "end_char": 4548
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Weighted adaptively ensemble clustering method based on fuzzy Co-association matrix",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "卞则康;瞿佳;周洁;姜志彬;王士同",
+    "id": "out-d12a29ce796f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Weighted adaptively ensemble clustering method based on fuzzy Co-association matrix — 卞则康;瞿佳;周洁;姜志彬;王士同",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3463,
+       "end_char": 3572
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An Improved Ensemble Learning Regression Algorithm for Electricity Demand Forecasting with Symmetric Experimental Evaluation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "周洁;闫培盛;卞则康;姜志彬;余冬华",
+    "id": "out-744a41f84a1d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An Improved Ensemble Learning Regression Algorithm for Electricity Demand Forecasting with Symmetric Experimental Evaluation — 周洁;闫培盛;卞则康;姜志彬;余冬华",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3577,
+       "end_char": 3728
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Motor Imagery EEG Identification Using Kernel-Ridge Regression-Based Inductive Transfer Learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiang Zhibin;Zhang Ning;Chen Guanghai;Yu Donghua;Zhou Jie",
+    "id": "out-2adf75911e66",
+    "evidence": [
+     {
+      "quote": "[会议论文] Motor Imagery EEG Identification Using Kernel-Ridge Regression-Based Inductive Transfer Learning — Jiang Zhibin;Zhang Ning;Chen Guanghai;Yu Donghua;Zhou Jie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3733,
+       "end_char": 3895
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Divide-and-Merge Parallel Hierarchical Ensemble DNNs with Local Knowledge Augmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "姜志彬;董帅;刘凯宁;周洁;张雄涛",
+    "id": "out-8aa974d781d4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Divide-and-Merge Parallel Hierarchical Ensemble DNNs with Local Knowledge Augmentation — 姜志彬;董帅;刘凯宁;周洁;张雄涛",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3900,
+       "end_char": 4012
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Recognition of MI-EEG signals using extended-LSR-based inductive transfer learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "姜志彬;胡珂立;瞿佳;卞则康;余冬华;周洁",
+    "id": "out-a22bcc4c0588",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Recognition of MI-EEG signals using extended-LSR-based inductive transfer learning — 姜志彬;胡珂立;瞿佳;卞则康;余冬华;周洁",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4017,
+       "end_char": 4129
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Fuzzy Ensemble Clustering Method via Learning Enhanced Fuzzy Connective Matrices",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Bian Zekang;Dai Qidong;Qu Jia;Zhang Te;Jiang Zhibin;Zhou Jie;Deng Zhaohong;Wang Shitong",
+    "id": "out-43189015d860",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Fuzzy Ensemble Clustering Method via Learning Enhanced Fuzzy Connective Matrices — Bian Zekang;Dai Qidong;Qu Jia;Zhang Te;Jiang Zhibin;Zhou Jie;Deng Zhaohong;Wang Shitong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4134,
+       "end_char": 4310
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Takagi–Sugeno–Kang Fuzzy Clustering by Direct Fuzzy Inference on Fuzzy Rules",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Gu Suhang;Chou Yongxin;Zhou Jie;Jiang Zhibin;Lu Mingli",
+    "id": "out-c94bce2cca46",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Takagi–Sugeno–Kang Fuzzy Clustering by Direct Fuzzy Inference on Fuzzy Rules — Gu Suhang;Chou Yongxin;Zhou Jie;Jiang Zhibin;Lu Mingli",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4315,
+       "end_char": 4454
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-View Utility-Based Clustering: A Mutually Supervised Perspective",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "姜志彬;周洁;王士同",
+    "id": "out-f70dabcff686",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-View Utility-Based Clustering: A Mutually Supervised Perspective — 姜志彬;周洁;王士同",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4459,
+       "end_char": 4548
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "机器学习算法对提高癫痫诊断的效率和精度具有重要作用，但现有算法未模拟医生利用多源数据的诊断过程，导致临床应用效果不佳。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-38a095abef95",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "机器学习算法对提高癫痫诊断的效率和精度具有重要作用，但现有算法未模拟医生利用多源数据的诊断过程，导致临床应用效果不佳。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 648,
-            "end_char": 706
-          },
-          "version": "44c06c04cbb8a1eef6c6"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "机器学习算法对提高癫痫诊断的效率和精度具有重要作用，但现有算法未模拟医生利用多源数据的诊断过程，导致临床应用效果不佳。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-38a095abef95",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "机器学习算法对提高癫痫诊断的效率和精度具有重要作用，但现有算法未模拟医生利用多源数据的诊断过程，导致临床应用效果不佳。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 648,
+       "end_char": 706
+      },
+      "version": "44c06c04cbb8a1eef6c6"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "44c06c04cbb8a1eef6c6",
+ "source": {
+  "rel": "2023_2025_62206177_姜志彬_面向多源数据癫痫辅助诊断的纵横迁移学习方法研究.md",
+  "title": "2023_2025_62206177_姜志彬_面向多源数据癫痫辅助诊断的纵横迁移学习方法研究",
+  "kind": "text",
+  "sha256": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.409639+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62206177_姜志彬_面向多源数据癫痫辅助诊断的纵横迁移学习方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+  "text_sha256": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "面向多源数据癫痫辅助诊断的纵横迁移学习方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 面向多源数据癫痫辅助诊断的纵横迁移学习方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62206177",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 62206177 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 630 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "绍兴大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 绍兴大学 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "姜志彬",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 姜志彬 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62206177"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 30.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:39:31.454783+00:00",
+   "ended_at": "2026-12-04T02:39:48.559819+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "83e15eaaa2fbdb0e1b2f744cb021b3fae8aec9d597c13252d53d2372108f20df",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:39:48.567927+00:00"
 }

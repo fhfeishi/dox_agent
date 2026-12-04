@@ -1,211 +1,340 @@
 {
-  "doc_id": "adb7be41fabcdb0d3679",
-  "version": "5b28f639f0c4089a69bc",
-  "source_hash": "7816a17d21fa3d41a932b156ad1a99491be1fecd87303ac2fa7620fd90285434",
+ "doc_id": "adb7be41fabcdb0d3679",
+ "version": "5b28f639f0c4089a69bc",
+ "source_hash": "7816a17d21fa3d41a932b156ad1a99491be1fecd87303ac2fa7620fd90285434",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.532915+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-204319999f06",
-          "name": "乳腺癌分子分型预测",
-          "desc": "分子分型对术前治疗与预后关键",
-          "evidence": [
-            {
-              "quote": "乳腺癌分子分型预测对患者术前治疗方案选择及预后起着至关重要的作用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2195,
-                "end_char": 2226
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-374db1800b59",
-          "name": "单模态影像组学特征提取效率低、预测精度不高、易过拟合",
-          "desc": "现有研究",
-          "evidence": [
-            {
-              "quote": "目前基于影像组学的乳腺癌分子分型研究主要利用单模态医学影像，存在特征提取效率低下、模型预测精度不高、易产生过拟合等问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 695,
-                "end_char": 753
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7ce6d0985b5c",
-          "name": "类别中心原型对齐器无监督领域自适应分割算法",
-          "desc": "解决领域偏移与类别样本不平衡",
-          "evidence": [
-            {
-              "quote": "提出了一种基于类别中心原型对齐器的无监督领域自适应医学图像分割算法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2324,
-                "end_char": 2356
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-204319999f06",
+      "name": "乳腺癌分子分型预测",
+      "desc": "分子分型对术前治疗与预后关键",
+      "evidence": [
+       {
+        "quote": "乳腺癌分子分型预测对患者术前治疗方案选择及预后起着至关重要的作用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2195,
+         "end_char": 2226
         },
-        {
-          "id": "item-d15837b82ce0",
-          "name": "注意力与自适应图卷积组学特征提取方法",
-          "desc": "融合样本关系",
-          "evidence": [
-            {
-              "quote": "提出了可用于融合样本关系的基于注意力机制与自适应图卷积的组学特征提取方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2467,
-                "end_char": 2502
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ],
-          "role": "关键创新"
+        "version": "5b28f639f0c4089a69bc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-374db1800b59",
+      "name": "单模态影像组学特征提取效率低、预测精度不高、易过拟合",
+      "desc": "现有研究",
+      "evidence": [
+       {
+        "quote": "目前基于影像组学的乳腺癌分子分型研究主要利用单模态医学影像，存在特征提取效率低下、模型预测精度不高、易产生过拟合等问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 695,
+         "end_char": 753
         },
-        {
-          "id": "item-44d51bf1f3f9",
-          "name": "跨模态张量融合与注意力融合",
-          "desc": "多模态互补信息",
-          "evidence": [
-            {
-              "quote": "提出了可用于捕获标签域不同模态之间高阶关系的跨模态张量融合法和可用于自动学习不同组学特征权重的注意力融合方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2552,
-                "end_char": 2605
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "5b28f639f0c4089a69bc"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-de81855c576d",
-          "name": "模块化乳腺癌分子分型预测系统",
-          "desc": "Python与MATLAB开发",
-          "evidence": [
-            {
-              "quote": "最后利用Python、MATLAB等编程语言，开发了模块化的乳腺癌分子分型预测系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2639,
-                "end_char": 2679
-              },
-              "version": "5b28f639f0c4089a69bc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7ce6d0985b5c",
+      "name": "类别中心原型对齐器无监督领域自适应分割算法",
+      "desc": "解决领域偏移与类别样本不平衡",
+      "evidence": [
+       {
+        "quote": "提出了一种基于类别中心原型对齐器的无监督领域自适应医学图像分割算法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2324,
+         "end_char": 2356
+        },
+        "version": "5b28f639f0c4089a69bc"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d15837b82ce0",
+      "name": "注意力与自适应图卷积组学特征提取方法",
+      "desc": "融合样本关系",
+      "evidence": [
+       {
+        "quote": "提出了可用于融合样本关系的基于注意力机制与自适应图卷积的组学特征提取方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2467,
+         "end_char": 2502
+        },
+        "version": "5b28f639f0c4089a69bc"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-44d51bf1f3f9",
+      "name": "跨模态张量融合与注意力融合",
+      "desc": "多模态互补信息",
+      "evidence": [
+       {
+        "quote": "提出了可用于捕获标签域不同模态之间高阶关系的跨模态张量融合法和可用于自动学习不同组学特征权重的注意力融合方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2552,
+         "end_char": 2605
+        },
+        "version": "5b28f639f0c4089a69bc"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-de81855c576d",
+      "name": "模块化乳腺癌分子分型预测系统",
+      "desc": "Python与MATLAB开发",
+      "evidence": [
+       {
+        "quote": "最后利用Python、MATLAB等编程语言，开发了模块化的乳腺癌分子分型预测系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2639,
+         "end_char": 2679
+        },
+        "version": "5b28f639f0c4089a69bc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于多组学癌症分型的数据处理方法、装置及设备",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "巩萍;程磊;李亚男;孟傲;葛海涛;陈洁;徐禹勰;曹逸;邵志猛;吴雨杭;陈铭;章龙珍",
-      "id": "out-a9f728554548",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于多组学癌症分型的数据处理方法、装置及设备 — 巩萍;程磊;李亚男;孟傲;葛海涛;陈洁;徐禹勰;曹逸;邵志猛;吴雨杭;陈铭;章龙珍",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2730,
-            "end_char": 2802
-          },
-          "version": "5b28f639f0c4089a69bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Unsupervised Domain Adaptation Network With Category-Centric Prototype Aligner for Biomedical Image Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ping Gong;Wenwen Yu;Qiuwen Sun;Ruohan Zhao;Junfeng Hu",
-      "id": "out-2cac91d3407d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Unsupervised Domain Adaptation Network With Category-Centric Prototype Aligner for Biomedical Image Segmentation — Ping Gong;Wenwen Yu;Qiuwen Sun;Ruohan Zhao;Junfeng Hu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2807,
-            "end_char": 2981
-          },
-          "version": "5b28f639f0c4089a69bc"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于多组学癌症分型的数据处理方法、装置及设备",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "巩萍;程磊;李亚男;孟傲;葛海涛;陈洁;徐禹勰;曹逸;邵志猛;吴雨杭;陈铭;章龙珍",
+    "id": "out-a9f728554548",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于多组学癌症分型的数据处理方法、装置及设备 — 巩萍;程磊;李亚男;孟傲;葛海涛;陈洁;徐禹勰;曹逸;邵志猛;吴雨杭;陈铭;章龙珍",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2730,
+       "end_char": 2802
+      },
+      "version": "5b28f639f0c4089a69bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Unsupervised Domain Adaptation Network With Category-Centric Prototype Aligner for Biomedical Image Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ping Gong;Wenwen Yu;Qiuwen Sun;Ruohan Zhao;Junfeng Hu",
+    "id": "out-2cac91d3407d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Unsupervised Domain Adaptation Network With Category-Centric Prototype Aligner for Biomedical Image Segmentation — Ping Gong;Wenwen Yu;Qiuwen Sun;Ruohan Zhao;Junfeng Hu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2807,
+       "end_char": 2981
+      },
+      "version": "5b28f639f0c4089a69bc"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5b28f639f0c4089a69bc",
+ "source": {
+  "rel": "2021_2023_82001987_巩萍_基于多模态影像组学的乳腺癌分子分型预测研究.md",
+  "title": "2021_2023_82001987_巩萍_基于多模态影像组学的乳腺癌分子分型预测研究",
+  "kind": "text",
+  "sha256": "7816a17d21fa3d41a932b156ad1a99491be1fecd87303ac2fa7620fd90285434",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.421364+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001987_巩萍_基于多模态影像组学的乳腺癌分子分型预测研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7816a17d21fa3d41a932b156ad1a99491be1fecd87303ac2fa7620fd90285434",
+  "text_sha256": "7816a17d21fa3d41a932b156ad1a99491be1fecd87303ac2fa7620fd90285434",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_82001987_巩萍_基于多模态影像组学的乳腺癌分子分型预测研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82001987",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "巩萍",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "徐州医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001987"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.815693+00:00",
+   "ended_at": "2026-12-04T03:39:58.815715+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.822060+00:00"
 }

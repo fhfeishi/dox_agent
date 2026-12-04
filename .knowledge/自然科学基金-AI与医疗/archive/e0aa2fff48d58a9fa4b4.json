@@ -1,293 +1,422 @@
 {
-  "doc_id": "e0aa2fff48d58a9fa4b4",
-  "version": "508bf088b5747a7c07db",
-  "source_hash": "d53bc2ef4e1f5c089a277e3e7700f2b5c32c2f4753c9cb68c36433cdda483027",
+ "doc_id": "e0aa2fff48d58a9fa4b4",
+ "version": "508bf088b5747a7c07db",
+ "source_hash": "d53bc2ef4e1f5c089a277e3e7700f2b5c32c2f4753c9cb68c36433cdda483027",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:43:07.242566+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d84565d962de",
-          "name": "头颈鳞癌免疫微环境术前评估与预后",
-          "desc": "影像组学免疫评分",
-          "evidence": [
-            {
-              "quote": "本项目旨在开创性地提供一种无创、定量的手段来评估头颈鳞癌的TIME，并辅助实现对患者预后的精确判断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2613,
-                "end_char": 2661
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4788e6b782ee",
-          "name": "缺乏有效的术前TIME评估方法",
-          "desc": "免疫评分需术后组织",
-          "evidence": [
-            {
-              "quote": "但目前缺乏有效的术前评估方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2598,
-                "end_char": 2611
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b55dc791c6ec",
-          "name": "CT影像组学新型免疫评分体系",
-          "desc": "喉癌，全瘤模型",
-          "evidence": [
-            {
-              "quote": "利用CT影像组学分析构建了一套新型的免疫评分体系，证实了传统的全瘤模型较生境模型在预测喉癌免疫评分上具有更高的可重复性和更优的性能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2684,
-                "end_char": 2748
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d84565d962de",
+      "name": "头颈鳞癌免疫微环境术前评估与预后",
+      "desc": "影像组学免疫评分",
+      "evidence": [
+       {
+        "quote": "本项目旨在开创性地提供一种无创、定量的手段来评估头颈鳞癌的TIME，并辅助实现对患者预后的精确判断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2613,
+         "end_char": 2661
         },
-        {
-          "id": "item-fddbd83c18b6",
-          "name": "T2WI与增强T1WI影像组学预测口腔癌TILs",
-          "desc": "逻辑回归，6个最佳特征",
-          "evidence": [
-            {
-              "quote": "基于联合两个序列筛选出6个最佳特征，采用逻辑回归分类器实现TILs水平的精准预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2859,
-                "end_char": 2898
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-a2f65de861f8",
-          "name": "CT影像组学预测免疫治疗反应",
-          "desc": "神经网络分类器，7个特征",
-          "evidence": [
-            {
-              "quote": "通过数据降维识别出7个最相关的影像组特征，而后采用神经网络分类器获得了最佳的预测效能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2959,
-                "end_char": 3000
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "508bf088b5747a7c07db"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-91acd298c572",
-          "name": "喉癌免疫评分预测",
-          "desc": "AUC 0.741，准确率75.5%",
-          "evidence": [
-            {
-              "quote": "其AUC值为0.741，准确率为75.5%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2750,
-                "end_char": 2770
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4788e6b782ee",
+      "name": "缺乏有效的术前TIME评估方法",
+      "desc": "免疫评分需术后组织",
+      "evidence": [
+       {
+        "quote": "但目前缺乏有效的术前评估方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2598,
+         "end_char": 2611
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "SCI论文5篇，专利2项",
-          "evidence": [
-            {
-              "quote": "我们发表了5篇SCI论文，申请了2项专利",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3107,
-                "end_char": 3126
-              },
-              "version": "508bf088b5747a7c07db"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "508bf088b5747a7c07db"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b55dc791c6ec",
+      "name": "CT影像组学新型免疫评分体系",
+      "desc": "喉癌，全瘤模型",
+      "evidence": [
+       {
+        "quote": "利用CT影像组学分析构建了一套新型的免疫评分体系，证实了传统的全瘤模型较生境模型在预测喉癌免疫评分上具有更高的可重复性和更优的性能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2684,
+         "end_char": 2748
+        },
+        "version": "508bf088b5747a7c07db"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fddbd83c18b6",
+      "name": "T2WI与增强T1WI影像组学预测口腔癌TILs",
+      "desc": "逻辑回归，6个最佳特征",
+      "evidence": [
+       {
+        "quote": "基于联合两个序列筛选出6个最佳特征，采用逻辑回归分类器实现TILs水平的精准预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2859,
+         "end_char": 2898
+        },
+        "version": "508bf088b5747a7c07db"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a2f65de861f8",
+      "name": "CT影像组学预测免疫治疗反应",
+      "desc": "神经网络分类器，7个特征",
+      "evidence": [
+       {
+        "quote": "通过数据降维识别出7个最相关的影像组特征，而后采用神经网络分类器获得了最佳的预测效能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2959,
+         "end_char": 3000
+        },
+        "version": "508bf088b5747a7c07db"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-91acd298c572",
+      "name": "喉癌免疫评分预测",
+      "desc": "AUC 0.741，准确率75.5%",
+      "evidence": [
+       {
+        "quote": "其AUC值为0.741，准确率为75.5%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2750,
+         "end_char": 2770
+        },
+        "version": "508bf088b5747a7c07db"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "SCI论文5篇，专利2项",
+      "evidence": [
+       {
+        "quote": "我们发表了5篇SCI论文，申请了2项专利",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3107,
+         "end_char": 3126
+        },
+        "version": "508bf088b5747a7c07db"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An MRI-based radiomics nomogram for detecting cervical esophagus invasion in hypopharyngeal squamous cell carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meng Qi;Yan Sha;Duo Zhang;Jiliang Ren",
-      "id": "out-ac34156e4b90",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An MRI-based radiomics nomogram for detecting cervical esophagus invasion in hypopharyngeal squamous cell carcinoma — Meng Qi;Yan Sha;Duo Zhang;Jiliang Ren",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3176,
-            "end_char": 3337
-          },
-          "version": "508bf088b5747a7c07db"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "鼻内翻性乳头状瘤识别系统、电子设备及存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "任继亮;齐萌;袁瑛",
-      "id": "out-695ee28f72bf",
-      "evidence": [
-        {
-          "quote": "[专利] 鼻内翻性乳头状瘤识别系统、电子设备及存储介质 — 任继亮;齐萌;袁瑛",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3342,
-            "end_char": 3380
-          },
-          "version": "508bf088b5747a7c07db"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of apparent diffusion coefficient histogram-based nomogram for predicting malignant transformation of sinonasal inverted papilloma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meng Qi;Zhipeng Xia;Fang Zhang;Yan Sha;Jiliang Ren",
-      "id": "out-5ec5447b05e0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of apparent diffusion coefficient histogram-based nomogram for predicting malignant transformation of sinonasal inverted papilloma — Meng Qi;Zhipeng Xia;Fang Zhang;Yan Sha;Jiliang Ren",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3385,
-            "end_char": 3601
-          },
-          "version": "508bf088b5747a7c07db"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Machine learning-based MRI radiomics  for assessing the level of tumor infiltrating  lymphocytes in oral tongue squamous cell  carcinoma: a pilot study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiliang Ren;Gongxin Yang;Yang Song;Chunye Zhang;Ying Yuan",
-      "id": "out-daec4add296b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Machine learning-based MRI radiomics  for assessing the level of tumor infiltrating  lymphocytes in oral tongue squamous cell  carcinoma: a pilot study — Jiliang Ren;Gongxin Yang;Yang Song;Chunye Zhang;Ying Yuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3606,
-            "end_char": 3823
-          },
-          "version": "508bf088b5747a7c07db"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Computed tomography radiomics reveals prognostic value of immunophenotyping in laryngeal squamous cell carcinoma: a comparison of whole tumor- versus habitats-based approaches",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meng Qi;Weiding Zhou;Ying Yuan;Yang Song;Duo Zhang;Jiliang Ren",
-      "id": "out-3453d7821249",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Computed tomography radiomics reveals prognostic value of immunophenotyping in laryngeal squamous cell carcinoma: a comparison of whole tumor- versus habitats-based approaches — Meng Qi;Weiding Zhou;Ying Yuan;Yang Song;Duo Zhang;Jiliang Ren",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3828,
-            "end_char": 4074
-          },
-          "version": "508bf088b5747a7c07db"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An MRI-based radiomics nomogram for detecting cervical esophagus invasion in hypopharyngeal squamous cell carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meng Qi;Yan Sha;Duo Zhang;Jiliang Ren",
+    "id": "out-ac34156e4b90",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An MRI-based radiomics nomogram for detecting cervical esophagus invasion in hypopharyngeal squamous cell carcinoma — Meng Qi;Yan Sha;Duo Zhang;Jiliang Ren",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3176,
+       "end_char": 3337
+      },
+      "version": "508bf088b5747a7c07db"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "鼻内翻性乳头状瘤识别系统、电子设备及存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "任继亮;齐萌;袁瑛",
+    "id": "out-695ee28f72bf",
+    "evidence": [
+     {
+      "quote": "[专利] 鼻内翻性乳头状瘤识别系统、电子设备及存储介质 — 任继亮;齐萌;袁瑛",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3342,
+       "end_char": 3380
+      },
+      "version": "508bf088b5747a7c07db"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of apparent diffusion coefficient histogram-based nomogram for predicting malignant transformation of sinonasal inverted papilloma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meng Qi;Zhipeng Xia;Fang Zhang;Yan Sha;Jiliang Ren",
+    "id": "out-5ec5447b05e0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of apparent diffusion coefficient histogram-based nomogram for predicting malignant transformation of sinonasal inverted papilloma — Meng Qi;Zhipeng Xia;Fang Zhang;Yan Sha;Jiliang Ren",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3385,
+       "end_char": 3601
+      },
+      "version": "508bf088b5747a7c07db"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Machine learning-based MRI radiomics  for assessing the level of tumor infiltrating  lymphocytes in oral tongue squamous cell  carcinoma: a pilot study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiliang Ren;Gongxin Yang;Yang Song;Chunye Zhang;Ying Yuan",
+    "id": "out-daec4add296b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Machine learning-based MRI radiomics  for assessing the level of tumor infiltrating  lymphocytes in oral tongue squamous cell  carcinoma: a pilot study — Jiliang Ren;Gongxin Yang;Yang Song;Chunye Zhang;Ying Yuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3606,
+       "end_char": 3823
+      },
+      "version": "508bf088b5747a7c07db"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Computed tomography radiomics reveals prognostic value of immunophenotyping in laryngeal squamous cell carcinoma: a comparison of whole tumor- versus habitats-based approaches",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meng Qi;Weiding Zhou;Ying Yuan;Yang Song;Duo Zhang;Jiliang Ren",
+    "id": "out-3453d7821249",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Computed tomography radiomics reveals prognostic value of immunophenotyping in laryngeal squamous cell carcinoma: a comparison of whole tumor- versus habitats-based approaches — Meng Qi;Weiding Zhou;Ying Yuan;Yang Song;Duo Zhang;Jiliang Ren",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3828,
+       "end_char": 4074
+      },
+      "version": "508bf088b5747a7c07db"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "508bf088b5747a7c07db",
+ "source": {
+  "rel": "2022_2024_82101992_任继亮_基于多参数MRI影像组学的新型免疫评分体系在头颈鳞癌预后评估中的价值研究.md",
+  "title": "2022_2024_82101992_任继亮_基于多参数MRI影像组学的新型免疫评分体系在头颈鳞癌预后评估中的价值研究",
+  "kind": "text",
+  "sha256": "d53bc2ef4e1f5c089a277e3e7700f2b5c32c2f4753c9cb68c36433cdda483027",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.361540+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82101992_任继亮_基于多参数MRI影像组学的新型免疫评分体系在头颈鳞癌预后评估中的价值研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d53bc2ef4e1f5c089a277e3e7700f2b5c32c2f4753c9cb68c36433cdda483027",
+  "text_sha256": "d53bc2ef4e1f5c089a277e3e7700f2b5c32c2f4753c9cb68c36433cdda483027",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_82101992_任继亮_基于多参数MRI影像组学的新型免疫评分体系在头颈鳞癌预后评估中的价值研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82101992",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "任继亮",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82101992"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.164530+00:00",
+   "ended_at": "2026-12-04T03:40:00.164548+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.170270+00:00"
 }

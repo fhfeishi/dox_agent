@@ -1,577 +1,776 @@
 {
-  "doc_id": "4dec3c7c5969153db418",
-  "version": "c46975fa70d402f9153f",
-  "source_hash": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+ "doc_id": "4dec3c7c5969153db418",
+ "version": "c46975fa70d402f9153f",
+ "source_hash": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:41:37.608714+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ab81da126df9",
-          "name": "胰腺癌病理检测与多组学整合",
-          "desc": "深度卷积神经网络用于病理检测",
-          "evidence": [
-            {
-              "quote": "深度卷积神经网络为胰腺癌病理检测提供了新的技术路径",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2537,
-                "end_char": 2561
-              },
-              "version": "c46975fa70d402f9153f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6f3c850a472e",
-          "name": "病理样本构造不合理、模型优化不足、多组学融合不充分",
-          "desc": "检测精度与泛化受限",
-          "evidence": [
-            {
-              "quote": "临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2564,
-                "end_char": 2623
-              },
-              "version": "c46975fa70d402f9153f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-254609dbb04f",
-          "name": "滑动窗口与面具匹配样本构造方法",
-          "desc": "双尺度切片筛除低信息图块",
-          "evidence": [
-            {
-              "quote": "提出滑动窗口与面具匹配相结合的样本构造方法，通过299*299像素和512*512像素双尺度滑动窗口分割病理切片，筛除有效信息占比低于50%的图块",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2669,
-                "end_char": 2741
-              },
-              "version": "c46975fa70d402f9153f"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ab81da126df9",
+      "name": "胰腺癌病理检测与多组学整合",
+      "desc": "深度卷积神经网络用于病理检测",
+      "evidence": [
+       {
+        "quote": "深度卷积神经网络为胰腺癌病理检测提供了新的技术路径",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2537,
+         "end_char": 2561
         },
-        {
-          "id": "item-d0907eafffee",
-          "name": "递进式分组卷积目标检测模型",
-          "desc": "深度可分离卷积与分组卷积",
-          "evidence": [
-            {
-              "quote": "引入深度可分离卷积与分组卷积构建递进式分组卷积结构，在保证检测精度的前提下减少模型参数量",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2982,
-                "end_char": 3025
-              },
-              "version": "c46975fa70d402f9153f"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-a004cf161173",
-          "name": "病理图像与临床因素综合分期系统",
-          "desc": "预测化疗、免疫治疗应答",
-          "evidence": [
-            {
-              "quote": "联合病理图像特征与临床因素构建新型胰腺癌综合分期系统，实现对化疗、免疫治疗应答效果的精准预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3086,
-                "end_char": 3131
-              },
-              "version": "c46975fa70d402f9153f"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "c46975fa70d402f9153f"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6f3c850a472e",
+      "name": "病理样本构造不合理、模型优化不足、多组学融合不充分",
+      "desc": "检测精度与泛化受限",
+      "evidence": [
+       {
+        "quote": "临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2564,
+         "end_char": 2623
+        },
+        "version": "c46975fa70d402f9153f"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-254609dbb04f",
+      "name": "滑动窗口与面具匹配样本构造方法",
+      "desc": "双尺度切片筛除低信息图块",
+      "evidence": [
+       {
+        "quote": "提出滑动窗口与面具匹配相结合的样本构造方法，通过299*299像素和512*512像素双尺度滑动窗口分割病理切片，筛除有效信息占比低于50%的图块",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2669,
+         "end_char": 2741
+        },
+        "version": "c46975fa70d402f9153f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d0907eafffee",
+      "name": "递进式分组卷积目标检测模型",
+      "desc": "深度可分离卷积与分组卷积",
+      "evidence": [
+       {
+        "quote": "引入深度可分离卷积与分组卷积构建递进式分组卷积结构，在保证检测精度的前提下减少模型参数量",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2982,
+         "end_char": 3025
+        },
+        "version": "c46975fa70d402f9153f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a004cf161173",
+      "name": "病理图像与临床因素综合分期系统",
+      "desc": "预测化疗、免疫治疗应答",
+      "evidence": [
+       {
+        "quote": "联合病理图像特征与临床因素构建新型胰腺癌综合分期系统，实现对化疗、免疫治疗应答效果的精准预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3086,
+         "end_char": 3131
+        },
+        "version": "c46975fa70d402f9153f"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "医学图像分割方法及装置、电子设备、可读存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵光哲;余东霖;陈嗣昊;林本旺;邱爽;王雪平;闫飞虎",
-      "id": "out-51efca7176b5",
-      "evidence": [
-        {
-          "quote": "[专利] 医学图像分割方法及装置、电子设备、可读存储介质 — 赵光哲;余东霖;陈嗣昊;林本旺;邱爽;王雪平;闫飞虎",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3288,
-            "end_char": 3344
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Syn-Net: A Synchronous Frequency-Perception Fusion Network for Breast Tumor Segmentation in Ultrasound Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Guangzhe;Zhu·Xingguo;Wang·Xueping;Yan·Feihu;Guo·Maozu",
-      "id": "out-173d5a26bdd0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Syn-Net: A Synchronous Frequency-Perception Fusion Network for Breast Tumor Segmentation in Ultrasound Images — Zhao·Guangzhe;Zhu·Xingguo;Wang·Xueping;Yan·Feihu;Guo·Maozu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3349,
-            "end_char": 3525
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Social-STGMLP: A Social Spatio-Temporal Graph Multi-Layer Perceptron for Pedestrian Trajectory Prediction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meng·Dexu;Zhao·Guangzhe;Yan·Feihu",
-      "id": "out-a916e0da8c21",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Social-STGMLP: A Social Spatio-Temporal Graph Multi-Layer Perceptron for Pedestrian Trajectory Prediction — Meng·Dexu;Zhao·Guangzhe;Yan·Feihu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3530,
-            "end_char": 3677
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种医学图像多器官分割识别方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵光哲;朱兴国;王雪平;闫飞虎;王财勇;林本旺;邱爽;张晓宇",
-      "id": "out-f7a3a0aa80cf",
-      "evidence": [
-        {
-          "quote": "[专利] 一种医学图像多器官分割识别方法及装置 — 赵光哲;朱兴国;王雪平;闫飞虎;王财勇;林本旺;邱爽;张晓宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3682,
-            "end_char": 3737
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于残差空间网络的建筑图像编辑",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "朱成;赵光哲;林本旺;王雪平",
-      "id": "out-05b24450a395",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于残差空间网络的建筑图像编辑 — 朱成;赵光哲;林本旺;王雪平",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3742,
-            "end_char": 3780
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PMANet: Progressive multi-stage attention networks for skin disease classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Guangzhe;Zhang·Chen;Wang·Xueping;Lin·Benwang;Yan·Feihu",
-      "id": "out-15f8a032eb85",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PMANet: Progressive multi-stage attention networks for skin disease classification — Zhao·Guangzhe;Zhang·Chen;Wang·Xueping;Lin·Benwang;Yan·Feihu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3785,
-            "end_char": 3935
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种息肉图像分割方法及系统、电子设备、存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵光哲;陈嗣昊;黄天禹;余东霖;王雪平;闫飞虎",
-      "id": "out-a1c7ec6640e6",
-      "evidence": [
-        {
-          "quote": "[专利] 一种息肉图像分割方法及系统、电子设备、存储介质 — 赵光哲;陈嗣昊;黄天禹;余东霖;王雪平;闫飞虎",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3940,
-            "end_char": 3993
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于组残差块生成对抗网络的面部表情生成",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "林本旺;赵光哲;王雪平;李昊",
-      "id": "out-f983f4843c4c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于组残差块生成对抗网络的面部表情生成 — 林本旺;赵光哲;王雪平;李昊",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3998,
-            "end_char": 4040
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PSAIP: Prior Structure-Assisted Identity-Preserving Network for Face Animation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guangzhe Zhao;Jun Xu;Xueping Wang;Feihu Yan;Shuang Qiu",
-      "id": "out-9c9436a4977d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PSAIP: Prior Structure-Assisted Identity-Preserving Network for Face Animation — Guangzhe Zhao;Jun Xu;Xueping Wang;Feihu Yan;Shuang Qiu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4045,
-            "end_char": 4186
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "TGNF-Net: Two-Stage Geometric Neighborhood Fusion Network for Category-Level 6D Pose Estimation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaolong Zhao;Feihu Yan;Guangzhe Zhao;Caiyong Wang",
-      "id": "out-aae7ebfa899d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] TGNF-Net: Two-Stage Geometric Neighborhood Fusion Network for Category-Level 6D Pose Estimation — Xiaolong Zhao;Feihu Yan;Guangzhe Zhao;Caiyong Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4192,
-            "end_char": 4346
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Instance-level cross-attention learning for fine-grained customizable face generation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xueping Wang;Yixuan Gao;Hang Li;Feihu Yan;Guangzhe Zhao",
-      "id": "out-5b207470ada8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Instance-level cross-attention learning for fine-grained customizable face generation — Xueping Wang;Yixuan Gao;Hang Li;Feihu Yan;Guangzhe Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4352,
-            "end_char": 4501
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "StableID: Multimodal learning for stable identity in personalized Text-to-Face generation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xueping Wang;Yixuan Gao;Yanan Liu;Feihu Yan;Guangzhe Zhao",
-      "id": "out-542a820fefd5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] StableID: Multimodal learning for stable identity in personalized Text-to-Face generation — Xueping Wang;Yixuan Gao;Yanan Liu;Feihu Yan;Guangzhe Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4507,
-            "end_char": 4662
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "YMamba: A Dual-Branch Network Fusing State Space Model and CNN for Medical Image Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Guangzhe;Chen·Sihao;Yan·Feihu;Wang·Xueping;Guo·Maozu",
-      "id": "out-456fa14e0e37",
-      "evidence": [
-        {
-          "quote": "[会议论文] YMamba: A Dual-Branch Network Fusing State Space Model and CNN for Medical Image Segmentation — Zhao·Guangzhe;Chen·Sihao;Yan·Feihu;Wang·Xueping;Guo·Maozu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4668,
-            "end_char": 4827
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "RSCAN: Residual Spatial Cross-Attention Network for High-Fidelity Architectural Image Editing by Fusing Multi-Latent Spaces",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhu·Cheng;Zhao·Guangzhe;Lin·Benwang;Wang·Xueping;Yan·Feihu",
-      "id": "out-f8e9c561676e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] RSCAN: Residual Spatial Cross-Attention Network for High-Fidelity Architectural Image Editing by Fusing Multi-Latent Spaces — Zhu·Cheng;Zhao·Guangzhe;Lin·Benwang;Wang·Xueping;Yan·Feihu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4833,
-            "end_char": 5023
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FTMSNet: Towards boundary-aware polyp segmentation framework based on hybrid Fourier Transform and Multi-scale Subtraction",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Guangzhe;Chen·Sihao;Wang·Xueping;Yan·Feihu;Guo·Maozu",
-      "id": "out-b0399621a079",
-      "evidence": [
-        {
-          "quote": "[会议论文] FTMSNet: Towards boundary-aware polyp segmentation framework based on hybrid Fourier Transform and Multi-scale Subtraction — Zhao·Guangzhe;Chen·Sihao;Wang·Xueping;Yan·Feihu;Guo·Maozu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5029,
-            "end_char": 5217
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Tri‐Plane Dynamic Neural Radiance Fields for High‐Fidelity Talking Portrait Synthesis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang·Xueping;Guo·Xueni;Xu·Jun;Wu·Yuchen;Yan·Feihu;Zhao·Guangzhe",
-      "id": "out-9e83a8daab30",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Tri‐Plane Dynamic Neural Radiance Fields for High‐Fidelity Talking Portrait Synthesis — Wang·Xueping;Guo·Xueni;Xu·Jun;Wu·Yuchen;Yan·Feihu;Zhao·Guangzhe",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5223,
-            "end_char": 5380
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multimodal Feature-Guided Audio-Driven Emotional Talking Face Generation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang·Xueping;Huo·Yuemeng;Liu·Yanan;Guo·Xueni;Yan·Feihu;Zhao·Guangzhe",
-      "id": "out-5878ff6cf4f6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multimodal Feature-Guided Audio-Driven Emotional Talking Face Generation — Wang·Xueping;Huo·Yuemeng;Liu·Yanan;Guo·Xueni;Yan·Feihu;Zhao·Guangzhe",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5386,
-            "end_char": 5535
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CMFF-Face: Attention-Based Cross-Modal Feature Fusion for High-Quality Audio-Driven Talking Face Generation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhao·Guangzhe;Liu·Yanan;Wang·Xueping;Yan·Feihu",
-      "id": "out-a39395401b87",
-      "evidence": [
-        {
-          "quote": "[会议论文] CMFF-Face: Attention-Based Cross-Modal Feature Fusion for High-Quality Audio-Driven Talking Face Generation — Zhao·Guangzhe;Liu·Yanan;Wang·Xueping;Yan·Feihu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5541,
-            "end_char": 5703
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "文本驱动的人体运动生成综述",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵光哲;金铭;邱爽;王雪平;闫飞虎",
-      "id": "out-57b1eb623096",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 文本驱动的人体运动生成综述 — 赵光哲;金铭;邱爽;王雪平;闫飞虎",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5709,
-            "end_char": 5748
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "医学图像分割方法及装置、电子设备、可读存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵光哲;余东霖;陈嗣昊;林本旺;邱爽;王雪平;闫飞虎",
+    "id": "out-51efca7176b5",
+    "evidence": [
+     {
+      "quote": "[专利] 医学图像分割方法及装置、电子设备、可读存储介质 — 赵光哲;余东霖;陈嗣昊;林本旺;邱爽;王雪平;闫飞虎",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3288,
+       "end_char": 3344
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Syn-Net: A Synchronous Frequency-Perception Fusion Network for Breast Tumor Segmentation in Ultrasound Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Guangzhe;Zhu·Xingguo;Wang·Xueping;Yan·Feihu;Guo·Maozu",
+    "id": "out-173d5a26bdd0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Syn-Net: A Synchronous Frequency-Perception Fusion Network for Breast Tumor Segmentation in Ultrasound Images — Zhao·Guangzhe;Zhu·Xingguo;Wang·Xueping;Yan·Feihu;Guo·Maozu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3349,
+       "end_char": 3525
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Social-STGMLP: A Social Spatio-Temporal Graph Multi-Layer Perceptron for Pedestrian Trajectory Prediction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meng·Dexu;Zhao·Guangzhe;Yan·Feihu",
+    "id": "out-a916e0da8c21",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Social-STGMLP: A Social Spatio-Temporal Graph Multi-Layer Perceptron for Pedestrian Trajectory Prediction — Meng·Dexu;Zhao·Guangzhe;Yan·Feihu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3530,
+       "end_char": 3677
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种医学图像多器官分割识别方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵光哲;朱兴国;王雪平;闫飞虎;王财勇;林本旺;邱爽;张晓宇",
+    "id": "out-f7a3a0aa80cf",
+    "evidence": [
+     {
+      "quote": "[专利] 一种医学图像多器官分割识别方法及装置 — 赵光哲;朱兴国;王雪平;闫飞虎;王财勇;林本旺;邱爽;张晓宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3682,
+       "end_char": 3737
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于残差空间网络的建筑图像编辑",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "朱成;赵光哲;林本旺;王雪平",
+    "id": "out-05b24450a395",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于残差空间网络的建筑图像编辑 — 朱成;赵光哲;林本旺;王雪平",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3742,
+       "end_char": 3780
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PMANet: Progressive multi-stage attention networks for skin disease classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Guangzhe;Zhang·Chen;Wang·Xueping;Lin·Benwang;Yan·Feihu",
+    "id": "out-15f8a032eb85",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PMANet: Progressive multi-stage attention networks for skin disease classification — Zhao·Guangzhe;Zhang·Chen;Wang·Xueping;Lin·Benwang;Yan·Feihu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3785,
+       "end_char": 3935
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种息肉图像分割方法及系统、电子设备、存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵光哲;陈嗣昊;黄天禹;余东霖;王雪平;闫飞虎",
+    "id": "out-a1c7ec6640e6",
+    "evidence": [
+     {
+      "quote": "[专利] 一种息肉图像分割方法及系统、电子设备、存储介质 — 赵光哲;陈嗣昊;黄天禹;余东霖;王雪平;闫飞虎",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3940,
+       "end_char": 3993
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于组残差块生成对抗网络的面部表情生成",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "林本旺;赵光哲;王雪平;李昊",
+    "id": "out-f983f4843c4c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于组残差块生成对抗网络的面部表情生成 — 林本旺;赵光哲;王雪平;李昊",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3998,
+       "end_char": 4040
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PSAIP: Prior Structure-Assisted Identity-Preserving Network for Face Animation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guangzhe Zhao;Jun Xu;Xueping Wang;Feihu Yan;Shuang Qiu",
+    "id": "out-9c9436a4977d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PSAIP: Prior Structure-Assisted Identity-Preserving Network for Face Animation — Guangzhe Zhao;Jun Xu;Xueping Wang;Feihu Yan;Shuang Qiu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4045,
+       "end_char": 4186
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "TGNF-Net: Two-Stage Geometric Neighborhood Fusion Network for Category-Level 6D Pose Estimation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaolong Zhao;Feihu Yan;Guangzhe Zhao;Caiyong Wang",
+    "id": "out-aae7ebfa899d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] TGNF-Net: Two-Stage Geometric Neighborhood Fusion Network for Category-Level 6D Pose Estimation — Xiaolong Zhao;Feihu Yan;Guangzhe Zhao;Caiyong Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4192,
+       "end_char": 4346
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Instance-level cross-attention learning for fine-grained customizable face generation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xueping Wang;Yixuan Gao;Hang Li;Feihu Yan;Guangzhe Zhao",
+    "id": "out-5b207470ada8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Instance-level cross-attention learning for fine-grained customizable face generation — Xueping Wang;Yixuan Gao;Hang Li;Feihu Yan;Guangzhe Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4352,
+       "end_char": 4501
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "StableID: Multimodal learning for stable identity in personalized Text-to-Face generation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xueping Wang;Yixuan Gao;Yanan Liu;Feihu Yan;Guangzhe Zhao",
+    "id": "out-542a820fefd5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] StableID: Multimodal learning for stable identity in personalized Text-to-Face generation — Xueping Wang;Yixuan Gao;Yanan Liu;Feihu Yan;Guangzhe Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4507,
+       "end_char": 4662
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "YMamba: A Dual-Branch Network Fusing State Space Model and CNN for Medical Image Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Guangzhe;Chen·Sihao;Yan·Feihu;Wang·Xueping;Guo·Maozu",
+    "id": "out-456fa14e0e37",
+    "evidence": [
+     {
+      "quote": "[会议论文] YMamba: A Dual-Branch Network Fusing State Space Model and CNN for Medical Image Segmentation — Zhao·Guangzhe;Chen·Sihao;Yan·Feihu;Wang·Xueping;Guo·Maozu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4668,
+       "end_char": 4827
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "RSCAN: Residual Spatial Cross-Attention Network for High-Fidelity Architectural Image Editing by Fusing Multi-Latent Spaces",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhu·Cheng;Zhao·Guangzhe;Lin·Benwang;Wang·Xueping;Yan·Feihu",
+    "id": "out-f8e9c561676e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] RSCAN: Residual Spatial Cross-Attention Network for High-Fidelity Architectural Image Editing by Fusing Multi-Latent Spaces — Zhu·Cheng;Zhao·Guangzhe;Lin·Benwang;Wang·Xueping;Yan·Feihu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4833,
+       "end_char": 5023
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FTMSNet: Towards boundary-aware polyp segmentation framework based on hybrid Fourier Transform and Multi-scale Subtraction",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Guangzhe;Chen·Sihao;Wang·Xueping;Yan·Feihu;Guo·Maozu",
+    "id": "out-b0399621a079",
+    "evidence": [
+     {
+      "quote": "[会议论文] FTMSNet: Towards boundary-aware polyp segmentation framework based on hybrid Fourier Transform and Multi-scale Subtraction — Zhao·Guangzhe;Chen·Sihao;Wang·Xueping;Yan·Feihu;Guo·Maozu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5029,
+       "end_char": 5217
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Tri‐Plane Dynamic Neural Radiance Fields for High‐Fidelity Talking Portrait Synthesis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang·Xueping;Guo·Xueni;Xu·Jun;Wu·Yuchen;Yan·Feihu;Zhao·Guangzhe",
+    "id": "out-9e83a8daab30",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Tri‐Plane Dynamic Neural Radiance Fields for High‐Fidelity Talking Portrait Synthesis — Wang·Xueping;Guo·Xueni;Xu·Jun;Wu·Yuchen;Yan·Feihu;Zhao·Guangzhe",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5223,
+       "end_char": 5380
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multimodal Feature-Guided Audio-Driven Emotional Talking Face Generation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang·Xueping;Huo·Yuemeng;Liu·Yanan;Guo·Xueni;Yan·Feihu;Zhao·Guangzhe",
+    "id": "out-5878ff6cf4f6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multimodal Feature-Guided Audio-Driven Emotional Talking Face Generation — Wang·Xueping;Huo·Yuemeng;Liu·Yanan;Guo·Xueni;Yan·Feihu;Zhao·Guangzhe",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5386,
+       "end_char": 5535
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CMFF-Face: Attention-Based Cross-Modal Feature Fusion for High-Quality Audio-Driven Talking Face Generation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhao·Guangzhe;Liu·Yanan;Wang·Xueping;Yan·Feihu",
+    "id": "out-a39395401b87",
+    "evidence": [
+     {
+      "quote": "[会议论文] CMFF-Face: Attention-Based Cross-Modal Feature Fusion for High-Quality Audio-Driven Talking Face Generation — Zhao·Guangzhe;Liu·Yanan;Wang·Xueping;Yan·Feihu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5541,
+       "end_char": 5703
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "文本驱动的人体运动生成综述",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵光哲;金铭;邱爽;王雪平;闫飞虎",
+    "id": "out-57b1eb623096",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 文本驱动的人体运动生成综述 — 赵光哲;金铭;邱爽;王雪平;闫飞虎",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5709,
+       "end_char": 5748
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "随着人工智能技术在医疗领域的深度渗透，深度卷积神经网络为胰腺癌病理检测提供了新的技术路径，但临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限，难以满足精准医疗对高效、精准检测的实际需求。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-eb44e5942caf",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "随着人工智能技术在医疗领域的深度渗透，深度卷积神经网络为胰腺癌病理检测提供了新的技术路径，但临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限，难以满足精准医疗对高效、精准检测的实际需求。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2518,
-            "end_char": 2646
-          },
-          "version": "c46975fa70d402f9153f"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "随着人工智能技术在医疗领域的深度渗透，深度卷积神经网络为胰腺癌病理检测提供了新的技术路径，但临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限，难以满足精准医疗对高效、精准检测的实际需求。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-eb44e5942caf",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "随着人工智能技术在医疗领域的深度渗透，深度卷积神经网络为胰腺癌病理检测提供了新的技术路径，但临床应用中仍面临病理样本构造不合理、模型性能优化不足、多组学数据融合不充分等问题，导致检测精度、泛化能力及临床适配性受限，难以满足精准医疗对高效、精准检测的实际需求。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2518,
+       "end_char": 2646
+      },
+      "version": "c46975fa70d402f9153f"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 19,
-    "listed": 19,
-    "by_kind": {
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "期刊论文": {
-        "listed": 13,
-        "extracted": 13
-      },
-      "会议论文": {
-        "listed": 3,
-        "extracted": 3
-      }
+   "declared": 19,
+   "listed": 19,
+   "by_kind": {
+    "专利": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 13,
+     "extracted": 13
+    },
+    "会议论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "c46975fa70d402f9153f",
+ "source": {
+  "rel": "2022_2025_62176018_赵光哲_基于深度视觉学习的胰腺癌病理检测与多组学数据整合关键方法研究.md",
+  "title": "2022_2025_62176018_赵光哲_基于深度视觉学习的胰腺癌病理检测与多组学数据整合关键方法研究",
+  "kind": "text",
+  "sha256": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.629052+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_62176018_赵光哲_基于深度视觉学习的胰腺癌病理检测与多组学数据整合关键方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+  "text_sha256": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度视觉学习的胰腺癌病理检测与多组学数据整合关键方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于深度视觉学习的胰腺癌病理检测与多组学数据整合关键方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62176018",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 62176018",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "北京建筑大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 北京建筑大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "赵光哲",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 赵光哲",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62176018"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "58.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 58.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:54:48.857631+00:00",
+   "ended_at": "2026-12-04T02:55:18.091329+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "74291a19c9b58a210bdcf082d2fdb61d42704627209f8ef6afb9d3d6ce726e6c",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:55:18.097177+00:00"
 }

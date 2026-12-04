@@ -1,872 +1,1071 @@
 {
-  "doc_id": "976b5651977609f5f319",
-  "version": "bcb3876d814262a9f8c0",
-  "source_hash": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+ "doc_id": "976b5651977609f5f319",
+ "version": "bcb3876d814262a9f8c0",
+ "source_hash": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 3
+   "segment_chars": 6000,
+   "model_calls": 3
   },
   "generated_at": "2026-10-09T10:50:36.549491+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 3,
-      "total": 3,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 3,
+    "total": 3,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2c6ec35dc33d",
-          "name": "肺癌EGFR-TKI疗效预测与KRAS突变可视化",
-          "desc": "EGFR-TKI已成为肺癌一线治疗方法",
-          "evidence": [
-            {
-              "quote": "EGFR-TKI靶向药物已成为肺癌一线治疗方法，但单纯依靠EGFR突变的筛选，难以准确评价和预测肺癌EGFR-TKI的治疗效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 693,
-                "end_char": 755
-              },
-              "version": "bcb3876d814262a9f8c0"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-efd568d18ee2",
-          "name": "尚无KRAS突变可视化检测方法",
-          "desc": "传统手段异质性和灵敏度短板",
-          "evidence": [
-            {
-              "quote": "然而，目前尚无KRAS突变的可视化检测方法，以克服传统手段在异质性和灵敏度上的短板",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 832,
-                "end_char": 872
-              },
-              "version": "bcb3876d814262a9f8c0"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a8ae1a932767",
-          "name": "KRAS G12C突变靶向PET探针",
-          "desc": "围绕ARS1620、AMG510进行探针研发",
-          "evidence": [
-            {
-              "quote": "本研究在课题组前期PET探针改构转化、肺癌影像组学研究的基础上，围绕ARS1620、AMG510等KRAS G12C突变抑制剂进行探针研发",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2860,
-                "end_char": 2928
-              },
-              "version": "bcb3876d814262a9f8c0"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0fc4c5294a7c",
-          "name": "国际首次人体KRAS G12C突变PET显像",
-          "desc": "KRAS G12C肿瘤摄取显著更高",
-          "evidence": [
-            {
-              "quote": "KRAS G12C突变肿瘤的摄取显著高于非KRAS G12C突变肿瘤的摄取（SUVmax：3.73 ± 0.58 vs. 2.39 ± 0.22，P < 0.01）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3014,
-                "end_char": 3095
-              },
-              "version": "bcb3876d814262a9f8c0"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2c6ec35dc33d",
+      "name": "肺癌EGFR-TKI疗效预测与KRAS突变可视化",
+      "desc": "EGFR-TKI已成为肺癌一线治疗方法",
+      "evidence": [
+       {
+        "quote": "EGFR-TKI靶向药物已成为肺癌一线治疗方法，但单纯依靠EGFR突变的筛选，难以准确评价和预测肺癌EGFR-TKI的治疗效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 693,
+         "end_char": 755
         },
-        {
-          "id": "item-572963982c18",
-          "name": "KRAS PET/CT显像预测EGFR-TKI疗效",
-          "desc": "肿瘤SUV值与疗效成反比",
-          "evidence": [
-            {
-              "quote": "肿瘤SUV值与EGFR-TKI疗效成反比",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3138,
-                "end_char": 3157
-              },
-              "version": "bcb3876d814262a9f8c0"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "bcb3876d814262a9f8c0"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-efd568d18ee2",
+      "name": "尚无KRAS突变可视化检测方法",
+      "desc": "传统手段异质性和灵敏度短板",
+      "evidence": [
+       {
+        "quote": "然而，目前尚无KRAS突变的可视化检测方法，以克服传统手段在异质性和灵敏度上的短板",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 832,
+         "end_char": 872
+        },
+        "version": "bcb3876d814262a9f8c0"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a8ae1a932767",
+      "name": "KRAS G12C突变靶向PET探针",
+      "desc": "围绕ARS1620、AMG510进行探针研发",
+      "evidence": [
+       {
+        "quote": "本研究在课题组前期PET探针改构转化、肺癌影像组学研究的基础上，围绕ARS1620、AMG510等KRAS G12C突变抑制剂进行探针研发",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2860,
+         "end_char": 2928
+        },
+        "version": "bcb3876d814262a9f8c0"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0fc4c5294a7c",
+      "name": "国际首次人体KRAS G12C突变PET显像",
+      "desc": "KRAS G12C肿瘤摄取显著更高",
+      "evidence": [
+       {
+        "quote": "KRAS G12C突变肿瘤的摄取显著高于非KRAS G12C突变肿瘤的摄取（SUVmax：3.73 ± 0.58 vs. 2.39 ± 0.22，P < 0.01）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3014,
+         "end_char": 3095
+        },
+        "version": "bcb3876d814262a9f8c0"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-572963982c18",
+      "name": "KRAS PET/CT显像预测EGFR-TKI疗效",
+      "desc": "肿瘤SUV值与疗效成反比",
+      "evidence": [
+       {
+        "quote": "肿瘤SUV值与EGFR-TKI疗效成反比",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3138,
+         "end_char": 3157
+        },
+        "version": "bcb3876d814262a9f8c0"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "对核医学化学师继续教育的思考",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "叶佳俊;张明如;杨卫东;李桂玉;汪 静",
-      "id": "out-be6d2572d203",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 对核医学化学师继续教育的思考 — 叶佳俊;张明如;杨卫东;李桂玉;汪 静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3239,
-            "end_char": 3281
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Unusual Diffuse Ground-Glass Opacities in the Lungs on 18F-FDG PET/CT",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jinyun Niu;Zhiyong Quan;Xiaohu Zhao;Jing Wang;Fei Kang",
-      "id": "out-ad1189a2fa59",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Unusual Diffuse Ground-Glass Opacities in the Lungs on 18F-FDG PET/CT — Jinyun Niu;Zhiyong Quan;Xiaohu Zhao;Jing Wang;Fei Kang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3286,
-            "end_char": 3418
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "First-in-human PET imaging of KRAS p.G12C mutation status in NSCLC and CRC patients using 18F-AMG510",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiajun Ye;Xiang Li;Mingru Zhang;Weidong Yang;Fei Kang;Jing Wang",
-      "id": "out-67e24d031632",
-      "evidence": [
-        {
-          "quote": "[奖励] First-in-human PET imaging of KRAS p.G12C mutation status in NSCLC and CRC patients using 18F-AMG510 — Jiajun Ye;Xiang Li;Mingru Zhang;Weidong Yang;Fei Kang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3423,
-            "end_char": 3593
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "68Ga-FAPI-04 PET for Surveillance of Anastomotic Recurrence in Postoperative Patients with Gastrointestinal Cancer: a Comparative Study with 18F-FDG PET",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Li;Wenhui Ma;Min Wang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Guiyu Li;Xiang Zhou;Taoqi Ma;Junling Wang;Weidong Yang;Yongzhan Nie;Jing Wang;Fei Kang",
-      "id": "out-5701df0da6b5",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 68Ga-FAPI-04 PET for Surveillance of Anastomotic Recurrence in Postoperative Patients with Gastrointestinal Cancer: a Comparative Study with 18F-FDG PET — Xiang Li;Wenhui Ma;Min Wang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Guiyu Li;Xiang Zhou;Taoqi Ma;Junling Wang;Weidong Yang;Yongzhan Nie;Jing Wang;Fei Kang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3598,
-            "end_char": 3909
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "胰腺癌摄取~(68)Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
-      "id": "out-614bd3b8f470",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 胰腺癌摄取~(68)Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究 — 谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3914,
-            "end_char": 4001
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肿瘤KRAS G12C突变靶向正电子示踪剂、制备方法及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
-      "id": "out-bb2d9163eab8",
-      "evidence": [
-        {
-          "quote": "[专利] 肿瘤KRAS G12C突变靶向正电子示踪剂、制备方法及应用 — 汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4006,
-            "end_char": 4070
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Head-to-Head Comparison of 68Ga-PSMA-11 with 68Ga-P137 in Patients with Suspected Prostate Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tingting Han;Zhiyong Quan;Min Wang;Xiaoli Meng;Mingru Zhang;Jiajun Ye;Guiyu Li;Jing Wang;Fei Kang",
-      "id": "out-4c4d48d5c10d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Head-to-Head Comparison of 68Ga-PSMA-11 with 68Ga-P137 in Patients with Suspected Prostate Cancer — Tingting Han;Zhiyong Quan;Min Wang;Xiaoli Meng;Mingru Zhang;Jiajun Ye;Guiyu Li;Jing Wang;Fei Kang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4075,
-            "end_char": 4278
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prostate specific membrane antigen positron emission tomography in primary prostate cancer diagnosis: First-line imaging is afoot",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiao J;Zhang J;Li Z;Wen W;Cui C;Zhang Q;Wang J;Qin W",
-      "id": "out-09f248f36b73",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prostate specific membrane antigen positron emission tomography in primary prostate cancer diagnosis: First-line imaging is afoot — Jiao J;Zhang J;Li Z;Wen W;Cui C;Zhang Q;Wang J;Qin W",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4283,
-            "end_char": 4473
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "碘标记的肿瘤KRAS G12C突变靶向示踪剂、制备方法及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
-      "id": "out-14390439dfe5",
-      "evidence": [
-        {
-          "quote": "[专利] 碘标记的肿瘤KRAS G12C突变靶向示踪剂、制备方法及应用 — 汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4478,
-            "end_char": 4543
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and Preclinical Evaluation of Radiolabeled Covalent G12C-Specific Inhibitors for Direct Imaging of the Oncogenic KRAS Mutant",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Z;Wang X;Ye J;Liu H;Fang J;Zhang M;Li Y;Huang J;Zhang D;Wang J;Zhang X",
-      "id": "out-59dfa98cb6c8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and Preclinical Evaluation of Radiolabeled Covalent G12C-Specific Inhibitors for Direct Imaging of the Oncogenic KRAS Mutant — Zhang Z;Wang X;Ye J;Liu H;Fang J;Zhang M;Li Y;Huang J;Zhang D;Wang J;Zhang X",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4549,
-            "end_char": 4770
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Simple Kit Formulation for Preparation and Exploratory Human Studies of a Novel 99mTc-Labeled Fibroblast Activation Protein Inhibitor Tracer for Imaging of the Fibroblast Activation Protein in Cancers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qing Ruan;Cheng Zhou;Qianna Wang;Fei Kang;Yuhao Jiang;Guoquan Li;Junhong Feng;Shu Zong;Junbo Zhang;Jing Wang",
-      "id": "out-5f5784834a3b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Simple Kit Formulation for Preparation and Exploratory Human Studies of a Novel 99mTc-Labeled Fibroblast Activation Protein Inhibitor Tracer for Imaging of the Fibroblast Activation Protein in Cancers — Qing Ruan;Cheng Zhou;Qianna Wang;Fei Kang;Yuhao Jiang;Guoquan Li;Junhong Feng;Shu Zong;Junbo Zhang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4776,
-            "end_char": 5095
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PI-RADS-Based Segmented Threshold of PSMA-PET SUVmax Is Better than Traditional Fixed Threshold for Diagnosing Clinically Significant Prostate Cancer Especially for PI-RADS 3 Lesions",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaoli Meng;Wenhui Ma;Jingliang Zhang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Jun Shu;Jing Ren;Weijun Qin;Fei Kang;Jing Wang",
-      "id": "out-8b7a03b5a3ab",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PI-RADS-Based Segmented Threshold of PSMA-PET SUVmax Is Better than Traditional Fixed Threshold for Diagnosing Clinically Significant Prostate Cancer Especially for PI-RADS 3 Lesions — Xiaoli Meng;Wenhui Ma;Jingliang Zhang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Jun Shu;Jing Ren;Weijun Qin;Fei Kang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5101,
-            "end_char": 5412
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Combined Probe Strategy to Increase the Enzymatic Digestion Rate and Accelerate the Renal Radioactivity Clearance of Peptide Radiotracers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Mingru Zhang;Jiajun Ye;Zhaojuan Xie;Yirong Wang;Wenhui Ma;Fei Kang;Weidong Yang;Jing Wang;Xiaoyuan Chen",
-      "id": "out-6a748669bcf2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Combined Probe Strategy to Increase the Enzymatic Digestion Rate and Accelerate the Renal Radioactivity Clearance of Peptide Radiotracers — Mingru Zhang;Jiajun Ye;Zhaojuan Xie;Yirong Wang;Wenhui Ma;Fei Kang;Weidong Yang;Jing Wang;Xiaoyuan Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5418,
-            "end_char": 5667
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Performance of the PET vascular activity score (PETVAS) for qualitative and quantitative assessment of inflammatory activity in Takayasu’s arteritis patients.",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fei Kang;Qing Han;Xiang Zhou;Zhaohui Zheng;Shengjun Wang;Wenhui Ma;Kui Zhang;Zhiyong Quan;Weidong Yang;Jing Wang;Ping Zhu",
-      "id": "out-e88c58c3a052",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Performance of the PET vascular activity score (PETVAS) for qualitative and quantitative assessment of inflammatory activity in Takayasu’s arteritis patients. — Fei Kang;Qing Han;Xiang Zhou;Zhaohui Zheng;Shengjun Wang;Wenhui Ma;Kui Zhang;Zhiyong Quan;Weidong Yang;Jing Wang;Ping Zhu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5673,
-            "end_char": 5961
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于PET/CT图像的动物尾静脉渗漏校正方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "闫宇昊;杨治平;全志永;高玉花;康飞;汪静",
-      "id": "out-b6d238ec8ab7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于PET/CT图像的动物尾静脉渗漏校正方法 — 闫宇昊;杨治平;全志永;高玉花;康飞;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5967,
-            "end_char": 6019
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PET/CT using (68) Ga-PSMA-617 versus (18) F-fluorodeoxyglucose to differentiate low- and high-grade gliomas",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu D;Cheng G;Ma X;Wang S;Zhao X;Zhang W;Yang W;Wang J",
-      "id": "out-ffa40317df1b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PET/CT using (68) Ga-PSMA-617 versus (18) F-fluorodeoxyglucose to differentiate low- and high-grade gliomas — Liu D;Cheng G;Ma X;Wang S;Zhao X;Zhang W;Yang W;Wang J",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6025,
-            "end_char": 6195
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种伊文思蓝修饰的靶向EpCAM的核酸适配体及其制备方法和应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张明如;汪静;康飞;杨卫东;叶佳俊;王艺蓉;谢昭娟",
-      "id": "out-9f62479189aa",
-      "evidence": [
-        {
-          "quote": "[专利] 一种伊文思蓝修饰的靶向EpCAM的核酸适配体及其制备方法和应用 — 张明如;汪静;康飞;杨卫东;叶佳俊;王艺蓉;谢昭娟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6201,
-            "end_char": 6264
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种医学影像扫描方法、装备、计算机设备和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李桂玉;汪静;康飞;马温惠;黎翔",
-      "id": "out-df30a2319ee2",
-      "evidence": [
-        {
-          "quote": "[专利] 一种医学影像扫描方法、装备、计算机设备和存储介质 — 李桂玉;汪静;康飞;马温惠;黎翔",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6270,
-            "end_char": 6317
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Unsymmetrical cyanine dye via in vivo hitchhiking endogenous albumin affords high-performance NIR-II/photoacoustic imaging and photothermal therapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Pengfei Xu;Linan Hu;Cheng Yu;Weidong Yang;Fei Kang;Mingru Zhang;Pei Jiang;Jing Wang",
-      "id": "out-e02c00feb3e1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Unsymmetrical cyanine dye via in vivo hitchhiking endogenous albumin affords high-performance NIR-II/photoacoustic imaging and photothermal therapy — Pengfei Xu;Linan Hu;Cheng Yu;Weidong Yang;Fei Kang;Mingru Zhang;Pei Jiang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6323,
-            "end_char": 6562
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Establishment and prospective validation of an SUV(max) cutoff value to discriminate clinically significant prostate cancer from benign prostate diseases in patients with suspected prostate cancer by (68)Ga-PSMA PET/CT: a real-world study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianhua Jiao;Fei Kang;Jingliang Zhang;Zhiyong Quan;Weihong Wen;Xiaohu Zhao;Shuaijun Ma;Peng Wu;Fa Yang;Wei Guo;Xiaojian Yang;Jianlin Yuan;Yongquan Shi;Jing Wang;Weijun Qin",
-      "id": "out-73c36dc2a0c0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Establishment and prospective validation of an SUV(max) cutoff value to discriminate clinically significant prostate cancer from benign prostate diseases in patients with suspected prostate cancer by (68)Ga-PSMA PET/CT: a real-world study — Jianhua Jiao;Fei Kang;Jingliang Zhang;Zhiyong Quan;Weihong Wen;Xiaohu Zhao;Shuaijun Ma;Peng Wu;Fa Yang;Wei Guo;Xiaojian Yang;Jianlin Yuan;Yongquan Shi;Jing Wang;Weijun Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6568,
-            "end_char": 6986
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "医学扫描系统、方法和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪静;李桂玉;康飞;周超群",
-      "id": "out-1ab12c34358f",
-      "evidence": [
-        {
-          "quote": "[专利] 医学扫描系统、方法和存储介质 — 汪静;李桂玉;康飞;周超群",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 6992,
-            "end_char": 7026
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PET imaging of macrophages in cardiovascular diseases",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li X;Rosenkrans ZT;Wang J;Cai W",
-      "id": "out-1cfcfbec01f2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PET imaging of macrophages in cardiovascular diseases — Li X;Rosenkrans ZT;Wang J;Cai W",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7032,
-            "end_char": 7125
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "胰腺癌摄取68Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
-      "id": "out-92d8c72990ba",
-      "evidence": [
-        {
-          "quote": "[奖励] 胰腺癌摄取68Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究 — 谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7131,
-            "end_char": 7213
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The establishment and validation of reference intervals for plasma Pentraxin-3 in healthy volunteers and patients with Takayasu's arteritis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Zhou;Qing Han;Xiqing Wang;Ming Zhang;Xiang Li;Wenhui Ma;Xueying Wang;Weidong Yang;Ping Zhu;Jing Wang;Fei Kang",
-      "id": "out-825d4e491a65",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The establishment and validation of reference intervals for plasma Pentraxin-3 in healthy volunteers and patients with Takayasu's arteritis — Xiang Zhou;Qing Han;Xiqing Wang;Ming Zhang;Xiang Li;Wenhui Ma;Xueying Wang;Weidong Yang;Ping Zhu;Jing Wang;Fei Kang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7219,
-            "end_char": 7482
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Establishment and Optimization of Radiomics Algorithms for Prediction of KRAS Gene Mutation by Integration of NSCLC Gene Mutation Mutual Exclusion Information",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jingyi Wang;Xing Lv;Weicheng Huang;Zhiyong Quan;Guiyu Li;Shuo Wu;Yirong Wang;Zhaojuan Xie;Yuhao Yan;Xiang Li;Wenhui Ma;Weidong Yang;Xin Cao;Fei Kang;Jing Wang",
-      "id": "out-b3220b6bf010",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Establishment and Optimization of Radiomics Algorithms for Prediction of KRAS Gene Mutation by Integration of NSCLC Gene Mutation Mutual Exclusion Information — Jingyi Wang;Xing Lv;Weicheng Huang;Zhiyong Quan;Guiyu Li;Shuo Wu;Yirong Wang;Zhaojuan Xie;Yuhao Yan;Xiang Li;Wenhui Ma;Weidong Yang;Xin Cao;Fei Kang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7488,
-            "end_char": 7813
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "68Ga-PSMA-11注射液的制备和质量控制回顾及建议",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "叶佳俊;张明如;王佳;祝子范;康飞;杨卫东;汪静",
-      "id": "out-e6a295dd104c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 68Ga-PSMA-11注射液的制备和质量控制回顾及建议 — 叶佳俊;张明如;王佳;祝子范;康飞;杨卫东;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7819,
-            "end_char": 7880
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "胃肠道腺癌根治性术后外科伤口的~(68)Ga-FAPI-04和~(18)F-FDG摄取特征",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王艺蓉;黎翔;全志永;杨卫东;康飞;张明如;叶佳俊;李桂玉;汪静",
-      "id": "out-d6c57015aa13",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 胃肠道腺癌根治性术后外科伤口的~(68)Ga-FAPI-04和~(18)F-FDG摄取特征 — 王艺蓉;黎翔;全志永;杨卫东;康飞;张明如;叶佳俊;李桂玉;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7886,
-            "end_char": 7972
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "靶向EpCAM的放射性配合物及其制备方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张明如;汪静;叶佳俊;谢昭娟",
-      "id": "out-6c6a43592862",
-      "evidence": [
-        {
-          "quote": "[专利] 靶向EpCAM的放射性配合物及其制备方法 — 张明如;汪静;叶佳俊;谢昭娟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 7978,
-            "end_char": 8019
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "F-18-FDG PET imaging-monitored anti-inflammatory therapy for acute myocardial infarction: Exploring the role of MCC950 in murine model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Xiang;Yang Weidong;Ma Wenhui;Zhou Xiang;Quan Zhiyong;Li Guoquan;Liu Daliang;Zhang Qingju;Han Dong;Gao Beilei;Li Congye;Wang Jing;Kang Fei",
-      "id": "out-be9cc1c235e1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] F-18-FDG PET imaging-monitored anti-inflammatory therapy for acute myocardial infarction: Exploring the role of MCC950 in murine model — Li Xiang;Yang Weidong;Ma Wenhui;Zhou Xiang;Quan Zhiyong;Li Guoquan;Liu Daliang;Zhang Qingju;Han Dong;Gao Beilei;Li Congye;Wang Jing;Kang Fei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 8025,
-            "end_char": 8308
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "~(18)F-FDG PET/CT影像组学预测非小细胞肺癌KRAS基因突变的价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王婧伊;黄威橙;曹欣;张寓祥;杨卫东;康飞;汪静",
-      "id": "out-f0a6d56a9fb3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ~(18)F-FDG PET/CT影像组学预测非小细胞肺癌KRAS基因突变的价值 — 王婧伊;黄威橙;曹欣;张寓祥;杨卫东;康飞;汪静",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 8314,
-            "end_char": 8387
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Molecular engineering of a high quantum yield NIR-II molecular fluorophore with aggregation-induced emission (AIE) characteristics for in vivo imaging",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu P;Kang F;Yang W;Zhang M;Dang R;Jiang P;Wang J",
-      "id": "out-50c6f81fa232",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Molecular engineering of a high quantum yield NIR-II molecular fluorophore with aggregation-induced emission (AIE) characteristics for in vivo imaging — Xu P;Kang F;Yang W;Zhang M;Dang R;Jiang P;Wang J",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 8393,
-            "end_char": 8600
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Safety, Biodistribution, and Dosimetry Study of Meplazumab, a Potential COVID-19 Therapeutic Drug, with 131I-Labeling and SPECT Imaging",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiajun Ye;Weidong Yang;Zhaojuan Xie;Yuhao Yan;Guoquan Li;Guiyu Li;Xiang Li;Wenhui Ma;Fei Kang;Mingru Zhang;Jing Wang",
-      "id": "out-5b45e7db6e27",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Safety, Biodistribution, and Dosimetry Study of Meplazumab, a Potential COVID-19 Therapeutic Drug, with 131I-Labeling and SPECT Imaging — Jiajun Ye;Weidong Yang;Zhaojuan Xie;Yuhao Yan;Guoquan Li;Guiyu Li;Xiang Li;Wenhui Ma;Fei Kang;Mingru Zhang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 8606,
-            "end_char": 8866
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dynamic observation and mechanism research of cardioprotective effect of fasting based on molecular imaging method",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Zhou;Weidong Yang;Fei Kang;Jing Wang",
-      "id": "out-1e580e7d6b1f",
-      "evidence": [
-        {
-          "quote": "[奖励] Dynamic observation and mechanism research of cardioprotective effect of fasting based on molecular imaging method — Xiang Zhou;Weidong Yang;Fei Kang;Jing Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 8872,
-            "end_char": 9035
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "First-in-Humans PET Imaging ofKRASG12CMutation Status in Non–Small Cell Lung and Colorectal Cancer Patients Using [18F]PFPMD",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiang Li;Jiajun Ye;Jingyi Wang;Zhiyong Quan;Guiy",
-      "id": "out-ef6b8a377619",
-      "evidence": [
-        {
-          "quote": "[期刊论文] First-in-Humans PET Imaging ofKRASG12CMutation Status in Non–Small Cell Lung and Colorectal Cancer Patients Using [18F]PFPMD — Xiang Li;Jiajun Ye;Jingyi Wang;Zhiyong Quan;Guiy",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 9041,
-            "end_char": 9222
-          },
-          "version": "bcb3876d814262a9f8c0"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "对核医学化学师继续教育的思考",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "叶佳俊;张明如;杨卫东;李桂玉;汪 静",
+    "id": "out-be6d2572d203",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 对核医学化学师继续教育的思考 — 叶佳俊;张明如;杨卫东;李桂玉;汪 静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3239,
+       "end_char": 3281
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Unusual Diffuse Ground-Glass Opacities in the Lungs on 18F-FDG PET/CT",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jinyun Niu;Zhiyong Quan;Xiaohu Zhao;Jing Wang;Fei Kang",
+    "id": "out-ad1189a2fa59",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Unusual Diffuse Ground-Glass Opacities in the Lungs on 18F-FDG PET/CT — Jinyun Niu;Zhiyong Quan;Xiaohu Zhao;Jing Wang;Fei Kang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3286,
+       "end_char": 3418
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "First-in-human PET imaging of KRAS p.G12C mutation status in NSCLC and CRC patients using 18F-AMG510",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiajun Ye;Xiang Li;Mingru Zhang;Weidong Yang;Fei Kang;Jing Wang",
+    "id": "out-67e24d031632",
+    "evidence": [
+     {
+      "quote": "[奖励] First-in-human PET imaging of KRAS p.G12C mutation status in NSCLC and CRC patients using 18F-AMG510 — Jiajun Ye;Xiang Li;Mingru Zhang;Weidong Yang;Fei Kang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3423,
+       "end_char": 3593
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "68Ga-FAPI-04 PET for Surveillance of Anastomotic Recurrence in Postoperative Patients with Gastrointestinal Cancer: a Comparative Study with 18F-FDG PET",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Li;Wenhui Ma;Min Wang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Guiyu Li;Xiang Zhou;Taoqi Ma;Junling Wang;Weidong Yang;Yongzhan Nie;Jing Wang;Fei Kang",
+    "id": "out-5701df0da6b5",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 68Ga-FAPI-04 PET for Surveillance of Anastomotic Recurrence in Postoperative Patients with Gastrointestinal Cancer: a Comparative Study with 18F-FDG PET — Xiang Li;Wenhui Ma;Min Wang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Guiyu Li;Xiang Zhou;Taoqi Ma;Junling Wang;Weidong Yang;Yongzhan Nie;Jing Wang;Fei Kang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3598,
+       "end_char": 3909
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "胰腺癌摄取~(68)Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
+    "id": "out-614bd3b8f470",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 胰腺癌摄取~(68)Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究 — 谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3914,
+       "end_char": 4001
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肿瘤KRAS G12C突变靶向正电子示踪剂、制备方法及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
+    "id": "out-bb2d9163eab8",
+    "evidence": [
+     {
+      "quote": "[专利] 肿瘤KRAS G12C突变靶向正电子示踪剂、制备方法及应用 — 汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4006,
+       "end_char": 4070
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Head-to-Head Comparison of 68Ga-PSMA-11 with 68Ga-P137 in Patients with Suspected Prostate Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tingting Han;Zhiyong Quan;Min Wang;Xiaoli Meng;Mingru Zhang;Jiajun Ye;Guiyu Li;Jing Wang;Fei Kang",
+    "id": "out-4c4d48d5c10d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Head-to-Head Comparison of 68Ga-PSMA-11 with 68Ga-P137 in Patients with Suspected Prostate Cancer — Tingting Han;Zhiyong Quan;Min Wang;Xiaoli Meng;Mingru Zhang;Jiajun Ye;Guiyu Li;Jing Wang;Fei Kang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4075,
+       "end_char": 4278
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prostate specific membrane antigen positron emission tomography in primary prostate cancer diagnosis: First-line imaging is afoot",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiao J;Zhang J;Li Z;Wen W;Cui C;Zhang Q;Wang J;Qin W",
+    "id": "out-09f248f36b73",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prostate specific membrane antigen positron emission tomography in primary prostate cancer diagnosis: First-line imaging is afoot — Jiao J;Zhang J;Li Z;Wen W;Cui C;Zhang Q;Wang J;Qin W",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4283,
+       "end_char": 4473
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "碘标记的肿瘤KRAS G12C突变靶向示踪剂、制备方法及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
+    "id": "out-14390439dfe5",
+    "evidence": [
+     {
+      "quote": "[专利] 碘标记的肿瘤KRAS G12C突变靶向示踪剂、制备方法及应用 — 汪静;叶佳俊;康飞;杨卫东;张明如;马温惠;黎翔;王婧伊",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4478,
+       "end_char": 4543
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and Preclinical Evaluation of Radiolabeled Covalent G12C-Specific Inhibitors for Direct Imaging of the Oncogenic KRAS Mutant",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Z;Wang X;Ye J;Liu H;Fang J;Zhang M;Li Y;Huang J;Zhang D;Wang J;Zhang X",
+    "id": "out-59dfa98cb6c8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and Preclinical Evaluation of Radiolabeled Covalent G12C-Specific Inhibitors for Direct Imaging of the Oncogenic KRAS Mutant — Zhang Z;Wang X;Ye J;Liu H;Fang J;Zhang M;Li Y;Huang J;Zhang D;Wang J;Zhang X",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4549,
+       "end_char": 4770
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Simple Kit Formulation for Preparation and Exploratory Human Studies of a Novel 99mTc-Labeled Fibroblast Activation Protein Inhibitor Tracer for Imaging of the Fibroblast Activation Protein in Cancers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qing Ruan;Cheng Zhou;Qianna Wang;Fei Kang;Yuhao Jiang;Guoquan Li;Junhong Feng;Shu Zong;Junbo Zhang;Jing Wang",
+    "id": "out-5f5784834a3b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Simple Kit Formulation for Preparation and Exploratory Human Studies of a Novel 99mTc-Labeled Fibroblast Activation Protein Inhibitor Tracer for Imaging of the Fibroblast Activation Protein in Cancers — Qing Ruan;Cheng Zhou;Qianna Wang;Fei Kang;Yuhao Jiang;Guoquan Li;Junhong Feng;Shu Zong;Junbo Zhang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4776,
+       "end_char": 5095
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PI-RADS-Based Segmented Threshold of PSMA-PET SUVmax Is Better than Traditional Fixed Threshold for Diagnosing Clinically Significant Prostate Cancer Especially for PI-RADS 3 Lesions",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaoli Meng;Wenhui Ma;Jingliang Zhang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Jun Shu;Jing Ren;Weijun Qin;Fei Kang;Jing Wang",
+    "id": "out-8b7a03b5a3ab",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PI-RADS-Based Segmented Threshold of PSMA-PET SUVmax Is Better than Traditional Fixed Threshold for Diagnosing Clinically Significant Prostate Cancer Especially for PI-RADS 3 Lesions — Xiaoli Meng;Wenhui Ma;Jingliang Zhang;Zhiyong Quan;Mingru Zhang;Jiajun Ye;Jun Shu;Jing Ren;Weijun Qin;Fei Kang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5101,
+       "end_char": 5412
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Combined Probe Strategy to Increase the Enzymatic Digestion Rate and Accelerate the Renal Radioactivity Clearance of Peptide Radiotracers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Mingru Zhang;Jiajun Ye;Zhaojuan Xie;Yirong Wang;Wenhui Ma;Fei Kang;Weidong Yang;Jing Wang;Xiaoyuan Chen",
+    "id": "out-6a748669bcf2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Combined Probe Strategy to Increase the Enzymatic Digestion Rate and Accelerate the Renal Radioactivity Clearance of Peptide Radiotracers — Mingru Zhang;Jiajun Ye;Zhaojuan Xie;Yirong Wang;Wenhui Ma;Fei Kang;Weidong Yang;Jing Wang;Xiaoyuan Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5418,
+       "end_char": 5667
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Performance of the PET vascular activity score (PETVAS) for qualitative and quantitative assessment of inflammatory activity in Takayasu’s arteritis patients.",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fei Kang;Qing Han;Xiang Zhou;Zhaohui Zheng;Shengjun Wang;Wenhui Ma;Kui Zhang;Zhiyong Quan;Weidong Yang;Jing Wang;Ping Zhu",
+    "id": "out-e88c58c3a052",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Performance of the PET vascular activity score (PETVAS) for qualitative and quantitative assessment of inflammatory activity in Takayasu’s arteritis patients. — Fei Kang;Qing Han;Xiang Zhou;Zhaohui Zheng;Shengjun Wang;Wenhui Ma;Kui Zhang;Zhiyong Quan;Weidong Yang;Jing Wang;Ping Zhu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5673,
+       "end_char": 5961
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于PET/CT图像的动物尾静脉渗漏校正方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "闫宇昊;杨治平;全志永;高玉花;康飞;汪静",
+    "id": "out-b6d238ec8ab7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于PET/CT图像的动物尾静脉渗漏校正方法 — 闫宇昊;杨治平;全志永;高玉花;康飞;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5967,
+       "end_char": 6019
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PET/CT using (68) Ga-PSMA-617 versus (18) F-fluorodeoxyglucose to differentiate low- and high-grade gliomas",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu D;Cheng G;Ma X;Wang S;Zhao X;Zhang W;Yang W;Wang J",
+    "id": "out-ffa40317df1b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PET/CT using (68) Ga-PSMA-617 versus (18) F-fluorodeoxyglucose to differentiate low- and high-grade gliomas — Liu D;Cheng G;Ma X;Wang S;Zhao X;Zhang W;Yang W;Wang J",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6025,
+       "end_char": 6195
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种伊文思蓝修饰的靶向EpCAM的核酸适配体及其制备方法和应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张明如;汪静;康飞;杨卫东;叶佳俊;王艺蓉;谢昭娟",
+    "id": "out-9f62479189aa",
+    "evidence": [
+     {
+      "quote": "[专利] 一种伊文思蓝修饰的靶向EpCAM的核酸适配体及其制备方法和应用 — 张明如;汪静;康飞;杨卫东;叶佳俊;王艺蓉;谢昭娟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6201,
+       "end_char": 6264
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种医学影像扫描方法、装备、计算机设备和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李桂玉;汪静;康飞;马温惠;黎翔",
+    "id": "out-df30a2319ee2",
+    "evidence": [
+     {
+      "quote": "[专利] 一种医学影像扫描方法、装备、计算机设备和存储介质 — 李桂玉;汪静;康飞;马温惠;黎翔",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6270,
+       "end_char": 6317
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Unsymmetrical cyanine dye via in vivo hitchhiking endogenous albumin affords high-performance NIR-II/photoacoustic imaging and photothermal therapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Pengfei Xu;Linan Hu;Cheng Yu;Weidong Yang;Fei Kang;Mingru Zhang;Pei Jiang;Jing Wang",
+    "id": "out-e02c00feb3e1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Unsymmetrical cyanine dye via in vivo hitchhiking endogenous albumin affords high-performance NIR-II/photoacoustic imaging and photothermal therapy — Pengfei Xu;Linan Hu;Cheng Yu;Weidong Yang;Fei Kang;Mingru Zhang;Pei Jiang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6323,
+       "end_char": 6562
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Establishment and prospective validation of an SUV(max) cutoff value to discriminate clinically significant prostate cancer from benign prostate diseases in patients with suspected prostate cancer by (68)Ga-PSMA PET/CT: a real-world study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianhua Jiao;Fei Kang;Jingliang Zhang;Zhiyong Quan;Weihong Wen;Xiaohu Zhao;Shuaijun Ma;Peng Wu;Fa Yang;Wei Guo;Xiaojian Yang;Jianlin Yuan;Yongquan Shi;Jing Wang;Weijun Qin",
+    "id": "out-73c36dc2a0c0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Establishment and prospective validation of an SUV(max) cutoff value to discriminate clinically significant prostate cancer from benign prostate diseases in patients with suspected prostate cancer by (68)Ga-PSMA PET/CT: a real-world study — Jianhua Jiao;Fei Kang;Jingliang Zhang;Zhiyong Quan;Weihong Wen;Xiaohu Zhao;Shuaijun Ma;Peng Wu;Fa Yang;Wei Guo;Xiaojian Yang;Jianlin Yuan;Yongquan Shi;Jing Wang;Weijun Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6568,
+       "end_char": 6986
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "医学扫描系统、方法和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪静;李桂玉;康飞;周超群",
+    "id": "out-1ab12c34358f",
+    "evidence": [
+     {
+      "quote": "[专利] 医学扫描系统、方法和存储介质 — 汪静;李桂玉;康飞;周超群",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 6992,
+       "end_char": 7026
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PET imaging of macrophages in cardiovascular diseases",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li X;Rosenkrans ZT;Wang J;Cai W",
+    "id": "out-1cfcfbec01f2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PET imaging of macrophages in cardiovascular diseases — Li X;Rosenkrans ZT;Wang J;Cai W",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7032,
+       "end_char": 7125
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "胰腺癌摄取68Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
+    "id": "out-92d8c72990ba",
+    "evidence": [
+     {
+      "quote": "[奖励] 胰腺癌摄取68Ga-FAPI-04的PDX动物模型及临床PET/CT显像研究 — 谢昭娟;全志永;赵小虎;王艺蓉;叶佳俊;张明如;马帅军;康飞;杨卫东;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7131,
+       "end_char": 7213
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The establishment and validation of reference intervals for plasma Pentraxin-3 in healthy volunteers and patients with Takayasu's arteritis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Zhou;Qing Han;Xiqing Wang;Ming Zhang;Xiang Li;Wenhui Ma;Xueying Wang;Weidong Yang;Ping Zhu;Jing Wang;Fei Kang",
+    "id": "out-825d4e491a65",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The establishment and validation of reference intervals for plasma Pentraxin-3 in healthy volunteers and patients with Takayasu's arteritis — Xiang Zhou;Qing Han;Xiqing Wang;Ming Zhang;Xiang Li;Wenhui Ma;Xueying Wang;Weidong Yang;Ping Zhu;Jing Wang;Fei Kang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7219,
+       "end_char": 7482
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Establishment and Optimization of Radiomics Algorithms for Prediction of KRAS Gene Mutation by Integration of NSCLC Gene Mutation Mutual Exclusion Information",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jingyi Wang;Xing Lv;Weicheng Huang;Zhiyong Quan;Guiyu Li;Shuo Wu;Yirong Wang;Zhaojuan Xie;Yuhao Yan;Xiang Li;Wenhui Ma;Weidong Yang;Xin Cao;Fei Kang;Jing Wang",
+    "id": "out-b3220b6bf010",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Establishment and Optimization of Radiomics Algorithms for Prediction of KRAS Gene Mutation by Integration of NSCLC Gene Mutation Mutual Exclusion Information — Jingyi Wang;Xing Lv;Weicheng Huang;Zhiyong Quan;Guiyu Li;Shuo Wu;Yirong Wang;Zhaojuan Xie;Yuhao Yan;Xiang Li;Wenhui Ma;Weidong Yang;Xin Cao;Fei Kang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7488,
+       "end_char": 7813
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "68Ga-PSMA-11注射液的制备和质量控制回顾及建议",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "叶佳俊;张明如;王佳;祝子范;康飞;杨卫东;汪静",
+    "id": "out-e6a295dd104c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 68Ga-PSMA-11注射液的制备和质量控制回顾及建议 — 叶佳俊;张明如;王佳;祝子范;康飞;杨卫东;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7819,
+       "end_char": 7880
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "胃肠道腺癌根治性术后外科伤口的~(68)Ga-FAPI-04和~(18)F-FDG摄取特征",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王艺蓉;黎翔;全志永;杨卫东;康飞;张明如;叶佳俊;李桂玉;汪静",
+    "id": "out-d6c57015aa13",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 胃肠道腺癌根治性术后外科伤口的~(68)Ga-FAPI-04和~(18)F-FDG摄取特征 — 王艺蓉;黎翔;全志永;杨卫东;康飞;张明如;叶佳俊;李桂玉;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7886,
+       "end_char": 7972
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "靶向EpCAM的放射性配合物及其制备方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张明如;汪静;叶佳俊;谢昭娟",
+    "id": "out-6c6a43592862",
+    "evidence": [
+     {
+      "quote": "[专利] 靶向EpCAM的放射性配合物及其制备方法 — 张明如;汪静;叶佳俊;谢昭娟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 7978,
+       "end_char": 8019
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "F-18-FDG PET imaging-monitored anti-inflammatory therapy for acute myocardial infarction: Exploring the role of MCC950 in murine model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Xiang;Yang Weidong;Ma Wenhui;Zhou Xiang;Quan Zhiyong;Li Guoquan;Liu Daliang;Zhang Qingju;Han Dong;Gao Beilei;Li Congye;Wang Jing;Kang Fei",
+    "id": "out-be9cc1c235e1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] F-18-FDG PET imaging-monitored anti-inflammatory therapy for acute myocardial infarction: Exploring the role of MCC950 in murine model — Li Xiang;Yang Weidong;Ma Wenhui;Zhou Xiang;Quan Zhiyong;Li Guoquan;Liu Daliang;Zhang Qingju;Han Dong;Gao Beilei;Li Congye;Wang Jing;Kang Fei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 8025,
+       "end_char": 8308
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "~(18)F-FDG PET/CT影像组学预测非小细胞肺癌KRAS基因突变的价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王婧伊;黄威橙;曹欣;张寓祥;杨卫东;康飞;汪静",
+    "id": "out-f0a6d56a9fb3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ~(18)F-FDG PET/CT影像组学预测非小细胞肺癌KRAS基因突变的价值 — 王婧伊;黄威橙;曹欣;张寓祥;杨卫东;康飞;汪静",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 8314,
+       "end_char": 8387
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Molecular engineering of a high quantum yield NIR-II molecular fluorophore with aggregation-induced emission (AIE) characteristics for in vivo imaging",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu P;Kang F;Yang W;Zhang M;Dang R;Jiang P;Wang J",
+    "id": "out-50c6f81fa232",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Molecular engineering of a high quantum yield NIR-II molecular fluorophore with aggregation-induced emission (AIE) characteristics for in vivo imaging — Xu P;Kang F;Yang W;Zhang M;Dang R;Jiang P;Wang J",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 8393,
+       "end_char": 8600
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Safety, Biodistribution, and Dosimetry Study of Meplazumab, a Potential COVID-19 Therapeutic Drug, with 131I-Labeling and SPECT Imaging",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiajun Ye;Weidong Yang;Zhaojuan Xie;Yuhao Yan;Guoquan Li;Guiyu Li;Xiang Li;Wenhui Ma;Fei Kang;Mingru Zhang;Jing Wang",
+    "id": "out-5b45e7db6e27",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Safety, Biodistribution, and Dosimetry Study of Meplazumab, a Potential COVID-19 Therapeutic Drug, with 131I-Labeling and SPECT Imaging — Jiajun Ye;Weidong Yang;Zhaojuan Xie;Yuhao Yan;Guoquan Li;Guiyu Li;Xiang Li;Wenhui Ma;Fei Kang;Mingru Zhang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 8606,
+       "end_char": 8866
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dynamic observation and mechanism research of cardioprotective effect of fasting based on molecular imaging method",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Zhou;Weidong Yang;Fei Kang;Jing Wang",
+    "id": "out-1e580e7d6b1f",
+    "evidence": [
+     {
+      "quote": "[奖励] Dynamic observation and mechanism research of cardioprotective effect of fasting based on molecular imaging method — Xiang Zhou;Weidong Yang;Fei Kang;Jing Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 8872,
+       "end_char": 9035
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "First-in-Humans PET Imaging ofKRASG12CMutation Status in Non–Small Cell Lung and Colorectal Cancer Patients Using [18F]PFPMD",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiang Li;Jiajun Ye;Jingyi Wang;Zhiyong Quan;Guiy",
+    "id": "out-ef6b8a377619",
+    "evidence": [
+     {
+      "quote": "[期刊论文] First-in-Humans PET Imaging ofKRASG12CMutation Status in Non–Small Cell Lung and Colorectal Cancer Patients Using [18F]PFPMD — Xiang Li;Jiajun Ye;Jingyi Wang;Zhiyong Quan;Guiy",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 9041,
+       "end_char": 9222
+      },
+      "version": "bcb3876d814262a9f8c0"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 34,
-    "listed": 34,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 25,
-        "extracted": 25
-      },
-      "奖励/专著": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "专利": {
-        "listed": 6,
-        "extracted": 6
-      }
+   "declared": 34,
+   "listed": 34,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 25,
+     "extracted": 25
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "专利": {
+     "listed": 6,
+     "extracted": 6
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "bcb3876d814262a9f8c0",
+ "source": {
+  "rel": "2020_2023_91959208_汪静_基于肺癌KRAS突变新型靶向探针及其对EGFR-TKI疗效精准预测的研究.md",
+  "title": "2020_2023_91959208_汪静_基于肺癌KRAS突变新型靶向探针及其对EGFR-TKI疗效精准预测的研究",
+  "kind": "text",
+  "sha256": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.738294+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2023_91959208_汪静_基于肺癌KRAS突变新型靶向探针及其对EGFR-TKI疗效精准预测的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+  "text_sha256": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于肺癌KRAS突变新型靶向探针及其对EGFR-TKI疗效精准预测的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于肺癌KRAS突变新型靶向探针及其对EGFR-TKI疗效精准预测的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "91959208",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 91959208",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "339",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 339",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第四军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 中国人民解放军第四军医大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "汪静",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 汪静",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2020-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:91959208"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "300.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 300.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:31:02.989864+00:00",
+   "ended_at": "2026-12-04T03:31:18.703656+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "c0e29d2fb529e42fd50dd7303e0ec1412e06c18a6c4f9b082137c91239422309",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:31:18.714292+00:00"
 }

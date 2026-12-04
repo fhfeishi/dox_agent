@@ -1,209 +1,338 @@
 {
-  "doc_id": "bb485084dc305016c0a0",
-  "version": "065edd4f8d760e44ae93",
-  "source_hash": "d5890051cfbeace0b341ef9a892b3b0604ade82828f50ac3d5fefb889a884419",
+ "doc_id": "bb485084dc305016c0a0",
+ "version": "065edd4f8d760e44ae93",
+ "source_hash": "d5890051cfbeace0b341ef9a892b3b0604ade82828f50ac3d5fefb889a884419",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:09.872809+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4891d424f090",
-          "name": "胃癌淋巴结转移术前预测",
-          "desc": "活检H&E数字病理",
-          "evidence": [
-            {
-              "quote": "术前准确地预测胃癌是否存在淋巴结转移有助于临床医生对治疗决策的选择和患者预后的评估",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2728,
-                "end_char": 2768
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8d2e8c8d1ffd",
-          "name": "影像与临床病理特征预测准确性有限",
-          "desc": "术前淋巴结转移",
-          "evidence": [
-            {
-              "quote": "目前基于影像学检查及临床病理特征的评价方法对术前胃癌淋巴结转移的预测准确性有限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2773,
-                "end_char": 2811
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-387bcd452beb",
-          "name": "数字病理指数",
-          "desc": "248个定量特征经LASSO回归筛选",
-          "evidence": [
-            {
-              "quote": "通过数字病理分析提取248个定量的数字病理图像特征变量并通过LASSO回归筛选与淋巴结转移相关的变量并构建数字病理指数",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3009,
-                "end_char": 3067
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4891d424f090",
+      "name": "胃癌淋巴结转移术前预测",
+      "desc": "活检H&E数字病理",
+      "evidence": [
+       {
+        "quote": "术前准确地预测胃癌是否存在淋巴结转移有助于临床医生对治疗决策的选择和患者预后的评估",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2728,
+         "end_char": 2768
         },
-        {
-          "id": "item-0bf500b1d0b5",
-          "name": "数字病理指数联合临床病理因素预测模型",
-          "desc": "术前预测",
-          "evidence": [
-            {
-              "quote": "回归分析发现，CT报告的T分期、CT报告的淋巴结转移状态、术前活检肿瘤分化程度、CEA水平、CA 19-9水平和数字病理指数是胃癌淋巴结转移的术前预测因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3212,
-                "end_char": 3288
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "065edd4f8d760e44ae93"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d4b1f0d75eb6",
-          "name": "预测模型AUROC",
-          "desc": "训练0.851，验证0.846",
-          "evidence": [
-            {
-              "quote": "由此构建的预测模型在训练队列和验证队列的AUROC分别为0.851（95% CI：0.796-0.907）和0.846（95% CI：0.794-0.897）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3290,
-                "end_char": 3368
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8d2e8c8d1ffd",
+      "name": "影像与临床病理特征预测准确性有限",
+      "desc": "术前淋巴结转移",
+      "evidence": [
+       {
+        "quote": "目前基于影像学检查及临床病理特征的评价方法对术前胃癌淋巴结转移的预测准确性有限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2773,
+         "end_char": 2811
         },
-        {
-          "id": "item-16d5ddb7a0ca",
-          "name": "较临床病理模型提升",
-          "desc": "AUROC 0.846 vs. 0.812",
-          "evidence": [
-            {
-              "quote": "新的模型显著地提高了术前预测淋巴结转移风险的效能（AUROC：0.846 vs. 0.812；P=0.002）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3453,
-                "end_char": 3507
-              },
-              "version": "065edd4f8d760e44ae93"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "065edd4f8d760e44ae93"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-387bcd452beb",
+      "name": "数字病理指数",
+      "desc": "248个定量特征经LASSO回归筛选",
+      "evidence": [
+       {
+        "quote": "通过数字病理分析提取248个定量的数字病理图像特征变量并通过LASSO回归筛选与淋巴结转移相关的变量并构建数字病理指数",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3009,
+         "end_char": 3067
+        },
+        "version": "065edd4f8d760e44ae93"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-0bf500b1d0b5",
+      "name": "数字病理指数联合临床病理因素预测模型",
+      "desc": "术前预测",
+      "evidence": [
+       {
+        "quote": "回归分析发现，CT报告的T分期、CT报告的淋巴结转移状态、术前活检肿瘤分化程度、CEA水平、CA 19-9水平和数字病理指数是胃癌淋巴结转移的术前预测因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3212,
+         "end_char": 3288
+        },
+        "version": "065edd4f8d760e44ae93"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d4b1f0d75eb6",
+      "name": "预测模型AUROC",
+      "desc": "训练0.851，验证0.846",
+      "evidence": [
+       {
+        "quote": "由此构建的预测模型在训练队列和验证队列的AUROC分别为0.851（95% CI：0.796-0.907）和0.846（95% CI：0.794-0.897）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3290,
+         "end_char": 3368
+        },
+        "version": "065edd4f8d760e44ae93"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-16d5ddb7a0ca",
+      "name": "较临床病理模型提升",
+      "desc": "AUROC 0.846 vs. 0.812",
+      "evidence": [
+       {
+        "quote": "新的模型显著地提高了术前预测淋巴结转移风险的效能（AUROC：0.846 vs. 0.812；P=0.002）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3453,
+         "end_char": 3507
+        },
+        "version": "065edd4f8d760e44ae93"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Predicting peritoneal recurrence in gastric cancer with serosal invasion using a pathomics nomogram",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dexin Chen;Jianbo Lai;Jiaxin Cheng;Meiting Fu;Liyan Lin;Feng Chen;Rong Huang;Jun Chen;Jianping Lu;Yuning Chen;Guangyao Huang;Miaojia Yan;Xiaodan Ma;Guoxin Li;Gang Chen;Jun Yan",
-      "id": "out-181442486ed8",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Predicting peritoneal recurrence in gastric cancer with serosal invasion using a pathomics nomogram — Dexin Chen;Jianbo Lai;Jiaxin Cheng;Meiting Fu;Liyan Lin;Feng Chen;Rong Huang;Jun Chen;Jianping Lu;Yuning Chen;Guangyao Huang;Miaojia Yan;Xiaodan Ma;Guoxin Li;Gang Chen;Jun Yan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3637,
-            "end_char": 3920
-          },
-          "version": "065edd4f8d760e44ae93"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prognostic and predictive value of a pathomics signature in gastric cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dexin Chen;Meiting Fu;Liangjie Chi;Liyan Lin;Jiaxin Cheng;Weisong Xue;Chenyan Long;Wei Jiang;Xiaoyu Dong;Jian Sui;Dajia Lin;Jianping Lu;Shuangmu Zhuo;Side Liu;Guoxin Li;Gang Chen;Jun Yan",
-      "id": "out-80f8c2fb60f3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prognostic and predictive value of a pathomics signature in gastric cancer — Dexin Chen;Meiting Fu;Liangjie Chi;Liyan Lin;Jiaxin Cheng;Weisong Xue;Chenyan Long;Wei Jiang;Xiaoyu Dong;Jian Sui;Dajia Lin;Jianping Lu;Shuangmu Zhuo;Side Liu;Guoxin Li;Gang Chen;Jun Yan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3925,
-            "end_char": 4194
-          },
-          "version": "065edd4f8d760e44ae93"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Predicting peritoneal recurrence in gastric cancer with serosal invasion using a pathomics nomogram",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dexin Chen;Jianbo Lai;Jiaxin Cheng;Meiting Fu;Liyan Lin;Feng Chen;Rong Huang;Jun Chen;Jianping Lu;Yuning Chen;Guangyao Huang;Miaojia Yan;Xiaodan Ma;Guoxin Li;Gang Chen;Jun Yan",
+    "id": "out-181442486ed8",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Predicting peritoneal recurrence in gastric cancer with serosal invasion using a pathomics nomogram — Dexin Chen;Jianbo Lai;Jiaxin Cheng;Meiting Fu;Liyan Lin;Feng Chen;Rong Huang;Jun Chen;Jianping Lu;Yuning Chen;Guangyao Huang;Miaojia Yan;Xiaodan Ma;Guoxin Li;Gang Chen;Jun Yan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3637,
+       "end_char": 3920
+      },
+      "version": "065edd4f8d760e44ae93"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prognostic and predictive value of a pathomics signature in gastric cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dexin Chen;Meiting Fu;Liangjie Chi;Liyan Lin;Jiaxin Cheng;Weisong Xue;Chenyan Long;Wei Jiang;Xiaoyu Dong;Jian Sui;Dajia Lin;Jianping Lu;Shuangmu Zhuo;Side Liu;Guoxin Li;Gang Chen;Jun Yan",
+    "id": "out-80f8c2fb60f3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prognostic and predictive value of a pathomics signature in gastric cancer — Dexin Chen;Meiting Fu;Liangjie Chi;Liyan Lin;Jiaxin Cheng;Weisong Xue;Chenyan Long;Wei Jiang;Xiaoyu Dong;Jian Sui;Dajia Lin;Jianping Lu;Shuangmu Zhuo;Side Liu;Guoxin Li;Gang Chen;Jun Yan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3925,
+       "end_char": 4194
+      },
+      "version": "065edd4f8d760e44ae93"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "065edd4f8d760e44ae93",
+ "source": {
+  "rel": "2022_2023_82102693_傅梅婷_基于数字病理分析术前预测早期胃癌淋巴结转移的研究.md",
+  "title": "2022_2023_82102693_傅梅婷_基于数字病理分析术前预测早期胃癌淋巴结转移的研究",
+  "kind": "text",
+  "sha256": "d5890051cfbeace0b341ef9a892b3b0604ade82828f50ac3d5fefb889a884419",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:02.893960+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2023_82102693_傅梅婷_基于数字病理分析术前预测早期胃癌淋巴结转移的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d5890051cfbeace0b341ef9a892b3b0604ade82828f50ac3d5fefb889a884419",
+  "text_sha256": "d5890051cfbeace0b341ef9a892b3b0604ade82828f50ac3d5fefb889a884419",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2023_82102693_傅梅婷_基于数字病理分析术前预测早期胃癌淋巴结转移的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82102693",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "傅梅婷",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102693"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "20.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.226428+00:00",
+   "ended_at": "2026-12-04T03:39:59.226448+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.232555+00:00"
 }

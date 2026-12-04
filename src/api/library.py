@@ -34,6 +34,7 @@ from ..knowledge import is_virtual_rel
 from ..parse_cache import rename_rel
 from ..parsers import collect_sources, forget_source, import_defaults, unsafe_name
 from ..project_facts import FactsMissing, extract_facts
+from ..rule_facts import extract_one as extract_rule_one
 from ..targets import (
     TargetMissing,
     TargetStale,
@@ -477,7 +478,11 @@ def install(app, ctx):
         async def run_facts_job(job, report):
             for doc_id in payload.doc_ids:
                 try:
-                    result = await extract_facts(info, knowledge, settings, doc_id, force=payload.force)
+                    if payload.method == "rule":
+                        # 规则抽取：读模板表格，不调模型（2026-12-04，省 API 费用）。
+                        result = await extract_rule_one(info, knowledge, doc_id)
+                    else:
+                        result = await extract_facts(info, knowledge, settings, doc_id, force=payload.force)
                     if result.get("status") == "completed":
                         job["completed"] += 1
                     else:
@@ -495,7 +500,8 @@ def install(app, ctx):
 
         try:
             return request.app.state.jobs.start("facts", corpus_id, run_facts_job, job,
-                                                params={"doc_ids": payload.doc_ids, "force": payload.force})
+                                                params={"doc_ids": payload.doc_ids, "force": payload.force,
+                                                        "method": payload.method})
         except JobBusy as exc:
             raise HTTPException(409, "该资料库正在抽取信息") from exc
 

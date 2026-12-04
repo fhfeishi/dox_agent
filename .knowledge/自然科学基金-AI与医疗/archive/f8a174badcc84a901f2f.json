@@ -1,473 +1,602 @@
 {
-  "doc_id": "f8a174badcc84a901f2f",
-  "version": "b36fcb30ca1b3fab221b",
-  "source_hash": "0f5e11cc8e0db5b413d68f480c8eba74ce677e1bbf8b983a8baf0ce1f1c78720",
+ "doc_id": "f8a174badcc84a901f2f",
+ "version": "b36fcb30ca1b3fab221b",
+ "source_hash": "0f5e11cc8e0db5b413d68f480c8eba74ce677e1bbf8b983a8baf0ce1f1c78720",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.676229+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d2fad7aeecae",
-          "name": "心脏移植急性细胞性排斥反应病理分级",
-          "desc": "心肌活检WSI",
-          "evidence": [
-            {
-              "quote": "针对心肌活检组织病理图像的病灶检测和正确分级诊断对指导临床早期治疗和提高心脏移植的远期疗效具有重要意义",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2899,
-                "end_char": 2949
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-65c4ae1b6181",
-          "name": "EMB判读依赖主观，耗时可重复性差",
-          "desc": "大尺寸WSI标注成本高",
-          "evidence": [
-            {
-              "quote": "临床实践中对EMB组织标本的解释和分级依赖于医生的主观判读，具有耗时耗力、不确定性高、可重复性差等缺点",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 776,
-                "end_char": 826
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e4c577bb1ec2",
-          "name": "半监督深度学习淋巴细胞检测算法",
-          "desc": "大规模高精度数字病理图像",
-          "evidence": [
-            {
-              "quote": "提出了一种基于大规模高精度的数字病理图像的全新半监督深度学习淋巴细胞检测算法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2988,
-                "end_char": 3025
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d2fad7aeecae",
+      "name": "心脏移植急性细胞性排斥反应病理分级",
+      "desc": "心肌活检WSI",
+      "evidence": [
+       {
+        "quote": "针对心肌活检组织病理图像的病灶检测和正确分级诊断对指导临床早期治疗和提高心脏移植的远期疗效具有重要意义",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2899,
+         "end_char": 2949
         },
-        {
-          "id": "item-fe3179b6f25b",
-          "name": "ACR智能诊断网络模型",
-          "desc": "自动分级与辅助监测",
-          "evidence": [
-            {
-              "quote": "构建了一种智能诊断网络模型，实现了ACR的自动分级和辅助监测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3057,
-                "end_char": 3086
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "b36fcb30ca1b3fab221b"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cb8972819d38",
-          "name": "病理图像样本",
-          "desc": "71例709张",
-          "evidence": [
-            {
-              "quote": "本研究完成了71例样本共709张心脏移植多染色病理图像以及临床数据的采集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2951,
-                "end_char": 2986
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-65c4ae1b6181",
+      "name": "EMB判读依赖主观，耗时可重复性差",
+      "desc": "大尺寸WSI标注成本高",
+      "evidence": [
+       {
+        "quote": "临床实践中对EMB组织标本的解释和分级依赖于医生的主观判读，具有耗时耗力、不确定性高、可重复性差等缺点",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 776,
+         "end_char": 826
         },
-        {
-          "id": "item-61a8c1230b6f",
-          "name": "论文专利软著",
-          "desc": "SCI 4篇，授权专利1项，软著2项",
-          "evidence": [
-            {
-              "quote": "授权了1项专利和2项软件著作权",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3255,
-                "end_char": 3269
-              },
-              "version": "b36fcb30ca1b3fab221b"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "b36fcb30ca1b3fab221b"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e4c577bb1ec2",
+      "name": "半监督深度学习淋巴细胞检测算法",
+      "desc": "大规模高精度数字病理图像",
+      "evidence": [
+       {
+        "quote": "提出了一种基于大规模高精度的数字病理图像的全新半监督深度学习淋巴细胞检测算法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2988,
+         "end_char": 3025
+        },
+        "version": "b36fcb30ca1b3fab221b"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-fe3179b6f25b",
+      "name": "ACR智能诊断网络模型",
+      "desc": "自动分级与辅助监测",
+      "evidence": [
+       {
+        "quote": "构建了一种智能诊断网络模型，实现了ACR的自动分级和辅助监测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3057,
+         "end_char": 3086
+        },
+        "version": "b36fcb30ca1b3fab221b"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cb8972819d38",
+      "name": "病理图像样本",
+      "desc": "71例709张",
+      "evidence": [
+       {
+        "quote": "本研究完成了71例样本共709张心脏移植多染色病理图像以及临床数据的采集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2951,
+         "end_char": 2986
+        },
+        "version": "b36fcb30ca1b3fab221b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-61a8c1230b6f",
+      "name": "论文专利软著",
+      "desc": "SCI 4篇，授权专利1项，软著2项",
+      "evidence": [
+       {
+        "quote": "授权了1项专利和2项软件著作权",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3255,
+         "end_char": 3269
+        },
+        "version": "b36fcb30ca1b3fab221b"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于机器学习的重叠染色体识别和分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "万涛;王子睿;秦曾昌;杜金伟",
-      "id": "out-3dabb1e78642",
-      "evidence": [
-        {
-          "quote": "[专利] 基于机器学习的重叠染色体识别和分割方法 — 万涛;王子睿;秦曾昌;杜金伟",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3289,
-            "end_char": 3329
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Robust nuclei segmentation in histopathology using ASPPU-Net and boundary refinement",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tao Wan;Lei Zhao;Hongxiang Feng;Deyu Li;Chao Tong;Zengchang Qin",
-      "id": "out-eab5db2b9ebb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Robust nuclei segmentation in histopathology using ASPPU-Net and boundary refinement — Tao Wan;Lei Zhao;Hongxiang Feng;Deyu Li;Chao Tong;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3334,
-            "end_char": 3490
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomic features on multiparametric MRI for preoperative evaluation of pituitary macroadenomas consistency: Preliminary findings",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tao Wan;Chunxue Wu;Ming Meng;Tao Liu;Chuzhong Li;Jun Ma;Zengchang Qin",
-      "id": "out-04e00205724d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomic features on multiparametric MRI for preoperative evaluation of pituitary macroadenomas consistency: Preliminary findings — Tao Wan;Chunxue Wu;Ming Meng;Tao Liu;Chuzhong Li;Jun Ma;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3495,
-            "end_char": 3702
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A deep learning model for early prediction of sepsis from intensive care unit records",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Rui Zhao;Tao Wan;Deyu Li;Zhengbo Zhang;Zengchang Qin",
-      "id": "out-4c594bca2376",
-      "evidence": [
-        {
-          "quote": "[会议论文] A deep learning model for early prediction of sepsis from intensive care unit records — Rui Zhao;Tao Wan;Deyu Li;Zhengbo Zhang;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3707,
-            "end_char": 3853
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A deep learning method for automatic evaluation of diagnostic information from multi-stained histopathological images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junyu Ji;Tao Wan;Dong Chen;Hao Wang;Menghan Zheng;Zengchang Qin",
-      "id": "out-b675a9de6670",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A deep learning method for automatic evaluation of diagnostic information from multi-stained histopathological images — Junyu Ji;Tao Wan;Dong Chen;Hao Wang;Menghan Zheng;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3858,
-            "end_char": 4047
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于深度学习和机器学习的病理图像分类方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "万涛;衣正阳;秦曾昌;陈东",
-      "id": "out-faf4ca1ca9ff",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于深度学习和机器学习的病理图像分类方法及系统 — 万涛;衣正阳;秦曾昌;陈东",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4052,
-            "end_char": 4097
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于多种染色病理图像的诊断信息评估方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "万涛;季君予;秦曾昌;孙中杰",
-      "id": "out-4ae70ba4cb3c",
-      "evidence": [
-        {
-          "quote": "[专利] 基于多种染色病理图像的诊断信息评估方法及系统 — 万涛;季君予;秦曾昌;孙中杰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4102,
-            "end_char": 4145
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Accurate segmentation of overlapping cells in cervical cytology with deep convolutional neural networks",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tao Wan;Shusong Xu;Chen Sang;Yulan Jin;Zengchang Qin",
-      "id": "out-73c41fc1a7ba",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Accurate segmentation of overlapping cells in cervical cytology with deep convolutional neural networks — Tao Wan;Shusong Xu;Chen Sang;Yulan Jin;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4150,
-            "end_char": 4314
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Random neural graph generation with structure evolution",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuguang Zhou;Zheng He;Tao Wan;Zengchang Qin",
-      "id": "out-6a4d36ab6624",
-      "evidence": [
-        {
-          "quote": "[会议论文] Random neural graph generation with structure evolution — Yuguang Zhou;Zheng He;Tao Wan;Zengchang Qin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4319,
-            "end_char": 4426
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A lightweight network model for video frame interpolation using spatial pyramids",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiankai Zhuang;Zengchang Qin;Jialu Chen;Tao Wan",
-      "id": "out-a210b4484f1d",
-      "evidence": [
-        {
-          "quote": "[会议论文] A lightweight network model for video frame interpolation using spatial pyramids — Jiankai Zhuang;Zengchang Qin;Jialu Chen;Tao Wan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4432,
-            "end_char": 4568
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "原发性心脏恶性肿瘤分子病理学研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪昊;陈东;董方",
-      "id": "out-5aa2ac730146",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 原发性心脏恶性肿瘤分子病理学研究进展 — 汪昊;陈东;董方",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4574,
-            "end_char": 4609
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于多种染色病理图像的非炎性主动脉中膜变性计算机辅助诊断方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪昊;孙中杰;陈东;万涛;梁智勇;连国亮;董方;龚珊珊;季君予;秦曾昌",
-      "id": "out-ffa46b1d4527",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于多种染色病理图像的非炎性主动脉中膜变性计算机辅助诊断方法 — 汪昊;孙中杰;陈东;万涛;梁智勇;连国亮;董方;龚珊珊;季君予;秦曾昌",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4615,
-            "end_char": 4689
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于深度学习的多种染色病理图像分类方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "万涛;秦曾昌;孙中杰;季君予",
-      "id": "out-c20a088529b4",
-      "evidence": [
-        {
-          "quote": "[专利] 基于深度学习的多种染色病理图像分类方法及系统 — 万涛;秦曾昌;孙中杰;季君予",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4695,
-            "end_char": 4738
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于机器学习的重叠染色体识别和分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "万涛;王子睿;秦曾昌;杜金伟",
+    "id": "out-3dabb1e78642",
+    "evidence": [
+     {
+      "quote": "[专利] 基于机器学习的重叠染色体识别和分割方法 — 万涛;王子睿;秦曾昌;杜金伟",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3289,
+       "end_char": 3329
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Robust nuclei segmentation in histopathology using ASPPU-Net and boundary refinement",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tao Wan;Lei Zhao;Hongxiang Feng;Deyu Li;Chao Tong;Zengchang Qin",
+    "id": "out-eab5db2b9ebb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Robust nuclei segmentation in histopathology using ASPPU-Net and boundary refinement — Tao Wan;Lei Zhao;Hongxiang Feng;Deyu Li;Chao Tong;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3334,
+       "end_char": 3490
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomic features on multiparametric MRI for preoperative evaluation of pituitary macroadenomas consistency: Preliminary findings",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tao Wan;Chunxue Wu;Ming Meng;Tao Liu;Chuzhong Li;Jun Ma;Zengchang Qin",
+    "id": "out-04e00205724d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomic features on multiparametric MRI for preoperative evaluation of pituitary macroadenomas consistency: Preliminary findings — Tao Wan;Chunxue Wu;Ming Meng;Tao Liu;Chuzhong Li;Jun Ma;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3495,
+       "end_char": 3702
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A deep learning model for early prediction of sepsis from intensive care unit records",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Rui Zhao;Tao Wan;Deyu Li;Zhengbo Zhang;Zengchang Qin",
+    "id": "out-4c594bca2376",
+    "evidence": [
+     {
+      "quote": "[会议论文] A deep learning model for early prediction of sepsis from intensive care unit records — Rui Zhao;Tao Wan;Deyu Li;Zhengbo Zhang;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3707,
+       "end_char": 3853
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A deep learning method for automatic evaluation of diagnostic information from multi-stained histopathological images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junyu Ji;Tao Wan;Dong Chen;Hao Wang;Menghan Zheng;Zengchang Qin",
+    "id": "out-b675a9de6670",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A deep learning method for automatic evaluation of diagnostic information from multi-stained histopathological images — Junyu Ji;Tao Wan;Dong Chen;Hao Wang;Menghan Zheng;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3858,
+       "end_char": 4047
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于深度学习和机器学习的病理图像分类方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "万涛;衣正阳;秦曾昌;陈东",
+    "id": "out-faf4ca1ca9ff",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于深度学习和机器学习的病理图像分类方法及系统 — 万涛;衣正阳;秦曾昌;陈东",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4052,
+       "end_char": 4097
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于多种染色病理图像的诊断信息评估方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "万涛;季君予;秦曾昌;孙中杰",
+    "id": "out-4ae70ba4cb3c",
+    "evidence": [
+     {
+      "quote": "[专利] 基于多种染色病理图像的诊断信息评估方法及系统 — 万涛;季君予;秦曾昌;孙中杰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4102,
+       "end_char": 4145
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Accurate segmentation of overlapping cells in cervical cytology with deep convolutional neural networks",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tao Wan;Shusong Xu;Chen Sang;Yulan Jin;Zengchang Qin",
+    "id": "out-73c41fc1a7ba",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Accurate segmentation of overlapping cells in cervical cytology with deep convolutional neural networks — Tao Wan;Shusong Xu;Chen Sang;Yulan Jin;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4150,
+       "end_char": 4314
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Random neural graph generation with structure evolution",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuguang Zhou;Zheng He;Tao Wan;Zengchang Qin",
+    "id": "out-6a4d36ab6624",
+    "evidence": [
+     {
+      "quote": "[会议论文] Random neural graph generation with structure evolution — Yuguang Zhou;Zheng He;Tao Wan;Zengchang Qin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4319,
+       "end_char": 4426
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A lightweight network model for video frame interpolation using spatial pyramids",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiankai Zhuang;Zengchang Qin;Jialu Chen;Tao Wan",
+    "id": "out-a210b4484f1d",
+    "evidence": [
+     {
+      "quote": "[会议论文] A lightweight network model for video frame interpolation using spatial pyramids — Jiankai Zhuang;Zengchang Qin;Jialu Chen;Tao Wan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4432,
+       "end_char": 4568
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "原发性心脏恶性肿瘤分子病理学研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪昊;陈东;董方",
+    "id": "out-5aa2ac730146",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 原发性心脏恶性肿瘤分子病理学研究进展 — 汪昊;陈东;董方",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4574,
+       "end_char": 4609
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于多种染色病理图像的非炎性主动脉中膜变性计算机辅助诊断方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪昊;孙中杰;陈东;万涛;梁智勇;连国亮;董方;龚珊珊;季君予;秦曾昌",
+    "id": "out-ffa46b1d4527",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于多种染色病理图像的非炎性主动脉中膜变性计算机辅助诊断方法 — 汪昊;孙中杰;陈东;万涛;梁智勇;连国亮;董方;龚珊珊;季君予;秦曾昌",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4615,
+       "end_char": 4689
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于深度学习的多种染色病理图像分类方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "万涛;秦曾昌;孙中杰;季君予",
+    "id": "out-c20a088529b4",
+    "evidence": [
+     {
+      "quote": "[专利] 基于深度学习的多种染色病理图像分类方法及系统 — 万涛;秦曾昌;孙中杰;季君予",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4695,
+       "end_char": 4738
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "专利授权",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "相关研究发表了英文SCI收录论文4篇，EI收录论文3篇，中文核心及科技核心期刊论文4篇，提交了3项专利申请，授权了1项专利和2项软件著作权。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-99163b84ac87",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "相关研究发表了英文SCI收录论文4篇，EI收录论文3篇，中文核心及科技核心期刊论文4篇，提交了3项专利申请，授权了1项专利和2项软件著作权。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3201,
-            "end_char": 3270
-          },
-          "version": "b36fcb30ca1b3fab221b"
-        }
-      ]
-    }
+   {
+    "type": "专利授权",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "相关研究发表了英文SCI收录论文4篇，EI收录论文3篇，中文核心及科技核心期刊论文4篇，提交了3项专利申请，授权了1项专利和2项软件著作权。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-99163b84ac87",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "相关研究发表了英文SCI收录论文4篇，EI收录论文3篇，中文核心及科技核心期刊论文4篇，提交了3项专利申请，授权了1项专利和2项软件著作权。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3201,
+       "end_char": 3270
+      },
+      "version": "b36fcb30ca1b3fab221b"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 13,
-    "listed": 13,
-    "by_kind": {
-      "专利": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "期刊论文": {
-        "listed": 6,
-        "extracted": 6
-      },
-      "会议论文": {
-        "listed": 3,
-        "extracted": 3
-      }
+   "declared": 13,
+   "listed": 13,
+   "by_kind": {
+    "专利": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 6,
+     "extracted": 6
+    },
+    "会议论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "b36fcb30ca1b3fab221b",
+ "source": {
+  "rel": "2019_2022_61876197_万涛_基于心肌活检组织病理图像的心脏移植急性细胞性排斥反应智能分级和辅助监测.md",
+  "title": "2019_2022_61876197_万涛_基于心肌活检组织病理图像的心脏移植急性细胞性排斥反应智能分级和辅助监测",
+  "kind": "text",
+  "sha256": "0f5e11cc8e0db5b413d68f480c8eba74ce677e1bbf8b983a8baf0ce1f1c78720",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.125916+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2019_2022_61876197_万涛_基于心肌活检组织病理图像的心脏移植急性细胞性排斥反应智能分级和辅助监测.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "0f5e11cc8e0db5b413d68f480c8eba74ce677e1bbf8b983a8baf0ce1f1c78720",
+  "text_sha256": "0f5e11cc8e0db5b413d68f480c8eba74ce677e1bbf8b983a8baf0ce1f1c78720",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2019_2022_61876197_万涛_基于心肌活检组织病理图像的心脏移植急性细胞性排斥反应智能分级和辅助监测",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "61876197",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "万涛",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "北京航空航天大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2019-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:61876197"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "64.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.677758+00:00",
+   "ended_at": "2026-12-04T03:40:00.677776+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.685004+00:00"
 }

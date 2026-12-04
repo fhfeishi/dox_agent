@@ -1,317 +1,516 @@
 {
-  "doc_id": "9c7dc08bcf4bdcb2d625",
-  "version": "ecf6dd78cc2ff97cc6a8",
-  "source_hash": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+ "doc_id": "9c7dc08bcf4bdcb2d625",
+ "version": "ecf6dd78cc2ff97cc6a8",
+ "source_hash": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:50:36.782588+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-37907345399d",
-          "name": "乳腺癌新辅助治疗早期疗效评价",
-          "desc": "早期评价pCR对调整治疗方案至关重要",
-          "evidence": [
-            {
-              "quote": "早期评价乳腺癌新辅助治疗是否达到病理学完全缓解（pCR），对临床及时调整治疗方案和改善预后至关重要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 697,
-                "end_char": 745
-              },
-              "version": "ecf6dd78cc2ff97cc6a8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5bc5ff06dc97",
-          "name": "缺乏早期精准评估pCR的可靠方法",
-          "desc": "难以表征肿瘤时序异质性与微观空间异质性",
-          "evidence": [
-            {
-              "quote": "但目前缺乏早期精准评估pCR的可靠方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 747,
-                "end_char": 765
-              },
-              "version": "ecf6dd78cc2ff97cc6a8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1d7ebdd53510",
-          "name": "双向LSTM提取多时序MR影像特征",
-          "desc": "治疗前与第2疗程后",
-          "evidence": [
-            {
-              "quote": "采用治疗前、新辅助治疗第2疗程后的MR影像，利用双向LSTM网络提取多时间点的时序信息，反映肿瘤的时序异质性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3191,
-                "end_char": 3244
-              },
-              "version": "ecf6dd78cc2ff97cc6a8"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-37907345399d",
+      "name": "乳腺癌新辅助治疗早期疗效评价",
+      "desc": "早期评价pCR对调整治疗方案至关重要",
+      "evidence": [
+       {
+        "quote": "早期评价乳腺癌新辅助治疗是否达到病理学完全缓解（pCR），对临床及时调整治疗方案和改善预后至关重要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 697,
+         "end_char": 745
         },
-        {
-          "id": "item-06a7b1d3ceae",
-          "name": "活检病理免疫细胞空间分布量化",
-          "desc": "代替手术病理",
-          "evidence": [
-            {
-              "quote": "利用活检病理代替手术病理，定量描述组织免疫细胞的空间分布以及运动强度，全面表征肿瘤的空间异质性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3248,
-                "end_char": 3294
-              },
-              "version": "ecf6dd78cc2ff97cc6a8"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-b33bc9a2a142",
-          "name": "多尺度融合预测模型",
-          "desc": "融合影像、免疫细胞分布与临床病理",
-          "evidence": [
-            {
-              "quote": "构建多尺度预测模型。结合临床病理信息，融合不同维度的信息，优势互补，充分表征肿瘤时空异质性，构建融合模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3298,
-                "end_char": 3349
-              },
-              "version": "ecf6dd78cc2ff97cc6a8"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "ecf6dd78cc2ff97cc6a8"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5bc5ff06dc97",
+      "name": "缺乏早期精准评估pCR的可靠方法",
+      "desc": "难以表征肿瘤时序异质性与微观空间异质性",
+      "evidence": [
+       {
+        "quote": "但目前缺乏早期精准评估pCR的可靠方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 747,
+         "end_char": 765
+        },
+        "version": "ecf6dd78cc2ff97cc6a8"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1d7ebdd53510",
+      "name": "双向LSTM提取多时序MR影像特征",
+      "desc": "治疗前与第2疗程后",
+      "evidence": [
+       {
+        "quote": "采用治疗前、新辅助治疗第2疗程后的MR影像，利用双向LSTM网络提取多时间点的时序信息，反映肿瘤的时序异质性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3191,
+         "end_char": 3244
+        },
+        "version": "ecf6dd78cc2ff97cc6a8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-06a7b1d3ceae",
+      "name": "活检病理免疫细胞空间分布量化",
+      "desc": "代替手术病理",
+      "evidence": [
+       {
+        "quote": "利用活检病理代替手术病理，定量描述组织免疫细胞的空间分布以及运动强度，全面表征肿瘤的空间异质性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3248,
+         "end_char": 3294
+        },
+        "version": "ecf6dd78cc2ff97cc6a8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-b33bc9a2a142",
+      "name": "多尺度融合预测模型",
+      "desc": "融合影像、免疫细胞分布与临床病理",
+      "evidence": [
+       {
+        "quote": "构建多尺度预测模型。结合临床病理信息，融合不同维度的信息，优势互补，充分表征肿瘤时空异质性，构建融合模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3298,
+         "end_char": 3349
+        },
+        "version": "ecf6dd78cc2ff97cc6a8"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于医学图像的批次效应分析方法及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陆铖;吴玉欣;石镇维;赵可;吴磊;韩楚;刘再毅",
-      "id": "out-113f3f7ece04",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于医学图像的批次效应分析方法及系统 — 陆铖;吴玉欣;石镇维;赵可;吴磊;韩楚;刘再毅",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3417,
-            "end_char": 3467
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Axillary ultrasound after neoadjuvant therapy reduces the false‑negative rate of sentinel lymph node biopsy in patients with cytologically node‑positive breast cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu Liu;Ying Wang;Senwen Feng;Zeyan Xu;Mengxia Yao;Xiaomei Huang;Pinxiong Li;Lei Wu;Chunling Liu;Xin Chen;Changhong Liang;Zaiyi Liu",
-      "id": "out-a3e7efae3156",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Axillary ultrasound after neoadjuvant therapy reduces the false‑negative rate of sentinel lymph node biopsy in patients with cytologically node‑positive breast cancer — Yu Liu;Ying Wang;Senwen Feng;Zeyan Xu;Mengxia Yao;Xiaomei Huang;Pinxiong Li;Lei Wu;Chunling Liu;Xin Chen;Changhong Liang;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3472,
-            "end_char": 3777
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomics Assessment of the Tumor Immune Microenvironment to Predict Outcomes in Breast Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaorui Han;Wuteng Cao;Lei Wu;Changhong Liang",
-      "id": "out-b26da6f257d6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomics Assessment of the Tumor Immune Microenvironment to Predict Outcomes in Breast Cancer — Xiaorui Han;Wuteng Cao;Lei Wu;Changhong Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3782,
-            "end_char": 3930
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Using Machine Learning Methods to Assess Lymphovascular Invasion and Survival in Breast Cancer: Performance of Combining Preoperative Clinical and            MRI            Characteristics",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zeyan Xu;Yu Xie;Lei Wu;Minglei Chen;Zhenwei Shi;Yanfen Cui;Chu Han;Huan Lin;Yu Liu;Pinxiong Li;Xin Chen;Yingying Ding;Zaiyi Liu",
-      "id": "out-cbd76f00fec4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Using Machine Learning Methods to Assess Lymphovascular Invasion and Survival in Breast Cancer: Performance of Combining Preoperative Clinical and            MRI            Characteristics — Zeyan Xu;Yu Xie;Lei Wu;Minglei Chen;Zhenwei Shi;Yanfen Cui;Chu Han;Huan Lin;Yu Liu;Pinxiong Li;Xin Chen;Yingying Ding;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3935,
-            "end_char": 4259
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiayi Liao;Zeyan Xu;Yu Xie;Yanting Liang;Qingru Hu;Chunling Liu;Lifen Yan;Wenjun Diao;Zaiyi Liu;Lei Wu;Changhong Liang",
-      "id": "out-fc7b1eeaaa87",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study — Jiayi Liao;Zeyan Xu;Yu Xie;Yanting Liang;Qingru Hu;Chunling Liu;Lifen Yan;Wenjun Diao;Zaiyi Liu;Lei Wu;Changhong Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4264,
-            "end_char": 4548
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lei Wu;Weitao Ye;Yu Liu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
-      "id": "out-aedb26100426",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study — Lei Wu;Weitao Ye;Yu Liu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4553,
-            "end_char": 4919
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A CT-based multitask deep learning model for predicting tumor stroma ratio and treatment outcomes in patients with colorectal cancer: a multicenter cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yanfen Cui;Ke Zhao;Xiaochun Meng;Yun Mao;Chu Han;Zhenwei Shi;Xiaotang Yang;Tong Tong;Lei Wu;Zaiyi Liu",
-      "id": "out-db38d28ee61c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A CT-based multitask deep learning model for predicting tumor stroma ratio and treatment outcomes in patients with colorectal cancer: a multicenter cohort study — Yanfen Cui;Ke Zhao;Xiaochun Meng;Yun Mao;Chu Han;Zhenwei Shi;Xiaotang Yang;Tong Tong;Lei Wu;Zaiyi Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4924,
-            "end_char": 5194
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
-      "id": "out-f8e84272b2dd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study — Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5199,
-            "end_char": 5613
-          },
-          "version": "ecf6dd78cc2ff97cc6a8"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于医学图像的批次效应分析方法及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陆铖;吴玉欣;石镇维;赵可;吴磊;韩楚;刘再毅",
+    "id": "out-113f3f7ece04",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于医学图像的批次效应分析方法及系统 — 陆铖;吴玉欣;石镇维;赵可;吴磊;韩楚;刘再毅",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3417,
+       "end_char": 3467
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Axillary ultrasound after neoadjuvant therapy reduces the false‑negative rate of sentinel lymph node biopsy in patients with cytologically node‑positive breast cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu Liu;Ying Wang;Senwen Feng;Zeyan Xu;Mengxia Yao;Xiaomei Huang;Pinxiong Li;Lei Wu;Chunling Liu;Xin Chen;Changhong Liang;Zaiyi Liu",
+    "id": "out-a3e7efae3156",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Axillary ultrasound after neoadjuvant therapy reduces the false‑negative rate of sentinel lymph node biopsy in patients with cytologically node‑positive breast cancer — Yu Liu;Ying Wang;Senwen Feng;Zeyan Xu;Mengxia Yao;Xiaomei Huang;Pinxiong Li;Lei Wu;Chunling Liu;Xin Chen;Changhong Liang;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3472,
+       "end_char": 3777
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomics Assessment of the Tumor Immune Microenvironment to Predict Outcomes in Breast Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaorui Han;Wuteng Cao;Lei Wu;Changhong Liang",
+    "id": "out-b26da6f257d6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomics Assessment of the Tumor Immune Microenvironment to Predict Outcomes in Breast Cancer — Xiaorui Han;Wuteng Cao;Lei Wu;Changhong Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3782,
+       "end_char": 3930
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Using Machine Learning Methods to Assess Lymphovascular Invasion and Survival in Breast Cancer: Performance of Combining Preoperative Clinical and            MRI            Characteristics",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zeyan Xu;Yu Xie;Lei Wu;Minglei Chen;Zhenwei Shi;Yanfen Cui;Chu Han;Huan Lin;Yu Liu;Pinxiong Li;Xin Chen;Yingying Ding;Zaiyi Liu",
+    "id": "out-cbd76f00fec4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Using Machine Learning Methods to Assess Lymphovascular Invasion and Survival in Breast Cancer: Performance of Combining Preoperative Clinical and            MRI            Characteristics — Zeyan Xu;Yu Xie;Lei Wu;Minglei Chen;Zhenwei Shi;Yanfen Cui;Chu Han;Huan Lin;Yu Liu;Pinxiong Li;Xin Chen;Yingying Ding;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3935,
+       "end_char": 4259
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiayi Liao;Zeyan Xu;Yu Xie;Yanting Liang;Qingru Hu;Chunling Liu;Lifen Yan;Wenjun Diao;Zaiyi Liu;Lei Wu;Changhong Liang",
+    "id": "out-fc7b1eeaaa87",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study — Jiayi Liao;Zeyan Xu;Yu Xie;Yanting Liang;Qingru Hu;Chunling Liu;Lifen Yan;Wenjun Diao;Zaiyi Liu;Lei Wu;Changhong Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4264,
+       "end_char": 4548
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lei Wu;Weitao Ye;Yu Liu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
+    "id": "out-aedb26100426",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An integrated deep learning model for the prediction of pathological complete response to neoadjuvant chemotherapy with serial ultrasonography in breast cancer patients: a multicentre, retrospective study — Lei Wu;Weitao Ye;Yu Liu;Dong Chen;Yuxiang Wang;Yanfen Cui;Zhenhui Li;Pinxiong Li;Zhen Li;Zaiyi Liu;Min Liu;Changhong Liang;Xiaotang Yang;Yu Xie;Ying Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4553,
+       "end_char": 4919
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A CT-based multitask deep learning model for predicting tumor stroma ratio and treatment outcomes in patients with colorectal cancer: a multicenter cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yanfen Cui;Ke Zhao;Xiaochun Meng;Yun Mao;Chu Han;Zhenwei Shi;Xiaotang Yang;Tong Tong;Lei Wu;Zaiyi Liu",
+    "id": "out-db38d28ee61c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A CT-based multitask deep learning model for predicting tumor stroma ratio and treatment outcomes in patients with colorectal cancer: a multicenter cohort study — Yanfen Cui;Ke Zhao;Xiaochun Meng;Yun Mao;Chu Han;Zhenwei Shi;Xiaotang Yang;Tong Tong;Lei Wu;Zaiyi Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4924,
+       "end_char": 5194
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
+    "id": "out-f8e84272b2dd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Early prediction of treatment response to neoadjuvant chemotherapy based on longitudinal ultrasound images of HER2-positive breast cancer patients by Siamese multi-task network: A multicentre, retrospective cohort study — Yu Liu;Ying Wang;Yuxiang Wang;Yu Xie;Yanfen Cui;Senwen Feng;Mengxia Yao;Bingjiang Qiu;Wenqian Shen;Dong Chen;Guoqing Du;Xin Chen;Zaiyi Liu;Zhenhui Li;Xiaotang Yang;Changhong Liang;Lei Wu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5199,
+       "end_char": 5613
+      },
+      "version": "ecf6dd78cc2ff97cc6a8"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "ecf6dd78cc2ff97cc6a8",
+ "source": {
+  "rel": "2022_2024_82102019_吴磊_多时序MR影像联合组织免疫细胞空间分布早期评价乳腺癌新辅助治疗疗效的研究.md",
+  "title": "2022_2024_82102019_吴磊_多时序MR影像联合组织免疫细胞空间分布早期评价乳腺癌新辅助治疗疗效的研究",
+  "kind": "text",
+  "sha256": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.461761+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82102019_吴磊_多时序MR影像联合组织免疫细胞空间分布早期评价乳腺癌新辅助治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+  "text_sha256": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "多时序MR影像联合组织免疫细胞空间分布早期评价乳腺癌新辅助治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "多时序MR影像联合组织免疫细胞空间分布早期评价乳腺癌新辅助治疗疗效的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82102019",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82102019",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 南方医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "吴磊",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 吴磊",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102019"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:33:47.888363+00:00",
+   "ended_at": "2026-12-04T03:33:59.829778+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "f4f47145b215d3d0915d105ca3ceedf5213b2a457bea3f75d35191f97e68f6bf",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:33:59.841920+00:00"
 }

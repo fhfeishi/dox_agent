@@ -1,277 +1,476 @@
 {
-  "doc_id": "4ebd3aa65158894c326e",
-  "version": "699727212ef839e05e52",
-  "source_hash": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+ "doc_id": "4ebd3aa65158894c326e",
+ "version": "699727212ef839e05e52",
+ "source_hash": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:41:37.626300+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b5d0fb133bc0",
-          "name": "胆道闭锁早期诊断",
-          "desc": "首要儿童肝移植原因",
-          "evidence": [
-            {
-              "quote": "胆道闭锁（Biliary Atresia, BA）是导致儿童肝移植的首要原因",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2448,
-                "end_char": 2485
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9832dcacba62",
-          "name": "缺乏早期无创筛查手段致诊断延迟",
-          "desc": "手术中位年龄约60天",
-          "evidence": [
-            {
-              "quote": "由于缺乏有效的早期无创筛查手段，目前全球范围内手术中位年龄多在60天左右，诊断延迟仍是重大的医学挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2536,
-                "end_char": 2585
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-af5532216019",
-          "name": "Swin Transformer与自掩码注意力多模态模型",
-          "desc": "超声图像、临床特征与实验室指标融合",
-          "evidence": [
-            {
-              "quote": "利用Swin Transformer提取视觉特征，并创新性地采用自掩码注意力机制（Self-Masked Attention）实现模态内与模态间的信息深度融合",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2745,
-                "end_char": 2823
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4f6e1f0f2276",
-          "name": "多模态模型内部测试性能",
-          "desc": "AUC 0.9870，敏感性0.9561，特异性0.9630",
-          "evidence": [
-            {
-              "quote": "多模态模型在内部测试集实现了 0.9870 的曲线下面积（AUC），敏感性达0.9561，特异性达0.9630，性能显著优于高年资超声专家",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2882,
-                "end_char": 2950
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b5d0fb133bc0",
+      "name": "胆道闭锁早期诊断",
+      "desc": "首要儿童肝移植原因",
+      "evidence": [
+       {
+        "quote": "胆道闭锁（Biliary Atresia, BA）是导致儿童肝移植的首要原因",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2448,
+         "end_char": 2485
         },
-        {
-          "id": "item-179734aee67b",
-          "name": "前瞻性外部测试",
-          "desc": "171例，AUC 0.9740",
-          "evidence": [
-            {
-              "quote": "在包含171例病例的前瞻性外部测试中，模型AUC保持在 0.9740",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2962,
-                "end_char": 2995
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-75b9d5bce670",
-          "name": "全球最大BA多模态数据集",
-          "desc": "超声、临床特征与实验室检查",
-          "evidence": [
-            {
-              "quote": "研究团队构建了目前已知全球最大的BA多模态数据集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2633,
-                "end_char": 2656
-              },
-              "version": "699727212ef839e05e52"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "699727212ef839e05e52"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9832dcacba62",
+      "name": "缺乏早期无创筛查手段致诊断延迟",
+      "desc": "手术中位年龄约60天",
+      "evidence": [
+       {
+        "quote": "由于缺乏有效的早期无创筛查手段，目前全球范围内手术中位年龄多在60天左右，诊断延迟仍是重大的医学挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2536,
+         "end_char": 2585
+        },
+        "version": "699727212ef839e05e52"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-af5532216019",
+      "name": "Swin Transformer与自掩码注意力多模态模型",
+      "desc": "超声图像、临床特征与实验室指标融合",
+      "evidence": [
+       {
+        "quote": "利用Swin Transformer提取视觉特征，并创新性地采用自掩码注意力机制（Self-Masked Attention）实现模态内与模态间的信息深度融合",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2745,
+         "end_char": 2823
+        },
+        "version": "699727212ef839e05e52"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4f6e1f0f2276",
+      "name": "多模态模型内部测试性能",
+      "desc": "AUC 0.9870，敏感性0.9561，特异性0.9630",
+      "evidence": [
+       {
+        "quote": "多模态模型在内部测试集实现了 0.9870 的曲线下面积（AUC），敏感性达0.9561，特异性达0.9630，性能显著优于高年资超声专家",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2882,
+         "end_char": 2950
+        },
+        "version": "699727212ef839e05e52"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-179734aee67b",
+      "name": "前瞻性外部测试",
+      "desc": "171例，AUC 0.9740",
+      "evidence": [
+       {
+        "quote": "在包含171例病例的前瞻性外部测试中，模型AUC保持在 0.9740",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2962,
+         "end_char": 2995
+        },
+        "version": "699727212ef839e05e52"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-75b9d5bce670",
+      "name": "全球最大BA多模态数据集",
+      "desc": "超声、临床特征与实验室检查",
+      "evidence": [
+       {
+        "quote": "研究团队构建了目前已知全球最大的BA多模态数据集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2633,
+         "end_char": 2656
+        },
+        "version": "699727212ef839e05e52"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [
-    {
-      "from": {
-        "dimension": "成果",
-        "item_id": "item-4f6e1f0f2276"
+   {
+    "from": {
+     "dimension": "成果",
+     "item_id": "item-4f6e1f0f2276"
+    },
+    "to": {
+     "dimension": "技术",
+     "item_id": "item-af5532216019"
+    },
+    "type": "验证",
+    "basis": "原文明示",
+    "evidence": [
+     {
+      "quote": "多模态模型在内部测试集实现了 0.9870 的曲线下面积（AUC），敏感性达0.9561，特异性达0.9630，性能显著优于高年资超声专家",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2882,
+       "end_char": 2950
       },
-      "to": {
-        "dimension": "技术",
-        "item_id": "item-af5532216019"
-      },
-      "type": "验证",
-      "basis": "原文明示",
-      "evidence": [
-        {
-          "quote": "多模态模型在内部测试集实现了 0.9870 的曲线下面积（AUC），敏感性达0.9561，特异性达0.9630，性能显著优于高年资超声专家",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2882,
-            "end_char": 2950
-          },
-          "version": "699727212ef839e05e52"
-        }
-      ]
-    }
+      "version": "699727212ef839e05e52"
+     }
+    ]
+   }
   ],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "超声医师对胆道闭锁了解程度调查分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘璐宇;王烨迪;张紫剑;靳泽隆;马亚",
-      "id": "out-42f7f0eee7cb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 超声医师对胆道闭锁了解程度调查分析 — 刘璐宇;王烨迪;张紫剑;靳泽隆;马亚",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3230,
-            "end_char": 3274
-          },
-          "version": "699727212ef839e05e52"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "超声漏诊婴儿胆道闭锁特征",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "邱志敏;马亚;王烨迪;刘璐宇;张紫剑;靳泽隆",
-      "id": "out-2b1c6389bce7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 超声漏诊婴儿胆道闭锁特征 — 邱志敏;马亚;王烨迪;刘璐宇;张紫剑;靳泽隆",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3279,
-            "end_char": 3322
-          },
-          "version": "699727212ef839e05e52"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development of an artificial intelligence-based multimodal diagnostic system for early detection of biliary atresia",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ma·Ya;Yang·Yuancheng;others",
-      "id": "out-790676c49225",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development of an artificial intelligence-based multimodal diagnostic system for early detection of biliary atresia — Ma·Ya;Yang·Yuancheng;others",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3327,
-            "end_char": 3478
-          },
-          "version": "699727212ef839e05e52"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "711例胆道闭锁患儿超声胆囊形态分型与比较",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘璐宇;王烨迪;张紫剑;靳泽隆;邱志敏;马亚",
-      "id": "out-74e6eb9952fa",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 711例胆道闭锁患儿超声胆囊形态分型与比较 — 刘璐宇;王烨迪;张紫剑;靳泽隆;邱志敏;马亚",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3483,
-            "end_char": 3535
-          },
-          "version": "699727212ef839e05e52"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "超声医师对胆道闭锁了解程度调查分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘璐宇;王烨迪;张紫剑;靳泽隆;马亚",
+    "id": "out-42f7f0eee7cb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 超声医师对胆道闭锁了解程度调查分析 — 刘璐宇;王烨迪;张紫剑;靳泽隆;马亚",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3230,
+       "end_char": 3274
+      },
+      "version": "699727212ef839e05e52"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "超声漏诊婴儿胆道闭锁特征",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "邱志敏;马亚;王烨迪;刘璐宇;张紫剑;靳泽隆",
+    "id": "out-2b1c6389bce7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 超声漏诊婴儿胆道闭锁特征 — 邱志敏;马亚;王烨迪;刘璐宇;张紫剑;靳泽隆",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3279,
+       "end_char": 3322
+      },
+      "version": "699727212ef839e05e52"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development of an artificial intelligence-based multimodal diagnostic system for early detection of biliary atresia",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ma·Ya;Yang·Yuancheng;others",
+    "id": "out-790676c49225",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development of an artificial intelligence-based multimodal diagnostic system for early detection of biliary atresia — Ma·Ya;Yang·Yuancheng;others",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3327,
+       "end_char": 3478
+      },
+      "version": "699727212ef839e05e52"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "711例胆道闭锁患儿超声胆囊形态分型与比较",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘璐宇;王烨迪;张紫剑;靳泽隆;邱志敏;马亚",
+    "id": "out-74e6eb9952fa",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 711例胆道闭锁患儿超声胆囊形态分型与比较 — 刘璐宇;王烨迪;张紫剑;靳泽隆;邱志敏;马亚",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3483,
+       "end_char": 3535
+      },
+      "version": "699727212ef839e05e52"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "699727212ef839e05e52",
+ "source": {
+  "rel": "2023_2025_82202197_马亚_基于超声图像及临床资料多模态数据的胆道闭锁智能诊断模型研究.md",
+  "title": "2023_2025_82202197_马亚_基于超声图像及临床资料多模态数据的胆道闭锁智能诊断模型研究",
+  "kind": "text",
+  "sha256": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.486395+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202197_马亚_基于超声图像及临床资料多模态数据的胆道闭锁智能诊断模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+  "text_sha256": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于超声图像及临床资料多模态数据的胆道闭锁智能诊断模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于超声图像及临床资料多模态数据的胆道闭锁智能诊断模型研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202197",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82202197",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "首都儿科研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 首都儿科研究所",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "马亚",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 马亚",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202197"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:55:18.106900+00:00",
+   "ended_at": "2026-12-04T02:55:30.506795+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "616747aa18b69bcb91a54d43b3892ea17ff1bcfff3a78d54fe86f2143894f1cb",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:55:30.513468+00:00"
 }

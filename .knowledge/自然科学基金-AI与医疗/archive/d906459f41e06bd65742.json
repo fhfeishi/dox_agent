@@ -1,259 +1,388 @@
 {
-  "doc_id": "d906459f41e06bd65742",
-  "version": "5bff7ee272432bec67be",
-  "source_hash": "b27fb471ae32d3ee63313922f729a2ff7323ccef7dfb0a4f5c82e963a9ebf43e",
+ "doc_id": "d906459f41e06bd65742",
+ "version": "5bff7ee272432bec67be",
+ "source_hash": "b27fb471ae32d3ee63313922f729a2ff7323ccef7dfb0a4f5c82e963a9ebf43e",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:56.008523+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-595663dc65f0",
-          "name": "lncRNA基因变异有害性评估",
-          "desc": "机器学习",
-          "evidence": [
-            {
-              "quote": "长链非编码RNA（lncRNA）基因变异与疾病关联的研究具有重要意义",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2851,
-                "end_char": 2884
-              },
-              "version": "5bff7ee272432bec67be"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4ac16089bb4e",
-          "name": "缺乏评估lncRNA变异功能有害性的有效方法",
-          "desc": "瓶颈",
-          "evidence": [
-            {
-              "quote": "但目前缺乏有效的评估方法来判定其功能有害性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2886,
-                "end_char": 2906
-              },
-              "version": "5bff7ee272432bec67be"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-6fb3bf14bb70",
-          "name": "10种机器学习算法分类模型",
-          "desc": "AdaBoost、SVM等，8个特征与4500个特征",
-          "evidence": [
-            {
-              "quote": "项目团队使用AdaBoost、SVM等10种机器学习算法构建了分类模型，分别在8个特征和4500个特征的基础上进行训练",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3147,
-                "end_char": 3205
-              },
-              "version": "5bff7ee272432bec67be"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c8cdfe2e65f0",
-          "name": "lncRNA基因变异标准数据集",
-          "desc": "4302个变异",
-          "evidence": [
-            {
-              "quote": "首先从GWAS目录和千人基因组计划中收集并整理了4302个lncRNA基因变异数据，构建了功能性和非功能性lncRNA基因变异的标准数据集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2922,
-                "end_char": 2990
-              },
-              "version": "5bff7ee272432bec67be"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-595663dc65f0",
+      "name": "lncRNA基因变异有害性评估",
+      "desc": "机器学习",
+      "evidence": [
+       {
+        "quote": "长链非编码RNA（lncRNA）基因变异与疾病关联的研究具有重要意义",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2851,
+         "end_char": 2884
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "5篇论文，国内发明专利1项",
-          "evidence": [
-            {
-              "quote": "发表了5篇论文，并申请了1项国内发明专利",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3474,
-                "end_char": 3493
-              },
-              "version": "5bff7ee272432bec67be"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "5bff7ee272432bec67be"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4ac16089bb4e",
+      "name": "缺乏评估lncRNA变异功能有害性的有效方法",
+      "desc": "瓶颈",
+      "evidence": [
+       {
+        "quote": "但目前缺乏有效的评估方法来判定其功能有害性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2886,
+         "end_char": 2906
+        },
+        "version": "5bff7ee272432bec67be"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-6fb3bf14bb70",
+      "name": "10种机器学习算法分类模型",
+      "desc": "AdaBoost、SVM等，8个特征与4500个特征",
+      "evidence": [
+       {
+        "quote": "项目团队使用AdaBoost、SVM等10种机器学习算法构建了分类模型，分别在8个特征和4500个特征的基础上进行训练",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3147,
+         "end_char": 3205
+        },
+        "version": "5bff7ee272432bec67be"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c8cdfe2e65f0",
+      "name": "lncRNA基因变异标准数据集",
+      "desc": "4302个变异",
+      "evidence": [
+       {
+        "quote": "首先从GWAS目录和千人基因组计划中收集并整理了4302个lncRNA基因变异数据，构建了功能性和非功能性lncRNA基因变异的标准数据集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2922,
+         "end_char": 2990
+        },
+        "version": "5bff7ee272432bec67be"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "5篇论文，国内发明专利1项",
+      "evidence": [
+       {
+        "quote": "发表了5篇论文，并申请了1项国内发明专利",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3474,
+         "end_char": 3493
+        },
+        "version": "5bff7ee272432bec67be"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "circMine: a comprehensive database to integrate, analyze and visualize human disease–related circRNA transcriptome",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenliang Zhang;Yang Liu;Zhuochao Min;Guodong Liang;Jing Mo;Zhen Ju;Binghui Zeng;Wen Guan;Yan Zhang;Jianliang Chen;Qianshen Zhang;Hanguang Li;Chunxia Zeng;Yanjie Wei;Godfrey Chi-Fung Chan",
-      "id": "out-4bcdfd6238ab",
-      "evidence": [
-        {
-          "quote": "[期刊论文] circMine: a comprehensive database to integrate, analyze and visualize human disease–related circRNA transcriptome — Wenliang Zhang;Yang Liu;Zhuochao Min;Guodong Liang;Jing Mo;Zhen Ju;Binghui Zeng;Wen Guan;Yan Zhang;Jianliang Chen;Qianshen Zhang;Hanguang Li;Chunxia Zeng;Yanjie Wei;Godfrey Chi-Fung Chan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3694,
-            "end_char": 4003
-          },
-          "version": "5bff7ee272432bec67be"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ExomiRHub: A comprehensive database for hosting and analyzing human disease-related extracellular microRNA transcriptomics data",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Yang;Min Zhuochao;Mo Jing;Ju Zhen;Chen Jianliang;Liang Weiling;Zhang Lantian;Li Hanguang;Chan Godfrey Chi-Fung;Wei Yanjie;Zhang Wenliang",
-      "id": "out-f3541b2b9994",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ExomiRHub: A comprehensive database for hosting and analyzing human disease-related extracellular microRNA transcriptomics data — Liu Yang;Min Zhuochao;Mo Jing;Ju Zhen;Chen Jianliang;Liang Weiling;Zhang Lantian;Li Hanguang;Chan Godfrey Chi-Fung;Wei Yanjie;Zhang Wenliang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4008,
-            "end_char": 4284
-          },
-          "version": "5bff7ee272432bec67be"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ExpOmics: a comprehensive web platform empowering biologists with robust multi-omics data analysis capabilities",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Douyue;Min Zhuochao;Guo Jia;Chen Yubin;Zhang Wenliang",
-      "id": "out-58dd66abeeb4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] ExpOmics: a comprehensive web platform empowering biologists with robust multi-omics data analysis capabilities — Li Douyue;Min Zhuochao;Guo Jia;Chen Yubin;Zhang Wenliang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4289,
-            "end_char": 4465
-          },
-          "version": "5bff7ee272432bec67be"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "3D culture of the spinal cord with roots as an ex vivo model for comparative studies of motor and sensory nerve regeneration",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li-Kang Zhang;Jia-Hui Sun;Sheng Liu;Wen-Liang Zhang;Jian-Long Zou",
-      "id": "out-db061b9c97b0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 3D culture of the spinal cord with roots as an ex vivo model for comparative studies of motor and sensory nerve regeneration — Li-Kang Zhang;Jia-Hui Sun;Sheng Liu;Wen-Liang Zhang;Jian-Long Zou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4470,
-            "end_char": 4668
-          },
-          "version": "5bff7ee272432bec67be"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种ncRNA基因突变的解读方法、存储介质及终端",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "张文亮",
-      "id": "out-95387bf2fd6c",
-      "evidence": [
-        {
-          "quote": "[专利] 一种ncRNA基因突变的解读方法、存储介质及终端 — 张文亮",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4673,
-            "end_char": 4707
-          },
-          "version": "5bff7ee272432bec67be"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "circMine: a comprehensive database to integrate, analyze and visualize human disease–related circRNA transcriptome",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenliang Zhang;Yang Liu;Zhuochao Min;Guodong Liang;Jing Mo;Zhen Ju;Binghui Zeng;Wen Guan;Yan Zhang;Jianliang Chen;Qianshen Zhang;Hanguang Li;Chunxia Zeng;Yanjie Wei;Godfrey Chi-Fung Chan",
+    "id": "out-4bcdfd6238ab",
+    "evidence": [
+     {
+      "quote": "[期刊论文] circMine: a comprehensive database to integrate, analyze and visualize human disease–related circRNA transcriptome — Wenliang Zhang;Yang Liu;Zhuochao Min;Guodong Liang;Jing Mo;Zhen Ju;Binghui Zeng;Wen Guan;Yan Zhang;Jianliang Chen;Qianshen Zhang;Hanguang Li;Chunxia Zeng;Yanjie Wei;Godfrey Chi-Fung Chan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3694,
+       "end_char": 4003
+      },
+      "version": "5bff7ee272432bec67be"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ExomiRHub: A comprehensive database for hosting and analyzing human disease-related extracellular microRNA transcriptomics data",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Yang;Min Zhuochao;Mo Jing;Ju Zhen;Chen Jianliang;Liang Weiling;Zhang Lantian;Li Hanguang;Chan Godfrey Chi-Fung;Wei Yanjie;Zhang Wenliang",
+    "id": "out-f3541b2b9994",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ExomiRHub: A comprehensive database for hosting and analyzing human disease-related extracellular microRNA transcriptomics data — Liu Yang;Min Zhuochao;Mo Jing;Ju Zhen;Chen Jianliang;Liang Weiling;Zhang Lantian;Li Hanguang;Chan Godfrey Chi-Fung;Wei Yanjie;Zhang Wenliang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4008,
+       "end_char": 4284
+      },
+      "version": "5bff7ee272432bec67be"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ExpOmics: a comprehensive web platform empowering biologists with robust multi-omics data analysis capabilities",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Douyue;Min Zhuochao;Guo Jia;Chen Yubin;Zhang Wenliang",
+    "id": "out-58dd66abeeb4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] ExpOmics: a comprehensive web platform empowering biologists with robust multi-omics data analysis capabilities — Li Douyue;Min Zhuochao;Guo Jia;Chen Yubin;Zhang Wenliang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4289,
+       "end_char": 4465
+      },
+      "version": "5bff7ee272432bec67be"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "3D culture of the spinal cord with roots as an ex vivo model for comparative studies of motor and sensory nerve regeneration",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li-Kang Zhang;Jia-Hui Sun;Sheng Liu;Wen-Liang Zhang;Jian-Long Zou",
+    "id": "out-db061b9c97b0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 3D culture of the spinal cord with roots as an ex vivo model for comparative studies of motor and sensory nerve regeneration — Li-Kang Zhang;Jia-Hui Sun;Sheng Liu;Wen-Liang Zhang;Jian-Long Zou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4470,
+       "end_char": 4668
+      },
+      "version": "5bff7ee272432bec67be"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种ncRNA基因突变的解读方法、存储介质及终端",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "张文亮",
+    "id": "out-95387bf2fd6c",
+    "evidence": [
+     {
+      "quote": "[专利] 一种ncRNA基因突变的解读方法、存储介质及终端 — 张文亮",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4673,
+       "end_char": 4707
+      },
+      "version": "5bff7ee272432bec67be"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5bff7ee272432bec67be",
+ "source": {
+  "rel": "2022_2024_32100513_张文亮_人工智能辅助筛查鉴定长非编码RNA基因致病性突变新方法工具研究.md",
+  "title": "2022_2024_32100513_张文亮_人工智能辅助筛查鉴定长非编码RNA基因致病性突变新方法工具研究",
+  "kind": "text",
+  "sha256": "b27fb471ae32d3ee63313922f729a2ff7323ccef7dfb0a4f5c82e963a9ebf43e",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.487434+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_32100513_张文亮_人工智能辅助筛查鉴定长非编码RNA基因致病性突变新方法工具研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "b27fb471ae32d3ee63313922f729a2ff7323ccef7dfb0a4f5c82e963a9ebf43e",
+  "text_sha256": "b27fb471ae32d3ee63313922f729a2ff7323ccef7dfb0a4f5c82e963a9ebf43e",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_32100513_张文亮_人工智能辅助筛查鉴定长非编码RNA基因致病性突变新方法工具研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "32100513",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "张文亮",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "香港大学深圳医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:32100513"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.009336+00:00",
+   "ended_at": "2026-12-04T03:40:00.009352+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.015885+00:00"
 }

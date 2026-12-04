@@ -1,276 +1,405 @@
 {
-  "doc_id": "fd03e2005d0d83b3834d",
-  "version": "572d4c8cc8209bd74b74",
-  "source_hash": "cb1f56cd6638e7b1ce8482e7a4309988822bea2be44a6dd632c6fc038fb75de8",
+ "doc_id": "fd03e2005d0d83b3834d",
+ "version": "572d4c8cc8209bd74b74",
+ "source_hash": "cb1f56cd6638e7b1ce8482e7a4309988822bea2be44a6dd632c6fc038fb75de8",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:45:04.246611+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-49b4229aba77",
-          "name": "膝关节疾病MRI智能诊断",
-          "desc": "关节镜金标准引入",
-          "evidence": [
-            {
-              "quote": "本项目针对以上难题，创新性地将关节镜手术金标准引入深度学习框架，系统探索了跨模态融合学习新范式",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2864,
-                "end_char": 2910
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a504fdfd7ea7",
-          "name": "MRI人工读片主观性强、微小病变易漏诊",
-          "desc": "模型缺乏手术金标准验证",
-          "evidence": [
-            {
-              "quote": "但MRI人工读片存在主观性强、一致性差、微小病变易漏诊等问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2763,
-                "end_char": 2792
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-97f64b6f471d",
-          "name": "知识蒸馏教师-学生网络",
-          "desc": "199例配对MRI-关节镜数据",
-          "evidence": [
-            {
-              "quote": "研究团队构建了基于知识蒸馏的“教师-学生”网络，通过199例配对MRI-关节镜数据实现了诊断知识的有效迁移",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2912,
-                "end_char": 2964
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-49b4229aba77",
+      "name": "膝关节疾病MRI智能诊断",
+      "desc": "关节镜金标准引入",
+      "evidence": [
+       {
+        "quote": "本项目针对以上难题，创新性地将关节镜手术金标准引入深度学习框架，系统探索了跨模态融合学习新范式",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2864,
+         "end_char": 2910
         },
-        {
-          "id": "item-3998ee20a99b",
-          "name": "MCSNet多任务3D网络",
-          "desc": "半月板分割与损伤分类",
-          "evidence": [
-            {
-              "quote": "同时开发了MCSNet多任务3D网络，实现半月板精确分割与损伤分类的同步优化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3021,
-                "end_char": 3058
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-23f75ba7b13b",
-          "name": "前交叉韧带全自动定位与分类系统",
-          "desc": "",
-          "evidence": [
-            {
-              "quote": "在前交叉韧带损伤诊断方面，建立了全自动定位与分类系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3130,
-                "end_char": 3155
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "572d4c8cc8209bd74b74"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-841038a53abe",
-          "name": "外侧半月板撕裂检测AUC提升",
-          "desc": "0.672提升至0.751",
-          "evidence": [
-            {
-              "quote": "使外侧半月板撕裂检测AUC从0.672显著提升至0.751",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2966,
-                "end_char": 2994
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a504fdfd7ea7",
+      "name": "MRI人工读片主观性强、微小病变易漏诊",
+      "desc": "模型缺乏手术金标准验证",
+      "evidence": [
+       {
+        "quote": "但MRI人工读片存在主观性强、一致性差、微小病变易漏诊等问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2763,
+         "end_char": 2792
         },
-        {
-          "id": "item-b41c3585b818",
-          "name": "人机协同提升诊断准确率",
-          "desc": "8-15%",
-          "evidence": [
-            {
-              "quote": "算法辅助可使医师诊断准确率提升8-15%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3215,
-                "end_char": 3234
-              },
-              "version": "572d4c8cc8209bd74b74"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "572d4c8cc8209bd74b74"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-97f64b6f471d",
+      "name": "知识蒸馏教师-学生网络",
+      "desc": "199例配对MRI-关节镜数据",
+      "evidence": [
+       {
+        "quote": "研究团队构建了基于知识蒸馏的“教师-学生”网络，通过199例配对MRI-关节镜数据实现了诊断知识的有效迁移",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2912,
+         "end_char": 2964
+        },
+        "version": "572d4c8cc8209bd74b74"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3998ee20a99b",
+      "name": "MCSNet多任务3D网络",
+      "desc": "半月板分割与损伤分类",
+      "evidence": [
+       {
+        "quote": "同时开发了MCSNet多任务3D网络，实现半月板精确分割与损伤分类的同步优化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3021,
+         "end_char": 3058
+        },
+        "version": "572d4c8cc8209bd74b74"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-23f75ba7b13b",
+      "name": "前交叉韧带全自动定位与分类系统",
+      "desc": "",
+      "evidence": [
+       {
+        "quote": "在前交叉韧带损伤诊断方面，建立了全自动定位与分类系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3130,
+         "end_char": 3155
+        },
+        "version": "572d4c8cc8209bd74b74"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-841038a53abe",
+      "name": "外侧半月板撕裂检测AUC提升",
+      "desc": "0.672提升至0.751",
+      "evidence": [
+       {
+        "quote": "使外侧半月板撕裂检测AUC从0.672显著提升至0.751",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2966,
+         "end_char": 2994
+        },
+        "version": "572d4c8cc8209bd74b74"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-b41c3585b818",
+      "name": "人机协同提升诊断准确率",
+      "desc": "8-15%",
+      "evidence": [
+       {
+        "quote": "算法辅助可使医师诊断准确率提升8-15%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3215,
+         "end_char": 3234
+        },
+        "version": "572d4c8cc8209bd74b74"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于多任务学习的膝关节MRI半月板损伤智能诊断模型研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "应梦杰;王雨凡;屈诚;吴磊;刘旭东",
-      "id": "out-227539d3d83c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于多任务学习的膝关节MRI半月板损伤智能诊断模型研究 — 应梦杰;王雨凡;屈诚;吴磊;刘旭东",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3399,
-            "end_char": 3452
-          },
-          "version": "572d4c8cc8209bd74b74"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MRI影像与关节镜视频数据处理方法及ACL损伤诊断系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘旭东;吴磊;应梦杰;屈诚;王典",
-      "id": "out-c7b26fac3d9e",
-      "evidence": [
-        {
-          "quote": "[专利] MRI影像与关节镜视频数据处理方法及ACL损伤诊断系统 — 刘旭东;吴磊;应梦杰;屈诚;王典",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3457,
-            "end_char": 3507
-          },
-          "version": "572d4c8cc8209bd74b74"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multitask learning for automatic detection of meniscal injury on 3D knee MRI",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yufan Wang;Mengjie Ying;Yangyang Yang;Yankai Chen;Haoyuan Wang;Tsung-Yuan Tsai;Xudong Liu",
-      "id": "out-713b9dc85421",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multitask learning for automatic detection of meniscal injury on 3D knee MRI — Yufan Wang;Mengjie Ying;Yangyang Yang;Yankai Chen;Haoyuan Wang;Tsung-Yuan Tsai;Xudong Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3512,
-            "end_char": 3686
-          },
-          "version": "572d4c8cc8209bd74b74"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于多任务学习的膝关节MRI半月板损伤智能诊断模型研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "应梦杰;王雨凡;屈诚;吴磊;刘旭东",
+    "id": "out-227539d3d83c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于多任务学习的膝关节MRI半月板损伤智能诊断模型研究 — 应梦杰;王雨凡;屈诚;吴磊;刘旭东",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3399,
+       "end_char": 3452
+      },
+      "version": "572d4c8cc8209bd74b74"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MRI影像与关节镜视频数据处理方法及ACL损伤诊断系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘旭东;吴磊;应梦杰;屈诚;王典",
+    "id": "out-c7b26fac3d9e",
+    "evidence": [
+     {
+      "quote": "[专利] MRI影像与关节镜视频数据处理方法及ACL损伤诊断系统 — 刘旭东;吴磊;应梦杰;屈诚;王典",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3457,
+       "end_char": 3507
+      },
+      "version": "572d4c8cc8209bd74b74"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multitask learning for automatic detection of meniscal injury on 3D knee MRI",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yufan Wang;Mengjie Ying;Yangyang Yang;Yankai Chen;Haoyuan Wang;Tsung-Yuan Tsai;Xudong Liu",
+    "id": "out-713b9dc85421",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multitask learning for automatic detection of meniscal injury on 3D knee MRI — Yufan Wang;Mengjie Ying;Yangyang Yang;Yankai Chen;Haoyuan Wang;Tsung-Yuan Tsai;Xudong Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3512,
+       "end_char": 3686
+      },
+      "version": "572d4c8cc8209bd74b74"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "同时算法的可解释性差，临床应用存在风险。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-6c267814d14d",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "同时算法的可解释性差，临床应用存在风险。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 768,
-            "end_char": 787
-          },
-          "version": "572d4c8cc8209bd74b74"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "同时算法的可解释性差，临床应用存在风险。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-6c267814d14d",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "同时算法的可解释性差，临床应用存在风险。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 768,
+       "end_char": 787
+      },
+      "version": "572d4c8cc8209bd74b74"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "572d4c8cc8209bd74b74",
+ "source": {
+  "rel": "2022_2025_62176157_刘旭东_基于跨模态融合学习的膝关节疾病诊断方法研究.md",
+  "title": "2022_2025_62176157_刘旭东_基于跨模态融合学习的膝关节疾病诊断方法研究",
+  "kind": "text",
+  "sha256": "cb1f56cd6638e7b1ce8482e7a4309988822bea2be44a6dd632c6fc038fb75de8",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.689460+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_62176157_刘旭东_基于跨模态融合学习的膝关节疾病诊断方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "cb1f56cd6638e7b1ce8482e7a4309988822bea2be44a6dd632c6fc038fb75de8",
+  "text_sha256": "cb1f56cd6638e7b1ce8482e7a4309988822bea2be44a6dd632c6fc038fb75de8",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_62176157_刘旭东_基于跨模态融合学习的膝关节疾病诊断方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62176157",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "刘旭东",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62176157"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.764721+00:00",
+   "ended_at": "2026-12-04T03:40:00.764733+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.770394+00:00"
 }

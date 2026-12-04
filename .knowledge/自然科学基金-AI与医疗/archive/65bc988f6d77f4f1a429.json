@@ -1,231 +1,430 @@
 {
-  "doc_id": "65bc988f6d77f4f1a429",
-  "version": "dad4320be33b5a0e9f0c",
-  "source_hash": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+ "doc_id": "65bc988f6d77f4f1a429",
+ "version": "dad4320be33b5a0e9f0c",
+ "source_hash": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:44:23.826050+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-350d786c0b0e",
-          "name": "急诊非高危肺栓塞危险分层与预后预警",
-          "desc": "急诊场景",
-          "evidence": [
-            {
-              "quote": "本项目研究致力于构建一套急诊场景下,基于肺动脉CT影像学和临床文本大数据的非高危肺栓塞（PTE）患者的早期危险分层和30天预后预警体系",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2403,
-                "end_char": 2469
-              },
-              "version": "dad4320be33b5a0e9f0c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1abe741d0366",
-          "name": "缺乏快速精准的危险分层和预后预警模型",
-          "desc": "急诊环境下",
-          "evidence": [
-            {
-              "quote": "目前缺乏快速、精准的危险分层和预后预警模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 738,
-                "end_char": 758
-              },
-              "version": "dad4320be33b5a0e9f0c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7343ba316ef2",
-          "name": "肺动脉CT感兴趣区深度学习分割",
-          "desc": "血栓与心脏结构",
-          "evidence": [
-            {
-              "quote": "基于感兴趣区域应用卷积神经网络分割建模",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2566,
-                "end_char": 2584
-              },
-              "version": "dad4320be33b5a0e9f0c"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-350d786c0b0e",
+      "name": "急诊非高危肺栓塞危险分层与预后预警",
+      "desc": "急诊场景",
+      "evidence": [
+       {
+        "quote": "本项目研究致力于构建一套急诊场景下,基于肺动脉CT影像学和临床文本大数据的非高危肺栓塞（PTE）患者的早期危险分层和30天预后预警体系",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2403,
+         "end_char": 2469
         },
-        {
-          "id": "item-64de62e423dc",
-          "name": "PTE危险分层和预后模型",
-          "desc": "深度学习与影像组学",
-          "evidence": [
-            {
-              "quote": "通过人工智能深度学习和影像组学构建的PTE预测模型，可以准确分割PTE患者肺血管结构、血栓体积、心脏大血管，可以形成急诊环境下PTE危险智能分层模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2641,
-                "end_char": 2714
-              },
-              "version": "dad4320be33b5a0e9f0c"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "dad4320be33b5a0e9f0c"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c78ed39a571c",
-          "name": "PTE标准CRF及云平台数据库",
-          "desc": "跨维度影像和临床文本数据平台",
-          "evidence": [
-            {
-              "quote": "建立PTE标准 CRF 及云平台数据库，构建跨维度影像和临床文本数据平台",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2514,
-                "end_char": 2549
-              },
-              "version": "dad4320be33b5a0e9f0c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1abe741d0366",
+      "name": "缺乏快速精准的危险分层和预后预警模型",
+      "desc": "急诊环境下",
+      "evidence": [
+       {
+        "quote": "目前缺乏快速、精准的危险分层和预后预警模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 738,
+         "end_char": 758
+        },
+        "version": "dad4320be33b5a0e9f0c"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7343ba316ef2",
+      "name": "肺动脉CT感兴趣区深度学习分割",
+      "desc": "血栓与心脏结构",
+      "evidence": [
+       {
+        "quote": "基于感兴趣区域应用卷积神经网络分割建模",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2566,
+         "end_char": 2584
+        },
+        "version": "dad4320be33b5a0e9f0c"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-64de62e423dc",
+      "name": "PTE危险分层和预后模型",
+      "desc": "深度学习与影像组学",
+      "evidence": [
+       {
+        "quote": "通过人工智能深度学习和影像组学构建的PTE预测模型，可以准确分割PTE患者肺血管结构、血栓体积、心脏大血管，可以形成急诊环境下PTE危险智能分层模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2641,
+         "end_char": 2714
+        },
+        "version": "dad4320be33b5a0e9f0c"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c78ed39a571c",
+      "name": "PTE标准CRF及云平台数据库",
+      "desc": "跨维度影像和临床文本数据平台",
+      "evidence": [
+       {
+        "quote": "建立PTE标准 CRF 及云平台数据库，构建跨维度影像和临床文本数据平台",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2514,
+         "end_char": 2549
+        },
+        "version": "dad4320be33b5a0e9f0c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能在肺血栓栓塞症和肺动脉高压诊疗中的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李子涵;丁媛;李小丫;师晓雨;邝土光;杨媛华;龚娟妮",
-      "id": "out-30e55dc4e052",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能在肺血栓栓塞症和肺动脉高压诊疗中的研究进展 — 李子涵;丁媛;李小丫;师晓雨;邝土光;杨媛华;龚娟妮",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2845,
-            "end_char": 2905
-          },
-          "version": "dad4320be33b5a0e9f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomics of lung ventilation/perfusion tomographic imaging in pulmonary embolism diagnosis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yu-Shuang Liu;Lei Wang;Hao-Yu Song;Li Wang;Yuan-Hua Yang;Qi Yang;Juan-Ni Gong;Min-Fu Yang",
-      "id": "out-340a4d560223",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomics of lung ventilation/perfusion tomographic imaging in pulmonary embolism diagnosis — Yu-Shuang Liu;Lei Wang;Hao-Yu Song;Li Wang;Yuan-Hua Yang;Qi Yang;Juan-Ni Gong;Min-Fu Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2910,
-            "end_char": 3099
-          },
-          "version": "dad4320be33b5a0e9f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Insufficiency of quality of life as the treatment endpoint for balloon pulmonary angioplasty in inoperable chronic thromboembolic pulmonary hypertension",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Juan-Ni Gong;Yuan-Ding;Jian-Feng Wang;Wei Wang;Qiang Huang;Ran Miao;Tu-Guang Kuang;Su-Qiao Yang;Ji-Feng Li;Xiao-Jing Jiao;Yuan-Hua Yang",
-      "id": "out-a699d81fbe34",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Insufficiency of quality of life as the treatment endpoint for balloon pulmonary angioplasty in inoperable chronic thromboembolic pulmonary hypertension — Juan-Ni Gong;Yuan-Ding;Jian-Feng Wang;Wei Wang;Qiang Huang;Ran Miao;Tu-Guang Kuang;Su-Qiao Yang;Ji-Feng Li;Xiao-Jing Jiao;Yuan-Hua Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3104,
-            "end_char": 3400
-          },
-          "version": "dad4320be33b5a0e9f0c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Clinical characteristics and mortality predictors among very old patients with pulmonary thromboembolism: a multicenter study report",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "id": "out-c35b77d4ec52",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Clinical characteristics and mortality predictors among very old patients with pulmonary thromboembolism: a multicenter study report — Zhou Xia;Yang Yuanhua;Zhai Zhenguo;Wang Dingyi;Lei Jieping;Xu Xiaomao;Ji Yingqun;Yi Qun;Chen Hong;Hu Xiaoyun;Liu Zhihong;Mao Yimin;Zhang Jie;Shi Juhong;Zhang Zhu;Wu Sinan;Gao Qian;Tao Xincao;Xie Wanmu;Wan Jun;Zhang Yunxia;Zhang Shuai;Zhen Kaiyuan;Zhang Zhonghe;Fang Baomin;Wang Chen;Li Jifeng;Yang He;Wang Lan;Zhou Haixia;Wang Maoyun;Wang Xiaohui;Luo Qin;Fan Junping;An Jun;Zeng Mian...",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3405,
-            "end_char": 3932
-          },
-          "version": "dad4320be33b5a0e9f0c"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能在肺血栓栓塞症和肺动脉高压诊疗中的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李子涵;丁媛;李小丫;师晓雨;邝土光;杨媛华;龚娟妮",
+    "id": "out-30e55dc4e052",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能在肺血栓栓塞症和肺动脉高压诊疗中的研究进展 — 李子涵;丁媛;李小丫;师晓雨;邝土光;杨媛华;龚娟妮",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2845,
+       "end_char": 2905
+      },
+      "version": "dad4320be33b5a0e9f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomics of lung ventilation/perfusion tomographic imaging in pulmonary embolism diagnosis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yu-Shuang Liu;Lei Wang;Hao-Yu Song;Li Wang;Yuan-Hua Yang;Qi Yang;Juan-Ni Gong;Min-Fu Yang",
+    "id": "out-340a4d560223",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomics of lung ventilation/perfusion tomographic imaging in pulmonary embolism diagnosis — Yu-Shuang Liu;Lei Wang;Hao-Yu Song;Li Wang;Yuan-Hua Yang;Qi Yang;Juan-Ni Gong;Min-Fu Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2910,
+       "end_char": 3099
+      },
+      "version": "dad4320be33b5a0e9f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Insufficiency of quality of life as the treatment endpoint for balloon pulmonary angioplasty in inoperable chronic thromboembolic pulmonary hypertension",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Juan-Ni Gong;Yuan-Ding;Jian-Feng Wang;Wei Wang;Qiang Huang;Ran Miao;Tu-Guang Kuang;Su-Qiao Yang;Ji-Feng Li;Xiao-Jing Jiao;Yuan-Hua Yang",
+    "id": "out-a699d81fbe34",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Insufficiency of quality of life as the treatment endpoint for balloon pulmonary angioplasty in inoperable chronic thromboembolic pulmonary hypertension — Juan-Ni Gong;Yuan-Ding;Jian-Feng Wang;Wei Wang;Qiang Huang;Ran Miao;Tu-Guang Kuang;Su-Qiao Yang;Ji-Feng Li;Xiao-Jing Jiao;Yuan-Hua Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3104,
+       "end_char": 3400
+      },
+      "version": "dad4320be33b5a0e9f0c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Clinical characteristics and mortality predictors among very old patients with pulmonary thromboembolism: a multicenter study report",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "id": "out-c35b77d4ec52",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Clinical characteristics and mortality predictors among very old patients with pulmonary thromboembolism: a multicenter study report — Zhou Xia;Yang Yuanhua;Zhai Zhenguo;Wang Dingyi;Lei Jieping;Xu Xiaomao;Ji Yingqun;Yi Qun;Chen Hong;Hu Xiaoyun;Liu Zhihong;Mao Yimin;Zhang Jie;Shi Juhong;Zhang Zhu;Wu Sinan;Gao Qian;Tao Xincao;Xie Wanmu;Wan Jun;Zhang Yunxia;Zhang Shuai;Zhen Kaiyuan;Zhang Zhonghe;Fang Baomin;Wang Chen;Li Jifeng;Yang He;Wang Lan;Zhou Haixia;Wang Maoyun;Wang Xiaohui;Luo Qin;Fan Junping;An Jun;Zeng Mian...",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3405,
+       "end_char": 3932
+      },
+      "version": "dad4320be33b5a0e9f0c"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "dad4320be33b5a0e9f0c",
+ "source": {
+  "rel": "2023_2025_62206187_龚娟妮_基于CT影像组学和深度学习的急性肺栓塞早期危险分层和预后预警模型的研究.md",
+  "title": "2023_2025_62206187_龚娟妮_基于CT影像组学和深度学习的急性肺栓塞早期危险分层和预后预警模型的研究",
+  "kind": "text",
+  "sha256": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.329806+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62206187_龚娟妮_基于CT影像组学和深度学习的急性肺栓塞早期危险分层和预后预警模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+  "text_sha256": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于CT影像组学和深度学习的急性肺栓塞早期危险分层和预后预警模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于CT影像组学和深度学习的急性肺栓塞早期危险分层和预后预警模型的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62206187",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 62206187",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 630 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "首都医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 首都医科大学 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "龚娟妮",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 龚娟妮 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62206187"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 30.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:08:23.501230+00:00",
+   "ended_at": "2026-12-04T03:08:44.366273+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "7896125a99762665854589544b7d56c4ebf105e83cfae8d004f8f2f2c3756a0b",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:08:44.373319+00:00"
 }

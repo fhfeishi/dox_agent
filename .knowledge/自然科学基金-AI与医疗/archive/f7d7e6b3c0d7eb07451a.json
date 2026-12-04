@@ -1,195 +1,324 @@
 {
-  "doc_id": "f7d7e6b3c0d7eb07451a",
-  "version": "920d9c9cdb29f2a102d7",
-  "source_hash": "19a898411c0b9a1f9ec904bf073f846ee02606ca1b74fd1a27d06ded287394dc",
+ "doc_id": "f7d7e6b3c0d7eb07451a",
+ "version": "920d9c9cdb29f2a102d7",
+ "source_hash": "19a898411c0b9a1f9ec904bf073f846ee02606ca1b74fd1a27d06ded287394dc",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.641127+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0a7556b2f423",
-          "name": "抗癌药物协同作用预测",
-          "desc": "肝癌应用",
-          "evidence": [
-            {
-              "quote": "抗癌药物联用有提高疗效、降低耐药性、减少副作用的效果，是癌症精准用药研究的重要任务",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 670,
-                "end_char": 710
-              },
-              "version": "920d9c9cdb29f2a102d7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3c961e4f5b11",
-          "name": "药物组合多样性与个体差异",
-          "desc": "协同作用机制复杂、实验数据缺乏",
-          "evidence": [
-            {
-              "quote": "药物组合多样性和个体间差异是药物联用精准化的瓶颈",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 712,
-                "end_char": 735
-              },
-              "version": "920d9c9cdb29f2a102d7"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-50340ca329d8",
-          "name": "JointSyn双视图联合学习药物协同预测",
-          "desc": "泛癌协同药物组合图谱",
-          "evidence": [
-            {
-              "quote": "本项目首先基于高通量药物组合实验数据构建了一个预测药物协同作用分值的深度学习模型JoinSyn，利用双视图联合学习根据药物和细胞特征来预测药物组合的协同作用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2950,
-                "end_char": 3027
-              },
-              "version": "920d9c9cdb29f2a102d7"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0a7556b2f423",
+      "name": "抗癌药物协同作用预测",
+      "desc": "肝癌应用",
+      "evidence": [
+       {
+        "quote": "抗癌药物联用有提高疗效、降低耐药性、减少副作用的效果，是癌症精准用药研究的重要任务",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 670,
+         "end_char": 710
         },
-        {
-          "id": "item-62d7158d8a12",
-          "name": "DiSyn迁移学习药物响应预测模型",
-          "desc": "细胞系到患者泛化",
-          "evidence": [
-            {
-              "quote": "开发了一种基于迁移学习的药物响应预测模型DiSyn，提高了基于细胞系数据训练的模型在患者数据上的泛化能力",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3253,
-                "end_char": 3304
-              },
-              "version": "920d9c9cdb29f2a102d7"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "920d9c9cdb29f2a102d7"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "未提及",
-      "items": []
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3c961e4f5b11",
+      "name": "药物组合多样性与个体差异",
+      "desc": "协同作用机制复杂、实验数据缺乏",
+      "evidence": [
+       {
+        "quote": "药物组合多样性和个体间差异是药物联用精准化的瓶颈",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 712,
+         "end_char": 735
+        },
+        "version": "920d9c9cdb29f2a102d7"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-50340ca329d8",
+      "name": "JointSyn双视图联合学习药物协同预测",
+      "desc": "泛癌协同药物组合图谱",
+      "evidence": [
+       {
+        "quote": "本项目首先基于高通量药物组合实验数据构建了一个预测药物协同作用分值的深度学习模型JoinSyn，利用双视图联合学习根据药物和细胞特征来预测药物组合的协同作用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2950,
+         "end_char": 3027
+        },
+        "version": "920d9c9cdb29f2a102d7"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-62d7158d8a12",
+      "name": "DiSyn迁移学习药物响应预测模型",
+      "desc": "细胞系到患者泛化",
+      "evidence": [
+       {
+        "quote": "开发了一种基于迁移学习的药物响应预测模型DiSyn，提高了基于细胞系数据训练的模型在患者数据上的泛化能力",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3253,
+         "end_char": 3304
+        },
+        "version": "920d9c9cdb29f2a102d7"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "未提及",
+    "items": []
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于多视图的药物协同作用预测方法、装置及系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李虹;李学良",
-      "id": "out-f5239d2cc403",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于多视图的药物协同作用预测方法、装置及系统 — 李虹;李学良",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3396,
-            "end_char": 3433
-          },
-          "version": "920d9c9cdb29f2a102d7"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种利用解耦合成方法精准预测临床患者药物敏感性响应的方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李虹;李坤实;沈碧寒",
-      "id": "out-226b265a544b",
-      "evidence": [
-        {
-          "quote": "[专利] 一种利用解耦合成方法精准预测临床患者药物敏感性响应的方法及装置 — 李虹;李坤实;沈碧寒",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3438,
-            "end_char": 3486
-          },
-          "version": "920d9c9cdb29f2a102d7"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Quantifying and interpreting biologically meaningful spatial signatures within tumor microenvironments",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Si-Yu Jing;He-Qi Wang;Ping Lin;Jiao Yuan;Zhi-Xuan Tang;Hong Li",
-      "id": "out-a15351e80065",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Quantifying and interpreting biologically meaningful spatial signatures within tumor microenvironments — Si-Yu Jing;He-Qi Wang;Ping Lin;Jiao Yuan;Zhi-Xuan Tang;Hong Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3491,
-            "end_char": 3664
-          },
-          "version": "920d9c9cdb29f2a102d7"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于多视图的药物协同作用预测方法、装置及系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李虹;李学良",
+    "id": "out-f5239d2cc403",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于多视图的药物协同作用预测方法、装置及系统 — 李虹;李学良",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3396,
+       "end_char": 3433
+      },
+      "version": "920d9c9cdb29f2a102d7"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种利用解耦合成方法精准预测临床患者药物敏感性响应的方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李虹;李坤实;沈碧寒",
+    "id": "out-226b265a544b",
+    "evidence": [
+     {
+      "quote": "[专利] 一种利用解耦合成方法精准预测临床患者药物敏感性响应的方法及装置 — 李虹;李坤实;沈碧寒",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3438,
+       "end_char": 3486
+      },
+      "version": "920d9c9cdb29f2a102d7"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Quantifying and interpreting biologically meaningful spatial signatures within tumor microenvironments",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Si-Yu Jing;He-Qi Wang;Ping Lin;Jiao Yuan;Zhi-Xuan Tang;Hong Li",
+    "id": "out-a15351e80065",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Quantifying and interpreting biologically meaningful spatial signatures within tumor microenvironments — Si-Yu Jing;He-Qi Wang;Ping Lin;Jiao Yuan;Zhi-Xuan Tang;Hong Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3491,
+       "end_char": 3664
+      },
+      "version": "920d9c9cdb29f2a102d7"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "专利": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "920d9c9cdb29f2a102d7",
+ "source": {
+  "rel": "2022_2025_32170680_李虹_抗癌药物协同作用的计算预测及其在肝癌中的应用研究.md",
+  "title": "2022_2025_32170680_李虹_抗癌药物协同作用的计算预测及其在肝癌中的应用研究",
+  "kind": "text",
+  "sha256": "19a898411c0b9a1f9ec904bf073f846ee02606ca1b74fd1a27d06ded287394dc",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.020930+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_32170680_李虹_抗癌药物协同作用的计算预测及其在肝癌中的应用研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "19a898411c0b9a1f9ec904bf073f846ee02606ca1b74fd1a27d06ded287394dc",
+  "text_sha256": "19a898411c0b9a1f9ec904bf073f846ee02606ca1b74fd1a27d06ded287394dc",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_32170680_李虹_抗癌药物协同作用的计算预测及其在肝癌中的应用研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "32170680",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "李虹",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国科学院上海营养与健康研究所",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:32170680"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "58.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.653059+00:00",
+   "ended_at": "2026-12-04T03:40:00.653073+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.659139+00:00"
 }

@@ -1,188 +1,317 @@
 {
-  "doc_id": "f40f409b9ce35f3b56f0",
-  "version": "9d802a34dd7b9c7d5518",
-  "source_hash": "ab98ebaba0227fb3f363a79fbcf6e2b1d8b2ef83057641131507e4ffcd40ab99",
+ "doc_id": "f40f409b9ce35f3b56f0",
+ "version": "9d802a34dd7b9c7d5518",
+ "source_hash": "ab98ebaba0227fb3f363a79fbcf6e2b1d8b2ef83057641131507e4ffcd40ab99",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.474619+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7544a2cba500",
-          "name": "胰腺囊性病变与PDAC术后早期复发预测",
-          "desc": "放射组学",
-          "evidence": [
-            {
-              "quote": "本项目聚焦胰腺肿瘤精准诊疗中的两大临床难题：胰腺囊性病变（PCLs）恶性风险分层与胰腺导管腺癌（PDAC）术后早期复发预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2778,
-                "end_char": 2838
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3b6f2a646822",
-          "name": "PCLs恶性风险分层与PDAC早期复发预测",
-          "desc": "临床难题",
-          "evidence": [
-            {
-              "quote": "本项目聚焦胰腺肿瘤精准诊疗中的两大临床难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2778,
-                "end_char": 2798
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-98c0ad312abc",
-          "name": "CT机器学习放射组学预测PCLs恶性风险",
-          "desc": "联合囊液蛋白质组与脂质组学",
-          "evidence": [
-            {
-              "quote": "基于术前CT构建机器学习放射组学模型预测PCLs恶性风险，并联合囊液蛋白质组与脂质组学揭示其生物学基础",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2887,
-                "end_char": 2937
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7544a2cba500",
+      "name": "胰腺囊性病变与PDAC术后早期复发预测",
+      "desc": "放射组学",
+      "evidence": [
+       {
+        "quote": "本项目聚焦胰腺肿瘤精准诊疗中的两大临床难题：胰腺囊性病变（PCLs）恶性风险分层与胰腺导管腺癌（PDAC）术后早期复发预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2778,
+         "end_char": 2838
         },
-        {
-          "id": "item-361f40d517f4",
-          "name": "Rad-Path融合模型预测PDAC早期复发",
-          "desc": "CT放射组学与病理WSI",
-          "evidence": [
-            {
-              "quote": "整合术前CT放射组学与术后病理全切片图像特征，构建Rad-Path融合模型预测PDAC术后6个月内早期复发",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2941,
-                "end_char": 2993
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "9d802a34dd7b9c7d5518"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-33fb6621b201",
-          "name": "PCLs预测模型AUC",
-          "desc": "多队列均＞0.93",
-          "evidence": [
-            {
-              "quote": "PCLs预测模型在多个队列中AUC均＞0.93",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3030,
-                "end_char": 3052
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3b6f2a646822",
+      "name": "PCLs恶性风险分层与PDAC早期复发预测",
+      "desc": "临床难题",
+      "evidence": [
+       {
+        "quote": "本项目聚焦胰腺肿瘤精准诊疗中的两大临床难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2778,
+         "end_char": 2798
         },
-        {
-          "id": "item-ef604dc74eaf",
-          "name": "Rad-Path融合AUC",
-          "desc": "内部0.851，外部0.814",
-          "evidence": [
-            {
-              "quote": "PDAC早期复发预测模型的Rad-Path融合AUC达0.851（内部）与0.814（外部）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3076,
-                "end_char": 3121
-              },
-              "version": "9d802a34dd7b9c7d5518"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "9d802a34dd7b9c7d5518"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-98c0ad312abc",
+      "name": "CT机器学习放射组学预测PCLs恶性风险",
+      "desc": "联合囊液蛋白质组与脂质组学",
+      "evidence": [
+       {
+        "quote": "基于术前CT构建机器学习放射组学模型预测PCLs恶性风险，并联合囊液蛋白质组与脂质组学揭示其生物学基础",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2887,
+         "end_char": 2937
+        },
+        "version": "9d802a34dd7b9c7d5518"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-361f40d517f4",
+      "name": "Rad-Path融合模型预测PDAC早期复发",
+      "desc": "CT放射组学与病理WSI",
+      "evidence": [
+       {
+        "quote": "整合术前CT放射组学与术后病理全切片图像特征，构建Rad-Path融合模型预测PDAC术后6个月内早期复发",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2941,
+         "end_char": 2993
+        },
+        "version": "9d802a34dd7b9c7d5518"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-33fb6621b201",
+      "name": "PCLs预测模型AUC",
+      "desc": "多队列均＞0.93",
+      "evidence": [
+       {
+        "quote": "PCLs预测模型在多个队列中AUC均＞0.93",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3030,
+         "end_char": 3052
+        },
+        "version": "9d802a34dd7b9c7d5518"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ef604dc74eaf",
+      "name": "Rad-Path融合AUC",
+      "desc": "内部0.851，外部0.814",
+      "evidence": [
+       {
+        "quote": "PDAC早期复发预测模型的Rad-Path融合AUC达0.851（内部）与0.814（外部）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3076,
+         "end_char": 3121
+        },
+        "version": "9d802a34dd7b9c7d5518"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Machine Learning‐Based Radiomics in Malignancy Prediction of Pancreatic Cystic Lesions: Evidence from Cyst Fluid Multi‐Omics",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Sihang Cheng;Ge Hu;Shenbo Zhang;Rui Lv;Limeng Sun;Zhe Zhang;Zhengyu Jin;Yanyan Wu;Chen Huang;Lu Ye;Zhe‐Sheng Chen;Yunlu Feng;Aiming Yang;Zhiwei Wang;Huadan Xue",
-      "id": "out-7429a5b803c0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Machine Learning‐Based Radiomics in Malignancy Prediction of Pancreatic Cystic Lesions: Evidence from Cyst Fluid Multi‐Omics — Sihang Cheng;Ge Hu;Shenbo Zhang;Rui Lv;Limeng Sun;Zhe Zhang;Zhengyu Jin;Yanyan Wu;Chen Huang;Lu Ye;Zhe‐Sheng Chen;Yunlu Feng;Aiming Yang;Zhiwei Wang;Huadan Xue",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3402,
-            "end_char": 3694
-          },
-          "version": "9d802a34dd7b9c7d5518"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Machine Learning‐Based Radiomics in Malignancy Prediction of Pancreatic Cystic Lesions: Evidence from Cyst Fluid Multi‐Omics",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Sihang Cheng;Ge Hu;Shenbo Zhang;Rui Lv;Limeng Sun;Zhe Zhang;Zhengyu Jin;Yanyan Wu;Chen Huang;Lu Ye;Zhe‐Sheng Chen;Yunlu Feng;Aiming Yang;Zhiwei Wang;Huadan Xue",
+    "id": "out-7429a5b803c0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Machine Learning‐Based Radiomics in Malignancy Prediction of Pancreatic Cystic Lesions: Evidence from Cyst Fluid Multi‐Omics — Sihang Cheng;Ge Hu;Shenbo Zhang;Rui Lv;Limeng Sun;Zhe Zhang;Zhengyu Jin;Yanyan Wu;Chen Huang;Lu Ye;Zhe‐Sheng Chen;Yunlu Feng;Aiming Yang;Zhiwei Wang;Huadan Xue",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3402,
+       "end_char": 3694
+      },
+      "version": "9d802a34dd7b9c7d5518"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 1,
-    "listed": 1,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      }
-    },
-    "consistent": true
+   "declared": 1,
+   "listed": 1,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "9d802a34dd7b9c7d5518",
+ "source": {
+  "rel": "2023_2025_82202268_成思航_基于机器学习的多模态MR联合PET-CT影像组学模型评价胰腺癌新辅助治疗疗效及预后的研究.md",
+  "title": "2023_2025_82202268_成思航_基于机器学习的多模态MR联合PET-CT影像组学模型评价胰腺癌新辅助治疗疗效及预后的研究",
+  "kind": "text",
+  "sha256": "ab98ebaba0227fb3f363a79fbcf6e2b1d8b2ef83057641131507e4ffcd40ab99",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:07.099884+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202268_成思航_基于机器学习的多模态MR联合PET-CT影像组学模型评价胰腺癌新辅助治疗疗效及预后的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "ab98ebaba0227fb3f363a79fbcf6e2b1d8b2ef83057641131507e4ffcd40ab99",
+  "text_sha256": "ab98ebaba0227fb3f363a79fbcf6e2b1d8b2ef83057641131507e4ffcd40ab99",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202268_成思航_基于机器学习的多模态MR联合PET-CT影像组学模型评价胰腺癌新辅助治疗疗效及预后的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202268",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "成思航",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国医学科学院北京协和医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202268"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.551164+00:00",
+   "ended_at": "2026-12-04T03:40:00.551178+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.557484+00:00"
 }

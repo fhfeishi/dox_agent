@@ -1,251 +1,380 @@
 {
-  "doc_id": "eaeae9fbe9aae9e28e58",
-  "version": "4f510a1673b4b8cf21f4",
-  "source_hash": "d56dc2079e255ea1262c3e31c65e37a93b7fa8b4ea75b02b57a9037be24dcc3a",
+ "doc_id": "eaeae9fbe9aae9e28e58",
+ "version": "4f510a1673b4b8cf21f4",
+ "source_hash": "d56dc2079e255ea1262c3e31c65e37a93b7fa8b4ea75b02b57a9037be24dcc3a",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:43:07.527943+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1fe2fd21a08d",
-          "name": "肝包虫病CT辅助诊断",
-          "desc": "平扫CT与深度学习",
-          "evidence": [
-            {
-              "quote": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2808,
-                "end_char": 2846
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-77faca34db26",
-          "name": "早期诊断困难，分型与活性评估依赖经验",
-          "desc": "农牧区医疗资源匮乏",
-          "evidence": [
-            {
-              "quote": "其早期诊断困难，病灶分型及活性评估高度依赖临床经验",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2767,
-                "end_char": 2791
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-496c2fc5e9e4",
-          "name": "EDAM肝包虫病AI辅助诊断系统",
-          "desc": "3D肝脏分割、Mask R-CNN与BiGRU-Attention",
-          "evidence": [
-            {
-              "quote": "构建了肝包虫病AI辅助诊断系统EDAM，融合3D肝脏分割、2D切片级Mask R-CNN检测分割及患者级BiGRU-Attention序列诊断",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3244,
-                "end_char": 3314
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1fe2fd21a08d",
+      "name": "肝包虫病CT辅助诊断",
+      "desc": "平扫CT与深度学习",
+      "evidence": [
+       {
+        "quote": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2808,
+         "end_char": 2846
         },
-        {
-          "id": "item-0a5887f994bd",
-          "name": "HCE与HAE病灶分割模型",
-          "desc": "U-Net与U-Net++加注意力",
-          "evidence": [
-            {
-              "quote": "开发了基于U-Net和U-Net++的深度学习分割模型，并引入注意力机制显著提升了分割精度",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3019,
-                "end_char": 3063
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-f90a66066ffe",
-          "name": "囊型病灶活性多模态融合模型",
-          "desc": "放射组学、2D与3D深度学习特征",
-          "evidence": [
-            {
-              "quote": "融合放射组学、2D深度学习特征、3D深度学习特征构建了多模态融合模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3446,
-                "end_char": 3479
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "4f510a1673b4b8cf21f4"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b60b294ac797",
-          "name": "多中心肝包虫病CT数据库",
-          "desc": "HCE、HAE、肝囊肿及正常肝脏",
-          "evidence": [
-            {
-              "quote": "构建了多中心肝包虫病CT数据库，涵盖肝囊型包虫病（HCE）、肝泡型包虫病(HAE)、肝囊肿及正常肝脏",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2884,
-                "end_char": 2933
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-77faca34db26",
+      "name": "早期诊断困难，分型与活性评估依赖经验",
+      "desc": "农牧区医疗资源匮乏",
+      "evidence": [
+       {
+        "quote": "其早期诊断困难，病灶分型及活性评估高度依赖临床经验",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2767,
+         "end_char": 2791
         },
-        {
-          "id": "item-b4bbbf89025a",
-          "name": "EDAM性能",
-          "desc": "准确率超过93%，AUC均大于0.92",
-          "evidence": [
-            {
-              "quote": "系统在多中验证集的诊断准确率超过93%，AUC均大于0.92，整体性能优于放射科医生",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3345,
-                "end_char": 3386
-              },
-              "version": "4f510a1673b4b8cf21f4"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "4f510a1673b4b8cf21f4"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-496c2fc5e9e4",
+      "name": "EDAM肝包虫病AI辅助诊断系统",
+      "desc": "3D肝脏分割、Mask R-CNN与BiGRU-Attention",
+      "evidence": [
+       {
+        "quote": "构建了肝包虫病AI辅助诊断系统EDAM，融合3D肝脏分割、2D切片级Mask R-CNN检测分割及患者级BiGRU-Attention序列诊断",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3244,
+         "end_char": 3314
+        },
+        "version": "4f510a1673b4b8cf21f4"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-0a5887f994bd",
+      "name": "HCE与HAE病灶分割模型",
+      "desc": "U-Net与U-Net++加注意力",
+      "evidence": [
+       {
+        "quote": "开发了基于U-Net和U-Net++的深度学习分割模型，并引入注意力机制显著提升了分割精度",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3019,
+         "end_char": 3063
+        },
+        "version": "4f510a1673b4b8cf21f4"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-f90a66066ffe",
+      "name": "囊型病灶活性多模态融合模型",
+      "desc": "放射组学、2D与3D深度学习特征",
+      "evidence": [
+       {
+        "quote": "融合放射组学、2D深度学习特征、3D深度学习特征构建了多模态融合模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3446,
+         "end_char": 3479
+        },
+        "version": "4f510a1673b4b8cf21f4"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b60b294ac797",
+      "name": "多中心肝包虫病CT数据库",
+      "desc": "HCE、HAE、肝囊肿及正常肝脏",
+      "evidence": [
+       {
+        "quote": "构建了多中心肝包虫病CT数据库，涵盖肝囊型包虫病（HCE）、肝泡型包虫病(HAE)、肝囊肿及正常肝脏",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2884,
+         "end_char": 2933
+        },
+        "version": "4f510a1673b4b8cf21f4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-b4bbbf89025a",
+      "name": "EDAM性能",
+      "desc": "准确率超过93%，AUC均大于0.92",
+      "evidence": [
+       {
+        "quote": "系统在多中验证集的诊断准确率超过93%，AUC均大于0.92，整体性能优于放射科医生",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3345,
+         "end_char": 3386
+        },
+        "version": "4f510a1673b4b8cf21f4"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于影像组学及临床特征的机器学习模型鉴别肝细粒棘球蚴病病灶活性的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪占金;陈志恒;李富源;蔡俊杰;薛张佗;周瀛;曹云太;王展",
-      "id": "out-513f5f3e4c4b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于影像组学及临床特征的机器学习模型鉴别肝细粒棘球蚴病病灶活性的研究 — 汪占金;陈志恒;李富源;蔡俊杰;薛张佗;周瀛;曹云太;王展",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3715,
-            "end_char": 3787
-          },
-          "version": "4f510a1673b4b8cf21f4"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Identification of Lesion Bioactivity in Hepatic Cystic Echinococcosis Using a Transformer-Based Fusion Model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhanjin Wang;Fuyuan Li;Junjie Cai;Zhangtuo Xue;Kaihao Du;Yongping Tao;Hanxi Zhang;Ying Zhou;Haining Fan;Zhan Wang",
-      "id": "out-3c4463efec0f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Identification of Lesion Bioactivity in Hepatic Cystic Echinococcosis Using a Transformer-Based Fusion Model — Zhanjin Wang;Fuyuan Li;Junjie Cai;Zhangtuo Xue;Kaihao Du;Yongping Tao;Hanxi Zhang;Ying Zhou;Haining Fan;Zhan Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3792,
-            "end_char": 4022
-          },
-          "version": "4f510a1673b4b8cf21f4"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于影像组学及临床特征的机器学习模型鉴别肝细粒棘球蚴病病灶活性的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪占金;陈志恒;李富源;蔡俊杰;薛张佗;周瀛;曹云太;王展",
+    "id": "out-513f5f3e4c4b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于影像组学及临床特征的机器学习模型鉴别肝细粒棘球蚴病病灶活性的研究 — 汪占金;陈志恒;李富源;蔡俊杰;薛张佗;周瀛;曹云太;王展",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3715,
+       "end_char": 3787
+      },
+      "version": "4f510a1673b4b8cf21f4"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Identification of Lesion Bioactivity in Hepatic Cystic Echinococcosis Using a Transformer-Based Fusion Model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhanjin Wang;Fuyuan Li;Junjie Cai;Zhangtuo Xue;Kaihao Du;Yongping Tao;Hanxi Zhang;Ying Zhou;Haining Fan;Zhan Wang",
+    "id": "out-3c4463efec0f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Identification of Lesion Bioactivity in Hepatic Cystic Echinococcosis Using a Transformer-Based Fusion Model — Zhanjin Wang;Fuyuan Li;Junjie Cai;Zhangtuo Xue;Kaihao Du;Yongping Tao;Hanxi Zhang;Ying Zhou;Haining Fan;Zhan Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3792,
+       "end_char": 4022
+      },
+      "version": "4f510a1673b4b8cf21f4"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究，旨在构建一种低成本、可推广、符合真实临床应用场景的智能诊疗技术体系。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c19175299f85",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究，旨在构建一种低成本、可推广、符合真实临床应用场景的智能诊疗技术体系。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2808,
-            "end_char": 2881
-          },
-          "version": "4f510a1673b4b8cf21f4"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究，旨在构建一种低成本、可推广、符合真实临床应用场景的智能诊疗技术体系。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c19175299f85",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目基于平扫CT影像图像，结合深度学习技术，开展肝包虫病人工智能辅助诊断研究，旨在构建一种低成本、可推广、符合真实临床应用场景的智能诊疗技术体系。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2808,
+       "end_char": 2881
+      },
+      "version": "4f510a1673b4b8cf21f4"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "4f510a1673b4b8cf21f4",
+ "source": {
+  "rel": "2022_2025_82160131_王展_基于深度学习的肝包虫CT辅助诊断技术研究.md",
+  "title": "2022_2025_82160131_王展_基于深度学习的肝包虫CT辅助诊断技术研究",
+  "kind": "text",
+  "sha256": "d56dc2079e255ea1262c3e31c65e37a93b7fa8b4ea75b02b57a9037be24dcc3a",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.585767+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82160131_王展_基于深度学习的肝包虫CT辅助诊断技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d56dc2079e255ea1262c3e31c65e37a93b7fa8b4ea75b02b57a9037be24dcc3a",
+  "text_sha256": "d56dc2079e255ea1262c3e31c65e37a93b7fa8b4ea75b02b57a9037be24dcc3a",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82160131_王展_基于深度学习的肝包虫CT辅助诊断技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82160131",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "631",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "王展",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "青海大学附属医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82160131"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "28.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.331180+00:00",
+   "ended_at": "2026-12-04T03:40:00.331197+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.337420+00:00"
 }

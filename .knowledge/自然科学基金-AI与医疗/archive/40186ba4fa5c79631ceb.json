@@ -1,251 +1,450 @@
 {
-  "doc_id": "40186ba4fa5c79631ceb",
-  "version": "fa5b2c1a7e90aaf666cc",
-  "source_hash": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+ "doc_id": "40186ba4fa5c79631ceb",
+ "version": "fa5b2c1a7e90aaf666cc",
+ "source_hash": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:38:32.102044+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-25fc0149daf7",
-          "name": "局部晚期三阴性乳腺癌免疫治疗",
-          "desc": "预后差，免疫治疗展现前景",
-          "evidence": [
-            {
-              "quote": "局部晚期三阴性乳腺癌（TNBC）预后差，传统治疗手段有限",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2800,
-                "end_char": 2827
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a44389faffc8",
-          "name": "部分患者超进展，缺乏精准预测指标",
-          "desc": "临床缺乏",
-          "evidence": [
-            {
-              "quote": "但部分患者易出现肿瘤超进展，临床缺乏精准预测指标",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2859,
-                "end_char": 2882
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a4993e548bed",
-          "name": "影像病理组学多模态预测模型",
-          "desc": "栖息地放射组学、ResNet-50特征融合TILs与临床",
-          "evidence": [
-            {
-              "quote": "采用多任务机器学习（如多层感知机、堆叠集成模型）融合多模态数据，开发预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3118,
-                "end_char": 3155
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-25fc0149daf7",
+      "name": "局部晚期三阴性乳腺癌免疫治疗",
+      "desc": "预后差，免疫治疗展现前景",
+      "evidence": [
+       {
+        "quote": "局部晚期三阴性乳腺癌（TNBC）预后差，传统治疗手段有限",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2800,
+         "end_char": 2827
         },
-        {
-          "id": "item-c8e6aaef6d54",
-          "name": "纵向MRI驱动多模态模型",
-          "desc": "预测pCR和B细胞浸润",
-          "evidence": [
-            {
-              "quote": "纵向MRI驱动多模态模型预测病理完全缓解（pCR）和B细胞浸润（AUC 0.863-0.888，准确率85.0%-88.9%）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3255,
-                "end_char": 3317
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8a78e4041725",
-          "name": "预实验MRI联合TILs预测",
-          "desc": "AUC 0.85-0.91",
-          "evidence": [
-            {
-              "quote": "预实验中，治疗前MRI联合TILs数量对免疫治疗敏感患者预测效能良好（AUC 0.85-0.91）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3191,
-                "end_char": 3239
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a44389faffc8",
+      "name": "部分患者超进展，缺乏精准预测指标",
+      "desc": "临床缺乏",
+      "evidence": [
+       {
+        "quote": "但部分患者易出现肿瘤超进展，临床缺乏精准预测指标",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2859,
+         "end_char": 2882
         },
-        {
-          "id": "item-f165367d4c72",
-          "name": "AI系统早期预测RCB",
-          "desc": "AUC 0.910-0.976",
-          "evidence": [
-            {
-              "quote": "AI系统早期预测残余癌负担（RCB）（AUC 0.910-0.976）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3369,
-                "end_char": 3403
-              },
-              "version": "fa5b2c1a7e90aaf666cc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a4993e548bed",
+      "name": "影像病理组学多模态预测模型",
+      "desc": "栖息地放射组学、ResNet-50特征融合TILs与临床",
+      "evidence": [
+       {
+        "quote": "采用多任务机器学习（如多层感知机、堆叠集成模型）融合多模态数据，开发预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3118,
+         "end_char": 3155
+        },
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c8e6aaef6d54",
+      "name": "纵向MRI驱动多模态模型",
+      "desc": "预测pCR和B细胞浸润",
+      "evidence": [
+       {
+        "quote": "纵向MRI驱动多模态模型预测病理完全缓解（pCR）和B细胞浸润（AUC 0.863-0.888，准确率85.0%-88.9%）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3255,
+         "end_char": 3317
+        },
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8a78e4041725",
+      "name": "预实验MRI联合TILs预测",
+      "desc": "AUC 0.85-0.91",
+      "evidence": [
+       {
+        "quote": "预实验中，治疗前MRI联合TILs数量对免疫治疗敏感患者预测效能良好（AUC 0.85-0.91）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3191,
+         "end_char": 3239
+        },
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-f165367d4c72",
+      "name": "AI系统早期预测RCB",
+      "desc": "AUC 0.910-0.976",
+      "evidence": [
+       {
+        "quote": "AI系统早期预测残余癌负担（RCB）（AUC 0.910-0.976）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3369,
+         "end_char": 3403
+        },
+        "version": "fa5b2c1a7e90aaf666cc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Noninvasive Artificial Intelligence System for Early Predicting Residual Cancer Burden during Neoadjuvant Chemotherapy in Breast Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wei Li;Huang Yu-Hong;Zhu Teng;Yi-Min Zhang;Xing-Xing Zheng;Ting-Feng Zhang;Ying-Yi Lin;Zhi-Yong Wu;Zai-Yi Liu;Ying Lin;Guo-Lin Ye;Kun Wang",
-      "id": "out-9f068da9ec82",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Noninvasive Artificial Intelligence System for Early Predicting Residual Cancer Burden during Neoadjuvant Chemotherapy in Breast Cancer — Wei Li;Huang Yu-Hong;Zhu Teng;Yi-Min Zhang;Xing-Xing Zheng;Ting-Feng Zhang;Ying-Yi Lin;Zhi-Yong Wu;Zai-Yi Liu;Ying Lin;Guo-Lin Ye;Kun Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3728,
-            "end_char": 4010
-          },
-          "version": "fa5b2c1a7e90aaf666cc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "YuHong Huang;Teng Zhu;XiaoLing Zhang;Wei Li;XingXing Zheng;MinYi Cheng;Fei Ji;LiuLu Zhang;CiQiu Yang;ZhiYong Wu;GuoLin Ye;Ying Lin;Kun Wang",
-      "id": "out-c4c8ef285076",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study — YuHong Huang;Teng Zhu;XiaoLing Zhang;Wei Li;XingXing Zheng;MinYi Cheng;Fei Ji;LiuLu Zhang;CiQiu Yang;ZhiYong Wu;GuoLin Ye;Ying Lin;Kun Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4015,
-            "end_char": 4335
-          },
-          "version": "fa5b2c1a7e90aaf666cc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Longitudinal MRI-Driven Multi-Modality Approach for Predicting Pathological Complete Response and B Cell Infiltration in Breast Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huang Yu-Hong;Shi Zhen-Yi;Zhu Teng;Zhou Tian-Han;Li Yi;Li Wei;Qiu Han;Wang Si-Qi;He Li-Fang;Wu Zhi-Yong;Lin Ying;Wang Qian;Gu Wen-Chao;Gu Chang-Cong;Song Xin-Yang;Zhou Yang;Guan Dao-Gang;Kun Wang",
-      "id": "out-f14a775f7da2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Longitudinal MRI-Driven Multi-Modality Approach for Predicting Pathological Complete Response and B Cell Infiltration in Breast Cancer — Huang Yu-Hong;Shi Zhen-Yi;Zhu Teng;Zhou Tian-Han;Li Yi;Li Wei;Qiu Han;Wang Si-Qi;He Li-Fang;Wu Zhi-Yong;Lin Ying;Wang Qian;Gu Wen-Chao;Gu Chang-Cong;Song Xin-Yang;Zhou Yang;Guan Dao-Gang;Kun Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4340,
-            "end_char": 4678
-          },
-          "version": "fa5b2c1a7e90aaf666cc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intratumoral Microbiome–related MRI Model for Predicting Breast  Cancer Shrinkage Pattern Following Neoadjuvant Therapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuhong Huang;Xinyang Song;Yilin Chen;Han Qiu;Tianhan Zhou;Siqi Wang;Yang Zhou;Wei Li;Ying Lin;Qian Wang;Wenchao Gu;Teng Zhu;Kun Wang",
-      "id": "out-1c71292e6b06",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Intratumoral Microbiome–related MRI Model for Predicting Breast  Cancer Shrinkage Pattern Following Neoadjuvant Therapy — Yuhong Huang;Xinyang Song;Yilin Chen;Han Qiu;Tianhan Zhou;Siqi Wang;Yang Zhou;Wei Li;Ying Lin;Qian Wang;Wenchao Gu;Teng Zhu;Kun Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4683,
-            "end_char": 4943
-          },
-          "version": "fa5b2c1a7e90aaf666cc"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Noninvasive Artificial Intelligence System for Early Predicting Residual Cancer Burden during Neoadjuvant Chemotherapy in Breast Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wei Li;Huang Yu-Hong;Zhu Teng;Yi-Min Zhang;Xing-Xing Zheng;Ting-Feng Zhang;Ying-Yi Lin;Zhi-Yong Wu;Zai-Yi Liu;Ying Lin;Guo-Lin Ye;Kun Wang",
+    "id": "out-9f068da9ec82",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Noninvasive Artificial Intelligence System for Early Predicting Residual Cancer Burden during Neoadjuvant Chemotherapy in Breast Cancer — Wei Li;Huang Yu-Hong;Zhu Teng;Yi-Min Zhang;Xing-Xing Zheng;Ting-Feng Zhang;Ying-Yi Lin;Zhi-Yong Wu;Zai-Yi Liu;Ying Lin;Guo-Lin Ye;Kun Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3728,
+       "end_char": 4010
+      },
+      "version": "fa5b2c1a7e90aaf666cc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "YuHong Huang;Teng Zhu;XiaoLing Zhang;Wei Li;XingXing Zheng;MinYi Cheng;Fei Ji;LiuLu Zhang;CiQiu Yang;ZhiYong Wu;GuoLin Ye;Ying Lin;Kun Wang",
+    "id": "out-c4c8ef285076",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study — YuHong Huang;Teng Zhu;XiaoLing Zhang;Wei Li;XingXing Zheng;MinYi Cheng;Fei Ji;LiuLu Zhang;CiQiu Yang;ZhiYong Wu;GuoLin Ye;Ying Lin;Kun Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4015,
+       "end_char": 4335
+      },
+      "version": "fa5b2c1a7e90aaf666cc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Longitudinal MRI-Driven Multi-Modality Approach for Predicting Pathological Complete Response and B Cell Infiltration in Breast Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huang Yu-Hong;Shi Zhen-Yi;Zhu Teng;Zhou Tian-Han;Li Yi;Li Wei;Qiu Han;Wang Si-Qi;He Li-Fang;Wu Zhi-Yong;Lin Ying;Wang Qian;Gu Wen-Chao;Gu Chang-Cong;Song Xin-Yang;Zhou Yang;Guan Dao-Gang;Kun Wang",
+    "id": "out-f14a775f7da2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Longitudinal MRI-Driven Multi-Modality Approach for Predicting Pathological Complete Response and B Cell Infiltration in Breast Cancer — Huang Yu-Hong;Shi Zhen-Yi;Zhu Teng;Zhou Tian-Han;Li Yi;Li Wei;Qiu Han;Wang Si-Qi;He Li-Fang;Wu Zhi-Yong;Lin Ying;Wang Qian;Gu Wen-Chao;Gu Chang-Cong;Song Xin-Yang;Zhou Yang;Guan Dao-Gang;Kun Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4340,
+       "end_char": 4678
+      },
+      "version": "fa5b2c1a7e90aaf666cc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intratumoral Microbiome–related MRI Model for Predicting Breast  Cancer Shrinkage Pattern Following Neoadjuvant Therapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuhong Huang;Xinyang Song;Yilin Chen;Han Qiu;Tianhan Zhou;Siqi Wang;Yang Zhou;Wei Li;Ying Lin;Qian Wang;Wenchao Gu;Teng Zhu;Kun Wang",
+    "id": "out-1c71292e6b06",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Intratumoral Microbiome–related MRI Model for Predicting Breast  Cancer Shrinkage Pattern Following Neoadjuvant Therapy — Yuhong Huang;Xinyang Song;Yilin Chen;Han Qiu;Tianhan Zhou;Siqi Wang;Yang Zhou;Wei Li;Ying Lin;Qian Wang;Wenchao Gu;Teng Zhu;Kun Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4683,
+       "end_char": 4943
+      },
+      "version": "fa5b2c1a7e90aaf666cc"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "fa5b2c1a7e90aaf666cc",
+ "source": {
+  "rel": "2022_2025_82171898_王坤_基于影像组学和肿瘤浸润淋巴细胞特征精准预测局部晚期三阴性乳腺癌免疫治疗疗效的研究.md",
+  "title": "2022_2025_82171898_王坤_基于影像组学和肿瘤浸润淋巴细胞特征精准预测局部晚期三阴性乳腺癌免疫治疗疗效的研究",
+  "kind": "text",
+  "sha256": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.936359+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171898_王坤_基于影像组学和肿瘤浸润淋巴细胞特征精准预测局部晚期三阴性乳腺癌免疫治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+  "text_sha256": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于影像组学和肿瘤浸润淋巴细胞特征精准预测局部晚期三阴性乳腺癌免疫治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于影像组学和肿瘤浸润淋巴细胞特征精准预测局部晚期三阴性乳腺癌免疫治疗疗效的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82171898",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82171898",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 南方医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王坤",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 王坤",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171898"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:42:59.259361+00:00",
+   "ended_at": "2026-12-04T02:43:32.165595+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "d0a432ad0be96cb699f4cad376a25863ead2b7cf6ca768f06776b2d208b24188",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:43:32.171593+00:00"
 }

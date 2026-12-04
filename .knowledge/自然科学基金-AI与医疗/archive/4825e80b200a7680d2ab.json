@@ -1,299 +1,498 @@
 {
-  "doc_id": "4825e80b200a7680d2ab",
-  "version": "20dd24ae9c2ffc9737ec",
-  "source_hash": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+ "doc_id": "4825e80b200a7680d2ab",
+ "version": "20dd24ae9c2ffc9737ec",
+ "source_hash": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:40:11.251811+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2e64090b2351",
-          "name": "肝癌肿瘤异质性量化",
-          "desc": "HCC和ICC是最常见原发性肝癌",
-          "evidence": [
-            {
-              "quote": "肝细胞癌（HCC）和肝内胆管癌（ICC）是最常见的原发性肝癌类型，其高度的肿瘤异质性严重影响了临床预后和治疗效果",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2708,
-                "end_char": 2763
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b4a419f29172",
-          "name": "传统方法难以系统解析肿瘤异质性空间分布",
-          "desc": "临床意义",
-          "evidence": [
-            {
-              "quote": "传统的研究方法难以系统解析肿瘤异质性的空间分布特征及其临床意义",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2765,
-                "end_char": 2795
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-e0cf6b98d5f7",
-          "name": "肿瘤空间形态组学",
-          "desc": "无监督表征学习与聚类，HCC 16种、ICC 13种亚型",
-          "evidence": [
-            {
-              "quote": "我们提出了全新的肿瘤空间形态组学，通过新的形态相似度度量指标，结合无监督表征学习与聚类算法，在HCC和ICC中分别发现了16种和13种肿瘤细胞区域级别亚型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2907,
-                "end_char": 2983
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2e64090b2351",
+      "name": "肝癌肿瘤异质性量化",
+      "desc": "HCC和ICC是最常见原发性肝癌",
+      "evidence": [
+       {
+        "quote": "肝细胞癌（HCC）和肝内胆管癌（ICC）是最常见的原发性肝癌类型，其高度的肿瘤异质性严重影响了临床预后和治疗效果",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2708,
+         "end_char": 2763
         },
-        {
-          "id": "item-2b2bc9db34c5",
-          "name": "AI引导空间深度蛋白组与转录组分析",
-          "desc": "7000余分子标志物",
-          "evidence": [
-            {
-              "quote": "通过AI 引导的空间深度蛋白组和转录组分析，我们发现超过7000个分子标志物与形态学亚型显著相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3014,
-                "end_char": 3061
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-64ee7af41944",
-          "name": "肝癌病理图像标注与可视化平台",
-          "desc": "少量标注自动识别肿瘤区域",
-          "evidence": [
-            {
-              "quote": "我们开发了基于深度学习的肝癌病理图像数据标注与可视化平台",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2851,
-                "end_char": 2878
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "20dd24ae9c2ffc9737ec"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-033e0bef1f5e",
-          "name": "CAF-FAP抑制剂联合抗PD-1",
-          "desc": "肿瘤体积减少68%",
-          "evidence": [
-            {
-              "quote": "动物实验表明，CAF-FAP抑制剂联合抗PD-1治疗可使肿瘤体积减少68%，显著优于单药治疗",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3279,
-                "end_char": 3324
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b4a419f29172",
+      "name": "传统方法难以系统解析肿瘤异质性空间分布",
+      "desc": "临床意义",
+      "evidence": [
+       {
+        "quote": "传统的研究方法难以系统解析肿瘤异质性的空间分布特征及其临床意义",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2765,
+         "end_char": 2795
         },
-        {
-          "id": "item-5a111d5616a9",
-          "name": "肿瘤异质性评分指标",
-          "desc": "多个独立队列验证预后价值",
-          "evidence": [
-            {
-              "quote": "我们构建了肿瘤异质性评分指标，并在多个独立队列中验证了其预后价值",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3147,
-                "end_char": 3178
-              },
-              "version": "20dd24ae9c2ffc9737ec"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "20dd24ae9c2ffc9737ec"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-e0cf6b98d5f7",
+      "name": "肿瘤空间形态组学",
+      "desc": "无监督表征学习与聚类，HCC 16种、ICC 13种亚型",
+      "evidence": [
+       {
+        "quote": "我们提出了全新的肿瘤空间形态组学，通过新的形态相似度度量指标，结合无监督表征学习与聚类算法，在HCC和ICC中分别发现了16种和13种肿瘤细胞区域级别亚型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2907,
+         "end_char": 2983
+        },
+        "version": "20dd24ae9c2ffc9737ec"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-2b2bc9db34c5",
+      "name": "AI引导空间深度蛋白组与转录组分析",
+      "desc": "7000余分子标志物",
+      "evidence": [
+       {
+        "quote": "通过AI 引导的空间深度蛋白组和转录组分析，我们发现超过7000个分子标志物与形态学亚型显著相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3014,
+         "end_char": 3061
+        },
+        "version": "20dd24ae9c2ffc9737ec"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-64ee7af41944",
+      "name": "肝癌病理图像标注与可视化平台",
+      "desc": "少量标注自动识别肿瘤区域",
+      "evidence": [
+       {
+        "quote": "我们开发了基于深度学习的肝癌病理图像数据标注与可视化平台",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2851,
+         "end_char": 2878
+        },
+        "version": "20dd24ae9c2ffc9737ec"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-033e0bef1f5e",
+      "name": "CAF-FAP抑制剂联合抗PD-1",
+      "desc": "肿瘤体积减少68%",
+      "evidence": [
+       {
+        "quote": "动物实验表明，CAF-FAP抑制剂联合抗PD-1治疗可使肿瘤体积减少68%，显著优于单药治疗",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3279,
+         "end_char": 3324
+        },
+        "version": "20dd24ae9c2ffc9737ec"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-5a111d5616a9",
+      "name": "肿瘤异质性评分指标",
+      "desc": "多个独立队列验证预后价值",
+      "evidence": [
+       {
+        "quote": "我们构建了肿瘤异质性评分指标，并在多个独立队列中验证了其预后价值",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3147,
+         "end_char": 3178
+        },
+        "version": "20dd24ae9c2ffc9737ec"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于图神经网络的乳腺癌病理图像分析方法综述",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈思硕;王晓东;刘西洋",
-      "id": "out-a6c2ecc2e78d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于图神经网络的乳腺癌病理图像分析方法综述 — 陈思硕;王晓东;刘西洋",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3471,
-            "end_char": 3512
-          },
-          "version": "20dd24ae9c2ffc9737ec"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Stromal architecture and broblast subpopulations with opposing effects on outcomes in hepatocellular carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "id": "out-8454baf7dae0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Stromal architecture and broblast subpopulations with opposing effects on outcomes in hepatocellular carcinoma — Yifei Cheng;Xiaofang Chen;Li Feng;Zhicheng Yang;Liyun Xiao;Bin Xiang;Xiaodong Wang;Dongbin Liu;Penghui Lin;Jieyi Shi;Guohe Song;Wulei Qian;Boan Zhang;Yanan Xu;Zheng Gao;Lv Chen;Yingcheng Wu;Jiaqiang Ma;Youpei Lin;Haichao Zhao;Lihua Peng;Xuebin Mao;Yang Liu;Hao Hou;Mingyu Yang;Yuan Ji;Xiaoying Wang;Jian Zhou;Xun Xu;Xiyang Liu;Wu Wei;Xiaoming Zhang;Qiang Gao;Hu Zhou;Yidi Sun;Kui Wu;Jia Fan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3517,
-            "end_char": 4026
-          },
-          "version": "20dd24ae9c2ffc9737ec"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于最优传输的病理图像区域级相似度检索方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王晓东;高强;刘西洋;施杰毅;丁光宇;李津达",
-      "id": "out-63abbea9a304",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于最优传输的病理图像区域级相似度检索方法 — 王晓东;高强;刘西洋;施杰毅;丁光宇;李津达",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4031,
-            "end_char": 4083
-          },
-          "version": "20dd24ae9c2ffc9737ec"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于图神经网络的乳腺癌病理图像分析方法综述",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈思硕;王晓东;刘西洋",
+    "id": "out-a6c2ecc2e78d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于图神经网络的乳腺癌病理图像分析方法综述 — 陈思硕;王晓东;刘西洋",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3471,
+       "end_char": 3512
+      },
+      "version": "20dd24ae9c2ffc9737ec"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Stromal architecture and broblast subpopulations with opposing effects on outcomes in hepatocellular carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "id": "out-8454baf7dae0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Stromal architecture and broblast subpopulations with opposing effects on outcomes in hepatocellular carcinoma — Yifei Cheng;Xiaofang Chen;Li Feng;Zhicheng Yang;Liyun Xiao;Bin Xiang;Xiaodong Wang;Dongbin Liu;Penghui Lin;Jieyi Shi;Guohe Song;Wulei Qian;Boan Zhang;Yanan Xu;Zheng Gao;Lv Chen;Yingcheng Wu;Jiaqiang Ma;Youpei Lin;Haichao Zhao;Lihua Peng;Xuebin Mao;Yang Liu;Hao Hou;Mingyu Yang;Yuan Ji;Xiaoying Wang;Jian Zhou;Xun Xu;Xiyang Liu;Wu Wei;Xiaoming Zhang;Qiang Gao;Hu Zhou;Yidi Sun;Kui Wu;Jia Fan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3517,
+       "end_char": 4026
+      },
+      "version": "20dd24ae9c2ffc9737ec"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于最优传输的病理图像区域级相似度检索方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王晓东;高强;刘西洋;施杰毅;丁光宇;李津达",
+    "id": "out-63abbea9a304",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于最优传输的病理图像区域级相似度检索方法 — 王晓东;高强;刘西洋;施杰毅;丁光宇;李津达",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4031,
+       "end_char": 4083
+      },
+      "version": "20dd24ae9c2ffc9737ec"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "现有ITH评估方法主要基于基因组、转录组、蛋白组学方法，成本高昂，难于临床推广应用；",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-ca50b55445d2",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "现有ITH评估方法主要基于基因组、转录组、蛋白组学方法，成本高昂，难于临床推广应用；",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 743,
-            "end_char": 784
-          },
-          "version": "20dd24ae9c2ffc9737ec"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "这些发现不仅填补了该领域的重要研究空白，也为肝癌的个体化精准治疗提供了新的理论基础和治疗靶点，具有重要的科学意义和临床应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-530a9fc40d39",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "这些发现不仅填补了该领域的重要研究空白，也为肝癌的个体化精准治疗提供了新的理论基础和治疗靶点，具有重要的科学意义和临床应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3390,
-            "end_char": 3453
-          },
-          "version": "20dd24ae9c2ffc9737ec"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "现有ITH评估方法主要基于基因组、转录组、蛋白组学方法，成本高昂，难于临床推广应用；",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-ca50b55445d2",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "现有ITH评估方法主要基于基因组、转录组、蛋白组学方法，成本高昂，难于临床推广应用；",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 743,
+       "end_char": 784
+      },
+      "version": "20dd24ae9c2ffc9737ec"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "这些发现不仅填补了该领域的重要研究空白，也为肝癌的个体化精准治疗提供了新的理论基础和治疗靶点，具有重要的科学意义和临床应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-530a9fc40d39",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "这些发现不仅填补了该领域的重要研究空白，也为肝癌的个体化精准治疗提供了新的理论基础和治疗靶点，具有重要的科学意义和临床应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3390,
+       "end_char": 3453
+      },
+      "version": "20dd24ae9c2ffc9737ec"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "20dd24ae9c2ffc9737ec",
+ "source": {
+  "rel": "2022_2024_82103037_王晓东_基于数字病理图像和深度学习的肝细胞癌肿瘤异质性的量化研究.md",
+  "title": "2022_2024_82103037_王晓东_基于数字病理图像和深度学习的肝细胞癌肿瘤异质性的量化研究",
+  "kind": "text",
+  "sha256": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.876513+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82103037_王晓东_基于数字病理图像和深度学习的肝细胞癌肿瘤异质性的量化研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+  "text_sha256": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于数字病理图像和深度学习的肝细胞癌肿瘤异质性的量化研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于数字病理图像和深度学习的肝细胞癌肿瘤异质性的量化研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82103037",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82103037",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 复旦大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王晓东",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 王晓东",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2022-01-01 00:00:00.0到2024-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82103037"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:49:45.895689+00:00",
+   "ended_at": "2026-12-04T02:50:04.834871+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "1421e745e2cf3f2cee9e3fd0a55cbdfc49d2f9abe9dcec1e7a276bdc845d21d5",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:50:04.841177+00:00"
 }

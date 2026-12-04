@@ -1,241 +1,370 @@
 {
-  "doc_id": "ba377d3b73a9a1af90bc",
-  "version": "e8f7b1ece5b20a33a388",
-  "source_hash": "9a91c247b2631b0d64a48f0ea94d1bad9dee059c1590c5d20ae4cb51128b2f32",
+ "doc_id": "ba377d3b73a9a1af90bc",
+ "version": "e8f7b1ece5b20a33a388",
+ "source_hash": "9a91c247b2631b0d64a48f0ea94d1bad9dee059c1590c5d20ae4cb51128b2f32",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:09.814827+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-fa85e6c87af0",
-          "name": "NSCLC免疫治疗疗效评估",
-          "desc": "肿瘤突变负荷TMB",
-          "evidence": [
-            {
-              "quote": "肿瘤突变负荷（Tumor Mutation Burden，TMB）是判别非小细胞肺癌患者是否从免疫治疗中获益的重要标志物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 672,
-                "end_char": 731
-              },
-              "version": "e8f7b1ece5b20a33a388"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-75f6a167f727",
-          "name": "缺乏稳定精准的TMB无创标志物",
-          "desc": "临床应用价值有限",
-          "evidence": [
-            {
-              "quote": "开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2686,
-                "end_char": 2723
-              },
-              "version": "e8f7b1ece5b20a33a388"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cb6a47837f9d",
-          "name": "智能病理组学TMB标志物TMBPB",
-          "desc": "创新神经网络模型与因果分析",
-          "evidence": [
-            {
-              "quote": "通过创新的神经网络模型和因果分析技术，我们成功构建并优化了TMBPB，并在多个独立队列中验证了其预测效能",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2725,
-                "end_char": 2776
-              },
-              "version": "e8f7b1ece5b20a33a388"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3ca7eeb36030",
-          "name": "TMBPB预测TMB",
-          "desc": "TCGA-LUAD队列AUC 0.853",
-          "evidence": [
-            {
-              "quote": "在TCGA-LUAD队列中的AUC高达0.853",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2818,
-                "end_char": 2841
-              },
-              "version": "e8f7b1ece5b20a33a388"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-fa85e6c87af0",
+      "name": "NSCLC免疫治疗疗效评估",
+      "desc": "肿瘤突变负荷TMB",
+      "evidence": [
+       {
+        "quote": "肿瘤突变负荷（Tumor Mutation Burden，TMB）是判别非小细胞肺癌患者是否从免疫治疗中获益的重要标志物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 672,
+         "end_char": 731
         },
-        {
-          "id": "item-bcc61ce41501",
-          "name": "论文与基金",
-          "desc": "SCI论文2篇，重大研究计划培育项目1项",
-          "evidence": [
-            {
-              "quote": "共发表SCI论文2篇，并成功申获国家自然科学基金重大研究计划培育项目1项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3042,
-                "end_char": 3077
-              },
-              "version": "e8f7b1ece5b20a33a388"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "e8f7b1ece5b20a33a388"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-75f6a167f727",
+      "name": "缺乏稳定精准的TMB无创标志物",
+      "desc": "临床应用价值有限",
+      "evidence": [
+       {
+        "quote": "开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2686,
+         "end_char": 2723
+        },
+        "version": "e8f7b1ece5b20a33a388"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cb6a47837f9d",
+      "name": "智能病理组学TMB标志物TMBPB",
+      "desc": "创新神经网络模型与因果分析",
+      "evidence": [
+       {
+        "quote": "通过创新的神经网络模型和因果分析技术，我们成功构建并优化了TMBPB，并在多个独立队列中验证了其预测效能",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2725,
+         "end_char": 2776
+        },
+        "version": "e8f7b1ece5b20a33a388"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3ca7eeb36030",
+      "name": "TMBPB预测TMB",
+      "desc": "TCGA-LUAD队列AUC 0.853",
+      "evidence": [
+       {
+        "quote": "在TCGA-LUAD队列中的AUC高达0.853",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2818,
+         "end_char": 2841
+        },
+        "version": "e8f7b1ece5b20a33a388"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-bcc61ce41501",
+      "name": "论文与基金",
+      "desc": "SCI论文2篇，重大研究计划培育项目1项",
+      "evidence": [
+       {
+        "quote": "共发表SCI论文2篇，并成功申获国家自然科学基金重大研究计划培育项目1项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3042,
+         "end_char": 3077
+        },
+        "version": "e8f7b1ece5b20a33a388"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PET/CT‑based deep learning grading signature to optimize surgical decisions for clinical stage I invasive lung adenocarcinoma and biologic basis under its prediction: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Cheng Chen;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Yangchun Chen;Huazheng Shi;Dong Xie;Chang Chen;Yunlang She",
-      "id": "out-40b063b0f792",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PET/CT‑based deep learning grading signature to optimize surgical decisions for clinical stage I invasive lung adenocarcinoma and biologic basis under its prediction: a multicenter study — Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Cheng Chen;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Yangchun Chen;Huazheng Shi;Dong Xie;Chang Chen;Yunlang She",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3136,
-            "end_char": 3505
-          },
-          "version": "e8f7b1ece5b20a33a388"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "PET/CT based cross-modal deep learning signature to predict occult nodal metastasis in lung cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Xiwen Sun;Jingyun Shi;Yangchun Chen;Dong Xie;Chang Chen;Yunlang She",
-      "id": "out-ae96f2a5b8e6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] PET/CT based cross-modal deep learning signature to predict occult nodal metastasis in lung cancer — Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Xiwen Sun;Jingyun Shi;Yangchun Chen;Dong Xie;Chang Chen;Yunlang She",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3510,
-            "end_char": 3789
-          },
-          "version": "e8f7b1ece5b20a33a388"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PET/CT‑based deep learning grading signature to optimize surgical decisions for clinical stage I invasive lung adenocarcinoma and biologic basis under its prediction: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Cheng Chen;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Yangchun Chen;Huazheng Shi;Dong Xie;Chang Chen;Yunlang She",
+    "id": "out-40b063b0f792",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PET/CT‑based deep learning grading signature to optimize surgical decisions for clinical stage I invasive lung adenocarcinoma and biologic basis under its prediction: a multicenter study — Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Cheng Chen;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Yangchun Chen;Huazheng Shi;Dong Xie;Chang Chen;Yunlang She",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3136,
+       "end_char": 3505
+      },
+      "version": "e8f7b1ece5b20a33a388"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "PET/CT based cross-modal deep learning signature to predict occult nodal metastasis in lung cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Xiwen Sun;Jingyun Shi;Yangchun Chen;Dong Xie;Chang Chen;Yunlang She",
+    "id": "out-ae96f2a5b8e6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] PET/CT based cross-modal deep learning signature to predict occult nodal metastasis in lung cancer — Yifan Zhong;Chuang Cai;Tao Chen;Hao Gui;Jiajun Deng;Minglei Yang;Bentong Yu;Yongxiang Song;Tingting Wang;Xiwen Sun;Jingyun Shi;Yangchun Chen;Dong Xie;Chang Chen;Yunlang She",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3510,
+       "end_char": 3789
+      },
+      "version": "e8f7b1ece5b20a33a388"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目旨在探索多模态图像结合深度学习算法在预测肿瘤突变负荷（TMB）中的意义，并开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-00e2855cfe6a",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目旨在探索多模态图像结合深度学习算法在预测肿瘤突变负荷（TMB）中的意义，并开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2646,
-            "end_char": 2724
-          },
-          "version": "e8f7b1ece5b20a33a388"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "这些发现为未来的免疫治疗研究和临床应用提供了新方向。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-16aafa0bbd6e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "这些发现为未来的免疫治疗研究和临床应用提供了新方向。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3010,
-            "end_char": 3035
-          },
-          "version": "e8f7b1ece5b20a33a388"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目旨在探索多模态图像结合深度学习算法在预测肿瘤突变负荷（TMB）中的意义，并开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-00e2855cfe6a",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目旨在探索多模态图像结合深度学习算法在预测肿瘤突变负荷（TMB）中的意义，并开发一种稳定、精准且具有临床应用价值的智能病理组学TMB标志物（TMBPB）。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2646,
+       "end_char": 2724
+      },
+      "version": "e8f7b1ece5b20a33a388"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "这些发现为未来的免疫治疗研究和临床应用提供了新方向。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-16aafa0bbd6e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "这些发现为未来的免疫治疗研究和临床应用提供了新方向。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3010,
+       "end_char": 3035
+      },
+      "version": "e8f7b1ece5b20a33a388"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "e8f7b1ece5b20a33a388",
+ "source": {
+  "rel": "2022_2024_82102126_佘云浪_基于多模态医学图像智能评估非小细胞肺癌肿瘤突变负荷与免疫治疗疗效的研究.md",
+  "title": "2022_2024_82102126_佘云浪_基于多模态医学图像智能评估非小细胞肺癌肿瘤突变负荷与免疫治疗疗效的研究",
+  "kind": "text",
+  "sha256": "9a91c247b2631b0d64a48f0ea94d1bad9dee059c1590c5d20ae4cb51128b2f32",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.562510+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82102126_佘云浪_基于多模态医学图像智能评估非小细胞肺癌肿瘤突变负荷与免疫治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "9a91c247b2631b0d64a48f0ea94d1bad9dee059c1590c5d20ae4cb51128b2f32",
+  "text_sha256": "9a91c247b2631b0d64a48f0ea94d1bad9dee059c1590c5d20ae4cb51128b2f32",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_82102126_佘云浪_基于多模态医学图像智能评估非小细胞肺癌肿瘤突变负荷与免疫治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82102126",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "佘云浪",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "同济大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102126"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.215774+00:00",
+   "ended_at": "2026-12-04T03:39:59.215794+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.221775+00:00"
 }

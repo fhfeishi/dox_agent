@@ -1,249 +1,456 @@
 {
-  "doc_id": "78bc732657c9155c261f",
-  "version": "6e0e97369010e5da64c9",
-  "source_hash": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+ "doc_id": "78bc732657c9155c261f",
+ "version": "6e0e97369010e5da64c9",
+ "source_hash": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:45:44.358675+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9b1102b82d65",
-          "name": "肝细胞癌个体化放疗",
-          "desc": "放射性肝损伤限制高剂量照射",
-          "evidence": [
-            {
-              "quote": "放射性肝脏损伤的发生限制了肿瘤靶区的高剂量照射，造成肝脏功能的严重损伤",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 731,
-                "end_char": 765
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-68a3a532287c",
-          "name": "肿瘤内部异质性限制放疗剂量精准提升",
-          "desc": "HCC放疗难点",
-          "evidence": [
-            {
-              "quote": "同时肿瘤内部的异质性也限制了放疗剂量的精准提升",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2857,
-                "end_char": 2879
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3d70e744bd63",
-          "name": "边缘感知多任务肝段分割",
-          "desc": "多尺度混合CNN-Transformer",
-          "evidence": [
-            {
-              "quote": "我们创新地提出了边缘感知、多任务的分割技术路线，并在此基础上进一步完成了技术升级，引入了多尺度混合的CNN-Transformer架构用以提取特征，并改进了损失函数",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3188,
-                "end_char": 3269
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9b1102b82d65",
+      "name": "肝细胞癌个体化放疗",
+      "desc": "放射性肝损伤限制高剂量照射",
+      "evidence": [
+       {
+        "quote": "放射性肝脏损伤的发生限制了肿瘤靶区的高剂量照射，造成肝脏功能的严重损伤",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 731,
+         "end_char": 765
         },
-        {
-          "id": "item-c1fd02be6fda",
-          "name": "CT与SPECT影像互相转化的SPECT高分辨率增强",
-          "desc": "肺部SPECT图像预训练并微调",
-          "evidence": [
-            {
-              "quote": "通过CT影像和SPECT影像的相互转化，基于肺部SPECT图像相对较高的空间分辨率训练卷积神经网络，并在此基础上进行微调，能够获得清晰的高分辨率SPECT影像",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3330,
-                "end_char": 3408
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ],
-          "role": "关键创新"
+        "version": "6e0e97369010e5da64c9"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-68a3a532287c",
+      "name": "肿瘤内部异质性限制放疗剂量精准提升",
+      "desc": "HCC放疗难点",
+      "evidence": [
+       {
+        "quote": "同时肿瘤内部的异质性也限制了放疗剂量的精准提升",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2857,
+         "end_char": 2879
         },
-        {
-          "id": "item-4d122f0f1125",
-          "name": "基于Radiomics特征的医学影像分割框架RISF",
-          "desc": "异质性靶区分割",
-          "evidence": [
-            {
-              "quote": "我们建立了基于Radiomics特征的医学影像分割框架（Radiomics-Based Image Segmentation Framework，RISF）实现了异质性靶区分割",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3413,
-                "end_char": 3500
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "6e0e97369010e5da64c9"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-61a411f0ee18",
-          "name": "第三方测评认证的肝段与靶区自动分割技术",
-          "desc": "满足临床需求并提高效率",
-          "evidence": [
-            {
-              "quote": "所开发技术经第三方测评及鉴定机构认证，能够满足临床需求并提高效率",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3538,
-                "end_char": 3569
-              },
-              "version": "6e0e97369010e5da64c9"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3d70e744bd63",
+      "name": "边缘感知多任务肝段分割",
+      "desc": "多尺度混合CNN-Transformer",
+      "evidence": [
+       {
+        "quote": "我们创新地提出了边缘感知、多任务的分割技术路线，并在此基础上进一步完成了技术升级，引入了多尺度混合的CNN-Transformer架构用以提取特征，并改进了损失函数",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3188,
+         "end_char": 3269
+        },
+        "version": "6e0e97369010e5da64c9"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-c1fd02be6fda",
+      "name": "CT与SPECT影像互相转化的SPECT高分辨率增强",
+      "desc": "肺部SPECT图像预训练并微调",
+      "evidence": [
+       {
+        "quote": "通过CT影像和SPECT影像的相互转化，基于肺部SPECT图像相对较高的空间分辨率训练卷积神经网络，并在此基础上进行微调，能够获得清晰的高分辨率SPECT影像",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3330,
+         "end_char": 3408
+        },
+        "version": "6e0e97369010e5da64c9"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-4d122f0f1125",
+      "name": "基于Radiomics特征的医学影像分割框架RISF",
+      "desc": "异质性靶区分割",
+      "evidence": [
+       {
+        "quote": "我们建立了基于Radiomics特征的医学影像分割框架（Radiomics-Based Image Segmentation Framework，RISF）实现了异质性靶区分割",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3413,
+         "end_char": 3500
+        },
+        "version": "6e0e97369010e5da64c9"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-61a411f0ee18",
+      "name": "第三方测评认证的肝段与靶区自动分割技术",
+      "desc": "满足临床需求并提高效率",
+      "evidence": [
+       {
+        "quote": "所开发技术经第三方测评及鉴定机构认证，能够满足临床需求并提高效率",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3538,
+         "end_char": 3569
+        },
+        "version": "6e0e97369010e5da64c9"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and verification of radiomics framework for computed tomography image segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jiabing Gu;Baosheng Li;Huazhong Shu;Jian Zhu;Qingtao Qiu;Tong Bai",
-      "id": "out-a7d32ea59a7d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and verification of radiomics framework for computed tomography image segmentation — Jiabing Gu;Baosheng Li;Huazhong Shu;Jian Zhu;Qingtao Qiu;Tong Bai",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3604,
-            "end_char": 3772
-          },
-          "version": "6e0e97369010e5da64c9"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Automatic segmentation of hippocampus in hippocampal sparing whole brain radiotherapy: A multitask edge-aware learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qingtao Qiu;Ziduo Yang;Shuyu Wu;Dongdong Qian;Jun Wei;Guanzhong Gong;Lizhen Wang;Yong Yin",
-      "id": "out-80e4ea9a9e3d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Automatic segmentation of hippocampus in hippocampal sparing whole brain radiotherapy: A multitask edge-aware learning — Qingtao Qiu;Ziduo Yang;Shuyu Wu;Dongdong Qian;Jun Wei;Guanzhong Gong;Lizhen Wang;Yong Yin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3777,
-            "end_char": 3993
-          },
-          "version": "6e0e97369010e5da64c9"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Reproducibility for Hepatocellular Carcinoma CT Radiomic Features: Influence of Delineation Variability Based on 3D-CT, 4D-CT and Multiple-Parameter MR Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jinghao Duan;Qingtao Qiu;Jian Zhu;Dongping Shang;Xue Dou;Tao Sun;Yong Yin;Xiangjuan Meng",
-      "id": "out-9591d5983e2e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Reproducibility for Hepatocellular Carcinoma CT Radiomic Features: Influence of Delineation Variability Based on 3D-CT, 4D-CT and Multiple-Parameter MR Images — Jinghao Duan;Qingtao Qiu;Jian Zhu;Dongping Shang;Xue Dou;Tao Sun;Yong Yin;Xiangjuan Meng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3998,
-            "end_char": 4253
-          },
-          "version": "6e0e97369010e5da64c9"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A multi-task deep learning model for EGFR genotyping prediction and GTV segmentation of brain metastasis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zichun Zhou;Min Wang;Rubin Zhao;Yan Shao;Ligang Xing;Qingtao Qiu;Yong Yin",
-      "id": "out-acbecf029bd0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A multi-task deep learning model for EGFR genotyping prediction and GTV segmentation of brain metastasis — Zichun Zhou;Min Wang;Rubin Zhao;Yan Shao;Ligang Xing;Qingtao Qiu;Yong Yin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4258,
-            "end_char": 4444
-          },
-          "version": "6e0e97369010e5da64c9"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and verification of radiomics framework for computed tomography image segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jiabing Gu;Baosheng Li;Huazhong Shu;Jian Zhu;Qingtao Qiu;Tong Bai",
+    "id": "out-a7d32ea59a7d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and verification of radiomics framework for computed tomography image segmentation — Jiabing Gu;Baosheng Li;Huazhong Shu;Jian Zhu;Qingtao Qiu;Tong Bai",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3604,
+       "end_char": 3772
+      },
+      "version": "6e0e97369010e5da64c9"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Automatic segmentation of hippocampus in hippocampal sparing whole brain radiotherapy: A multitask edge-aware learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qingtao Qiu;Ziduo Yang;Shuyu Wu;Dongdong Qian;Jun Wei;Guanzhong Gong;Lizhen Wang;Yong Yin",
+    "id": "out-80e4ea9a9e3d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Automatic segmentation of hippocampus in hippocampal sparing whole brain radiotherapy: A multitask edge-aware learning — Qingtao Qiu;Ziduo Yang;Shuyu Wu;Dongdong Qian;Jun Wei;Guanzhong Gong;Lizhen Wang;Yong Yin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3777,
+       "end_char": 3993
+      },
+      "version": "6e0e97369010e5da64c9"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Reproducibility for Hepatocellular Carcinoma CT Radiomic Features: Influence of Delineation Variability Based on 3D-CT, 4D-CT and Multiple-Parameter MR Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jinghao Duan;Qingtao Qiu;Jian Zhu;Dongping Shang;Xue Dou;Tao Sun;Yong Yin;Xiangjuan Meng",
+    "id": "out-9591d5983e2e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Reproducibility for Hepatocellular Carcinoma CT Radiomic Features: Influence of Delineation Variability Based on 3D-CT, 4D-CT and Multiple-Parameter MR Images — Jinghao Duan;Qingtao Qiu;Jian Zhu;Dongping Shang;Xue Dou;Tao Sun;Yong Yin;Xiangjuan Meng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3998,
+       "end_char": 4253
+      },
+      "version": "6e0e97369010e5da64c9"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A multi-task deep learning model for EGFR genotyping prediction and GTV segmentation of brain metastasis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zichun Zhou;Min Wang;Rubin Zhao;Yan Shao;Ligang Xing;Qingtao Qiu;Yong Yin",
+    "id": "out-acbecf029bd0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A multi-task deep learning model for EGFR genotyping prediction and GTV segmentation of brain metastasis — Zichun Zhou;Min Wang;Rubin Zhao;Yan Shao;Ligang Xing;Qingtao Qiu;Yong Yin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4258,
+       "end_char": 4444
+      },
+      "version": "6e0e97369010e5da64c9"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "6e0e97369010e5da64c9",
+ "source": {
+  "rel": "2021_2023_82001902_仇清涛_基于人工智能构建功能肝段和瘤内异质性亚靶区实现HCC个体化放疗新策略.md",
+  "title": "2021_2023_82001902_仇清涛_基于人工智能构建功能肝段和瘤内异质性亚靶区实现HCC个体化放疗新策略",
+  "kind": "text",
+  "sha256": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.322749+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001902_仇清涛_基于人工智能构建功能肝段和瘤内异质性亚靶区实现HCC个体化放疗新策略.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+  "text_sha256": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于人工智能构建功能肝段和瘤内异质性亚靶区实现HCC个体化放疗新策略",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于人工智能构建功能肝段和瘤内异质性亚靶区实现HCC个体化放疗新策略",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001902",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82001902",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "本项目在国家自然科学基金的资助下",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "山东第一医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 山东第一医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "仇清涛",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 仇清涛",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2021-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "identity": "NSFC:82001902"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:16:40.922972+00:00",
+   "ended_at": "2026-12-04T03:17:05.899030+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "4ad3aecb67a057f9ed9de09fe1a81b94a2b981dac08c25dec671e431db39d7a4",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:17:05.908888+00:00"
 }

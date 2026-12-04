@@ -1,253 +1,452 @@
 {
-  "doc_id": "67e167c4cad9f78c3f50",
-  "version": "b018b8c7cca773d94683",
-  "source_hash": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+ "doc_id": "67e167c4cad9f78c3f50",
+ "version": "b018b8c7cca773d94683",
+ "source_hash": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:44:23.895907+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-63db12570b61",
-          "name": "局部进展期直肠癌新辅助放化疗疗效预测",
-          "desc": "肿瘤乏氧微环境影响疗效",
-          "evidence": [
-            {
-              "quote": "肿瘤乏氧微环境是nCRT疗效的重要影响因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 732,
-                "end_char": 752
-              },
-              "version": "b018b8c7cca773d94683"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f894fd118269",
-          "name": "nCRT个体化疗效差异大",
-          "desc": "需精准评估乏氧",
-          "evidence": [
-            {
-              "quote": "nCRT目前的个体化疗效各有差异",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2731,
-                "end_char": 2746
-              },
-              "version": "b018b8c7cca773d94683"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0477dce701a8",
-          "name": "DCE-MRI影像组学评估乏氧",
-          "desc": "HIF-1α表达",
-          "evidence": [
-            {
-              "quote": "搭建基于病理的组学模型，与DCE-MRI影像组学特征相匹配，数据得到mean Ktrans和mean Ve评估HIF-1α表达水平的AUC值分别为0.689和0.626",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2877,
-                "end_char": 2960
-              },
-              "version": "b018b8c7cca773d94683"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-63db12570b61",
+      "name": "局部进展期直肠癌新辅助放化疗疗效预测",
+      "desc": "肿瘤乏氧微环境影响疗效",
+      "evidence": [
+       {
+        "quote": "肿瘤乏氧微环境是nCRT疗效的重要影响因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 732,
+         "end_char": 752
         },
-        {
-          "id": "item-aa598bfeca81",
-          "name": "多序列MRI影像组学预测nCRT疗效",
-          "desc": "T2WI、DWI、DKI",
-          "evidence": [
-            {
-              "quote": "基于常规T2WI序列、DWI序列、DKI序列等MRI序列的影像组学模型在预测nCRT疗效上都具有优势",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3066,
-                "end_char": 3115
-              },
-              "version": "b018b8c7cca773d94683"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "b018b8c7cca773d94683"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-32c0c39b9931",
-          "name": "HIF-1α_score与影像参数相关",
-          "desc": "mean Ktrans r=0.365",
-          "evidence": [
-            {
-              "quote": "HIF-1α_score与mean Ktrans（r=0.365，P＜0.001）和mean Ve（r=0.208，P=0.022）显著相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2963,
-                "end_char": 3032
-              },
-              "version": "b018b8c7cca773d94683"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f894fd118269",
+      "name": "nCRT个体化疗效差异大",
+      "desc": "需精准评估乏氧",
+      "evidence": [
+       {
+        "quote": "nCRT目前的个体化疗效各有差异",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2731,
+         "end_char": 2746
+        },
+        "version": "b018b8c7cca773d94683"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0477dce701a8",
+      "name": "DCE-MRI影像组学评估乏氧",
+      "desc": "HIF-1α表达",
+      "evidence": [
+       {
+        "quote": "搭建基于病理的组学模型，与DCE-MRI影像组学特征相匹配，数据得到mean Ktrans和mean Ve评估HIF-1α表达水平的AUC值分别为0.689和0.626",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2877,
+         "end_char": 2960
+        },
+        "version": "b018b8c7cca773d94683"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-aa598bfeca81",
+      "name": "多序列MRI影像组学预测nCRT疗效",
+      "desc": "T2WI、DWI、DKI",
+      "evidence": [
+       {
+        "quote": "基于常规T2WI序列、DWI序列、DKI序列等MRI序列的影像组学模型在预测nCRT疗效上都具有优势",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3066,
+         "end_char": 3115
+        },
+        "version": "b018b8c7cca773d94683"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-32c0c39b9931",
+      "name": "HIF-1α_score与影像参数相关",
+      "desc": "mean Ktrans r=0.365",
+      "evidence": [
+       {
+        "quote": "HIF-1α_score与mean Ktrans（r=0.365，P＜0.001）和mean Ve（r=0.208，P=0.022）显著相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2963,
+         "end_char": 3032
+        },
+        "version": "b018b8c7cca773d94683"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Percentage of Tumor Invasion at Pretreatment High-Resolution Magnetic Resonance Imaging: Associating With Aggressive and Tumor Response in Chinese T3 Rectal Cancer-Preliminary Results",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xiaoxin Hu;Jianwen Li;Yinan Sun;Yiqun Sun;Tong Tong",
-      "id": "out-4a285dfd5795",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Percentage of Tumor Invasion at Pretreatment High-Resolution Magnetic Resonance Imaging: Associating With Aggressive and Tumor Response in Chinese T3 Rectal Cancer-Preliminary Results — Xiaoxin Hu;Jianwen Li;Yinan Sun;Yiqun Sun;Tong Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3329,
-            "end_char": 3572
-          },
-          "version": "b018b8c7cca773d94683"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DKI直方图预测局部进展期直肠癌患者预后的临床价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "孙轶群;刘宗霖;付彩霞;信超;沈长清;童彤",
-      "id": "out-c8bbb3ed760a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] DKI直方图预测局部进展期直肠癌患者预后的临床价值 — 孙轶群;刘宗霖;付彩霞;信超;沈长清;童彤",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3577,
-            "end_char": 3632
-          },
-          "version": "b018b8c7cca773d94683"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Radiomics based on readout-segmented echo-planar imaging (RS-EPI) diffusion-weighted imaging (DWI) for prognostic risk stratification of patients with rectal cancer: a two-centre, machine learning study using the framework of predictive, preventive, and personalized medicine",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zonglin Liu;Yueming Wang;Fu Shen;Zhiyuan Zhang;Jing Gong;Caixia Fu;Changqing Shen;Rong Li;Guodong Jing;Sanjun Cai;Zhen Zhang;Yiqun Sun;Tong Tong",
-      "id": "out-291b1c23e316",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Radiomics based on readout-segmented echo-planar imaging (RS-EPI) diffusion-weighted imaging (DWI) for prognostic risk stratification of patients with rectal cancer: a two-centre, machine learning study using the framework of predictive, preventive, and personalized medicine — Zonglin Liu;Yueming Wang;Fu Shen;Zhiyuan Zhang;Jing Gong;Caixia Fu;Changqing Shen;Rong Li;Guodong Jing;Sanjun Cai;Zhen Zhang;Yiqun Sun;Tong Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3637,
-            "end_char": 4065
-          },
-          "version": "b018b8c7cca773d94683"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prognostic prediction value of the clinical-radiomics tumour-stroma ratio in locally advanced rectal cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chongpeng Cai;Tingdan Hu;Zening Rong;Jing Gong;Tong Tong",
-      "id": "out-8b77fdbb5f4c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prognostic prediction value of the clinical-radiomics tumour-stroma ratio in locally advanced rectal cancer — Chongpeng Cai;Tingdan Hu;Zening Rong;Jing Gong;Tong Tong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4070,
-            "end_char": 4242
-          },
-          "version": "b018b8c7cca773d94683"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "功能磁共振成像定量评估肿瘤微环境乏氧的研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘宗霖;孙轶群;童彤",
-      "id": "out-733063ebcc58",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 功能磁共振成像定量评估肿瘤微环境乏氧的研究 — 刘宗霖;孙轶群;童彤",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4247,
-            "end_char": 4287
-          },
-          "version": "b018b8c7cca773d94683"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Percentage of Tumor Invasion at Pretreatment High-Resolution Magnetic Resonance Imaging: Associating With Aggressive and Tumor Response in Chinese T3 Rectal Cancer-Preliminary Results",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xiaoxin Hu;Jianwen Li;Yinan Sun;Yiqun Sun;Tong Tong",
+    "id": "out-4a285dfd5795",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Percentage of Tumor Invasion at Pretreatment High-Resolution Magnetic Resonance Imaging: Associating With Aggressive and Tumor Response in Chinese T3 Rectal Cancer-Preliminary Results — Xiaoxin Hu;Jianwen Li;Yinan Sun;Yiqun Sun;Tong Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3329,
+       "end_char": 3572
+      },
+      "version": "b018b8c7cca773d94683"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DKI直方图预测局部进展期直肠癌患者预后的临床价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "孙轶群;刘宗霖;付彩霞;信超;沈长清;童彤",
+    "id": "out-c8bbb3ed760a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] DKI直方图预测局部进展期直肠癌患者预后的临床价值 — 孙轶群;刘宗霖;付彩霞;信超;沈长清;童彤",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3577,
+       "end_char": 3632
+      },
+      "version": "b018b8c7cca773d94683"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Radiomics based on readout-segmented echo-planar imaging (RS-EPI) diffusion-weighted imaging (DWI) for prognostic risk stratification of patients with rectal cancer: a two-centre, machine learning study using the framework of predictive, preventive, and personalized medicine",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zonglin Liu;Yueming Wang;Fu Shen;Zhiyuan Zhang;Jing Gong;Caixia Fu;Changqing Shen;Rong Li;Guodong Jing;Sanjun Cai;Zhen Zhang;Yiqun Sun;Tong Tong",
+    "id": "out-291b1c23e316",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Radiomics based on readout-segmented echo-planar imaging (RS-EPI) diffusion-weighted imaging (DWI) for prognostic risk stratification of patients with rectal cancer: a two-centre, machine learning study using the framework of predictive, preventive, and personalized medicine — Zonglin Liu;Yueming Wang;Fu Shen;Zhiyuan Zhang;Jing Gong;Caixia Fu;Changqing Shen;Rong Li;Guodong Jing;Sanjun Cai;Zhen Zhang;Yiqun Sun;Tong Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3637,
+       "end_char": 4065
+      },
+      "version": "b018b8c7cca773d94683"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prognostic prediction value of the clinical-radiomics tumour-stroma ratio in locally advanced rectal cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chongpeng Cai;Tingdan Hu;Zening Rong;Jing Gong;Tong Tong",
+    "id": "out-8b77fdbb5f4c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prognostic prediction value of the clinical-radiomics tumour-stroma ratio in locally advanced rectal cancer — Chongpeng Cai;Tingdan Hu;Zening Rong;Jing Gong;Tong Tong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4070,
+       "end_char": 4242
+      },
+      "version": "b018b8c7cca773d94683"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "功能磁共振成像定量评估肿瘤微环境乏氧的研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘宗霖;孙轶群;童彤",
+    "id": "out-733063ebcc58",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 功能磁共振成像定量评估肿瘤微环境乏氧的研究 — 刘宗霖;孙轶群;童彤",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4247,
+       "end_char": 4287
+      },
+      "version": "b018b8c7cca773d94683"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 5,
-    "listed": 5,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      }
-    },
-    "consistent": true
+   "declared": 5,
+   "listed": 5,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "b018b8c7cca773d94683",
+ "source": {
+  "rel": "2021_2023_82001776_孙轶群_基于MRI影像组学的肿瘤乏氧微环境量化模型对局部进展期直肠癌新辅助放化疗疗效的预测价值研究.md",
+  "title": "2021_2023_82001776_孙轶群_基于MRI影像组学的肿瘤乏氧微环境量化模型对局部进展期直肠癌新辅助放化疗疗效的预测价值研究",
+  "kind": "text",
+  "sha256": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.096593+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001776_孙轶群_基于MRI影像组学的肿瘤乏氧微环境量化模型对局部进展期直肠癌新辅助放化疗疗效的预测价值研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+  "text_sha256": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于MRI影像组学的肿瘤乏氧微环境量化模型对局部进展期直肠癌新辅助放化疗疗效的预测价值研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于MRI影像组学的肿瘤乏氧微环境量化模型对局部进展期直肠癌新辅助放化疗疗效的预测价值研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001776",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82001776",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectType: 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 复旦大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "孙轶群",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 孙轶群",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001776"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:09:24.858093+00:00",
+   "ended_at": "2026-12-04T03:09:38.766068+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "98c8c25672a3a6880d25488fc2332c3d565398a0b8b7810666af74acefa875f8",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:09:38.773577+00:00"
 }

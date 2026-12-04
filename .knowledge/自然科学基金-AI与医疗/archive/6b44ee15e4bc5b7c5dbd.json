@@ -1,495 +1,694 @@
 {
-  "doc_id": "6b44ee15e4bc5b7c5dbd",
-  "version": "d557192549c064bbe103",
-  "source_hash": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+ "doc_id": "6b44ee15e4bc5b7c5dbd",
+ "version": "d557192549c064bbe103",
+ "source_hash": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:44:23.913493+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c20a4ba2c307",
-          "name": "病理图像域泛化",
-          "desc": "跨器官、跨制片染色流程与跨扫描仪",
-          "evidence": [
-            {
-              "quote": "数字病理模型在跨器官、跨制片染色流程与跨扫描仪应用时，常因形态学差异与成像差异叠加而产生显著域偏移",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2384,
-                "end_char": 2432
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7d304d5b6194",
-          "name": "域偏移导致分割检测性能波动与泛化退化",
-          "desc": "真实临床场景",
-          "evidence": [
-            {
-              "quote": "进而导致分割、检测等关键任务在真实临床场景中出现性能波动与泛化退化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2434,
-                "end_char": 2466
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-27a1c963e265",
-          "name": "染色外观与图像质量参数化迁移机制",
-          "desc": "染色分解与梯度分布约束",
-          "evidence": [
-            {
-              "quote": "联合建模“染色外观与图像质量”的参数化迁移机制，通过染色分解与梯度分布约束实现可控颜色/质量调节",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2712,
-                "end_char": 2759
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c20a4ba2c307",
+      "name": "病理图像域泛化",
+      "desc": "跨器官、跨制片染色流程与跨扫描仪",
+      "evidence": [
+       {
+        "quote": "数字病理模型在跨器官、跨制片染色流程与跨扫描仪应用时，常因形态学差异与成像差异叠加而产生显著域偏移",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2384,
+         "end_char": 2432
         },
-        {
-          "id": "item-9d87c3e90332",
-          "name": "病理基础模型测试时风格迁移框架",
-          "desc": "双向风格映射与风格基多样化",
-          "evidence": [
-            {
-              "quote": "提出基于病理基础模型的测试时风格迁移框架，通过双向风格映射与风格基多样化（正交约束）扩展可覆盖的风格空间",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2835,
-                "end_char": 2886
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ],
-          "role": "关键创新"
+        "version": "d557192549c064bbe103"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7d304d5b6194",
+      "name": "域偏移导致分割检测性能波动与泛化退化",
+      "desc": "真实临床场景",
+      "evidence": [
+       {
+        "quote": "进而导致分割、检测等关键任务在真实临床场景中出现性能波动与泛化退化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2434,
+         "end_char": 2466
         },
-        {
-          "id": "item-6c2f97110fc8",
-          "name": "IHC膜分割无监督方法",
-          "desc": "伪配对数据生成—小波频域分解—域对齐",
-          "evidence": [
-            {
-              "quote": "提出“伪配对数据生成—小波频域分解—域对齐”的无监督分割方法，实现对膜边缘与纹理细节的稳健建模",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2930,
-                "end_char": 2976
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "d557192549c064bbe103"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-055fd4343b2c",
-          "name": "COSAS挑战赛与域泛化基准",
-          "desc": "MICCAI 2024，分析30支团队方案",
-          "evidence": [
-            {
-              "quote": "项目在 MICCAI 2024 举办 COSAS 挑战赛并形成总结论文（投稿中），构建跨器官、跨扫描仪腺癌分割域泛化基准，系统分析 30 支团队方案",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2566,
-                "end_char": 2639
-              },
-              "version": "d557192549c064bbe103"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-27a1c963e265",
+      "name": "染色外观与图像质量参数化迁移机制",
+      "desc": "染色分解与梯度分布约束",
+      "evidence": [
+       {
+        "quote": "联合建模“染色外观与图像质量”的参数化迁移机制，通过染色分解与梯度分布约束实现可控颜色/质量调节",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2712,
+         "end_char": 2759
+        },
+        "version": "d557192549c064bbe103"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-9d87c3e90332",
+      "name": "病理基础模型测试时风格迁移框架",
+      "desc": "双向风格映射与风格基多样化",
+      "evidence": [
+       {
+        "quote": "提出基于病理基础模型的测试时风格迁移框架，通过双向风格映射与风格基多样化（正交约束）扩展可覆盖的风格空间",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2835,
+         "end_char": 2886
+        },
+        "version": "d557192549c064bbe103"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6c2f97110fc8",
+      "name": "IHC膜分割无监督方法",
+      "desc": "伪配对数据生成—小波频域分解—域对齐",
+      "evidence": [
+       {
+        "quote": "提出“伪配对数据生成—小波频域分解—域对齐”的无监督分割方法，实现对膜边缘与纹理细节的稳健建模",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2930,
+         "end_char": 2976
+        },
+        "version": "d557192549c064bbe103"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-055fd4343b2c",
+      "name": "COSAS挑战赛与域泛化基准",
+      "desc": "MICCAI 2024，分析30支团队方案",
+      "evidence": [
+       {
+        "quote": "项目在 MICCAI 2024 举办 COSAS 挑战赛并形成总结论文（投稿中），构建跨器官、跨扫描仪腺癌分割域泛化基准，系统分析 30 支团队方案",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2566,
+         "end_char": 2639
+        },
+        "version": "d557192549c064bbe103"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DuAT: Dual-Aggregation Transformer Network for Medical Image Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang Feilong;Xu Zhongxing;Huang Qiming;Wang Jinfeng;Hou Xianxu;Su Jionglong;Liu Jingxin",
-      "id": "out-3d7356d75c87",
-      "evidence": [
-        {
-          "quote": "[会议论文] DuAT: Dual-Aggregation Transformer Network for Medical Image Segmentation — Tang Feilong;Xu Zhongxing;Huang Qiming;Wang Jinfeng;Hou Xianxu;Su Jionglong;Liu Jingxin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3081,
-            "end_char": 3250
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Pseudo Training Data Generation for Unsupervised Cell Membrane Segmentation in Immunohistochemistry Images",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Long Xi;Wang Tianyang;Kan Yanjia;Wang Yunze;Chen Silin;Zhou Albert;Hou Xianxu;Liu Jingxin",
-      "id": "out-75cc6b606119",
-      "evidence": [
-        {
-          "quote": "[会议论文] Pseudo Training Data Generation for Unsupervised Cell Membrane Segmentation in Immunohistochemistry Images — Long Xi;Wang Tianyang;Kan Yanjia;Wang Yunze;Chen Silin;Zhou Albert;Hou Xianxu;Liu Jingxin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3255,
-            "end_char": 3459
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Boosting FFPE-to-HE Virtual Staining with Cell Semantics from Pretrained Segmentation Model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hu Yihuang;Peng Qiong;Du Zhicheng;Zhang Guojun;Wu Huisi;Liu Jingxin;Chen Hao;Wang Liansheng",
-      "id": "out-1f904f635982",
-      "evidence": [
-        {
-          "quote": "[会议论文] Boosting FFPE-to-HE Virtual Staining with Cell Semantics from Pretrained Segmentation Model — Hu Yihuang;Peng Qiong;Du Zhicheng;Zhang Guojun;Wu Huisi;Liu Jingxin;Chen Hao;Wang Liansheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3464,
-            "end_char": 3655
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "On the Federated Learning Framework for Cooperative Perception",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhenrong Zhang;Jianan Liu;Xi Zhou;Tao Huang;Qing-Long Han;Jingxin Liu;Hongbin Liu",
-      "id": "out-6c6cbbaf4fda",
-      "evidence": [
-        {
-          "quote": "[期刊论文] On the Federated Learning Framework for Cooperative Perception — Zhenrong Zhang;Jianan Liu;Xi Zhou;Tao Huang;Qing-Long Han;Jingxin Liu;Hongbin Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3660,
-            "end_char": 3812
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SCPMan: Shape context and prior constrained multi-scale attention network for pancreatic segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Leilei Zeng;Xuechen Li;Xinquan Yang;Wenting Chen;Jingxin Liu;Linlin Shen;Song Wu",
-      "id": "out-4924b905fa02",
-      "evidence": [
-        {
-          "quote": "[期刊论文] SCPMan: Shape context and prior constrained multi-scale attention network for pancreatic segmentation — Leilei Zeng;Xuechen Li;Xinquan Yang;Wenting Chen;Jingxin Liu;Linlin Shen;Song Wu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3817,
-            "end_char": 4007
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "ADVANCING CROSS-ORGAN DOMAIN GENERALIZATION WITH TEST-TIME STYLE TRANSFER AND DIVERSITY ENHANCEMENT",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Meng Biwen;Long Xi;Yang Wanrong;Liu Ruochen;Tian Yi;Zheng Yalin;Liu Jingxin",
-      "id": "out-3cb16ebdf389",
-      "evidence": [
-        {
-          "quote": "[会议论文] ADVANCING CROSS-ORGAN DOMAIN GENERALIZATION WITH TEST-TIME STYLE TRANSFER AND DIVERSITY ENHANCEMENT — Meng Biwen;Long Xi;Yang Wanrong;Liu Ruochen;Tian Yi;Zheng Yalin;Liu Jingxin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4012,
-            "end_char": 4195
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Enhanced Corneal Endothelial Cell Segmentation via Frequency-Selected Residual Fourier Diffusion Models",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tianyang Wang;Xiaofei Nan;Yunze Wang;Yuhang Yan;Zhenkai Gao;Jingxin Liu",
-      "id": "out-0364740a4431",
-      "evidence": [
-        {
-          "quote": "[会议论文] Enhanced Corneal Endothelial Cell Segmentation via Frequency-Selected Residual Fourier Diffusion Models — Tianyang Wang;Xiaofei Nan;Yunze Wang;Yuhang Yan;Zhenkai Gao;Jingxin Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4200,
-            "end_char": 4383
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SALIENCE-ENHANCED NETWORK FOR METAL ARTIFACT REDUCTION IN CT IMAGING",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Jiahao;Su Yingxue;Zhu Keying;Basarah Michelle Avery;Zhong Yiheng;Liu Yangchuan;Zhao Yuxuan;Stefanidis Angelos;Liu Jingxin",
-      "id": "out-4aa0f15233bf",
-      "evidence": [
-        {
-          "quote": "[会议论文] SALIENCE-ENHANCED NETWORK FOR METAL ARTIFACT REDUCTION IN CT IMAGING — Wang Jiahao;Su Yingxue;Zhu Keying;Basarah Michelle Avery;Zhong Yiheng;Liu Yangchuan;Zhao Yuxuan;Stefanidis Angelos;Liu Jingxin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4388,
-            "end_char": 4591
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DOMAIN ADAPTATION OF DIGITAL PATHOLOGY IMAGES USING JOINT STAIN COLOR AND IMAGE QUALITY CONSTRAINTS",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Long Xi;Liu Jingxin;Hou Xianxu",
-      "id": "out-568b5c741010",
-      "evidence": [
-        {
-          "quote": "[会议论文] DOMAIN ADAPTATION OF DIGITAL PATHOLOGY IMAGES USING JOINT STAIN COLOR AND IMAGE QUALITY CONSTRAINTS — Long Xi;Liu Jingxin;Hou Xianxu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4596,
-            "end_char": 4734
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ruochen Liu;Yi Tian;Jiahao Wang;Hongbin Liu;Xianxu Hou;Jingxin Liu",
-      "id": "out-ad759cc6b6e9",
-      "evidence": [
-        {
-          "quote": "[会议论文] CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection — Ruochen Liu;Yi Tian;Jiahao Wang;Hongbin Liu;Xianxu Hou;Jingxin Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4740,
-            "end_char": 4882
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "图像的染色转移方法、装置、设备及介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘净心;武芳宇",
-      "id": "out-2660a85ae02e",
-      "evidence": [
-        {
-          "quote": "[专利] 图像的染色转移方法、装置、设备及介质 — 刘净心;武芳宇",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4888,
-            "end_char": 4920
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MULTI-STAGE TRANSFORMER FUSION FOR EFFICIENT INTRACRANIAL HEMORRHAGE SUBTYPE CLASSIFICATION",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Yunze;Stefanidis Angelos;Liu Jingxin",
-      "id": "out-8f5664abce45",
-      "evidence": [
-        {
-          "quote": "[会议论文] MULTI-STAGE TRANSFORMER FUSION FOR EFFICIENT INTRACRANIAL HEMORRHAGE SUBTYPE CLASSIFICATION — Wang Yunze;Stefanidis Angelos;Liu Jingxin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4926,
-            "end_char": 5067
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Triplet-branch network with contrastive prior-knowledge embedding for disease grading",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuexiang Li;Yanping Wang;Guang Lin;Yawen Huang;Jingxin Liu;Yi Lin;Dong Wei;Qirui Zhang;Kai Ma;Zhiqiang Zhang;Guangming Lu;Yefeng Zheng",
-      "id": "out-02fb46c4ef41",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Triplet-branch network with contrastive prior-knowledge embedding for disease grading — Yuexiang Li;Yanping Wang;Guang Lin;Yawen Huang;Jingxin Liu;Yi Lin;Dong Wei;Qirui Zhang;Kai Ma;Zhiqiang Zhang;Guangming Lu;Yefeng Zheng",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5073,
-            "end_char": 5301
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DuAT: Dual-Aggregation Transformer Network for Medical Image Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang Feilong;Xu Zhongxing;Huang Qiming;Wang Jinfeng;Hou Xianxu;Su Jionglong;Liu Jingxin",
+    "id": "out-3d7356d75c87",
+    "evidence": [
+     {
+      "quote": "[会议论文] DuAT: Dual-Aggregation Transformer Network for Medical Image Segmentation — Tang Feilong;Xu Zhongxing;Huang Qiming;Wang Jinfeng;Hou Xianxu;Su Jionglong;Liu Jingxin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3081,
+       "end_char": 3250
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Pseudo Training Data Generation for Unsupervised Cell Membrane Segmentation in Immunohistochemistry Images",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Long Xi;Wang Tianyang;Kan Yanjia;Wang Yunze;Chen Silin;Zhou Albert;Hou Xianxu;Liu Jingxin",
+    "id": "out-75cc6b606119",
+    "evidence": [
+     {
+      "quote": "[会议论文] Pseudo Training Data Generation for Unsupervised Cell Membrane Segmentation in Immunohistochemistry Images — Long Xi;Wang Tianyang;Kan Yanjia;Wang Yunze;Chen Silin;Zhou Albert;Hou Xianxu;Liu Jingxin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3255,
+       "end_char": 3459
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Boosting FFPE-to-HE Virtual Staining with Cell Semantics from Pretrained Segmentation Model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hu Yihuang;Peng Qiong;Du Zhicheng;Zhang Guojun;Wu Huisi;Liu Jingxin;Chen Hao;Wang Liansheng",
+    "id": "out-1f904f635982",
+    "evidence": [
+     {
+      "quote": "[会议论文] Boosting FFPE-to-HE Virtual Staining with Cell Semantics from Pretrained Segmentation Model — Hu Yihuang;Peng Qiong;Du Zhicheng;Zhang Guojun;Wu Huisi;Liu Jingxin;Chen Hao;Wang Liansheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3464,
+       "end_char": 3655
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "On the Federated Learning Framework for Cooperative Perception",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhenrong Zhang;Jianan Liu;Xi Zhou;Tao Huang;Qing-Long Han;Jingxin Liu;Hongbin Liu",
+    "id": "out-6c6cbbaf4fda",
+    "evidence": [
+     {
+      "quote": "[期刊论文] On the Federated Learning Framework for Cooperative Perception — Zhenrong Zhang;Jianan Liu;Xi Zhou;Tao Huang;Qing-Long Han;Jingxin Liu;Hongbin Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3660,
+       "end_char": 3812
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SCPMan: Shape context and prior constrained multi-scale attention network for pancreatic segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Leilei Zeng;Xuechen Li;Xinquan Yang;Wenting Chen;Jingxin Liu;Linlin Shen;Song Wu",
+    "id": "out-4924b905fa02",
+    "evidence": [
+     {
+      "quote": "[期刊论文] SCPMan: Shape context and prior constrained multi-scale attention network for pancreatic segmentation — Leilei Zeng;Xuechen Li;Xinquan Yang;Wenting Chen;Jingxin Liu;Linlin Shen;Song Wu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3817,
+       "end_char": 4007
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "ADVANCING CROSS-ORGAN DOMAIN GENERALIZATION WITH TEST-TIME STYLE TRANSFER AND DIVERSITY ENHANCEMENT",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Meng Biwen;Long Xi;Yang Wanrong;Liu Ruochen;Tian Yi;Zheng Yalin;Liu Jingxin",
+    "id": "out-3cb16ebdf389",
+    "evidence": [
+     {
+      "quote": "[会议论文] ADVANCING CROSS-ORGAN DOMAIN GENERALIZATION WITH TEST-TIME STYLE TRANSFER AND DIVERSITY ENHANCEMENT — Meng Biwen;Long Xi;Yang Wanrong;Liu Ruochen;Tian Yi;Zheng Yalin;Liu Jingxin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4012,
+       "end_char": 4195
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Enhanced Corneal Endothelial Cell Segmentation via Frequency-Selected Residual Fourier Diffusion Models",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tianyang Wang;Xiaofei Nan;Yunze Wang;Yuhang Yan;Zhenkai Gao;Jingxin Liu",
+    "id": "out-0364740a4431",
+    "evidence": [
+     {
+      "quote": "[会议论文] Enhanced Corneal Endothelial Cell Segmentation via Frequency-Selected Residual Fourier Diffusion Models — Tianyang Wang;Xiaofei Nan;Yunze Wang;Yuhang Yan;Zhenkai Gao;Jingxin Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4200,
+       "end_char": 4383
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SALIENCE-ENHANCED NETWORK FOR METAL ARTIFACT REDUCTION IN CT IMAGING",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Jiahao;Su Yingxue;Zhu Keying;Basarah Michelle Avery;Zhong Yiheng;Liu Yangchuan;Zhao Yuxuan;Stefanidis Angelos;Liu Jingxin",
+    "id": "out-4aa0f15233bf",
+    "evidence": [
+     {
+      "quote": "[会议论文] SALIENCE-ENHANCED NETWORK FOR METAL ARTIFACT REDUCTION IN CT IMAGING — Wang Jiahao;Su Yingxue;Zhu Keying;Basarah Michelle Avery;Zhong Yiheng;Liu Yangchuan;Zhao Yuxuan;Stefanidis Angelos;Liu Jingxin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4388,
+       "end_char": 4591
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DOMAIN ADAPTATION OF DIGITAL PATHOLOGY IMAGES USING JOINT STAIN COLOR AND IMAGE QUALITY CONSTRAINTS",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Long Xi;Liu Jingxin;Hou Xianxu",
+    "id": "out-568b5c741010",
+    "evidence": [
+     {
+      "quote": "[会议论文] DOMAIN ADAPTATION OF DIGITAL PATHOLOGY IMAGES USING JOINT STAIN COLOR AND IMAGE QUALITY CONSTRAINTS — Long Xi;Liu Jingxin;Hou Xianxu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4596,
+       "end_char": 4734
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ruochen Liu;Yi Tian;Jiahao Wang;Hongbin Liu;Xianxu Hou;Jingxin Liu",
+    "id": "out-ad759cc6b6e9",
+    "evidence": [
+     {
+      "quote": "[会议论文] CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection — Ruochen Liu;Yi Tian;Jiahao Wang;Hongbin Liu;Xianxu Hou;Jingxin Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4740,
+       "end_char": 4882
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "图像的染色转移方法、装置、设备及介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘净心;武芳宇",
+    "id": "out-2660a85ae02e",
+    "evidence": [
+     {
+      "quote": "[专利] 图像的染色转移方法、装置、设备及介质 — 刘净心;武芳宇",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4888,
+       "end_char": 4920
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MULTI-STAGE TRANSFORMER FUSION FOR EFFICIENT INTRACRANIAL HEMORRHAGE SUBTYPE CLASSIFICATION",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Yunze;Stefanidis Angelos;Liu Jingxin",
+    "id": "out-8f5664abce45",
+    "evidence": [
+     {
+      "quote": "[会议论文] MULTI-STAGE TRANSFORMER FUSION FOR EFFICIENT INTRACRANIAL HEMORRHAGE SUBTYPE CLASSIFICATION — Wang Yunze;Stefanidis Angelos;Liu Jingxin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4926,
+       "end_char": 5067
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Triplet-branch network with contrastive prior-knowledge embedding for disease grading",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuexiang Li;Yanping Wang;Guang Lin;Yawen Huang;Jingxin Liu;Yi Lin;Dong Wei;Qirui Zhang;Kai Ma;Zhiqiang Zhang;Guangming Lu;Yefeng Zheng",
+    "id": "out-02fb46c4ef41",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Triplet-branch network with contrastive prior-knowledge embedding for disease grading — Yuexiang Li;Yanping Wang;Guang Lin;Yawen Huang;Jingxin Liu;Yi Lin;Dong Wei;Qirui Zhang;Kai Ma;Zhiqiang Zhang;Guangming Lu;Yefeng Zheng",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5073,
+       "end_char": 5301
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "本项目围绕“病理图像域泛化与稳健表征学习”开展研究，面向跨域可部署需求，构建“基准牵引—先验融合—测试适配”的技术路线，形成可复用的数据资源与一组面向真实域偏移的关键方法模块。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-9cd6ad83092f",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "本项目围绕“病理图像域泛化与稳健表征学习”开展研究，面向跨域可部署需求，构建“基准牵引—先验融合—测试适配”的技术路线，形成可复用的数据资源与一组面向真实域偏移的关键方法模块。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2468,
-            "end_char": 2555
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": ".综上，本项目通过构建权威评测基准并发展可控跨域迁移、结构先验增强与无监督学习等技术，为病理人工智能在跨中心、跨设备场景下的稳定泛化与工程可部署提供了方法支撑与实证依据。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-0feda491d972",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": ".综上，本项目通过构建权威评测基准并发展可控跨域迁移、结构先验增强与无监督学习等技术，为病理人工智能在跨中心、跨设备场景下的稳定泛化与工程可部署提供了方法支撑与实证依据。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2978,
-            "end_char": 3062
-          },
-          "version": "d557192549c064bbe103"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "本项目围绕“病理图像域泛化与稳健表征学习”开展研究，面向跨域可部署需求，构建“基准牵引—先验融合—测试适配”的技术路线，形成可复用的数据资源与一组面向真实域偏移的关键方法模块。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-9cd6ad83092f",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "本项目围绕“病理图像域泛化与稳健表征学习”开展研究，面向跨域可部署需求，构建“基准牵引—先验融合—测试适配”的技术路线，形成可复用的数据资源与一组面向真实域偏移的关键方法模块。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2468,
+       "end_char": 2555
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": ".综上，本项目通过构建权威评测基准并发展可控跨域迁移、结构先验增强与无监督学习等技术，为病理人工智能在跨中心、跨设备场景下的稳定泛化与工程可部署提供了方法支撑与实证依据。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-0feda491d972",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": ".综上，本项目通过构建权威评测基准并发展可控跨域迁移、结构先验增强与无监督学习等技术，为病理人工智能在跨中心、跨设备场景下的稳定泛化与工程可部署提供了方法支撑与实证依据。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2978,
+       "end_char": 3062
+      },
+      "version": "d557192549c064bbe103"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 13,
-    "listed": 13,
-    "by_kind": {
-      "会议论文": {
-        "listed": 9,
-        "extracted": 9
-      },
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 13,
+   "listed": 13,
+   "by_kind": {
+    "会议论文": {
+     "listed": 9,
+     "extracted": 9
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "d557192549c064bbe103",
+ "source": {
+  "rel": "2023_2025_62201474_刘净心_基于自监督学习的病理图像域泛化研究.md",
+  "title": "2023_2025_62201474_刘净心_基于自监督学习的病理图像域泛化研究",
+  "kind": "text",
+  "sha256": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.933084+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62201474_刘净心_基于自监督学习的病理图像域泛化研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+  "text_sha256": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于自监督学习的病理图像域泛化研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "# 基于自监督学习的病理图像域泛化研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62201474",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62201474",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "西交利物浦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 西交利物浦大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "刘净心",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 刘净心",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62201474"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:09:38.788951+00:00",
+   "ended_at": "2026-12-04T03:09:54.045818+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "4bd114ac4664cb01969c9e6465e4f268feae1232480df56826d1a1eb58718df6",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:09:54.052846+00:00"
 }

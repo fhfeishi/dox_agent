@@ -1,304 +1,503 @@
 {
-  "doc_id": "54541acd57495b27718d",
-  "version": "01ee9171cc1a3096ee2c",
-  "source_hash": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+ "doc_id": "54541acd57495b27718d",
+ "version": "01ee9171cc1a3096ee2c",
+ "source_hash": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:41:37.791162+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d749387f0ab9",
-          "name": "弥漫大B细胞淋巴瘤预后预测",
-          "desc": "最常见恶性淋巴瘤，异质性显著",
-          "evidence": [
-            {
-              "quote": "弥漫大B细胞淋巴瘤（DLBCL）作为最常见的恶性淋巴瘤，具有显著的分子生物学异质性和复杂的预后特征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2661,
-                "end_char": 2709
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4e6caf1f0bde",
-          "name": "IPI评分、IHC分型及单组学分型难以精准预后预测",
-          "desc": "临床试验疗效不理想原因之一",
-          "evidence": [
-            {
-              "quote": "现有IPI评分、IHC分型以及单组学分型体系难以实现精准预后预测，是近年来多项临床试验疗效不理想的重要原因之一",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2711,
-                "end_char": 2765
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d06562de59da",
-          "name": "Trinity DLBCL多任务学习预测模型",
-          "desc": "联合训练生存预测与三类分子分型",
-          "evidence": [
-            {
-              "quote": "本研究提出基于多任务学习策略的Trinity DLBCL预测模型，通过联合训练生存预测与三类分子分型任务，实现多维信息协同学习",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2846,
-                "end_char": 2908
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d749387f0ab9",
+      "name": "弥漫大B细胞淋巴瘤预后预测",
+      "desc": "最常见恶性淋巴瘤，异质性显著",
+      "evidence": [
+       {
+        "quote": "弥漫大B细胞淋巴瘤（DLBCL）作为最常见的恶性淋巴瘤，具有显著的分子生物学异质性和复杂的预后特征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2661,
+         "end_char": 2709
         },
-        {
-          "id": "item-e46b24b4b962",
-          "name": "Weibull时间模型",
-          "desc": "输出任意时间点个体化生存概率",
-          "evidence": [
-            {
-              "quote": "同时，本研究引入Weibull时间模型，可输出任意时间点个体化生存概率，并模拟不同治疗方案下的生存曲线",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2910,
-                "end_char": 2960
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "01ee9171cc1a3096ee2c"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a8655424721c",
-          "name": "5年生存预测AUC",
-          "desc": "验证队列0.76",
-          "evidence": [
-            {
-              "quote": "模型在验证队列中5年生存预测AUC达到0.76，显著优于现有方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2976,
-                "end_char": 3007
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4e6caf1f0bde",
+      "name": "IPI评分、IHC分型及单组学分型难以精准预后预测",
+      "desc": "临床试验疗效不理想原因之一",
+      "evidence": [
+       {
+        "quote": "现有IPI评分、IHC分型以及单组学分型体系难以实现精准预后预测，是近年来多项临床试验疗效不理想的重要原因之一",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2711,
+         "end_char": 2765
         },
-        {
-          "id": "item-ef4c800e8243",
-          "name": "论文产出",
-          "desc": "SCI论文3篇与AAAI论文1篇",
-          "evidence": [
-            {
-              "quote": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3225,
-                "end_char": 3260
-              },
-              "version": "01ee9171cc1a3096ee2c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "01ee9171cc1a3096ee2c"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d06562de59da",
+      "name": "Trinity DLBCL多任务学习预测模型",
+      "desc": "联合训练生存预测与三类分子分型",
+      "evidence": [
+       {
+        "quote": "本研究提出基于多任务学习策略的Trinity DLBCL预测模型，通过联合训练生存预测与三类分子分型任务，实现多维信息协同学习",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2846,
+         "end_char": 2908
+        },
+        "version": "01ee9171cc1a3096ee2c"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-e46b24b4b962",
+      "name": "Weibull时间模型",
+      "desc": "输出任意时间点个体化生存概率",
+      "evidence": [
+       {
+        "quote": "同时，本研究引入Weibull时间模型，可输出任意时间点个体化生存概率，并模拟不同治疗方案下的生存曲线",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2910,
+         "end_char": 2960
+        },
+        "version": "01ee9171cc1a3096ee2c"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a8655424721c",
+      "name": "5年生存预测AUC",
+      "desc": "验证队列0.76",
+      "evidence": [
+       {
+        "quote": "模型在验证队列中5年生存预测AUC达到0.76，显著优于现有方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2976,
+         "end_char": 3007
+        },
+        "version": "01ee9171cc1a3096ee2c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ef4c800e8243",
+      "name": "论文产出",
+      "desc": "SCI论文3篇与AAAI论文1篇",
+      "evidence": [
+       {
+        "quote": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3225,
+         "end_char": 3260
+        },
+        "version": "01ee9171cc1a3096ee2c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CLM-Access: A Specialized Foundation Model for High-dimensional Single-cell ATAC-seq analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ziqiang Liu;Bowen Li;Zhenyu Xu;Yantao Li;Junwei Zhang;Chulin Sha;Xiaolin Li",
-      "id": "out-8e9fcdd5f180",
-      "evidence": [
-        {
-          "quote": "[会议论文] CLM-Access: A Specialized Foundation Model for High-dimensional Single-cell ATAC-seq analysis — Ziqiang Liu;Bowen Li;Zhenyu Xu;Yantao Li;Junwei Zhang;Chulin Sha;Xiaolin Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3279,
-            "end_char": 3456
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multimodal Nested Attention Network for Lymph Node Metastasis Prediction of Thyroid Carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guojun Li;Jincao Yao;Chanjuan Peng;Yinjie Hu;Xuhan Feng;Jianfeng Yang;Xingyu Gao;Dong Xu;Xiaolin Li;Chulin Sha;Min He",
-      "id": "out-0d603a6a4dcd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multimodal Nested Attention Network for Lymph Node Metastasis Prediction of Thyroid Carcinoma — Guojun Li;Jincao Yao;Chanjuan Peng;Yinjie Hu;Xuhan Feng;Jianfeng Yang;Xingyu Gao;Dong Xu;Xiaolin Li;Chulin Sha;Min He",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3461,
-            "end_char": 3680
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A data-driven pan-cancer proteogenomic analysis reveals the characteristics of human cancer protein expression",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ying Li;Xin Liu;Qiong Wu;Chulin Sha;Xiaolin Li",
-      "id": "out-f816a47cadf3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A data-driven pan-cancer proteogenomic analysis reveals the characteristics of human cancer protein expression — Ying Li;Xin Liu;Qiong Wu;Chulin Sha;Xiaolin Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3685,
-            "end_char": 3850
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Leveraging artificial intelligence in antibody-drug conjugate development: from target identification to clinical translation in oncology",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ye Lu;Weijun Huang;Yuxuan Li;Qing Wei;Chulin Sha;Peng Guo",
-      "id": "out-18a755356055",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Leveraging artificial intelligence in antibody-drug conjugate development: from target identification to clinical translation in oncology — Ye Lu;Weijun Huang;Yuxuan Li;Qing Wei;Chulin Sha;Peng Guo",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3855,
-            "end_char": 4058
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CLM-Access: A Specialized Foundation Model for High-dimensional Single-cell ATAC-seq analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ziqiang Liu;Bowen Li;Zhenyu Xu;Yantao Li;Junwei Zhang;Chulin Sha;Xiaolin Li",
+    "id": "out-8e9fcdd5f180",
+    "evidence": [
+     {
+      "quote": "[会议论文] CLM-Access: A Specialized Foundation Model for High-dimensional Single-cell ATAC-seq analysis — Ziqiang Liu;Bowen Li;Zhenyu Xu;Yantao Li;Junwei Zhang;Chulin Sha;Xiaolin Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3279,
+       "end_char": 3456
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multimodal Nested Attention Network for Lymph Node Metastasis Prediction of Thyroid Carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guojun Li;Jincao Yao;Chanjuan Peng;Yinjie Hu;Xuhan Feng;Jianfeng Yang;Xingyu Gao;Dong Xu;Xiaolin Li;Chulin Sha;Min He",
+    "id": "out-0d603a6a4dcd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multimodal Nested Attention Network for Lymph Node Metastasis Prediction of Thyroid Carcinoma — Guojun Li;Jincao Yao;Chanjuan Peng;Yinjie Hu;Xuhan Feng;Jianfeng Yang;Xingyu Gao;Dong Xu;Xiaolin Li;Chulin Sha;Min He",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3461,
+       "end_char": 3680
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A data-driven pan-cancer proteogenomic analysis reveals the characteristics of human cancer protein expression",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ying Li;Xin Liu;Qiong Wu;Chulin Sha;Xiaolin Li",
+    "id": "out-f816a47cadf3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A data-driven pan-cancer proteogenomic analysis reveals the characteristics of human cancer protein expression — Ying Li;Xin Liu;Qiong Wu;Chulin Sha;Xiaolin Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3685,
+       "end_char": 3850
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Leveraging artificial intelligence in antibody-drug conjugate development: from target identification to clinical translation in oncology",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ye Lu;Weijun Huang;Yuxuan Li;Qing Wei;Chulin Sha;Peng Guo",
+    "id": "out-18a755356055",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Leveraging artificial intelligence in antibody-drug conjugate development: from target identification to clinical translation in oncology — Ye Lu;Weijun Huang;Yuxuan Li;Qing Wei;Chulin Sha;Peng Guo",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3855,
+       "end_char": 4058
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": ".总体而言，本项目构建了具有临床应用潜力的DLBCL多组学预后预测模型，提出更适用于肿瘤多组学整合的策略，为DLBCL精准分层与个体化治疗提供了理论依据与技术支撑。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-e324cf9bb55e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": ".总体而言，本项目构建了具有临床应用潜力的DLBCL多组学预后预测模型，提出更适用于肿瘤多组学整合的策略，为DLBCL精准分层与个体化治疗提供了理论依据与技术支撑。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3143,
-            "end_char": 3224
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    },
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-9e48cae56313",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3225,
-            "end_char": 3261
-          },
-          "version": "01ee9171cc1a3096ee2c"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": ".总体而言，本项目构建了具有临床应用潜力的DLBCL多组学预后预测模型，提出更适用于肿瘤多组学整合的策略，为DLBCL精准分层与个体化治疗提供了理论依据与技术支撑。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-e324cf9bb55e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": ".总体而言，本项目构建了具有临床应用潜力的DLBCL多组学预后预测模型，提出更适用于肿瘤多组学整合的策略，为DLBCL精准分层与个体化治疗提供了理论依据与技术支撑。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3143,
+       "end_char": 3224
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   },
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-9e48cae56313",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "相关研究成果发表3篇SCI学术论文和1篇AAAI （CCF-A）会议论文。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3225,
+       "end_char": 3261
+      },
+      "version": "01ee9171cc1a3096ee2c"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "01ee9171cc1a3096ee2c",
+ "source": {
+  "rel": "2023_2025_32200524_沙雏淋_基于多组学数据的弥漫大B细胞淋巴瘤图卷积神经网络预后预测模型的建立与评估.md",
+  "title": "2023_2025_32200524_沙雏淋_基于多组学数据的弥漫大B细胞淋巴瘤图卷积神经网络预后预测模型的建立与评估",
+  "kind": "text",
+  "sha256": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.714900+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_32200524_沙雏淋_基于多组学数据的弥漫大B细胞淋巴瘤图卷积神经网络预后预测模型的建立与评估.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+  "text_sha256": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于多组学数据的弥漫大B细胞淋巴瘤图卷积神经网络预后预测模型的建立与评估",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于多组学数据的弥漫大B细胞淋巴瘤图卷积神经网络预后预测模型的建立与评估",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "32200524",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 32200524",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "浙江省肿瘤医院",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 浙江省肿瘤医院",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "沙雏淋",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 沙雏淋",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:32200524"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:58:27.594842+00:00",
+   "ended_at": "2026-12-04T02:58:49.589458+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "a6272b8f7455e9625506e7ad4244d5425bd6fe28310b86fd4d9efb2216f22441",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:58:49.597918+00:00"
 }

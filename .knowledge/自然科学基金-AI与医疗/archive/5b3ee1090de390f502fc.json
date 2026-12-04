@@ -1,349 +1,548 @@
 {
-  "doc_id": "5b3ee1090de390f502fc",
-  "version": "526ce05f9c14bb1650bc",
-  "source_hash": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+ "doc_id": "5b3ee1090de390f502fc",
+ "version": "526ce05f9c14bb1650bc",
+ "source_hash": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:43:06.487567+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7e7469c89d77",
-          "name": "NSCLC放射免疫相关肺炎风险评估",
-          "desc": "放疗联合免疫治疗叠加毒性",
-          "evidence": [
-            {
-              "quote": "放疗联合免疫治疗（iRT）在非小细胞肺癌（NSCLC）患者的全程管理中具有举足轻重的地位，但iRT的叠加毒性不容忽视",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2945,
-                "end_char": 3002
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ee777c2de921",
-          "name": "放免肺炎发生情况、危险因素及机制不明确",
-          "desc": "缺乏预测工具",
-          "evidence": [
-            {
-              "quote": "放射免疫相关肺炎是主要的治疗相关致死原因之一，但其发生情况、危险因素及机制不明确",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 724,
-                "end_char": 763
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b06160d7f25a",
-          "name": "临床-影像-病理多维融合全景式深度学习模型",
-          "desc": "整合临床、CT深度特征与WSI",
-          "evidence": [
-            {
-              "quote": "本研究创新性整合临床资料、CT影像深度特征及全视野数字病理切片（WSI）信息，构建了临床-影像-病理多维数据融合的全景式深度学习预测模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3290,
-                "end_char": 3357
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ],
-          "role": "关键创新"
-        }
-      ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-eb0ae8759a22",
-          "name": "全景式模型预测性能",
-          "desc": "验证队列234例AUC 0.859",
-          "evidence": [
-            {
-              "quote": "在234例接受iRT治疗患者的验证队列中，该模型的预测性能显著优于单一数据模型，其AUC值达0.859",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3359,
-                "end_char": 3409
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7e7469c89d77",
+      "name": "NSCLC放射免疫相关肺炎风险评估",
+      "desc": "放疗联合免疫治疗叠加毒性",
+      "evidence": [
+       {
+        "quote": "放疗联合免疫治疗（iRT）在非小细胞肺癌（NSCLC）患者的全程管理中具有举足轻重的地位，但iRT的叠加毒性不容忽视",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2945,
+         "end_char": 3002
         },
-        {
-          "id": "item-393c221f5af0",
-          "name": "联合治疗增加肺炎风险",
-          "desc": "OR=3.301",
-          "evidence": [
-            {
-              "quote": "与单纯放疗或免疫治疗相比，联合治疗显著增加≥2级肺炎的发生风险（OR=3.301）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3175,
-                "end_char": 3215
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        },
-        {
-          "id": "item-e6419457faf4",
-          "name": "M1型巨噬细胞极化机制",
-          "desc": "JAK1通路活化",
-          "evidence": [
-            {
-              "quote": "iRT治疗可驱动外周血单核细胞在肺组织内募集、活化并向CD11b⁺ M1型巨噬细胞极化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3495,
-                "end_char": 3537
-              },
-              "version": "526ce05f9c14bb1650bc"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "526ce05f9c14bb1650bc"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ee777c2de921",
+      "name": "放免肺炎发生情况、危险因素及机制不明确",
+      "desc": "缺乏预测工具",
+      "evidence": [
+       {
+        "quote": "放射免疫相关肺炎是主要的治疗相关致死原因之一，但其发生情况、危险因素及机制不明确",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 724,
+         "end_char": 763
+        },
+        "version": "526ce05f9c14bb1650bc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b06160d7f25a",
+      "name": "临床-影像-病理多维融合全景式深度学习模型",
+      "desc": "整合临床、CT深度特征与WSI",
+      "evidence": [
+       {
+        "quote": "本研究创新性整合临床资料、CT影像深度特征及全视野数字病理切片（WSI）信息，构建了临床-影像-病理多维数据融合的全景式深度学习预测模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3290,
+         "end_char": 3357
+        },
+        "version": "526ce05f9c14bb1650bc"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-eb0ae8759a22",
+      "name": "全景式模型预测性能",
+      "desc": "验证队列234例AUC 0.859",
+      "evidence": [
+       {
+        "quote": "在234例接受iRT治疗患者的验证队列中，该模型的预测性能显著优于单一数据模型，其AUC值达0.859",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3359,
+         "end_char": 3409
+        },
+        "version": "526ce05f9c14bb1650bc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-393c221f5af0",
+      "name": "联合治疗增加肺炎风险",
+      "desc": "OR=3.301",
+      "evidence": [
+       {
+        "quote": "与单纯放疗或免疫治疗相比，联合治疗显著增加≥2级肺炎的发生风险（OR=3.301）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3175,
+         "end_char": 3215
+        },
+        "version": "526ce05f9c14bb1650bc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-e6419457faf4",
+      "name": "M1型巨噬细胞极化机制",
+      "desc": "JAK1通路活化",
+      "evidence": [
+       {
+        "quote": "iRT治疗可驱动外周血单核细胞在肺组织内募集、活化并向CD11b⁺ M1型巨噬细胞极化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3495,
+         "end_char": 3537
+        },
+        "version": "526ce05f9c14bb1650bc"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于病理组学深度神经网络模型的免疫治疗疗效预测方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王琳琳;李步托;董涛涛;徐一月;高爱琴;范秉杰;余以珊",
-      "id": "out-635afeabe819",
-      "evidence": [
-        {
-          "quote": "[专利] 基于病理组学深度神经网络模型的免疫治疗疗效预测方法 — 王琳琳;李步托;董涛涛;徐一月;高爱琴;范秉杰;余以珊",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3808,
-            "end_char": 3867
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Incidence and risk factors of pneumonitis in ALK-rearranged non-small cell lung cancer patients treated with alectinib and thoracic radiotherapy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Yiyue;Qie Wenting;Zhong Xiao;Li Butuo;Yang Linlin;Zou Bing;Wang Linlin;Yu Jinming",
-      "id": "out-a1bb69b7e0d3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Incidence and risk factors of pneumonitis in ALK-rearranged non-small cell lung cancer patients treated with alectinib and thoracic radiotherapy — Xu Yiyue;Qie Wenting;Zhong Xiao;Li Butuo;Yang Linlin;Zou Bing;Wang Linlin;Yu Jinming",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3872,
-            "end_char": 4109
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肺癌免疫治疗和抗血管生成治疗的新机制及精准治疗策略应用推广",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王琳琳;高爱琴;孙玉萍;刘杰;李娟;李步托;邹兵;徐一月",
-      "id": "out-d1a6f99a44b2",
-      "evidence": [
-        {
-          "quote": "[奖励] 肺癌免疫治疗和抗血管生成治疗的新机制及精准治疗策略应用推广 — 王琳琳;高爱琴;孙玉萍;刘杰;李娟;李步托;邹兵;徐一月",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4114,
-            "end_char": 4178
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Outcome Supervised Deep Learning on Pathological Whole Slide Images for Survival Prediction of Immunotherapy in Non-Small Cell Lung Cancer Patients",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Butuo Li;Linlin Yang;Huan Zhang;Haoqian Li;Chao Jiang;Yueyuan Yao;Shuping Cheng;Bing Zou;Bingjie Fan;Taotao Dong;Linlin Wang",
-      "id": "out-2eedf137670c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Outcome Supervised Deep Learning on Pathological Whole Slide Images for Survival Prediction of Immunotherapy in Non-Small Cell Lung Cancer Patients — Butuo Li;Linlin Yang;Huan Zhang;Haoqian Li;Chao Jiang;Yueyuan Yao;Shuping Cheng;Bing Zou;Bingjie Fan;Taotao Dong;Linlin Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4183,
-            "end_char": 4463
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "From pixels to patient care: deep learning-enabled pathomics signature offers precise outcome predictions for immunotherapy in esophageal squamous cell cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Butuo;Qin Wenru;Yang Linlin;Li Haoqian;Jiang Chao;Yao Yueyuan;Cheng Shuping;Zou Bing;Fan Bingjie;Dong Taotao;Wang Linlin",
-      "id": "out-ad2153cc03ff",
-      "evidence": [
-        {
-          "quote": "[期刊论文] From pixels to patient care: deep learning-enabled pathomics signature offers precise outcome predictions for immunotherapy in esophageal squamous cell cancer — Li Butuo;Qin Wenru;Yang Linlin;Li Haoqian;Jiang Chao;Yao Yueyuan;Cheng Shuping;Zou Bing;Fan Bingjie;Dong Taotao;Wang Linlin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4468,
-            "end_char": 4758
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of proton therapy and photon therapy for early-stage non-small cell lung cancer: a meta-analysis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Junyi He;Yingxin Liu;Xiaojing Zhang;Butuo Li;Linlin Yang;Haohua Wang;Shijiang Wang;Jinming Yu;Linlin Wang",
-      "id": "out-953d9ecbf6c0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of proton therapy and photon therapy for early-stage non-small cell lung cancer: a meta-analysis — Junyi He;Yingxin Liu;Xiaojing Zhang;Butuo Li;Linlin Yang;Haohua Wang;Shijiang Wang;Jinming Yu;Linlin Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4763,
-            "end_char": 4984
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Adebrelimab plus chemotherapy and sequential thoracic radiotherapy as first-line therapy for extensive-stage small-cell-cell lung cancer (ES-SCLC): a phase II trial",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dawei Chen;Bing Zou;Butuo Li;Aiqin Gao;Wei Huang;Qian Shao;Xiangjiao Meng;Pinliang Zhang;Xiaoyong Tang;Xudong Hu;Yan Zhang;Jun Guo;Changhong Zhao;Jiajia Yuan;Qian Li;Changbin Zhu;Jinming Yu;Linlin Wang",
-      "id": "out-74d55c66b60f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Adebrelimab plus chemotherapy and sequential thoracic radiotherapy as first-line therapy for extensive-stage small-cell-cell lung cancer (ES-SCLC): a phase II trial — Dawei Chen;Bing Zou;Butuo Li;Aiqin Gao;Wei Huang;Qian Shao;Xiangjiao Meng;Pinliang Zhang;Xiaoyong Tang;Xudong Hu;Yan Zhang;Jun Guo;Changhong Zhao;Jiajia Yuan;Qian Li;Changbin Zhu;Jinming Yu;Linlin Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4989,
-            "end_char": 5363
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于病理组学深度神经网络模型的免疫治疗疗效预测方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王琳琳;李步托;董涛涛;徐一月;高爱琴;范秉杰;余以珊",
+    "id": "out-635afeabe819",
+    "evidence": [
+     {
+      "quote": "[专利] 基于病理组学深度神经网络模型的免疫治疗疗效预测方法 — 王琳琳;李步托;董涛涛;徐一月;高爱琴;范秉杰;余以珊",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3808,
+       "end_char": 3867
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Incidence and risk factors of pneumonitis in ALK-rearranged non-small cell lung cancer patients treated with alectinib and thoracic radiotherapy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Yiyue;Qie Wenting;Zhong Xiao;Li Butuo;Yang Linlin;Zou Bing;Wang Linlin;Yu Jinming",
+    "id": "out-a1bb69b7e0d3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Incidence and risk factors of pneumonitis in ALK-rearranged non-small cell lung cancer patients treated with alectinib and thoracic radiotherapy — Xu Yiyue;Qie Wenting;Zhong Xiao;Li Butuo;Yang Linlin;Zou Bing;Wang Linlin;Yu Jinming",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3872,
+       "end_char": 4109
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肺癌免疫治疗和抗血管生成治疗的新机制及精准治疗策略应用推广",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王琳琳;高爱琴;孙玉萍;刘杰;李娟;李步托;邹兵;徐一月",
+    "id": "out-d1a6f99a44b2",
+    "evidence": [
+     {
+      "quote": "[奖励] 肺癌免疫治疗和抗血管生成治疗的新机制及精准治疗策略应用推广 — 王琳琳;高爱琴;孙玉萍;刘杰;李娟;李步托;邹兵;徐一月",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4114,
+       "end_char": 4178
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Outcome Supervised Deep Learning on Pathological Whole Slide Images for Survival Prediction of Immunotherapy in Non-Small Cell Lung Cancer Patients",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Butuo Li;Linlin Yang;Huan Zhang;Haoqian Li;Chao Jiang;Yueyuan Yao;Shuping Cheng;Bing Zou;Bingjie Fan;Taotao Dong;Linlin Wang",
+    "id": "out-2eedf137670c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Outcome Supervised Deep Learning on Pathological Whole Slide Images for Survival Prediction of Immunotherapy in Non-Small Cell Lung Cancer Patients — Butuo Li;Linlin Yang;Huan Zhang;Haoqian Li;Chao Jiang;Yueyuan Yao;Shuping Cheng;Bing Zou;Bingjie Fan;Taotao Dong;Linlin Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4183,
+       "end_char": 4463
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "From pixels to patient care: deep learning-enabled pathomics signature offers precise outcome predictions for immunotherapy in esophageal squamous cell cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Butuo;Qin Wenru;Yang Linlin;Li Haoqian;Jiang Chao;Yao Yueyuan;Cheng Shuping;Zou Bing;Fan Bingjie;Dong Taotao;Wang Linlin",
+    "id": "out-ad2153cc03ff",
+    "evidence": [
+     {
+      "quote": "[期刊论文] From pixels to patient care: deep learning-enabled pathomics signature offers precise outcome predictions for immunotherapy in esophageal squamous cell cancer — Li Butuo;Qin Wenru;Yang Linlin;Li Haoqian;Jiang Chao;Yao Yueyuan;Cheng Shuping;Zou Bing;Fan Bingjie;Dong Taotao;Wang Linlin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4468,
+       "end_char": 4758
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of proton therapy and photon therapy for early-stage non-small cell lung cancer: a meta-analysis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Junyi He;Yingxin Liu;Xiaojing Zhang;Butuo Li;Linlin Yang;Haohua Wang;Shijiang Wang;Jinming Yu;Linlin Wang",
+    "id": "out-953d9ecbf6c0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of proton therapy and photon therapy for early-stage non-small cell lung cancer: a meta-analysis — Junyi He;Yingxin Liu;Xiaojing Zhang;Butuo Li;Linlin Yang;Haohua Wang;Shijiang Wang;Jinming Yu;Linlin Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4763,
+       "end_char": 4984
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Adebrelimab plus chemotherapy and sequential thoracic radiotherapy as first-line therapy for extensive-stage small-cell-cell lung cancer (ES-SCLC): a phase II trial",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dawei Chen;Bing Zou;Butuo Li;Aiqin Gao;Wei Huang;Qian Shao;Xiangjiao Meng;Pinliang Zhang;Xiaoyong Tang;Xudong Hu;Yan Zhang;Jun Guo;Changhong Zhao;Jiajia Yuan;Qian Li;Changbin Zhu;Jinming Yu;Linlin Wang",
+    "id": "out-74d55c66b60f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Adebrelimab plus chemotherapy and sequential thoracic radiotherapy as first-line therapy for extensive-stage small-cell-cell lung cancer (ES-SCLC): a phase II trial — Dawei Chen;Bing Zou;Butuo Li;Aiqin Gao;Wei Huang;Qian Shao;Xiangjiao Meng;Pinliang Zhang;Xiaoyong Tang;Xudong Hu;Yan Zhang;Jun Guo;Changhong Zhao;Jiajia Yuan;Qian Li;Changbin Zhu;Jinming Yu;Linlin Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4989,
+       "end_char": 5363
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "研究成果不仅为理解放免治疗的毒性协同机制提供了新依据，也为突破当前临床预测瓶颈、开发风险预警模型奠定了扎实基础，具有重要的科学价值和临床应用前景。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-6cf55ed7612d",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "研究成果不仅为理解放免治疗的毒性协同机制提供了新依据，也为突破当前临床预测瓶颈、开发风险预警模型奠定了扎实基础，具有重要的科学价值和临床应用前景。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3718,
-            "end_char": 3790
-          },
-          "version": "526ce05f9c14bb1650bc"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "研究成果不仅为理解放免治疗的毒性协同机制提供了新依据，也为突破当前临床预测瓶颈、开发风险预警模型奠定了扎实基础，具有重要的科学价值和临床应用前景。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-6cf55ed7612d",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "研究成果不仅为理解放免治疗的毒性协同机制提供了新依据，也为突破当前临床预测瓶颈、开发风险预警模型奠定了扎实基础，具有重要的科学价值和临床应用前景。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3718,
+       "end_char": 3790
+      },
+      "version": "526ce05f9c14bb1650bc"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 7,
-    "listed": 7,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 5,
-        "extracted": 5
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 7,
+   "listed": 7,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 5,
+     "extracted": 5
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "526ce05f9c14bb1650bc",
+ "source": {
+  "rel": "2022_2025_82172865_王琳琳_基于可解释全景深度学习模型的非小细胞肺癌放射免疫相关肺炎的风险评估.md",
+  "title": "2022_2025_82172865_王琳琳_基于可解释全景深度学习模型的非小细胞肺癌放射免疫相关肺炎的风险评估",
+  "kind": "text",
+  "sha256": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.412618+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82172865_王琳琳_基于可解释全景深度学习模型的非小细胞肺癌放射免疫相关肺炎的风险评估.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+  "text_sha256": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于可解释全景深度学习模型的非小细胞肺癌放射免疫相关肺炎的风险评估",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于可解释全景深度学习模型的非小细胞肺癌放射免疫相关肺炎的风险评估",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82172865",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "ratifyNo: 82172865",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "山东第一医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "dependUnit: 山东第一医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王琳琳",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectAdmin: 王琳琳",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2022-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82172865"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:04:17.642269+00:00",
+   "ended_at": "2026-12-04T03:04:39.666949+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "8388e96c3555eddabd5475597c5975aa20588f9a944464573c3d93d6aafaa585",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:04:39.673089+00:00"
 }

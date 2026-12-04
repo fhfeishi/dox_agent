@@ -1,773 +1,902 @@
 {
-  "doc_id": "f3abddc9d08ce6d87a6a",
-  "version": "9f329266f90c411f3985",
-  "source_hash": "000741a11b8037b70a786ee001edaf3e1a2614b6c509d9912a4febc27d3c7462",
+ "doc_id": "f3abddc9d08ce6d87a6a",
+ "version": "9f329266f90c411f3985",
+ "source_hash": "000741a11b8037b70a786ee001edaf3e1a2614b6c509d9912a4febc27d3c7462",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:44:21.457166+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3e2a8ec24bb8",
-          "name": "基于靶点结构的药物设计",
-          "desc": "分子生成与逆合成规划",
-          "evidence": [
-            {
-              "quote": "基于靶点结构的药物设计面临“化学数据繁、候选分子多、设计不够准”等挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2254,
-                "end_char": 2288
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5d00276111b4",
-          "name": "分子生成靶向性不足、合成路线搜索低效、多目标协同优化难",
-          "desc": "瓶颈",
-          "evidence": [
-            {
-              "quote": "本项目针对分子生成靶向性不足、合成路线搜索低效、多目标协同优化难等关键瓶颈开展研究",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2290,
-                "end_char": 2330
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08c83221d346",
-          "name": "PAFlow流匹配、KGDiff扩散与AlphaDrug模型",
-          "desc": "分子生成",
-          "evidence": [
-            {
-              "quote": "提出了基于流匹配的PAFlow模型、知识引导的KGDiff扩散模型、及Lmser Transformer融合MCTS的AlphaDrug模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2332,
-                "end_char": 2401
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3e2a8ec24bb8",
+      "name": "基于靶点结构的药物设计",
+      "desc": "分子生成与逆合成规划",
+      "evidence": [
+       {
+        "quote": "基于靶点结构的药物设计面临“化学数据繁、候选分子多、设计不够准”等挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2254,
+         "end_char": 2288
         },
-        {
-          "id": "item-3478cdebf4b0",
-          "name": "SeeA*逆合成规划算法",
-          "desc": "A*启发式搜索",
-          "evidence": [
-            {
-              "quote": "研发了基于A*启发式搜索的逆合成规划SeeA*算法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2420,
-                "end_char": 2444
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-2d5d2d2ccb54",
-          "name": "MoC因果发现多目标分子生成与NeBC强化学习多目标优化",
-          "desc": "",
-          "evidence": [
-            {
-              "quote": "建立因果发现驱动的多目标分子生成MoC方法与新颖性增强的基于强化学习多目标优化NeBC算法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2462,
-                "end_char": 2506
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "9f329266f90c411f3985"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-59220af80dca",
-          "name": "SeeA*成功率",
-          "desc": "USPTO 98.95%",
-          "evidence": [
-            {
-              "quote": "SeeA*在USPTO基准成功率98.95%，路线长度6.36",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2685,
-                "end_char": 2715
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5d00276111b4",
+      "name": "分子生成靶向性不足、合成路线搜索低效、多目标协同优化难",
+      "desc": "瓶颈",
+      "evidence": [
+       {
+        "quote": "本项目针对分子生成靶向性不足、合成路线搜索低效、多目标协同优化难等关键瓶颈开展研究",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2290,
+         "end_char": 2330
         },
-        {
-          "id": "item-f18960d8be31",
-          "name": "论文与奖项",
-          "desc": "27篇，吴文俊人工智能自然科学二等奖",
-          "evidence": [
-            {
-              "quote": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2997,
-                "end_char": 3039
-              },
-              "version": "9f329266f90c411f3985"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "9f329266f90c411f3985"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08c83221d346",
+      "name": "PAFlow流匹配、KGDiff扩散与AlphaDrug模型",
+      "desc": "分子生成",
+      "evidence": [
+       {
+        "quote": "提出了基于流匹配的PAFlow模型、知识引导的KGDiff扩散模型、及Lmser Transformer融合MCTS的AlphaDrug模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2332,
+         "end_char": 2401
+        },
+        "version": "9f329266f90c411f3985"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-3478cdebf4b0",
+      "name": "SeeA*逆合成规划算法",
+      "desc": "A*启发式搜索",
+      "evidence": [
+       {
+        "quote": "研发了基于A*启发式搜索的逆合成规划SeeA*算法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2420,
+         "end_char": 2444
+        },
+        "version": "9f329266f90c411f3985"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-2d5d2d2ccb54",
+      "name": "MoC因果发现多目标分子生成与NeBC强化学习多目标优化",
+      "desc": "",
+      "evidence": [
+       {
+        "quote": "建立因果发现驱动的多目标分子生成MoC方法与新颖性增强的基于强化学习多目标优化NeBC算法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2462,
+         "end_char": 2506
+        },
+        "version": "9f329266f90c411f3985"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-59220af80dca",
+      "name": "SeeA*成功率",
+      "desc": "USPTO 98.95%",
+      "evidence": [
+       {
+        "quote": "SeeA*在USPTO基准成功率98.95%，路线长度6.36",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2685,
+         "end_char": 2715
+        },
+        "version": "9f329266f90c411f3985"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-f18960d8be31",
+      "name": "论文与奖项",
+      "desc": "27篇，吴文俊人工智能自然科学二等奖",
+      "evidence": [
+       {
+        "quote": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2997,
+         "end_char": 3039
+        },
+        "version": "9f329266f90c411f3985"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "THFlow: A Temporally Hierarchical Flow Matching Framework for 3D Peptide Design",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengdeng Huang;Shikui Tu",
-      "id": "out-4f0641da7cc7",
-      "evidence": [
-        {
-          "quote": "[会议论文] THFlow: A Temporally Hierarchical Flow Matching Framework for 3D Peptide Design — Dengdeng Huang;Shikui Tu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3167,
-            "end_char": 3279
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于深度双向神经网络的蛋白质配体结合位点检测方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "李培莹;曹博恒;涂仕奎;徐雷",
-      "id": "out-206bda37560a",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于深度双向神经网络的蛋白质配体结合位点检测方法 — 李培莹;曹博恒;涂仕奎;徐雷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3284,
-            "end_char": 3331
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "KeeA: Epistemic Exploratory A Search via Knowledge Calibration",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengwei Zhao;Shikui Tu;Yanan Sun;Lei Xu",
-      "id": "out-39b35bcf3da6",
-      "evidence": [
-        {
-          "quote": "[会议论文] KeeA: Epistemic Exploratory A Search via Knowledge Calibration — Dengwei Zhao;Shikui Tu;Yanan Sun;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3336,
-            "end_char": 3446
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "2024年度吴文俊人工智能科学技术奖自然科学奖二等奖",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "章文;刘娟;涂仕奎;刘世超;刘峰",
-      "id": "out-205670d50cc4",
-      "evidence": [
-        {
-          "quote": "[奖励] 2024年度吴文俊人工智能科学技术奖自然科学奖二等奖 — 章文;刘娟;涂仕奎;刘世超;刘峰",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3451,
-            "end_char": 3500
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Cauchy-Schwarz bounded trade-oﬀ weighting for causal inference with small sample sizes",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qin Ma;Shikui Tu;Lei Xu",
-      "id": "out-b401e329fec9",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Cauchy-Schwarz bounded trade-oﬀ weighting for causal inference with small sample sizes — Qin Ma;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3505,
-            "end_char": 3623
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A deep learning method for end-to-end prediction of intracranial aneurysm rupture risk",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peiying Li;Yongchang Liu;Jiafeng Zhou;Shikui Tu;Bing Zhao;Jieqing Wan;Yunjun Yang;Lei Xu",
-      "id": "out-c59c0b7d9fe6",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A deep learning method for end-to-end prediction of intracranial aneurysm rupture risk — Peiying Li;Yongchang Liu;Jiafeng Zhou;Shikui Tu;Bing Zhao;Jieqing Wan;Yunjun Yang;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3628,
-            "end_char": 3811
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Efficient retrosynthetic planning with MCTS exploration enhanced A search",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
-      "id": "out-24ae4d1c1246",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Efficient retrosynthetic planning with MCTS exploration enhanced A search — Dengwei Zhao;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3816,
-            "end_char": 3927
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SeeA: Efficient Exploration-Enhanced A Search by Selective Sampling",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
-      "id": "out-9dbd9d16d3d6",
-      "evidence": [
-        {
-          "quote": "[会议论文] SeeA: Efficient Exploration-Enhanced A Search by Selective Sampling — Dengwei Zhao;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3932,
-            "end_char": 4037
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "S3GA: Towards Scalable Self-Supervised Learning for Large Scale Graph Alignment",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenqi Guo;Shikui Tu;Lei Xu",
-      "id": "out-ea14e7a638d3",
-      "evidence": [
-        {
-          "quote": "[会议论文] S3GA: Towards Scalable Self-Supervised Learning for Large Scale Graph Alignment — Wenqi Guo;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4042,
-            "end_char": 4156
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于深度学习和树搜索的计算机辅助药物设计系统和方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "钱浩;林铖;赵登伟;涂仕奎;徐雷",
-      "id": "out-c590d6621e62",
-      "evidence": [
-        {
-          "quote": "[专利] 基于深度学习和树搜索的计算机辅助药物设计系统和方法 — 钱浩;林铖;赵登伟;涂仕奎;徐雷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4162,
-            "end_char": 4210
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于图神经网络和启发式搜索的药物分子设计系统和方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "林铖;涂仕奎;徐雷",
-      "id": "out-4bd4453c3f5b",
-      "evidence": [
-        {
-          "quote": "[专利] 基于图神经网络和启发式搜索的药物分子设计系统和方法 — 林铖;涂仕奎;徐雷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4216,
-            "end_char": 4257
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MGAE-DC: Predicting the synergistic effects of drug combinations through multi-channel graph autoencoders",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peng Zhang;Shikui Tu",
-      "id": "out-514d30a3f4ea",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MGAE-DC: Predicting the synergistic effects of drug combinations through multi-channel graph autoencoders — Peng Zhang;Shikui Tu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4263,
-            "end_char": 4397
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "KGDiff: towards explainable target-aware molecule generation with knowledge guidance",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hao Qian;Wenjing Huang;Shikui Tu;Lei Xu",
-      "id": "out-80c5865bfc68",
-      "evidence": [
-        {
-          "quote": "[期刊论文] KGDiff: towards explainable target-aware molecule generation with knowledge guidance — Hao Qian;Wenjing Huang;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4403,
-            "end_char": 4535
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "SketchMLP: effectively utilize rasterized images and drawing sequences for sketch recognition",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tengjie Li;Shikui Tu;Lei Xu",
-      "id": "out-3ee7d57eed7e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] SketchMLP: effectively utilize rasterized images and drawing sequences for sketch recognition — Tengjie Li;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4541,
-            "end_char": 4670
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prior-Guided Flow Matching for Target-Aware Molecule Design with Learnable Atom Number",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jingyuan Zhou;Hao Qian;Shikui Tu;Lei Xu",
-      "id": "out-46e6eb8c8af8",
-      "evidence": [
-        {
-          "quote": "[会议论文] Prior-Guided Flow Matching for Target-Aware Molecule Design with Learnable Atom Number — Jingyuan Zhou;Hao Qian;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4676,
-            "end_char": 4810
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An EEG-based dual-stream spatial-spectral-temporal large model for self-limited epilepsy with centrotemporal spikes",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lin Zhang;Yun Ren;Fang Yuan;Xuqin Chen;Shikui Tu;Lei Xu",
-      "id": "out-191a651e1f76",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An EEG-based dual-stream spatial-spectral-temporal large model for self-limited epilepsy with centrotemporal spikes — Lin Zhang;Yun Ren;Fang Yuan;Xuqin Chen;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4816,
-            "end_char": 4995
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种进行化学有机分子多步逆合成规划的高效系统",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "赵登伟;涂仕奎;徐雷",
-      "id": "out-3e32b3663b93",
-      "evidence": [
-        {
-          "quote": "[专利] 一种进行化学有机分子多步逆合成规划的高效系统 — 赵登伟;涂仕奎;徐雷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5001,
-            "end_char": 5040
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Text to Sketch Generation with Multi-Styles",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tengjie Li;Shikui Tu;Lei Xu",
-      "id": "out-f677b0c339a6",
-      "evidence": [
-        {
-          "quote": "[会议论文] Text to Sketch Generation with Multi-Styles — Tengjie Li;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5046,
-            "end_char": 5125
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MulMol: Transformer-based Multi-Task Molecular Representation Learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengdeng Huang;Shikui Tu",
-      "id": "out-b68ded132ba2",
-      "evidence": [
-        {
-          "quote": "[会议论文] MulMol: Transformer-based Multi-Task Molecular Representation Learning — Dengdeng Huang;Shikui Tu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5131,
-            "end_char": 5234
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-Objective Structure-Based Drug Design Using Causal Discovery",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jingyuan Zhou;Dengwei Zhao;Hao Qian;Shikui Tu;Lei Xu",
-      "id": "out-aa23ef138a8a",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-Objective Structure-Based Drug Design Using Causal Discovery — Jingyuan Zhou;Dengwei Zhao;Hao Qian;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5240,
-            "end_char": 5367
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "DrugGen: a database of de novo-generated molecular binders for specified target proteins",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qian Hao;Zhou Jingyuan;Tu Shikui;Xu Lei",
-      "id": "out-3c5ef1715952",
-      "evidence": [
-        {
-          "quote": "[期刊论文] DrugGen: a database of de novo-generated molecular binders for specified target proteins — Qian Hao;Zhou Jingyuan;Tu Shikui;Xu Lei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5373,
-            "end_char": 5509
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Generalized Weighted Path Consistency for Mastering Atari Games",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
-      "id": "out-d5dddee51b79",
-      "evidence": [
-        {
-          "quote": "[会议论文] Generalized Weighted Path Consistency for Mastering Atari Games — Dengwei Zhao;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5515,
-            "end_char": 5616
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "GraphFusion: Integrative prediction of drug synergy using multi-scale graph representations and cell line contexts",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Biyang Zeng;Shikui Tu;Lei Xu",
-      "id": "out-48db90a5d2ec",
-      "evidence": [
-        {
-          "quote": "[期刊论文] GraphFusion: Integrative prediction of drug synergy using multi-scale graph representations and cell line contexts — Biyang Zeng;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5622,
-            "end_char": 5773
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Efficient Learning for AlphaZero via Path Consistency",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
-      "id": "out-8ddf82acd7f3",
-      "evidence": [
-        {
-          "quote": "[会议论文] Efficient Learning for AlphaZero via Path Consistency — Dengwei Zhao;Shikui Tu;Lei Xu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5779,
-            "end_char": 5870
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    }
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "THFlow: A Temporally Hierarchical Flow Matching Framework for 3D Peptide Design",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengdeng Huang;Shikui Tu",
+    "id": "out-4f0641da7cc7",
+    "evidence": [
+     {
+      "quote": "[会议论文] THFlow: A Temporally Hierarchical Flow Matching Framework for 3D Peptide Design — Dengdeng Huang;Shikui Tu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3167,
+       "end_char": 3279
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于深度双向神经网络的蛋白质配体结合位点检测方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "李培莹;曹博恒;涂仕奎;徐雷",
+    "id": "out-206bda37560a",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于深度双向神经网络的蛋白质配体结合位点检测方法 — 李培莹;曹博恒;涂仕奎;徐雷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3284,
+       "end_char": 3331
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "KeeA: Epistemic Exploratory A Search via Knowledge Calibration",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengwei Zhao;Shikui Tu;Yanan Sun;Lei Xu",
+    "id": "out-39b35bcf3da6",
+    "evidence": [
+     {
+      "quote": "[会议论文] KeeA: Epistemic Exploratory A Search via Knowledge Calibration — Dengwei Zhao;Shikui Tu;Yanan Sun;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3336,
+       "end_char": 3446
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "2024年度吴文俊人工智能科学技术奖自然科学奖二等奖",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "章文;刘娟;涂仕奎;刘世超;刘峰",
+    "id": "out-205670d50cc4",
+    "evidence": [
+     {
+      "quote": "[奖励] 2024年度吴文俊人工智能科学技术奖自然科学奖二等奖 — 章文;刘娟;涂仕奎;刘世超;刘峰",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3451,
+       "end_char": 3500
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Cauchy-Schwarz bounded trade-oﬀ weighting for causal inference with small sample sizes",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qin Ma;Shikui Tu;Lei Xu",
+    "id": "out-b401e329fec9",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Cauchy-Schwarz bounded trade-oﬀ weighting for causal inference with small sample sizes — Qin Ma;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3505,
+       "end_char": 3623
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A deep learning method for end-to-end prediction of intracranial aneurysm rupture risk",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peiying Li;Yongchang Liu;Jiafeng Zhou;Shikui Tu;Bing Zhao;Jieqing Wan;Yunjun Yang;Lei Xu",
+    "id": "out-c59c0b7d9fe6",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A deep learning method for end-to-end prediction of intracranial aneurysm rupture risk — Peiying Li;Yongchang Liu;Jiafeng Zhou;Shikui Tu;Bing Zhao;Jieqing Wan;Yunjun Yang;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3628,
+       "end_char": 3811
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Efficient retrosynthetic planning with MCTS exploration enhanced A search",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
+    "id": "out-24ae4d1c1246",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Efficient retrosynthetic planning with MCTS exploration enhanced A search — Dengwei Zhao;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3816,
+       "end_char": 3927
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SeeA: Efficient Exploration-Enhanced A Search by Selective Sampling",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
+    "id": "out-9dbd9d16d3d6",
+    "evidence": [
+     {
+      "quote": "[会议论文] SeeA: Efficient Exploration-Enhanced A Search by Selective Sampling — Dengwei Zhao;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3932,
+       "end_char": 4037
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "S3GA: Towards Scalable Self-Supervised Learning for Large Scale Graph Alignment",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenqi Guo;Shikui Tu;Lei Xu",
+    "id": "out-ea14e7a638d3",
+    "evidence": [
+     {
+      "quote": "[会议论文] S3GA: Towards Scalable Self-Supervised Learning for Large Scale Graph Alignment — Wenqi Guo;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4042,
+       "end_char": 4156
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于深度学习和树搜索的计算机辅助药物设计系统和方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "钱浩;林铖;赵登伟;涂仕奎;徐雷",
+    "id": "out-c590d6621e62",
+    "evidence": [
+     {
+      "quote": "[专利] 基于深度学习和树搜索的计算机辅助药物设计系统和方法 — 钱浩;林铖;赵登伟;涂仕奎;徐雷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4162,
+       "end_char": 4210
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于图神经网络和启发式搜索的药物分子设计系统和方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "林铖;涂仕奎;徐雷",
+    "id": "out-4bd4453c3f5b",
+    "evidence": [
+     {
+      "quote": "[专利] 基于图神经网络和启发式搜索的药物分子设计系统和方法 — 林铖;涂仕奎;徐雷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4216,
+       "end_char": 4257
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MGAE-DC: Predicting the synergistic effects of drug combinations through multi-channel graph autoencoders",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peng Zhang;Shikui Tu",
+    "id": "out-514d30a3f4ea",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MGAE-DC: Predicting the synergistic effects of drug combinations through multi-channel graph autoencoders — Peng Zhang;Shikui Tu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4263,
+       "end_char": 4397
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "KGDiff: towards explainable target-aware molecule generation with knowledge guidance",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hao Qian;Wenjing Huang;Shikui Tu;Lei Xu",
+    "id": "out-80c5865bfc68",
+    "evidence": [
+     {
+      "quote": "[期刊论文] KGDiff: towards explainable target-aware molecule generation with knowledge guidance — Hao Qian;Wenjing Huang;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4403,
+       "end_char": 4535
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "SketchMLP: effectively utilize rasterized images and drawing sequences for sketch recognition",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tengjie Li;Shikui Tu;Lei Xu",
+    "id": "out-3ee7d57eed7e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] SketchMLP: effectively utilize rasterized images and drawing sequences for sketch recognition — Tengjie Li;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4541,
+       "end_char": 4670
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prior-Guided Flow Matching for Target-Aware Molecule Design with Learnable Atom Number",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jingyuan Zhou;Hao Qian;Shikui Tu;Lei Xu",
+    "id": "out-46e6eb8c8af8",
+    "evidence": [
+     {
+      "quote": "[会议论文] Prior-Guided Flow Matching for Target-Aware Molecule Design with Learnable Atom Number — Jingyuan Zhou;Hao Qian;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4676,
+       "end_char": 4810
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An EEG-based dual-stream spatial-spectral-temporal large model for self-limited epilepsy with centrotemporal spikes",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lin Zhang;Yun Ren;Fang Yuan;Xuqin Chen;Shikui Tu;Lei Xu",
+    "id": "out-191a651e1f76",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An EEG-based dual-stream spatial-spectral-temporal large model for self-limited epilepsy with centrotemporal spikes — Lin Zhang;Yun Ren;Fang Yuan;Xuqin Chen;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4816,
+       "end_char": 4995
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种进行化学有机分子多步逆合成规划的高效系统",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "赵登伟;涂仕奎;徐雷",
+    "id": "out-3e32b3663b93",
+    "evidence": [
+     {
+      "quote": "[专利] 一种进行化学有机分子多步逆合成规划的高效系统 — 赵登伟;涂仕奎;徐雷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5001,
+       "end_char": 5040
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Text to Sketch Generation with Multi-Styles",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tengjie Li;Shikui Tu;Lei Xu",
+    "id": "out-f677b0c339a6",
+    "evidence": [
+     {
+      "quote": "[会议论文] Text to Sketch Generation with Multi-Styles — Tengjie Li;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5046,
+       "end_char": 5125
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MulMol: Transformer-based Multi-Task Molecular Representation Learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengdeng Huang;Shikui Tu",
+    "id": "out-b68ded132ba2",
+    "evidence": [
+     {
+      "quote": "[会议论文] MulMol: Transformer-based Multi-Task Molecular Representation Learning — Dengdeng Huang;Shikui Tu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5131,
+       "end_char": 5234
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-Objective Structure-Based Drug Design Using Causal Discovery",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jingyuan Zhou;Dengwei Zhao;Hao Qian;Shikui Tu;Lei Xu",
+    "id": "out-aa23ef138a8a",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-Objective Structure-Based Drug Design Using Causal Discovery — Jingyuan Zhou;Dengwei Zhao;Hao Qian;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5240,
+       "end_char": 5367
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "DrugGen: a database of de novo-generated molecular binders for specified target proteins",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qian Hao;Zhou Jingyuan;Tu Shikui;Xu Lei",
+    "id": "out-3c5ef1715952",
+    "evidence": [
+     {
+      "quote": "[期刊论文] DrugGen: a database of de novo-generated molecular binders for specified target proteins — Qian Hao;Zhou Jingyuan;Tu Shikui;Xu Lei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5373,
+       "end_char": 5509
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Generalized Weighted Path Consistency for Mastering Atari Games",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
+    "id": "out-d5dddee51b79",
+    "evidence": [
+     {
+      "quote": "[会议论文] Generalized Weighted Path Consistency for Mastering Atari Games — Dengwei Zhao;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5515,
+       "end_char": 5616
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "GraphFusion: Integrative prediction of drug synergy using multi-scale graph representations and cell line contexts",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Biyang Zeng;Shikui Tu;Lei Xu",
+    "id": "out-48db90a5d2ec",
+    "evidence": [
+     {
+      "quote": "[期刊论文] GraphFusion: Integrative prediction of drug synergy using multi-scale graph representations and cell line contexts — Biyang Zeng;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5622,
+       "end_char": 5773
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Efficient Learning for AlphaZero via Path Consistency",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Dengwei Zhao;Shikui Tu;Lei Xu",
+    "id": "out-8ddf82acd7f3",
+    "evidence": [
+     {
+      "quote": "[会议论文] Efficient Learning for AlphaZero via Path Consistency — Dengwei Zhao;Shikui Tu;Lei Xu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5779,
+       "end_char": 5870
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-d3c2496e7708",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 2997,
-            "end_char": 3040
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "其中一篇NeurIPS 2024论文被录取为oral论文，录取率仅为61/15671=0.39%，获得2025世界人工智能大会青年优秀论文奖入围（Top 40）。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-06c53dbc04a0",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "其中一篇NeurIPS 2024论文被录取为oral论文，录取率仅为61/15671=0.39%，获得2025世界人工智能大会青年优秀论文奖入围（Top 40）。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3041,
-            "end_char": 3121
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "2024",
-      "precision": "年",
-      "desc": "项目成果荣获2024年度吴文俊人工智能自然科学二等奖。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-052320a13516",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目成果荣获2024年度吴文俊人工智能自然科学二等奖。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3122,
-            "end_char": 3148
-          },
-          "version": "9f329266f90c411f3985"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-d3c2496e7708",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "研究成果发表了27篇高水平期刊或国际会议论文，包括NeurIPS等CCF-A类论文8篇。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 2997,
+       "end_char": 3040
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "其中一篇NeurIPS 2024论文被录取为oral论文，录取率仅为61/15671=0.39%，获得2025世界人工智能大会青年优秀论文奖入围（Top 40）。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-06c53dbc04a0",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "其中一篇NeurIPS 2024论文被录取为oral论文，录取率仅为61/15671=0.39%，获得2025世界人工智能大会青年优秀论文奖入围（Top 40）。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3041,
+       "end_char": 3121
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "2024",
+    "precision": "年",
+    "desc": "项目成果荣获2024年度吴文俊人工智能自然科学二等奖。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-052320a13516",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目成果荣获2024年度吴文俊人工智能自然科学二等奖。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3122,
+       "end_char": 3148
+      },
+      "version": "9f329266f90c411f3985"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 24,
-    "listed": 24,
-    "by_kind": {
-      "会议论文": {
-        "listed": 9,
-        "extracted": 9
-      },
-      "专利": {
-        "listed": 4,
-        "extracted": 4
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 10,
-        "extracted": 10
-      }
+   "declared": 24,
+   "listed": 24,
+   "by_kind": {
+    "会议论文": {
+     "listed": 9,
+     "extracted": 9
     },
-    "consistent": true
+    "专利": {
+     "listed": 4,
+     "extracted": 4
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "期刊论文": {
+     "listed": 10,
+     "extracted": 10
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "9f329266f90c411f3985",
+ "source": {
+  "rel": "2022_2025_62172273_涂仕奎_基于靶点结构的深度双向智能药物设计方法研究.md",
+  "title": "2022_2025_62172273_涂仕奎_基于靶点结构的深度双向智能药物设计方法研究",
+  "kind": "text",
+  "sha256": "000741a11b8037b70a786ee001edaf3e1a2614b6c509d9912a4febc27d3c7462",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.406398+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_62172273_涂仕奎_基于靶点结构的深度双向智能药物设计方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "000741a11b8037b70a786ee001edaf3e1a2614b6c509d9912a4febc27d3c7462",
+  "text_sha256": "000741a11b8037b70a786ee001edaf3e1a2614b6c509d9912a4febc27d3c7462",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_62172273_涂仕奎_基于靶点结构的深度双向智能药物设计方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62172273",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "涂仕奎",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62172273"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "61.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.540319+00:00",
+   "ended_at": "2026-12-04T03:40:00.540344+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.546483+00:00"
 }

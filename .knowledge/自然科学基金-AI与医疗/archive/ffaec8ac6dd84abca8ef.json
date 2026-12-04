@@ -1,326 +1,455 @@
 {
-  "doc_id": "ffaec8ac6dd84abca8ef",
-  "version": "b8977c8d1703f00cccce",
-  "source_hash": "68da108a5e9971f0bfad841a6dec59d62acc6b61c318b660615a9c4b11f10cce",
+ "doc_id": "ffaec8ac6dd84abca8ef",
+ "version": "b8977c8d1703f00cccce",
+ "source_hash": "68da108a5e9971f0bfad841a6dec59d62acc6b61c318b660615a9c4b11f10cce",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:45:04.404197+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-2d32d91481dc",
-          "name": "罕见神经上皮肿瘤小样本影像挖掘",
-          "desc": "髓母细胞瘤与颅咽管瘤",
-          "evidence": [
-            {
-              "quote": "本项目重点研究了小样本条件下影像组学的多模态影像重建，肿瘤分割，高通量特征提取和决策模型建立等关键技术问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3098,
-                "end_char": 3150
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-26a8d31fcd7e",
-          "name": "小样本与经验缺乏致数据集规范化难、泛化差",
-          "desc": "罕见病",
-          "evidence": [
-            {
-              "quote": "小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 711,
-                "end_char": 764
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c9f74a3ab2bb",
-          "name": "多尺度级联Unet多模态影像合成",
-          "desc": "补全缺失模态",
-          "evidence": [
-            {
-              "quote": "提出了一种基于多尺度级联Unet模型的多模态影像合成方法补全数据集中缺失模态",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3270,
-                "end_char": 3307
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-2d32d91481dc",
+      "name": "罕见神经上皮肿瘤小样本影像挖掘",
+      "desc": "髓母细胞瘤与颅咽管瘤",
+      "evidence": [
+       {
+        "quote": "本项目重点研究了小样本条件下影像组学的多模态影像重建，肿瘤分割，高通量特征提取和决策模型建立等关键技术问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3098,
+         "end_char": 3150
         },
-        {
-          "id": "item-4eabe2f5b155",
-          "name": "在线增强学习与对称性mask图增强端到端分割",
-          "desc": "Dice 0.92",
-          "evidence": [
-            {
-              "quote": "提出了基于在线增强学习和对称性mask图增强的端到端分割模型，经多中心数据验证模型分割Dice系数达0.92",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3370,
-                "end_char": 3423
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ],
-          "role": "关键创新"
+        "version": "b8977c8d1703f00cccce"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-26a8d31fcd7e",
+      "name": "小样本与经验缺乏致数据集规范化难、泛化差",
+      "desc": "罕见病",
+      "evidence": [
+       {
+        "quote": "小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 711,
+         "end_char": 764
         },
-        {
-          "id": "item-124e626c0b26",
-          "name": "多特征协作稀疏表示分类器",
-          "desc": "降低对样本量的依赖",
-          "evidence": [
-            {
-              "quote": "提出了基于非参数训练的多特征协作稀疏表示分类器，通过构建新的稀疏控制项提升了组学特征的泛化能力",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3499,
-                "end_char": 3545
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "b8977c8d1703f00cccce"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-77f5061ea222",
-          "name": "脑胶质瘤无创基因诊断软件体系",
-          "desc": "高交会优秀产品奖",
-          "evidence": [
-            {
-              "quote": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3597,
-                "end_char": 3641
-              },
-              "version": "b8977c8d1703f00cccce"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c9f74a3ab2bb",
+      "name": "多尺度级联Unet多模态影像合成",
+      "desc": "补全缺失模态",
+      "evidence": [
+       {
+        "quote": "提出了一种基于多尺度级联Unet模型的多模态影像合成方法补全数据集中缺失模态",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3270,
+         "end_char": 3307
+        },
+        "version": "b8977c8d1703f00cccce"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-4eabe2f5b155",
+      "name": "在线增强学习与对称性mask图增强端到端分割",
+      "desc": "Dice 0.92",
+      "evidence": [
+       {
+        "quote": "提出了基于在线增强学习和对称性mask图增强的端到端分割模型，经多中心数据验证模型分割Dice系数达0.92",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3370,
+         "end_char": 3423
+        },
+        "version": "b8977c8d1703f00cccce"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-124e626c0b26",
+      "name": "多特征协作稀疏表示分类器",
+      "desc": "降低对样本量的依赖",
+      "evidence": [
+       {
+        "quote": "提出了基于非参数训练的多特征协作稀疏表示分类器，通过构建新的稀疏控制项提升了组学特征的泛化能力",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3499,
+         "end_char": 3545
+        },
+        "version": "b8977c8d1703f00cccce"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-77f5061ea222",
+      "name": "脑胶质瘤无创基因诊断软件体系",
+      "desc": "高交会优秀产品奖",
+      "evidence": [
+       {
+        "quote": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3597,
+         "end_char": 3641
+        },
+        "version": "b8977c8d1703f00cccce"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-Order Brain Functional Connectivity Network-Based Machine Learning Method for Recognition of Delayed Neurocognitive Recovery in Older Adults Undergoing Non-cardiac Surgery",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guoqing Wu;Zhaoshun Jiang;Yuxi Cai;Xixue Zhang;Yating Lv;Shihong Li;Guangwu Lin;Zhijun Bao;Songbin Liu;Weidong Gu",
-      "id": "out-c63eadd9c5e1",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-Order Brain Functional Connectivity Network-Based Machine Learning Method for Recognition of Delayed Neurocognitive Recovery in Older Adults Undergoing Non-cardiac Surgery — Guoqing Wu;Zhaoshun Jiang;Yuxi Cai;Xixue Zhang;Yating Lv;Shihong Li;Guangwu Lin;Zhijun Bao;Songbin Liu;Weidong Gu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3689,
-            "end_char": 3988
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "脑胶质瘤磁共振影像辅助诊断软件",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "余锦华;邓寅晖;吴国庆",
-      "id": "out-4786e09587f2",
-      "evidence": [
-        {
-          "quote": "[奖励] 脑胶质瘤磁共振影像辅助诊断软件 — 余锦华;邓寅晖;吴国庆",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3993,
-            "end_char": 4026
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Identification of invisible ischemic stroke in noncontrast CT based on novel two-stage convolutional neural network model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guoqing Wu;Xi Chen;Jixian Lin;Yuanyuan Wang;Jinhua Yu",
-      "id": "out-d6e5bcfe9c0e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Identification of invisible ischemic stroke in noncontrast CT based on novel two-stage convolutional neural network model — Guoqing Wu;Xi Chen;Jixian Lin;Yuanyuan Wang;Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4031,
-            "end_char": 4214
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Convolutional neural network with coarse-to-fine resolution fusion and residual learning structures for cross-modality image synthesis",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Guoqing Wu;Xi Chen;Zhifeng Shi;Dachuan Zhang;Zhaoyu Hu;Ying Mao;Yuanyuan Wang;Jinhua Yu",
-      "id": "out-0eeca0bee0ab",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Convolutional neural network with coarse-to-fine resolution fusion and residual learning structures for cross-modality image synthesis — Guoqing Wu;Xi Chen;Zhifeng Shi;Dachuan Zhang;Zhaoyu Hu;Ying Mao;Yuanyuan Wang;Jinhua Yu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4219,
-            "end_char": 4449
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-Order Brain Functional Connectivity Network-Based Machine Learning Method for Recognition of Delayed Neurocognitive Recovery in Older Adults Undergoing Non-cardiac Surgery",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guoqing Wu;Zhaoshun Jiang;Yuxi Cai;Xixue Zhang;Yating Lv;Shihong Li;Guangwu Lin;Zhijun Bao;Songbin Liu;Weidong Gu",
+    "id": "out-c63eadd9c5e1",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-Order Brain Functional Connectivity Network-Based Machine Learning Method for Recognition of Delayed Neurocognitive Recovery in Older Adults Undergoing Non-cardiac Surgery — Guoqing Wu;Zhaoshun Jiang;Yuxi Cai;Xixue Zhang;Yating Lv;Shihong Li;Guangwu Lin;Zhijun Bao;Songbin Liu;Weidong Gu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3689,
+       "end_char": 3988
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "脑胶质瘤磁共振影像辅助诊断软件",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "余锦华;邓寅晖;吴国庆",
+    "id": "out-4786e09587f2",
+    "evidence": [
+     {
+      "quote": "[奖励] 脑胶质瘤磁共振影像辅助诊断软件 — 余锦华;邓寅晖;吴国庆",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3993,
+       "end_char": 4026
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Identification of invisible ischemic stroke in noncontrast CT based on novel two-stage convolutional neural network model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guoqing Wu;Xi Chen;Jixian Lin;Yuanyuan Wang;Jinhua Yu",
+    "id": "out-d6e5bcfe9c0e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Identification of invisible ischemic stroke in noncontrast CT based on novel two-stage convolutional neural network model — Guoqing Wu;Xi Chen;Jixian Lin;Yuanyuan Wang;Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4031,
+       "end_char": 4214
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Convolutional neural network with coarse-to-fine resolution fusion and residual learning structures for cross-modality image synthesis",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Guoqing Wu;Xi Chen;Zhifeng Shi;Dachuan Zhang;Zhaoyu Hu;Ying Mao;Yuanyuan Wang;Jinhua Yu",
+    "id": "out-0eeca0bee0ab",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Convolutional neural network with coarse-to-fine resolution fusion and residual learning structures for cross-modality image synthesis — Guoqing Wu;Xi Chen;Zhifeng Shi;Dachuan Zhang;Zhaoyu Hu;Ying Mao;Yuanyuan Wang;Jinhua Yu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4219,
+       "end_char": 4449
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "然而，在罕见病临床应用中，小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-31b5dfc1985c",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "然而，在罕见病临床应用中，小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 698,
-            "end_char": 765
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    },
-    {
-      "type": "部署",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "最后，以罕见神经上皮肿瘤为突破口，针对髓母细胞瘤和颅咽管瘤的基因和预后预测问题，研究上述理论技术的临床应用。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-c88c039020fa",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "最后，以罕见神经上皮肿瘤为突破口，针对髓母细胞瘤和颅咽管瘤的基因和预后预测问题，研究上述理论技术的临床应用。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 915,
-            "end_char": 968
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    },
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-d7f6b09f455e",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3597,
-            "end_char": 3642
-          },
-          "version": "b8977c8d1703f00cccce"
-        }
-      ]
-    }
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "然而，在罕见病临床应用中，小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-31b5dfc1985c",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "然而，在罕见病临床应用中，小样本数据量限制和临床诊疗经验缺乏，导致现有的组学数据挖掘存在规范化数据集构建困难和分类模型泛化能力差的问题。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 698,
+       "end_char": 765
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   },
+   {
+    "type": "部署",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "最后，以罕见神经上皮肿瘤为突破口，针对髓母细胞瘤和颅咽管瘤的基因和预后预测问题，研究上述理论技术的临床应用。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-c88c039020fa",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "最后，以罕见神经上皮肿瘤为突破口，针对髓母细胞瘤和颅咽管瘤的基因和预后预测问题，研究上述理论技术的临床应用。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 915,
+       "end_char": 968
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   },
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-d7f6b09f455e",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "建立的脑胶质瘤无创基因诊断软件体系获得了第二十五届中国国际高新技术成果交易会“优秀产品奖”。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3597,
+       "end_char": 3642
+      },
+      "version": "b8977c8d1703f00cccce"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "b8977c8d1703f00cccce",
+ "source": {
+  "rel": "2021_2023_62001119_吴国庆_针对罕见神经上皮肿瘤的小样本影像深度数据挖掘关键技术研究.md",
+  "title": "2021_2023_62001119_吴国庆_针对罕见神经上皮肿瘤的小样本影像深度数据挖掘关键技术研究",
+  "kind": "text",
+  "sha256": "68da108a5e9971f0bfad841a6dec59d62acc6b61c318b660615a9c4b11f10cce",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:00.876332+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_62001119_吴国庆_针对罕见神经上皮肿瘤的小样本影像深度数据挖掘关键技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "68da108a5e9971f0bfad841a6dec59d62acc6b61c318b660615a9c4b11f10cce",
+  "text_sha256": "68da108a5e9971f0bfad841a6dec59d62acc6b61c318b660615a9c4b11f10cce",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2023_62001119_吴国庆_针对罕见神经上皮肿瘤的小样本影像深度数据挖掘关键技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62001119",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "吴国庆",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62001119"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.849183+00:00",
+   "ended_at": "2026-12-04T03:40:00.849198+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.855421+00:00"
 }

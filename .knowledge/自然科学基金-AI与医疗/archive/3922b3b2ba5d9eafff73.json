@@ -1,398 +1,597 @@
 {
-  "doc_id": "3922b3b2ba5d9eafff73",
-  "version": "f2a72db70dfc5768eaac",
-  "source_hash": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+ "doc_id": "3922b3b2ba5d9eafff73",
+ "version": "f2a72db70dfc5768eaac",
+ "source_hash": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:37:20.093034+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bcb448ba652b",
-          "name": "乳腺钼靶计算机辅助诊断",
-          "desc": "小样本、良恶性分类与转移风险评估",
-          "evidence": [
-            {
-              "quote": "本项目围绕乳腺钼靶计算机辅助诊断（CAD）系统中的关键挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2617,
-                "end_char": 2645
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-816352347579",
-          "name": "数据稀缺、视角非对齐和时序建模困难",
-          "desc": "乳腺钼靶CAD",
-          "evidence": [
-            {
-              "quote": "针对数据稀缺、视角非对齐和时序建模困难等难题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2680,
-                "end_char": 2701
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8c409faa215a",
-          "name": "门控条件扩散模型GCDM",
-          "desc": "单视角乳腺图像可控合成",
-          "evidence": [
-            {
-              "quote": "基于门控条件扩散模型（GCDM）实现了单视角乳腺图像的可控合成",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2718,
-                "end_char": 2748
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bcb448ba652b",
+      "name": "乳腺钼靶计算机辅助诊断",
+      "desc": "小样本、良恶性分类与转移风险评估",
+      "evidence": [
+       {
+        "quote": "本项目围绕乳腺钼靶计算机辅助诊断（CAD）系统中的关键挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2617,
+         "end_char": 2645
         },
-        {
-          "id": "item-d587d47f1c3d",
-          "name": "CA3D-Diff跨视角转换",
-          "desc": "条带注意力与隐式三维建模",
-          "evidence": [
-            {
-              "quote": "开发了融合条带注意力与隐式三维建模的跨视角转换方法（CA3D-Diff）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2781,
-                "end_char": 2816
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-75c7a8a0935f",
-          "name": "双视角关联特征挖掘网络DCHA-Net",
-          "desc": "INbreast分类",
-          "evidence": [
-            {
-              "quote": "设计了双视角关联特征挖掘网络（DCHA-Net），在INbreast数据集上分类准确率达到95.5%，AUC值为0.950",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2851,
-                "end_char": 2911
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-6d16da22ea15",
-          "name": "时序-空间分解式Transformer",
-          "desc": "转移风险评估",
-          "evidence": [
-            {
-              "quote": "构建了时序-空间分解式Transformer模型，有效利用多时间点信息提升了转移风险评估精度，较单时间点模型提升7.6%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2913,
-                "end_char": 2972
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "f2a72db70dfc5768eaac"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1925b9274776",
-          "name": "DCHA-Net分类性能",
-          "desc": "准确率95.5%，AUC 0.950",
-          "evidence": [
-            {
-              "quote": "在INbreast数据集上分类准确率达到95.5%，AUC值为0.950",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2876,
-                "end_char": 2911
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-816352347579",
+      "name": "数据稀缺、视角非对齐和时序建模困难",
+      "desc": "乳腺钼靶CAD",
+      "evidence": [
+       {
+        "quote": "针对数据稀缺、视角非对齐和时序建模困难等难题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2680,
+         "end_char": 2701
         },
-        {
-          "id": "item-ef4c800e8243",
-          "name": "论文产出",
-          "desc": "高水平论文8篇",
-          "evidence": [
-            {
-              "quote": "共发表高水平学术论文8篇，均以本项目为第一资助",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2981,
-                "end_char": 3003
-              },
-              "version": "f2a72db70dfc5768eaac"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "f2a72db70dfc5768eaac"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8c409faa215a",
+      "name": "门控条件扩散模型GCDM",
+      "desc": "单视角乳腺图像可控合成",
+      "evidence": [
+       {
+        "quote": "基于门控条件扩散模型（GCDM）实现了单视角乳腺图像的可控合成",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2718,
+         "end_char": 2748
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-d587d47f1c3d",
+      "name": "CA3D-Diff跨视角转换",
+      "desc": "条带注意力与隐式三维建模",
+      "evidence": [
+       {
+        "quote": "开发了融合条带注意力与隐式三维建模的跨视角转换方法（CA3D-Diff）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2781,
+         "end_char": 2816
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-75c7a8a0935f",
+      "name": "双视角关联特征挖掘网络DCHA-Net",
+      "desc": "INbreast分类",
+      "evidence": [
+       {
+        "quote": "设计了双视角关联特征挖掘网络（DCHA-Net），在INbreast数据集上分类准确率达到95.5%，AUC值为0.950",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2851,
+         "end_char": 2911
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-6d16da22ea15",
+      "name": "时序-空间分解式Transformer",
+      "desc": "转移风险评估",
+      "evidence": [
+       {
+        "quote": "构建了时序-空间分解式Transformer模型，有效利用多时间点信息提升了转移风险评估精度，较单时间点模型提升7.6%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2913,
+         "end_char": 2972
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1925b9274776",
+      "name": "DCHA-Net分类性能",
+      "desc": "准确率95.5%，AUC 0.950",
+      "evidence": [
+       {
+        "quote": "在INbreast数据集上分类准确率达到95.5%，AUC值为0.950",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2876,
+         "end_char": 2911
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-ef4c800e8243",
+      "name": "论文产出",
+      "desc": "高水平论文8篇",
+      "evidence": [
+       {
+        "quote": "共发表高水平学术论文8篇，均以本项目为第一资助",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2981,
+         "end_char": 3003
+        },
+        "version": "f2a72db70dfc5768eaac"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Cross-correlation Rectification for Robust Deformable Registration of Brain Tumor MRI between Preoperative and Postoperative Phases",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chongwei Wu;Tao Gong;Xiaoyu Zeng;Shuxian Niu;Guangbin Wang;Qiang Li;Zhiwei Wang",
-      "id": "out-899208163c15",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Cross-correlation Rectification for Robust Deformable Registration of Brain Tumor MRI between Preoperative and Postoperative Phases — Chongwei Wu;Tao Gong;Xiaoyu Zeng;Shuxian Niu;Guangbin Wang;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3347,
-            "end_char": 3566
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "FSI-Edit: Frequency and Stochasticity Injection for Flexible Diffusion-Based Image Editing",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Kaixiang Yang;Xin Li;Yuxi Li;Qiang Li;Zhiwei Wang",
-      "id": "out-aed5e2570236",
-      "evidence": [
-        {
-          "quote": "[会议论文] FSI-Edit: Frequency and Stochasticity Injection for Flexible Diffusion-Based Image Editing — Kaixiang Yang;Xin Li;Yuxi Li;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3571,
-            "end_char": 3719
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xin Li;Kaixiang Yang;Qiang Li;Zhiwei Wang",
-      "id": "out-28d615b5c989",
-      "evidence": [
-        {
-          "quote": "[会议论文] Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model — Xin Li;Kaixiang Yang;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3724,
-            "end_char": 3870
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Noise Removed Inconsistency Activation Map for Unsupervised Registration of Brain Tumor MRI Between Pre-operative and Follow-Up Phases",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wu Chongwei;Zeng Xiaoyu;Wang Hao;Zhang Xu;Fang Wei;Li Qiang;Wang Zhiwei",
-      "id": "out-912c3490b72f",
-      "evidence": [
-        {
-          "quote": "[会议论文] Noise Removed Inconsistency Activation Map for Unsupervised Registration of Brain Tumor MRI Between Pre-operative and Follow-Up Phases — Wu Chongwei;Zeng Xiaoyu;Wang Hao;Zhang Xu;Fang Wei;Li Qiang;Wang Zhiwei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3875,
-            "end_char": 4089
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "StyleSeg V2: Towards Robust Single-label-supervised Segmentation of Brain Tissue via Optimization-free Registration Error Perception",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chongwei Wu;Xiaoyu Zeng;Tingwei Quan;Jinxin Lv;Xu Zhang;Wei Fang;Qiang Li;Zhiwei Wang",
-      "id": "out-da8b0df82196",
-      "evidence": [
-        {
-          "quote": "[期刊论文] StyleSeg V2: Towards Robust Single-label-supervised Segmentation of Brain Tissue via Optimization-free Registration Error Perception — Chongwei Wu;Xiaoyu Zeng;Tingwei Quan;Jinxin Lv;Xu Zhang;Wei Fang;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4094,
-            "end_char": 4320
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "First-frame Supervised Video Polyp Segmentation via Propagative and Semantic Dual-teacher Network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qiang Hu;Mei Liu;Qiang Li;Zhiwei Wang",
-      "id": "out-d23c2243e3d6",
-      "evidence": [
-        {
-          "quote": "[会议论文] First-frame Supervised Video Polyp Segmentation via Propagative and Semantic Dual-teacher Network — Qiang Hu;Mei Liu;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4325,
-            "end_char": 4468
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dual-view Correlation Hybrid Attention Network for Robust Holistic Mammogram Classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhiwei Wang;Junlin Xian;Kangyi Liu;Xin Li;Qiang Li;Xin Yang",
-      "id": "out-6771eea3e977",
-      "evidence": [
-        {
-          "quote": "[会议论文] Dual-view Correlation Hybrid Attention Network for Robust Holistic Mammogram Classification — Zhiwei Wang;Junlin Xian;Kangyi Liu;Xin Li;Qiang Li;Xin Yang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4473,
-            "end_char": 4632
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Holistic White-Light Polyp Classification via Alignment-Free Dense Distillation of Auxiliary Optical Chromoendoscopy",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qiang Hu;Qimei Wang;Jia Chen;Xuantao Ji;Mei Liu;Qiang Li;Zhiwei Wang",
-      "id": "out-7080e521693d",
-      "evidence": [
-        {
-          "quote": "[会议论文] Holistic White-Light Polyp Classification via Alignment-Free Dense Distillation of Auxiliary Optical Chromoendoscopy — Qiang Hu;Qimei Wang;Jia Chen;Xuantao Ji;Mei Liu;Qiang Li;Zhiwei Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4637,
-            "end_char": 4830
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Cross-correlation Rectification for Robust Deformable Registration of Brain Tumor MRI between Preoperative and Postoperative Phases",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chongwei Wu;Tao Gong;Xiaoyu Zeng;Shuxian Niu;Guangbin Wang;Qiang Li;Zhiwei Wang",
+    "id": "out-899208163c15",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Cross-correlation Rectification for Robust Deformable Registration of Brain Tumor MRI between Preoperative and Postoperative Phases — Chongwei Wu;Tao Gong;Xiaoyu Zeng;Shuxian Niu;Guangbin Wang;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3347,
+       "end_char": 3566
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "FSI-Edit: Frequency and Stochasticity Injection for Flexible Diffusion-Based Image Editing",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Kaixiang Yang;Xin Li;Yuxi Li;Qiang Li;Zhiwei Wang",
+    "id": "out-aed5e2570236",
+    "evidence": [
+     {
+      "quote": "[会议论文] FSI-Edit: Frequency and Stochasticity Injection for Flexible Diffusion-Based Image Editing — Kaixiang Yang;Xin Li;Yuxi Li;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3571,
+       "end_char": 3719
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xin Li;Kaixiang Yang;Qiang Li;Zhiwei Wang",
+    "id": "out-28d615b5c989",
+    "evidence": [
+     {
+      "quote": "[会议论文] Joint Holistic and Lesion Controllable Mammogram Synthesis via Gated Conditional Diffusion Model — Xin Li;Kaixiang Yang;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3724,
+       "end_char": 3870
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Noise Removed Inconsistency Activation Map for Unsupervised Registration of Brain Tumor MRI Between Pre-operative and Follow-Up Phases",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wu Chongwei;Zeng Xiaoyu;Wang Hao;Zhang Xu;Fang Wei;Li Qiang;Wang Zhiwei",
+    "id": "out-912c3490b72f",
+    "evidence": [
+     {
+      "quote": "[会议论文] Noise Removed Inconsistency Activation Map for Unsupervised Registration of Brain Tumor MRI Between Pre-operative and Follow-Up Phases — Wu Chongwei;Zeng Xiaoyu;Wang Hao;Zhang Xu;Fang Wei;Li Qiang;Wang Zhiwei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3875,
+       "end_char": 4089
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "StyleSeg V2: Towards Robust Single-label-supervised Segmentation of Brain Tissue via Optimization-free Registration Error Perception",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chongwei Wu;Xiaoyu Zeng;Tingwei Quan;Jinxin Lv;Xu Zhang;Wei Fang;Qiang Li;Zhiwei Wang",
+    "id": "out-da8b0df82196",
+    "evidence": [
+     {
+      "quote": "[期刊论文] StyleSeg V2: Towards Robust Single-label-supervised Segmentation of Brain Tissue via Optimization-free Registration Error Perception — Chongwei Wu;Xiaoyu Zeng;Tingwei Quan;Jinxin Lv;Xu Zhang;Wei Fang;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4094,
+       "end_char": 4320
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "First-frame Supervised Video Polyp Segmentation via Propagative and Semantic Dual-teacher Network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qiang Hu;Mei Liu;Qiang Li;Zhiwei Wang",
+    "id": "out-d23c2243e3d6",
+    "evidence": [
+     {
+      "quote": "[会议论文] First-frame Supervised Video Polyp Segmentation via Propagative and Semantic Dual-teacher Network — Qiang Hu;Mei Liu;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4325,
+       "end_char": 4468
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dual-view Correlation Hybrid Attention Network for Robust Holistic Mammogram Classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhiwei Wang;Junlin Xian;Kangyi Liu;Xin Li;Qiang Li;Xin Yang",
+    "id": "out-6771eea3e977",
+    "evidence": [
+     {
+      "quote": "[会议论文] Dual-view Correlation Hybrid Attention Network for Robust Holistic Mammogram Classification — Zhiwei Wang;Junlin Xian;Kangyi Liu;Xin Li;Qiang Li;Xin Yang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4473,
+       "end_char": 4632
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Holistic White-Light Polyp Classification via Alignment-Free Dense Distillation of Auxiliary Optical Chromoendoscopy",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qiang Hu;Qimei Wang;Jia Chen;Xuantao Ji;Mei Liu;Qiang Li;Zhiwei Wang",
+    "id": "out-7080e521693d",
+    "evidence": [
+     {
+      "quote": "[会议论文] Holistic White-Light Polyp Classification via Alignment-Free Dense Distillation of Auxiliary Optical Chromoendoscopy — Qiang Hu;Qimei Wang;Jia Chen;Xuantao Ji;Mei Liu;Qiang Li;Zhiwei Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4637,
+       "end_char": 4830
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "其他",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "项目支撑的4名硕士研究生中，2人荣获国家奖学金。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-1865a1161266",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "项目支撑的4名硕士研究生中，2人荣获国家奖学金。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3155,
-            "end_char": 3178
-          },
-          "version": "f2a72db70dfc5768eaac"
-        }
-      ]
-    }
+   {
+    "type": "其他",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "项目支撑的4名硕士研究生中，2人荣获国家奖学金。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-1865a1161266",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "项目支撑的4名硕士研究生中，2人荣获国家奖学金。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3155,
+       "end_char": 3178
+      },
+      "version": "f2a72db70dfc5768eaac"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "会议论文": {
-        "listed": 6,
-        "extracted": 6
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 6,
+     "extracted": 6
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "f2a72db70dfc5768eaac",
+ "source": {
+  "rel": "2023_2025_62202189_王植炜_基于跨视角相关性特征的乳腺癌计算机辅助诊断方法研究.md",
+  "title": "2023_2025_62202189_王植炜_基于跨视角相关性特征的乳腺癌计算机辅助诊断方法研究",
+  "kind": "text",
+  "sha256": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.102519+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62202189_王植炜_基于跨视角相关性特征的乳腺癌计算机辅助诊断方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+  "text_sha256": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于跨视角相关性特征的乳腺癌计算机辅助诊断方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 基于跨视角相关性特征的乳腺癌计算机辅助诊断方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62202189",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62202189",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "华中科技大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 华中科技大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "王植炜",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 王植炜",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62202189"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:39:02.825080+00:00",
+   "ended_at": "2026-12-04T02:39:16.900567+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "f4ef1c1d36e211997889dff9f167644e7696a1d68f8579af2ec11372fff5ca65",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:39:16.907104+00:00"
 }

@@ -1,190 +1,319 @@
 {
-  "doc_id": "b2f1c0a1ff784af2b824",
-  "version": "b957a4f59f7b4dfa5e4c",
-  "source_hash": "fb2df71b2feecc3bbc37e57a44ef60685a420896652b7bf1f83ec79352014630",
+ "doc_id": "b2f1c0a1ff784af2b824",
+ "version": "b957a4f59f7b4dfa5e4c",
+ "source_hash": "fb2df71b2feecc3bbc37e57a44ef60685a420896652b7bf1f83ec79352014630",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:35.861104+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7389a493de6f",
-          "name": "三阴性乳腺癌新辅助化疗疗效预测",
-          "desc": "pCR与预后改善密切相关",
-          "evidence": [
-            {
-              "quote": "术前新辅助化疗（NAC）达到病理完全缓解(pathological complete response, pCR)的TNBC与预后的改善密切相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2813,
-                "end_char": 2884
-              },
-              "version": "b957a4f59f7b4dfa5e4c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-abcb857b33b8",
-          "name": "单独影像组学数据单一、癌突变信息缺失",
-          "desc": "现有预测模型效能不理想",
-          "evidence": [
-            {
-              "quote": "但单独的影像组学数据单一、癌突变信息缺失等，使得目前已有预测模型的效能仍不理想",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2980,
-                "end_char": 3018
-              },
-              "version": "b957a4f59f7b4dfa5e4c"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d9d1a4b24e02",
-          "name": "ABUS超声影像组学预测模型",
-          "desc": "基于超声图像特征、影像组学特征和临床特征",
-          "evidence": [
-            {
-              "quote": "构建通过ABUS超声图像特征、影像组学特征和临床特征预测模型，基于影像组学特征的模型其AUC可达0.86，P<0.05",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3240,
-                "end_char": 3298
-              },
-              "version": "b957a4f59f7b4dfa5e4c"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7389a493de6f",
+      "name": "三阴性乳腺癌新辅助化疗疗效预测",
+      "desc": "pCR与预后改善密切相关",
+      "evidence": [
+       {
+        "quote": "术前新辅助化疗（NAC）达到病理完全缓解(pathological complete response, pCR)的TNBC与预后的改善密切相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2813,
+         "end_char": 2884
         },
-        {
-          "id": "item-a6b4d6a8a29f",
-          "name": "TCGA ceRNA调控网络筛选疗效相关基因",
-          "desc": "获得9个生存相关候选基因",
-          "evidence": [
-            {
-              "quote": "通过TCGA数据库构建风险模型基因的ceRNA调控网络，筛选三阴性乳腺癌患者新辅助化疗疗效相关基因，共获得9个生存相关候选基因",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3173,
-                "end_char": 3235
-              },
-              "version": "b957a4f59f7b4dfa5e4c"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "b957a4f59f7b4dfa5e4c"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-490820946a24",
-          "name": "影像组学模型AUC",
-          "desc": "0.86",
-          "evidence": [
-            {
-              "quote": "基于影像组学特征的模型其AUC可达0.86，P<0.05",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3271,
-                "end_char": 3298
-              },
-              "version": "b957a4f59f7b4dfa5e4c"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-abcb857b33b8",
+      "name": "单独影像组学数据单一、癌突变信息缺失",
+      "desc": "现有预测模型效能不理想",
+      "evidence": [
+       {
+        "quote": "但单独的影像组学数据单一、癌突变信息缺失等，使得目前已有预测模型的效能仍不理想",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2980,
+         "end_char": 3018
+        },
+        "version": "b957a4f59f7b4dfa5e4c"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d9d1a4b24e02",
+      "name": "ABUS超声影像组学预测模型",
+      "desc": "基于超声图像特征、影像组学特征和临床特征",
+      "evidence": [
+       {
+        "quote": "构建通过ABUS超声图像特征、影像组学特征和临床特征预测模型，基于影像组学特征的模型其AUC可达0.86，P<0.05",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3240,
+         "end_char": 3298
+        },
+        "version": "b957a4f59f7b4dfa5e4c"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a6b4d6a8a29f",
+      "name": "TCGA ceRNA调控网络筛选疗效相关基因",
+      "desc": "获得9个生存相关候选基因",
+      "evidence": [
+       {
+        "quote": "通过TCGA数据库构建风险模型基因的ceRNA调控网络，筛选三阴性乳腺癌患者新辅助化疗疗效相关基因，共获得9个生存相关候选基因",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3173,
+         "end_char": 3235
+        },
+        "version": "b957a4f59f7b4dfa5e4c"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-490820946a24",
+      "name": "影像组学模型AUC",
+      "desc": "0.86",
+      "evidence": [
+       {
+        "quote": "基于影像组学特征的模型其AUC可达0.86，P<0.05",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3271,
+         "end_char": 3298
+        },
+        "version": "b957a4f59f7b4dfa5e4c"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Assessing Diagnostic Performance Using the Transverse Plane Plus Coronal Plane Compared With the Transverse Plane Alone in Screening Automated Breast Ultrasound",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Yin;Yue Jinzhuo;Xing Yangfeng;Ju Yan;Gao Xican;Shu Rui;Wang Zhenfang;Liu Bo;Xiao Yao;Zhang Ge;Li Hui;Wang Tian;Guan Xiangping;Song Zhangjun;Song Hongping",
-      "id": "out-849c6f80f40b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Assessing Diagnostic Performance Using the Transverse Plane Plus Coronal Plane Compared With the Transverse Plane Alone in Screening Automated Breast Ultrasound — Wang Yin;Yue Jinzhuo;Xing Yangfeng;Ju Yan;Gao Xican;Shu Rui;Wang Zhenfang;Liu Bo;Xiao Yao;Zhang Ge;Li Hui;Wang Tian;Guan Xiangping;Song Zhangjun;Song Hongping",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3344,
-            "end_char": 3671
-          },
-          "version": "b957a4f59f7b4dfa5e4c"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "中国女性对定期乳腺检查认知的调查分析",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "唐泽慧;高喜璨;高毅;顾翔;宋宏萍",
-      "id": "out-17aece9b310d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 中国女性对定期乳腺检查认知的调查分析 — 唐泽慧;高喜璨;高毅;顾翔;宋宏萍",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3676,
-            "end_char": 3720
-          },
-          "version": "b957a4f59f7b4dfa5e4c"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Assessing Diagnostic Performance Using the Transverse Plane Plus Coronal Plane Compared With the Transverse Plane Alone in Screening Automated Breast Ultrasound",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Yin;Yue Jinzhuo;Xing Yangfeng;Ju Yan;Gao Xican;Shu Rui;Wang Zhenfang;Liu Bo;Xiao Yao;Zhang Ge;Li Hui;Wang Tian;Guan Xiangping;Song Zhangjun;Song Hongping",
+    "id": "out-849c6f80f40b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Assessing Diagnostic Performance Using the Transverse Plane Plus Coronal Plane Compared With the Transverse Plane Alone in Screening Automated Breast Ultrasound — Wang Yin;Yue Jinzhuo;Xing Yangfeng;Ju Yan;Gao Xican;Shu Rui;Wang Zhenfang;Liu Bo;Xiao Yao;Zhang Ge;Li Hui;Wang Tian;Guan Xiangping;Song Zhangjun;Song Hongping",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3344,
+       "end_char": 3671
+      },
+      "version": "b957a4f59f7b4dfa5e4c"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "中国女性对定期乳腺检查认知的调查分析",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "唐泽慧;高喜璨;高毅;顾翔;宋宏萍",
+    "id": "out-17aece9b310d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 中国女性对定期乳腺检查认知的调查分析 — 唐泽慧;高喜璨;高毅;顾翔;宋宏萍",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3676,
+       "end_char": 3720
+      },
+      "version": "b957a4f59f7b4dfa5e4c"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "b957a4f59f7b4dfa5e4c",
+ "source": {
+  "rel": "2022_2024_82102060_高喜璨_基于三维容积超声及循环lncRNA液体活检的预测三阴性乳腺癌新辅助化疗疗效的研究.md",
+  "title": "2022_2024_82102060_高喜璨_基于三维容积超声及循环lncRNA液体活检的预测三阴性乳腺癌新辅助化疗疗效的研究",
+  "kind": "text",
+  "sha256": "fb2df71b2feecc3bbc37e57a44ef60685a420896652b7bf1f83ec79352014630",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:03.522996+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2024_82102060_高喜璨_基于三维容积超声及循环lncRNA液体活检的预测三阴性乳腺癌新辅助化疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "fb2df71b2feecc3bbc37e57a44ef60685a420896652b7bf1f83ec79352014630",
+  "text_sha256": "fb2df71b2feecc3bbc37e57a44ef60685a420896652b7bf1f83ec79352014630",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2024_82102060_高喜璨_基于三维容积超声及循环lncRNA液体活检的预测三阴性乳腺癌新辅助化疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82102060",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "高喜璨",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第四军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82102060"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.007135+00:00",
+   "ended_at": "2026-12-04T03:39:59.007156+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.013905+00:00"
 }

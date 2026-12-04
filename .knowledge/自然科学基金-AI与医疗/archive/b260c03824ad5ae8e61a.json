@@ -1,446 +1,575 @@
 {
-  "doc_id": "b260c03824ad5ae8e61a",
-  "version": "7e1ad30242af45ad9584",
-  "source_hash": "7db929f45a60eb6f9aa172df00298a75fb95568bb9d74c82c060abf99cde0455",
+ "doc_id": "b260c03824ad5ae8e61a",
+ "version": "7e1ad30242af45ad9584",
+ "source_hash": "7db929f45a60eb6f9aa172df00298a75fb95568bb9d74c82c060abf99cde0455",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:54:35.807490+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c928eab66c78",
-          "name": "胰腺肿瘤自监督辅助诊断",
-          "desc": "多模态医疗影像",
-          "evidence": [
-            {
-              "quote": "项目主要面向胰腺肿瘤医疗影像的自监督辅助诊断方法开展相关研究",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2706,
-                "end_char": 2735
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-1de037d1be43",
-          "name": "影像标注成本高、数据难收集、肿瘤纹理形态复杂多变",
-          "desc": "设计深层特征表达网络",
-          "evidence": [
-            {
-              "quote": "针对胰腺肿瘤影像数据标注成本高，数据难收集，肿瘤在影像数据中存在的纹理和形态复杂多变的问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 688,
-                "end_char": 732
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-213bb3070fb2",
-          "name": "三维全局空间位置信息的腹部多器官自监督分割方法",
-          "desc": "自监督分割",
-          "evidence": [
-            {
-              "quote": "基于三维全局空间位置信息的腹部多器官自监督分割方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2902,
-                "end_char": 2926
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c928eab66c78",
+      "name": "胰腺肿瘤自监督辅助诊断",
+      "desc": "多模态医疗影像",
+      "evidence": [
+       {
+        "quote": "项目主要面向胰腺肿瘤医疗影像的自监督辅助诊断方法开展相关研究",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2706,
+         "end_char": 2735
         },
-        {
-          "id": "item-46278e39271d",
-          "name": "基于易混淆区域特征挖掘的胰腺瘤分割方法",
-          "desc": "胰腺瘤分割",
-          "evidence": [
-            {
-              "quote": "基于易混淆区域特征挖掘的胰腺瘤分割方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2972,
-                "end_char": 2990
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ],
-          "role": "关键创新"
+        "version": "7e1ad30242af45ad9584"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-1de037d1be43",
+      "name": "影像标注成本高、数据难收集、肿瘤纹理形态复杂多变",
+      "desc": "设计深层特征表达网络",
+      "evidence": [
+       {
+        "quote": "针对胰腺肿瘤影像数据标注成本高，数据难收集，肿瘤在影像数据中存在的纹理和形态复杂多变的问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 688,
+         "end_char": 732
         },
-        {
-          "id": "item-43758f85ac28",
-          "name": "基于多阶段空间视觉线索和主动定位偏移的胰腺分割框架",
-          "desc": "胰腺分割",
-          "evidence": [
-            {
-              "quote": "基于多阶段空间视觉线索和主动定位偏移的胰腺分割框架",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2853,
-                "end_char": 2877
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "7e1ad30242af45ad9584"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-ef4c800e8243",
-          "name": "论文产出",
-          "desc": "学术论文13篇，其中MICCAI 1篇、SCI 11篇",
-          "evidence": [
-            {
-              "quote": "项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3090,
-                "end_char": 3141
-              },
-              "version": "7e1ad30242af45ad9584"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-213bb3070fb2",
+      "name": "三维全局空间位置信息的腹部多器官自监督分割方法",
+      "desc": "自监督分割",
+      "evidence": [
+       {
+        "quote": "基于三维全局空间位置信息的腹部多器官自监督分割方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2902,
+         "end_char": 2926
+        },
+        "version": "7e1ad30242af45ad9584"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-46278e39271d",
+      "name": "基于易混淆区域特征挖掘的胰腺瘤分割方法",
+      "desc": "胰腺瘤分割",
+      "evidence": [
+       {
+        "quote": "基于易混淆区域特征挖掘的胰腺瘤分割方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2972,
+         "end_char": 2990
+        },
+        "version": "7e1ad30242af45ad9584"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-43758f85ac28",
+      "name": "基于多阶段空间视觉线索和主动定位偏移的胰腺分割框架",
+      "desc": "胰腺分割",
+      "evidence": [
+       {
+        "quote": "基于多阶段空间视觉线索和主动定位偏移的胰腺分割框架",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2853,
+         "end_char": 2877
+        },
+        "version": "7e1ad30242af45ad9584"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-ef4c800e8243",
+      "name": "论文产出",
+      "desc": "学术论文13篇，其中MICCAI 1篇、SCI 11篇",
+      "evidence": [
+       {
+        "quote": "项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3090,
+         "end_char": 3141
+        },
+        "version": "7e1ad30242af45ad9584"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prediction of synchronous distant metastasis of primary pancreatic ductal adenocarcinoma using the radiomics features derived from 18F-FDG PET and MRI",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "J. Gao;Y. Bai;F. Miao;X. Huang;M. Schwaiger;A. Rominger;B. Li;H. Zhu;X. Lin;K. Shi",
-      "id": "out-e85e90e91efd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prediction of synchronous distant metastasis of primary pancreatic ductal adenocarcinoma using the radiomics features derived from 18F-FDG PET and MRI — J. Gao;Y. Bai;F. Miao;X. Huang;M. Schwaiger;A. Rominger;B. Li;H. Zhu;X. Lin;K. Shi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3237,
-            "end_char": 3478
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Weakly-supervised Multi-lesion Segmentation Framework Based on Target-level Incomplete Annotations",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianguo Ju;Shumin Ren;Dandan Qiu（项目参与人）;Huijuan Tu;Juanjuan Yin;Pengfei Xu;Ziyu Guan",
-      "id": "out-c91b6249da5f",
-      "evidence": [
-        {
-          "quote": "[会议论文] A Weakly-supervised Multi-lesion Segmentation Framework Based on Target-level Incomplete Annotations — Jianguo Ju;Shumin Ren;Dandan Qiu（项目参与人）;Huijuan Tu;Juanjuan Yin;Pengfei Xu;Ziyu Guan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3483,
-            "end_char": 3676
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Novel Progressive Image Classification Method Based on Hierarchical Convolutional Neural Networks",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Li Cheng;Miao Fei;Gao Gang",
-      "id": "out-e8f6af6b3730",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Novel Progressive Image Classification Method Based on Hierarchical Convolutional Neural Networks — Li Cheng;Miao Fei;Gao Gang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3681,
-            "end_char": 3815
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prostate Ultrasound Image Segmentation Based on DSU-Net",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xinyu Wang;Zhengqi Chang;Qingfang Zhang;Cheng Li;Fei Miao;Gang Gao",
-      "id": "out-37cfdc4a8c05",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prostate Ultrasound Image Segmentation Based on DSU-Net — Xinyu Wang;Zhengqi Chang;Qingfang Zhang;Cheng Li;Fei Miao;Gang Gao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3820,
-            "end_char": 3950
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Incorporating multi-stage spatial visual cues and active localization offset for pancreas segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianguo Ju（项目参与人）;Jiaming Li;Zhengqi Chang;Ying Liang;Ziyu Guan;Pengfei Xu;Fei Xie;Hexu Wang",
-      "id": "out-8eba7f460356",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Incorporating multi-stage spatial visual cues and active localization offset for pancreas segmentation — Jianguo Ju（项目参与人）;Jiaming Li;Zhengqi Chang;Ying Liang;Ziyu Guan;Pengfei Xu;Fei Xie;Hexu Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3955,
-            "end_char": 4158
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "正电子发射体层成像/磁共振双探针显像在胰腺神经内分泌肿瘤分级诊断中的价值",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "白亚亚;黄新韵;孟宏平;王思文;张敏;金佳斌;李彪;林晓珠（项目参与人）",
-      "id": "out-29b24217cc80",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 正电子发射体层成像/磁共振双探针显像在胰腺神经内分泌肿瘤分级诊断中的价值 — 白亚亚;黄新韵;孟宏平;王思文;张敏;金佳斌;李彪;林晓珠（项目参与人）",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4163,
-            "end_char": 4244
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "An Intestinal Tumors Detection Model Based on Feature Distillation with Self-correction Mechanism and PathGAN",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lingfeng Zhu;Jindong Liu;Dongmei Zheng;Ziran Cao;Fei Miao;Cheng Li;Jian He;Jing Guo",
-      "id": "out-19aaf159ff82",
-      "evidence": [
-        {
-          "quote": "[期刊论文] An Intestinal Tumors Detection Model Based on Feature Distillation with Self-correction Mechanism and PathGAN — Lingfeng Zhu;Jindong Liu;Dongmei Zheng;Ziran Cao;Fei Miao;Cheng Li;Jian He;Jing Guo",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4249,
-            "end_char": 4450
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Semi-Supervised Gastrointestinal Stromal Tumor Detection via Self-Training",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qi Yang;Ziran Cao;Yaling Jiang;Hanbo Sun;Xiaokang Gu;Fei Xie;Fei Miao;Gang Gao",
-      "id": "out-04b94cdd4f54",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Semi-Supervised Gastrointestinal Stromal Tumor Detection via Self-Training — Qi Yang;Ziran Cao;Yaling Jiang;Hanbo Sun;Xiaokang Gu;Fei Xie;Fei Miao;Gang Gao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4455,
-            "end_char": 4616
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CDI-NSTSEG: A Clinical Diagnosis-Inspired Effective and Efficient Framework for Non-Salient Small Tumor Segmentation",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Jianguo Ju;Dandan Qiu;Hao Lei;Shumin Ren;Wei Zhao;Pengfei Xu;Xuesong Zhao;Ziyu Guan",
-      "id": "out-0d86e79daeaf",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CDI-NSTSEG: A Clinical Diagnosis-Inspired Effective and Efficient Framework for Non-Salient Small Tumor Segmentation — Jianguo Ju;Dandan Qiu;Hao Lei;Shumin Ren;Wei Zhao;Pengfei Xu;Xuesong Zhao;Ziyu Guan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4621,
-            "end_char": 4829
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Enhanced three-dimensional U-Net with graph-based refining for segmentation of gastrointestinal stromal tumours",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qiong Wang;Zhipeng Li;Wanqing Zhao（项目参与人）;Hao Wu;Fei Xie;Ziyu Guan;Wei Zhao",
-      "id": "out-b44875e5ab76",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Enhanced three-dimensional U-Net with graph-based refining for segmentation of gastrointestinal stromal tumours — Qiong Wang;Zhipeng Li;Wanqing Zhao（项目参与人）;Hao Wu;Fei Xie;Ziyu Guan;Wei Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4835,
-            "end_char": 5030
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Small Intestinal Stromal Tumor Detection Method Based on an Attention Balance Feature Pyramid",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Fei Xie;Jianguo Ju;Tongtong Zhang;Hexu Wang;Jindong Liu;Juan Wang;Yang Zhou;Xuesong Zhao",
-      "id": "out-ff53ab7d24a7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Small Intestinal Stromal Tumor Detection Method Based on an Attention Balance Feature Pyramid — Fei Xie;Jianguo Ju;Tongtong Zhang;Hexu Wang;Jindong Liu;Juan Wang;Yang Zhou;Xuesong Zhao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5036,
-            "end_char": 5228
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "The value of 18F-fluorodeoxyglucose positron emission tomography/magnetic resonance whole-body scans and local enhancement scans in the preoperative staging and resectability assessment of pancreatic adenocarcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Weishen Wang;Siwen Wang;Xinyun Huang;Hongping Meng;Yu Jiang;Biao Li;Kemin Chen;Baiyong Shen;Xiaozhu Lin（项目参与人）",
-      "id": "out-a129602f203b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] The value of 18F-fluorodeoxyglucose positron emission tomography/magnetic resonance whole-body scans and local enhancement scans in the preoperative staging and resectability assessment of pancreatic adenocarcinoma — Weishen Wang;Siwen Wang;Xinyun Huang;Hongping Meng;Yu Jiang;Biao Li;Kemin Chen;Baiyong Shen;Xiaozhu Lin（项目参与人）",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5234,
-            "end_char": 5567
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prediction of synchronous distant metastasis of primary pancreatic ductal adenocarcinoma using the radiomics features derived from 18F-FDG PET and MRI",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "J. Gao;Y. Bai;F. Miao;X. Huang;M. Schwaiger;A. Rominger;B. Li;H. Zhu;X. Lin;K. Shi",
+    "id": "out-e85e90e91efd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prediction of synchronous distant metastasis of primary pancreatic ductal adenocarcinoma using the radiomics features derived from 18F-FDG PET and MRI — J. Gao;Y. Bai;F. Miao;X. Huang;M. Schwaiger;A. Rominger;B. Li;H. Zhu;X. Lin;K. Shi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3237,
+       "end_char": 3478
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Weakly-supervised Multi-lesion Segmentation Framework Based on Target-level Incomplete Annotations",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianguo Ju;Shumin Ren;Dandan Qiu（项目参与人）;Huijuan Tu;Juanjuan Yin;Pengfei Xu;Ziyu Guan",
+    "id": "out-c91b6249da5f",
+    "evidence": [
+     {
+      "quote": "[会议论文] A Weakly-supervised Multi-lesion Segmentation Framework Based on Target-level Incomplete Annotations — Jianguo Ju;Shumin Ren;Dandan Qiu（项目参与人）;Huijuan Tu;Juanjuan Yin;Pengfei Xu;Ziyu Guan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3483,
+       "end_char": 3676
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Novel Progressive Image Classification Method Based on Hierarchical Convolutional Neural Networks",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Li Cheng;Miao Fei;Gao Gang",
+    "id": "out-e8f6af6b3730",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Novel Progressive Image Classification Method Based on Hierarchical Convolutional Neural Networks — Li Cheng;Miao Fei;Gao Gang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3681,
+       "end_char": 3815
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prostate Ultrasound Image Segmentation Based on DSU-Net",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xinyu Wang;Zhengqi Chang;Qingfang Zhang;Cheng Li;Fei Miao;Gang Gao",
+    "id": "out-37cfdc4a8c05",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prostate Ultrasound Image Segmentation Based on DSU-Net — Xinyu Wang;Zhengqi Chang;Qingfang Zhang;Cheng Li;Fei Miao;Gang Gao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3820,
+       "end_char": 3950
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Incorporating multi-stage spatial visual cues and active localization offset for pancreas segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianguo Ju（项目参与人）;Jiaming Li;Zhengqi Chang;Ying Liang;Ziyu Guan;Pengfei Xu;Fei Xie;Hexu Wang",
+    "id": "out-8eba7f460356",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Incorporating multi-stage spatial visual cues and active localization offset for pancreas segmentation — Jianguo Ju（项目参与人）;Jiaming Li;Zhengqi Chang;Ying Liang;Ziyu Guan;Pengfei Xu;Fei Xie;Hexu Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3955,
+       "end_char": 4158
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "正电子发射体层成像/磁共振双探针显像在胰腺神经内分泌肿瘤分级诊断中的价值",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "白亚亚;黄新韵;孟宏平;王思文;张敏;金佳斌;李彪;林晓珠（项目参与人）",
+    "id": "out-29b24217cc80",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 正电子发射体层成像/磁共振双探针显像在胰腺神经内分泌肿瘤分级诊断中的价值 — 白亚亚;黄新韵;孟宏平;王思文;张敏;金佳斌;李彪;林晓珠（项目参与人）",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4163,
+       "end_char": 4244
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "An Intestinal Tumors Detection Model Based on Feature Distillation with Self-correction Mechanism and PathGAN",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lingfeng Zhu;Jindong Liu;Dongmei Zheng;Ziran Cao;Fei Miao;Cheng Li;Jian He;Jing Guo",
+    "id": "out-19aaf159ff82",
+    "evidence": [
+     {
+      "quote": "[期刊论文] An Intestinal Tumors Detection Model Based on Feature Distillation with Self-correction Mechanism and PathGAN — Lingfeng Zhu;Jindong Liu;Dongmei Zheng;Ziran Cao;Fei Miao;Cheng Li;Jian He;Jing Guo",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4249,
+       "end_char": 4450
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Semi-Supervised Gastrointestinal Stromal Tumor Detection via Self-Training",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qi Yang;Ziran Cao;Yaling Jiang;Hanbo Sun;Xiaokang Gu;Fei Xie;Fei Miao;Gang Gao",
+    "id": "out-04b94cdd4f54",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Semi-Supervised Gastrointestinal Stromal Tumor Detection via Self-Training — Qi Yang;Ziran Cao;Yaling Jiang;Hanbo Sun;Xiaokang Gu;Fei Xie;Fei Miao;Gang Gao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4455,
+       "end_char": 4616
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CDI-NSTSEG: A Clinical Diagnosis-Inspired Effective and Efficient Framework for Non-Salient Small Tumor Segmentation",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Jianguo Ju;Dandan Qiu;Hao Lei;Shumin Ren;Wei Zhao;Pengfei Xu;Xuesong Zhao;Ziyu Guan",
+    "id": "out-0d86e79daeaf",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CDI-NSTSEG: A Clinical Diagnosis-Inspired Effective and Efficient Framework for Non-Salient Small Tumor Segmentation — Jianguo Ju;Dandan Qiu;Hao Lei;Shumin Ren;Wei Zhao;Pengfei Xu;Xuesong Zhao;Ziyu Guan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4621,
+       "end_char": 4829
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Enhanced three-dimensional U-Net with graph-based refining for segmentation of gastrointestinal stromal tumours",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qiong Wang;Zhipeng Li;Wanqing Zhao（项目参与人）;Hao Wu;Fei Xie;Ziyu Guan;Wei Zhao",
+    "id": "out-b44875e5ab76",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Enhanced three-dimensional U-Net with graph-based refining for segmentation of gastrointestinal stromal tumours — Qiong Wang;Zhipeng Li;Wanqing Zhao（项目参与人）;Hao Wu;Fei Xie;Ziyu Guan;Wei Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4835,
+       "end_char": 5030
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Small Intestinal Stromal Tumor Detection Method Based on an Attention Balance Feature Pyramid",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Fei Xie;Jianguo Ju;Tongtong Zhang;Hexu Wang;Jindong Liu;Juan Wang;Yang Zhou;Xuesong Zhao",
+    "id": "out-ff53ab7d24a7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Small Intestinal Stromal Tumor Detection Method Based on an Attention Balance Feature Pyramid — Fei Xie;Jianguo Ju;Tongtong Zhang;Hexu Wang;Jindong Liu;Juan Wang;Yang Zhou;Xuesong Zhao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5036,
+       "end_char": 5228
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "The value of 18F-fluorodeoxyglucose positron emission tomography/magnetic resonance whole-body scans and local enhancement scans in the preoperative staging and resectability assessment of pancreatic adenocarcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Weishen Wang;Siwen Wang;Xinyun Huang;Hongping Meng;Yu Jiang;Biao Li;Kemin Chen;Baiyong Shen;Xiaozhu Lin（项目参与人）",
+    "id": "out-a129602f203b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] The value of 18F-fluorodeoxyglucose positron emission tomography/magnetic resonance whole-body scans and local enhancement scans in the preoperative staging and resectability assessment of pancreatic adenocarcinoma — Weishen Wang;Siwen Wang;Xinyun Huang;Hongping Meng;Yu Jiang;Biao Li;Kemin Chen;Baiyong Shen;Xiaozhu Lin（项目参与人）",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5234,
+       "end_char": 5567
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "基于相关研究成果，项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-d2bd1cb4a82f",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "基于相关研究成果，项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3081,
-            "end_char": 3142
-          },
-          "version": "7e1ad30242af45ad9584"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "基于相关研究成果，项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-d2bd1cb4a82f",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "基于相关研究成果，项目组已发表高质量学术论文13篇，其中包括1篇智慧医疗领域顶会（MICCAI），SCI检索期刊论文11篇。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3081,
+       "end_char": 3142
+      },
+      "version": "7e1ad30242af45ad9584"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 12,
-    "listed": 12,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 11,
-        "extracted": 11
-      },
-      "会议论文": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 12,
+   "listed": 12,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 11,
+     "extracted": 11
     },
-    "consistent": true
+    "会议论文": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "7e1ad30242af45ad9584",
+ "source": {
+  "rel": "2021_2024_62073218_缪飞_面向多模态影像数据的胰腺肿瘤自监督辅助诊断方法研究.md",
+  "title": "2021_2024_62073218_缪飞_面向多模态影像数据的胰腺肿瘤自监督辅助诊断方法研究",
+  "kind": "text",
+  "sha256": "7db929f45a60eb6f9aa172df00298a75fb95568bb9d74c82c060abf99cde0455",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:01.894331+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2024_62073218_缪飞_面向多模态影像数据的胰腺肿瘤自监督辅助诊断方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7db929f45a60eb6f9aa172df00298a75fb95568bb9d74c82c060abf99cde0455",
+  "text_sha256": "7db929f45a60eb6f9aa172df00298a75fb95568bb9d74c82c060abf99cde0455",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2021_2024_62073218_缪飞_面向多模态影像数据的胰腺肿瘤自监督辅助诊断方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "62073218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "缪飞",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2024-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62073218"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "59.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.972948+00:00",
+   "ended_at": "2026-12-04T03:39:58.972977+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.979419+00:00"
 }

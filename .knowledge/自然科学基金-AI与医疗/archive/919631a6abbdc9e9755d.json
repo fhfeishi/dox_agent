@@ -1,268 +1,467 @@
 {
-  "doc_id": "919631a6abbdc9e9755d",
-  "version": "12a56ac9fb7493ed2168",
-  "source_hash": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+ "doc_id": "919631a6abbdc9e9755d",
+ "version": "12a56ac9fb7493ed2168",
+ "source_hash": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:49:05.513754+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-95653ea145e8",
-          "name": "肺癌低剂量CT筛查影像组学",
-          "desc": "特征可变性与泛化能力",
-          "evidence": [
-            {
-              "quote": "本课题针对低剂量CT（LDCT）肺癌筛查中肺结节影像组学特征变异性高、模型泛化能力不足的核心问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2629,
-                "end_char": 2676
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-38e3cfd07106",
-          "name": "影像组学特征变异性高、模型泛化能力不足",
-          "desc": "核心问题",
-          "evidence": [
-            {
-              "quote": "本课题针对低剂量CT（LDCT）肺癌筛查中肺结节影像组学特征变异性高、模型泛化能力不足的核心问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2629,
-                "end_char": 2676
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-0cd4e01b52df",
-          "name": "ComBat算法多中心数据标准化",
-          "desc": "校正体素大小批次效应",
-          "evidence": [
-            {
-              "quote": "针对体素大小差异导致的特征批次效应，引入ComBat算法进行校正",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2769,
-                "end_char": 2800
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-95653ea145e8",
+      "name": "肺癌低剂量CT筛查影像组学",
+      "desc": "特征可变性与泛化能力",
+      "evidence": [
+       {
+        "quote": "本课题针对低剂量CT（LDCT）肺癌筛查中肺结节影像组学特征变异性高、模型泛化能力不足的核心问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2629,
+         "end_char": 2676
         },
-        {
-          "id": "item-8d7ba8a0288c",
-          "name": "高稳定性影像组学特征子集筛选",
-          "desc": "466个稳定特征",
-          "evidence": [
-            {
-              "quote": "明确了层厚、视野、低剂量、CT间扫描为关键变异源，并筛选出466个稳定组学特征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2912,
-                "end_char": 2950
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-26b65b2c3ca8",
-          "name": "稳定特征与Lung-RADS融合联合诊断模型",
-          "desc": "良恶性肺结节鉴别",
-          "evidence": [
-            {
-              "quote": "创新性地将稳定特征子集与Lung-RADS分级系统融合，构建联合诊断模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3058,
-                "end_char": 3093
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "12a56ac9fb7493ed2168"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cfcd649e2312",
-          "name": "ComBat提升再现性特征比例",
-          "desc": "32.31%提升至90.96%",
-          "evidence": [
-            {
-              "quote": "该算法将临床数据中再现性优异的特征比例从32.31%提升至90.96%",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2813,
-                "end_char": 2847
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-38e3cfd07106",
+      "name": "影像组学特征变异性高、模型泛化能力不足",
+      "desc": "核心问题",
+      "evidence": [
+       {
+        "quote": "本课题针对低剂量CT（LDCT）肺癌筛查中肺结节影像组学特征变异性高、模型泛化能力不足的核心问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2629,
+         "end_char": 2676
         },
-        {
-          "id": "item-210ba2509f4c",
-          "name": "联合诊断模型外部验证AUC",
-          "desc": "0.785",
-          "evidence": [
-            {
-              "quote": "在良恶性肺结节鉴别中，该模型在高度异质性外部验证集上的效能（AUC=0.785）显著超越单一方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3095,
-                "end_char": 3142
-              },
-              "version": "12a56ac9fb7493ed2168"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "12a56ac9fb7493ed2168"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-0cd4e01b52df",
+      "name": "ComBat算法多中心数据标准化",
+      "desc": "校正体素大小批次效应",
+      "evidence": [
+       {
+        "quote": "针对体素大小差异导致的特征批次效应，引入ComBat算法进行校正",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2769,
+         "end_char": 2800
+        },
+        "version": "12a56ac9fb7493ed2168"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-8d7ba8a0288c",
+      "name": "高稳定性影像组学特征子集筛选",
+      "desc": "466个稳定特征",
+      "evidence": [
+       {
+        "quote": "明确了层厚、视野、低剂量、CT间扫描为关键变异源，并筛选出466个稳定组学特征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2912,
+         "end_char": 2950
+        },
+        "version": "12a56ac9fb7493ed2168"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-26b65b2c3ca8",
+      "name": "稳定特征与Lung-RADS融合联合诊断模型",
+      "desc": "良恶性肺结节鉴别",
+      "evidence": [
+       {
+        "quote": "创新性地将稳定特征子集与Lung-RADS分级系统融合，构建联合诊断模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3058,
+         "end_char": 3093
+        },
+        "version": "12a56ac9fb7493ed2168"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cfcd649e2312",
+      "name": "ComBat提升再现性特征比例",
+      "desc": "32.31%提升至90.96%",
+      "evidence": [
+       {
+        "quote": "该算法将临床数据中再现性优异的特征比例从32.31%提升至90.96%",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2813,
+         "end_char": 2847
+        },
+        "version": "12a56ac9fb7493ed2168"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-210ba2509f4c",
+      "name": "联合诊断模型外部验证AUC",
+      "desc": "0.785",
+      "evidence": [
+       {
+        "quote": "在良恶性肺结节鉴别中，该模型在高度异质性外部验证集上的效能（AUC=0.785）显著超越单一方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3095,
+         "end_char": 3142
+        },
+        "version": "12a56ac9fb7493ed2168"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Repeatability and Reproducibility of Computed Tomography Radiomics for Pulmonary Nodules A Multicenter Phantom Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Peng Xueqing;Yang Shuyi;Zhou Lingxiao;Mei Yu;Shi Lili;Zhang Rengyin;Shan Fei;Liu Lei",
-      "id": "out-f5b9fa95896b",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Repeatability and Reproducibility of Computed Tomography Radiomics for Pulmonary Nodules A Multicenter Phantom Study — Peng Xueqing;Yang Shuyi;Zhou Lingxiao;Mei Yu;Shi Lili;Zhang Rengyin;Shan Fei;Liu Lei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3380,
-            "end_char": 3589
-          },
-          "version": "12a56ac9fb7493ed2168"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Deep Learning Model for Preoperative Prediction of Lymph Node Metastasis in cT1-Stage Lung Adenocarcinoma: A Multicenter External Validation Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yan Qinqin;Wei Ying;Cheng Zenghui;Xue Zhong;Shi Feng;Yang Shan;Zhang Zhiyong;Yan Fuhua;Shan Fei",
-      "id": "out-80cd16b889fa",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Deep Learning Model for Preoperative Prediction of Lymph Node Metastasis in cT1-Stage Lung Adenocarcinoma: A Multicenter External Validation Study — Yan Qinqin;Wei Ying;Cheng Zenghui;Xue Zhong;Shi Feng;Yang Shan;Zhang Zhiyong;Yan Fuhua;Shan Fei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3594,
-            "end_char": 3846
-          },
-          "version": "12a56ac9fb7493ed2168"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Optimization and validation of voxel size-related radiomics variability by combatting batch effect harmonization in pulmonary nodules: a phantom and clinical study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhuo Yaoyao;Shen Jie;Zhan Yi;Tian Ye;Yu Mingfeng;Yang Shuyi;Ye Peiyan;Fan Li;Zhang Zhiyong;Shan Fei",
-      "id": "out-377e71e06bd2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Optimization and validation of voxel size-related radiomics variability by combatting batch effect harmonization in pulmonary nodules: a phantom and clinical study — Zhuo Yaoyao;Shen Jie;Zhan Yi;Tian Ye;Yu Mingfeng;Yang Shuyi;Ye Peiyan;Fan Li;Zhang Zhiyong;Shan Fei",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3851,
-            "end_char": 4122
-          },
-          "version": "12a56ac9fb7493ed2168"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Sensitivity and specificity of magnetic resonance imaging in routine diagnosis of pulmonary lesions: a comparison with computed tomography",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yang Shuyi;Shan Fei;Liu Tiefu;Wang Qingle;Haoling Zhang;Zhang Xingwei;Shan Yang;Zhiyong Zhang",
-      "id": "out-f7486164c904",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Sensitivity and specificity of magnetic resonance imaging in routine diagnosis of pulmonary lesions: a comparison with computed tomography — Yang Shuyi;Shan Fei;Liu Tiefu;Wang Qingle;Haoling Zhang;Zhang Xingwei;Shan Yang;Zhiyong Zhang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4127,
-            "end_char": 4367
-          },
-          "version": "12a56ac9fb7493ed2168"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Repeatability and Reproducibility of Computed Tomography Radiomics for Pulmonary Nodules A Multicenter Phantom Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Peng Xueqing;Yang Shuyi;Zhou Lingxiao;Mei Yu;Shi Lili;Zhang Rengyin;Shan Fei;Liu Lei",
+    "id": "out-f5b9fa95896b",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Repeatability and Reproducibility of Computed Tomography Radiomics for Pulmonary Nodules A Multicenter Phantom Study — Peng Xueqing;Yang Shuyi;Zhou Lingxiao;Mei Yu;Shi Lili;Zhang Rengyin;Shan Fei;Liu Lei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3380,
+       "end_char": 3589
+      },
+      "version": "12a56ac9fb7493ed2168"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Deep Learning Model for Preoperative Prediction of Lymph Node Metastasis in cT1-Stage Lung Adenocarcinoma: A Multicenter External Validation Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yan Qinqin;Wei Ying;Cheng Zenghui;Xue Zhong;Shi Feng;Yang Shan;Zhang Zhiyong;Yan Fuhua;Shan Fei",
+    "id": "out-80cd16b889fa",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Deep Learning Model for Preoperative Prediction of Lymph Node Metastasis in cT1-Stage Lung Adenocarcinoma: A Multicenter External Validation Study — Yan Qinqin;Wei Ying;Cheng Zenghui;Xue Zhong;Shi Feng;Yang Shan;Zhang Zhiyong;Yan Fuhua;Shan Fei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3594,
+       "end_char": 3846
+      },
+      "version": "12a56ac9fb7493ed2168"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Optimization and validation of voxel size-related radiomics variability by combatting batch effect harmonization in pulmonary nodules: a phantom and clinical study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhuo Yaoyao;Shen Jie;Zhan Yi;Tian Ye;Yu Mingfeng;Yang Shuyi;Ye Peiyan;Fan Li;Zhang Zhiyong;Shan Fei",
+    "id": "out-377e71e06bd2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Optimization and validation of voxel size-related radiomics variability by combatting batch effect harmonization in pulmonary nodules: a phantom and clinical study — Zhuo Yaoyao;Shen Jie;Zhan Yi;Tian Ye;Yu Mingfeng;Yang Shuyi;Ye Peiyan;Fan Li;Zhang Zhiyong;Shan Fei",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3851,
+       "end_char": 4122
+      },
+      "version": "12a56ac9fb7493ed2168"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Sensitivity and specificity of magnetic resonance imaging in routine diagnosis of pulmonary lesions: a comparison with computed tomography",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yang Shuyi;Shan Fei;Liu Tiefu;Wang Qingle;Haoling Zhang;Zhang Xingwei;Shan Yang;Zhiyong Zhang",
+    "id": "out-f7486164c904",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Sensitivity and specificity of magnetic resonance imaging in routine diagnosis of pulmonary lesions: a comparison with computed tomography — Yang Shuyi;Shan Fei;Liu Tiefu;Wang Qingle;Haoling Zhang;Zhang Xingwei;Shan Yang;Zhiyong Zhang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4127,
+       "end_char": 4367
+      },
+      "version": "12a56ac9fb7493ed2168"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
-    },
-    "consistent": true
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "12a56ac9fb7493ed2168",
+ "source": {
+  "rel": "2022_2025_82172030_单飞_肺癌低剂量CT影像组学特征可变性优化的关键技术研究.md",
+  "title": "2022_2025_82172030_单飞_肺癌低剂量CT影像组学特征可变性优化的关键技术研究",
+  "kind": "text",
+  "sha256": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.226863+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82172030_单飞_肺癌低剂量CT影像组学特征可变性优化的关键技术研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+  "text_sha256": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "肺癌低剂量CT影像组学特征可变性优化的关键技术研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "# 肺癌低剂量CT影像组学特征可变性优化的关键技术研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82172030",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82172030",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 218",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "复旦大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 复旦大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "单飞",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 单飞",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2022-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82172030"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 55.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:28:13.805985+00:00",
+   "ended_at": "2026-12-04T03:28:41.629799+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "95e91c588943ce16f83af4fa46eab9593139bf98e20b543f640157864d2036f3",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:28:41.635889+00:00"
 }

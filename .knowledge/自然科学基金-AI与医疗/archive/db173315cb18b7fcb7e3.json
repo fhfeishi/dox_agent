@@ -1,356 +1,485 @@
 {
-  "doc_id": "db173315cb18b7fcb7e3",
-  "version": "3630d888fd4635bdfa7f",
-  "source_hash": "5888324aa6d43d15a6fc865fa1a789df2e6e99a85acdd48766e2a483de41b4c2",
+ "doc_id": "db173315cb18b7fcb7e3",
+ "version": "3630d888fd4635bdfa7f",
+ "source_hash": "5888324aa6d43d15a6fc865fa1a789df2e6e99a85acdd48766e2a483de41b4c2",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T11:41:56.061586+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-88bb689eb94c",
-          "name": "乳腺癌多模态影像生物学特性预测",
-          "desc": "FFDM、DBT、MRI与超声",
-          "evidence": [
-            {
-              "quote": "本项目系统整合乳腺X线摄影（FFDM）、断层摄影（DBT）、MRI及超声多模态数据",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2469,
-                "end_char": 2509
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-23695e6b3df1",
-          "name": "术前无创精准评价乳腺癌生物学特性",
-          "desc": "临床影像只能模糊半定量评估",
-          "evidence": [
-            {
-              "quote": "如何在术前对其进行无创、精准评价一直是临床工作的重要挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 738,
-                "end_char": 765
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c259d41ef97d",
-          "name": "融合Gabor滤波器、收敛测度与自适应感受野的DBT CADe模型",
-          "desc": "非典型结构扭曲检测",
-          "evidence": [
-            {
-              "quote": "提出融合Gabor滤波器、收敛测度及自适应感受野的深度学习CADe模型",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2615,
-                "end_char": 2649
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-88bb689eb94c",
+      "name": "乳腺癌多模态影像生物学特性预测",
+      "desc": "FFDM、DBT、MRI与超声",
+      "evidence": [
+       {
+        "quote": "本项目系统整合乳腺X线摄影（FFDM）、断层摄影（DBT）、MRI及超声多模态数据",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2469,
+         "end_char": 2509
         },
-        {
-          "id": "item-efa7435ddc56",
-          "name": "多时序VGG-LSTM模型",
-          "desc": "整合DCE-MRI多时间点影像",
-          "evidence": [
-            {
-              "quote": "研发多时序特征融合的VGG-LSTM模型，整合DCE-MRI多时间点影像及临床特征",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2785,
-                "end_char": 2825
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-05e926b52b63",
-          "name": "多尺度级联网络MSCN等梯度引导生成式模型",
-          "desc": "DBT与FFDM影像转换",
-          "evidence": [
-            {
-              "quote": "设计多尺度级联网络（MSCN）等 两 类梯度引导生成式模型，实现DBT与FFDM影像高质量单向转换",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2945,
-                "end_char": 2993
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "3630d888fd4635bdfa7f"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-01b198686289",
-          "name": "pCR预测AUC",
-          "desc": "0.927",
-          "evidence": [
-            {
-              "quote": "乳腺癌新辅助化疗病理完全缓解（pCR）预测AUC达 0.927",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2827,
-                "end_char": 2857
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-23695e6b3df1",
+      "name": "术前无创精准评价乳腺癌生物学特性",
+      "desc": "临床影像只能模糊半定量评估",
+      "evidence": [
+       {
+        "quote": "如何在术前对其进行无创、精准评价一直是临床工作的重要挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 738,
+         "end_char": 765
         },
-        {
-          "id": "item-22b21e9a2325",
-          "name": "论文与专利",
-          "desc": "论文12篇，专家共识1篇，授权发明专利1项",
-          "evidence": [
-            {
-              "quote": "项目执行期间发表学术论文12篇，专家共识1篇，授权发明专利1项",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3158,
-                "end_char": 3188
-              },
-              "version": "3630d888fd4635bdfa7f"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "3630d888fd4635bdfa7f"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c259d41ef97d",
+      "name": "融合Gabor滤波器、收敛测度与自适应感受野的DBT CADe模型",
+      "desc": "非典型结构扭曲检测",
+      "evidence": [
+       {
+        "quote": "提出融合Gabor滤波器、收敛测度及自适应感受野的深度学习CADe模型",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2615,
+         "end_char": 2649
+        },
+        "version": "3630d888fd4635bdfa7f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-efa7435ddc56",
+      "name": "多时序VGG-LSTM模型",
+      "desc": "整合DCE-MRI多时间点影像",
+      "evidence": [
+       {
+        "quote": "研发多时序特征融合的VGG-LSTM模型，整合DCE-MRI多时间点影像及临床特征",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2785,
+         "end_char": 2825
+        },
+        "version": "3630d888fd4635bdfa7f"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-05e926b52b63",
+      "name": "多尺度级联网络MSCN等梯度引导生成式模型",
+      "desc": "DBT与FFDM影像转换",
+      "evidence": [
+       {
+        "quote": "设计多尺度级联网络（MSCN）等 两 类梯度引导生成式模型，实现DBT与FFDM影像高质量单向转换",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2945,
+         "end_char": 2993
+        },
+        "version": "3630d888fd4635bdfa7f"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-01b198686289",
+      "name": "pCR预测AUC",
+      "desc": "0.927",
+      "evidence": [
+       {
+        "quote": "乳腺癌新辅助化疗病理完全缓解（pCR）预测AUC达 0.927",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2827,
+         "end_char": 2857
+        },
+        "version": "3630d888fd4635bdfa7f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-22b21e9a2325",
+      "name": "论文与专利",
+      "desc": "论文12篇，专家共识1篇，授权发明专利1项",
+      "evidence": [
+       {
+        "quote": "项目执行期间发表学术论文12篇，专家共识1篇，授权发明专利1项",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3158,
+         "end_char": 3188
+        },
+        "version": "3630d888fd4635bdfa7f"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dihydroartemisinin enhances the radiosensitivity of breast cancer by targeting ferroptosis signaling pathway through hsa_circ_0001610",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhang Yiwen;Cao Shuyi;Zeng Fengxia;Pan Derun;Cai Longmei;Zhou Yingying;Wang Hongmei;Qin Genggeng;Zhang Chao;Chen Weiguo",
-      "id": "out-cd77e0c3746d",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Dihydroartemisinin enhances the radiosensitivity of breast cancer by targeting ferroptosis signaling pathway through hsa_circ_0001610 — Zhang Yiwen;Cao Shuyi;Zeng Fengxia;Pan Derun;Cai Longmei;Zhou Yingying;Wang Hongmei;Qin Genggeng;Zhang Chao;Chen Weiguo",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3306,
-            "end_char": 3567
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "几何模型匹配乳腺头足位与内外斜位X线片所示病灶",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪思娜;秦耿耿;曾辉;徐泽园;徐维敏;文婵娟;潘德润;陈卫国",
-      "id": "out-77b2b2f614b3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 几何模型匹配乳腺头足位与内外斜位X线片所示病灶 — 汪思娜;秦耿耿;曾辉;徐泽园;徐维敏;文婵娟;潘德润;陈卫国",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3572,
-            "end_char": 3634
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于双模态乳腺影像特征的HER2表达状态多分类机器学习预测模型构建及可解释性分析研究",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "舒予静;何子龙;曾伟雄;刘家玲;郭丫丫;陈卫国",
-      "id": "out-15e87d25a43c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 基于双模态乳腺影像特征的HER2表达状态多分类机器学习预测模型构建及可解释性分析研究 — 舒予静;何子龙;曾伟雄;刘家玲;郭丫丫;陈卫国",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3639,
-            "end_char": 3713
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "人工智能技术在乳腺结构扭曲检出中的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘家玲;何子龙;陈卫国",
-      "id": "out-d81f3844819e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 人工智能技术在乳腺结构扭曲检出中的研究进展 — 刘家玲;何子龙;陈卫国",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3718,
-            "end_char": 3759
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Contrast-enhanced mammography-based interpretable machine learning model for the prediction of the molecular subtype breast cancers",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Ma Mengwei;Xu Weimin;Yang Jun;Zheng Bowen;Wen Chanjuan;Wang Sina;Xu Zeyuan;Qin Genggeng;Chen Weiguo",
-      "id": "out-952817c316cb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Contrast-enhanced mammography-based interpretable machine learning model for the prediction of the molecular subtype breast cancers — Ma Mengwei;Xu Weimin;Yang Jun;Zheng Bowen;Wen Chanjuan;Wang Sina;Xu Zeyuan;Qin Genggeng;Chen Weiguo",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3764,
-            "end_char": 4003
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "对比增强能谱乳腺X线摄影量化参数联合强化特点鉴别乳腺良、恶性肿块",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "徐维敏;郑博文;秦耿耿;文婵娟;汪思娜;徐泽园;吴杰芳;陈卫国",
-      "id": "out-a562fb542b82",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 对比增强能谱乳腺X线摄影量化参数联合强化特点鉴别乳腺良、恶性肿块 — 徐维敏;郑博文;秦耿耿;文婵娟;汪思娜;徐泽园;吴杰芳;陈卫国",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4008,
-            "end_char": 4080
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "乳腺X线征象解读与典型病例图谱",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "陈卫国;曾辉;汪思娜;徐泽园;何子龙",
-      "id": "out-3c7346948255",
-      "evidence": [
-        {
-          "quote": "[专著] 乳腺X线征象解读与典型病例图谱 — 陈卫国;曾辉;汪思娜;徐泽园;何子龙",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4085,
-            "end_char": 4125
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "乳腺影像诊断学",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "彭卫军;汪登斌;顾雅佳;刘佩芳;何之彦;于韬;刘万花;李静;宋少莉;杨帆;杨晓棠;陈卫国;秦乃姗",
-      "id": "out-4414062ce2b1",
-      "evidence": [
-        {
-          "quote": "[专著] 乳腺影像诊断学 — 彭卫军;汪登斌;顾雅佳;刘佩芳;何之彦;于韬;刘万花;李静;宋少莉;杨帆;杨晓棠;陈卫国;秦乃姗",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4130,
-            "end_char": 4192
-          },
-          "version": "3630d888fd4635bdfa7f"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dihydroartemisinin enhances the radiosensitivity of breast cancer by targeting ferroptosis signaling pathway through hsa_circ_0001610",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhang Yiwen;Cao Shuyi;Zeng Fengxia;Pan Derun;Cai Longmei;Zhou Yingying;Wang Hongmei;Qin Genggeng;Zhang Chao;Chen Weiguo",
+    "id": "out-cd77e0c3746d",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Dihydroartemisinin enhances the radiosensitivity of breast cancer by targeting ferroptosis signaling pathway through hsa_circ_0001610 — Zhang Yiwen;Cao Shuyi;Zeng Fengxia;Pan Derun;Cai Longmei;Zhou Yingying;Wang Hongmei;Qin Genggeng;Zhang Chao;Chen Weiguo",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3306,
+       "end_char": 3567
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "几何模型匹配乳腺头足位与内外斜位X线片所示病灶",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪思娜;秦耿耿;曾辉;徐泽园;徐维敏;文婵娟;潘德润;陈卫国",
+    "id": "out-77b2b2f614b3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 几何模型匹配乳腺头足位与内外斜位X线片所示病灶 — 汪思娜;秦耿耿;曾辉;徐泽园;徐维敏;文婵娟;潘德润;陈卫国",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3572,
+       "end_char": 3634
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于双模态乳腺影像特征的HER2表达状态多分类机器学习预测模型构建及可解释性分析研究",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "舒予静;何子龙;曾伟雄;刘家玲;郭丫丫;陈卫国",
+    "id": "out-15e87d25a43c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 基于双模态乳腺影像特征的HER2表达状态多分类机器学习预测模型构建及可解释性分析研究 — 舒予静;何子龙;曾伟雄;刘家玲;郭丫丫;陈卫国",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3639,
+       "end_char": 3713
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "人工智能技术在乳腺结构扭曲检出中的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘家玲;何子龙;陈卫国",
+    "id": "out-d81f3844819e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 人工智能技术在乳腺结构扭曲检出中的研究进展 — 刘家玲;何子龙;陈卫国",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3718,
+       "end_char": 3759
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Contrast-enhanced mammography-based interpretable machine learning model for the prediction of the molecular subtype breast cancers",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Ma Mengwei;Xu Weimin;Yang Jun;Zheng Bowen;Wen Chanjuan;Wang Sina;Xu Zeyuan;Qin Genggeng;Chen Weiguo",
+    "id": "out-952817c316cb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Contrast-enhanced mammography-based interpretable machine learning model for the prediction of the molecular subtype breast cancers — Ma Mengwei;Xu Weimin;Yang Jun;Zheng Bowen;Wen Chanjuan;Wang Sina;Xu Zeyuan;Qin Genggeng;Chen Weiguo",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3764,
+       "end_char": 4003
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "对比增强能谱乳腺X线摄影量化参数联合强化特点鉴别乳腺良、恶性肿块",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "徐维敏;郑博文;秦耿耿;文婵娟;汪思娜;徐泽园;吴杰芳;陈卫国",
+    "id": "out-a562fb542b82",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 对比增强能谱乳腺X线摄影量化参数联合强化特点鉴别乳腺良、恶性肿块 — 徐维敏;郑博文;秦耿耿;文婵娟;汪思娜;徐泽园;吴杰芳;陈卫国",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4008,
+       "end_char": 4080
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "乳腺X线征象解读与典型病例图谱",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "陈卫国;曾辉;汪思娜;徐泽园;何子龙",
+    "id": "out-3c7346948255",
+    "evidence": [
+     {
+      "quote": "[专著] 乳腺X线征象解读与典型病例图谱 — 陈卫国;曾辉;汪思娜;徐泽园;何子龙",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4085,
+       "end_char": 4125
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "乳腺影像诊断学",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "彭卫军;汪登斌;顾雅佳;刘佩芳;何之彦;于韬;刘万花;李静;宋少莉;杨帆;杨晓棠;陈卫国;秦乃姗",
+    "id": "out-4414062ce2b1",
+    "evidence": [
+     {
+      "quote": "[专著] 乳腺影像诊断学 — 彭卫军;汪登斌;顾雅佳;刘佩芳;何之彦;于韬;刘万花;李静;宋少莉;杨帆;杨晓棠;陈卫国;秦乃姗",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4130,
+       "end_char": 4192
+      },
+      "version": "3630d888fd4635bdfa7f"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 6,
-        "extracted": 6
-      },
-      "奖励/专著": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 6,
+     "extracted": 6
     },
-    "consistent": true
+    "奖励/专著": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "3630d888fd4635bdfa7f",
+ "source": {
+  "rel": "2022_2025_82171929_陈卫国_基于不同尺度分辨率的超像素描述子对乳腺癌生物学特性的预测研究.md",
+  "title": "2022_2025_82171929_陈卫国_基于不同尺度分辨率的超像素描述子对乳腺癌生物学特性的预测研究",
+  "kind": "text",
+  "sha256": "5888324aa6d43d15a6fc865fa1a789df2e6e99a85acdd48766e2a483de41b4c2",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:05.068006+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171929_陈卫国_基于不同尺度分辨率的超像素描述子对乳腺癌生物学特性的预测研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "5888324aa6d43d15a6fc865fa1a789df2e6e99a85acdd48766e2a483de41b4c2",
+  "text_sha256": "5888324aa6d43d15a6fc865fa1a789df2e6e99a85acdd48766e2a483de41b4c2",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82171929_陈卫国_基于不同尺度分辨率的超像素描述子对乳腺癌生物学特性的预测研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82171929",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "陈卫国",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171929"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:40:00.059212+00:00",
+   "ended_at": "2026-12-04T03:40:00.059232+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:40:00.065233+00:00"
 }

@@ -1,251 +1,450 @@
 {
-  "doc_id": "504d0a6c38fc9bad66e9",
-  "version": "8084bd51f087d3a3e611",
-  "source_hash": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+ "doc_id": "504d0a6c38fc9bad66e9",
+ "version": "8084bd51f087d3a3e611",
+ "source_hash": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:41:37.700213+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4b18b93bcdef",
-          "name": "鼻咽癌免疫治疗预后预测",
-          "desc": "PD1/PD-L1抑制剂改善预后",
-          "evidence": [
-            {
-              "quote": "PD1/PD-L1抑制剂免疫治疗成功改善晚期鼻咽癌患者预后",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2841,
-                "end_char": 2869
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5d4c9e6a57cb",
-          "name": "超过60%患者未能从免疫治疗获益",
-          "desc": "需识别潜在获益人群",
-          "evidence": [
-            {
-              "quote": "超过60%的患者未能从免疫治疗中获益，准确识别免疫治疗潜在获益人群是亟待解决的临床问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2873,
-                "end_char": 2915
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3302deb41205",
-          "name": "多模态MRI影像组学标签",
-          "desc": "预测免疫治疗客观缓解",
-          "evidence": [
-            {
-              "quote": "基于多模态MRI影像组学特征构建的影像组学标签与鼻咽癌免疫治疗应答密切相关",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3233,
-                "end_char": 3269
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4b18b93bcdef",
+      "name": "鼻咽癌免疫治疗预后预测",
+      "desc": "PD1/PD-L1抑制剂改善预后",
+      "evidence": [
+       {
+        "quote": "PD1/PD-L1抑制剂免疫治疗成功改善晚期鼻咽癌患者预后",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2841,
+         "end_char": 2869
         },
-        {
-          "id": "item-5c270e6a4c27",
-          "name": "定量ADC评估PD-L1表达",
-          "desc": "ADC值负相关",
-          "evidence": [
-            {
-              "quote": "磁共振定量表观扩散系数（ADC）在与鼻咽癌PD-L1表达分数呈显著负相关性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3105,
-                "end_char": 3141
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ],
-          "role": "关键创新"
-        },
-        {
-          "id": "item-b740571ed0b1",
-          "name": "HSL-Net鼻咽癌MRI分割网络",
-          "desc": "全局引导状态空间网络与大核卷积",
-          "evidence": [
-            {
-              "quote": "我们提出一种名为HSL-Net（Holistically guided State-space Network with Large-Kernel Convolutions）的深度学习架构",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3430,
-                "end_char": 3523
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "8084bd51f087d3a3e611"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7039a6ea4f15",
-          "name": "影像组学标签预测客观缓解",
-          "desc": "训练集0.790、验证集0.735，优于PD-L1评分",
-          "evidence": [
-            {
-              "quote": "在训练集与验证集中，影像组学标签预测免疫治疗客观缓解的AUC为分别0.790和0.735，其预测性能显著高于PD-L1表达评分",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3271,
-                "end_char": 3333
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5d4c9e6a57cb",
+      "name": "超过60%患者未能从免疫治疗获益",
+      "desc": "需识别潜在获益人群",
+      "evidence": [
+       {
+        "quote": "超过60%的患者未能从免疫治疗中获益，准确识别免疫治疗潜在获益人群是亟待解决的临床问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2873,
+         "end_char": 2915
         },
-        {
-          "id": "item-054645413e5b",
-          "name": "HSL-Net分割与预测",
-          "desc": "平均Dice 73.21%，复发预测准确率96.0%",
-          "evidence": [
-            {
-              "quote": "HSL-Net在图像分割任务上的平均Dice系数达到73.21%，HD95误差为3.24mm，优于传统的卷积神经网络算法，且在预后复发预测任务中达到了 96.0% 的分类准确率",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3525,
-                "end_char": 3612
-              },
-              "version": "8084bd51f087d3a3e611"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "8084bd51f087d3a3e611"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3302deb41205",
+      "name": "多模态MRI影像组学标签",
+      "desc": "预测免疫治疗客观缓解",
+      "evidence": [
+       {
+        "quote": "基于多模态MRI影像组学特征构建的影像组学标签与鼻咽癌免疫治疗应答密切相关",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3233,
+         "end_char": 3269
+        },
+        "version": "8084bd51f087d3a3e611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-5c270e6a4c27",
+      "name": "定量ADC评估PD-L1表达",
+      "desc": "ADC值负相关",
+      "evidence": [
+       {
+        "quote": "磁共振定量表观扩散系数（ADC）在与鼻咽癌PD-L1表达分数呈显著负相关性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3105,
+         "end_char": 3141
+        },
+        "version": "8084bd51f087d3a3e611"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-b740571ed0b1",
+      "name": "HSL-Net鼻咽癌MRI分割网络",
+      "desc": "全局引导状态空间网络与大核卷积",
+      "evidence": [
+       {
+        "quote": "我们提出一种名为HSL-Net（Holistically guided State-space Network with Large-Kernel Convolutions）的深度学习架构",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3430,
+         "end_char": 3523
+        },
+        "version": "8084bd51f087d3a3e611"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7039a6ea4f15",
+      "name": "影像组学标签预测客观缓解",
+      "desc": "训练集0.790、验证集0.735，优于PD-L1评分",
+      "evidence": [
+       {
+        "quote": "在训练集与验证集中，影像组学标签预测免疫治疗客观缓解的AUC为分别0.790和0.735，其预测性能显著高于PD-L1表达评分",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3271,
+         "end_char": 3333
+        },
+        "version": "8084bd51f087d3a3e611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-054645413e5b",
+      "name": "HSL-Net分割与预测",
+      "desc": "平均Dice 73.21%，复发预测准确率96.0%",
+      "evidence": [
+       {
+        "quote": "HSL-Net在图像分割任务上的平均Dice系数达到73.21%，HD95误差为3.24mm，优于传统的卷积神经网络算法，且在预后复发预测任务中达到了 96.0% 的分类准确率",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3525,
+         "end_char": 3612
+        },
+        "version": "8084bd51f087d3a3e611"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Reproducibility and usefulness of quantitative apparent diffusion coefficient measurements for predicting program death-ligand 1 expression in nasopharyngeal carcinoma",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xi Zhong;Li Li;Jinxue Yin;Yuanlin Chen;Xin Xin;Lanlan Yu;Yongfang Tang;Jiangyu Zhang;Jiansheng Li",
-      "id": "out-fdf78f357404",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Reproducibility and usefulness of quantitative apparent diffusion coefficient measurements for predicting program death-ligand 1 expression in nasopharyngeal carcinoma — Xi Zhong;Li Li;Jinxue Yin;Yuanlin Chen;Xin Xin;Lanlan Yu;Yongfang Tang;Jiangyu Zhang;Jiansheng Li",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3812,
-            "end_char": 4085
-          },
-          "version": "8084bd51f087d3a3e611"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prediction of immunotherapy response in nasopharyngeal carcinoma: a comparative study using MRI-based radiomics signature and programmed cell death ligand 1 expression score",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Mai Hui;Li Li;Xin Xin;Jiang Zhike;Tang Yongfang;Huang Jie;Lei Yanxing;Chen Lianzhi;Dong Tianfa;Zhong Xi",
-      "id": "out-e5509662f26c",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prediction of immunotherapy response in nasopharyngeal carcinoma: a comparative study using MRI-based radiomics signature and programmed cell death ligand 1 expression score — Mai Hui;Li Li;Xin Xin;Jiang Zhike;Tang Yongfang;Huang Jie;Lei Yanxing;Chen Lianzhi;Dong Tianfa;Zhong Xi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4090,
-            "end_char": 4375
-          },
-          "version": "8084bd51f087d3a3e611"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "胃部图像分析方法、系统、装置及存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "钟熹;梁家铭;戴立欢;易煊;邱力;刘嘉文;蔡宏民;冷启彬",
-      "id": "out-b35f0d8b245e",
-      "evidence": [
-        {
-          "quote": "[专利] 胃部图像分析方法、系统、装置及存储介质 — 钟熹;梁家铭;戴立欢;易煊;邱力;刘嘉文;蔡宏民;冷启彬",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4380,
-            "end_char": 4434
-          },
-          "version": "8084bd51f087d3a3e611"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Reproducibility and usefulness of quantitative apparent diffusion coefficient measurements for predicting program death-ligand 1 expression in nasopharyngeal carcinoma",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xi Zhong;Li Li;Jinxue Yin;Yuanlin Chen;Xin Xin;Lanlan Yu;Yongfang Tang;Jiangyu Zhang;Jiansheng Li",
+    "id": "out-fdf78f357404",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Reproducibility and usefulness of quantitative apparent diffusion coefficient measurements for predicting program death-ligand 1 expression in nasopharyngeal carcinoma — Xi Zhong;Li Li;Jinxue Yin;Yuanlin Chen;Xin Xin;Lanlan Yu;Yongfang Tang;Jiangyu Zhang;Jiansheng Li",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3812,
+       "end_char": 4085
+      },
+      "version": "8084bd51f087d3a3e611"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prediction of immunotherapy response in nasopharyngeal carcinoma: a comparative study using MRI-based radiomics signature and programmed cell death ligand 1 expression score",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Mai Hui;Li Li;Xin Xin;Jiang Zhike;Tang Yongfang;Huang Jie;Lei Yanxing;Chen Lianzhi;Dong Tianfa;Zhong Xi",
+    "id": "out-e5509662f26c",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prediction of immunotherapy response in nasopharyngeal carcinoma: a comparative study using MRI-based radiomics signature and programmed cell death ligand 1 expression score — Mai Hui;Li Li;Xin Xin;Jiang Zhike;Tang Yongfang;Huang Jie;Lei Yanxing;Chen Lianzhi;Dong Tianfa;Zhong Xi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4090,
+       "end_char": 4375
+      },
+      "version": "8084bd51f087d3a3e611"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "胃部图像分析方法、系统、装置及存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "钟熹;梁家铭;戴立欢;易煊;邱力;刘嘉文;蔡宏民;冷启彬",
+    "id": "out-b35f0d8b245e",
+    "evidence": [
+     {
+      "quote": "[专利] 胃部图像分析方法、系统、装置及存储介质 — 钟熹;梁家铭;戴立欢;易煊;邱力;刘嘉文;蔡宏民;冷启彬",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4380,
+       "end_char": 4434
+      },
+      "version": "8084bd51f087d3a3e611"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "8084bd51f087d3a3e611",
+ "source": {
+  "rel": "2023_2025_82202263_钟熹_基于深度学习的多尺度组学模型量化预测鼻咽癌免疫治疗预后研究.md",
+  "title": "2023_2025_82202263_钟熹_基于深度学习的多尺度组学模型量化预测鼻咽癌免疫治疗预后研究",
+  "kind": "text",
+  "sha256": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:07.060114+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202263_钟熹_基于深度学习的多尺度组学模型量化预测鼻咽癌免疫治疗预后研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+  "text_sha256": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于深度学习的多尺度组学模型量化预测鼻咽癌免疫治疗预后研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于深度学习的多尺度组学模型量化预测鼻咽癌免疫治疗预后研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202263",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82202263",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "广州医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 广州医科大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "钟熹",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 钟熹",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202263"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "content",
+    "status": "stated",
+    "confidence": "low"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:56:43.982906+00:00",
+   "ended_at": "2026-12-04T02:57:14.129439+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "9e0144c62a2ca58a8a7b5b2f22785d56f6c8bc51a37e7c30ff7a6481530a52b2",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:57:14.136551+00:00"
 }

@@ -1,362 +1,491 @@
 {
-  "doc_id": "c9af8c0ee206b4027470",
-  "version": "a0a1010deaf13e099c77",
-  "source_hash": "1351fa36a3e463745735e6fe1d2bef90fbe34ea65ccd9327d4f835cd784c1b75",
+ "doc_id": "c9af8c0ee206b4027470",
+ "version": "a0a1010deaf13e099c77",
+ "source_hash": "1351fa36a3e463745735e6fe1d2bef90fbe34ea65ccd9327d4f835cd784c1b75",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:57:24.267044+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-75150d33e79a",
-          "name": "可切除NSCLC新辅助免疫治疗疗效预测",
-          "desc": "治疗前后CT影像组学",
-          "evidence": [
-            {
-              "quote": "本项目聚焦于新辅助免疫治疗的疗效早期预测，开展了4项研究内容",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2958,
-                "end_char": 2987
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7550d5a01cd9",
-          "name": "新辅助免疫治疗没有明确疗效标志物",
-          "desc": "术前早期预测",
-          "evidence": [
-            {
-              "quote": "然而目前新辅助免疫治疗没有明确的疗效标志物",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 733,
-                "end_char": 753
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08633d5fc0b0",
-          "name": "PTVpostRS影像组学标签联合临床特征综合模型",
-          "desc": "预测MPR",
-          "evidence": [
-            {
-              "quote": "其中PTVpostRS在训练集、内部及外部验证集中的AUC值分别为0.680、0.717、0.669",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3055,
-                "end_char": 3104
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-75150d33e79a",
+      "name": "可切除NSCLC新辅助免疫治疗疗效预测",
+      "desc": "治疗前后CT影像组学",
+      "evidence": [
+       {
+        "quote": "本项目聚焦于新辅助免疫治疗的疗效早期预测，开展了4项研究内容",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2958,
+         "end_char": 2987
         },
-        {
-          "id": "item-5cdbf19f43bd",
-          "name": "差分影像组学标签PTVdeltaRSt综合模型",
-          "desc": "预测MPR",
-          "evidence": [
-            {
-              "quote": "其中PTVdeltaRSt在三个数据集中的AUC值分别为0.958、0.831、0.672",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3249,
-                "end_char": 3293
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ],
-          "role": "关键创新"
+        "version": "a0a1010deaf13e099c77"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7550d5a01cd9",
+      "name": "新辅助免疫治疗没有明确疗效标志物",
+      "desc": "术前早期预测",
+      "evidence": [
+       {
+        "quote": "然而目前新辅助免疫治疗没有明确的疗效标志物",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 733,
+         "end_char": 753
         },
-        {
-          "id": "item-94096611dd29",
-          "name": "GTVpostRS与GPTVdeltaRSt预警PD",
-          "desc": "疾病进展",
-          "evidence": [
-            {
-              "quote": "其中GTVpostRS在训练集、内部及外部验证集中的AUC值分别为0.843、0.730、0.728",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3487,
-                "end_char": 3536
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "a0a1010deaf13e099c77"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-36216aad38cd",
-          "name": "差分影像组学综合模型预测MPR",
-          "desc": "AUC 0.958、0.824、0.725",
-          "evidence": [
-            {
-              "quote": "在三个数据集中，综合模型的AUC值分别为0.958、0.824、0.725",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3328,
-                "end_char": 3364
-              },
-              "version": "a0a1010deaf13e099c77"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08633d5fc0b0",
+      "name": "PTVpostRS影像组学标签联合临床特征综合模型",
+      "desc": "预测MPR",
+      "evidence": [
+       {
+        "quote": "其中PTVpostRS在训练集、内部及外部验证集中的AUC值分别为0.680、0.717、0.669",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3055,
+         "end_char": 3104
+        },
+        "version": "a0a1010deaf13e099c77"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-5cdbf19f43bd",
+      "name": "差分影像组学标签PTVdeltaRSt综合模型",
+      "desc": "预测MPR",
+      "evidence": [
+       {
+        "quote": "其中PTVdeltaRSt在三个数据集中的AUC值分别为0.958、0.831、0.672",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3249,
+         "end_char": 3293
+        },
+        "version": "a0a1010deaf13e099c77"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-94096611dd29",
+      "name": "GTVpostRS与GPTVdeltaRSt预警PD",
+      "desc": "疾病进展",
+      "evidence": [
+       {
+        "quote": "其中GTVpostRS在训练集、内部及外部验证集中的AUC值分别为0.843、0.730、0.728",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3487,
+         "end_char": 3536
+        },
+        "version": "a0a1010deaf13e099c77"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-36216aad38cd",
+      "name": "差分影像组学综合模型预测MPR",
+      "desc": "AUC 0.958、0.824、0.725",
+      "evidence": [
+       {
+        "quote": "在三个数据集中，综合模型的AUC值分别为0.958、0.824、0.725",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3328,
+         "end_char": 3364
+        },
+        "version": "a0a1010deaf13e099c77"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CT-Based Intratumoral and Peritumoral Radiomics Nomograms for the Preoperative Prediction of Spread Through Air Spaces in Clinical Stage IA Non-small Cell Lung Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yun Wang;Deng Lyu;Lei Hu;Junhong Wu;Shaofeng Duan;Taohu Zhou;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
-      "id": "out-dbea820a235e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CT-Based Intratumoral and Peritumoral Radiomics Nomograms for the Preoperative Prediction of Spread Through Air Spaces in Clinical Stage IA Non-small Cell Lung Cancer — Yun Wang;Deng Lyu;Lei Hu;Junhong Wu;Shaofeng Duan;Taohu Zhou;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3900,
-            "end_char": 4173
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "非小细胞肺癌免疫相关不良事件的研究进展",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "吕慧媛;涂文婷;张含笑;范丽;刘士远",
-      "id": "out-c4ec28d36a90",
-      "evidence": [
-        {
-          "quote": "[期刊论文] 非小细胞肺癌免疫相关不良事件的研究进展 — 吕慧媛;涂文婷;张含笑;范丽;刘士远",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4178,
-            "end_char": 4224
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Effect of respiratory phase on three-dimensional quantitative parameters of pulmonary subsolid nodules in low-dose computed tomography screening for lung cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Hanxiao Zhang;Wenting Tu;Zhengwei Zhang;Xiuxiu Zhou;Li Fan;Shiyuan Liu",
-      "id": "out-cca5bcd30a80",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Effect of respiratory phase on three-dimensional quantitative parameters of pulmonary subsolid nodules in low-dose computed tomography screening for lung cancer — Hanxiao Zhang;Wenting Tu;Zhengwei Zhang;Xiuxiu Zhou;Li Fan;Shiyuan Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4229,
-            "end_char": 4468
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Nomogram based on clinical characteristics and radiological features for the preoperative prediction of spread through air spaces in patients with clinical stage IA non-small cell lung cancer: a multicenter study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yun Wang;Deng Lyu;Di Zhang;Lei Hu;Junhong Wu;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
-      "id": "out-69eb85213fa4",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Nomogram based on clinical characteristics and radiological features for the preoperative prediction of spread through air spaces in patients with clinical stage IA non-small cell lung cancer: a multicenter study — Yun Wang;Deng Lyu;Di Zhang;Lei Hu;Junhong Wu;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4473,
-            "end_char": 4776
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "CT-Based Radiomic Nomogram for the Prediction of Chronic Obstructive Pulmonary Disease in Patients with Lung cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "TaoHu Zhou;WenTing Tu;Peng Dong;ShaoFeng Duan;XiuXiu Zhou;YanQing Ma;Yun Wang;Tian Liu;HanXiao Zhang;Yan Feng;WenJun Huang;YanMing Ge;Shiyuan Liu;Zhaobin Li;Li Fan",
-      "id": "out-0964492992e7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] CT-Based Radiomic Nomogram for the Prediction of Chronic Obstructive Pulmonary Disease in Patients with Lung cancer — TaoHu Zhou;WenTing Tu;Peng Dong;ShaoFeng Duan;XiuXiu Zhou;YanQing Ma;Yun Wang;Tian Liu;HanXiao Zhang;Yan Feng;WenJun Huang;YanMing Ge;Shiyuan Liu;Zhaobin Li;Li Fan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4781,
-            "end_char": 5068
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于CT影像的多级特征融合肺结节分割方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王祥;刘士远;萧毅;范丽;张佳怡;孙红标;董淑雯;涂文婷",
-      "id": "out-606050e7a4c3",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于CT影像的多级特征融合肺结节分割方法 — 王祥;刘士远;萧毅;范丽;张佳怡;孙红标;董淑雯;涂文婷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5073,
-            "end_char": 5130
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Prediction of visceral pleural invasion of clinical stage IA lung adenocarcinoma based on computed tomography features",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Deng Lyu;Yun Wang;Wenting Tu;Su Hu;Yanqing Ma;Xiuxiu Zhou;Yi Xiao;Rongbo Dong;Li Fan;Shiyuan Liu",
-      "id": "out-7dd3133aefbe",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Prediction of visceral pleural invasion of clinical stage IA lung adenocarcinoma based on computed tomography features — Deng Lyu;Yun Wang;Wenting Tu;Su Hu;Yanqing Ma;Xiuxiu Zhou;Yi Xiao;Rongbo Dong;Li Fan;Shiyuan Liu",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5135,
-            "end_char": 5358
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Nomograms Using CT Morphological Features and Clinical Characteristics to Identify COPD in Patients with Lung Cancer: A Multicenter Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wenting Tu;Taohu Zhou;Xiuxiu Zhou;Yanqing Ma;Shaofeng Duan;Yun Wang;Xiang Wang;Tian Liu;HanXiao Zhang;Yan Feng;Wenjun Huang;Xinang Jiang;Yi Xiao;Shiyuan Liu;Li Fan",
-      "id": "out-93ef52fb65c3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Nomograms Using CT Morphological Features and Clinical Characteristics to Identify COPD in Patients with Lung Cancer: A Multicenter Study — Wenting Tu;Taohu Zhou;Xiuxiu Zhou;Yanqing Ma;Shaofeng Duan;Yun Wang;Xiang Wang;Tian Liu;HanXiao Zhang;Yan Feng;Wenjun Huang;Xinang Jiang;Yi Xiao;Shiyuan Liu;Li Fan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5363,
-            "end_char": 5672
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "肺部重大疾病智能影像诊疗关键技术研究及应用",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "刘士远;范丽;萧毅;王少康;王祥;望云;涂文婷",
-      "id": "out-71507ad75795",
-      "evidence": [
-        {
-          "quote": "[奖励] 肺部重大疾病智能影像诊疗关键技术研究及应用 — 刘士远;范丽;萧毅;王少康;王祥;望云;涂文婷",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5677,
-            "end_char": 5728
-          },
-          "version": "a0a1010deaf13e099c77"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CT-Based Intratumoral and Peritumoral Radiomics Nomograms for the Preoperative Prediction of Spread Through Air Spaces in Clinical Stage IA Non-small Cell Lung Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yun Wang;Deng Lyu;Lei Hu;Junhong Wu;Shaofeng Duan;Taohu Zhou;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
+    "id": "out-dbea820a235e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CT-Based Intratumoral and Peritumoral Radiomics Nomograms for the Preoperative Prediction of Spread Through Air Spaces in Clinical Stage IA Non-small Cell Lung Cancer — Yun Wang;Deng Lyu;Lei Hu;Junhong Wu;Shaofeng Duan;Taohu Zhou;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3900,
+       "end_char": 4173
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "非小细胞肺癌免疫相关不良事件的研究进展",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "吕慧媛;涂文婷;张含笑;范丽;刘士远",
+    "id": "out-c4ec28d36a90",
+    "evidence": [
+     {
+      "quote": "[期刊论文] 非小细胞肺癌免疫相关不良事件的研究进展 — 吕慧媛;涂文婷;张含笑;范丽;刘士远",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4178,
+       "end_char": 4224
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Effect of respiratory phase on three-dimensional quantitative parameters of pulmonary subsolid nodules in low-dose computed tomography screening for lung cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Hanxiao Zhang;Wenting Tu;Zhengwei Zhang;Xiuxiu Zhou;Li Fan;Shiyuan Liu",
+    "id": "out-cca5bcd30a80",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Effect of respiratory phase on three-dimensional quantitative parameters of pulmonary subsolid nodules in low-dose computed tomography screening for lung cancer — Hanxiao Zhang;Wenting Tu;Zhengwei Zhang;Xiuxiu Zhou;Li Fan;Shiyuan Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4229,
+       "end_char": 4468
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Nomogram based on clinical characteristics and radiological features for the preoperative prediction of spread through air spaces in patients with clinical stage IA non-small cell lung cancer: a multicenter study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yun Wang;Deng Lyu;Di Zhang;Lei Hu;Junhong Wu;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
+    "id": "out-69eb85213fa4",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Nomogram based on clinical characteristics and radiological features for the preoperative prediction of spread through air spaces in patients with clinical stage IA non-small cell lung cancer: a multicenter study — Yun Wang;Deng Lyu;Di Zhang;Lei Hu;Junhong Wu;Wenting Tu;Yi Xiao;Li Fan;Shiyuan Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4473,
+       "end_char": 4776
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "CT-Based Radiomic Nomogram for the Prediction of Chronic Obstructive Pulmonary Disease in Patients with Lung cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "TaoHu Zhou;WenTing Tu;Peng Dong;ShaoFeng Duan;XiuXiu Zhou;YanQing Ma;Yun Wang;Tian Liu;HanXiao Zhang;Yan Feng;WenJun Huang;YanMing Ge;Shiyuan Liu;Zhaobin Li;Li Fan",
+    "id": "out-0964492992e7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] CT-Based Radiomic Nomogram for the Prediction of Chronic Obstructive Pulmonary Disease in Patients with Lung cancer — TaoHu Zhou;WenTing Tu;Peng Dong;ShaoFeng Duan;XiuXiu Zhou;YanQing Ma;Yun Wang;Tian Liu;HanXiao Zhang;Yan Feng;WenJun Huang;YanMing Ge;Shiyuan Liu;Zhaobin Li;Li Fan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4781,
+       "end_char": 5068
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于CT影像的多级特征融合肺结节分割方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王祥;刘士远;萧毅;范丽;张佳怡;孙红标;董淑雯;涂文婷",
+    "id": "out-606050e7a4c3",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于CT影像的多级特征融合肺结节分割方法 — 王祥;刘士远;萧毅;范丽;张佳怡;孙红标;董淑雯;涂文婷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5073,
+       "end_char": 5130
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Prediction of visceral pleural invasion of clinical stage IA lung adenocarcinoma based on computed tomography features",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Deng Lyu;Yun Wang;Wenting Tu;Su Hu;Yanqing Ma;Xiuxiu Zhou;Yi Xiao;Rongbo Dong;Li Fan;Shiyuan Liu",
+    "id": "out-7dd3133aefbe",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Prediction of visceral pleural invasion of clinical stage IA lung adenocarcinoma based on computed tomography features — Deng Lyu;Yun Wang;Wenting Tu;Su Hu;Yanqing Ma;Xiuxiu Zhou;Yi Xiao;Rongbo Dong;Li Fan;Shiyuan Liu",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5135,
+       "end_char": 5358
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Nomograms Using CT Morphological Features and Clinical Characteristics to Identify COPD in Patients with Lung Cancer: A Multicenter Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wenting Tu;Taohu Zhou;Xiuxiu Zhou;Yanqing Ma;Shaofeng Duan;Yun Wang;Xiang Wang;Tian Liu;HanXiao Zhang;Yan Feng;Wenjun Huang;Xinang Jiang;Yi Xiao;Shiyuan Liu;Li Fan",
+    "id": "out-93ef52fb65c3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Nomograms Using CT Morphological Features and Clinical Characteristics to Identify COPD in Patients with Lung Cancer: A Multicenter Study — Wenting Tu;Taohu Zhou;Xiuxiu Zhou;Yanqing Ma;Shaofeng Duan;Yun Wang;Xiang Wang;Tian Liu;HanXiao Zhang;Yan Feng;Wenjun Huang;Xinang Jiang;Yi Xiao;Shiyuan Liu;Li Fan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5363,
+       "end_char": 5672
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "肺部重大疾病智能影像诊疗关键技术研究及应用",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "刘士远;范丽;萧毅;王少康;王祥;望云;涂文婷",
+    "id": "out-71507ad75795",
+    "evidence": [
+     {
+      "quote": "[奖励] 肺部重大疾病智能影像诊疗关键技术研究及应用 — 刘士远;范丽;萧毅;王少康;王祥;望云;涂文婷",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5677,
+       "end_char": 5728
+      },
+      "version": "a0a1010deaf13e099c77"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 9,
-    "listed": 9,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 7,
-        "extracted": 7
-      },
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 9,
+   "listed": 9,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 7,
+     "extracted": 7
     },
-    "consistent": true
+    "专利": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "a0a1010deaf13e099c77",
+ "source": {
+  "rel": "2023_2025_82202140_涂文婷_基于影像组学术前预测可切除非小细胞肺癌新辅助免疫治疗疗效的研究.md",
+  "title": "2023_2025_82202140_涂文婷_基于影像组学术前预测可切除非小细胞肺癌新辅助免疫治疗疗效的研究",
+  "kind": "text",
+  "sha256": "1351fa36a3e463745735e6fe1d2bef90fbe34ea65ccd9327d4f835cd784c1b75",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.784359+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202140_涂文婷_基于影像组学术前预测可切除非小细胞肺癌新辅助免疫治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "1351fa36a3e463745735e6fe1d2bef90fbe34ea65ccd9327d4f835cd784c1b75",
+  "text_sha256": "1351fa36a3e463745735e6fe1d2bef90fbe34ea65ccd9327d4f835cd784c1b75",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82202140_涂文婷_基于影像组学术前预测可切除非小细胞肺癌新辅助免疫治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82202140",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "涂文婷",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "中国人民解放军第二军医大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202140"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.537517+00:00",
+   "ended_at": "2026-12-04T03:39:59.537531+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.544261+00:00"
 }

@@ -1,209 +1,408 @@
 {
-  "doc_id": "890669c1b21d353b4dbf",
-  "version": "a67a33826892b1509fc5",
-  "source_hash": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+ "doc_id": "890669c1b21d353b4dbf",
+ "version": "a67a33826892b1509fc5",
+ "source_hash": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:49:05.194080+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-bc84e8c373ef",
-          "name": "胸部疾病胸片人工智能筛查",
-          "desc": "胸片是筛查诊断心肺疾病最常用检查之一",
-          "evidence": [
-            {
-              "quote": "胸片是筛查和诊断心肺相关疾病最常用的放射学检查之一",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2814,
-                "end_char": 2838
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c09ce5d7dc1b",
-          "name": "训练胸片CNN需大量人工多标签标注",
-          "desc": "涵盖全部常见疾病的自动诊断系统",
-          "evidence": [
-            {
-              "quote": "训练胸片的CNN自动诊断模型往往需要人工标记大量的多标签图像",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 721,
-                "end_char": 750
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8bd17e6cabf5",
-          "name": "NLP提取原始报告构建中文胸片报告知识图谱",
-          "desc": "用于建立训练CNN的多标签系统",
-          "evidence": [
-            {
-              "quote": "使用NLP技术直接提取胸片的原始自然语言报告，通过关键词的语义联系建立了一套适用于描述胸片异常发现的中文报告知识图谱，用于建立训练CNN的多标签系统",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3105,
-                "end_char": 3178
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-bc84e8c373ef",
+      "name": "胸部疾病胸片人工智能筛查",
+      "desc": "胸片是筛查诊断心肺疾病最常用检查之一",
+      "evidence": [
+       {
+        "quote": "胸片是筛查和诊断心肺相关疾病最常用的放射学检查之一",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2814,
+         "end_char": 2838
         },
-        {
-          "id": "item-a62155dc1158",
-          "name": "CNN诊断后NLP生成报告",
-          "desc": "对比模板与规则生成报告",
-          "evidence": [
-            {
-              "quote": "NLP生成的报告与最终报告的BLEU分数达到0.69，显著高于模版的0.37和基于规则的0.57",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3446,
-                "end_char": 3493
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "a67a33826892b1509fc5"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-b65215bf7857",
-          "name": "25种胸片异常外部测试AUC",
-          "desc": "0.796至0.891",
-          "evidence": [
-            {
-              "quote": "结果显示诊断25种胸片异常的AUC达到0.796至0.891，略低于三甲医院医生水平，略高于社区医院医生水平",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3239,
-                "end_char": 3292
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c09ce5d7dc1b",
+      "name": "训练胸片CNN需大量人工多标签标注",
+      "desc": "涵盖全部常见疾病的自动诊断系统",
+      "evidence": [
+       {
+        "quote": "训练胸片的CNN自动诊断模型往往需要人工标记大量的多标签图像",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 721,
+         "end_char": 750
         },
-        {
-          "id": "item-236603de9eb7",
-          "name": "胸片数据库",
-          "desc": "74,082个胸片病例训练数据集",
-          "evidence": [
-            {
-              "quote": "回顾性纳入了包含74,082个胸片病例（训练数据集）的大型胸片数据库",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3070,
-                "end_char": 3103
-              },
-              "version": "a67a33826892b1509fc5"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "a67a33826892b1509fc5"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8bd17e6cabf5",
+      "name": "NLP提取原始报告构建中文胸片报告知识图谱",
+      "desc": "用于建立训练CNN的多标签系统",
+      "evidence": [
+       {
+        "quote": "使用NLP技术直接提取胸片的原始自然语言报告，通过关键词的语义联系建立了一套适用于描述胸片异常发现的中文报告知识图谱，用于建立训练CNN的多标签系统",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3105,
+         "end_char": 3178
+        },
+        "version": "a67a33826892b1509fc5"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-a62155dc1158",
+      "name": "CNN诊断后NLP生成报告",
+      "desc": "对比模板与规则生成报告",
+      "evidence": [
+       {
+        "quote": "NLP生成的报告与最终报告的BLEU分数达到0.69，显著高于模版的0.37和基于规则的0.57",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3446,
+         "end_char": 3493
+        },
+        "version": "a67a33826892b1509fc5"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-b65215bf7857",
+      "name": "25种胸片异常外部测试AUC",
+      "desc": "0.796至0.891",
+      "evidence": [
+       {
+        "quote": "结果显示诊断25种胸片异常的AUC达到0.796至0.891，略低于三甲医院医生水平，略高于社区医院医生水平",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3239,
+         "end_char": 3292
+        },
+        "version": "a67a33826892b1509fc5"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-236603de9eb7",
+      "name": "胸片数据库",
+      "desc": "74,082个胸片病例训练数据集",
+      "evidence": [
+       {
+        "quote": "回顾性纳入了包含74,082个胸片病例（训练数据集）的大型胸片数据库",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3070,
+         "end_char": 3103
+        },
+        "version": "a67a33826892b1509fc5"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Comparison of Chest Radiograph Captions Based on Natural Language Processing vs Completed by Radiologists",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yaping Zhang;Mingqian Liu;Lu Zhang;Lingyun Wang;Keke Zhao;Shundong Hu;Xu Chen;Xueqian Xie",
-      "id": "out-8c1d1783fa1e",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Comparison of Chest Radiograph Captions Based on Natural Language Processing vs Completed by Radiologists — Yaping Zhang;Mingqian Liu;Lu Zhang;Lingyun Wang;Keke Zhao;Shundong Hu;Xu Chen;Xueqian Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3710,
-            "end_char": 3913
-          },
-          "version": "a67a33826892b1509fc5"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and multicenter validation of chest X-ray radiography interpretations based on natural language processing",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yaping Zhang;Mingqian Liu;Shundong Hu;Yao Shen;Jun Lan;Beibei Jiang;Geertruida H. de Bock;Rozemarijn Vliegenthart;Xu Chen;Xueqian Xie",
-      "id": "out-38cf67fbf9f7",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and multicenter validation of chest X-ray radiography interpretations based on natural language processing — Yaping Zhang;Mingqian Liu;Shundong Hu;Yao Shen;Jun Lan;Beibei Jiang;Geertruida H. de Bock;Rozemarijn Vliegenthart;Xu Chen;Xueqian Xie",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3918,
-            "end_char": 4178
-          },
-          "version": "a67a33826892b1509fc5"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Comparison of Chest Radiograph Captions Based on Natural Language Processing vs Completed by Radiologists",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yaping Zhang;Mingqian Liu;Lu Zhang;Lingyun Wang;Keke Zhao;Shundong Hu;Xu Chen;Xueqian Xie",
+    "id": "out-8c1d1783fa1e",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Comparison of Chest Radiograph Captions Based on Natural Language Processing vs Completed by Radiologists — Yaping Zhang;Mingqian Liu;Lu Zhang;Lingyun Wang;Keke Zhao;Shundong Hu;Xu Chen;Xueqian Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3710,
+       "end_char": 3913
+      },
+      "version": "a67a33826892b1509fc5"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and multicenter validation of chest X-ray radiography interpretations based on natural language processing",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yaping Zhang;Mingqian Liu;Shundong Hu;Yao Shen;Jun Lan;Beibei Jiang;Geertruida H. de Bock;Rozemarijn Vliegenthart;Xu Chen;Xueqian Xie",
+    "id": "out-38cf67fbf9f7",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and multicenter validation of chest X-ray radiography interpretations based on natural language processing — Yaping Zhang;Mingqian Liu;Shundong Hu;Yao Shen;Jun Lan;Beibei Jiang;Geertruida H. de Bock;Rozemarijn Vliegenthart;Xu Chen;Xueqian Xie",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3918,
+       "end_char": 4178
+      },
+      "version": "a67a33826892b1509fc5"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 2,
-    "listed": 2,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 2,
-        "extracted": 2
-      }
-    },
-    "consistent": true
+   "declared": 2,
+   "listed": 2,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "a67a33826892b1509fc5",
+ "source": {
+  "rel": "2021_2023_82001809_张亚平_基于中文知识图谱的胸部主要疾病人工智能筛查多中心研究.md",
+  "title": "2021_2023_82001809_张亚平_基于中文知识图谱的胸部主要疾病人工智能筛查多中心研究",
+  "kind": "text",
+  "sha256": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:00.401090+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2021_2023_82001809_张亚平_基于中文知识图谱的胸部主要疾病人工智能筛查多中心研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+  "text_sha256": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于中文知识图谱的胸部主要疾病人工智能筛查多中心研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "基于中文知识图谱的胸部主要疾病人工智能筛查多中心研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82001809",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 82001809",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 上海交通大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "张亚平",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 张亚平",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2021-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2023-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "研究期限 | 2021-01-01 00:00:00.0到2023-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82001809"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "24.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 24.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:24:27.842729+00:00",
+   "ended_at": "2026-12-04T03:24:41.982439+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "cca7decb7f369a26cefce94b48e58275a7ca89e154d345337958a7d845a953d8",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:24:41.994667+00:00"
 }

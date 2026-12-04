@@ -1,230 +1,359 @@
 {
-  "doc_id": "c654d90219d592aa7994",
-  "version": "debfaf4d2cc65b78ae68",
-  "source_hash": "7afc2ff1d308f505b4cf784562090212a9e11a882ae4ae7fd3c8109280abe15a",
+ "doc_id": "c654d90219d592aa7994",
+ "version": "debfaf4d2cc65b78ae68",
+ "source_hash": "7afc2ff1d308f505b4cf784562090212a9e11a882ae4ae7fd3c8109280abe15a",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:57:24.213880+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4407244adc37",
-          "name": "结直肠癌EMT与抗EMT疗效评估",
-          "desc": "MRI影像组学",
-          "evidence": [
-            {
-              "quote": "本项目首先采用基于MRI的影像组学，利用其能提取病灶内部不可视影像特征的优势，探索了MRI影像组学评估直肠癌患者肿瘤内EMT的价值",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2664,
-                "end_char": 2728
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c1ae09553209",
-          "name": "远处转移与化疗耐药影响预后",
-          "desc": "EMT是重要机制",
-          "evidence": [
-            {
-              "quote": "远处转移、化疗耐药是目前影响患者预后的主要因素",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2520,
-                "end_char": 2542
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7d07e082fcb4",
-          "name": "MRI影像组学评估肿瘤内EMT",
-          "desc": "训练组与测试组",
-          "evidence": [
-            {
-              "quote": "构建了基于MRI的影像组学模型评估肿瘤内EMT变化",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3168,
-                "end_char": 3192
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4407244adc37",
+      "name": "结直肠癌EMT与抗EMT疗效评估",
+      "desc": "MRI影像组学",
+      "evidence": [
+       {
+        "quote": "本项目首先采用基于MRI的影像组学，利用其能提取病灶内部不可视影像特征的优势，探索了MRI影像组学评估直肠癌患者肿瘤内EMT的价值",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2664,
+         "end_char": 2728
         },
-        {
-          "id": "item-cd76f7754261",
-          "name": "Snail1过表达诱导EMT细胞与裸鼠移植瘤模型",
-          "desc": "HCT116、SW480",
-          "evidence": [
-            {
-              "quote": "采用HCT116、SW480细胞株，通过过表达Snail1诱导EMT",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2836,
-                "end_char": 2869
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ],
-          "role": "配套-验证"
-        }
+        "version": "debfaf4d2cc65b78ae68"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-f8ded537ee12",
-          "name": "EMT评估AUC",
-          "desc": "训练组0.79，测试组0.72",
-          "evidence": [
-            {
-              "quote": "受试者工作特征曲线（ROC）曲线下面积（AUC值）分别为0.79、0.72",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2779,
-                "end_char": 2815
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c1ae09553209",
+      "name": "远处转移与化疗耐药影响预后",
+      "desc": "EMT是重要机制",
+      "evidence": [
+       {
+        "quote": "远处转移、化疗耐药是目前影响患者预后的主要因素",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2520,
+         "end_char": 2542
         },
-        {
-          "id": "item-31468125b324",
-          "name": "论文",
-          "desc": "SCI论文4篇",
-          "evidence": [
-            {
-              "quote": "资助发表SCI论文4篇",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3350,
-                "end_char": 3360
-              },
-              "version": "debfaf4d2cc65b78ae68"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "debfaf4d2cc65b78ae68"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7d07e082fcb4",
+      "name": "MRI影像组学评估肿瘤内EMT",
+      "desc": "训练组与测试组",
+      "evidence": [
+       {
+        "quote": "构建了基于MRI的影像组学模型评估肿瘤内EMT变化",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3168,
+         "end_char": 3192
+        },
+        "version": "debfaf4d2cc65b78ae68"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-cd76f7754261",
+      "name": "Snail1过表达诱导EMT细胞与裸鼠移植瘤模型",
+      "desc": "HCT116、SW480",
+      "evidence": [
+       {
+        "quote": "采用HCT116、SW480细胞株，通过过表达Snail1诱导EMT",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2836,
+         "end_char": 2869
+        },
+        "version": "debfaf4d2cc65b78ae68"
+       }
+      ],
+      "role": "配套-验证"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-f8ded537ee12",
+      "name": "EMT评估AUC",
+      "desc": "训练组0.79，测试组0.72",
+      "evidence": [
+       {
+        "quote": "受试者工作特征曲线（ROC）曲线下面积（AUC值）分别为0.79、0.72",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2779,
+         "end_char": 2815
+        },
+        "version": "debfaf4d2cc65b78ae68"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-31468125b324",
+      "name": "论文",
+      "desc": "SCI论文4篇",
+      "evidence": [
+       {
+        "quote": "资助发表SCI论文4篇",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3350,
+         "end_char": 3360
+        },
+        "version": "debfaf4d2cc65b78ae68"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Clinico-Radiological Features and Outcomes in Pregnant Women with COVID-19 Pneumonia Compared with Age-Matched Non-Pregnant Women",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liu Fang;Liu Huanhuan;Hou Liang;Li Jinning;Zheng Hui;Chi Runmin;Lan Weishun;Wang Dengbin",
-      "id": "out-8c71a9d81d94",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Clinico-Radiological Features and Outcomes in Pregnant Women with COVID-19 Pneumonia Compared with Age-Matched Non-Pregnant Women — Liu Fang;Liu Huanhuan;Hou Liang;Li Jinning;Zheng Hui;Chi Runmin;Lan Weishun;Wang Dengbin",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3415,
-            "end_char": 3641
-          },
-          "version": "debfaf4d2cc65b78ae68"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A Deep Learning Model Based on MRI and Clinical Factors Facilitates Noninvasive Evaluation of KRAS Mutation in Rectal Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huanhuan Liu;Hongkun Yin;Jinning Li;Xue Dong;Hui Zheng;Tingting Zhang;Qiufeng Yin;Zhongyang Zhang;Minda Lu;Huiling Zhang;Dengbin Wang",
-      "id": "out-054f2b279ce0",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A Deep Learning Model Based on MRI and Clinical Factors Facilitates Noninvasive Evaluation of KRAS Mutation in Rectal Cancer — Huanhuan Liu;Hongkun Yin;Jinning Li;Xue Dong;Hui Zheng;Tingting Zhang;Qiufeng Yin;Zhongyang Zhang;Minda Lu;Huiling Zhang;Dengbin Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3646,
-            "end_char": 3912
-          },
-          "version": "debfaf4d2cc65b78ae68"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A deep learning model integrating mammography and clinical factors facilitates the malignancy prediction of BI-RADS 4 microcalcifications in breast cancer screening",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Huanhuan Liu;Yanhong Chen;Yuzhen Zhang;Lijun Wang;Ran Luo;Haoting Wu;Chenqing Wu;Huilin Zhang;Weixiong Tan;Hongkun Yin;Dengbin Wang",
-      "id": "out-8407a49f9a22",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A deep learning model integrating mammography and clinical factors facilitates the malignancy prediction of BI-RADS 4 microcalcifications in breast cancer screening — Huanhuan Liu;Yanhong Chen;Yuzhen Zhang;Lijun Wang;Ran Luo;Haoting Wu;Chenqing Wu;Huilin Zhang;Weixiong Tan;Hongkun Yin;Dengbin Wang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3917,
-            "end_char": 4221
-          },
-          "version": "debfaf4d2cc65b78ae68"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Clinico-Radiological Features and Outcomes in Pregnant Women with COVID-19 Pneumonia Compared with Age-Matched Non-Pregnant Women",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liu Fang;Liu Huanhuan;Hou Liang;Li Jinning;Zheng Hui;Chi Runmin;Lan Weishun;Wang Dengbin",
+    "id": "out-8c71a9d81d94",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Clinico-Radiological Features and Outcomes in Pregnant Women with COVID-19 Pneumonia Compared with Age-Matched Non-Pregnant Women — Liu Fang;Liu Huanhuan;Hou Liang;Li Jinning;Zheng Hui;Chi Runmin;Lan Weishun;Wang Dengbin",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3415,
+       "end_char": 3641
+      },
+      "version": "debfaf4d2cc65b78ae68"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A Deep Learning Model Based on MRI and Clinical Factors Facilitates Noninvasive Evaluation of KRAS Mutation in Rectal Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huanhuan Liu;Hongkun Yin;Jinning Li;Xue Dong;Hui Zheng;Tingting Zhang;Qiufeng Yin;Zhongyang Zhang;Minda Lu;Huiling Zhang;Dengbin Wang",
+    "id": "out-054f2b279ce0",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A Deep Learning Model Based on MRI and Clinical Factors Facilitates Noninvasive Evaluation of KRAS Mutation in Rectal Cancer — Huanhuan Liu;Hongkun Yin;Jinning Li;Xue Dong;Hui Zheng;Tingting Zhang;Qiufeng Yin;Zhongyang Zhang;Minda Lu;Huiling Zhang;Dengbin Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3646,
+       "end_char": 3912
+      },
+      "version": "debfaf4d2cc65b78ae68"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A deep learning model integrating mammography and clinical factors facilitates the malignancy prediction of BI-RADS 4 microcalcifications in breast cancer screening",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Huanhuan Liu;Yanhong Chen;Yuzhen Zhang;Lijun Wang;Ran Luo;Haoting Wu;Chenqing Wu;Huilin Zhang;Weixiong Tan;Hongkun Yin;Dengbin Wang",
+    "id": "out-8407a49f9a22",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A deep learning model integrating mammography and clinical factors facilitates the malignancy prediction of BI-RADS 4 microcalcifications in breast cancer screening — Huanhuan Liu;Yanhong Chen;Yuzhen Zhang;Lijun Wang;Ran Luo;Haoting Wu;Chenqing Wu;Huilin Zhang;Weixiong Tan;Hongkun Yin;Dengbin Wang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3917,
+       "end_char": 4221
+      },
+      "version": "debfaf4d2cc65b78ae68"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 3,
-    "listed": 3,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      }
-    },
-    "consistent": true
+   "declared": 3,
+   "listed": 3,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "debfaf4d2cc65b78ae68",
+ "source": {
+  "rel": "2020_2022_81901695_刘欢欢_MRI影像组学评估结直肠癌上皮间质转化及microRNA-34a靶向治疗疗效的研究.md",
+  "title": "2020_2022_81901695_刘欢欢_MRI影像组学评估结直肠癌上皮间质转化及microRNA-34a靶向治疗疗效的研究",
+  "kind": "text",
+  "sha256": "7afc2ff1d308f505b4cf784562090212a9e11a882ae4ae7fd3c8109280abe15a",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:15:59.568071+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2020_2022_81901695_刘欢欢_MRI影像组学评估结直肠癌上皮间质转化及microRNA-34a靶向治疗疗效的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7afc2ff1d308f505b4cf784562090212a9e11a882ae4ae7fd3c8109280abe15a",
+  "text_sha256": "7afc2ff1d308f505b4cf784562090212a9e11a882ae4ae7fd3c8109280abe15a",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2020_2022_81901695_刘欢欢_MRI影像组学评估结直肠癌上皮间质转化及microRNA-34a靶向治疗疗效的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "81901695",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "刘欢欢",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "上海交通大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2020-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2022-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:81901695"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "20.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.502271+00:00",
+   "ended_at": "2026-12-04T03:39:59.502290+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.507965+00:00"
 }

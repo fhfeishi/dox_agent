@@ -1,366 +1,495 @@
 {
-  "doc_id": "a837a682134430449473",
-  "version": "7427dda9dda7bf456fe8",
-  "source_hash": "1bedf4b0542609b472217f600618dde69f8364c9a7af7c34efb6773fedfba40b",
+ "doc_id": "a837a682134430449473",
+ "version": "7427dda9dda7bf456fe8",
+ "source_hash": "1bedf4b0542609b472217f600618dde69f8364c9a7af7c34efb6773fedfba40b",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:52:16.335192+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-54f0d469dfd1",
-          "name": "cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR预测",
-          "desc": "ALN pCR可免除腋窝清扫",
-          "evidence": [
-            {
-              "quote": "本项目针对cN1-2期乳腺癌新辅助治疗（NAT）后腋窝淋巴结（ALN）病理完全缓解（pCR）预测难、假阴性率高这一临床瓶颈问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2981,
-                "end_char": 3043
-              },
-              "version": "7427dda9dda7bf456fe8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-c60f0589eaec",
-          "name": "ALN pCR预测难、假阴性率高",
-          "desc": "临床瓶颈",
-          "evidence": [
-            {
-              "quote": "预测难、假阴性率高这一临床瓶颈问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3027,
-                "end_char": 3043
-              },
-              "version": "7427dda9dda7bf456fe8"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-4d7d070018bb",
-          "name": "时空交互STI深度学习模型",
-          "desc": "Transformer与孪生网络",
-          "evidence": [
-            {
-              "quote": "创新性地提出了基于时空交互（STI）的深度学习模型，利用Transformer和孪生网络架构，有效捕捉了肿瘤在治疗过程中的时序动态变化与空间异质性",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3127,
-                "end_char": 3199
-              },
-              "version": "7427dda9dda7bf456fe8"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-54f0d469dfd1",
+      "name": "cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR预测",
+      "desc": "ALN pCR可免除腋窝清扫",
+      "evidence": [
+       {
+        "quote": "本项目针对cN1-2期乳腺癌新辅助治疗（NAT）后腋窝淋巴结（ALN）病理完全缓解（pCR）预测难、假阴性率高这一临床瓶颈问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2981,
+         "end_char": 3043
         },
-        {
-          "id": "item-592c7683512f",
-          "name": "肿瘤内异质性ITH指标与BCAM-pCR Score",
-          "desc": "多模态融合评分系统",
-          "evidence": [
-            {
-              "quote": "开发了基于MRI的肿瘤内异质性（ITH）量化指标及多模态融合评分系统（BCAM-pCR Score），显著提升了pCR预测的准确性（AUC提升至0.90以上）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3204,
-                "end_char": 3282
-              },
-              "version": "7427dda9dda7bf456fe8"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "7427dda9dda7bf456fe8"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a767bcc2157e",
-          "name": "NAT全周期多时点MRI数据库",
-          "desc": "N>1000",
-          "evidence": [
-            {
-              "quote": "建立了包含NAT全周期（治疗前、早期、后期）多时点MRI影像及临床病理信息的多中心标准化数据库（N>1000）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3068,
-                "end_char": 3122
-              },
-              "version": "7427dda9dda7bf456fe8"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-c60f0589eaec",
+      "name": "ALN pCR预测难、假阴性率高",
+      "desc": "临床瓶颈",
+      "evidence": [
+       {
+        "quote": "预测难、假阴性率高这一临床瓶颈问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3027,
+         "end_char": 3043
+        },
+        "version": "7427dda9dda7bf456fe8"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-4d7d070018bb",
+      "name": "时空交互STI深度学习模型",
+      "desc": "Transformer与孪生网络",
+      "evidence": [
+       {
+        "quote": "创新性地提出了基于时空交互（STI）的深度学习模型，利用Transformer和孪生网络架构，有效捕捉了肿瘤在治疗过程中的时序动态变化与空间异质性",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3127,
+         "end_char": 3199
+        },
+        "version": "7427dda9dda7bf456fe8"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-592c7683512f",
+      "name": "肿瘤内异质性ITH指标与BCAM-pCR Score",
+      "desc": "多模态融合评分系统",
+      "evidence": [
+       {
+        "quote": "开发了基于MRI的肿瘤内异质性（ITH）量化指标及多模态融合评分系统（BCAM-pCR Score），显著提升了pCR预测的准确性（AUC提升至0.90以上）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3204,
+         "end_char": 3282
+        },
+        "version": "7427dda9dda7bf456fe8"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a767bcc2157e",
+      "name": "NAT全周期多时点MRI数据库",
+      "desc": "N>1000",
+      "evidence": [
+       {
+        "quote": "建立了包含NAT全周期（治疗前、早期、后期）多时点MRI影像及临床病理信息的多中心标准化数据库（N>1000）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3068,
+         "end_char": 3122
+        },
+        "version": "7427dda9dda7bf456fe8"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于Mamba与注意力机制的多模态图像融合方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "汪华登;黄天玉;蓝如师;潘细朋;朱晓妹;罗笑南",
-      "id": "out-7cf8bc95e6c9",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于Mamba与注意力机制的多模态图像融合方法 — 汪华登;黄天玉;蓝如师;潘细朋;朱晓妹;罗笑南",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3428,
-            "end_char": 3483
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multiple- parameter MRI after neoadjuvant systemic therapy combining clinicopathologic features in evaluating axillary pathologic complete response in patients with clinically node- positive breast cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chen Minglei;Xu Zeyan;Zhu Chao;Liu Yulin;Ye Yunrui;Liu Chen;Liu Zaiyi;Liang Changhong;Liu Chunling",
-      "id": "out-8fe4889a1619",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multiple- parameter MRI after neoadjuvant systemic therapy combining clinicopathologic features in evaluating axillary pathologic complete response in patients with clinically node- positive breast cancer — Chen Minglei;Xu Zeyan;Zhu Chao;Liu Yulin;Ye Yunrui;Liu Chen;Liu Zaiyi;Liang Changhong;Liu Chunling",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3488,
-            "end_char": 3799
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Value of mammographic microcalcifications and MRI-enhanced lesions in the evaluation of residual disease after neoadjuvant therapy for breast cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhu Chao;Chen Minglei;Liu Yulin;Li Pinxiong;Ye Weitao;Ye Huifen;Ye Yunrui;Liu Zaiyi;Liang Changhong;Liu Chunling",
-      "id": "out-27d72ea968cd",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Value of mammographic microcalcifications and MRI-enhanced lesions in the evaluation of residual disease after neoadjuvant therapy for breast cancer — Zhu Chao;Chen Minglei;Liu Yulin;Li Pinxiong;Ye Weitao;Ye Huifen;Ye Yunrui;Liu Zaiyi;Liang Changhong;Liu Chunling",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3804,
-            "end_char": 4073
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MRI Response Pattern of Breast Invasive Micropapillary Carcinoma After Neoadjuvant Chemotherapy: A Matched Cohort Study With Invasive Breast Cancer of no Special Type",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Gao Dan;Yongjia Zeng;Gao Yingying;Zeng Liujin;Yang Meichan;Lian Zhouyang;Liu Chunling",
-      "id": "out-aa1ab57c5663",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MRI Response Pattern of Breast Invasive Micropapillary Carcinoma After Neoadjuvant Chemotherapy: A Matched Cohort Study With Invasive Breast Cancer of no Special Type — Gao Dan;Yongjia Zeng;Gao Yingying;Zeng Liujin;Yang Meichan;Lian Zhouyang;Liu Chunling",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4078,
-            "end_char": 4338
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Liao Jiayi;Xu Zeyan;Xie Yu;Liang Yanting;Hu Qingru;Liu Chunling;Yan Lifen;Diao Wenjun;Liu Zaiyi;Wu Lei;Liang Changhong",
-      "id": "out-fc7b1eeaaa87",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study — Liao Jiayi;Xu Zeyan;Xie Yu;Liang Yanting;Hu Qingru;Liu Chunling;Yan Lifen;Diao Wenjun;Liu Zaiyi;Wu Lei;Liang Changhong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4343,
-            "end_char": 4627
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MRI-based Quantification of Intratumoral Heterogeneity for Predicting Treatment Response to Neoadjuvant Chemotherapy in Breast Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Shi Zhenwei;Huang Xiaomei;Cheng Ziliang;Xu Zeyan;Lin Huan;Liu Chen;Chen Xiaobo;Liu Chunling;Liang Changhong;Lu Cheng;Cui Yanfen;Han Chu;Qu Jinrong;Shen Jun;Liu Zaiyi",
-      "id": "out-e4836c6f4f41",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MRI-based Quantification of Intratumoral Heterogeneity for Predicting Treatment Response to Neoadjuvant Chemotherapy in Breast Cancer — Shi Zhenwei;Huang Xiaomei;Cheng Ziliang;Xu Zeyan;Lin Huan;Liu Chen;Chen Xiaobo;Liu Chunling;Liang Changhong;Lu Cheng;Cui Yanfen;Han Chu;Qu Jinrong;Shen Jun;Liu Zaiyi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4632,
-            "end_char": 4939
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Baseline and Early Treatment MRI Model for Predicting Complete Pathologic Response to Neoadjuvant Chemoimmunotherapy in Patients With Triple-Negative Breast Cancer",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Bin Liu;Lei Wu;Chunling Liu;Xiaoyu Long;Shan Hu;Linyu Zhang;Zaiyi Liu;Changhong Liang",
-      "id": "out-c024a9e493f2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Baseline and Early Treatment MRI Model for Predicting Complete Pathologic Response to Neoadjuvant Chemoimmunotherapy in Patients With Triple-Negative Breast Cancer — Bin Liu;Lei Wu;Chunling Liu;Xiaoyu Long;Shan Hu;Linyu Zhang;Zaiyi Liu;Changhong Liang",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4944,
-            "end_char": 5201
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Development and validation of an MRI spatiotemporal interaction model for early noninvasive prediction of neoadjuvant chemotherapy response in breast cancer: a multicentre study",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Tang Wenjie;Jin Chen;Kong Qingcong;Liu Chunling;Chen Siyi;Ding Shishen;Liu Bihua;Feng Zaihui;Li Ying;Dai Yi;Zhang Lei;Chen Yongxin;Han Xiaorui;Liu Shuang;Chen Dandan;Weng Zijin;Liu Weifeng;Wei Xinhua;Jiang Xinqing;Zhou Qianwei;Mao Ning;Guo Yuan",
-      "id": "out-b4baa14e4cdb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Development and validation of an MRI spatiotemporal interaction model for early noninvasive prediction of neoadjuvant chemotherapy response in breast cancer: a multicentre study — Tang Wenjie;Jin Chen;Kong Qingcong;Liu Chunling;Chen Siyi;Ding Shishen;Liu Bihua;Feng Zaihui;Li Ying;Dai Yi;Zhang Lei;Chen Yongxin;Han Xiaorui;Liu Shuang;Chen Dandan;Weng Zijin;Liu Weifeng;Wei Xinhua;Jiang Xinqing;Zhou Qianwei;Mao Ning;Guo Yuan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5206,
-            "end_char": 5636
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Abbreviated protocol of magnetic resonance imaging for breast non-mass enhancement: do we only need the first postcontrast images?",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Lian Zhou-yang;Chen Kai-yuan;Chen Xian-zan;Liu Hong-jun;Liu Chunling",
-      "id": "out-d61f9fc93098",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Abbreviated protocol of magnetic resonance imaging for breast non-mass enhancement: do we only need the first postcontrast images? — Lian Zhou-yang;Chen Kai-yuan;Chen Xian-zan;Liu Hong-jun;Liu Chunling",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 5641,
-            "end_char": 5848
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于Mamba与注意力机制的多模态图像融合方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "汪华登;黄天玉;蓝如师;潘细朋;朱晓妹;罗笑南",
+    "id": "out-7cf8bc95e6c9",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于Mamba与注意力机制的多模态图像融合方法 — 汪华登;黄天玉;蓝如师;潘细朋;朱晓妹;罗笑南",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3428,
+       "end_char": 3483
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multiple- parameter MRI after neoadjuvant systemic therapy combining clinicopathologic features in evaluating axillary pathologic complete response in patients with clinically node- positive breast cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chen Minglei;Xu Zeyan;Zhu Chao;Liu Yulin;Ye Yunrui;Liu Chen;Liu Zaiyi;Liang Changhong;Liu Chunling",
+    "id": "out-8fe4889a1619",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multiple- parameter MRI after neoadjuvant systemic therapy combining clinicopathologic features in evaluating axillary pathologic complete response in patients with clinically node- positive breast cancer — Chen Minglei;Xu Zeyan;Zhu Chao;Liu Yulin;Ye Yunrui;Liu Chen;Liu Zaiyi;Liang Changhong;Liu Chunling",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3488,
+       "end_char": 3799
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Value of mammographic microcalcifications and MRI-enhanced lesions in the evaluation of residual disease after neoadjuvant therapy for breast cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhu Chao;Chen Minglei;Liu Yulin;Li Pinxiong;Ye Weitao;Ye Huifen;Ye Yunrui;Liu Zaiyi;Liang Changhong;Liu Chunling",
+    "id": "out-27d72ea968cd",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Value of mammographic microcalcifications and MRI-enhanced lesions in the evaluation of residual disease after neoadjuvant therapy for breast cancer — Zhu Chao;Chen Minglei;Liu Yulin;Li Pinxiong;Ye Weitao;Ye Huifen;Ye Yunrui;Liu Zaiyi;Liang Changhong;Liu Chunling",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3804,
+       "end_char": 4073
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MRI Response Pattern of Breast Invasive Micropapillary Carcinoma After Neoadjuvant Chemotherapy: A Matched Cohort Study With Invasive Breast Cancer of no Special Type",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Gao Dan;Yongjia Zeng;Gao Yingying;Zeng Liujin;Yang Meichan;Lian Zhouyang;Liu Chunling",
+    "id": "out-aa1ab57c5663",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MRI Response Pattern of Breast Invasive Micropapillary Carcinoma After Neoadjuvant Chemotherapy: A Matched Cohort Study With Invasive Breast Cancer of no Special Type — Gao Dan;Yongjia Zeng;Gao Yingying;Zeng Liujin;Yang Meichan;Lian Zhouyang;Liu Chunling",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4078,
+       "end_char": 4338
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Liao Jiayi;Xu Zeyan;Xie Yu;Liang Yanting;Hu Qingru;Liu Chunling;Yan Lifen;Diao Wenjun;Liu Zaiyi;Wu Lei;Liang Changhong",
+    "id": "out-fc7b1eeaaa87",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Assessing Axillary Lymph Node Burden and Prognosis in cT1-T2 Stage Breast Cancer Using Machine Learning Methods: A Retrospective Dual-Institutional MRI Study — Liao Jiayi;Xu Zeyan;Xie Yu;Liang Yanting;Hu Qingru;Liu Chunling;Yan Lifen;Diao Wenjun;Liu Zaiyi;Wu Lei;Liang Changhong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4343,
+       "end_char": 4627
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MRI-based Quantification of Intratumoral Heterogeneity for Predicting Treatment Response to Neoadjuvant Chemotherapy in Breast Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Shi Zhenwei;Huang Xiaomei;Cheng Ziliang;Xu Zeyan;Lin Huan;Liu Chen;Chen Xiaobo;Liu Chunling;Liang Changhong;Lu Cheng;Cui Yanfen;Han Chu;Qu Jinrong;Shen Jun;Liu Zaiyi",
+    "id": "out-e4836c6f4f41",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MRI-based Quantification of Intratumoral Heterogeneity for Predicting Treatment Response to Neoadjuvant Chemotherapy in Breast Cancer — Shi Zhenwei;Huang Xiaomei;Cheng Ziliang;Xu Zeyan;Lin Huan;Liu Chen;Chen Xiaobo;Liu Chunling;Liang Changhong;Lu Cheng;Cui Yanfen;Han Chu;Qu Jinrong;Shen Jun;Liu Zaiyi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4632,
+       "end_char": 4939
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Baseline and Early Treatment MRI Model for Predicting Complete Pathologic Response to Neoadjuvant Chemoimmunotherapy in Patients With Triple-Negative Breast Cancer",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Bin Liu;Lei Wu;Chunling Liu;Xiaoyu Long;Shan Hu;Linyu Zhang;Zaiyi Liu;Changhong Liang",
+    "id": "out-c024a9e493f2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Baseline and Early Treatment MRI Model for Predicting Complete Pathologic Response to Neoadjuvant Chemoimmunotherapy in Patients With Triple-Negative Breast Cancer — Bin Liu;Lei Wu;Chunling Liu;Xiaoyu Long;Shan Hu;Linyu Zhang;Zaiyi Liu;Changhong Liang",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4944,
+       "end_char": 5201
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Development and validation of an MRI spatiotemporal interaction model for early noninvasive prediction of neoadjuvant chemotherapy response in breast cancer: a multicentre study",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Tang Wenjie;Jin Chen;Kong Qingcong;Liu Chunling;Chen Siyi;Ding Shishen;Liu Bihua;Feng Zaihui;Li Ying;Dai Yi;Zhang Lei;Chen Yongxin;Han Xiaorui;Liu Shuang;Chen Dandan;Weng Zijin;Liu Weifeng;Wei Xinhua;Jiang Xinqing;Zhou Qianwei;Mao Ning;Guo Yuan",
+    "id": "out-b4baa14e4cdb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Development and validation of an MRI spatiotemporal interaction model for early noninvasive prediction of neoadjuvant chemotherapy response in breast cancer: a multicentre study — Tang Wenjie;Jin Chen;Kong Qingcong;Liu Chunling;Chen Siyi;Ding Shishen;Liu Bihua;Feng Zaihui;Li Ying;Dai Yi;Zhang Lei;Chen Yongxin;Han Xiaorui;Liu Shuang;Chen Dandan;Weng Zijin;Liu Weifeng;Wei Xinhua;Jiang Xinqing;Zhou Qianwei;Mao Ning;Guo Yuan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5206,
+       "end_char": 5636
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Abbreviated protocol of magnetic resonance imaging for breast non-mass enhancement: do we only need the first postcontrast images?",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Lian Zhou-yang;Chen Kai-yuan;Chen Xian-zan;Liu Hong-jun;Liu Chunling",
+    "id": "out-d61f9fc93098",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Abbreviated protocol of magnetic resonance imaging for breast non-mass enhancement: do we only need the first postcontrast images? — Lian Zhou-yang;Chen Kai-yuan;Chen Xian-zan;Liu Hong-jun;Liu Chunling",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 5641,
+       "end_char": 5848
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   }
   ],
   "events": [
-    {
-      "type": "论文发表",
-      "status": "已取得",
-      "date": "",
-      "precision": "未知",
-      "desc": "研究成果发表于 Radiology、eClinicalMedicine 等高水平期刊，为避免非必要的腋窝淋巴结清扫提供了精准、无创的辅助决策工具，具有重要的临床应用价值。",
-      "result": "",
-      "environment": "",
-      "self_reported": true,
-      "id": "evt-f08de6dfcc37",
-      "tech_ids": [],
-      "output_ids": [],
-      "evidence": [
-        {
-          "quote": "研究成果发表于 Radiology、eClinicalMedicine 等高水平期刊，为避免非必要的腋窝淋巴结清扫提供了精准、无创的辅助决策工具，具有重要的临床应用价值。",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3326,
-            "end_char": 3410
-          },
-          "version": "7427dda9dda7bf456fe8"
-        }
-      ]
-    }
+   {
+    "type": "论文发表",
+    "status": "已取得",
+    "date": "",
+    "precision": "未知",
+    "desc": "研究成果发表于 Radiology、eClinicalMedicine 等高水平期刊，为避免非必要的腋窝淋巴结清扫提供了精准、无创的辅助决策工具，具有重要的临床应用价值。",
+    "result": "",
+    "environment": "",
+    "self_reported": true,
+    "id": "evt-f08de6dfcc37",
+    "tech_ids": [],
+    "output_ids": [],
+    "evidence": [
+     {
+      "quote": "研究成果发表于 Radiology、eClinicalMedicine 等高水平期刊，为避免非必要的腋窝淋巴结清扫提供了精准、无创的辅助决策工具，具有重要的临床应用价值。",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3326,
+       "end_char": 3410
+      },
+      "version": "7427dda9dda7bf456fe8"
+     }
+    ]
+   }
   ],
   "rejected": [],
   "outputs_check": {
-    "declared": 9,
-    "listed": 9,
-    "by_kind": {
-      "专利": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "期刊论文": {
-        "listed": 8,
-        "extracted": 8
-      }
+   "declared": 9,
+   "listed": 9,
+   "by_kind": {
+    "专利": {
+     "listed": 1,
+     "extracted": 1
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 8,
+     "extracted": 8
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "7427dda9dda7bf456fe8",
+ "source": {
+  "rel": "2022_2025_82171920_刘春玲_基于多时序多空间MRI与深度学习预测cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR的研究.md",
+  "title": "2022_2025_82171920_刘春玲_基于多时序多空间MRI与深度学习预测cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR的研究",
+  "kind": "text",
+  "sha256": "1bedf4b0542609b472217f600618dde69f8364c9a7af7c34efb6773fedfba40b",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:04.997968+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2022_2025_82171920_刘春玲_基于多时序多空间MRI与深度学习预测cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "1bedf4b0542609b472217f600618dde69f8364c9a7af7c34efb6773fedfba40b",
+  "text_sha256": "1bedf4b0542609b472217f600618dde69f8364c9a7af7c34efb6773fedfba40b",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2022_2025_82171920_刘春玲_基于多时序多空间MRI与深度学习预测cN1-2期乳腺癌新辅助治疗后腋窝淋巴结pCR的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82171920",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "218",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "刘春玲",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "南方医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2022-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82171920"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "55.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:58.634429+00:00",
+   "ended_at": "2026-12-04T03:39:58.634452+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:58.641908+00:00"
 }

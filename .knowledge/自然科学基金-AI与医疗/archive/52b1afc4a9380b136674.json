@@ -1,341 +1,540 @@
 {
-  "doc_id": "52b1afc4a9380b136674",
-  "version": "5ea502522c686e9d0b41",
-  "source_hash": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+ "doc_id": "52b1afc4a9380b136674",
+ "version": "5ea502522c686e9d0b41",
+ "source_hash": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:41:37.735945+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-73ba831fb20b",
-          "name": "复杂条件下健康状态感知决策支持",
-          "desc": "数据偏斜漂移、不确定性、多模态长时序依赖",
-          "evidence": [
-            {
-              "quote": "本项目面向复杂医疗场景下健康状态感知与决策支持的重大需求，系统研究了数据偏斜漂移、多粒度异常的不确定性、多模态长时序依赖等核心挑战",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3100,
-                "end_char": 3164
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-8b60c5582803",
-          "name": "真实环境数据分布差异大、质量参差、模态缺失",
-          "desc": "现有模型性能难满足应用",
-          "evidence": [
-            {
-              "quote": "现有模型在面对真实环境中数据分布差异巨大且随时间变化、质量参差不齐、维度关联庞杂、模态缺失率高、长度显著不一等复杂条件时，可能导致其性能难以满足实际应用需要",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 719,
-                "end_char": 796
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-d6fe0202e0a5",
-          "name": "ICCA损失函数",
-          "desc": "实例置信度与类别准确率，无监督偏斜漂移自适应",
-          "evidence": [
-            {
-              "quote": "提出基于实例置信度与类别准确率的ICCA损失函数，实现无监督的偏斜漂移自适应",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3257,
-                "end_char": 3294
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-73ba831fb20b",
+      "name": "复杂条件下健康状态感知决策支持",
+      "desc": "数据偏斜漂移、不确定性、多模态长时序依赖",
+      "evidence": [
+       {
+        "quote": "本项目面向复杂医疗场景下健康状态感知与决策支持的重大需求，系统研究了数据偏斜漂移、多粒度异常的不确定性、多模态长时序依赖等核心挑战",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3100,
+         "end_char": 3164
         },
-        {
-          "id": "item-cd5fbaef9fde",
-          "name": "元学习框架MetaVA",
-          "desc": "10个心拍实现个性化室性心律失常检测",
-          "evidence": [
-            {
-              "quote": "构建元学习框架MetaVA，仅需10个心拍即可实现个性化心室律失常检测（AUC 0.984）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3359,
-                "end_char": 3404
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ],
-          "role": "关键创新"
+        "version": "5ea502522c686e9d0b41"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-8b60c5582803",
+      "name": "真实环境数据分布差异大、质量参差、模态缺失",
+      "desc": "现有模型性能难满足应用",
+      "evidence": [
+       {
+        "quote": "现有模型在面对真实环境中数据分布差异巨大且随时间变化、质量参差不齐、维度关联庞杂、模态缺失率高、长度显著不一等复杂条件时，可能导致其性能难以满足实际应用需要",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 719,
+         "end_char": 796
         },
-        {
-          "id": "item-8d97d4b3bdf6",
-          "name": "异质多模态自适应多任务学习HMA",
-          "desc": "心音Levine分级与器质性心脏病风险联合分析",
-          "evidence": [
-            {
-              "quote": "首创异质多模态自适应多任务学习（HMA），实现心音国际Levine分级与器质性心脏病风险联合分析",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3409,
-                "end_char": 3456
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "5ea502522c686e9d0b41"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-66a09b75e2f7",
-          "name": "论文专利与原型系统",
-          "desc": "论文7篇、发明专利4项、原型系统1套",
-          "evidence": [
-            {
-              "quote": "项目发表高水平论文7篇（含AAAI、Nature npj Digital Medicine、Applied Soft Computing等），申请发明专利4项，研制可适配健康状态感知原型系统1套",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3500,
-                "end_char": 3596
-              },
-              "version": "5ea502522c686e9d0b41"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-d6fe0202e0a5",
+      "name": "ICCA损失函数",
+      "desc": "实例置信度与类别准确率，无监督偏斜漂移自适应",
+      "evidence": [
+       {
+        "quote": "提出基于实例置信度与类别准确率的ICCA损失函数，实现无监督的偏斜漂移自适应",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3257,
+         "end_char": 3294
+        },
+        "version": "5ea502522c686e9d0b41"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-cd5fbaef9fde",
+      "name": "元学习框架MetaVA",
+      "desc": "10个心拍实现个性化室性心律失常检测",
+      "evidence": [
+       {
+        "quote": "构建元学习框架MetaVA，仅需10个心拍即可实现个性化心室律失常检测（AUC 0.984）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3359,
+         "end_char": 3404
+        },
+        "version": "5ea502522c686e9d0b41"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-8d97d4b3bdf6",
+      "name": "异质多模态自适应多任务学习HMA",
+      "desc": "心音Levine分级与器质性心脏病风险联合分析",
+      "evidence": [
+       {
+        "quote": "首创异质多模态自适应多任务学习（HMA），实现心音国际Levine分级与器质性心脏病风险联合分析",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3409,
+         "end_char": 3456
+        },
+        "version": "5ea502522c686e9d0b41"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-66a09b75e2f7",
+      "name": "论文专利与原型系统",
+      "desc": "论文7篇、发明专利4项、原型系统1套",
+      "evidence": [
+       {
+        "quote": "项目发表高水平论文7篇（含AAAI、Nature npj Digital Medicine、Applied Soft Computing等），申请发明专利4项，研制可适配健康状态感知原型系统1套",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3500,
+         "end_char": 3596
+        },
+        "version": "5ea502522c686e9d0b41"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Multi-scale SE-residual network with transformer encoder for myocardial infarction classification",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Qingyu Yao;Luming Zhang;Wenguang Zheng;Yuxi Zhou;Yingyuan Xiao",
-      "id": "out-ac62fec53775",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Multi-scale SE-residual network with transformer encoder for myocardial infarction classification — Qingyu Yao;Luming Zhang;Wenguang Zheng;Yuxi Zhou;Yingyuan Xiao",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3749,
-            "end_char": 3917
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "A lightweight deep neural network for personalized detecting ventricular arrhythmias from a single-lead ECG device",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhejun Sun;Wenrui Zhang;Yuxi Zhou;Shijia Geng;Deyun Zhang;Jiaze Wang;Bin Liu;Zhaoji Fu;Linlin Zheng;Chenyang Jiang;Guigang Zhang;Shenda Hong",
-      "id": "out-fcaa1af09af2",
-      "evidence": [
-        {
-          "quote": "[期刊论文] A lightweight deep neural network for personalized detecting ventricular arrhythmias from a single-lead ECG device — Zhejun Sun;Wenrui Zhang;Yuxi Zhou;Shijia Geng;Deyun Zhang;Jiaze Wang;Bin Liu;Zhaoji Fu;Linlin Zheng;Chenyang Jiang;Guigang Zhang;Shenda Hong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3922,
-            "end_char": 4185
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种人机协同方法、人机协同装置和存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "王秀杰;周雨熙;李欣;张勇;盛明;任鹏;李宇轩",
-      "id": "out-19322af341ad",
-      "evidence": [
-        {
-          "quote": "[专利] 一种人机协同方法、人机协同装置和存储介质 — 王秀杰;周雨熙;李欣;张勇;盛明;任鹏;李宇轩",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4190,
-            "end_char": 4240
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "行为识别方法及装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "周浩;周雨熙;王秀杰;夏爱灵;胡雪城;庄晓泓",
-      "id": "out-7125f86e97a6",
-      "evidence": [
-        {
-          "quote": "[专利] 行为识别方法及装置 — 周浩;周雨熙;王秀杰;夏爱灵;胡雪城;庄晓泓",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4245,
-            "end_char": 4283
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Cardiac murmur grading and risk analysis of cardiac diseases based on adaptable heterogeneous-modality multi-task learning",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Chenyang Xu;Xin Li;Xinyue Zhang;Ruilin Wu;Yuxi Zhou;Qinghao Zhao;Yong Zhang;Shijia Geng;Yue Gu;Shenda Hong",
-      "id": "out-6290316849b3",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Cardiac murmur grading and risk analysis of cardiac diseases based on adaptable heterogeneous-modality multi-task learning — Chenyang Xu;Xin Li;Xinyue Zhang;Ruilin Wu;Yuxi Zhou;Qinghao Zhao;Yong Zhang;Shijia Geng;Yue Gu;Shenda Hong",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4288,
-            "end_char": 4525
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Coordinating Music Signals and Electrocardiogram Signals in a Shared Valence-Arousal Emotional Space",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Wang Jiaze;Geng Shijia;Chen Zizheng;Han Yuhu;Zhang Deyun;Xu Weilun;Wang Lixin;Zhao Yanqing;Hong Shenda;Zhou Yuxi",
-      "id": "out-6236a118f3b0",
-      "evidence": [
-        {
-          "quote": "[会议论文] Coordinating Music Signals and Electrocardiogram Signals in a Shared Valence-Arousal Emotional Space — Wang Jiaze;Geng Shijia;Chen Zizheng;Han Yuhu;Zhang Deyun;Xu Weilun;Wang Lixin;Zhao Yanqing;Hong Shenda;Zhou Yuxi",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4530,
-            "end_char": 4751
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "会议论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Intentional Evolutionary Learning for Untrimmed Videos with Long Tail Distribution",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Yuxi Zhou;Xiujie Wang;Jianhua Zhang;Jiajia Wang;Jie Yu;Hao Zhou;Yi Gao;Shengyong Chen",
-      "id": "out-924f3ce26c67",
-      "evidence": [
-        {
-          "quote": "[会议论文] Intentional Evolutionary Learning for Untrimmed Videos with Long Tail Distribution — Yuxi Zhou;Xiujie Wang;Jianhua Zhang;Jiajia Wang;Jie Yu;Hao Zhou;Yi Gao;Shengyong Chen",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4756,
-            "end_char": 4932
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于超图的手术预测方法、装置、电子设备及存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "庄晓泓;周雨熙",
-      "id": "out-4c9f798bf49a",
-      "evidence": [
-        {
-          "quote": "[专利] 基于超图的手术预测方法、装置、电子设备及存储介质 — 庄晓泓;周雨熙",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4937,
-            "end_char": 4975
-          },
-          "version": "5ea502522c686e9d0b41"
-        }
-      ]
-    }
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Multi-scale SE-residual network with transformer encoder for myocardial infarction classification",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Qingyu Yao;Luming Zhang;Wenguang Zheng;Yuxi Zhou;Yingyuan Xiao",
+    "id": "out-ac62fec53775",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Multi-scale SE-residual network with transformer encoder for myocardial infarction classification — Qingyu Yao;Luming Zhang;Wenguang Zheng;Yuxi Zhou;Yingyuan Xiao",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3749,
+       "end_char": 3917
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "A lightweight deep neural network for personalized detecting ventricular arrhythmias from a single-lead ECG device",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhejun Sun;Wenrui Zhang;Yuxi Zhou;Shijia Geng;Deyun Zhang;Jiaze Wang;Bin Liu;Zhaoji Fu;Linlin Zheng;Chenyang Jiang;Guigang Zhang;Shenda Hong",
+    "id": "out-fcaa1af09af2",
+    "evidence": [
+     {
+      "quote": "[期刊论文] A lightweight deep neural network for personalized detecting ventricular arrhythmias from a single-lead ECG device — Zhejun Sun;Wenrui Zhang;Yuxi Zhou;Shijia Geng;Deyun Zhang;Jiaze Wang;Bin Liu;Zhaoji Fu;Linlin Zheng;Chenyang Jiang;Guigang Zhang;Shenda Hong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3922,
+       "end_char": 4185
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种人机协同方法、人机协同装置和存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "王秀杰;周雨熙;李欣;张勇;盛明;任鹏;李宇轩",
+    "id": "out-19322af341ad",
+    "evidence": [
+     {
+      "quote": "[专利] 一种人机协同方法、人机协同装置和存储介质 — 王秀杰;周雨熙;李欣;张勇;盛明;任鹏;李宇轩",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4190,
+       "end_char": 4240
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "行为识别方法及装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "周浩;周雨熙;王秀杰;夏爱灵;胡雪城;庄晓泓",
+    "id": "out-7125f86e97a6",
+    "evidence": [
+     {
+      "quote": "[专利] 行为识别方法及装置 — 周浩;周雨熙;王秀杰;夏爱灵;胡雪城;庄晓泓",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4245,
+       "end_char": 4283
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Cardiac murmur grading and risk analysis of cardiac diseases based on adaptable heterogeneous-modality multi-task learning",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Chenyang Xu;Xin Li;Xinyue Zhang;Ruilin Wu;Yuxi Zhou;Qinghao Zhao;Yong Zhang;Shijia Geng;Yue Gu;Shenda Hong",
+    "id": "out-6290316849b3",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Cardiac murmur grading and risk analysis of cardiac diseases based on adaptable heterogeneous-modality multi-task learning — Chenyang Xu;Xin Li;Xinyue Zhang;Ruilin Wu;Yuxi Zhou;Qinghao Zhao;Yong Zhang;Shijia Geng;Yue Gu;Shenda Hong",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4288,
+       "end_char": 4525
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Coordinating Music Signals and Electrocardiogram Signals in a Shared Valence-Arousal Emotional Space",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Wang Jiaze;Geng Shijia;Chen Zizheng;Han Yuhu;Zhang Deyun;Xu Weilun;Wang Lixin;Zhao Yanqing;Hong Shenda;Zhou Yuxi",
+    "id": "out-6236a118f3b0",
+    "evidence": [
+     {
+      "quote": "[会议论文] Coordinating Music Signals and Electrocardiogram Signals in a Shared Valence-Arousal Emotional Space — Wang Jiaze;Geng Shijia;Chen Zizheng;Han Yuhu;Zhang Deyun;Xu Weilun;Wang Lixin;Zhao Yanqing;Hong Shenda;Zhou Yuxi",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4530,
+       "end_char": 4751
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "会议论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Intentional Evolutionary Learning for Untrimmed Videos with Long Tail Distribution",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Yuxi Zhou;Xiujie Wang;Jianhua Zhang;Jiajia Wang;Jie Yu;Hao Zhou;Yi Gao;Shengyong Chen",
+    "id": "out-924f3ce26c67",
+    "evidence": [
+     {
+      "quote": "[会议论文] Intentional Evolutionary Learning for Untrimmed Videos with Long Tail Distribution — Yuxi Zhou;Xiujie Wang;Jianhua Zhang;Jiajia Wang;Jie Yu;Hao Zhou;Yi Gao;Shengyong Chen",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4756,
+       "end_char": 4932
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于超图的手术预测方法、装置、电子设备及存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "庄晓泓;周雨熙",
+    "id": "out-4c9f798bf49a",
+    "evidence": [
+     {
+      "quote": "[专利] 基于超图的手术预测方法、装置、电子设备及存储介质 — 庄晓泓;周雨熙",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4937,
+       "end_char": 4975
+      },
+      "version": "5ea502522c686e9d0b41"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 8,
-    "listed": 8,
-    "by_kind": {
-      "期刊论文": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "会议论文": {
-        "listed": 2,
-        "extracted": 2
-      }
+   "declared": 8,
+   "listed": 8,
+   "by_kind": {
+    "期刊论文": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "专利": {
+     "listed": 3,
+     "extracted": 3
+    },
+    "会议论文": {
+     "listed": 2,
+     "extracted": 2
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "5ea502522c686e9d0b41",
+ "source": {
+  "rel": "2023_2025_62202332_周雨熙_复杂条件下的可适配健康状态感知决策支持方法研究.md",
+  "title": "2023_2025_62202332_周雨熙_复杂条件下的可适配健康状态感知决策支持方法研究",
+  "kind": "text",
+  "sha256": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:06.123231+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_62202332_周雨熙_复杂条件下的可适配健康状态感知决策支持方法研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+  "text_sha256": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "复杂条件下的可适配健康状态感知决策支持方法研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "projectName: 复杂条件下的可适配健康状态感知决策支持方法研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "62202332",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "批准号 | 62202332",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "项目类型 | 630",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "天津理工大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "依托单位 | 天津理工大学",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "周雨熙",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "负责人 | 周雨熙",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2023-01-01 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:62202332"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "资助金额 | 30.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T02:57:43.149357+00:00",
+   "ended_at": "2026-12-04T02:57:55.997064+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "464690b4832c95b827db17bda252830e76b725362d3782d726396e0fbc526df5",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T02:57:56.003843+00:00"
 }

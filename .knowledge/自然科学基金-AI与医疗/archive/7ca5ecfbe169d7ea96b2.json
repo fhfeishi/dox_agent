@@ -1,258 +1,457 @@
 {
-  "doc_id": "7ca5ecfbe169d7ea96b2",
-  "version": "f8f9313e85566bed7e8e",
-  "source_hash": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+ "doc_id": "7ca5ecfbe169d7ea96b2",
+ "version": "f8f9313e85566bed7e8e",
+ "source_hash": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:47:16.719573+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-08488870ebd4",
-          "name": "陈旧性心肌梗死局灶瘢痕CT无创诊断",
-          "desc": "双能量冠脉CT",
-          "evidence": [
-            {
-              "quote": "本项目围绕陈旧性心肌梗死患者心肌局灶瘢痕（MFS）的无创精准诊断需求，以双能量冠脉CT造影（DECCTA）为核心影像手段",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2731,
-                "end_char": 2790
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-feec737ad047",
-          "name": "MFS实际检出率低",
-          "desc": "现有诊断方法受限",
-          "evidence": [
-            {
-              "quote": "受目前诊断方法限制，实际检出率低",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 739,
-                "end_char": 754
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-5af07a522b1a",
-          "name": "影像组学与机器学习MFS与射线硬化伪影鉴别",
-          "desc": "二分类最高AUC 0.937",
-          "evidence": [
-            {
-              "quote": "基于影像组学特征与机器学习（RF、XGB、SVC等），建立了MFS与BH的二分类鉴别模型（最高AUC 0.937）以及MFS、BH与正常心肌的三分类定位定性模型（最佳模型AUC 0.91）",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2928,
-                "end_char": 3021
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-08488870ebd4",
+      "name": "陈旧性心肌梗死局灶瘢痕CT无创诊断",
+      "desc": "双能量冠脉CT",
+      "evidence": [
+       {
+        "quote": "本项目围绕陈旧性心肌梗死患者心肌局灶瘢痕（MFS）的无创精准诊断需求，以双能量冠脉CT造影（DECCTA）为核心影像手段",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2731,
+         "end_char": 2790
         },
-        {
-          "id": "item-96ead1f6319e",
-          "name": "CT-ScarNet解剖信息驱动深度学习框架",
-          "desc": "两阶段预训练与可解释原型比对",
-          "evidence": [
-            {
-              "quote": "创新性提出了解剖信息驱动的深度学习框架（CT‑ScarNet），通过两阶段预训练与可解释的原型比对机制，实现了数据高效且具有生理可解释性的MFS检测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3089,
-                "end_char": 3162
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "f8f9313e85566bed7e8e"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-3435f2556e53",
-          "name": "DECCTA虚拟单能量心肌组织标注数据集",
-          "desc": "首个，142例患者",
-          "evidence": [
-            {
-              "quote": "构建了首个DECCTA多种虚拟单能量心肌组织标注数据集",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3324,
-                "end_char": 3350
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-feec737ad047",
+      "name": "MFS实际检出率低",
+      "desc": "现有诊断方法受限",
+      "evidence": [
+       {
+        "quote": "受目前诊断方法限制，实际检出率低",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 739,
+         "end_char": 754
         },
-        {
-          "id": "item-fc7787b48785",
-          "name": "再发心绞痛风险预测模型",
-          "desc": "临床-影像组学融合",
-          "evidence": [
-            {
-              "quote": "初步构建了DECCTA虚拟单能量图像、“临床-影像组学”融合模型，实现了再发心绞痛的量化风险预测",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3189,
-                "end_char": 3236
-              },
-              "version": "f8f9313e85566bed7e8e"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
+        "version": "f8f9313e85566bed7e8e"
+       }
       ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-5af07a522b1a",
+      "name": "影像组学与机器学习MFS与射线硬化伪影鉴别",
+      "desc": "二分类最高AUC 0.937",
+      "evidence": [
+       {
+        "quote": "基于影像组学特征与机器学习（RF、XGB、SVC等），建立了MFS与BH的二分类鉴别模型（最高AUC 0.937）以及MFS、BH与正常心肌的三分类定位定性模型（最佳模型AUC 0.91）",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2928,
+         "end_char": 3021
+        },
+        "version": "f8f9313e85566bed7e8e"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-96ead1f6319e",
+      "name": "CT-ScarNet解剖信息驱动深度学习框架",
+      "desc": "两阶段预训练与可解释原型比对",
+      "evidence": [
+       {
+        "quote": "创新性提出了解剖信息驱动的深度学习框架（CT‑ScarNet），通过两阶段预训练与可解释的原型比对机制，实现了数据高效且具有生理可解释性的MFS检测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3089,
+         "end_char": 3162
+        },
+        "version": "f8f9313e85566bed7e8e"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-3435f2556e53",
+      "name": "DECCTA虚拟单能量心肌组织标注数据集",
+      "desc": "首个，142例患者",
+      "evidence": [
+       {
+        "quote": "构建了首个DECCTA多种虚拟单能量心肌组织标注数据集",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3324,
+         "end_char": 3350
+        },
+        "version": "f8f9313e85566bed7e8e"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     },
+     {
+      "id": "item-fc7787b48785",
+      "name": "再发心绞痛风险预测模型",
+      "desc": "临床-影像组学融合",
+      "evidence": [
+       {
+        "quote": "初步构建了DECCTA虚拟单能量图像、“临床-影像组学”融合模型，实现了再发心绞痛的量化风险预测",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3189,
+         "end_char": 3236
+        },
+        "version": "f8f9313e85566bed7e8e"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-      "id": "out-0bbdb94e7354",
-      "evidence": [
-        {
-          "quote": "[专利] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置 — 潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3618,
-            "end_char": 3677
-          },
-          "version": "f8f9313e85566bed7e8e"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置PCT专利",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-      "id": "out-3faa462e08c2",
-      "evidence": [
-        {
-          "quote": "[专利] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置PCT专利 — 潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3682,
-            "end_char": 3746
-          },
-          "version": "f8f9313e85566bed7e8e"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Dual energy CT-based Radiomics for identification of myocardial focal scar and artificial beam-hardening",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "id": "out-3998732df45f",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Dual energy CT-based Radiomics for identification of myocardial focal scar and artificial beam-hardening — Linqi Zeng;Feng Hu;Peixin Qin;Taoyu Jia;Ling Lu;Zhengying Yang;Xiaobing Zhou;Yuqing Qiu;Liyun Luo;Bairong Chen;Lizi Jin;Wenyi Tang;Yanlin Wang;Fang Zhou;Tianmin Liu;Ani Wang;Zhijuan Zhou;Xiaosheng Guo;Zhiwei Zheng;Xiuwu Fan;Junwei Xu;Li Xiao;Qiue Liu;Weifeng Guan;Feifei Chen;Junyao Wang;Shaolin Li;Jian Chen;Cunxue Pan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3751,
-            "end_char": 4183
-          },
-          "version": "f8f9313e85566bed7e8e"
-        }
-      ]
-    },
-    {
-      "kind": "奖励/专著",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "潘存雪;陈剑;王燕林;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-      "id": "out-403ae79a1d9f",
-      "evidence": [
-        {
-          "quote": "[奖励] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置 — 潘存雪;陈剑;王燕林;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 4188,
-            "end_char": 4247
-          },
-          "version": "f8f9313e85566bed7e8e"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+    "id": "out-0bbdb94e7354",
+    "evidence": [
+     {
+      "quote": "[专利] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置 — 潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3618,
+       "end_char": 3677
+      },
+      "version": "f8f9313e85566bed7e8e"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置PCT专利",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+    "id": "out-3faa462e08c2",
+    "evidence": [
+     {
+      "quote": "[专利] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置PCT专利 — 潘存雪;王燕林;陈剑;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3682,
+       "end_char": 3746
+      },
+      "version": "f8f9313e85566bed7e8e"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Dual energy CT-based Radiomics for identification of myocardial focal scar and artificial beam-hardening",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "id": "out-3998732df45f",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Dual energy CT-based Radiomics for identification of myocardial focal scar and artificial beam-hardening — Linqi Zeng;Feng Hu;Peixin Qin;Taoyu Jia;Ling Lu;Zhengying Yang;Xiaobing Zhou;Yuqing Qiu;Liyun Luo;Bairong Chen;Lizi Jin;Wenyi Tang;Yanlin Wang;Fang Zhou;Tianmin Liu;Ani Wang;Zhijuan Zhou;Xiaosheng Guo;Zhiwei Zheng;Xiuwu Fan;Junwei Xu;Li Xiao;Qiue Liu;Weifeng Guan;Feifei Chen;Junyao Wang;Shaolin Li;Jian Chen;Cunxue Pan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3751,
+       "end_char": 4183
+      },
+      "version": "f8f9313e85566bed7e8e"
+     }
+    ]
+   },
+   {
+    "kind": "奖励/专著",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "潘存雪;陈剑;王燕林;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+    "id": "out-403ae79a1d9f",
+    "evidence": [
+     {
+      "quote": "[奖励] 一种心肌局灶性瘢痕检测方法、风险预测方法和相关装置 — 潘存雪;陈剑;王燕林;张源;秦培鑫;鲁玲;贾韬宇;扈锋",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 4188,
+       "end_char": 4247
+      },
+      "version": "f8f9313e85566bed7e8e"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 4,
-    "listed": 4,
-    "by_kind": {
-      "专利": {
-        "listed": 2,
-        "extracted": 2
-      },
-      "期刊论文": {
-        "listed": 1,
-        "extracted": 1
-      },
-      "奖励/专著": {
-        "listed": 1,
-        "extracted": 1
-      }
+   "declared": 4,
+   "listed": 4,
+   "by_kind": {
+    "专利": {
+     "listed": 2,
+     "extracted": 2
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 1,
+     "extracted": 1
+    },
+    "奖励/专著": {
+     "listed": 1,
+     "extracted": 1
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "f8f9313e85566bed7e8e",
+ "source": {
+  "rel": "2023_2025_82202144_潘存雪_基于多模态卷积神经网络构建陈旧性心肌梗死局灶瘢痕CT诊断及风险预测模型的研究.md",
+  "title": "2023_2025_82202144_潘存雪_基于多模态卷积神经网络构建陈旧性心肌梗死局灶瘢痕CT诊断及风险预测模型的研究",
+  "kind": "text",
+  "sha256": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+  "page_count": 1,
+  "captured_at": "2026-09-26T09:35:01.437745+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82202144_潘存雪_基于多模态卷积神经网络构建陈旧性心肌梗死局灶瘢痕CT诊断及风险预测模型的研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+  "text_sha256": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "基于多模态卷积神经网络构建陈旧性心肌梗死局灶瘢痕CT诊断及风险预测模型的研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "# 基于多模态卷积神经网络构建陈旧性心肌梗死局灶瘢痕CT诊断及风险预测模型的研究",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_no": {
+    "value": "82202144",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 批准号 | 82202144 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 项目类型 | 630 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "lead_unit": {
+    "value": "中山大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 依托单位 | 中山大学 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "principal_investigator": {
+    "value": "潘存雪",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "| 负责人 | 潘存雪 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ]
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": [
+     {
+      "quote": "researchTimeScope: 2023-01-01 00:00:00.0到2025-12-31 00:00:00.0",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "precision": "day"
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82202144"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [
+     {
+      "quote": "| 资助金额 | 30.0 |",
+      "locator": {
+       "basis": "pdf_page",
+       "page": 1
+      }
+     }
+    ],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "deepseek-v4-flash",
+   "started_at": "2026-12-04T03:18:55.675906+00:00",
+   "ended_at": "2026-12-04T03:19:09.220085+00:00",
+   "error": ""
+  },
+  "parse": {
+   "text_sha256": "4ba9ce5a369b94215687f4d99d0a8a40baa6773cde41a30fdc59ecbfed32ce6a",
+   "corrections_hash": "",
+   "corrections_invalidated": false
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:19:09.227433+00:00"
 }

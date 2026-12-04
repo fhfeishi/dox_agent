@@ -1,316 +1,445 @@
 {
-  "doc_id": "b9ebcb1d4d44c77b7583",
-  "version": "7e28fe28e6c9ce3a617a",
-  "source_hash": "7c66d6fefc7d84461bdee5ff52bb59212b96ecc64741fd9480e1bf6b51ddb6c1",
+ "doc_id": "b9ebcb1d4d44c77b7583",
+ "version": "7e28fe28e6c9ce3a617a",
+ "source_hash": "7c66d6fefc7d84461bdee5ff52bb59212b96ecc64741fd9480e1bf6b51ddb6c1",
+ "extraction": {
   "schema_version": 2,
   "prompt_version": 2,
   "model": "claude-sonnet-5-5（会话内人工提取，回放导入）",
   "params": {
-    "segment_chars": 6000,
-    "model_calls": 1
+   "segment_chars": 6000,
+   "model_calls": 1
   },
   "generated_at": "2026-10-09T10:56:09.757463+00:00",
   "process": {
-    "status": "已完成",
-    "coverage": {
-      "processed": 1,
-      "total": 1,
-      "failed": []
-    }
+   "status": "已完成",
+   "coverage": {
+    "processed": 1,
+    "total": 1,
+    "failed": []
+   }
   },
   "facets": [
-    {
-      "key": "场景",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-a21203e37f62",
-          "name": "肿瘤耐药多组学标志物筛选",
-          "desc": "非小细胞肺癌BET抑制剂耐药",
-          "evidence": [
-            {
-              "quote": "该方法将用于探究非小细胞肺癌在BET抑制剂上的耐药问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 999,
-                "end_char": 1025
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "问题",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-cf1d7c152f4c",
-          "name": "肿瘤耐药机制复杂、多组学数据异质性强及模态缺失",
-          "desc": "多组学",
-          "evidence": [
-            {
-              "quote": "本项目针对肿瘤耐药机制复杂、多组学数据异质性强及模态缺失等关键科学问题",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2484,
-                "end_char": 2518
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "技术",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-7bee358f82c0",
-          "name": "MCluster-VAEs深度变分聚类框架",
-          "desc": "变分自编码器与门控注意力机制",
-          "evidence": [
-            {
-              "quote": "项目组构建了端到端的深度变分聚类框架MCluster-VAEs，利用变分自编码器与门控注意力机制",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2557,
-                "end_char": 2604
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ],
-          "role": "关键创新"
+   {
+    "key": "场景",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-a21203e37f62",
+      "name": "肿瘤耐药多组学标志物筛选",
+      "desc": "非小细胞肺癌BET抑制剂耐药",
+      "evidence": [
+       {
+        "quote": "该方法将用于探究非小细胞肺癌在BET抑制剂上的耐药问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 999,
+         "end_char": 1025
         },
-        {
-          "id": "item-74e00d48ef0f",
-          "name": "mmAAVI与GAMMI马赛克数据整合模型",
-          "desc": "部分模态缺失下跨批次跨模态整合",
-          "evidence": [
-            {
-              "quote": "开发了深度生成模型mmAAVI及图神经网络模型GAMMI",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2662,
-                "end_char": 2689
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ],
-          "role": "关键创新"
+        "version": "7e28fe28e6c9ce3a617a"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "问题",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-cf1d7c152f4c",
+      "name": "肿瘤耐药机制复杂、多组学数据异质性强及模态缺失",
+      "desc": "多组学",
+      "evidence": [
+       {
+        "quote": "本项目针对肿瘤耐药机制复杂、多组学数据异质性强及模态缺失等关键科学问题",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2484,
+         "end_char": 2518
         },
-        {
-          "id": "item-dcaf1c68e597",
-          "name": "贝叶斯生物标志物汇聚BBP与EMBP",
-          "desc": "多中心测量误差校准",
-          "evidence": [
-            {
-              "quote": "提出了贝叶斯生物标志物汇聚（BBP）及基于EM算法的汇聚（EMBP）统计新方法",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 2759,
-                "end_char": 2797
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ],
-          "role": "关键创新"
-        }
+        "version": "7e28fe28e6c9ce3a617a"
+       }
       ]
-    },
-    {
-      "key": "成果",
-      "state": "has",
-      "items": [
-        {
-          "id": "item-9a4c3de23c83",
-          "name": "论文、专利与开源软件包",
-          "desc": "SCI论文4篇，发明专利5项",
-          "evidence": [
-            {
-              "quote": "发表SCI论文4篇；申请并获批国家发明专利5项；开发了配套的开源Python软件包供同行免费使用",
-              "locator": {
-                "basis": "parsed_text",
-                "start_char": 3060,
-                "end_char": 3107
-              },
-              "version": "7e28fe28e6c9ce3a617a"
-            }
-          ],
-          "status": "已取得",
-          "status_raw": "",
-          "self_reported": false
-        }
-      ]
-    }
+     }
+    ]
+   },
+   {
+    "key": "技术",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-7bee358f82c0",
+      "name": "MCluster-VAEs深度变分聚类框架",
+      "desc": "变分自编码器与门控注意力机制",
+      "evidence": [
+       {
+        "quote": "项目组构建了端到端的深度变分聚类框架MCluster-VAEs，利用变分自编码器与门控注意力机制",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2557,
+         "end_char": 2604
+        },
+        "version": "7e28fe28e6c9ce3a617a"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-74e00d48ef0f",
+      "name": "mmAAVI与GAMMI马赛克数据整合模型",
+      "desc": "部分模态缺失下跨批次跨模态整合",
+      "evidence": [
+       {
+        "quote": "开发了深度生成模型mmAAVI及图神经网络模型GAMMI",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2662,
+         "end_char": 2689
+        },
+        "version": "7e28fe28e6c9ce3a617a"
+       }
+      ],
+      "role": "关键创新"
+     },
+     {
+      "id": "item-dcaf1c68e597",
+      "name": "贝叶斯生物标志物汇聚BBP与EMBP",
+      "desc": "多中心测量误差校准",
+      "evidence": [
+       {
+        "quote": "提出了贝叶斯生物标志物汇聚（BBP）及基于EM算法的汇聚（EMBP）统计新方法",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 2759,
+         "end_char": 2797
+        },
+        "version": "7e28fe28e6c9ce3a617a"
+       }
+      ],
+      "role": "关键创新"
+     }
+    ]
+   },
+   {
+    "key": "成果",
+    "state": "has",
+    "items": [
+     {
+      "id": "item-9a4c3de23c83",
+      "name": "论文、专利与开源软件包",
+      "desc": "SCI论文4篇，发明专利5项",
+      "evidence": [
+       {
+        "quote": "发表SCI论文4篇；申请并获批国家发明专利5项；开发了配套的开源Python软件包供同行免费使用",
+        "locator": {
+         "basis": "parsed_text",
+         "start_char": 3060,
+         "end_char": 3107
+        },
+        "version": "7e28fe28e6c9ce3a617a"
+       }
+      ],
+      "status": "已取得",
+      "status_raw": "",
+      "self_reported": false
+     }
+    ]
+   }
   ],
   "relations": [],
   "outputs": [
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "基于测序数据的细胞聚类方法、装置、设备及存储介质",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "荣志炜",
-      "id": "out-6e2edd7dc83c",
-      "evidence": [
-        {
-          "quote": "[专利] 基于测序数据的细胞聚类方法、装置、设备及存储介质 — 荣志炜",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3187,
-            "end_char": 3221
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种多中心数据聚合方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "荣志炜",
-      "id": "out-854daba88aba",
-      "evidence": [
-        {
-          "quote": "[专利] 一种多中心数据聚合方法 — 荣志炜",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3226,
-            "end_char": 3247
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "专利",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "一种基于期望最大化迭代的生物标志物聚合方法",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "荣志炜",
-      "id": "out-f638c8ef198d",
-      "evidence": [
-        {
-          "quote": "[专利] 一种基于期望最大化迭代的生物标志物聚合方法 — 荣志炜",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3252,
-            "end_char": 3283
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Bayesian biomarker effect estimate for combining data from multiple biomarker studies",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhiwei Rong;Jiali Song;Fengyu Sun;Chenbo Zhang;Lan Mi;Yuqin Song;Yan Hou",
-      "id": "out-90d6a35f5e27",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Bayesian biomarker effect estimate for combining data from multiple biomarker studies — Zhiwei Rong;Jiali Song;Fengyu Sun;Chenbo Zhang;Lan Mi;Yuqin Song;Yan Hou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3288,
-            "end_char": 3454
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "MCluster-VAEs: An end-to-end variational deep learning-based clustering method for subtype discovery using multi-omics data",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Zhiwei Rong;Jiali Song;Lei Cao;Zhilin Liu;Yipe Yu;Mantang Qiu;Yan Hou",
-      "id": "out-dc795bafdceb",
-      "evidence": [
-        {
-          "quote": "[期刊论文] MCluster-VAEs: An end-to-end variational deep learning-based clustering method for subtype discovery using multi-omics data — Zhiwei Rong;Jiali Song;Lei Cao;Zhilin Liu;Yipe Yu;Mantang Qiu;Yan Hou",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3459,
-            "end_char": 3660
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Improving the classification of multiple sclerosis and cerebral small vessel disease with interpretable transfer attention neural network",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Xu Wangshu;Rong Zhiwei;Ma Wenping;Zhu Bin;Li Na;Huang Jiansong;Liu Zhilin;Yu Yipei;Zhang Fa;Zhang Xinghu;Ge Ming;Hou Yan",
-      "id": "out-55ae67ca7f76",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Improving the classification of multiple sclerosis and cerebral small vessel disease with interpretable transfer attention neural network — Xu Wangshu;Rong Zhiwei;Ma Wenping;Zhu Bin;Li Na;Huang Jiansong;Liu Zhilin;Yu Yipei;Zhang Fa;Zhang Xinghu;Ge Ming;Hou Yan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3665,
-            "end_char": 3931
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    },
-    {
-      "kind": "期刊论文",
-      "attribution": "本项目",
-      "status": "原文未明确",
-      "title": "Single-cell mosaic integration and cell state transfer with auto-scaling self-attention mechanism",
-      "status_raw": "列于成果列表",
-      "identifiers": {},
-      "authors": "Rong Zhiwei;Song Jiali;Yu Yipei;Mi Lan;Qiu Mantang;Song Yuqin;Hou Yan",
-      "id": "out-60317f0248af",
-      "evidence": [
-        {
-          "quote": "[期刊论文] Single-cell mosaic integration and cell state transfer with auto-scaling self-attention mechanism — Rong Zhiwei;Song Jiali;Yu Yipei;Mi Lan;Qiu Mantang;Song Yuqin;Hou Yan",
-          "locator": {
-            "basis": "parsed_text",
-            "start_char": 3936,
-            "end_char": 4111
-          },
-          "version": "7e28fe28e6c9ce3a617a"
-        }
-      ]
-    }
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "基于测序数据的细胞聚类方法、装置、设备及存储介质",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "荣志炜",
+    "id": "out-6e2edd7dc83c",
+    "evidence": [
+     {
+      "quote": "[专利] 基于测序数据的细胞聚类方法、装置、设备及存储介质 — 荣志炜",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3187,
+       "end_char": 3221
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种多中心数据聚合方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "荣志炜",
+    "id": "out-854daba88aba",
+    "evidence": [
+     {
+      "quote": "[专利] 一种多中心数据聚合方法 — 荣志炜",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3226,
+       "end_char": 3247
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "专利",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "一种基于期望最大化迭代的生物标志物聚合方法",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "荣志炜",
+    "id": "out-f638c8ef198d",
+    "evidence": [
+     {
+      "quote": "[专利] 一种基于期望最大化迭代的生物标志物聚合方法 — 荣志炜",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3252,
+       "end_char": 3283
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Bayesian biomarker effect estimate for combining data from multiple biomarker studies",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhiwei Rong;Jiali Song;Fengyu Sun;Chenbo Zhang;Lan Mi;Yuqin Song;Yan Hou",
+    "id": "out-90d6a35f5e27",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Bayesian biomarker effect estimate for combining data from multiple biomarker studies — Zhiwei Rong;Jiali Song;Fengyu Sun;Chenbo Zhang;Lan Mi;Yuqin Song;Yan Hou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3288,
+       "end_char": 3454
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "MCluster-VAEs: An end-to-end variational deep learning-based clustering method for subtype discovery using multi-omics data",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Zhiwei Rong;Jiali Song;Lei Cao;Zhilin Liu;Yipe Yu;Mantang Qiu;Yan Hou",
+    "id": "out-dc795bafdceb",
+    "evidence": [
+     {
+      "quote": "[期刊论文] MCluster-VAEs: An end-to-end variational deep learning-based clustering method for subtype discovery using multi-omics data — Zhiwei Rong;Jiali Song;Lei Cao;Zhilin Liu;Yipe Yu;Mantang Qiu;Yan Hou",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3459,
+       "end_char": 3660
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Improving the classification of multiple sclerosis and cerebral small vessel disease with interpretable transfer attention neural network",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Xu Wangshu;Rong Zhiwei;Ma Wenping;Zhu Bin;Li Na;Huang Jiansong;Liu Zhilin;Yu Yipei;Zhang Fa;Zhang Xinghu;Ge Ming;Hou Yan",
+    "id": "out-55ae67ca7f76",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Improving the classification of multiple sclerosis and cerebral small vessel disease with interpretable transfer attention neural network — Xu Wangshu;Rong Zhiwei;Ma Wenping;Zhu Bin;Li Na;Huang Jiansong;Liu Zhilin;Yu Yipei;Zhang Fa;Zhang Xinghu;Ge Ming;Hou Yan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3665,
+       "end_char": 3931
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   },
+   {
+    "kind": "期刊论文",
+    "attribution": "本项目",
+    "status": "原文未明确",
+    "title": "Single-cell mosaic integration and cell state transfer with auto-scaling self-attention mechanism",
+    "status_raw": "列于成果列表",
+    "identifiers": {},
+    "authors": "Rong Zhiwei;Song Jiali;Yu Yipei;Mi Lan;Qiu Mantang;Song Yuqin;Hou Yan",
+    "id": "out-60317f0248af",
+    "evidence": [
+     {
+      "quote": "[期刊论文] Single-cell mosaic integration and cell state transfer with auto-scaling self-attention mechanism — Rong Zhiwei;Song Jiali;Yu Yipei;Mi Lan;Qiu Mantang;Song Yuqin;Hou Yan",
+      "locator": {
+       "basis": "parsed_text",
+       "start_char": 3936,
+       "end_char": 4111
+      },
+      "version": "7e28fe28e6c9ce3a617a"
+     }
+    ]
+   }
   ],
   "events": [],
   "rejected": [],
   "outputs_check": {
-    "declared": 7,
-    "listed": 7,
-    "by_kind": {
-      "专利": {
-        "listed": 3,
-        "extracted": 3
-      },
-      "期刊论文": {
-        "listed": 4,
-        "extracted": 4
-      }
+   "declared": 7,
+   "listed": 7,
+   "by_kind": {
+    "专利": {
+     "listed": 3,
+     "extracted": 3
     },
-    "consistent": true
+    "期刊论文": {
+     "listed": 4,
+     "extracted": 4
+    }
+   },
+   "consistent": true
   }
+ },
+ "record_version": 1,
+ "doc_version": "7e28fe28e6c9ce3a617a",
+ "source": {
+  "rel": "2023_2025_82204158_荣志炜_基于变分随机神经网络的多组学标志物筛选及预测模型研究.md",
+  "title": "2023_2025_82204158_荣志炜_基于变分随机神经网络的多组学标志物筛选及预测模型研究",
+  "kind": "text",
+  "sha256": "7c66d6fefc7d84461bdee5ff52bb59212b96ecc64741fd9480e1bf6b51ddb6c1",
+  "page_count": 1,
+  "captured_at": "2026-09-26T13:16:07.425553+00:00"
+ },
+ "parse": {
+  "status": "parsed",
+  "parsed_rel": "2023_2025_82204158_荣志炜_基于变分随机神经网络的多组学标志物筛选及预测模型研究.md",
+  "profile": "",
+  "parser": "markdown",
+  "source_sha256": "7c66d6fefc7d84461bdee5ff52bb59212b96ecc64741fd9480e1bf6b51ddb6c1",
+  "text_sha256": "7c66d6fefc7d84461bdee5ff52bb59212b96ecc64741fd9480e1bf6b51ddb6c1",
+  "corrections_hash": "",
+  "corrections_invalidated": false,
+  "quality": {
+   "pages": 0,
+   "parsed_pages": 0,
+   "pages_with_text": 0,
+   "coverage": 0.0,
+   "chars": 0,
+   "unreadable_chars": 0,
+   "sparse_pages": 0,
+   "page_count_checked": false
+  },
+  "grade": null,
+  "parsed_at": "",
+  "parse_version": 1,
+  "error": ""
+ },
+ "metadata": {
+  "status": "completed",
+  "schema_version": 1,
+  "dictionary_id": "nsfc-facts",
+  "dictionary_version": 1,
+  "prompt_version": 1,
+  "project": {
+   "project_name": {
+    "value": "2023_2025_82204158_荣志炜_基于变分随机神经网络的多组学标志物筛选及预测模型研究",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_no": {
+    "value": "82204158",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_category": {
+    "value": "630",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "principal_investigator": {
+    "value": "荣志炜",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "lead_unit": {
+    "value": "天津医科大学",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "start_date": {
+    "value": "2023-01-01",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "end_date": {
+    "value": "2025-12-31",
+    "source": "content",
+    "confidence": "high",
+    "evidence": []
+   },
+   "project_scheme": {
+    "value": "NSFC",
+    "source": "corpus",
+    "confidence": "high",
+    "evidence": []
+   },
+   "identity": "NSFC:82204158"
+  },
+  "funding": [
+   {
+    "term": "awarded",
+    "term_raw": "资助金额",
+    "amount": "30.0",
+    "unit": "万元",
+    "currency": "CNY",
+    "tax": "未说明",
+    "evidence": [],
+    "source": "scheme",
+    "status": "unit-from-scheme",
+    "confidence": "high"
+   }
+  ],
+  "candidates": {},
+  "missing": [],
+  "rejected": [],
+  "process": {
+   "model": "",
+   "method": "rule",
+   "started_at": "2026-12-04T03:39:59.179555+00:00",
+   "ended_at": "2026-12-04T03:39:59.179568+00:00",
+   "error": ""
+  }
+ },
+ "versions": {
+  "record": 1,
+  "parse": 1,
+  "metadata_schema": 1,
+  "metadata_dictionary": 1,
+  "metadata_prompt": 1,
+  "extraction_schema": 2,
+  "extraction_prompt": 2,
+  "extraction_template": 1
+ },
+ "updated_at": "2026-12-04T03:39:59.186757+00:00"
 }

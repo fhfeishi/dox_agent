@@ -69,7 +69,10 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const [draft, setDraft] = useState({ username: "", password: "123456", template: "member", department: "robot", section: "perceive" });
   const [section, setSection] = useState<"users" | "admins" | "org" | "mark" | "models">("users");
   const [mark, setMark] = useState<WatermarkConfig>({
-    page: true, template: "{部门}-{科室}-{账户}", style: { ...DEFAULT_WATERMARK_STYLE } });
+    page: true, template: "{部门}-{科室}-{账户}", style: { ...DEFAULT_WATERMARK_STYLE },
+    // 与后端 DEFAULT_GRANT / DEFAULT_CLASSIFIED 一致；读到服务端配置后覆盖。
+    grant: { enabled: true, date_format: "%Y.%m.%d", separator: " · " },
+    classified: { text: "保密", color: [190, 60, 50], scale: 2.4, alpha: 0.1, angle_offset: 15 } });
   const [previewSecret, setPreviewSecret] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [org, setOrg] = useState<OrgDepartment[]>([]);
@@ -270,9 +273,9 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
           <div className="grid gap-4 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
             <div className="space-y-4">
               <div className="rounded-xl border border-[var(--hairline)] p-4">
-                <h2 className="text-body font-semibold">水印写什么</h2>
+                <h2 className="text-body font-semibold">个人水印</h2>
                 <p className="mt-1 text-caption text-[var(--steel)]">
-                  直接写中文即可；想带上谁、哪个科室，就用下面四个词占位。
+                  每一份导出物都有这一层，无条件加。直接写中文即可；想带上谁、哪个科室，就用下面四个词占位。
                 </p>
                 <input aria-label="水印模板" className={input + " mt-2 w-full"} value={mark.template}
                   onChange={(e) => setMark({ ...mark, template: e.target.value })} />
@@ -287,6 +290,57 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                 <p className="mt-2 text-caption text-[var(--stone)]">
                   例：<code>{"{部门}-{科室}-{账户}"}</code> → AI 与机器人自动化-感知与视觉-{profile.username}
                 </p>
+              </div>
+
+              <div className="rounded-xl border border-[var(--hairline)] p-4">
+                <h2 className="text-body font-semibold">查阅水印</h2>
+                <p className="mt-1 text-caption text-[var(--steel)]">
+                  内容含「申请查阅」的资料时，整份升级为带授权起止的水印。按「是否含」升级，不按比例。
+                </p>
+                <label className="mt-2 flex items-center gap-2 text-caption">
+                  <input type="checkbox" className="accent-[var(--primary)]" checked={mark.grant.enabled}
+                    onChange={(e) => setMark({ ...mark, grant: { ...mark.grant, enabled: e.target.checked } })} />
+                  在身份后面附上授权起止
+                </label>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <label className="text-caption text-[var(--steel)]">日期格式</label>
+                  <select aria-label="查阅水印日期格式" className={input} value={mark.grant.date_format}
+                    disabled={!mark.grant.enabled}
+                    onChange={(e) => setMark({ ...mark, grant: { ...mark.grant, date_format: e.target.value } })}>
+                    <option value="%Y.%m.%d">2026.12.03</option>
+                    <option value="%Y-%m-%d">2026-12-03</option>
+                    <option value="%Y%m%d">20261203</option>
+                  </select>
+                  <label className="text-caption text-[var(--steel)]">分隔符</label>
+                  <input aria-label="查阅水印分隔符" className={input + " w-16"} value={mark.grant.separator}
+                    disabled={!mark.grant.enabled}
+                    onChange={(e) => setMark({ ...mark, grant: { ...mark.grant, separator: e.target.value } })} />
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[var(--hairline)] p-4">
+                <h2 className="text-body font-semibold">保密水印</h2>
+                <p className="mt-1 text-caption text-[var(--steel)]">
+                  内容含保密资料时加这一层，与身份层同字体、同角度，颜色更醒目、字号更大。
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <label className="text-caption text-[var(--steel)]">文案</label>
+                  <input aria-label="保密水印文案" className={input + " w-24"} value={mark.classified.text}
+                    onChange={(e) => setMark({ ...mark, classified: { ...mark.classified, text: e.target.value } })} />
+                  <label className="text-caption text-[var(--steel)]">字号倍数</label>
+                  <input aria-label="保密水印字号倍数" type="number" step="0.1" min="1" max="6"
+                    className={input + " w-16"} value={mark.classified.scale}
+                    onChange={(e) => setMark({ ...mark, classified: { ...mark.classified, scale: Number(e.target.value) } })} />
+                  <label className="text-caption text-[var(--steel)]">颜色</label>
+                  <input aria-label="保密水印颜色" type="color"
+                    className="h-7 w-10 rounded border border-[var(--hairline)]"
+                    value={`#${mark.classified.color.map((part) => part.toString(16).padStart(2, "0")).join("")}`}
+                    onChange={(e) => {
+                      const hex = e.target.value;
+                      setMark({ ...mark, classified: { ...mark.classified,
+                        color: [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)] } });
+                    }} />
+                </div>
               </div>
 
               <div className="rounded-xl border border-[var(--hairline)] p-4">

@@ -154,7 +154,11 @@ export const sectionDocumentsUrl = (departmentId: string, sectionId: string) =>
 export const patchSection = (id: string, body: { name?: string; active?: boolean; department_id?: string }) =>
   json<{ id: string; unassigned: number }>(`/api/access/sections/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(body) });
 
-export type WatermarkConfig = { page: boolean; template: string; style: WatermarkStyle };
+/** 三类水印各自配置（设计 §7.7，2026-12-04）：个人层 + 查阅层 + 保密层。 */
+export type GrantWatermark = { enabled: boolean; date_format: string; separator: string };
+export type ClassifiedWatermark = { text: string; color: number[]; scale: number; alpha: number; angle_offset: number };
+export type WatermarkConfig = { page: boolean; template: string; style: WatermarkStyle;
+  grant: GrantWatermark; classified: ClassifiedWatermark };
 
 export const fetchWatermark = () => json<WatermarkConfig>("/api/access/watermark");
 

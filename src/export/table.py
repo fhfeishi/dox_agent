@@ -15,7 +15,8 @@ from .pdf import _inline, _styles
 
 def table_pdf(headers: list[str], rows: list[list[object]], *, title: str, profile: Profile,
               template: str = DEFAULT_TEMPLATE, classified: bool = False,
-              note: str = "", style: dict | None = None) -> bytes:
+              note: str = "", style: dict | None = None, grant: dict | None = None,
+              classified_config: dict | None = None) -> bytes:
     styles = _styles()
     cell = ParagraphStyle("cell", parent=styles["cell"], fontSize=8.5, leading=12)
     body = [[Paragraph(_inline(str(text)), cell) for text in headers]]
@@ -36,4 +37,5 @@ def table_pdf(headers: list[str], rows: list[list[object]], *, title: str, profi
     SimpleDocTemplate(buffer, pagesize=A4, title=title, leftMargin=14 * mm, rightMargin=14 * mm,
                       topMargin=16 * mm, bottomMargin=16 * mm).build(flow)
     return stamp_pdf(buffer.getvalue(), profile=profile, classified=classified,
+                     grant=grant, classified_config=classified_config,
                      template=template, style=style)

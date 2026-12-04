@@ -22,6 +22,6 @@ def stamped(path: Path, filename: str, request: Request, *, title: str = "") -> 
         raise HTTPException(503, "权限服务尚未就绪")
     job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=title or Path(filename).stem,
                     data=Path(path).read_bytes(), suffix=Path(path).suffix.lower(),
-                    template=current.watermark()["template"], style=current.watermark()["style"])
+                    **current.watermark_options())
     result = build(job)
     return Response(result.data, media_type=result.media_type, headers=result.headers)

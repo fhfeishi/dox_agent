@@ -88,7 +88,7 @@ def install(app, ctx):
         # 一期：原文一律以带水印 PDF 离开系统（图片保持原格式但同样加水印）。
         job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=path.stem,
                         data=await asyncio.to_thread(path.read_bytes), suffix=path.suffix,
-                        template=current.watermark()["template"], style=current.watermark()["style"],
+                        **current.watermark_options(),
                         classified=bool(label.get("classified")),
                         until=grant["until"] if grant else None, inline=True,
                         audit=lambda kind, fmt: current.audit(profile.username, "doc_download", "doc",
@@ -134,8 +134,7 @@ def install(app, ctx):
         if profile is None or current is None:  # pragma: no cover
             raise HTTPException(503, "权限服务尚未就绪")
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile, markdown=payload.markdown,
-                        title="导出文档", template=current.watermark()["template"],
-                        style=current.watermark()["style"],
+                        title="导出文档", **current.watermark_options(),
                         audit=lambda kind, fmt: current.audit(profile.username, "export", "page",
                                                               "markdown", fmt, {"chars": len(payload.markdown)}))
         try:

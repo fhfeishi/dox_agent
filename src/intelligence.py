@@ -127,8 +127,7 @@ async def input_file(input_id: str, request: Request):
         raise HTTPException(503, "权限服务尚未就绪")
     suffix = Path(row[0]).suffix.lower()
     job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=Path(row[0]).stem,
-                    data=row[1], suffix=suffix, template=current.watermark()["template"],
-                    style=current.watermark()["style"],
+                    data=row[1], suffix=suffix, **current.watermark_options(),
                     inline=True,
                     audit=lambda kind, fmt: current.audit(profile.username, "input_download",
                                                           "input", input_id, "watermarked",

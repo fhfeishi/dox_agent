@@ -150,22 +150,40 @@ class AccessStore:
 
         from .watermark import DEFAULT_STYLE, normalize_style
         raw = self.setting("watermark.config", "")
-        config = {"page": True, "template": "{部门}-{科室}-{账户}", "style": dict(DEFAULT_STYLE)}
+        from .watermark import normalize_classified, normalize_grant
+        config = {"page": True, "template": "{部门}-{科室}-{账户}", "style": dict(DEFAULT_STYLE),
+                  "grant": normalize_grant(None), "classified": normalize_classified(None)}
         if raw:
             try:
                 stored = json.loads(raw)
             except ValueError:
                 stored = {}
-            config.update({key: value for key, value in stored.items() if key != "style"})
+            config.update({key: value for key, value in stored.items()
+                           if key not in ("style", "grant", "classified")})
             config["style"] = normalize_style(stored.get("style"))
+            # 三类水印各自收口（设计 §7.7）：老配置没有这两块时用默认值，不需要迁移。
+            config["grant"] = normalize_grant(stored.get("grant"))
+            config["classified"] = normalize_classified(stored.get("classified"))
         return config
 
-    def set_watermark(self, *, page: bool, template: str, style: dict | None, actor: str) -> dict:
+    def watermark_options(self) -> dict:
+        """ExportJob 需要的水印参数，一处取齐（设计 §7.7）。
+
+        三类水印各有配置，逐个 `watermark()["x"]` 取值既啰嗦又容易漏——漏掉 grant 就会让
+        含授权资料的报告退回纯身份水印，而这种错在界面上看不出来。
+        """
+        config = self.watermark()
+        return {"template": config["template"], "style": config["style"],
+                "grant": config["grant"], "classified_config": config["classified"]}
+
+    def set_watermark(self, *, page: bool, template: str, style: dict | None, actor: str,
+                      grant: dict | None = None, classified: dict | None = None) -> dict:
         import json
 
-        from .watermark import DEFAULT_TEMPLATE, normalize_style
+        from .watermark import DEFAULT_TEMPLATE, normalize_classified, normalize_grant, normalize_style
         config = {"page": bool(page), "template": template.strip() or DEFAULT_TEMPLATE,
-                  "style": normalize_style(style)}
+                  "style": normalize_style(style),
+                  "grant": normalize_grant(grant), "classified": normalize_classified(classified)}
         self.set_setting("watermark.config", json.dumps(config, ensure_ascii=False))
         self.audit(actor, "watermark_config", "settings", "watermark", "update", config)
         return config

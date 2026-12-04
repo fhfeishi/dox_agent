@@ -760,8 +760,7 @@ def install(app, ctx):
                         markdown=item["markdown"], title=item["title"] or filename,
                         images=images, classified=classified, until=until,
                         footer=model_footer(settings),
-                        template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
-                        style=current.watermark()["style"] if current else None)
+                        **(current.watermark_options() if current else {"template": DEFAULT_TEMPLATE}))
         try:
             result = await build_export(job)
         except ValueError as exc:

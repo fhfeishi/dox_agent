@@ -523,10 +523,27 @@ def install(app, ctx):
         shade: str = "gray"
         gap: float = 1.0
 
+    class GrantWatermark(BaseModel):
+        """查阅水印：含授权资料的报告是否附起止、用什么格式（设计 §7.7）。"""
+        enabled: bool = True
+        date_format: str = Field(default="%Y.%m.%d", max_length=12)
+        separator: str = Field(default=" · ", max_length=8)
+
+    class ClassifiedWatermark(BaseModel):
+        """保密水印：文案、颜色、相对主水印的字号倍数。"""
+        text: str = Field(default="保密", max_length=20)
+        color: list[int] = Field(default_factory=lambda: [190, 60, 50], min_length=3, max_length=3)
+        scale: float = 2.4
+        alpha: float = 0.10
+        angle_offset: int = 15
+
     class WatermarkBody(BaseModel):
         page: bool = True
         template: str = Field(default="{部门}-{科室}-{账户}", max_length=120)
         style: WatermarkStyle = Field(default_factory=WatermarkStyle)
+        # 三类水印各自配置（2026-12-04）：不给就沿用当前值，老客户端不会把它们清空。
+        grant: GrantWatermark | None = None
+        classified: ClassifiedWatermark | None = None
 
     class TaskModelEntry(BaseModel):
         provider: str
@@ -622,8 +639,12 @@ def install(app, ctx):
         profile = _profile(request)
         if profile.admin_role != "sys":
             raise HTTPException(403, "只有系统管理员可以修改水印设置")
+        current = store.watermark()
         return store.set_watermark(page=body.page, template=body.template,
-                                   style=body.style.model_dump(), actor=profile.username)
+                                   style=body.style.model_dump(), actor=profile.username,
+                                   grant=(body.grant.model_dump() if body.grant else current["grant"]),
+                                   classified=(body.classified.model_dump() if body.classified
+                                               else current["classified"]))
 
     @router.get("/api/access/sections/{section_id}/documents.pdf")
     def section_documents_pdf(section_id: str, request: Request, department_id: str = ""):

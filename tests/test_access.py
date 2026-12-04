@@ -1172,3 +1172,53 @@ def test_reporting_an_unknown_issue_kind_is_rejected(tmp_path):
         assert "类型" in str(exc)
     else:
         raise AssertionError("未知问题类型应当被拒绝")
+
+
+def test_the_three_watermark_layers_are_configured_separately(tmp_path):
+    """三类水印各自可配（设计 §7.7，2026-12-04）。
+
+    原来只有一个「水印写什么」输入框：个人层可配，查阅层的起止格式和保密层的文案
+    都是硬编码常量，管理员改不了。
+    """
+    access = store(tmp_path)
+    defaults = access.watermark()
+    assert defaults["grant"]["date_format"] == "%Y.%m.%d"
+    assert defaults["classified"]["text"] == "保密"
+
+    access.set_watermark(page=True, template="{账户}", style=None, actor="sys",
+                         grant={"enabled": True, "date_format": "%Y-%m-%d", "separator": " | "},
+                         classified={"text": "机密", "color": [200, 0, 0], "scale": 3.0})
+    changed = access.watermark()
+    assert changed["grant"]["date_format"] == "%Y-%m-%d"
+    assert (changed["classified"]["text"], changed["classified"]["scale"]) == ("机密", 3.0)
+    # 个人层不受影响。
+    assert changed["template"] == "{账户}"
+
+
+def test_watermark_values_outside_the_allowed_range_are_clamped(tmp_path):
+    """越界值夹到合理区间，而不是原样存进去：一个 999 倍字号会把整页糊掉。"""
+    from src.access.watermark import normalize_classified, normalize_grant
+
+    assert normalize_classified({"scale": 999})["scale"] == 6.0
+    assert normalize_classified({"alpha": -1})["alpha"] == 0.02
+    assert normalize_classified({"color": [999, -5, 128]})["color"] == [255, 0, 128]
+    assert normalize_classified({"text": "  "})["text"] == "保密"
+    # 日期格式只接受 strftime 的日期占位符，别的字符一律退回默认。
+    assert normalize_grant({"date_format": "%Y.%m.%d"})["date_format"] == "%Y.%m.%d"
+    assert normalize_grant({"date_format": "%H:%M:%S"})["date_format"] == "%Y.%m.%d"
+
+
+def test_credential_watermark_follows_the_configured_format(tmp_path):
+    """查阅水印的起止按配置的格式与分隔符写。"""
+    from src.access.watermark import credential
+
+    profile = Profile("u", "business", "member", None, "robot", "perceive")
+    until = 1799999999.0
+    text = credential(profile, until, "{账户}", {"enabled": True, "date_format": "%Y-%m-%d",
+                                                 "separator": " | "})
+    # 身份部分照常是「部门-科室-账户」，后面接配置的分隔符与起止。
+    assert text.endswith(" | 2026-12-04-2027-01-15"), text
+    assert "u" in text
+    # 关掉查阅层就退回纯身份水印——这是明确选择，不是漏加。
+    plain = credential(profile, until, "{账户}", {"enabled": False})
+    assert plain == "u"

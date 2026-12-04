@@ -51,6 +51,8 @@ def _first_present(candidates: tuple[str, ...]) -> str:
 CJK_FONT = _first_present(_SANS_CANDIDATES)
 SERIF_FONT = _first_present(_SERIF_CANDIDATES)
 VECTOR_HEI = _first_present(_HEI_CANDIDATES)
+# 保密层的默认值（2026-12-04 起可配，见 DEFAULT_CLASSIFIED）。这三个常量保留为「默认值是什么」
+# 的可读来源，实际取值一律走 normalize_classified()。
 SECRET_TEXT = "保密"
 SECRET_COLOR = (190, 60, 50)
 SECRET_ALPHA = 0.10
@@ -72,6 +74,44 @@ SHADE_CHOICES = {
 SIZE_RANGE = (6.0, 48.0)
 ANGLE_RANGE = (0, 90)
 DEFAULT_STYLE = {"font": "hei", "size": 12.0, "angle": 30, "shade": "gray", "gap": 1.0}
+
+# 三类水印各自的默认值（设计 §7.7，2026-12-04）：三块独立配置，不是一套模板加两个硬编码常量。
+# 个人层用 template + style；查阅层决定是否附授权起止与日期格式；保密层决定文案、颜色、字号倍数。
+DEFAULT_GRANT = {"enabled": True, "date_format": "%Y.%m.%d", "separator": " · "}
+DEFAULT_CLASSIFIED = {"text": "保密", "color": [190, 60, 50], "scale": 2.4, "alpha": 0.10, "angle_offset": 15}
+
+
+def normalize_grant(value: dict | None) -> dict:
+    """查阅水印配置：缺字段用默认，格式串只接受 strftime 的白名单字符。"""
+    out = dict(DEFAULT_GRANT)
+    for key, item in (value or {}).items():
+        if key == "enabled":
+            out[key] = bool(item)
+        elif key == "date_format":
+            text = str(item or "")
+            # 只允许日期占位符，防止把任意字符串塞进 strftime。
+            if text and set(text) <= set("%Ymd./-"):
+                out[key] = text
+        elif key == "separator":
+            out[key] = str(item or "")[:8]
+    return out
+
+
+def normalize_classified(value: dict | None) -> dict:
+    """保密水印配置：颜色三元组夹到 0–255，倍数与透明度夹到合理区间。"""
+    out = {**DEFAULT_CLASSIFIED, "color": list(DEFAULT_CLASSIFIED["color"])}
+    for key, item in (value or {}).items():
+        if key == "text":
+            out[key] = (str(item or "").strip() or DEFAULT_CLASSIFIED["text"])[:20]
+        elif key == "color" and isinstance(item, list) and len(item) == 3:
+            out[key] = [max(0, min(255, int(part))) for part in item]
+        elif key == "scale":
+            out[key] = max(1.0, min(6.0, float(item)))
+        elif key == "alpha":
+            out[key] = max(0.02, min(0.5, float(item)))
+        elif key == "angle_offset":
+            out[key] = max(-45, min(45, int(item)))
+    return out
 
 
 def normalize_style(style: dict | None) -> dict:
@@ -145,13 +185,21 @@ def identity(profile: Profile, template: str = DEFAULT_TEMPLATE) -> str:
     return render_template(template, profile) or f"{department_name(profile)}-{section_name(profile)}-{profile.username}"
 
 
-def credential(profile: Profile, until: float | None, template: str = DEFAULT_TEMPLATE) -> str:
-    """身份 + 授权起止; used when the read is covered by a grant."""
+def credential(profile: Profile, until: float | None, template: str = DEFAULT_TEMPLATE,
+               config: dict | None = None) -> str:
+    """身份 + 授权起止; used when the read is covered by a grant.
+
+    起止格式与分隔符可配（设计 §7.7）。关闭时退回纯身份水印——这是管理员的明确选择，
+    不是漏加。
+    """
     if not until:
         return identity(profile, template)
-    end = datetime.fromtimestamp(until, UTC).strftime("%Y.%m.%d")
-    start = datetime.now(UTC).strftime("%Y.%m.%d")
-    return f"{identity(profile)} · {start}-{end}"
+    grant = normalize_grant(config)
+    if not grant["enabled"]:
+        return identity(profile, template)
+    end = datetime.fromtimestamp(until, UTC).strftime(grant["date_format"])
+    start = datetime.now(UTC).strftime(grant["date_format"])
+    return f"{identity(profile)}{grant['separator']}{start}-{end}"
 
 
 def _font(size: float, *, font: str = "hei") -> ImageFont.FreeTypeFont:
@@ -196,20 +244,23 @@ def _user_layer(size: tuple[int, int], text: str, style: dict | None = None) -> 
     return _rotate_cover(layer, style["angle"])
 
 
-def _secret_layer(size: tuple[int, int], style: dict | None = None) -> Image.Image:
-    """保密层跟身份层用同一套字体与角度，但颜色固定为红，字号取身份层的两倍多。"""
+def _secret_layer(size: tuple[int, int], style: dict | None = None,
+                  config: dict | None = None) -> Image.Image:
+    """保密层跟身份层用同一套字体与角度，颜色与字号倍数可配（默认红、2.4 倍）。"""
     style = normalize_style(style)
+    secret = normalize_classified(config)
     width, height = size
     layer = Image.new("RGBA", size, (255, 255, 255, 0))
     draw = ImageDraw.Draw(layer)
     scale = max(0.6, width / 794.0)
-    font = _font(style["size"] * scale * 2.4, font=style["font"])
-    box = draw.textbbox((0, 0), SECRET_TEXT, font=font)
+    font = _font(style["size"] * scale * secret["scale"], font=style["font"])
+    box = draw.textbbox((0, 0), secret["text"], font=font)
     text_w, text_h = box[2] - box[0], box[3] - box[1]
     for y in range(int(-text_h * 0.5), height, max(int(text_h * 2.2), 1)):
         for x in range(int(-text_w * 0.4), width, max(int(text_w * 1.7), 1)):
-            draw.text((x, y), SECRET_TEXT, font=font, fill=(*SECRET_COLOR, int(255 * SECRET_ALPHA)))
-    return _rotate_cover(layer, style["angle"] + 15)
+            draw.text((x, y), secret["text"], font=font,
+                      fill=(*secret["color"], int(255 * secret["alpha"])))
+    return _rotate_cover(layer, style["angle"] + secret["angle_offset"])
 
 
 def _rotate_cover(layer: Image.Image, angle: int) -> Image.Image:
@@ -224,13 +275,15 @@ def _rotate_cover(layer: Image.Image, angle: int) -> Image.Image:
 
 def stamp_image(image: Image.Image, *, profile: Profile, until: float | None = None,
                 classified: bool = False, template: str = DEFAULT_TEMPLATE,
-                style: dict | None = None) -> Image.Image:
+                style: dict | None = None, grant: dict | None = None,
+                classified_config: dict | None = None) -> Image.Image:
     """Attribute + credential/responsibility layers on one page image."""
     style = normalize_style(style)
     canvas_image = image.convert("RGBA")
     if classified:
-        canvas_image = Image.alpha_composite(canvas_image, _secret_layer(canvas_image.size, style))
-    text = credential(profile, until, template) if until else identity(profile, template)
+        canvas_image = Image.alpha_composite(
+            canvas_image, _secret_layer(canvas_image.size, style, classified_config))
+    text = credential(profile, until, template, grant) if until else identity(profile, template)
     return Image.alpha_composite(canvas_image,
                                  _user_layer(canvas_image.size, text, style)).convert("RGB")
 
@@ -284,12 +337,13 @@ def _vector_font(font: str) -> str:
 
 def stamp_pdf(pdf_bytes: bytes, *, profile: Profile, until: float | None = None,
               classified: bool = False, template: str = DEFAULT_TEMPLATE,
-              style: dict | None = None) -> bytes:
+              style: dict | None = None, grant: dict | None = None,
+              classified_config: dict | None = None) -> bytes:
     """Vector overlay: the text layer survives, so search and copy still work."""
     style = normalize_style(style)
     font = _vector_font(style["font"])
     shade = SHADE_CHOICES[style["shade"]]
-    text = credential(profile, until, template) if until else identity(profile, template)
+    text = credential(profile, until, template, grant) if until else identity(profile, template)
     reader = PdfReader(io.BytesIO(pdf_bytes))
     writer = PdfWriter()
     for page in reader.pages:
@@ -298,14 +352,16 @@ def stamp_pdf(pdf_bytes: bytes, *, profile: Profile, until: float | None = None,
         buffer = io.BytesIO()
         pdf = canvas.Canvas(buffer, pagesize=(width, height))
         if classified:
-            pdf.setFont(font, style["size"] * 2.4)
-            pdf.setFillGray(0.25, SECRET_ALPHA + 0.04)
+            secret = normalize_classified(classified_config)
+            pdf.setFont(font, style["size"] * secret["scale"])
+            pdf.setFillColorRGB(*(part / 255 for part in secret["color"]))
+            pdf.setFillAlpha(secret["alpha"])
             for y in range(int(-height * 0.05), int(height), int(height * 0.36)):
                 for x in range(int(-width * 0.12), int(width), int(width * 0.62)):
                     pdf.saveState()
                     pdf.translate(x, y)
-                    pdf.rotate(style["angle"] + 15)
-                    pdf.drawString(0, 0, SECRET_TEXT)
+                    pdf.rotate(style["angle"] + secret["angle_offset"])
+                    pdf.drawString(0, 0, secret["text"])
                     pdf.restoreState()
         size = style["size"]
         text_w = float(pdfmetrics.stringWidth(text, font, size))
@@ -335,12 +391,14 @@ def stamp_pdf(pdf_bytes: bytes, *, profile: Profile, until: float | None = None,
 
 def stamp_any(data: bytes, suffix: str, *, profile: Profile, until: float | None = None,
               classified: bool = False, template: str = DEFAULT_TEMPLATE,
-              style: dict | None = None) -> bytes:
+              style: dict | None = None, grant: dict | None = None,
+              classified_config: dict | None = None) -> bytes:
     """Images get the raster layers; anything else must already be a PDF to be stamped."""
     if suffix in {".png", ".jpg", ".jpeg", ".webp"}:
         with Image.open(io.BytesIO(data)) as picture:
             stamped = stamp_image(picture.convert("RGB"), profile=profile, until=until,
-                                  classified=classified, template=template, style=style)
+                                  classified=classified, template=template, style=style,
+                                  grant=grant, classified_config=classified_config)
         buffer = io.BytesIO()
         stamped.save(buffer, format="PNG")
         return buffer.getvalue()

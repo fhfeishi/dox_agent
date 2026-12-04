@@ -42,6 +42,9 @@ class ExportJob:
     until: float | None = None
     template: str = DEFAULT_TEMPLATE
     style: dict | None = None
+    # 三类水印各自的配置（设计 §7.7，2026-12-04）：查阅层与保密层不再是硬编码常量。
+    grant: dict | None = None
+    classified_config: dict | None = None
     note: str = ""
     # 报告页脚（设计 §7.8）：写本次实际用的模型与思考设置，便于复现与对比。
     footer: str = ""
@@ -59,7 +62,8 @@ class ExportResult:
 
 def _render(job: ExportJob) -> tuple[bytes, str]:
     common = {"profile": job.profile, "template": job.template,
-              "classified": job.classified, "until": job.until, "style": job.style}
+              "classified": job.classified, "until": job.until, "style": job.style,
+              "grant": job.grant, "classified_config": job.classified_config}
     if job.kind is Kind.MARKDOWN:
         return render.markdown(job.markdown, title=job.title, images=job.images,
                                footer=job.footer, **common), "application/pdf"

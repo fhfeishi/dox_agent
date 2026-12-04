@@ -4,7 +4,7 @@ import { useAuth } from "../auth";
 import { useNavigate, useSearchParams } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { deleteCorpusFile, fetchCorpusFiles, fetchParseStages, renameCorpusFile, searchCorpus, uploadCorpusFile, type CorpusFile } from "../api";
+import { deleteCorpusFile, fetchCorpusFiles, fetchParseStages, ISSUE_KINDS, renameCorpusFile, reportIssue, searchCorpus, uploadCorpusFile, type CorpusFile, type DocIssue } from "../api";
 import type { DocumentInfo } from "../useDocuments";
 import { Icon } from "./Icons";
 import { fetchLabels, fetchMetas, patchMeta, saveLabel } from "../access";
@@ -108,6 +108,10 @@ export function CorpusFiles({
   const [chatBusy, setChatBusy] = useState(false);
   // The workspace opens from a link (?workspace=1), and with &session= on the conversation 会话历史 reopened.
   const [chatOpen, setChatOpen] = useState(() => params.get("workspace") === "1");
+  // 报告资料问题（设计 §7.1.2）：记下正在报哪一份、什么类型、说明。
+  const [issueFor, setIssueFor] = useState<string | null>(null);
+  const [issueKind, setIssueKind] = useState<DocIssue["kind"]>("label");
+  const [issueNote, setIssueNote] = useState("");
   const workspaceTask = params.get("task") ?? "";
   // 一个项目只留一份资料（既定设置），列表只按文件呈现；分组由左侧的“时间 / 科室”决定。
   const projectsResult = useQuery({ ...projectQuery(corpusId), enabled: connected });
@@ -526,6 +530,10 @@ export function CorpusFiles({
                     </button>
                   </> : null}
                   {status === "indexed" && document && document.readable !== false && onPreview ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline" onClick={() => onPreview(document)}>预览</button> : null}
+                  {/* 报告资料问题（设计 §7.1.2）：成员发现标注错、解析错、内容不对时的入口。 */}
+                  {document ? <button type="button" className="shrink-0 text-[var(--stone)] hover:text-[var(--link)] hover:underline"
+                    title="标注错了 / 解析错了 / 内容不对——报给本科室的资料管理成员"
+                    onClick={() => { setIssueFor(document.doc_id); setIssueKind("label"); setIssueNote(""); }}>报告问题</button> : null}
                   {profile?.post === "handler" && document && !locked ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
                     onClick={() => setLabeling({ docId: document.doc_id, title: (file.rel_path || document.title).split("/").at(-1) || document.title })}>标注</button> : null}
                   {!locked && (status === "indexed" || status === "error")
@@ -574,6 +582,29 @@ export function CorpusFiles({
           <button disabled={(currentPage + 1) * 40 >= searchedRows.length} onClick={() => setPage(currentPage + 1)} className="rounded border px-3 py-2 disabled:opacity-40">下一页</button>
         </div>
         </>
+        {issueFor ? <div role="dialog" aria-label="报告资料问题" className="fixed inset-0 z-[80] grid place-items-center bg-black/25 p-4">
+          <form className="w-full max-w-[420px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-4 shadow-xl"
+            onSubmit={(e) => { e.preventDefault();
+              void reportIssue(issueFor, issueKind, issueNote).then(() => { setIssueFor(null); setNotice("已报给资料管理成员"); },
+                (err: Error) => setNotice(err.message)); }}>
+            <h2 className="text-body font-semibold">报告资料问题</h2>
+            <p className="mt-1 text-caption text-[var(--stone)]">报给本科室的资料管理成员，他们处理后这条就消失。</p>
+            <fieldset className="mt-3 flex flex-wrap gap-2">
+              {(Object.keys(ISSUE_KINDS) as DocIssue["kind"][]).map((kind) =>
+                <label key={kind} className="flex items-center gap-1 text-caption">
+                  <input type="radio" name="issue-kind" className="accent-[var(--primary)]"
+                    checked={issueKind === kind} onChange={() => setIssueKind(kind)} />{ISSUE_KINDS[kind]}
+                </label>)}
+            </fieldset>
+            <textarea aria-label="问题说明" rows={3} value={issueNote} onChange={(e) => setIssueNote(e.target.value)}
+              placeholder="哪一处不对？例如「负责人写成了另一个人」「摘要和原文对不上」"
+              className="mt-2 w-full rounded-md border border-[var(--hairline)] px-2 py-1 text-caption" />
+            <div className="mt-3 flex justify-end gap-2">
+              <Button type="button" size="sm" variant="quiet" onClick={() => setIssueFor(null)}>取消</Button>
+              <Button type="submit" size="sm" variant="primary">提交</Button>
+            </div>
+          </form>
+        </div> : null}
         {chatOpen ? <AnalysisWorkspace corpusId={corpusId} corpusName={corpusName} documents={chatDocs}
           scopeReadable={documents.filter((doc) => doc.readable !== false).length}
           scopeTotal={documents.length} onBusy={setChatBusy} projects={projects} task={workspaceTask}

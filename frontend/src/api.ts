@@ -985,6 +985,25 @@ export async function fetchParsePage(corpusId: string, rel: string, page: number
 export function parseImageUrl(corpusId: string, rel: string, name: string): string {
   return `/api/corpora/${encodeURIComponent(corpusId)}/parse/image?` + new URLSearchParams({ rel, name });
 }
+/** 资料问题上报（设计 §7.1.2）：成员报，资料管理成员处理。 */
+export type DocIssue = { id: number; doc_id: string; kind: "label" | "parse" | "content";
+  note: string; reporter: string; state: "open" | "resolved"; created_at: number;
+  resolved_at: number | null; resolved_by: string | null };
+export const ISSUE_KINDS: Record<DocIssue["kind"], string> = {
+  label: "标注错了", parse: "解析错了", content: "内容不对" };
+
+export async function reportIssue(docId: string, kind: DocIssue["kind"], note: string): Promise<DocIssue> {
+  return jsonOrThrow(await fetch("/api/access/issues", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ doc_id: docId, kind, note }) }), "上报失败");
+}
+export async function fetchIssues(state: "open" | "resolved" = "open", signal?: AbortSignal): Promise<{ issues: DocIssue[] }> {
+  return jsonOrThrow(await fetch(`/api/access/issues?state=${state}`, { signal }), "问题清单暂不可读");
+}
+export async function resolveIssue(id: number): Promise<DocIssue> {
+  return jsonOrThrow(await fetch(`/api/access/issues/${id}/resolve`, { method: "POST" }), "处理失败");
+}
+
 /**
  * 模型两层（设计 §7.8）：接入层是管理员定的清单，使用层是每个用户自己的选择。
  * 两个接口分开，因为它们的权限与界面都不同。

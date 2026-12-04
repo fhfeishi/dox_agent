@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { createReport, downloadMarkdownPdf, fetchTemplates, preflightReport, templateArea, templateLabel, type TemplateSummary } from "../api";
+import { createReport, downloadMarkdownPdf, fetchReadableSections, fetchTemplates, preflightReport, templateArea, templateLabel, type TemplateSummary } from "../api";
 import { turnExportName, turnToMarkdown } from "../turnExport";
 import { TERMS } from "../copy";
 
@@ -130,20 +130,16 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   const loose = ids.filter((id) => !groups.some((g) => g.docs.includes(id)));
   /**
    * 按科室的可读统计（设计 §7.4）：范围选择器按科室勾选，不逐份勾——510 份里逐份勾不可用。
-   * 数据就在 documents 里（每份带 department_id / section_id / readable），不必再请求。
+   *
+   * 必须按**全库**算，不能只看已勾的那几份：选择器的用途是「把范围从全库收窄到某几个科室」，
+   * 拿已选资料算出来的科室列表是循环论证——只勾了一份就只剩一个科室可挑。
    */
-  const sectionStats = (() => {
-    const rows = new Map<string, { id: string; total: number; readable: number }>();
-    for (const doc of documents) {
-      const id = doc.section_id;
-      if (!id) continue;
-      const row = rows.get(id) ?? { id, total: 0, readable: 0 };
-      row.total += 1;
-      if (doc.readable !== false) row.readable += 1;
-      rows.set(id, row);
-    }
-    return [...rows.values()].sort((a, b) => b.readable - a.readable || b.total - a.total);
-  })();
+  const sectionsQuery = useQuery({ queryKey: ["library", corpusId, "readable-sections"],
+    queryFn: ({ signal }) => fetchReadableSections(corpusId, signal), enabled: connected, staleTime: 60_000 });
+  const sectionStats = (sectionsQuery.data?.sections ?? [])
+    .map((row) => ({ id: row.section_id, total: row.total, readable: row.readable }));
+  // 已选资料落在哪些科室：勾选框要反映「范围现在覆盖了这几个科室」，否则界面与实际不一致。
+  const pickedSections = [...new Set(documents.map((doc) => doc.section_id).filter(Boolean))] as string[];
 
   // 「整个资料库」是错的说法：科室成员只读得到本科室，整库提问实际只覆盖可读的那些。
   // 说清「可读 N 份 / 全库 M 份」，读者才不会以为自己问的是整个库。
@@ -208,7 +204,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
         <span className="font-medium">范围 · {scope}</span>
         <span className="flex-1 text-[var(--stone)]">{ids.length ? "在左侧勾选可增减" : "在左侧勾选项目可缩小范围"}</span>
         {ids.length ? <button type="button" onClick={onClear} className="text-[var(--link)] hover:underline">清空</button> : null}
-        {sectionStats.length > 1 ? <button type="button" aria-expanded={sectionOpen}
+        {sectionStats.length ? <button type="button" aria-expanded={sectionOpen}
           onClick={() => setSectionOpen(!sectionOpen)}
           className="text-[var(--link)] hover:underline">按科室调整 {sectionOpen ? "▴" : "▾"}</button> : null}
       </div>
@@ -217,7 +213,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
         <ul className="grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
           {sectionStats.map((row) => <li key={row.id}>
             <label className="flex items-center gap-1.5 py-0.5 text-caption">
-              <input type="checkbox" className="accent-[var(--primary)]" checked={sectionPick.includes(row.id)}
+              <input type="checkbox" className="accent-[var(--primary)]" checked={sectionPick.length ? sectionPick.includes(row.id) : pickedSections.includes(row.id)}
                 onChange={() => setSectionPick((prev) =>
                   prev.includes(row.id) ? prev.filter((id) => id !== row.id) : [...prev, row.id])} />
               <span className="min-w-0 flex-1 truncate text-[var(--ink)]">{SECTION_NAME[row.id] ?? row.id}</span>
@@ -245,7 +241,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
 
     <div className="scrollbar-thin min-h-0 flex-1 space-y-5 overflow-y-auto px-[14px] py-[14px]" aria-live="polite">
       {!turns.length && !reports.length && !form ? <div className="space-y-2">
-        <p className="text-caption text-[var(--steel)]">回答附原文出处，可复制、导出 Markdown / Word、保存到“报告中心”，或直接生成报告；这次分析记入会话历史，之后可从那里回到这里。可以这样问：</p>
+        <p className="text-caption text-[var(--steel)]">回答附原文出处，可复制、导出 PDF、保存到“报告中心”，或直接生成报告；这次分析记入会话历史，之后可从那里回到这里。可以这样问：</p>
         {STARTERS.map(([text, t]) => <button key={text} type="button" disabled={!opened || busy} onClick={() => void ask(text, t)}
           className="block w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] px-3 py-2 text-left text-body text-[var(--slate)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-50">{text}</button>)}
       </div> : null}

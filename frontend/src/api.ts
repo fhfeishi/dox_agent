@@ -985,6 +985,12 @@ export async function fetchParsePage(corpusId: string, rel: string, page: number
 export function parseImageUrl(corpusId: string, rel: string, name: string): string {
   return `/api/corpora/${encodeURIComponent(corpusId)}/parse/image?` + new URLSearchParams({ rel, name });
 }
+/** GET .../readable-sections: 每个科室的「可读 / 共」份数（设计 §7.4）。范围选择器按科室勾选。 */
+export type ReadableSection = { department_id: string; section_id: string; name: string; total: number; readable: number };
+export async function fetchReadableSections(corpusId: string, signal?: AbortSignal): Promise<{ total: number; sections: ReadableSection[] }> {
+  return jsonOrThrow(await fetch(`/api/corpora/${encodeURIComponent(corpusId)}/readable-sections`, { signal }), "科室统计暂不可读");
+}
+
 export async function fetchParseStages(corpusId: string, signal?: AbortSignal): Promise<ParseStages> {
   return jsonOrThrow(await fetch(`/api/corpora/${encodeURIComponent(corpusId)}/parse/stages`, { signal }), "阶段视图暂不可读");
 }

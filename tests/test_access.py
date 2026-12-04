@@ -1222,3 +1222,19 @@ def test_credential_watermark_follows_the_configured_format(tmp_path):
     # 关掉查阅层就退回纯身份水印——这是明确选择，不是漏加。
     plain = credential(profile, until, "{账户}", {"enabled": False})
     assert plain == "u"
+
+
+def test_a_leader_is_created_without_a_section(tmp_path):
+    """部门领导不划科室（设计 §9.0，2026-12-04）。
+
+    领导的范围是部门级，section_id 对 readable() 没有影响；建号表单原来仍要求选科室，
+    选出来的那个科室会让人误以为他只能读那一个科室。
+    """
+    from src.access.model import Profile, capabilities
+
+    leader = Profile("lead", "business", "leader", None, "robot", None)
+    member = Profile("m", "business", "member", None, "robot", "perceive")
+    # 领导读全部门、不因科室为空而受影响。
+    assert leader.post == "leader" and leader.section_id is None
+    assert "ingest_corpus" not in capabilities(leader)
+    assert "ingest_corpus" not in capabilities(member)

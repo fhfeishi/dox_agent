@@ -111,7 +111,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
       account_class: "business",
       post: template.post,
       department_id: draft.department,
-      section_id: template.publicity ? "publicity" : draft.section,
+      // 部门领导不挂科室（设计 §9.0）：他的范围是整个部门，section_id 留空即可。
+      section_id: template.post === "leader" ? null : template.publicity ? "publicity" : draft.section,
     });
     setDraft({ ...draft, username: "" });
     setNotice(`已创建 ${draft.username}`);
@@ -210,13 +211,17 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
               </select>
               <input aria-label="账户名" className={input} placeholder="账户名（可用中文）" value={draft.username}
                 onChange={(e) => setDraft({ ...draft, username: e.target.value })} />
-              <input aria-label="初始口令" className={input} value={draft.password}
+              <input aria-label="初始密码" className={input} value={draft.password}
                 onChange={(e) => setDraft({ ...draft, password: e.target.value })} />
               <select aria-label="部门" className={input} value={draft.department}
                 onChange={(e) => setDraft({ ...draft, department: e.target.value, section: DEPARTMENTS.find((d) => d.id === e.target.value)!.sections[0][0] })}>
                 {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
               </select>
-              {template.publicity
+              {/* 部门领导是部门级，不划科室（设计 §9.0，2026-12-04）；宣传管理固定宣传科；
+                  其余岗位要选具体科室。 */}
+              {template.post === "leader"
+                ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">部门级，不划科室</span>
+                : template.publicity
                 ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">科室固定为宣传管理科</span>
                 : <select aria-label="科室" className={input} value={draft.section}
                     onChange={(e) => setDraft({ ...draft, section: e.target.value })}>
@@ -238,7 +243,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
               <td>{row.section || "—"}</td>
               <td>{row.disabled ? <Pill tone="rose">已停用</Pill> : <Pill tone="mint">正常</Pill>}</td>
               <td className="space-x-2 whitespace-nowrap text-right">
-                <button className="text-caption text-[var(--link)] hover:underline" onClick={() => reset(row)}>重置口令</button>
+                <button className="text-caption text-[var(--link)] hover:underline" onClick={() => reset(row)}>重置密码</button>
                 <button className="text-caption text-[var(--link)] hover:underline" onClick={() => toggle(row)}>
                   {row.disabled ? "启用" : "停用"}
                 </button>

@@ -74,7 +74,12 @@ def _validate_profile(current, body: NewAccountBody) -> None:
         raise HTTPException(422, "业务账户必须选择岗位")
     if body.department_id not in DEPARTMENTS:
         raise HTTPException(422, "业务账户必须选择部门")
-    if body.section_id not in _section_ids(current, body.department_id):
+    # 部门领导是部门级，不挂科室（设计 §9.0，2026-12-04）：他的范围由 post 决定，
+    # section_id 对 readable() 没有影响。其他岗位必须落在本部门的某个科室里。
+    if body.post == "leader":
+        if body.section_id not in (None, ""):
+            raise HTTPException(422, "部门领导不划科室")
+    elif body.section_id not in _section_ids(current, body.department_id):
         raise HTTPException(422, "科室不属于该部门")
     if body.admin_role:
         raise HTTPException(422, "业务账户不能带管理角色")

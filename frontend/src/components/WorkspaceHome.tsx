@@ -18,6 +18,7 @@ function latestReviews(runs: ReviewRun[]) {
 import { resultsSummaryQuery } from "../resultsSummary";
 import { fetchArtifacts } from "../api";
 import { Icon } from "./Icons";
+import { Dashboard } from "./Dashboard";
 import { GenerationProgress } from "./GenerationProgress";
 import { MyWorkSection } from "./MyWorkSection";
 import { LeaderHome } from "./LeaderHome";
@@ -91,6 +92,9 @@ function WorkHome() {
         <button onClick={() => navigate("/results?status=failed")} className="hover:text-[var(--primary)]">未完成 <b>{total?.failed ?? "—"}</b></button>
       </section>}
       {totals.error || corporaError ? <p role="alert" className="text-body text-[var(--red)]">{totals.error?.message || corporaError}</p> : null}
+
+      {/* 岗位仪表盘（设计 §7.1.1）：最上面一块按身份变，下面的公共工作区所有人一样。 */}
+      <Dashboard />
 
       <section aria-label="开始工作">
         <div className="mb-3"><h2 className="text-emphasis font-semibold text-[var(--heading)]">开始一项工作</h2></div>

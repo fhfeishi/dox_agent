@@ -455,7 +455,11 @@ def test_local_evidence_file_is_previewable_and_reaches_the_reviewer_as_text(tmp
         listed = client.get("/api/review/evidence").json()
         assert [e["id"] for e in listed] == [item["id"]] and "pages" not in listed[0]
         assert any("亚毫米级" in page["text"] for page in client.get(f"/api/review/evidence/{item['id']}/pages").json())
-        assert client.get(f"/api/review/evidence/{item['id']}/file").content == paper.encode()
+        # 2026-12-04：证据下载改为带水印 PDF，不再下发可编辑原件（设计 §6）。
+        evidence_pdf = client.get(f"/api/review/evidence/{item['id']}/file")
+        assert evidence_pdf.status_code == 200
+        assert evidence_pdf.content.startswith(b"%PDF-")
+        assert paper.encode() != evidence_pdf.content
 
         body = "# 项目摘要\n" + "本项目研究柔性装配。" * 20 + "\n# 研究目标\n" + "实现多模态感知驱动的柔性装配。" * 20
         doc = client.post("/api/review/documents", files={"file": ("proposal.md", body.encode())}).json()

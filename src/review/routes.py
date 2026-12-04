@@ -27,6 +27,7 @@ from ..auth import ADMIN_ONLY, CURRENT_USER, visible_owners
 from ..export import ExportJob, Kind, build
 from . import audit, guidelines, metadata, sections, templates
 from . import storage as db
+from .download import stamped
 from .export import export_report
 from .model_client import Client, ModelError, config, model_configured
 from .models import (
@@ -283,11 +284,9 @@ def pages(id: str):
 
 
 @router.get("/documents/{id}/file")
-def original(id: str):
+def original(id: str, request: Request):
     doc = require("document", id)
-    media = {"pdf": "application/pdf", "doc": "application/msword", "md": "text/markdown; charset=utf-8",
-             "txt": "text/plain; charset=utf-8"}.get(doc["kind"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-    return FileResponse(doc["path"], media_type=media, content_disposition_type="inline", filename=doc["filename"])
+    return stamped(Path(doc["path"]), doc["filename"], request, title=doc.get("title") or "")
 
 
 @router.get("/rules")
@@ -451,9 +450,9 @@ async def plan_guidelines(request: Request, files: list[UploadFile] = File(...),
 
 
 @router.get("/guidelines/{id}/file")
-def guideline_file(id: str):
+def guideline_file(id: str, request: Request):
     guide = require("guideline", id)
-    return FileResponse(guide["path"], filename=guide["filename"])
+    return stamped(Path(guide["path"]), guide["filename"], request)
 
 
 
@@ -502,11 +501,11 @@ def evidence_pages(id: str):
 
 
 @router.get("/evidence/{id}/file")
-def evidence_file(id: str):
+def evidence_file(id: str, request: Request):
     item = require("evidence", id)
     if not item.get("path"):
         raise HTTPException(404, "这条证据没有本地文件")
-    return FileResponse(item["path"], filename=item["filename"])
+    return stamped(Path(item["path"]), item["filename"], request)
 
 
 @router.post("/evidence")

@@ -295,7 +295,8 @@ _PDFIUM_LOCK = threading.Lock()
 
 def render_page(pdf_bytes: bytes, page: int, *, profile: Profile, until: float | None = None,
                 classified: bool = False, scale: float = 1.5, template: str = DEFAULT_TEMPLATE,
-                marked: bool = True, style: dict | None = None) -> bytes:
+                marked: bool = True, style: dict | None = None, grant: dict | None = None,
+                classified_config: dict | None = None) -> bytes:
     """One PDF page as a PNG; page is 1-based. ``marked=False`` is the admin's explicit preview choice."""
     with _PDFIUM_LOCK, pdfium.PdfDocument(pdf_bytes) as document:
         if page < 1 or page > len(document):
@@ -304,7 +305,8 @@ def render_page(pdf_bytes: bytes, page: int, *, profile: Profile, until: float |
         image = bitmap.to_pil().convert("RGB")
     if marked:
         image = stamp_image(image, profile=profile, until=until, classified=classified,
-                            template=template, style=style)
+                            template=template, style=style, grant=grant,
+                            classified_config=classified_config)
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", optimize=True)
     return buffer.getvalue()

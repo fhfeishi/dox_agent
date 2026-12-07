@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
@@ -292,11 +293,16 @@ def install(app, ctx):
                 raise HTTPException(422, "管理账户不挂岗位、部门或科室")
             post = body.post or target.post
             department = body.department_id or target.department_id
-            section = body.section_id or target.section_id
             if post not in POSTS or department not in {item["id"] for item in store.org()}:
                 raise HTTPException(422, "岗位或部门不合法")
-            if section not in _section_ids(store, department):
-                raise HTTPException(422, "科室不属于该部门")
+            # 部门领导不挂科室（2026-12-07）：他的范围是部门级，section_id 对判定没有影响。
+            # 原来这里强制要走科室校验，于是把领导改成领导、或改他的部门时，会给他塞一个科室。
+            if post == "leader":
+                section = None
+            else:
+                section = body.section_id or target.section_id
+                if section not in _section_ids(store, department):
+                    raise HTTPException(422, "科室不属于该部门")
             store.set_profile(username, account_class="business", post=post,
                               department_id=department, section_id=section)
             request.app.state.accounts.change(username, None, "leader" if post == "leader" else "user")
@@ -709,7 +715,8 @@ def install(app, ctx):
     @router.get("/api/access/watermark/preview.png")
     def watermark_preview(request: Request, template: str = "", page: int = 1,
                           classified: bool = False, font: str = "", size: float = 0,
-                          angle: int = -1, shade: str = "", gap: float = 0, sample: int = -1):
+                          angle: int = -1, shade: str = "", gap: float = 0, sample: int = -1,
+                          grant: int = 0, classified_text: str = "", classified_scale: float = 0):
         """把样张 PDF 的某一页按当前设置加水印后返回图片：所见即所得，不是示意图。"""
         profile = _profile(request)
         if profile.admin_role != "sys":
@@ -734,11 +741,22 @@ def install(app, ctx):
         use_sample = (sample == 1) if sample in (0, 1) else store.setting("watermark.preview_sample", "") == "1"
         sample_profile = (Profile("示例成员", "business", "member", None, "robot", "perceive")
                           if use_sample else profile)
+        # 查阅层预览（2026-12-07）：带一个示例授权期，才看得出「身份 · 起止」长什么样。
+        # 默认给 30 天——和一次正常申请的天数一致，不是随便编的。
+        now = datetime.now(UTC)
+        until = (now + timedelta(days=30)).timestamp() if grant else None
+        # 保密层文案与字号倍数可以在这里试，不必先保存。
+        secret = dict(store.watermark()["classified"])
+        if classified_text.strip():
+            secret["text"] = classified_text.strip()[:20]
+        if classified_scale:
+            secret["scale"] = max(1.0, min(6.0, classified_scale))
         # 样张只出干净底页，水印交给下面的 preview_page 加一次；两次叠加会重影。
-        sample = build(ExportJob(kind=Kind.SAMPLE, profile=sample_profile, title="资料样张"))
-        data = preview_page(sample.data, page, profile=sample_profile, classified=classified,
-                            template=text, marked=store.watermark()["page"],
-                            style=(style or store.watermark()["style"]))
+        sample_pdf = build(ExportJob(kind=Kind.SAMPLE, profile=sample_profile, title="资料样张"))
+        data = preview_page(sample_pdf.data, page, profile=sample_profile, classified=classified,
+                            until=until, template=text, marked=store.watermark()["page"],
+                            style=(style or store.watermark()["style"]),
+                            grant=store.watermark()["grant"], classified_config=secret)
         return Response(data, media_type="image/png", headers={"Cache-Control": "no-store"})
 
     @router.get("/api/access/audit.pdf")

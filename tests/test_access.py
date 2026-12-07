@@ -1241,3 +1241,24 @@ def test_a_leader_is_created_without_a_section(tmp_path):
     assert leader.post == "leader" and leader.section_id is None
     assert "ingest_corpus" not in capabilities(leader)
     assert "ingest_corpus" not in capabilities(member)
+
+
+def test_a_leader_never_keeps_a_section(tmp_path):
+    """部门领导不属于任何一个科室（2026-12-07）。
+
+    身份上他是部门级，section_id 对 readable() 没有影响。但库里曾经有三个领导带着科室：
+    种子数据给 owner 写了 perceive，改账户的接口也强制走科室校验，于是把某人改成领导时
+    会保留他原来的科室。带着科室的领导会在范围选择器里被当成「有本科室」。
+    """
+    access = store(tmp_path)
+    access.set_profile("boss", account_class="business", post="leader", department_id="robot",
+                       section_id=None)
+    assert access.profile("boss").section_id is None
+
+    # 从成员改成领导：科室必须清空，而不是留着上任的科室。
+    access.set_profile("boss", account_class="business", post="leader", department_id="robot",
+                       section_id=None)
+    assert access.profile("boss").section_id is None
+    # 领导的能力清单里没有「入库」——那是资料管理成员的活。
+    from src.access.model import capabilities
+    assert "ingest_corpus" not in capabilities(access.profile("boss"))

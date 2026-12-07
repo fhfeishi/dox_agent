@@ -195,14 +195,19 @@ export const DEFAULT_WATERMARK_STYLE: WatermarkStyle =
  * 预览图的地址。`sample` 决定用谁的身份：默认当前管理员本人，勾「示例科室成员」时换成
  * 一个部门/科室齐全的示例身份——三员自己是「全所-账户」，看不出部门科室的效果。
  */
-export const watermarkPreviewUrl = (template: string, classified: boolean,
-                                    style: WatermarkStyle, sample = false) => {
+export const watermarkPreviewUrl = (template: string, classified: boolean, style: WatermarkStyle,
+                                    options: { sample?: boolean; grant?: boolean;
+                                               classifiedText?: string; classifiedScale?: number } = {}) => {
   const query = new URLSearchParams({
     template, classified: classified ? "true" : "false",
     font: style.font, size: String(style.size), angle: String(style.angle),
-    shade: style.shade, gap: String(style.gap), sample: sample ? "1" : "0",
+    shade: style.shade, gap: String(style.gap), sample: options.sample ? "1" : "0",
+    // 查阅层预览：服务端给一个 30 天后的到期日，才看得出「身份 · 起止」长什么样。
+    grant: options.grant ? "1" : "0",
     t: String(Date.now()),
   });
+  if (options.classifiedText) query.set("classified_text", options.classifiedText);
+  if (options.classifiedScale) query.set("classified_scale", String(options.classifiedScale));
   return `/api/access/watermark/preview.png?${query}`;
 };
 

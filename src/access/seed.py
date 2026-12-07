@@ -30,7 +30,8 @@ ADMINS = (("admin-sys", "sys"), ("admin-aut", "aut"), ("admin-saf", "saf"))
 
 # 试点账户：给真实的人一个能登录的测试身份。admin 有旧账户就不动它。
 PILOTS = (
-    ("owner", "leader", "robot", "perceive"),
+    # 领导是部门级，不挂科室（2026-12-07）。
+    ("owner", "leader", "robot", None),
     ("user", "member", "robot", "perceive"),
     ("admin", "member", "robot", "perceive"),
 )

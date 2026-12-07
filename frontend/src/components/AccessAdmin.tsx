@@ -76,6 +76,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const [previewSecret, setPreviewSecret] = useState(false);
   // 预览用谁的身份：默认当前管理员本人；勾上换成部门/科室齐全的示例成员。
   const [previewSample, setPreviewSample] = useState(false);
+  // 查阅层预览（2026-12-07）：带一个示例授权期（30 天），否则「身份 · 起止」这层根本看不到。
+  const [previewGrant, setPreviewGrant] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [org, setOrg] = useState<OrgDepartment[]>([]);
   const [moving, setMoving] = useState<AccountRow | null>(null);
@@ -480,6 +482,12 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onChange={(e) => setPreviewSecret(e.target.checked)} />
                   预览保密资料的「保密」大字效果
                 </label>
+                {/* 2026-12-07：三层各有自己的开关，想看哪层就勾哪层。 */}
+                <label className="mt-1 flex items-center gap-1.5 text-caption text-[var(--steel)]">
+                  <input type="checkbox" checked={previewGrant}
+                    onChange={(e) => setPreviewGrant(e.target.checked)} />
+                  预览查阅水印（带 30 天示例授权期）
+                </label>
                 {/* 2026-12-04：预览默认用当前管理员本人，看到的就是「自己那份」水印；
                     三员是「全所-账户」，想看部门科室的效果就勾这个换成示例成员。 */}
                 <label className="mt-1 flex items-center gap-1.5 text-caption text-[var(--steel)]">
@@ -510,7 +518,9 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onClick={() => setPreviewKey((value) => value + 1)}>刷新</button>
                 </div>
                 <img key={previewKey} alt="水印效果预览"
-                  src={watermarkPreviewUrl(mark.template, previewSecret, mark.style, previewSample)}
+                  src={watermarkPreviewUrl(mark.template, previewSecret, mark.style,
+                    { sample: previewSample, grant: previewGrant,
+                      classifiedText: mark.classified.text, classifiedScale: mark.classified.scale })}
                   className="mt-3 w-full rounded-lg border border-[var(--hairline)]" />
                 <p className="mt-2 text-caption text-[var(--stone)]">
                   这是服务端拿一张 A4 样张真的加了一遍水印再渲染的图，不是示意图；保存后下载、报告、审计都按这套设置。

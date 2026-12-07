@@ -85,8 +85,9 @@ export function ScopePresets({ documents, selected, change, disabled, mySection 
         </li>;
       })}
     </ul>
+    {/* 部门领导与三员没有科室：领导读全部门、三员读全所，本来就不该按科室圈。 */}
     {mySection ? null : <p className="mt-[5px] text-caption leading-[1.5] text-[var(--stone)]">
-      你的账户没有科室归属，「仅本科室」不可用。
+      你的账户是部门级（没有科室归属），「仅本科室」不适用；用「部门全部」即可。
     </p>}
     {/* 不可读的资料：给出申请入口，别让人在范围里白找。 */}
     {documents.length > readable.length ? <p className="mt-[5px] text-caption leading-[1.5] text-[var(--stone)]">

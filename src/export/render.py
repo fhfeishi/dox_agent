@@ -84,8 +84,10 @@ def table(headers: list[str], rows: list[list[object]], *, profile: Profile,
 
 def preview_page(pdf: bytes, page: int, *, profile: Profile, template: str = DEFAULT_TEMPLATE,
                  classified: bool = False, until: float | None = None,
-                 marked: bool = True, scale: float = 1.4, style: dict | None = None) -> bytes:
+                 marked: bool = True, scale: float = 1.4, style: dict | None = None,
+                 grant: dict | None = None, classified_config: dict | None = None) -> bytes:
     from ..access.watermark import render_page
 
     return render_page(pdf, page, profile=profile, until=until, classified=classified,
-                       template=template, marked=marked, scale=scale, style=style)
+                       template=template, marked=marked, scale=scale, style=style,
+                       grant=grant, classified_config=classified_config)

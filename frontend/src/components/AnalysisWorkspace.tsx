@@ -170,14 +170,16 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
         {ids.length ? <button type="button" onClick={onClear} className="text-[var(--link)] hover:underline">清空</button> : null}
         {sectionStats.length ? <button type="button" aria-expanded={sectionOpen}
           onClick={() => setSectionOpen(!sectionOpen)}
-          className="text-[var(--link)] hover:underline">按科室调整 {sectionOpen ? "▴" : "▾"}</button> : null}
+          className="text-[var(--link)] hover:underline">按科室 {sectionOpen ? "▴" : "▾"}</button> : null}
       </div>
-      {/* 按科室勾选：勾一个科室就把它的可读资料全加进范围，不逐份点。 */}
+      {/* 按科室收窄，与对话工作台的「对话资料库」同一套语义：可读/共都写出来，
+          不可读的禁用并标红，勾了也不会把不可读的资料算进来。 */}
       {sectionOpen && sectionStats.length ? <div className="mb-[6px] rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-2 py-1.5">
         <ul className="grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
           {sectionStats.map((row) => <li key={row.id}>
             <label className="flex items-center gap-1.5 py-0.5 text-caption">
-              <input type="checkbox" className="accent-[var(--primary)]" checked={sectionPick.length ? sectionPick.includes(row.id) : pickedSections.includes(row.id)}
+              <input type="checkbox" className="accent-[var(--primary)]" disabled={!row.readable}
+                checked={row.readable > 0 && (sectionPick.length ? sectionPick.includes(row.id) : pickedSections.includes(row.id))}
                 onChange={() => setSectionPick((prev) =>
                   prev.includes(row.id) ? prev.filter((id) => id !== row.id) : [...prev, row.id])} />
               <span className="min-w-0 flex-1 truncate text-[var(--ink)]">{SECTION_NAME[row.id] ?? row.id}</span>
@@ -188,7 +190,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
           </li>)}
         </ul>
         <p className="mt-1 text-caption text-[var(--stone)]">
-          可读为 0 的科室勾了也不增加范围，需要先在资料库申请查阅。
+          可读为 0 的科室不可勾选，需要先在资料库申请查阅。
         </p>
       </div> : null}
       {ids.length ? <ul className="flex max-h-[76px] flex-wrap gap-[5px] overflow-y-auto">

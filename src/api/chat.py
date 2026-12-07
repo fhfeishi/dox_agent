@@ -291,16 +291,22 @@ def install(app, ctx):
                         known = [doc["doc_id"] for doc in await asyncio.to_thread(knowledge_for(info).current)]
                         candidates += len(known)
                         visible.extend(sorted(store.visible_doc_ids(profile, known)))
-                # 按科室收窄（2026-12-07）：勾了科室就只在这些科室里检索。
+                # 「本来就一份都读不到」才是拒绝的理由。这个判断必须在按科室收窄**之前**做：
+                # 收窄后为空只说明勾的科室里没有可读资料（比如该科室 0/173），那是范围问题，
+                # 不该报成权限问题——2026-12-07 实机踩到，勾「控制与系统」直接 403。
+                if candidates and not visible:
+                    raise HTTPException(403, "本资料库里没有你可以查阅的资料，无法整库提问；"
+                                             "可在资料库列表申请查阅")
+                # 按科室收窄：勾了科室就只在这些科室里检索。
                 # section_ids 为 [] 表示「一个科室都没勾」——那就只剩下面显式勾选的资料。
                 if payload.section_ids is not None:
                     where = await asyncio.to_thread(store.section_of, visible)
                     allowed_sections = set(payload.section_ids)
                     visible = [doc_id for doc_id in visible
                                if where.get(doc_id) in allowed_sections]
-                if candidates and not visible and not payload.allowed_doc_ids:
-                    raise HTTPException(403, "本资料库里没有你可以查阅的资料，无法整库提问；"
-                                             "可在资料库列表申请查阅")
+                    if not visible and not payload.allowed_doc_ids:
+                        raise HTTPException(422, "所选科室里没有你可以查阅的资料；"
+                                                 "换一个科室，或到资料库申请查阅")
                 # 可读集合放到单独的字段里（2026-12-07）。之前塞进 allowed_doc_ids，
                 # 而那个字段带着「最多 20 份」的上限——可读 91 份的科室成员、510 份的管理员
                 # 每次整库提问都会在这里被校验打回，精准问答直接不可用。

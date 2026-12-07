@@ -62,6 +62,10 @@ export function CorpusScopePicker({
     grantedBySection.set(key, [...(grantedBySection.get(key) ?? []), row]);
   }
 
+  // 当前科室范围内实际能读多少份：勾了科室就只数那些科室。
+  const inScope = sectionIds === null
+    ? documents.filter((doc) => doc.readable !== false).length
+    : documents.filter((doc) => doc.readable !== false && doc.section_id && sectionIds.includes(doc.section_id)).length;
   const picked = new Set(sectionIds ?? []);
   const pickedDocs = new Set(docIds ?? []);
   const toggleSection = (id: string) => {
@@ -93,6 +97,10 @@ export function CorpusScopePicker({
         勾选资料库 · 最多 6 个 · 仅影响后续提问
         {sectionIds === null ? "；当前按整个库里可读的资料检索" : `；当前只在 ${sectionIds.length} 个科室里检索`}
       </p>
+      {/* 勾了科室、但那些科室里一份都读不到：在发问之前就说清楚，别等到发送才报错。 */}
+      {inScope === 0 && !(docIds?.length) ? <p role="alert" className="mt-[6px] text-caption text-[var(--danger-fg)]">
+        所选科室里没有你可以查阅的资料。换一个科室，或到资料库申请查阅。
+      </p> : null}
     </div>
 
     <ul aria-label="资料库" className="corpus-picker-list">

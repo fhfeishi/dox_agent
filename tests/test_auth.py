@@ -191,8 +191,16 @@ def test_failed_logins_are_counted_per_account(tmp_path):
         assert client.post("/api/auth/login", json={"username": "owner", "password": "123456"}).status_code == 200
 
 
-def test_three_administrators_do_not_execute_business(tmp_path):
-    """Design §10: sys/aut/saf may read and download, but never ask a question or generate a report."""
+def test_three_administrators_may_run_the_three_business_functions(tmp_path):
+    """三员可以跑存量分析、资料审查、情报分析（2026-12-07 用户决定）。
+
+    原先 §10 写「三员互斥、不执行业务」，后端因此在中间件里拦掉 /api/chat、/api/reports 等；
+    但能力清单早就给了三员 run_analysis / run_review / run_intelligence——界面显示能做、
+    后端一律 403，自相矛盾。现在按用户要求放开，这里钉住「不再被 403 挡住」。
+
+    断言用「不是 403」而不是「200」：这些路由还需要真实参数、资料库和模型，本测试只关心
+    权限这一层。参数不对会得到 422，那是另一回事。
+    """
     app = create_app(Settings(_env_file=None, state_dir=tmp_path/"state", corpora_root=tmp_path/"corpora",
                               user_dir=tmp_path/"usr"))
     with TestClient(app) as client:
@@ -205,10 +213,9 @@ def test_three_administrators_do_not_execute_business(tmp_path):
                                ("/api/reports", {}), ("/api/summaries", {"period": "week"}),
                                ("/api/compose-question", {}), ("/api/artifacts", {}),
                                ("/api/reports/preflight", {}), ("/api/artifacts/x1/retry", {})):
-                assert client.post(path, json=body).status_code == 403, (username, path)
-            # Reading stays open: the console lists accounts and reports.
+                assert client.post(path, json=body).status_code != 403, (username, path)
+            # 读写依旧正常。
             assert client.get("/api/reports").status_code == 200
             assert client.get("/api/health").status_code == 200
-            # Moderation stays open: deleting a record is not executing business work.
             assert client.delete("/api/artifacts/x1").status_code != 403
             client.post("/api/auth/logout")

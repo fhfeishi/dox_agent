@@ -37,24 +37,6 @@ Role = Literal["admin", "leader", "user"]
 USERNAME = re.compile(r"^[^\s/\\]{1,40}$")
 GUIDE = re.compile(r"^[a-z][a-z-]{0,30}$")
 SAFE = ("GET", "HEAD", "OPTIONS")
-# Design §10: the three administrators are mutually exclusive and do not execute business work.
-# They may read and download (with a watermark) and moderate existing records, but not ask a
-# question or generate a report. Patterns are matched with ``fullmatch`` against the request path;
-# only the routes that start a model run or produce a document are listed, so deleting, restoring
-# and purging stay open — those are moderation, not execution.
-BUSINESS_WRITES = (
-    ("POST", r"/api/chat"),
-    ("POST", r"/api/reports"),
-    ("POST", r"/api/reports/preflight"),
-    ("POST", r"/api/summaries"),
-    ("POST", r"/api/compose-question"),
-    ("POST", r"/api/artifacts"),
-    ("POST", r"/api/artifacts/[^/]+/retry"),  # re-running a failed report generates one again
-)
-
-
-def is_business_write(method: str, path: str) -> bool:
-    return any(method == verb and re.fullmatch(pattern, path) for verb, pattern in BUSINESS_WRITES)
 # The signed-in account for this request, so stores can record who created a report or review
 # (节点审查 Q2); lists filter on it through visible_owners.
 CURRENT_USER: ContextVar[str] = ContextVar("current_user", default="")
@@ -361,10 +343,10 @@ def install_auth(app, directory):
                 access = getattr(app.state, "access", None)
                 if access is not None and access.disabled(user[0]):
                     return JSONResponse({"detail": "该账户已停用，请联系系统管理员"}, status_code=401)
-                # Design §10: 三员互斥、不执行业务. Enforced here so every business route is
-                # covered once, instead of repeating the check in each handler.
-                if access is not None and is_business_write(request.method, path) and access.profile(user[0]).is_admin:
-                    return JSONResponse({"detail": "管理账户不参与业务提问与报告生成"}, status_code=403)
+                # 2026-12-07：三员不再被挡在业务之外。原先这里按 §10「三员互斥、不执行业务」
+                # 拦掉 /api/chat、/api/reports 等，但能力清单早就给了三员 run_analysis /
+                # run_review / run_intelligence——界面显示能做、后端一律 403，自相矛盾。
+                # 现按用户要求放开：三员可以跑存量分析、资料审查、情报分析。
                 request.state.user = user
                 request.state.session_token = token
                 CURRENT_USER.set(user[0])

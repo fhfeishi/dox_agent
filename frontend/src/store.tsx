@@ -762,7 +762,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       returnFromWorkspace.current = latestTurns.current.length ? workspace.active : "";
       await workspace.select(undefined, "task1", corpus, undefined, "workspace");
-      setOptions({ allowed_doc_ids: docIds.length ? docIds : null });
+      // 资料库页面「与所选对话」把勾选的资料带过来。超过 20 份时不能再塞进 allowed_doc_ids：
+      // 那个字段是「用户最多勾 20 份」，塞 244 个 ID 会被校验打回，旧会话重放就成了
+      // 「在 20 份资料中选出 3 份 / 处理失败」（2026-12-07 实机复现）。
+      // 这种「整批资料」的语义本来就是科室范围，按科室收窄即可。
+      setOptions(docIds.length > 20
+        ? { allowed_doc_ids: null, section_ids: null }
+        : { allowed_doc_ids: docIds.length ? docIds : null });
       setError("");
       return null;
     } finally {

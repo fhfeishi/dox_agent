@@ -1284,3 +1284,22 @@ def test_a_wide_readable_scope_is_not_capped_at_twenty(tmp_path):
         TurnOptions(allowed_doc_ids=wide)
     # 勾了就按勾的算，没勾就按可读集合
     assert TurnOptions(allowed_doc_ids=["a"]).model_dump()["allowed_doc_ids"] == ["a"]
+
+
+def test_section_scope_narrows_what_a_question_can_reach(tmp_path):
+    """勾科室就把检索收在该科室里（2026-12-07）。
+
+    对话资料库原来只能「勾库」，勾一下看着像能读全库——科室成员勾「AI与医疗」其实只有本科室
+    那 90 份。现在按科室收窄：section_ids 里的科室才进范围，不可读的科室勾了也不增加。
+    """
+    access = store(tmp_path)
+    access.set_label("d1", department_id="medical", section_id="imaging", classified=False, actor="a")
+    access.set_label("d2", department_id="medical", section_id="signal", classified=False, actor="a")
+    member = Profile("m", "business", "member", None, "medical", "imaging")
+    access.set_profile("m", account_class="business", post="member",
+                       department_id="medical", section_id="imaging")
+
+    assert access.readable(member, "d1") is True
+    assert access.readable(member, "d2") is False
+    # section_of 一次给出每份资料的科室，供检索按科室收窄。
+    assert access.section_of(["d1", "d2", "nope"]) == {"d1": "imaging", "d2": "signal", "nope": None}

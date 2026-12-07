@@ -1,13 +1,10 @@
 import { QuickAsk } from "./QuickAsk";
 import { scopeProblem } from "../scopeEligibility";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useApp } from "../store";
 import { confirmWeb, previewSearchResult, previewWeb, searchWeb, webSearchCapability, type WebPreview, type WebSearch } from "../api";
 import { Icon } from "./Icons";
-import { CorpusPicker } from "./CorpusPicker";
-import { ScopePresets } from "./ScopePresets";
-import { fetchProfile } from "../access";
+import { CorpusScopePicker } from "./CorpusScopePicker";
 import { useAuth } from "../auth";
 import { useLayout } from "../layout";
 import { Button } from "./ui";
@@ -114,8 +111,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   }, [guideTarget]);
 
   const [uploadOpen, setUploadOpen] = useState(false);
-  // 当前账户的科室归属：决定「仅本科室」这个范围预设能不能用。
-  const myProfile = useQuery({ queryKey: ["access-me"], queryFn: fetchProfile, staleTime: 300_000 });
   const [uploadTarget, setUploadTarget] = useState("");
   const corpusButton = useRef<HTMLButtonElement>(null);
   const [popOpen, setPopOpen] = useState(false);
@@ -430,19 +425,21 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
               <span className="flex-1" />
               <span>{autoCorpus ? "自动选库" : `已选 ${corpusIds.length}/6`}</span>
             </div>
-            <CorpusPicker
+            {/* 资料库与科室范围合成一处（2026-12-07）：勾库 → 展开科室 → 选科室；
+                已申请的资料单独一组，与科室范围取并集。 */}
+            <CorpusScopePicker
               corpora={corpora}
               selectedIds={corpusIds}
-              disabled={busy}
-              onToggle={(id, selected) => setSearchCorpusIds(selected ? [...corpusIds, id] : corpusIds.filter((entry) => entry !== id))}
+              documents={scopeDocuments}
+              sectionIds={options.section_ids ?? null}
+              onSections={(ids) => setOptions((o) => ({ ...o, section_ids: ids }))}
+              docIds={options.allowed_doc_ids}
+              onDocs={(ids) => setOptions((o) => ({ ...o, allowed_doc_ids: ids }))}
+              disabled={busy || !connected}
+              onToggleCorpus={(id, selected) => setSearchCorpusIds(selected ? [...corpusIds, id] : corpusIds.filter((entry) => entry !== id))}
               onUseOnly={(id) => setSearchCorpusIds([id])}
               onDetails={openCorpus}
             />
-            {/* 资料范围挪到这里（2026-12-04）：库决定去哪找，预设决定找多宽，两件事挨着才对。 */}
-            <ScopePresets documents={scopeDocuments} selected={options.allowed_doc_ids}
-              change={(ids) => setOptions((o) => ({ ...o, allowed_doc_ids: ids }))}
-              disabled={busy || !connected || Boolean(scopeDocumentsError)}
-              mySection={myProfile.data?.section_id ?? null} />
             <div className="composer-panel-footer"><button type="button" className="text-[var(--link)]" onClick={() => setNav("library")}>管理资料库 ↗</button><span className="flex-1" /><Button variant="primary" size="sm" onClick={() => setCorpusOpen(false)}>完成</Button></div>
           </div>
         ) : null}

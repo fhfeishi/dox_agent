@@ -182,7 +182,9 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const admins = accounts.filter((row) => row.class === "admin");
   // 停用科室后成员留在“未分配科室”，单独成组，等 sys 重新安排。
   const users = accounts.filter((row) => row.class !== "admin" && row.section_id);
-  const unassigned = accounts.filter((row) => row.class !== "admin" && !row.section_id);
+  // 部门领导本来就不挂科室（设计 §9.0），不能算「未分配科室」——否则他永远留在这张清单里，
+  // 点了「调岗」保存成功、下次刷新还在，看起来就像调岗没生效（2026-12-07 实机反馈）。
+  const unassigned = accounts.filter((row) => row.class !== "admin" && row.post !== "leader" && !row.section_id);
 
   return createPortal(<div role="dialog" aria-modal="true" aria-label={tab}
     className="fixed inset-0 z-[60] flex flex-col bg-[var(--canvas)]">
@@ -262,7 +264,10 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
           </table>
           {unassigned.length ? <div className="rounded-xl border border-[var(--warn-line)] bg-[var(--warn-bg)] p-4">
             <h2 className="mb-1 text-body font-semibold text-[var(--warn-fg)]">未分配科室成员（{unassigned.length}）</h2>
-            <p className="mb-2 text-caption text-[var(--text-2)]">原科室已停用。账户与历史保留，请用「调岗」安排到新的科室。</p>
+            <p className="mb-2 text-caption text-[var(--text-2)]">
+              这些业务账户没有科室归属，通常是原科室已停用。账户与历史保留，用「调岗」安排到新的科室后即从此处消失。
+              部门领导不在此列——他本来就是部门级，没有科室是对的。
+            </p>
             <ul className="divide-y divide-[var(--hairline-soft)]">
               {unassigned.map((row) => <li key={row.username} className="flex items-center gap-2 py-1.5 text-body">
                 <span>{row.username}</span>

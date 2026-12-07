@@ -79,7 +79,7 @@ export const NAV: NavEntry[] = [
 ];
 
 /** A bar item: an entry, or for a leader the one 工作台 menu that holds the work areas. */
-export type BarItem = { kind: "entry"; entry: NavEntry } | { kind: "workbench"; label: string; entries: NavEntry[] };
+export type BarItem = { kind: "entry"; entry: NavEntry };
 
 /** 一个入口是否该显示：有 `requires` 就看能力，否则回落到角色。 */
 function allowed(entry: NavEntry, role: Role, caps: readonly Capability[]): boolean {
@@ -87,16 +87,15 @@ function allowed(entry: NavEntry, role: Role, caps: readonly Capability[]): bool
   return entry.roles.includes(role);
 }
 
+/**
+ * 顶栏入口。所有角色一视同仁（2026-12-07）。
+ *
+ * 原来对部门领导有个特例：把「存量分析 / 资料审查 / 情报分析」折进一个叫「工作台」的菜单。
+ * 用户实机反馈要拆开——这三件事是并列的主功能，藏进二级菜单反而难找，而且其他角色本来就
+ * 是分开显示的，没必要为领导单独做一套。
+ */
 export function barFor(role: Role, caps: readonly Capability[] = []): BarItem[] {
-  const visible = NAV.filter((entry) => allowed(entry, role, caps));
-  if (role !== "leader") return visible.map((entry) => ({ kind: "entry", entry }));
-  const items: BarItem[] = [];
-  const bench = visible.filter((entry) => entry.workbench);
-  for (const entry of visible) {
-    if (!entry.workbench) items.push({ kind: "entry", entry });
-    else if (entry === bench[0]) items.push({ kind: "workbench", label: TERMS.workbench.name, entries: bench });
-  }
-  return items;
+  return NAV.filter((entry) => allowed(entry, role, caps)).map((entry) => ({ kind: "entry", entry }));
 }
 
 /** The folded 工作导航 menu: every entry a role has, menus as sections that open in place. */

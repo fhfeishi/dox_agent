@@ -526,6 +526,24 @@ class AccessStore:
     def visible_doc_ids(self, profile: Profile, doc_ids: list[str]) -> set[str]:
         return {doc_id for doc_id in doc_ids if self.readable(profile, doc_id)}
 
+    def section_of(self, doc_ids: list[str]) -> dict[str, str | None]:
+        """每份资料归属的科室 id（没有标签的给 None）。
+
+        对话资料库要按科室收窄检索范围，得先知道每份资料在哪个科室。一次查完，不要
+        逐份去问——510 份时那是 510 次往返。
+        """
+        if not doc_ids:
+            return {}
+        found: dict[str, str | None] = {}
+        with self.connect() as db:
+            for start in range(0, len(doc_ids), 400):
+                chunk = doc_ids[start:start + 400]
+                marks = ",".join("?" * len(chunk))
+                for doc_id, section_id in db.execute(
+                        f"SELECT doc_id, section_id FROM doc_labels WHERE doc_id IN ({marks})", chunk):
+                    found[doc_id] = section_id
+        return {doc_id: found.get(doc_id) for doc_id in doc_ids}
+
     def has_labels(self) -> bool:
         """是否已经有任何部门/科室标签。
 

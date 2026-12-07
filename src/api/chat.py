@@ -291,12 +291,22 @@ def install(app, ctx):
                         known = [doc["doc_id"] for doc in await asyncio.to_thread(knowledge_for(info).current)]
                         candidates += len(known)
                         visible.extend(sorted(store.visible_doc_ids(profile, known)))
-                if candidates and not visible:
+                # 按科室收窄（2026-12-07）：勾了科室就只在这些科室里检索。
+                # section_ids 为 [] 表示「一个科室都没勾」——那就只剩下面显式勾选的资料。
+                if payload.section_ids is not None:
+                    where = await asyncio.to_thread(store.section_of, visible)
+                    allowed_sections = set(payload.section_ids)
+                    visible = [doc_id for doc_id in visible
+                               if where.get(doc_id) in allowed_sections]
+                if candidates and not visible and not payload.allowed_doc_ids:
                     raise HTTPException(403, "本资料库里没有你可以查阅的资料，无法整库提问；"
                                              "可在资料库列表申请查阅")
                 # 可读集合放到单独的字段里（2026-12-07）。之前塞进 allowed_doc_ids，
                 # 而那个字段带着「最多 20 份」的上限——可读 91 份的科室成员、510 份的管理员
                 # 每次整库提问都会在这里被校验打回，精准问答直接不可用。
+                # 显式勾选的资料（通常来自「申请查阅」那一组）与科室范围取并集。
+                if payload.allowed_doc_ids:
+                    visible = sorted(set(visible) | set(payload.allowed_doc_ids))
                 readable_doc_ids = visible
         if payload.allowed_doc_ids:
             selected_memberships = {doc_id: [] for doc_id in payload.allowed_doc_ids}

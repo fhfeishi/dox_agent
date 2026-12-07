@@ -136,11 +136,9 @@ export function TopNav() {
       <span className="hidden text-emphasis font-semibold text-[var(--ink)] md:inline">资料工作台</span>
     </Link>
     <nav ref={navRef} aria-label="主导航" className={`min-w-0 flex-1 items-center gap-1 overflow-hidden ${folded ? "hidden" : "flex"}`}>
-      {barFor(role, capabilities).map((item) => item.kind === "entry"
-        ? [item.entry.divider ? <span key={item.entry.label + "·divider"} aria-hidden="true"
-            className="mx-1.5 h-5 w-px shrink-0 bg-[var(--hairline)]" /> : null, entryTab(item.entry)]
-        : <MenuTab key={item.label} label={item.label} active={item.entries.some(isOn)} current={current}
-            sections={item.entries.map((entry) => entry.pages ? { label: entry.label, children: entry.pages } : { to: entry.to!, label: entry.label })} />)}
+      {barFor(role, capabilities).map((item) => [
+        item.entry.divider ? <span key={item.entry.label + "·divider"} aria-hidden="true"
+          className="mx-1.5 h-5 w-px shrink-0 bg-[var(--hairline)]" /> : null, entryTab(item.entry)])}
     </nav>
     {folded ? <nav aria-label="工作导航" className="min-w-0 flex-1">
       <MenuTab label="工作导航" sections={foldedFor(role, capabilities)} active={false} current={current} />

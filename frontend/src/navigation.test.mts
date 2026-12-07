@@ -23,9 +23,8 @@ test('each role sees its bar in the order of query 2026-1019 2021 and 2026-1127 
   assert.deepEqual(bar('admin'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心', '专家审计']);
   // 2026-12-04: 概览 opens to every account (design §7.2); its 资料库建设 child stays with 三员.
   assert.deepEqual(bar('user'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心']);
-  assert.deepEqual(bar('leader'), ['首页', '概览▾', '资料库', '工作台▾', '报告中心']);
-  const bench = barFor('leader', CAPS.leader).find((item) => item.kind === 'workbench');
-  assert.deepEqual(bench?.kind === 'workbench' && bench.entries.map((entry) => entry.label), ['存量分析', '资料审查', '情报分析']);
+  // 2026-12-07: 部门领导的「工作台」拆开了——三件事是并列的主功能，不再折进二级菜单。
+  assert.deepEqual(bar('leader'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心']);
 });
 
 test('存量分析 lists 对话工作台 first and 任务模版 last (query 2026-1127 1532)', () => {

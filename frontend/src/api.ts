@@ -27,7 +27,9 @@ export type ContextBreakdown = { system: number; material: number; history: numb
 export type Usage = { run_id?: string; input_tokens: number | null; output_tokens: number | null; total_tokens: number | null; reported_tokens: number | null; calls: number; reported_calls: number; complete: boolean; missing_reasons?: Record<string, number>; calls_by_phase?: Record<string, number> };
 export type Step = { run_id: string; id: string; sequence: number; phase: string; status: "running" | "completed" | "failed" | "interrupted"; label: string; detail?: string; duration_ms?: number };
 export type Telemetry = { run_id?: string; path?: string; stages_ms: Record<string, number>; chunks_retrieved: number; reports_selected: number; context_tokens: number; invalid_citations?: number };
-export type Options = { allowed_doc_ids: string[] | null; task_id?: string; task_version?: number; task_params?: Record<string, unknown>; corpus_id?: string; corpus_ids?: string[]; web_snapshot_ids?: string[];
+export type Options = { allowed_doc_ids: string[] | null;
+  /** 科室范围（2026-12-07）：null = 整个库里可读的全部；数组 = 只在这些科室里检索。 */
+  section_ids?: string[] | null; task_id?: string; task_version?: number; task_params?: Record<string, unknown>; corpus_id?: string; corpus_ids?: string[]; web_snapshot_ids?: string[];
   /** 深度思考 (2026-11-27): undefined follows the task's default (技术研判 on, the rest off);
    *  true/false is the person overriding it for this conversation. */
   thinking?: boolean };

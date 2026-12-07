@@ -33,6 +33,27 @@ class TransientModelError(ModelError):
     """Network failure or unparseable reply; worth exactly one retry within the call budget."""
 
 
+def _json_object(text: str) -> dict:
+    """模型回包里的 JSON 对象。
+
+    直接 json.loads 太脆：同一份提示词，qwen 有时会套一层 ```json 围栏，或在对象前后
+    带一句说明。这不是错误，重试一次通常还是同样的形状——2026-12-07 实测就是这样把
+    整次审查和情报分析打成 502 的。这里先剥围栏，再取第一个 { 到最后一个 } 之间。
+    """
+    raw = (text or "").strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1] if "\n" in raw else ""
+        if raw.rstrip().endswith("```"):
+            raw = raw.rstrip()[:-3]
+    try:
+        return json.loads(raw)
+    except ValueError:
+        start, end = raw.find("{"), raw.rfind("}")
+        if start >= 0 and end > start:
+            return json.loads(raw[start:end + 1])
+        raise
+
+
 def _number(value, default, low, high):
     try:
         return max(low, min(high, int(value)))
@@ -154,7 +175,7 @@ class Client:
             choice = body["choices"][0]
             if choice.get("finish_reason") == "length":
                 raise TruncatedModelError("模型输出被截断，请提高输出上限或缩小输入。")
-            result = json.loads(choice["message"]["content"])
+            result = _json_object(choice["message"]["content"])
             if not isinstance(result, dict):
                 raise ValueError()
             call.update(status="completed", request_id=body.get("id"), usage=body.get("usage", {}))

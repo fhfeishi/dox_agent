@@ -323,11 +323,12 @@ async def analyze(payload: AnalysisRequest, request: Request):
             + "\n报告模版（仅章节要求）：\n"
             + payload.template
         )
-        async with asyncio.timeout(settings.answer_timeout):
+        async with asyncio.timeout(settings.intelligence_timeout):
             chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence",
                                              CURRENT_USER.get())
             wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence")
-            response = await model_for(settings, choice=chosen, thinking=wanted).ainvoke(
+            response = await model_for(settings, timeout=settings.intelligence_timeout,
+                                       choice=chosen, thinking=wanted).ainvoke(
                 [
                     SystemMessage(content=system),
                     HumanMessage(content=external + "\n\n库内证据：\n" + (local or "本次没有检索到匹配资料")),

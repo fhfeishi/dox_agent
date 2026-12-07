@@ -68,6 +68,10 @@ class Settings(BaseSettings):
     history_tokens: int = Field(default=12000, ge=0, le=200000)
     answer_timeout: float = Field(default=180, ge=10, le=600)
     run_timeout: float = Field(default=180, ge=10, le=600)
+    # 情报分析要比一次问答慢得多：它要先检索库内证据，再写一份完整报告。
+    # 实测单次 147 秒（2026-12-07），用问答的 180 秒上限只要有别的任务在跑就超时，
+    # 接口于是返回 502「模型调用失败」——那不是模型的问题，是预算给少了。
+    intelligence_timeout: float = Field(default=600, ge=60, le=1800)
     langsmith_tracing: bool = False
     dev_login: bool = Field(default=True, validation_alias=AliasChoices("DOX_DEV_LOGIN"))
     langsmith_api_key: SecretStr | None = None

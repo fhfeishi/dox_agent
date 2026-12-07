@@ -181,3 +181,19 @@ def test_each_task_says_what_its_switch_starts_as():
 
     defaults = {task["id"]: task["thinking"] for task in TASKS}
     assert defaults == {"task1": False, "task2": False, "task3": True, "task4": False}
+
+
+def test_model_json_reply_tolerates_a_code_fence():
+    """模型把 JSON 套进 ```json 围栏时不该判为失败（2026-12-07）。
+
+    审查与情报分析都用 json.loads 直接解析模型回包，qwen 有时会套围栏或在对象前后
+    带一句说明。实测这会把整次审查打成 502「模型调用失败」。
+    """
+    from src.review.model_client import _json_object
+
+    assert _json_object('{"a": 1}') == {"a": 1}
+    assert _json_object('```json\n{"a": 1}\n```') == {"a": 1}
+    assert _json_object('```\n{"a": 1}\n```') == {"a": 1}
+    assert _json_object('说明如下：{"a": 1} 以上。') == {"a": 1}
+    with pytest.raises(ValueError):
+        _json_object("not json at all")

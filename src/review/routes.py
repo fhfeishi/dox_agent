@@ -54,14 +54,12 @@ router = APIRouter(prefix="/api/review")
 
 
 def init_storage(path):
-    # Review data lives under the app's own state directory, never a process-wide default.
     db.DATA = Path(path).resolve()
     db.init()
     for rule in templates.builtins():
         old = db.get("rule", rule["id"])
         if old and all(old.get(k) == rule[k] for k in ("name", "scope_note", "checks")):
             continue
-        # Built-in examples change only with code; each change is a new readable version.
         publish(rule, old)
 
 
@@ -82,9 +80,6 @@ def require(kind, id):
     return value
 
 
-# Review templates (D-20261028-1): shared ones ("" owner: built-in, earlier, or an administrator's) are
-# everyone's to read and use and the administrator's to change; every account also keeps its own,
-# seen and changed by that account only.
 def account(request: Request) -> tuple[str, str]:
     return request.state.user[0], request.state.user[1]
 
@@ -128,12 +123,10 @@ def extract_document_metadata(id, revision):
             result["extraction"]["finished_at"] = db.now()
             suggested = result["metadata"]
             if current.get("confirmed_at") or current.get("metadata_revision", 0) != revision:
-                # Confirmed or edited values are never replaced; differences stay as suggestions.
                 differ = [f for f, v in suggested.items() if not blank(v) and current["metadata"].get(f) != v]
                 result["extraction"]["notes"].append(
                     "已保留人工确认或修改的字段；模型建议仅作参考" + (f"，与当前值不同：{'、'.join(differ)}。" if differ else "。"))
             else:
-                # Unconfirmed: fill empty fields only, so earlier manual entry survives a re-run.
                 current["metadata"] = {**current["metadata"], **{f: v for f, v in suggested.items()
                                                                 if not blank(v) and blank(current["metadata"].get(f))}}
             current["metadata_extraction"] = {**result["extraction"], "suggested_metadata": result["metadata"]}
@@ -462,7 +455,6 @@ EVIDENCE_TEXT = 6000
 
 @router.get("/evidence")
 def evidence():
-    # Uploaded files keep their page text for preview; the list stays light.
     return [{k: v for k, v in item.items() if k not in ("pages", "path")} for item in db.all_items("evidence")]
 
 
@@ -540,8 +532,6 @@ def run_review(id, doc, rule, req, evidence, settings):
     try:
         run.update(status="running", stage_label="整理申请书并准备审查")
         db.save("run", run)
-        # Upload may still be extracting metadata. Queue the task immediately, then
-        # reuse that extraction; changes made by the user after submission do not enter this run.
         materials = doc.pop("_materials", [])
         prepared = []
         for material in materials:
@@ -572,11 +562,9 @@ def run_review(id, doc, rule, req, evidence, settings):
             from ..intelligence import corpus_knowledge
             from ..retrieval import RetrievalConfig, assemble_reports
             project_evidence = []
-            # The chosen library's most similar reports are read in full as the comparison set.
             wanted = req["reference_count"]
             knowledge = corpus_knowledge(settings, req["corpus_ids"])
             query = str(doc["metadata"].get("title") or "申报技术方案") + " " + doc.get("proposal_text", "")[:2400]
-            # Fill to the requested count by score; weaker matches are flagged partial by retrieval.
             base = RetrievalConfig()
             config = replace(base, min_reports={**base.min_reports, "task2": wanted},
                              max_reports={**base.max_reports, "task2": wanted})
@@ -623,7 +611,6 @@ def material_bundle(proposal, sheet):
     merged["proposal_text"] = "\n".join(p["text"] for p in proposal["pages"])
     merged["proposal_pages"] = len(proposal["pages"])
     merged["information_sheet_present"] = sheet is not None
-    # Only human-confirmed values feed program checks; an unconfirmed file contributes nothing.
     merged["metadata"] = dict(proposal["metadata"]) if proposal.get("confirmed_at") else {}
     merged.pop("confirmed_at", None)
     if proposal.get("confirmed_at"):
@@ -636,7 +623,6 @@ def material_bundle(proposal, sheet):
             merged["source_locations"][str(number)] = {"file_id": doc["id"], "source_page": page["page"],
                                                        "kind": doc["kind"], "filename": doc["filename"]}
     if sheet and sheet.get("confirmed_at"):
-        # Conflicting fields do not acquire a "latest file wins" interpretation; empty is no value.
         for field, value in sheet["metadata"].items():
             previous = merged["metadata"].get(field)
             if field == "title" or blank(value):
@@ -674,8 +660,6 @@ def new_run(req: ReviewRequest, request: Request):
         libraries = {c.id: c for c in scan_corpora(request.app.state.settings)}
         if req.corpus_ids[0] not in libraries or libraries[req.corpus_ids[0]].missing:
             raise HTTPException(422, "对照资料库不存在或目录已缺失，请重新选择")
-    # Only explicitly chosen literature is read; an empty choice adds none from the stock.
-    # The reviewer reads title, date and text summary; page copies and local paths stay out.
     items = [{k: v for k, v in e.items() if k not in ("pages", "path")} for e in db.all_items("evidence") if e["id"] in req.evidence_ids]
     if len(items) != len(req.evidence_ids):
         raise HTTPException(422, "所选文献不存在，请刷新后重新选择")
@@ -687,7 +671,7 @@ def new_run(req: ReviewRequest, request: Request):
     rows = sections.effective(doc.get("blocks", []), rule, mapping) if req.kind == "formal" else []
     for row in rows:
         if row["status"] == "found" and row.get("selected", {}).get("complete"):
-            row["status"] = "automatic"  # Unique, completely read range needs no extra confirmation click.
+            row["status"] = "automatic"
     bundle["blocks"] = doc.get("blocks", [])
     bundle["section_mappings"] = {r["check_id"]: r for r in rows}
     run = {"id": ident, "created_at": db.now(), "created_by": CURRENT_USER.get(), "status": "queued", "stage": 0,
@@ -707,8 +691,6 @@ def new_run(req: ReviewRequest, request: Request):
     return run
 
 
-# What a list row needs; the findings, evidence and audit stay on /runs/{id} (节点审查 C1: the list was
-# polled with every run's full analysis, about 70 KB a run).
 LIST_FIELDS = ("id", "status", "stage", "stage_label", "error", "created_at", "finished_at", "request", "summary",
                "created_by")
 
@@ -756,14 +738,12 @@ def run(id: str, request: Request):
 
 @router.get("/runs/{id}/export/{kind}")
 def download(id: str, kind: str, request: Request):
-    # Authorisation first: a refused export must not create the output directory or write a file.
     run = readable_run(id, request)
     if run["status"] != "completed":
         raise HTTPException(409, "审核尚未完成。")
     output = db.DATA / "reports" / id
     output.mkdir(parents=True, exist_ok=True)
     if kind == "docx":
-        # 一期：审核报告也只出带水印 PDF（2026-12-02）。
         path = export_report(run, output / "report.docx")
         profile = profile_of(request.app, request)
         current = access_store_of(request.app)

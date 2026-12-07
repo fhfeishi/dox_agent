@@ -22,14 +22,11 @@ from datetime import UTC, datetime
 
 from .lineage import MATURITY, UNPLACED, fingerprint, items
 
-# 分词与检索复用项目已有的实现（src/knowledge.tokens 的二字节切片 + rank_bm25），
-# 不引入新依赖：sklearn / jieba 虽然装在环境里，但没在 pyproject.toml 声明。
 _STOP = frozenset("""
 研究 技术 方法 基于 分析 实现 系统 设计 应用 问题 项目 课题 内容 主要 进行 通过 以及 提出
 建立 构建 开展 采用 结合 具有 相关 方面 关键 核心 目标 结果 提高 提升 解决 针对 面向
 """.split())
 
-# 成熟度信号词：从「写了什么」推「做到哪一步」。顺序即优先级，先命中先用。
 _MATURITY_WORDS = (
     (5, ("示范应用", "推广应用", "成果转化", "产业化", "已应用", "投入运行", "临床试用")),
     (4, ("系统集成", "样机", "整机", "场景试验", "外场试验", "工程验证", "集成测试")),
@@ -38,7 +35,6 @@ _MATURITY_WORDS = (
     (1, ("机理", "理论", "框架", "综述", "调研", "分析", "建模", "探索")),
 )
 
-# 阶段信号词：技术条目通常一句话就点明它卡在哪一环。
 _STAGE_WORDS = (
     ("感知与建模", ("感知", "识别", "检测", "成像", "建模", "重建", "标定", "传感")),
     ("决策与规划", ("决策", "规划", "调度", "路径", "策略", "优化", "推理")),
@@ -98,7 +94,6 @@ def _score(bm25, bags: list[dict], index: int, words: Counter) -> float:
     if not words:
         return 0.0
     scores = bm25.get_scores(list(words))
-    # 归一化到 0–1：BM25 的绝对值没有意义，只用来排序与卡阈值。
     top = max(scores) or 1.0
     return max(0.0, scores[index]) / top
 
@@ -123,8 +118,6 @@ def place(record: dict, entries: list[dict], threshold: float = 0.18) -> dict:
 
     只在原有路径上加条目，不新建类目或主题——框架是评审过的，本地规则没有资格改它。
     """
-    # 深拷贝：place() 返回新记录，不改入参。共享同一棵树时，一次调用会污染下一次
-    # （2026-12-04 实测：连续两次 place() 用同一份 BASE，第二次的条目数被第一次带进去了）。
     tree = copy.deepcopy(record.get("categories") or [])
     placed = dict(record.get("items") or {})
     fields = [f.get("name", "") for f in record.get("fields") or []]
@@ -144,7 +137,6 @@ def place(record: dict, entries: list[dict], threshold: float = 0.18) -> dict:
         score = _score(bm25, bags, index, words)
         text = f"{entry.get('name', '')} {entry.get('desc', '')}"
         if score < threshold:
-            # 不像任何已有主题：如实列进「未归入」，不硬塞。
             _attach(tree, unplaced_id, entry)
             placed[entry["id"]] = {"name": entry["name"], "desc": entry.get("desc", ""),
                                    "project_id": entry.get("project_id", ""),
@@ -193,7 +185,6 @@ def _attach(tree: list[dict], theme_name: str, entry: dict) -> None:
                 for theme in child.get("themes") or []:
                     theme.setdefault("items", []).append(entry["id"])
                     return
-    # 连「未归入」都没有：建一个最小容器，条目不会凭空消失。
     tree.append({"name": UNPLACED, "summary": "本地归类时与现有主题都不够接近的条目。",
                  "plain": "", "unplaced": True,
                  "children": [{"name": UNPLACED, "plain": "", "foundation": False,

@@ -15,7 +15,6 @@ from .core.db import connect, migrate
 CONTRACT_VERSION = 1
 ARTIFACT_TYPES = ("answer_snapshot", "report")
 ARTIFACT_STATUSES = ("draft", "generating", "completed", "failed")
-# The reason a report gets when the service restarted under it; such a report can simply be run again.
 INTERRUPTED = "服务重启，生成已中断"
 
 
@@ -54,8 +53,6 @@ def _schema_v1(db):
         "fail_reason TEXT NOT NULL DEFAULT '', "
         "PRIMARY KEY (artifact_id, version))"
     )
-    # Existing W3-B rows had no per-version state or verification. Their provenance
-    # remains unverified; do not infer that a historic client payload matched a run.
     columns = {row[1] for row in db.execute("PRAGMA table_info(artifact_versions)")}
     if "status" not in columns:
         db.execute(
@@ -81,7 +78,6 @@ def _schema_v1(db):
         "report_id": "TEXT",
         "report_params": "TEXT NOT NULL DEFAULT '{}'",
         "generated_version": "INTEGER",
-        # Who created it (authorship only; 我的工作 lists one's own reports).
         "created_by": "TEXT NOT NULL DEFAULT ''",
     }.items():
         if name not in columns:
@@ -97,7 +93,6 @@ def _schema_v1(db):
     )
 
 
-# Schema steps for artifacts/artifacts.sqlite3, append-only (src/core/db.py).
 SCHEMA = [_schema_v1]
 
 
@@ -255,7 +250,6 @@ class ArtifactStore:
                 aid = uuid4().hex
                 timestamp = _now()
                 db.execute(
-                    # The account that asked for it: 我的工作 and deletion rights go by it (empty before 2026-10-20).
                     "INSERT INTO artifacts (id,created_at,updated_at,type,status,title,session_key,run_id,corpus_ids,task_id,template_id,payload,report_id,report_params,created_by) VALUES (?,?,?,'report','generating',?,?,?,?,?,?,?,?,?,?)",
                     (
                         aid,
@@ -264,7 +258,6 @@ class ArtifactStore:
                         report_title(params),
                         (params.get("session_key") or ""),
                         run_id,
-                        # A summary spans several libraries; a report is about one.
                         json.dumps(params.get("corpus_ids") or ([params["corpus_id"]] if params.get("corpus_id") else [])),
                         params.get("task_id", "task4"),
                         (params.get("template_id") or ""),
@@ -619,8 +612,6 @@ class ArtifactStore:
             "export_status": row[13],
             "fail_reason": row[14],
             "interrupted": row[14] == INTERRUPTED,
-            # Rows from the first W3-B slice had an empty payload. They cannot claim an
-            # exact source match retroactively, even when their linked run is available.
             "source_verification": json.loads(row[15]).get("source_verification", "unverified"),
             "template_version": json.loads(row[15]).get("template_version"),
             "task_version": json.loads(row[15]).get("task_version"),

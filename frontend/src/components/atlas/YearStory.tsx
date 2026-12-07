@@ -7,11 +7,6 @@ import {
   type YearWindow,
 } from "../../domainAtlas";
 
-/**
- * 年度投入's right column (query 2026-1030 1747): what the stacked years say, in sentences over the
- * same numbers — the peak, where most of it falls, which domain leads which years — then every row of
- * the current layer with its share and its own years. A row chooses that domain in the chart.
- */
 const UNITS: Record<AnnualMetric, string> = { projects: "项", funding: "万元", items: "条", outputs: "项" };
 const fmt = (n: number) => n.toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 const short = (name = "") => name.replace(/^AI与/, "");
@@ -36,7 +31,6 @@ export function YearStory({ model, ids, scope, years, window, metric, chosen, hu
   onWindow: (w: YearWindow) => void;
 }) {
   const unit = UNITS[metric];
-  // Inside a domain the systems share projects: their shares are not parts of one whole.
   const parts = !scope;
   const yearly = years.map((y) => scope
     ? model.measure(scope, { from: y, to: y })[metric]
@@ -60,7 +54,6 @@ export function YearStory({ model, ids, scope, years, window, metric, chosen, hu
       lines.push(`高峰在 ${years[peak]} 年：${fmt(yearly[peak])} ${unit}，占${window.from === null ? "全部" : "所选"}年份的 ${pct(yearly[peak], total)}`);
     }
     if (window.from === null && years.length > 2) {
-      // The shortest run of years that holds four fifths of the whole.
       let best: [number, number] | null = null;
       for (let a = 0; a < years.length; a++) for (let b = a, sum = 0; b < years.length; b++) {
         sum += yearly[b];
@@ -73,7 +66,6 @@ export function YearStory({ model, ids, scope, years, window, metric, chosen, hu
       lines.push(`比 ${years[i - 1]} 年${change >= 0 ? "增加" : "减少"} ${Math.abs(change)}%`);
     }
     if (ids.length > 1) {
-      // Which row leads which years; years with under a twentieth of the peak are too thin to lead.
       const floor = Math.max(...at.map((i) => yearly[i])) * 0.05;
       const runs: { id: string; from: number; to: number }[] = [];
       for (const i of at) {
@@ -85,7 +77,6 @@ export function YearStory({ model, ids, scope, years, window, metric, chosen, hu
       }
       if (runs.length > 1) lines.push(`逐年领先：${runs.map((r) => `${span(r.from, r.to)} ${name(r.id)}`).join(" → ")}`);
       else if (runs.length === 1 && parts) {
-        // Only a real lead is named: no tie, and not the row already described above.
         const [top, next] = ids.map((id) => ({ id, v: model.measure(id, window)[metric] })).sort((a, b) => b.v - a.v);
         if (top.v > (next?.v ?? 0) && top.id !== chosen)
           lines.push(`${name(top.id)}${at.length > 1 ? "每年都最多" : "最多"}，占 ${pct(top.v, total)}`);
@@ -107,7 +98,6 @@ export function YearStory({ model, ids, scope, years, window, metric, chosen, hu
     <h4>{parts ? "各领域" : "各技术体系"}<span>{parts ? "占比 · 逐年" : "逐年（各体系可能涉及同一项目，不相加）"}</span></h4>
     <ol className="lens-year-rows">{rows.map(({ id, d }) => {
       const share = total && parts ? pct(d[metric], total).replace("不到 1%", "<1%") : null;
-      // Each row's years against its own busiest year: the shape, not the size.
       const own = years.map((y) => model.measure(id, { from: y, to: y })[metric]), top = Math.max(1, ...own);
       return <li key={id}>
         <button type="button" aria-pressed={chosen === id} onClick={() => onChoose(id)}>

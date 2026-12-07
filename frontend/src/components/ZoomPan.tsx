@@ -1,18 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-/**
- * An interactive window for a large drawing (query 2026-1010 1124): wheel to zoom around the
- * cursor, drag to move, buttons to zoom, fit and enlarge the window. A drag never counts as a
- * click on the drawing, so nodes inside stay clickable. The drawing is `width` × `height` in its
- * own units and starts fitted to the window.
- */
 export function ZoomPan({ width, height, label, minHeight = 320, minFit = 0.7, alignEnd = false, fill = false, refit = "", children }: {
   width: number; height: number; label: string; minHeight?: number; minFit?: number;
-  /** Changing it refits the drawing (e.g. another branch) while keeping the window and its 大窗口 state. */
   refit?: string;
-  /** Take the remaining height of a flex column instead of sizing from the drawing; refit on resize. */
   fill?: boolean;
-  /** When the drawing is wider than the window, start at its right edge (the deepest column). */
   alignEnd?: boolean; children: ReactNode;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -24,8 +15,6 @@ export function ZoomPan({ width, height, label, minHeight = 320, minFit = 0.7, a
   const fit = useCallback(() => {
     const el = box.current;
     if (!el) return;
-    // Fit, but never below a readable scale: a wider drawing starts at its top-left and is panned.
-    // A window that fills the page may enlarge a small drawing further, so it uses the space (query 2026-1014 1642).
     const k = Math.max(minFit, Math.min(fill || large ? 1.6 : 1.2, (el.clientWidth - 16) / width, (el.clientHeight - 16) / height));
     const over = width * k > el.clientWidth - 16;
     setView({ k, x: over ? (alignEnd ? el.clientWidth - width * k - 8 : 8) : (el.clientWidth - width * k) / 2,
@@ -49,7 +38,6 @@ export function ZoomPan({ width, height, label, minHeight = 320, minFit = 0.7, a
     });
   }, []);
 
-  // React's wheel listener is passive; zooming must stop the page from scrolling.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -76,7 +64,6 @@ export function ZoomPan({ width, height, label, minHeight = 320, minFit = 0.7, a
       style={large || fill ? undefined : { height: Math.max(minHeight, Math.min(640, height * 0.85 + 40)) }}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
-        // Dragging must not start a text selection (query 2026-1010 1537); clicks still fire.
         e.preventDefault();
         drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
         moved.current = false;
@@ -92,7 +79,6 @@ export function ZoomPan({ width, height, label, minHeight = 320, minFit = 0.7, a
       }}
       onPointerUp={() => { drag.current = null; }}
       onPointerCancel={() => { drag.current = null; }}
-      // A drag ends with a click on whatever is under the pointer; swallow that one.
       onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); e.preventDefault(); moved.current = false; } }}>
       <div style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`, transformOrigin: "0 0", width, height }}>{children}</div>
       <div className="absolute top-2 right-2 flex gap-1" onPointerDown={(e) => e.stopPropagation()}>

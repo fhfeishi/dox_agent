@@ -24,9 +24,9 @@ from contextlib import contextmanager, suppress
 from datetime import UTC, datetime
 from pathlib import Path
 
-try:  # POSIX advisory locks; on Windows the thread lock still serialises this process
+try:
     import fcntl
-except ImportError:  # pragma: no cover - Windows
+except ImportError:
     fcntl = None
 
 from . import corrections
@@ -35,7 +35,6 @@ from .parse_cache import output_page_count, output_page_texts, parse_quality, qu
 ARCHIVE_DIRNAME = "archive"
 LEGACY_DIRNAME = "target"
 RECORD_VERSION = 1
-# The extraction fields the old top-level ``target`` record held; kept as the nested section now.
 EXTRACTION_FIELDS = ("schema_version", "prompt_version", "model", "params", "generated_at", "process",
                      "facets", "relations", "outputs", "events", "rejected", "outputs_check", "error")
 DEFAULT_VERSIONS = {"record": RECORD_VERSION, "parse": 1, "metadata_schema": 1,
@@ -95,10 +94,6 @@ def load(info, doc_id: str) -> tuple[dict | None, str]:
     return None, ""
 
 
-# One record file has three writers (parse refresh, four-dimension extraction, project facts). Each
-# write is read-modify-write, so they must not interleave: a per-record lock file serialises them
-# within the process and across processes on the same machine. It is a lock on the *write*, not on
-# the reader: a reader always sees either the old or the new file (``os.replace`` is atomic).
 _LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
 
@@ -350,8 +345,6 @@ def _write_extraction_locked(info, knowledge, doc: dict, extraction: dict, setti
     return record
 
 
-# The four states a person sees (2026-11-09). Parsing and extraction stay separate internally; this
-# is the single answer the library list and the document detail show.
 STATE_PROCESSING = "处理中"
 STATE_REVIEW = "待核对"
 STATE_READY = "已入库"
@@ -407,8 +400,6 @@ def lifecycle(record: dict | None, doc: dict, *, running: bool = False) -> dict:
         if extraction.get("rejected"):
             reasons.append(f"{len(extraction['rejected'])} 条四维条目被拒收")
     if parse:
-        # A new archive record parsed but has only one of the two extraction sections. Legacy
-        # records predate the split and have no parse section, so they are not marked for this.
         if not extraction:
             reasons.append("四维未抽取")
         if not metadata:

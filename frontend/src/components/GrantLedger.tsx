@@ -9,10 +9,6 @@ const STATE: Record<GrantRow["state"], { label: string; tone: "mint" | "gray" | 
   revoked: { label: "已收回", tone: "rose" },
 };
 
-/**
- * 资料查阅授权清单：授权管理员看谁在读什么、还剩几天，并能提前收回。
- * 收回是即时生效的——判定读的是 grants 表，不是缓存。
- */
 export function GrantLedger({ onNotice }: { onNotice: (text: string) => void }) {
   const [rows, setRows] = useState<GrantRow[] | null>(null);
   const [error, setError] = useState("");

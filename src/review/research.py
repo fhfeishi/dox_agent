@@ -44,7 +44,6 @@ def validate_model_result(result, doc, evidence):
 
 
 def search_crossref(query, cutoff):
-    # Only this explicit user-supplied query goes to Crossref, never the application document.
     with httpx.Client(timeout=20, follow_redirects=True) as client:
         r = client.get(
             "https://api.crossref.org/works",
@@ -57,7 +56,6 @@ def search_crossref(query, cutoff):
         parts = (x.get("published", {}).get("date-parts") or [[]])[0]
         if not parts:
             continue
-        # Conservative upper date when metadata is incomplete, not invented Jan 1.
         from calendar import monthrange
         y = parts[0]
         m = parts[1] if len(parts) > 1 else 12

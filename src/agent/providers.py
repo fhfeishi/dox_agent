@@ -43,19 +43,10 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Model:
-    name: str          # the provider's own id, sent verbatim
-    label: str         # what the interface shows
-    context: int | None  # verified context window in tokens; None = unknown, do not draw a ratio
-    # The most this model is allowed to *write* in one reply, from the provider's own figure. This
-    # is a separate limit from the window: a 1M-context model may still cap output at 131k. It was
-    # wrong before (a flat 4096 for every model) and that is what made an illustrated report fail
-    # with "报告达到模型输出长度上限" — 4096 is 3% of what qwen3.8-27b can write (2026-11-27).
+    name: str
+    label: str
+    context: int | None
     max_output: int | None = None
-    # Thinking is off unless asked for (2026-11-27). It is worth turning on for judgment tasks and
-    # not for the rest: on one reasoning question, thinking off answered in 9 s and thinking on in
-    # 24 s with a sharper answer, and a 20k-token report prompt once took 346 s with thinking on
-    # against 42 s with it off. The switch itself is spelled per provider (see Provider.thinking),
-    # because the two providers here disagree on the field name.
 
 
 @dataclass(frozen=True)
@@ -64,11 +55,6 @@ class Provider:
     label: str
     base_url: str
     key_env: str
-    # How this provider spells the thinking switch, or ``None`` when it has none.
-    #   "enable_thinking" -> a boolean field
-    #   "thinking.type"   -> {"thinking": {"type": "enabled" | "disabled"}}
-    # Measured 2026-11-27: sending ``enable_thinking: false`` to DeepSeek changes nothing (the
-    # reasoning still arrives), and only ``thinking.type`` actually turns it off.
     thinking: str | None = None
     models: tuple[Model, ...] = field(default_factory=tuple)
 
@@ -84,30 +70,21 @@ PROVIDERS: tuple[Provider, ...] = (
         key_env="MODEL_API_KEY",
         thinking="thinking.type",
         models=(
-            # 一期只留一个（用户 2026-12-02 定）：其余型号不考虑，目录越小越不会选错。
-            # 模型名用官方现在的 id：deepseek-flash（2026-12-03 从 /models 实测）。
-            # deepseek-v4-flash 是已下线的旧名，仍可调用但会路由到同一模型，不该再写进目录。
             Model("deepseek-flash", "DeepSeek Flash", 1_048_576, max_output=393_216),
         ),
     ),
     Provider(
         id="dashscope",
         label="阿里云百炼",
-        # The OpenAI-compatible endpoint: the project calls every model through ChatOpenAI, so a
-        # provider only needs a compatible base_url to be usable here.
         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
         key_env="DASHSCOPE_API_KEY",
         thinking="enable_thinking",
         models=(
-            # 一期只留 qwen3.8-27b（用户 2026-12-02 定）；思考模式默认开。
             Model("qwen3.8-27b", "Qwen3.8 27B", 1_000_000, max_output=131_072),
         ),
     ),
 )
 
-# 一期默认模型（设计 §7.8，2026-12-07 对齐）：三类任务都用 qwen3.8-27b。
-# 这里原来写的是 deepseek——于是每个「没自己选过模型」的账户（新建的领导、成员）都会
-# 静悄悄走 DeepSeek 的接口，和界面上写的默认、页脚记的模型都对不上，也白烧 DeepSeek 额度。
 DEFAULT_PROVIDER = "dashscope"
 DEFAULT_MODEL = "qwen3.8-27b"
 

@@ -6,10 +6,6 @@ import { Button } from "./ui";
 
 export type IngestMeta = { section: string; classified: boolean };
 
-/**
- * 入库即录（P2）：上传前确认科室与保密，文件名能解析出的标题/负责人/年份随包带上。
- * 只影响这一批文件；缺的字段留空，之后再补。
- */
 export function IngestDialog({ files, onClose, onConfirm }: {
   files: { file: File; path: string }[];
   onClose: () => void;

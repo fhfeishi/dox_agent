@@ -28,14 +28,11 @@ from datetime import UTC, datetime
 from . import records
 from .project_facts import DICTIONARY_ID, DICTIONARY_VERSION, PROMPT_VERSION, SCHEMA_VERSION
 
-# 表格行：| 字段名 | 内容 |
 _ROW = re.compile(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*$", re.M)
-# 只取「## 项目信息」到下一个二级标题之间，避免正文里的表格混进来。
 _SECTION = re.compile(r"^##\s*项目信息\s*$(.*?)(?=^##\s|\Z)", re.M | re.S)
 _DATE = re.compile(r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})")
 _AMOUNT = re.compile(r"-?\d+(?:\.\d+)?")
 
-# 表头里的字段名 → 我们的键。顺序即优先级：先匹配到的先用。
 FIELDS = {
     "批准号": "project_no",
     "项目编号": "project_no",
@@ -60,7 +57,7 @@ def _rows(text: str) -> dict[str, str]:
     found: dict[str, str] = {}
     for name, value in _ROW.findall(section.group(1)):
         if name in ("字段", "---") or set(name) <= {"-"}:
-            continue  # 表头与分隔行
+            continue
         found.setdefault(name.strip(), value.strip())
     return found
 
@@ -98,7 +95,6 @@ def extract(title: str, text: str, corpus_name: str) -> dict:
         project["start_date"] = _field(start)
     if end:
         project["end_date"] = _field(end)
-    # 体系是库的属性，不从正文猜（与模型路径同一口径）。
     scheme = scheme_of_corpus(corpus_name)
     if scheme:
         project["project_scheme"] = {"value": scheme, "source": "corpus",
@@ -110,7 +106,6 @@ def extract(title: str, text: str, corpus_name: str) -> dict:
     if amount:
         funding.append({
             "term": "awarded", "term_raw": "资助金额", "amount": amount.group(0),
-            # 表格里的单位在解析阶段就丢了，按体系补（国自然一律万元），标出来源。
             "unit": "万元" if scheme == "NSFC" else "未给出",
             "currency": "CNY", "tax": "未说明", "evidence": [], "source": "scheme",
             "status": "unit-from-scheme" if scheme == "NSFC" else "unit-missing",

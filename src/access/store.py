@@ -52,20 +52,16 @@ SCHEMA = [
          decision TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '',
          prev_hash TEXT NOT NULL, hash TEXT NOT NULL);""",
     """CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);""",
-    # 2026-12-01: a disabled account keeps its history but cannot sign in.
     "ALTER TABLE profiles ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0;",
-    # 2026-12-01 (P1): one descriptive record per document, filled from filename / lineage / archive.
     """CREATE TABLE IF NOT EXISTS doc_meta (
          doc_id TEXT PRIMARY KEY, title TEXT NOT NULL DEFAULT '', project_no TEXT NOT NULL DEFAULT '',
          pi TEXT NOT NULL DEFAULT '', year_from INTEGER, year_to INTEGER,
          tech_field TEXT NOT NULL DEFAULT '[]', abstract TEXT NOT NULL DEFAULT '',
          method TEXT NOT NULL DEFAULT '', updated_by TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL);""",
-    # 2026-12-02: departments point at their corpus; sections can be deactivated without losing history.
     "ALTER TABLE departments ADD COLUMN corpus_name TEXT NOT NULL DEFAULT '';",
     "ALTER TABLE sections ADD COLUMN active INTEGER NOT NULL DEFAULT 1;",
     """UPDATE departments SET corpus_name='自然科学基金-AI与机器人自动化' WHERE id='robot' AND corpus_name='';
        UPDATE departments SET corpus_name='自然科学基金-AI与医疗' WHERE id='medical' AND corpus_name='';""",
-    # 2026-12-02: 两个部门都有“宣传管理科”，科室 id 必须在部门内唯一而不是全局唯一。
     """CREATE TABLE sections_v2 (
          id TEXT NOT NULL, department_id TEXT NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL,
          active INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (id, department_id));
@@ -75,19 +71,13 @@ SCHEMA = [
        ALTER TABLE sections_v2 RENAME TO sections;
        INSERT OR IGNORE INTO sections (id, department_id, name, type, active)
          VALUES ('publicity','medical','宣传管理科','publicity',1);""",
-    # 2026-12-03：compression 只登记了一个值，没有任何代码读它来限制内容；压缩级别由
-    # 「可读/不可读」决定，不另设维度。新库的建表语句已不含此列，这一步只清理旧库。
     _drop_compression,
-    # 2026-12-03：资料跨科室移动要留痕。原来只有 updated_by / updated_at，A 科室的资料被
-    # 改到 B 科室后，A 看不到也查不到谁改的（设计 §9.1）。
     """CREATE TABLE IF NOT EXISTS doc_label_history (
          id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL,
          from_department TEXT NOT NULL, from_section TEXT NOT NULL,
          to_department TEXT NOT NULL, to_section TEXT NOT NULL,
          actor TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '', at REAL NOT NULL);""",
     """CREATE INDEX IF NOT EXISTS doc_label_history_doc ON doc_label_history(doc_id);""",
-    # 资料问题上报（设计 §7.1.2，2026-12-04）：普通成员发现标注错、解析错、内容不对，
-    # 现在没有入口，只有管理员能改标签。这条表把「发现问题」与「处理问题」接起来。
     """CREATE TABLE IF NOT EXISTS doc_issues (
          id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL,
          kind TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
@@ -118,7 +108,6 @@ class AccessStore:
     def connect(self):
         return connect(self.path, timeout=15)
 
-    # ---------- seed ----------
     def _seed_org(self):
         with self.connect() as db:
             for department_id, name in DEPARTMENTS.items():
@@ -129,7 +118,6 @@ class AccessStore:
                     db.execute("INSERT OR IGNORE INTO sections (id, department_id, name, type) VALUES (?,?,?,?)",
                                (section_id, department_id, section_name, kind))
 
-    # ---------- settings ----------
     def setting(self, key: str, default: str = "") -> str:
         with self.connect() as db:
             row = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
@@ -161,7 +149,6 @@ class AccessStore:
             config.update({key: value for key, value in stored.items()
                            if key not in ("style", "grant", "classified")})
             config["style"] = normalize_style(stored.get("style"))
-            # 三类水印各自收口（设计 §7.7）：老配置没有这两块时用默认值，不需要迁移。
             config["grant"] = normalize_grant(stored.get("grant"))
             config["classified"] = normalize_classified(stored.get("classified"))
         return config
@@ -216,7 +203,6 @@ class AccessStore:
             return "publicity"
         return "member"
 
-    # ---------- org ----------
     def org(self) -> list[dict]:
         with self.connect() as db:
             departments = db.execute("SELECT id, name, corpus_name FROM departments ORDER BY id").fetchall()
@@ -300,7 +286,6 @@ class AccessStore:
                    "active" if active else "inactive", {"unassigned": moved})
         return moved
 
-    # ---------- profiles ----------
     def set_disabled(self, username: str, disabled: bool, *, actor: str) -> None:
         with self.connect() as db:
             db.execute("UPDATE profiles SET disabled=?, updated_at=? WHERE username=?",
@@ -377,7 +362,6 @@ class AccessStore:
                               "FROM profiles ORDER BY username").fetchall()
         return [Profile(*row) for row in rows]
 
-    # ---------- labels ----------
     def label(self, doc_id: str) -> dict | None:
         with self.connect() as db:
             row = db.execute(
@@ -396,7 +380,6 @@ class AccessStore:
             raise ValueError("未知科室")
         now = _now()
         with self.connect() as db:
-            # 跨科室移动要留痕（设计 §9.1）：原科室能看到「已调出」，审计能查完整变更链。
             before = db.execute("SELECT department_id, section_id FROM doc_labels WHERE doc_id=?",
                                 (doc_id,)).fetchone()
             db.execute(
@@ -416,9 +399,8 @@ class AccessStore:
                    {"department_id": department_id, "section_id": section_id,
                     "classified": classified, "moved_from": list(before) if moved else None,
                     "reason": reason if moved else ""})
-        return self.label(doc_id)  # type: ignore[return-value]
+        return self.label(doc_id)
 
-    # ---------- 资料问题上报（设计 §7.1.2） ----------
     ISSUE_KINDS = ("label", "parse", "content")
 
     def report_issue(self, *, doc_id: str, kind: str, note: str, reporter: str) -> dict:
@@ -489,8 +471,6 @@ class AccessStore:
         return [{"from_department": r[0], "from_section": r[1], "to_department": r[2],
                  "to_section": r[3], "actor": r[4], "reason": r[5], "at": r[6]} for r in rows]
 
-    # ---------- settings ----------
-    # ---------- decision ----------
     def active_grant(self, username: str, doc_id: str, now: float | None = None) -> dict | None:
         now = now or _now()
         with self.connect() as db:
@@ -553,7 +533,6 @@ class AccessStore:
         with self.connect() as db:
             return db.execute("SELECT 1 FROM doc_labels LIMIT 1").fetchone() is not None
 
-    # ---------- requests ----------
     def create_request(self, *, requester: str, doc_ids: list[str], days: int,
                        reason: str, kind: str = "normal", renew_of: str | None = None) -> dict:
         if not doc_ids:
@@ -736,7 +715,6 @@ class AccessStore:
             cursor = db.execute("UPDATE grants SET state='expired' WHERE state='active' AND until_ts<=?", (now,))
             return cursor.rowcount
 
-    # ---------- audit ----------
     def audit(self, actor: str, action: str, object_type: str, object_id: str,
               decision: str, detail: dict | None = None) -> None:
         detail_text = json.dumps(detail or {}, ensure_ascii=False, sort_keys=True)

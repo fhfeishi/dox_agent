@@ -44,7 +44,6 @@ def migrate(state: Path, backup: Path):
         return {"status": "already_current"}
     if (target / "artifacts.sqlite3").exists() and not (state / ".migration-stage").exists():
         raise ValueError("新旧成果库同时存在，需核对来源，不能覆盖已有新库")
-    # A failed attempt reuses its immutable backup; it never replaces the original backup.
     backup.mkdir(parents=True, exist_ok=True)
     if not (backup / "backup.complete").exists():
         if any(backup.iterdir()):
@@ -62,7 +61,6 @@ def migrate(state: Path, backup: Path):
         (backup / "backup.complete").write_text("offline state backup\n")
     stage = state / ".migration-stage"
     stage.mkdir(exist_ok=True)
-    # Rebuild only generated staging files from the preserved backup on retry.
     for name in ("artifacts.sqlite3", "workspace.sqlite3", "templates.sqlite3"):
         for suffix in ("", "-wal", "-shm"):
             (stage / (name + suffix)).unlink(missing_ok=True)
@@ -121,7 +119,6 @@ def migrate(state: Path, backup: Path):
                     generated = db.execute(
                         "SELECT COALESCE(MAX(version),0)+1 FROM artifact_versions WHERE artifact_id=?", (aid,)
                     ).fetchone()[0]
-                    # Resolve only exact figure identities already attached to this same outcome.
                     referenced = set(re.findall(r"figures/([a-f0-9]{20})\.(?:jpg|png)", report["markdown"]))
                     saved_figures = {}
                     for (metadata,) in db.execute(
@@ -219,7 +216,6 @@ def migrate(state: Path, backup: Path):
     template = backup / "custom_templates.sqlite3"
     if template.exists():
         backup_database(template, stage / "templates.sqlite3")
-    # Service refuses startup while old files remain; completion marker is written last.
     target.mkdir(exist_ok=True)
     (stage / "artifacts.sqlite3").replace(target / "artifacts.sqlite3")
     if (stage / "templates.sqlite3").exists():

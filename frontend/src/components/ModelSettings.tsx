@@ -5,11 +5,6 @@ import { Button, Pill } from "./ui";
 const contextLabel = (value: number | null) =>
   value ? `${Math.round(value / 1000)}K 上下文` : "上下文未标注";
 
-/**
- * 模型接入：三类任务各用哪个型号。目录只有两个（qwen3.8-27b / deepseek-flash）。
- * 两家都有思考开关，只是字段名不同（qwen 用 enable_thinking，DeepSeek 用 thinking.type），
- * 所以这里不按供应商写死，一律看接口返回的 thinking_supported。
- */
 export function ModelSettingsPanel({ onNotice }: { onNotice: (text: string) => void }) {
   const [data, setData] = useState<Settings | null>(null);
   const [draft, setDraft] = useState<Record<string, TaskModel>>({});
@@ -34,7 +29,6 @@ export function ModelSettingsPanel({ onNotice }: { onNotice: (text: string) => v
     try {
       const tasks = Object.fromEntries(Object.entries(draft).map(([key, item]) => [key, {
         provider: item.provider, model: item.model,
-        // DeepSeek 不接受思考参数：存 true 只是为了下次换回 qwen 时还记得原来的选择。
         thinking: item.thinking ?? true,
       }]));
       const payload = await saveModelSettings(tasks);

@@ -2,19 +2,10 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { tierOf } from "../briefing";
 import { CATEGORY_COLORS, type Lineage, type LineageCategory, withBlanks } from "../projects";
 
-/**
- * 五级技术谱系 - 路网形式 (query 2026-1010 1642, after `.logsdev/tech_landscape_graph.html`): the
- * library is the hub, R3 systems, R4 directions, R5 themes and R6 project techniques sit on rings
- * around it, each branch is a road whose width follows its size. Deeper rings appear as you zoom
- * in; labels run along the radius and are dropped where they would collide. Hovering lights the
- * road from the hub; clicking a node selects it in the five-level lineage above and zooms to its
- * children. Only the lineage's own data is drawn; nothing is added to fill gaps.
- */
 
 type Node = {
   key: string; name: string; level: 2 | 3 | 4 | 5 | 6; parent: number; x: number; y: number; deg: number;
   color: string; items: number; projects: number; size: number; stage?: string;
-  /** A knowledge node no project is classified under: "gap" when none touches it, "emerging" when a few do. */
   blank?: "gap" | "emerging"; covered?: number;
 };
 type Edge = { child: number; d: string; width: number };
@@ -25,7 +16,6 @@ const GAP = { 3: 2.4, 4: 0.8, 5: 0.25 };
 const FONT: Record<number, number> = { 2: 13.5, 3: 12.5, 4: 11.5, 5: 10.5, 6: 10 };
 const WEIGHT: Record<number, number> = { 2: 600, 3: 600, 4: 500, 5: 400, 6: 400 };
 const FILL: Record<number, string> = { 2: "#3A2F9E", 3: "#1f2937", 4: "#2b3138", 5: "#525b65", 6: "#6e7883" };
-/** Zoom (relative to the fitted view) from which each ring is drawn, and the view for each level button. */
 const LOD_AT: [number, 3 | 4 | 5 | 6][] = [[3.2, 6], [2.2, 5], [1.3, 4], [0, 3]];
 const LEVEL_VIEW: Record<number, { rel: number; r: number }> = { 3: { rel: 1, r: 0 }, 4: { rel: 1.7, r: 380 }, 5: { rel: 2.7, r: 500 }, 6: { rel: 3.8, r: 650 } };
 const HIT = 12, LABELS = 340, MARGIN = 160, MAX_LEAF_CHARS = 14;
@@ -46,12 +36,10 @@ function build(source: Lineage) {
   const nodes: Node[] = [{ key: "root", name: lineage.branch.replace(/^自然科学基金-/, ""), level: 2, parent: -1, x: 0, y: 0, deg: -90,
     color: "#6558DA", items: all.length, projects: projectsOf(all), size: 22 }];
   const edges: Edge[] = [];
-  // Real systems first, then blank ones, then the unplaced bucket.
   const rank = (c: LineageCategory) => (c.unplaced ? 2 : c.blank ? 1 : 0);
   const cats = lineage.categories.map((category, c) => ({ category, c })).sort((a, b) => rank(a.category) - rank(b.category));
   type Theme = LineageCategory["children"][number]["themes"][number];
   type Direction = LineageCategory["children"][number];
-  // Angular room: one slot per project technique; a blank node with nothing under it still gets a few.
   const themeSlots = (t: Theme) => (t.blank ? BLANK_SLOTS : t.items.length);
   const directionSlots = (d: Direction) => d.themes.reduce((n, t) => n + themeSlots(t), 0) || (d.blank ? BLANK_SLOTS : 0);
   const categorySlots = (c: LineageCategory) => c.children.reduce((n, d) => n + directionSlots(d), 0) || (c.blank ? BLANK_SLOTS : 0);
@@ -97,7 +85,6 @@ function build(source: Lineage) {
         if (theme.blank) angle += themeSlots(theme) * per;
         for (const id of theme.items) {
           const item = lineage.items[id];
-          // Leaves alternate between three radii so neighbouring labels have room.
           add({ key: `i:${id}`, name: item?.name ?? id, level: 6, parent: ti, deg: angle + per / 2, color, items: 1, projects: 1, size: 2.2,
             stage: item ? tierOf(item.maturity).label : undefined }, RING[6] + (leafIndex % 3) * LEAF_STAGGER);
           angle += per; leafIndex += 1; real[6] += 1;
@@ -115,7 +102,6 @@ function build(source: Lineage) {
   return { nodes, edges, counts: real, blanks };
 }
 
-/** Roads in world units with a soft casing; redrawn only when the visible ring or the lit road changes. */
 const Roads = memo(function Roads({ nodes, edges, level, lit }: { nodes: Node[]; edges: Edge[]; level: number; lit: Set<number> | null }) {
   return <>
     <g>{[RING[3], RING[4], RING[5], RING[6], RING[6] + LEAF_STAGGER, RING[6] + 2 * LEAF_STAGGER].map((r, i) =>
@@ -123,7 +109,6 @@ const Roads = memo(function Roads({ nodes, edges, level, lit }: { nodes: Node[];
     {[false, true].map((fill) => <g key={String(fill)}>{edges.map((edge) => {
       const node = nodes[edge.child];
       if (node.level > level) return null;
-      // Gaps are dashed grey roads without casing; emerging nodes keep their colour, faded.
       if (!fill && node.blank) return null;
       const gap = node.blank === "gap";
       return <path key={edge.child} d={edge.d} fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke"
@@ -177,7 +162,6 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
   }, []);
   useEffect(() => () => cancelAnimationFrame(anim.current), []);
 
-  /** Zoom so the node's children ring is in view, centred between the node and its children. */
   const drill = useCallback((i: number) => {
     const node = nodes[i];
     setAnchor(i === 0 ? null : i);
@@ -187,7 +171,6 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
     animTo(LEVEL_VIEW[node.level + 1].rel, cx, cy);
   }, [nodes, animTo]);
 
-  // The five-level lineage above and this map share one selection: follow a choice made there.
   const followed = useRef(selected);
   useEffect(() => {
     if (followed.current === selected) return;
@@ -229,8 +212,6 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
   const lit = useMemo(() => (hoverIndex >= 0 ? chainOf(hoverIndex) : null), [hoverIndex, chainOf]);
   const chosen = indexOf.get(selected);
 
-  // Nodes and labels are drawn in screen space at a fixed size: cull outside the window, then
-  // place labels greedily (upper levels and larger branches first), skipping any that collide.
   const shown: { i: number; sx: number; sy: number }[] = [];
   nodes.forEach((n, i) => {
     if (n.level > level) return;
@@ -278,7 +259,6 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
       onPointerMove={(e) => {
         const d = drag.current;
         if (!d) return;
-        // A press on a node tolerates more jitter before it becomes a drag.
         if (!d.moved && Math.hypot(e.clientX - d.ox, e.clientY - d.oy) > (d.node >= 0 ? 9 : 5)) {
           d.moved = true; setDragging(true); setHover(null); e.currentTarget.setPointerCapture(e.pointerId);
         }
@@ -319,7 +299,6 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
             <circle r={n.size * 0.74} fill="none" stroke="rgba(255,255,255,.45)" />
             <text y={n.size + 22} textAnchor="middle" fontSize={FONT[2]} fontWeight={600} fill={FILL[2]} stroke="#fff" strokeWidth={3.8} paintOrder="stroke" pointerEvents="none">{n.name}</text>
           </g>;
-          // Labels run outward along the radius (systems inward), flipped on the left half to stay upright.
           const flip = Math.cos(n.deg * Math.PI / 180) < 0, inward = n.level === 3, off = n.size + (inward ? 9 : 6);
           return <g key={n.key} {...events} transform={`translate(${sx.toFixed(1)},${sy.toFixed(1)}) rotate(${(flip ? n.deg + 180 : n.deg).toFixed(2)})`}
             className="cursor-pointer" opacity={lit && !lighted ? 0.15 : 1} role="button" tabIndex={n.level <= 4 ? 0 : -1} aria-label={`R${n.level}：${n.name}`}>

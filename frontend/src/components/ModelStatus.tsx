@@ -3,29 +3,14 @@ import {
   checkModel, fetchModel, saveModel, type ContextBreakdown, type ModelInfo, type Usage,
 } from "../api";
 
-/** The one model control: what is answering, how full its window is, and switching (2026-11-26).
- *
- * This used to be two things — a ring beside the send button and a 模型 entry in the top bar. Both
- * were about the model, so they are one block now: the bar loses an entry and the person has one
- * place to look. It is the whole model surface, so it stays small.
- *
- * Two kinds of number appear and must not blur: the ring's numerator is the provider's reported
- * input tokens (true), while the breakdown is estimated by origin and shown in thousands only —
- * the estimator is uncalibrated and a percentage would read as precision it does not have. A model
- * with no verified window draws no ring at all.
- */
 export function ModelStatus({ usage, context }: { usage?: Usage; context?: ContextBreakdown }) {
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState<ModelInfo | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  // This session's probe results. Not persisted: a provider can go down between sessions, and a
-  // stale green light is worse than none.
   const [lights, setLights] = useState<Record<string, boolean>>({});
   const box = useRef<HTMLDivElement>(null);
 
-  // Fetch once on mount so the block shows the model even before any answer: it is the model entry,
-  // and an entry that says "选择模型" while a model is already in use is misleading.
   useEffect(() => {
     let cancelled = false;
     void fetchModel().then((data) => { if (!cancelled) setInfo(data); }).catch(() => {});
@@ -41,8 +26,6 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
         const data = await fetchModel();
         if (cancelled) return;
         setInfo(data);
-        // Probe the model in use as the menu opens, so "is my model working?" is answered before
-        // it is asked rather than discovered mid-answer.
         if (data.current) {
           const key = `${data.current.provider}/${data.current.model}`;
           const check = await checkModel(data.current.provider, data.current.model);
@@ -81,9 +64,6 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
   };
 
   const current = info?.current;
-  // The window is a property of the model, so the catalogue wins over a value recorded with an
-  // older turn: a session saved before the 2026-11-26 correction would otherwise keep drawing
-  // against 128k forever. ``context`` is only the fallback while /api/model is still in flight.
   const modelName = current?.model ?? context?.model ?? "";
   const window = current?.context ?? context?.window ?? null;
   const used = usage?.input_tokens ?? null;
@@ -153,7 +133,6 @@ function Row({ label, value, muted }: { label: string; value: string; muted?: bo
   </div>;
 }
 
-/** Grey hollow = untested, green = answered, red = refused, pulsing = testing. */
 function Light({ state }: { state?: boolean | "busy" }) {
   if (state === "busy") return <span aria-hidden="true" className="size-[6px] shrink-0 animate-pulse rounded-full bg-[var(--text-3)]" />;
   if (state === undefined) return <span aria-hidden="true" title="未测试" className="size-[6px] shrink-0 rounded-full border border-[var(--line-cool-strong)]" />;
@@ -161,7 +140,6 @@ function Light({ state }: { state?: boolean | "busy" }) {
     className={`size-[6px] shrink-0 rounded-full ${state ? "bg-[var(--green)]" : "bg-[var(--red)]"}`} />;
 }
 
-/** A 12px ring: grey track, primary arc for the used share. */
 function Ring({ ratio }: { ratio: number }) {
   const size = 12, stroke = 2.5, radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;

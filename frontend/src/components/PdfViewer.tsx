@@ -3,11 +3,6 @@ import { Icon } from "./Icons";
 import { fileStatus } from "../api";
 import { Button } from "./ui";
 
-/**
- * Page-image reader (design §7): the browser never receives the PDF. Every page arrives as a
- * server-rendered PNG that already carries the 保密 / 责任 / 凭证 watermarks, so saving the image
- * still leaves the mark on it.
- */
 export function PdfViewer({
   docId,
   version,
@@ -62,7 +57,6 @@ export function PdfViewer({
     return () => controller.abort();
   }, [docId, query]);
 
-  // Warm the next page so flipping feels instant; the server cache makes a repeat hit cheap.
   useEffect(() => {
     if (availability !== "available" || (pages && current >= pages)) return;
     const image = new Image();

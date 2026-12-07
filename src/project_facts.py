@@ -36,9 +36,6 @@ MODEL_TO_KEY = {
     "pi": "principal_investigator", "start": "start_date", "end": "end_date",
 }
 SCHEMES = ("NSFC", "HORIZONTAL", "VERTICAL", "OTHER")
-# 库名里能读出的体系（2026-12-04）：一期两个库都叫「自然科学基金-…」，库里 1122 份
-# 全是国自然。正文里通常没有「国家自然科学基金」这句原话，逐份去猜只会全都猜空，
-# 于是每份都变成 partial。体系是库的属性，从库名定，比从正文猜可靠。
 CORPUS_SCHEMES = (
     ("NSFC", ("自然科学基金", "基金委", "NSFC")),
     ("HORIZONTAL", ("横向", "委托", "合同")),
@@ -161,7 +158,6 @@ def _scheme(raw: object, text: str, chunks: list[dict]) -> dict:
     locator, quote = _locate(text, quote, chunks)
     scheme = value.upper()
     if scheme not in SCHEMES:
-        # The model may quote a Chinese label; map it from the quote, never from the title.
         scheme = next((key for key, words in SCHEME_WORDS.items()
                        if any(word in quote for word in words)), "")
         if not scheme:
@@ -200,8 +196,6 @@ def _project(raw: object, text: str, chunks: list[dict],
                 }[key])
         except ValueError as exc:
             rejected.append({"field": key, "reason": str(exc)})
-    # 正文里没有体系字样、或者模型整个没返回 scheme 时，用库名兜底（2026-12-04）。
-    # 这不是猜：库名是库的属性，比逐份从正文里找更可靠。一期两个库都叫「自然科学基金-…」。
     if fallback_scheme and not project.get("project_scheme", {}).get("value"):
         project["project_scheme"] = {"value": fallback_scheme, "source": "corpus",
                                      "confidence": "high", "evidence": []}
@@ -211,9 +205,6 @@ def _project(raw: object, text: str, chunks: list[dict],
     return project, rejected
 
 
-# 体系固定的资金单位（2026-12-04）：国自然的资助金额一律以万元计。
-# 解析出的表格常常只剩「| 资助金额 | 245.0 |」，单位在解析阶段就丢了；这不是抽取的错，
-# 也不能因此把整条资金丢掉。按体系补默认单位，并标出来源，不假装是原文写的。
 SCHEME_UNITS = {"NSFC": "万元"}
 
 
@@ -278,8 +269,6 @@ def _funding(raw: object, text: str, chunks: list[dict], scheme: str = "") -> tu
 def _read_text(text: str) -> str:
     if len(text) <= MAX_TEXT:
         return text
-    # Project identity is usually on the cover; funding can appear in a later statement. Read both
-    # ends rather than silently dropping the tail.
     return text[:MAX_TEXT - 12000] + "\n\n[中间正文省略]\n\n" + text[-10000:]
 
 
@@ -324,7 +313,7 @@ async def extract_facts(info, knowledge, settings, doc_id: str, *, force: bool =
         })
     except ValueError as exc:
         metadata["process"]["error"] = str(exc)
-    except Exception as exc:  # noqa: BLE001 — provider error: keep the previous readable record
+    except Exception as exc:
         metadata["process"]["error"] = f"模型调用失败（{type(exc).__name__}）"
     metadata["process"]["ended_at"] = datetime.now(UTC).isoformat()
     metadata["parse"] = {"text_sha256": text_sha, "corrections_hash": corrections_sha,

@@ -4,7 +4,6 @@ import { generateTopicSummary, topicSummaryQuery, type TopicSummary } from "../p
 import { EvidenceList } from "./SceneHierarchy";
 import { Button, Pill } from "./ui";
 
-/** A topic's grounded summary; generated only on request, never on page open. */
 export function TopicSummaryPanel({ corpusId, dimension, name }: { corpusId: string; dimension: string; name: string }) {
   const client = useQueryClient();
   const query = useQuery(topicSummaryQuery(corpusId, dimension, name));

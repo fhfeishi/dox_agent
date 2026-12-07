@@ -24,7 +24,6 @@ class Entries(BaseModel):
 
 
 def install(app, ctx):
-    # Admin-only for the whole surface: the page behind these routes is the auditor's.
     router = APIRouter(dependencies=ADMIN_ONLY)
     settings = ctx.settings
 
@@ -36,8 +35,6 @@ def install(app, ctx):
         return {
             "profile": {"items": stored["profile"], "limit": expert_memory.PROFILE_LIMIT},
             "practice": {"items": stored["practice"], "limit": expert_memory.PRACTICE_LIMIT},
-            # When the last pass ran and what it did: an empty page must not be indistinguishable
-            # from a review that never ran (2026-11-13).
             "last_review": expert_review.status(settings.state_dir, owner(request)),
         }
 

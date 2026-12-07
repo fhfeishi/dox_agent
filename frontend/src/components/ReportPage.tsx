@@ -7,18 +7,11 @@ import { useApp } from "../store";
 import { ReportMarkdown } from "./ReportMarkdown";
 import { reportTag } from "./ResultsPage";
 
-/**
- * A report on a page of its own (query 2026-1023 1044): 报告中心's preview panel opens it here in a new
- * tab, at a reading width, for reading side by side or at full screen. Editing, versions and the bin
- * stay in the panel; this page reads the current version and exports it.
- */
 export function ReportPage() {
   const { artifactId = "" } = useParams();
   const { handleOpenSource, corpora } = useApp();
   const report = useQuery({ queryKey: ["report-page", artifactId], queryFn: () => fetchArtifact(artifactId) });
   const item = report.data;
-  // The answer view already had a copy state and a fallback; this page copied directly and said nothing
-  // when the browser refused (an insecure origin, a denied permission), so the click looked dead.
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const copy = async () => {
     if (!item) return;

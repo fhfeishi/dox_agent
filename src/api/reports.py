@@ -57,13 +57,10 @@ def install(app, ctx):
     router = APIRouter()
 
     async def record_report_failure(run_id: str, params: dict, reason: str) -> None:
-        # A1 (2026-11-04): the two bookkeeping steps are independent. When the run snapshot could not
-        # be written there is no run row to update, yet the failed artifact record must still be
-        # written — otherwise a stopped generation leaves an invisible "generating" record.
         try:
             await asyncio.to_thread(app.state.runs.update, run_id, status="failed",
                                     ended_at=datetime.now(UTC).isoformat())
-        except Exception:  # noqa: BLE001 - bookkeeping cannot mask the generation error
+        except Exception:
             logger.warning("failed report status unavailable for run: %s", run_id)
         try:
             await asyncio.to_thread(app.state.artifacts.record_failed_report,
@@ -74,7 +71,7 @@ def install(app, ctx):
                                     template_id=params.get("template_id", ""),
                                     task_version=params.get("task_version"),
                                     template_version=params.get("template_version"), reason=reason)
-        except Exception:  # noqa: BLE001 - bookkeeping cannot mask the generation error
+        except Exception:
             logger.warning("failed report artifact record unavailable for run: %s", run_id)
 
     def may_read(request: Request, owner: str) -> bool:
@@ -112,7 +109,7 @@ def install(app, ctx):
     async def list_reports(request: Request, session_key: str | None = None, run_id: str | None = None,
                            limit: int = 20):
         """#10: report metadata for a session (no markdown), newest first."""
-        owners = visible_owners(request, "mine")  # High#2 #1: filtered in SQL, before LIMIT/OFFSET
+        owners = visible_owners(request, "mine")
         return await asyncio.to_thread(app.state.artifacts.list_reports,
                                        session_key=session_key, run_id=run_id, limit=limit, owners=owners)
 
@@ -198,7 +195,7 @@ def install(app, ctx):
             try:
                 parent = await asyncio.to_thread(app.state.runs.get, payload.parent_run_id)
             except KeyError:
-                parent = None  # a run id that never existed stays the historical-compatibility case
+                parent = None
             if parent is not None:
                 require_read(request, parent.get("created_by", ""), "父运行属于其他账户，不能据此生成报告")
 
@@ -300,9 +297,6 @@ def install(app, ctx):
                 "year_from": payload.year_from, "year_to": payload.year_to,
                 "fund_type": payload.fund_type or "不限", "focus": payload.focus or "无",
             })
-        # W3-A: a report is an independent run whose parent is the task4 intake chat run.
-        # The fingerprint check runs first: reusing a run_id with different parameters is a
-        # conflict (409) rather than silently returning a differently-scoped report.
         run_id = payload.run_id or uuid4().hex
         report_params = {
             **payload.model_dump(exclude={"run_id", "parent_run_id"}),
@@ -334,7 +328,7 @@ def install(app, ctx):
                             report_sources[key] = (proposed_sources.get(key, "user_confirmed")
                                                    if proposal[key] == report_params[key] else "user_edit")
             except KeyError:
-                pass  # Historical report runs may not have an intake snapshot.
+                pass
         report_params["brief_sources"] = report_sources
         fingerprint = request_fingerprint({"type": "report", **report_params,
                                            "doc_ids": payload.doc_ids or [],
@@ -351,8 +345,6 @@ def install(app, ctx):
                 effective_corpus_ids=[payload.corpus_id] if payload.corpus_id else [],
                 allowed_doc_ids=payload.doc_ids,
                 params=report_params,
-                # Task input names may equal brief fields (for example "domain"); namespace
-                # their origins so neither provenance record silently replaces the other.
                 param_sources={**report_sources, **{f"task_params.{key}": value
                                                     for key, value in task_sources.items()}},
                 output_intent="document")
@@ -360,56 +352,39 @@ def install(app, ctx):
             raise HTTPException(403, str(exc)) from exc
         except RunConflict as exc:
             raise HTTPException(409, str(exc)) from exc
-        except Exception as exc:  # noqa: BLE001 - a report without its run snapshot must not be generated
-            # A1 (2026-11-04): the run snapshot is the record of what produced a report (scope,
-            # task/template versions, param provenance). Recording it failed, so the report is not
-            # generated at all; the reason stays on the run and on a failed artifact record.
+        except Exception as exc:
             reason = f"运行快照记录失败，已停止生成：{type(exc).__name__}"
             logger.warning("run snapshot create failed, report generation stopped: %s (%s)",
                            run_id, type(exc).__name__)
             failed_params = {**report_params, "session_key": session_key,
                              "corpus_id": payload.corpus_id or ""}
             try:
-                # Leave a traceable failed record instead of a silent absence: begin_report creates the
-                # artifact in ``generating`` and record_report_failure closes it with the reason.
                 await asyncio.to_thread(app.state.artifacts.begin_report, run_id, failed_params)
-            except Exception:  # noqa: BLE001 - the 503 below is the answer either way
+            except Exception:
                 logger.warning("failed report record unavailable for run: %s", run_id)
             await record_report_failure(run_id, failed_params, reason)
             raise HTTPException(503, reason) from exc
-        if payload.run_id:  # M3: idempotent per (session_key, run_id), same fingerprint only
+        if payload.run_id:
             existing = await asyncio.to_thread(app.state.artifacts.find_report, session_key, payload.run_id)
             if existing is not None:
                 return JSONResponse({**await get_report(existing["report_id"], request), "idempotent": True}, status_code=200)
         if not created and snapshot.get("status") == "running":
-            # A1: a second request while this report run is still generating must not race it.
             raise HTTPException(409, "该报告正在生成中")
         resolved_info = await asyncio.to_thread(find_corpus, payload.corpus_id) if payload.corpus_id else await asyncio.to_thread(default_corpus_info, settings)
         report_params["session_key"] = session_key
         await asyncio.to_thread(app.state.artifacts.begin_report, run_id, {**report_params,"corpus_id":resolved_info.id if resolved_info else ""})
-        # One generating entity owns this attempt.
         hierarchy_record: dict | None = None
         if resolved_info is not None:
             try:
                 library = await asyncio.to_thread(app.state.project_index.library, resolved_info,
                                                  knowledge_for(resolved_info))
                 hierarchy_record = await read_hierarchy(resolved_info, library)
-            except Exception:  # a hierarchy read must never block report generation
+            except Exception:
                 logger.warning("hierarchy read failed for report", exc_info=True)
         if hierarchy_record is not None:
-            # Passed inside the run params so the call signature stays stable; generate_markdown
-            # replaces it with the small snapshot that is persisted with the artifact.
             report_params["hierarchy_record"] = hierarchy_record
-        # 2026-11-13: one expert, two bounded texts per account (src/expert_memory). No seat is
-        # chosen — the old four-seat model had two seats with no production caller at all.
-        # This account's model for the writing pass; the review pass keeps its own fixed model
-        # (src/review/model_client.py) so two runs of the same material stay comparable.
-        # 存量分析用「系统管理 → 模型接入」里为这一类任务定的型号（2026-12-02），
-        # 不再是每个账户自己选：同一份资料两次生成要可比。
-        # 用户自己配的模型优先（设计 §7.8）；没配就回落全局那份。
         chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis",
                                          CURRENT_USER.get())
-        # 思考模式也跟这一类任务的设置走（2026-12-03 用户定：默认开）。
         wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis")
         expert_store = await asyncio.to_thread(
             expert_memory.load, settings.state_dir, request.state.user[0])
@@ -446,7 +421,7 @@ def install(app, ctx):
                     figures = await asyncio.to_thread(select_figures, kn, info, visible_sources, markdown)
                     markdown = insert_figures(markdown, figures)
                     figures = [figure for figure in figures if f"figures/{figure['figure_id']}." in markdown]
-                except Exception:  # An image cache failure cannot discard the completed text report.
+                except Exception:
                     logger.exception("illustrated report figure selection failed")
                     figures = []
             if not figures:
@@ -456,21 +431,17 @@ def install(app, ctx):
         report_params["visible_sources"] = visible_sources
         try:
             saved = await asyncio.to_thread(app.state.artifacts.finish_report, run_id, report_params, markdown, figures)
-        except Exception:  # a failed atomic save must leave a recoverable failure
+        except Exception:
             logger.exception("report artifact save failed")
             await record_report_failure(run_id, report_params, "保存到报告中心失败")
             raise HTTPException(500, "保存到报告中心失败，请重试") from None
         try:
-            # What this report actually ran under: the entries themselves, so a later change to
-            # the remembered text cannot rewrite the history of an already-delivered report.
             await asyncio.to_thread(app.state.runs.update, run_id, status="completed",
                                     ended_at=datetime.now(UTC).isoformat(),
                                     metrics={"report_id": saved["report_id"]},
                                     expert={"profile": expert_store["profile"],
                                             "practice": expert_store["practice"]})
         except Exception: logger.exception("report run update failed")
-        # 2026-11-13: the task is over, so this is when the review pass runs. It is scheduled, not
-        # awaited — a slow or failing review must never delay the report the person is waiting for.
         schedule_review(app, settings, request.state.user[0],
                          f"生成《{report_params.get('domain') or '报告'}》",
                          markdown)
@@ -486,7 +457,6 @@ def install(app, ctx):
             item = await asyncio.to_thread(app.state.artifacts.get, artifact_id)
         except KeyError as exc:
             raise HTTPException(404, "报告中心没有这条记录") from exc
-        # #13: refused before a retry request is built or a run is created.
         require_write(request, item.get("created_by", ""))
         if item["type"] != "report" or item["status"] != "failed":
             raise HTTPException(409, "只有未完成的报告可以重新生成")
@@ -499,14 +469,12 @@ def install(app, ctx):
             payload = ReportRequest(**fields)
         except ValidationError as exc:
             raise HTTPException(422, "原报告的设置不完整，请从分析页重新发起") from exc
-        # The retry runs as the account that asked for it: create_report authorises the run owner
-        # and records created_by, so it needs the same request the outer route received.
         response = await create_report(payload, request)
-        if may_delete(request, item):  # someone else's failed record is theirs to remove
+        if may_delete(request, item):
             try:
                 await asyncio.to_thread(app.state.artifacts.transition, artifact_id, "trash", item["revision"])
             except HTTPException:
-                pass  # someone changed or removed the failed record meanwhile; leave it as it is
+                pass
         return response
 
     async def report_for(request: Request, report_id: str) -> dict:
@@ -531,7 +499,6 @@ def install(app, ctx):
     @router.get("/api/reports/{report_id}/figures/{figure_id}")
     async def report_figure(report_id: str, figure_id: str, request: Request):
         report = await report_for(request, report_id)
-        # #3: the figure of a report is read through the same authorisation and keeps its version.
         return await artifact_figure(request, report["artifact_id"], report["generated_version"], figure_id)
 
     @router.get("/api/runs/{run_id}")
@@ -588,7 +555,7 @@ def install(app, ctx):
             except HTTPException as exc:
                 if exc.status_code != 410:
                     raise
-                item = None  # already purged: the store answers that itself
+                item = None
             if item is not None and not may_delete(request, item):
                 raise HTTPException(403, "只有报告的生成人或管理员可以还原或删除")
         try:
@@ -613,8 +580,6 @@ def install(app, ctx):
             snapshot = await asyncio.to_thread(app.state.runs.get, payload.run_id)
         except KeyError as exc:
             raise HTTPException(422, "该次回答没有运行记录，不能保存到报告中心") from exc
-        # #9: the source run must be the caller's own. A matching hash proves the text, never the right
-        # to save it under someone else's run.
         require_read(request, snapshot.get("created_by", ""), "该次回答属于其他账户，不能保存")
         if payload.type != "answer_snapshot" or snapshot.get("run_type") != "chat":
             raise HTTPException(422, "此入口只能保存问答运行的回答快照")
@@ -753,7 +718,6 @@ def install(app, ctx):
         if format not in ("pdf", "md", "docx", "zip"):
             raise HTTPException(422, "只支持导出 PDF")
         if format != "pdf":
-            # 一期：可编辑格式一律不再提供（设计 §6，2026-12-02）。
             raise HTTPException(410, "一期只提供带水印 PDF 导出，可编辑格式已停用")
         current = access_store_of(app)
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile_of(app, request),
@@ -770,8 +734,6 @@ def install(app, ctx):
     @router.get("/api/artifacts/{artifact_id}/versions/{version}/figures/{figure_id}")
     async def artifact_figure(request: Request, artifact_id: str, version: int, figure_id: str,
                               include_trashed: bool = False):
-        # #8: only fixing resolve_artifact would leave this direct image read unguarded, so it
-        # resolves the same way (alias, version, trash) and uses the normalised artifact id.
         if request is not None:
             item = await resolve_artifact(artifact_id, version, include_trashed=include_trashed, request=request)
             artifact_id = item["artifact_id"]

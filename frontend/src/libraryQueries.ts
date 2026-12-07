@@ -24,7 +24,6 @@ export const targetDetailQuery = (corpus: string, doc: string, version?: string)
   },
   staleTime: 0,
 });
-/** One cache for every page that shows the libraries' overview (首页, 资料库, 概览, 预览). */
 export const libraryOverviewQuery = () => queryOptions({
   queryKey: ["overview", "libraries"],
   queryFn: ({ signal }) => fetchLibraryOverview(signal),

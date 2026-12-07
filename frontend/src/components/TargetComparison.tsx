@@ -2,7 +2,6 @@ import { useQueries } from "@tanstack/react-query";
 import { type TargetReport } from "../api";
 import { DIMENSIONS, targetDetailQuery, usableTarget } from "../libraryQueries";
 
-/** Read-only material comparison; opening an entry uses the shared evidence reader. */
 export function TargetComparison({ corpusId, reports, onOpen }: {
   corpusId: string; reports: TargetReport[]; onOpen: (doc: string, facet: number) => void;
 }) {

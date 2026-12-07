@@ -37,16 +37,13 @@ def _listening(host: str, port: int) -> bool:
 def check_port(host: str, port: int) -> int:
     try:
         with socket.socket() as listener:
-            # After Ctrl+C the stopped service's connections linger in TIME_WAIT for about a minute;
-            # uvicorn binds with SO_REUSEADDR, so the check does too (query 2026-1014 1703). On Windows
-            # the flag would allow taking a port that is really in use, and TIME_WAIT does not block.
             if os.name != "nt":
                 listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             listener.bind((host, port))
         return 0
     except OSError:
         if not _listening(host, port):
-            return 0  # nothing answers: only connections of a stopped service are left
+            return 0
         url = f"http://{'127.0.0.1' if host == '0.0.0.0' else host}:{port}"
         try:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -54,8 +51,6 @@ def check_port(host: str, port: int) -> int:
                 health = json.load(response)
             if health.get("app_id") == "dox-agent":
                 print(f"服务已经运行，无需重复启动：{url}")
-                # A service started before the latest code still runs the old backend (the frontend is
-                # read from frontend/dist on each request, so a rebuild reaches it without a restart).
                 if health.get("code_version") != code_version(Path(__file__).resolve().parents[1]):
                     print("注意：正在运行的服务是旧版本的后端代码。请关闭原服务窗口（或结束其进程）后重新运行启动脚本。")
                 return 10
@@ -75,7 +70,6 @@ def install(root: Path, extras: str):
     stamp.write_text(signature)
 
 
-# Everything the frontend build reads; dist/ is rebuilt only when these change (or REBUILD_FRONTEND=1).
 FRONTEND_INPUTS = ("index.html", "package.json", "package-lock.json", "vite.config.ts", "tsconfig.json")
 FRONTEND_STAMP = "dist/.dox-build"
 
@@ -105,15 +99,12 @@ def model_check() -> int:
     if result.get("ok"):
         print(f"模型连接正常（{result.get('latency_ms')} ms）")
         return 0
-    # Everything on stdout, so the lines stay in order in the terminal.
     print(f"模型连接失败：{result.get('error')}")
     host = urlparse(settings.model_base_url).hostname or ""
     try:
         addresses = {info[4][0] for info in socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)}
     except OSError:
         addresses = set()
-    # 198.18.0.0/15 is what Clash/mihomo-style proxy tools hand out as fake-ip DNS answers: a direct
-    # connection to it cannot leave the machine, so the fix is in that tool, not in this program.
     fake = sorted(a for a in addresses if ipaddress.ip_address(a) in ipaddress.ip_network("198.18.0.0/15"))
     if fake:
         print(f"{host} 被解析到 {fake[0]}：这是代理软件的 fake-ip 地址，直连无法到达。"
@@ -149,7 +140,7 @@ def open_when_ready(url: str, timeout: float = 180) -> bool:
             with opener.open(url + "api/auth/session", timeout=2):
                 break
         except urllib.error.HTTPError:
-            break  # it answered: the service is up
+            break
         except OSError:
             time.sleep(1)
     else:
@@ -162,7 +153,6 @@ def open_when_ready(url: str, timeout: float = 180) -> bool:
     if wsl:
         for command in (["wslview", url], ["cmd.exe", "/c", "start", "", url], ["explorer.exe", url]):
             try:
-                # cmd.exe warns about a Linux working directory; run it from the Windows drive.
                 subprocess.run(command, cwd="/mnt/c" if Path("/mnt/c").is_dir() else None,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
                 return True
@@ -187,15 +177,14 @@ def serve(host: str, port: int, app: str = "src.main:app") -> int:
 
     import uvicorn
 
-    sys.path.insert(0, str(Path.cwd()))  # src.main is imported from the project root
+    sys.path.insert(0, str(Path.cwd()))
     if os.name == "nt":
-        # Uvicorn re-raises console events after cleanup. Handle Ctrl+Break like Ctrl+C.
         signal.signal(signal.SIGBREAK, signal.default_int_handler)
     server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, loop="asyncio", timeout_graceful_shutdown=5))
     try:
         server.run()
     except KeyboardInterrupt:
-        pass  # uvicorn re-raises the Ctrl+C it handled
+        pass
     logging.shutdown()
     sys.stdout.flush()
     sys.stderr.flush()
@@ -228,8 +217,6 @@ def seed() -> int:
     from src.agent.config import get_settings
 
     settings = get_settings()
-    # 用 settings 推导的根，不用 cwd：CORPORA_ROOT 可以指向别处，两个路径必须来自同一处，
-    # 否则会在一个目录里建账号、到另一个目录里找 .knowledge。
     root = Path(settings.corpora_root).parent
     result = access_seed.run(root, settings.user_dir)
     for line in access_seed.summary(result):

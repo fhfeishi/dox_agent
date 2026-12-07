@@ -53,7 +53,7 @@ def candidates(blocks, section):
 
 def read_range(blocks, ids, section):
     """Return counted text and what of the range could not be read."""
-    chosen = [b for b in blocks if b["id"] in set(ids)]  # Document order, overlap counted once.
+    chosen = [b for b in blocks if b["id"] in set(ids)]
     target = norm(section)
     parts, images, headings = [], 0, 0
     for block in chosen:
@@ -63,7 +63,7 @@ def read_range(blocks, ids, section):
             headings += 1
             continue
         text = compact(block["text"])
-        if not parts:  # An inline label ("项目摘要：……") is a title, not counted text.
+        if not parts:
             text = re.sub(PREFIX + "?" + re.escape(target) + r"([（(][^）)]{0,40}[）)])?[：:]", "", text, count=1)
         parts.append(text)
     text = "".join(parts)

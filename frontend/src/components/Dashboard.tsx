@@ -4,20 +4,11 @@ import { fetchLibraryOverview, type LibraryOverview } from "../api";
 import { useAuth } from "../auth";
 import { useApp } from "../store";
 
-/**
- * 首页的岗位仪表盘（设计 §7.1.1，2026-12-04）。
- *
- * 首页是唯一按身份变内容的地方：7 类账户最上面看到的东西不同，下面的公共工作区一样。
- * 这里只**重组已有数据**（`/api/overview/libraries` 与资料问题清单），不新造统计。
- *
- * 降级原则：没有数据就显示「暂无」，不显示空白卡片，也不假装有数字。
- */
 
 type Tile = { label: string; value: string; hint?: string; to?: string };
 
 const SHELL = "min-w-0 rounded-xl border border-[var(--line-cool)] bg-white px-4 py-3";
 
-/** 一条总览卡：数字 + 一句解释。数字缺失时显示「暂无」而不是 0。 */
 function Card({ tile }: { tile: Tile }) {
   const body = <>
     <p className="text-caption text-[var(--stone)]">{tile.label}</p>
@@ -49,7 +40,6 @@ const sum = (rows: LibraryOverview[], pick: (row: LibraryOverview) => number) =>
   rows.reduce((total, row) => total + (pick(row) || 0), 0);
 const wan = (yuan: number) => `${(yuan / 10000).toFixed(1)} 万元`;
 
-/** 部门领导：4 条总览（资料总量 / 项目数 / 经费合计 / 覆盖领域）。 */
 export function LeaderDashboard() {
   const overview = useQuery({ queryKey: ["dashboard", "libraries"], queryFn: ({ signal }) => fetchLibraryOverview(signal), staleTime: 120_000 });
   const rows = overview.data ?? [];
@@ -66,7 +56,6 @@ export function LeaderDashboard() {
   </Shell>;
 }
 
-/** 资料管理成员：待补的元数据、过期的四维、资料入库入口。 */
 export function HandlerDashboard() {
   const overview = useQuery({ queryKey: ["dashboard", "libraries"], queryFn: ({ signal }) => fetchLibraryOverview(signal), staleTime: 120_000 });
   const rows = overview.data ?? [];
@@ -81,7 +70,6 @@ export function HandlerDashboard() {
   </Shell>;
 }
 
-/** 三员：各自管理域的讯息。 */
 export function AdminDashboard({ role }: { role: "sys" | "aut" | "saf" }) {
   const overview = useQuery({ queryKey: ["dashboard", "libraries"], queryFn: ({ signal }) => fetchLibraryOverview(signal), staleTime: 120_000 });
   const rows = overview.data ?? [];
@@ -113,7 +101,6 @@ export function AdminDashboard({ role }: { role: "sys" | "aut" | "saf" }) {
   </Shell>;
 }
 
-/** 技术向 / 宣传管理：我的可读范围。 */
 export function MemberDashboard() {
   const { corpora } = useApp();
   const overview = useQuery({ queryKey: ["dashboard", "libraries"], queryFn: ({ signal }) => fetchLibraryOverview(signal), staleTime: 120_000 });
@@ -131,7 +118,6 @@ export function MemberDashboard() {
   </Shell>;
 }
 
-/** 按身份挑仪表盘。顺序即优先级：先看管理角色，再看岗位。 */
 export function Dashboard() {
   const { role, capabilities } = useAuth();
   if (capabilities.includes("manage_system")) return <AdminDashboard role="sys" />;

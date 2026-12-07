@@ -30,7 +30,6 @@ function newId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Inline checks the server repeats; drafts may keep problems, enabling may not. */
 export function templateProblems(rule: ReviewRule): Record<string, string> {
   const problems: Record<string, string> = {};
   if (!rule.name.trim()) problems.name = "请填写模版名称";
@@ -66,10 +65,6 @@ function emptyCheck(kind: ReviewKind): ReviewCheck {
       strength: "advisory", method: "model", needed_materials: [], source: "用户编写", quote: "", page: null, enabled: true, evidence_need: "internal", execution: null };
 }
 
-/**
- * Who may change a template (D-20261028-1): shared ones are the administrator's, an account's own are
- * that account's. Everyone reads and uses shared templates and copies them to edit.
- */
 function canEdit(rule: ReviewRule, admin: boolean, username: string) {
   const builtin = rule.id.startsWith("builtin-") || rule.source_kind === "builtin";
   return !builtin && (rule.owner ? rule.owner === username : admin);
@@ -207,7 +202,6 @@ export function ReviewTemplates() {
       {(["formal", "professional"] as ReviewKind[]).map((kind) => {
         const list = rules.filter((rule) => rule.kind === kind && !rule.archived);
         const current = list.find((rule) => rule.id === applied[kind]) ?? list.find((rule) => rule.id === "builtin-" + kind);
-        // The applied template leads, then the usable ones, drafts last.
         const order = (rule: ReviewRule) => (rule.id === current?.id ? 0 : rule.confirmed ? 1 : 2);
         return <section key={kind} className="mb-6">
           <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -225,11 +219,6 @@ export function ReviewTemplates() {
   );
 }
 
-/**
- * A template card: 预览 opens it on the right, 修改 opens its page, 删除 removes it (query 2026-1014 1737);
- * 应用 / 取消应用 decides whether new reviews of its kind start with it (query 2026-1021 1629). A draft
- * cannot be applied before it is checked and enabled, so it offers 核对并启用 instead.
- */
 function TemplateTile({ rule, admin, editable, applied, onApply, onDelete }: {
   rule: ReviewRule; admin: boolean; editable: boolean; applied: boolean; onApply: (on: boolean) => void; onDelete: () => void;
 }) {
@@ -275,7 +264,6 @@ export function ReviewTemplateDetail() {
   const [draft, setDraft] = useState<ReviewRule | null>(null);
   const [baseline, setBaseline] = useState("");
   const [enable, setEnable] = useState(false);
-  // 应用 (query 2026-1021 1629): which template new reviews start with, and whether saving applies this one.
   const [applied, setApplied] = useState<ReviewApplied>({ formal: null, professional: null });
   const [applyOnSave, setApplyOnSave] = useState(false);
   const generated = Boolean(search.get("generated"));
@@ -305,7 +293,6 @@ export function ReviewTemplateDetail() {
         const current = list.find((rule) => rule.id === id);
         if (current && canEdit(current, admin, username)) {
           setDraft(structuredClone(current)); setBaseline(JSON.stringify(current));
-          // A draft just generated from uploaded rules: the page exists to check it, then use it.
           setEnable(current.confirmed || generated); setApplyOnSave(generated && admin && !current.owner);
         }
       }
@@ -330,7 +317,6 @@ export function ReviewTemplateDetail() {
   async function save(leaving = false) {
     if (!draft) return false;
     if (enable && Object.keys(problems).length) {
-      // Name the marked items and go to the first: a long generated draft hides them far below.
       const marked = draft.checks.filter((check) => problems[check.id]);
       setError(`请先处理 ${marked.length + (problems.name ? 1 : 0)} 处标注再启用${marked.length ? `：${marked.map((check) => `“${check.title}”${problems[check.id]}`).join("；")}` : `：${problems.name}`}。也可以先保存为草稿。`);
       if (marked.length) document.getElementById("check-" + marked[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });

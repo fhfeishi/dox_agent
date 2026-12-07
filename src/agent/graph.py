@@ -48,11 +48,7 @@ class State(TypedDict, total=False):
     policy: dict
     task_id: str
     custom_task: dict | None
-    # 2026-11-13: the account's remembered preferences, already fenced by ``expert_memory.block``.
-    # Empty when nothing was learned, so an untouched account's prompt is unchanged.
     expert_block: str
-    # 2026-11-25: which model is answering and how large its window is, for the usage ring. Both
-    # absent when the caller does not know them; the interface then shows no proportion.
     model_name: str
     context_window: int | None
     preparation: str
@@ -72,7 +68,6 @@ class State(TypedDict, total=False):
     runtime_usage: object
 
 
-# G10b intake: deterministic report-parameter extraction (later turns override earlier ones).
 _TEMPLATE_KEYWORDS = (("成果", "achievements"), ("热点", "hotspots"),
                       ("未来", "future_directions"), ("趋势", "future_directions"), ("研判", "future_directions"),
                       ("综合", "comprehensive"))
@@ -188,7 +183,6 @@ def retrieval_trace(result, round_: int, limited: int | None) -> dict:
             if key not in seen:
                 seen.add(key)
                 where.append({"page": chunk.page, "heading": chunk.heading})
-        # Fund reports are named 起_止_批准号_负责人_题目; the number, years and PI are shown on their own.
         parts = doc.title.split("_", 4)
         title = parts[4] if doc.project_no and len(parts) == 5 else doc.title
         reports.append({
@@ -262,8 +256,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
         result = await asyncio.to_thread(
             knowledge.retrieve, query, task_id=state.get("task_id", DEFAULT_TASK_ID),
             allowed_doc_ids=policy["scope_doc_ids"], extra_queries=state.get("missing") or None)
-        # The retry includes the original question plus missing terms. Do not union
-        # two bounded results: that doubles the report budget and duplicates citations.
         allowed = policy["scope_doc_ids"]
         writer({"event": "trace", "data": retrieval_trace(result, 2 if state.get("retry") else 1,
                                                            len(allowed) if allowed else None)})
@@ -320,7 +312,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
                 for report in context.reports)
             scope, path = "本轮选定报告的全文", "retrieve"
         elif retrieval is not None and retrieval.matched:
-            # task1 精准问答：chunk-only，不必装入全文。
             sources = [report_source(report, index + 1)
                        for index, report in enumerate(retrieval.reports)]
             markdown = "\n\n".join(
@@ -331,8 +322,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
             sources, markdown, scope, path = [], "", "", "direct"
         sources = list(sources)
         web_sections = []
-        # W6-A: web bodies share the same context budget as local evidence, so six long
-        # pages cannot push a run past the model window; a cut stays visible in the source.
         web_budget = max(0, settings.retrieve_context_tokens - estimate_tokens(markdown))
         web_truncated = False
         for snapshot in state.get("web_snapshots") or []:
@@ -353,8 +342,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
             markdown = "\n\n".join(part for part in (markdown, *web_sections) if part)
             scope = "本轮选定的本地与网页快照资料"
             path = "retrieve_web" if path != "direct" else "web"
-        # This runs before the first answer token: a changed source must never be used
-        # as if it still matched the version carried by its citation.
         await asyncio.to_thread(knowledge.assert_current_sources, sources)
         writer({"event": "sources", "data": sources})
         if not sources:
@@ -368,8 +355,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
         instruction = task_instruction(state.get("task_id", DEFAULT_TASK_ID))
         custom_task = state.get("custom_task")
         if custom_task:
-            # The engine's base.md stays first. User-authored task text may refine the work,
-            # but cannot replace citation, insufficient-evidence, or safety constraints.
             instruction += "\n\n自定义任务补充（若与以上规则冲突，以上规则优先）：\n" + "\n".join(
                 f"{label}：{custom_task.get(key, '')}" for key, label in
                 (("background", "背景"), ("goal", "目标"), ("requirements", "具体要求"), ("outline", "任务大纲"))
@@ -391,8 +376,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
                 "跨越窗口的项目仍属于范围内，不能改成结束年上限或完全包含口径。"
                 "项目年份不是成果发生年；涉及窗口后的成果必须单独标明，不用于证明窗口内的变化。")
         system = (
-            # The expert block goes first, as data: it is what this account has come to expect, and
-            # the task contract after it stays authoritative when the two disagree.
             (state.get("expert_block") or "")
             + "使用中文回答。" + answer_policy(state["policy"])
             + "\n本轮任务与输出契约：\n" + instruction
@@ -403,12 +386,6 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
               "资料不足、冲突或未覆盖的主题必须明确说明，不编造日期、数字或来源。"
         )
         messages = [SystemMessage(content=system), *state["messages"]]
-        # 2026-11-25: how the prompt divides up. The total the model reports is the true size; these
-        # are estimates by origin, so the interface can answer "how much of this is the material"
-        # without claiming precision the estimator does not have.
-        # The three parts must add up to the prompt, so the material's size is taken out of the
-        # system text (the system message embeds it) rather than counted twice. ``history`` is the
-        # conversation turns; the system message is not one of them.
         material_tokens = estimate_tokens(markdown)
         system_tokens = max(0, estimate_tokens(system) - material_tokens)
         writer({"event": "context", "data": {

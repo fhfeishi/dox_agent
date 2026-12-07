@@ -1,4 +1,3 @@
-/** Copy text to the clipboard; falls back to `execCommand` when the async API is unavailable. */
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
@@ -6,7 +5,6 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    /* continue to the fallback path */
   }
   try {
     const area = document.createElement("textarea");

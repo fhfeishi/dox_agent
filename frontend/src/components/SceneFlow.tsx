@@ -4,12 +4,10 @@ import { FACET_COLORS, projectQuery, type Scene } from "../projects";
 import { useLayout } from "../layout";
 
 type Node = { key: string; column: 0 | 1 | 2 | 3; label: string; note: string; projects: string[]; color: string };
-/** `primary`: drawn always; other result links appear (dashed) only inside a selected chain. */
 type Edge = [string, string, boolean];
 
 const shares = (a: string[], b: string[]) => a.some((id) => b.includes(id));
 
-/** Nodes and links of one scene: issue → its routes from the hierarchy; routes/issues → outcomes by shared projects. */
 function build(scene: Scene) {
   const nodes: Node[] = [{ key: "s", column: 0, label: scene.name, note: `${scene.project_ids.length} 个项目`, projects: scene.project_ids, color: FACET_COLORS[0] }];
   const edges: Edge[] = [];
@@ -25,11 +23,9 @@ function build(scene: Scene) {
     nodes.push({ key: `a${a}`, column: 3, label: item.title, note: `${item.project_ids.length} 个项目`, projects: item.project_ids, color: FACET_COLORS[3] });
     const routes = nodes.filter((n) => n.column === 2 && shares(n.projects, item.project_ids));
     const from = routes.length ? routes : nodes.filter((n) => n.column === 1 && shares(n.projects, item.project_ids));
-    // The route sharing the most projects is the result's main link; ties keep the first.
     const overlap = (n: Node) => n.projects.filter((id) => item.project_ids.includes(id)).length;
     const main = from.reduce<Node | null>((best, n) => !best || overlap(n) > overlap(best) ? n : best, null);
     from.forEach((n) => edges.push([n.key, `a${a}`, n === main]));
-    // A result tied only to issues would need a line across the technique column; say it on the card.
     if (!routes.length && from.length) nodes[nodes.length - 1].note += ` · 直接对应问题：${from.map((n) => n.label).join("、")}`;
   });
   return { nodes, edges };
@@ -37,11 +33,6 @@ function build(scene: Scene) {
 
 const NODE_H = 54, ROW = 64, GROUP_GAP = 14, HEAD = 26;
 
-/**
- * Fixed positions (top of each node): routes stacked under their issue, each issue centred on its
- * routes, the scene centred on all, and each result placed at the mean height of its linked
- * nodes, pushed down only as far as needed to avoid overlap — so lines mostly run straight.
- */
 function layout(nodes: Node[], edges: Edge[]) {
   const top = new Map<string, number>();
   let y = HEAD;
@@ -56,7 +47,6 @@ function layout(nodes: Node[], edges: Edge[]) {
   top.set("s", HEAD + (height - HEAD - NODE_H) / 2);
   const wanted = nodes.filter((n) => n.column === 3).map((n) => {
     const from = edges.filter(([, b]) => b === n.key).map(([a]) => top.get(a) ?? HEAD);
-    // Results without any link go last rather than to the top.
     return { key: n.key, at: from.length ? from.reduce((s, v) => s + v, 0) / from.length : Infinity };
   }).sort((a, b) => a.at - b.at);
   let last = -Infinity;
@@ -64,7 +54,6 @@ function layout(nodes: Node[], edges: Edge[]) {
   return { top, height: Math.max(height, last + NODE_H) + 8 };
 }
 
-/** Everything reachable from the selected node along the chain, in both directions. */
 function chain(selected: string, edges: Edge[]) {
   const seen = new Set([selected]);
   for (const forward of [true, false]) {
@@ -78,11 +67,6 @@ function chain(selected: string, edges: Edge[]) {
   return seen;
 }
 
-/**
- * 逻辑简图 (query 2026-1009 ④): one scene's 场景 → 问题 → 技术 → 成果 chain. Clicking any node
- * lights up its chain and lists the projects behind it, so readers follow the logic by clicking.
- * Outcome links come from shared projects; a missing line means no project connects them.
- */
 export function SceneFlow({ corpusId, scene, onRoute }: { corpusId: string; scene: Scene; onRoute: (title: string) => void }) {
   const { showInspector } = useLayout();
   const { data: library } = useQuery(projectQuery(corpusId));
@@ -127,7 +111,6 @@ export function SceneFlow({ corpusId, scene, onRoute }: { corpusId: string; scen
             <path d="M0,0 L10,5 L0,10 z" fill={k === "on" ? "#6b7280" : "#c9cdd6"} /></marker>)}</defs>
           {edges.map(([a, b, primary]) => {
             const on = lit.has(a) && lit.has(b);
-            // Secondary result links only appear inside a selected chain, dashed.
             if (!primary && !(on && selected !== "s")) return null;
             const from = nodes.find((n) => n.key === a)!, to = nodes.find((n) => n.key === b)!;
             if (to.column - from.column > 1) return null;  // issue → result: noted on the result card instead

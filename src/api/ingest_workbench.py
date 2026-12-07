@@ -38,15 +38,10 @@ from ..personal_libraries import MINE
 from ..personal_libraries import owner as personal_owner
 from ..stages import stage_view
 
-# MinerU names page assets page_<n>_<kind>_<n>[_<n>].jpg: image, chart, table, table_image,
-# equation. The old pattern accepted only ``image``, so most figures and every table were a 422
-# even though the file was on disk.
 IMAGE_NAME = re.compile(r"^page_\d+_[a-z]+(?:_[a-z]+)*_\d+(?:_\d+)*\.(?:jpg|jpeg|png|webp)$",
                         re.IGNORECASE)
 CAPTION_START = re.compile(r"^(图|表|Figure|Table)\s*\d", re.IGNORECASE)
-# A table's structured content replaces its cropped picture (see ``build_parse_blocks``).
 TABLE_TYPES = frozenset({"table", "table_body"})
-# Page furniture: a page's first body block is what a cross-page paragraph continues from.
 DECORATIVE_TYPES = frozenset({"header", "footer", "page_number", "page_footnote"})
 
 
@@ -78,7 +73,6 @@ class CorrectionRequest(BaseModel):
     page: int = Field(ge=0)
     before: str = Field(default="", max_length=20000)
     after: str = Field(max_length=20000)
-    # R10: a block-level save names the block it edited and its bbox, so the reader can place it.
     block_id: str | None = Field(default=None, max_length=64)
     bbox: list[float] | None = None
 MEDIA = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
@@ -113,7 +107,6 @@ def _attach_captions(blocks: list[dict]) -> None:
             box = visual["bbox"]
             if _overlap(cap, box) < 0.2:
                 continue
-            # vertical gap: caption below (usual) or above (tables often have it above)
             below = max(0.0, cap[1] - box[3])
             above = max(0.0, box[1] - cap[3])
             gap = min(below, above)
@@ -152,9 +145,6 @@ def _continues_from(pages: list, page: int) -> int:
     first = page
     while first > 0:
         previous = pages[first - 1].get("blocks") if isinstance(pages[first - 1], dict) else None
-        # The run starts one page earlier by definition: ``continues_prev`` on page N means the text
-        # began on N-1. Walk further back only while that earlier page's own first body block also
-        # continues; its header is page furniture and never carries the flag.
         first -= 1
         leading = next((block for block in (previous or [])
                         if isinstance(block, dict) and str(block.get("type") or "") not in DECORATIVE_TYPES),
@@ -195,33 +185,16 @@ def build_parse_blocks(directory: Path, page: int) -> dict:
         bbox = block.get("bbox")
         bbox = [float(value) for value in bbox] if isinstance(bbox, list) and len(bbox) == 4 else None
         text = _block_text(block)
-        # 2026-11-12 1036: MinerU keeps a table as an HTML string and a formula as <eq>. A reader
-        # without HTML support printed that markup under the table and overlapped the next block,
-        # so the block's ``text`` is Markdown: pipe tables, $…$ formulas, no stray tags. The raw
-        # form stays available as ``raw_text`` for 数据 and for a correction's own record.
         kind = str(block.get("type") or "text")
         markdown = block_markdown(text)
         images = _block_images(block)
-        # MinerU's own rule (docvortex ``_render_table_body``): a table with structured content is
-        # rendered as that content and its cropped picture is **not** shown — showing both is the
-        # duplicate the reader saw. A chart or a figure is the opposite (``_render_chart_body``):
-        # the picture is the block, so it stays and the recognised text sits with it.
         if kind in TABLE_TYPES and markdown:
             images = []
-        # 2026-11-12 1036 follow-up: the parse does not record an alignment, but the bbox says it —
-        # a heading whose box is centred on the page is a centred heading. Recovering it is what makes
-        # the Markdown pane line up with the source page instead of left-aligning everything.
         blocks.append({"id": f"p{page}-b{index}", "type": kind,
                        "bbox": bbox, "text": markdown, "raw_text": text,
                        "align": _text_align(bbox), "no_text": not text, "images": images,
-                       # 2026-11-12 1036: MinerU marks a block that starts on the previous page; the
-                       # reader says so instead of presenting half a paragraph as a whole one.
                        "continues_prev": bool(block.get("continues_prev")),
-                       # Which page this paragraph really starts on. MinerU marks only "continues the
-                       # previous page"; a paragraph running over three pages needs the first of them,
-                       # so walk back while the earlier page's first block also continues.
                        "continues_from": _continues_from(pages, page) if block.get("continues_prev") else None})
-    # Reading order: rows top-down, then left-to-right; a block without a bbox keeps its own order.
     blocks.sort(key=lambda item: (item["bbox"][1] if item["bbox"] else 1e9,
                                   item["bbox"][0] if item["bbox"] else 1e9))
     _attach_captions(blocks)
@@ -243,7 +216,6 @@ def install(app, ctx):
         return info
 
     def directory_for(info, rel: str) -> Path:
-        # rel is a source-relative path such as "2022_.../name.pdf"; never let it escape parsed/.
         if not rel or rel.startswith(".") or ".." in rel.split("/") or "\\" in rel:
             raise HTTPException(422, "资料路径非法")
         root = (info.root / PARSED_DIRNAME).resolve()
@@ -272,7 +244,7 @@ def install(app, ctx):
             import pypdfium2
             with pypdfium2.PdfDocument(str(path)) as pdf:
                 return len(pdf)
-        except Exception:  # noqa: BLE001 - a guard that cannot measure simply does not apply
+        except Exception:
             return None
 
     def parse_blocks(directory: Path, page: int) -> dict:
@@ -314,7 +286,6 @@ def install(app, ctx):
                       if images_dir.is_dir() else [])
             quality = (cache or {}).get("quality")
             if quality is None and texts:
-                # Legacy parse: derive the same objective facts from the real products on disk.
                 quality = parse_quality(texts, output_page_count(directory))
             return {
                 "rel": rel,
@@ -325,13 +296,11 @@ def install(app, ctx):
                 "pages": (cache or {}).get("pages") or output_page_count(directory) or len(texts or []),
                 "attempts": (cache or {}).get("attempts") or [],
                 "quality": quality,
-                # A2-b: a configured hint only; empty configuration leaves it null.
                 "quality_grade": quality_grade(quality, grades),
                 "markdown_chars": markdown.stat().st_size if markdown.is_file() else 0,
                 "images": images,
                 "page_lengths": [len(text) for text in texts] if texts else [],
                 "anchors": check_anchors(rel, texts or _markdown_pages(directory)),
-                # A2/A5-c: an overlay applied on read; the MinerU products stay untouched.
                 "corrections": corrections_store.summary(directory, source_sha_for(info, rel, directory)),
                 "has_middle_json": (directory / "middle_json.json").is_file(),
             }
@@ -394,7 +363,7 @@ def install(app, ctx):
             data = await asyncio.to_thread(render)
         except HTTPException:
             raise
-        except Exception as exc:  # noqa: BLE001 - a render failure is the reader's problem, not a 500
+        except Exception as exc:
             raise HTTPException(422, f"原件无法渲染为页图（{type(exc).__name__}）") from exc
         return Response(content=data, media_type="image/png",
                         headers={"Cache-Control": "no-store"})
@@ -415,9 +384,6 @@ def install(app, ctx):
             images = (sorted(path.name for path in images_dir.glob(f"page_{page}_*")
                              if path.is_file() and IMAGE_NAME.match(path.name))
                       if images_dir.is_dir() else [])
-            # A2/A5-c: ``text`` stays the parse's own words; the overlay is a second, separate field.
-            # R11 #1: block corrections are applied per block id (not by matching text on the page),
-            # so two blocks with identical words cannot be confused.
             overlay = corrections_store.load(directory, source_sha_for(info, rel, directory))
             entry = overlay["pages"].get(str(page))
             corrected = corrections_store.apply(texts[page], {str(page): entry} if entry else None)
@@ -460,8 +426,6 @@ def install(app, ctx):
             if not actual or actual != personal_owner(request):
                 raise HTTPException(404, "资料库不存在")
         else:
-            # ADMIN_ONLY is the route-level guard for the system libraries; this keeps the same rule
-            # here because the route also serves mine-<id>, which an ordinary owner must reach.
             require_admin(request)
         info = await info_for(corpus_id)
         directory = directory_for(info, payload.rel)
@@ -470,33 +434,22 @@ def install(app, ctx):
         texts = await asyncio.to_thread(lambda: output_page_texts(directory) or _markdown_pages(directory))
         if payload.page >= len(texts):
             raise HTTPException(422, "页码超出解析范围")
-        # B1: the identity is the source's bytes now. A parse whose marker names other bytes is a
-        # parse of an older source — saving a correction against it would proofread the wrong text.
         source_sha = await asyncio.to_thread(current_source_sha, info, payload.rel)
         if not source_sha:
             raise HTTPException(422, "原件不存在或已移出资料库，无法确定校对对应的源文件")
         cache = await asyncio.to_thread(read_cache, directory)
         marked = (cache or {}).get("source_sha256")
         if marked and marked != source_sha:
-            # B1 (write side): the parse was produced from other bytes, so a correction against it
-            # would be saved onto a stale parse — and re-stamping it with the current sha would
-            # silently revive an overlay the reader had just voided. Refuse instead.
             raise HTTPException(422, "这份解析对应的是旧原件，请重新解析后再校对")
         if not marked:
-            # A legacy parse has no marker. Its identity is whatever the existing overlay recorded
-            # when it was written: a differing sha means this parse belongs to older bytes, and
-            # saving again would re-stamp it with the current sha and revive a voided overlay (B1).
             stored = await asyncio.to_thread(corrections_store.read, directory)
             recorded = (stored or {}).get("source_sha256")
             if recorded and recorded != source_sha:
                 raise HTTPException(422, "这份解析对应的是旧原件，请重新解析后再校对")
-            # Without any recorded identity, the page count is the only available guard.
             expected = await asyncio.to_thread(output_page_count, directory)
             actual = await asyncio.to_thread(pdf_page_count_or_none, info.source_dir / payload.rel)
             if expected is not None and actual is not None and expected != actual:
                 raise HTTPException(422, "这份解析的页数与当前原件不符，请重新解析后再校对")
-        # A page's original text is what ``before`` must match; an empty ``before`` replaces the
-        # whole page instead (a blank page has no text to match).
         if not payload.block_id and payload.before and payload.before not in texts[payload.page]:
             raise HTTPException(422, "校对前的文字与当前解析正文不一致，请刷新后重试")
         existing = await asyncio.to_thread(corrections_store.load, directory, source_sha)
@@ -507,29 +460,22 @@ def install(app, ctx):
         entry = pages.setdefault(key, {})
         restamp_block: str | None = None
         if payload.block_id:
-            # R10/R11 #1: a block-level save edits only this block; the page entry keeps its other
-            # blocks and never gains page-level text, so a block edit cannot replace the page.
             block = await asyncio.to_thread(parse_blocks, directory, payload.page)
             known = {item["id"]: item for item in block["blocks"]}
             if payload.block_id not in known:
                 raise HTTPException(422, "这一块不属于本页，请刷新后重试")
             original = known[payload.block_id]["text"]
-            # R11 #10: ``before`` is this block's own text, compared exactly — not "somewhere on the
-            # page". A substring check let a stale editor overwrite a block whose words merely
-            # contained the phrase, and let two identical blocks be confused.
             previous = corrections_store.block_correction({key: entry}, payload.block_id)
             current = corrections_store.apply_block(original, previous)
             if payload.before != current:
                 raise HTTPException(422, "这一块的正文已变化（当前：" +
                                     (current[:40] or "无文本") + "），请刷新后重试")
-            # The editor sends the current visible text; the overlay always replaces the original
-            # parse text, including an originally blank block. Never chain corrections together.
             record = {"before": original, "after": payload.after, "by": request.state.user[0], "at": ""}
             bbox = payload.bbox if payload.bbox is not None else known[payload.block_id]["bbox"]
             if bbox is not None:
                 record["bbox"] = bbox
             entry.setdefault("blocks", {})[payload.block_id] = record
-            entry.pop("before", None)  # a block save never writes page-level text
+            entry.pop("before", None)
             entry.pop("after", None)
             restamp_block = payload.block_id
         else:

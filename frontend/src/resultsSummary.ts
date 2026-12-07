@@ -3,7 +3,6 @@ export type ResultsSummary = {
   completed: { analysis: number; review: number; intelligence: number; total: number };
   active: number; failed: number; recent_completed: number;
 };
-/** Totals of the reports the list shows: the account's own, or for the administrator everyone's. */
 export const resultsSummaryQuery = (scope: Scope = "mine") => ({
   queryKey: ["results", "summary", scope],
   queryFn: async ({ signal }: { signal: AbortSignal }): Promise<ResultsSummary> => {

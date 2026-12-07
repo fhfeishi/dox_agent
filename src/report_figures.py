@@ -58,8 +58,6 @@ def _verified_image(pdf_path: Path, page_idx: int, bbox: list, image_path: Path)
         contrast = image_stat.stddev[0] * reference_stat.stddev[0]
         if difference >= 15 or contrast < 64:
             return None
-        # White document backgrounds can hide a wrong sparse chart in the mean error.
-        # Pixel correlation also requires the chart marks to occupy the same locations.
         covariance = sum((a - image_stat.mean[0]) * (b - reference_stat.mean[0])
                          for a, b in zip(image.tobytes(), reference.tobytes(), strict=True)) / (128 * 128)
         return data if covariance / contrast >= .9 else None
@@ -81,8 +79,6 @@ def select_figures(knowledge, corpus, visible_docs: list[dict], markdown: str, l
             continue
         pdf_path = (corpus.source_dir / entry["rel_path"]).resolve()
         parsed_dir = (corpus.root / "parsed" / entry["rel_path"]).resolve()
-        # P0-1: figures come only from the canonical parse whose cache.json names this source sha and
-        # the published version. An adopted legacy cache (version null) has no proven source binding.
         cache = read_cache(parsed_dir)
         if (pdf_path.suffix.lower() != ".pdf" or not pdf_path.is_relative_to(corpus.source_dir.resolve())
                 or not parsed_dir.is_relative_to((corpus.root / "parsed").resolve())
@@ -102,7 +98,7 @@ def select_figures(knowledge, corpus, visible_docs: list[dict], markdown: str, l
                 continue
             page_idx = page.get("page_idx")
             if not isinstance(page_idx, int) or page_idx < 1:
-                continue  # Cover logos and signatures are unsafe automatic report figures.
+                continue
             blocks = page.get("blocks", [])
             if not isinstance(blocks, list):
                 continue
@@ -118,8 +114,6 @@ def select_figures(knowledge, corpus, visible_docs: list[dict], markdown: str, l
                         not re.match(r"^图\s*\d", caption) or len(caption) > 280 or
                         any(word in caption.lower() for word in ("表格", "表单", "申请表", "签名", "签章", "印章", "徽标", "logo"))):
                     continue
-                # Shared captions on horizontally or vertically adjacent panels cannot
-                # safely label a single cached image. Distinct captions remain eligible.
                 if any(isinstance(other, dict) and other is not block and other.get("type") in {"chart", "image"} and
                        isinstance(other.get("bbox"), list) and len(other["bbox"]) == 4 and
                        all(isinstance(v, (int, float)) for v in other["bbox"]) and

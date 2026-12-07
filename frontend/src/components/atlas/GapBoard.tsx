@@ -7,18 +7,6 @@ import type { Domain, DomainsOverview } from "../../domains";
 import { Hint } from "../Hint";
 import { SlideOver } from "../SlideOver";
 
-/**
- * 03 缺口与机会 (query 2026-1021 1629, 2026-1022 1606 / 1706, after the 研究地形图 demo).
- *
- * Left, 哪里有缺口: three tabs — 空白技术 (the lineage review found no project covering it), 待解问题
- * (a scene problem not yet solved), 未覆盖组合 (a system the domain uses in three or more scenes, missing
- * from this one) — with a distribution bar; each row opens to say why it is a gap and offers 加入候选池,
- * 在领域格局定位 and 在技术谱系中看; chips below narrow the tab to one library.
- * Right, 下一步可以先做什么: the tab's openings on two counted axes — 已有基础 (projects in the library
- * that already work on it) and 影响面 (projects in the scene it would serve) — as a quadrant or a ranked
- * list; a click puts it in the 候选池, whose two buttons open the export and proposal previews; both
- * download as Word (query 2026-1023 1156). The pool is kept in this browser only.
- */
 type Kind = "blank" | "issue" | "combo";
 export type Opportunity = { key: string; kind: Kind; domain: string; domainId: string; title: string; detail: string; basis: string;
   base: number; reach: number; system?: string };
@@ -85,7 +73,6 @@ const median = (values: number[]) => {
   return sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : 0;
 };
 
-/** "High" means above the median; when everything ties at the median, the median itself counts as high. */
 function splitter(values: number[]) {
   const mid = median(values);
   const above = values.some((v) => v > mid);
@@ -102,24 +89,9 @@ const QUADS = [
 type Group = { key: string; base: number; reach: number; items: Opportunity[]; cx: number; cy: number; r: number };
 export type DragHandlers = { start: (items: Opportunity[]) => void; move: (x: number, y: number) => void; end: (x: number, y: number) => boolean };
 
-/**
- * 下一步可以先做什么 as a static four-quadrant chart, like 01 (query 2026-1022 1809, after the 研究地形图
- * demo): x = 已有基础, y = 影响面, both project counts, split at their medians into four equal quarters
- * (query 2026-1023 1156: quarters sized by where the median fell looked uneven once points lost their
- * names). Within each half the values spread over that half's own range — columns for 已有基础, a
- * square-root scale for 影响面 — so order is kept on both sides of the split.
- * Openings with the same two counts share one point that shows how many it holds — equal counts used
- * to stack dots on one spot. A point is clicked (one opening: into the pool; several: a list to pick
- * from) or dragged onto the 候选池.
- *
- * Points carry no names on the chart (query 2026-1023 1044: dots and their titles together were too
- * busy): a name shows on hover or focus, the quadrants keep their two-to-three-character names and
- * counts, and the axes say only what they measure; the full wording is in the hover card and 怎么读.
- */
 function OppChart({ items, pool, onPick, onPickAll, drag }: {
   items: Opportunity[]; pool: Set<string>; onPick: (o: Opportunity) => void; onPickAll: (list: Opportunity[]) => void; drag: DragHandlers;
 }) {
-  // Drawn at the card's own size (one unit = one pixel), so it fills the space and text stays sharp.
   const [size, setSize] = useState({ w: 540, h: 380 });
   const W = size.w, H = size.h, L = 46, R = W - 12, T = 26, B = H - 34;
   const [hover, setHover] = useState<{ g: Group; left: number; top: number } | null>(null);
@@ -139,12 +111,10 @@ function OppChart({ items, pool, onPick, onPickAll, drag }: {
   const maxBase = Math.max(1, ...items.map((o) => o.base)), maxReach = Math.max(1, ...items.map((o) => o.reach));
   const base = splitter(items.map((o) => o.base)), reach = splitter(items.map((o) => o.reach));
   const cx = (L + R) / 2, cy = (T + B) / 2;
-  // 已有基础 is a handful of small whole numbers: one column per value, low ones left of the median, high ones right.
   const columns = [...new Set(items.map((o) => o.base))].sort((a, b) => a - b);
   const lowCols = columns.filter((v) => !base.high(v)), highCols = columns.filter(base.high);
   const colW = (v: number) => (base.high(v) ? R - cx : cx - L) / Math.max(1, (base.high(v) ? highCols : lowCols).length);
   const sx = (v: number) => base.high(v) ? cx + colW(v) * (highCols.indexOf(v) + 0.5) : L + colW(v) * (lowCols.indexOf(v) + 0.5);
-  // 影响面 within its half, clear of the quarter names at the half's top and bottom.
   const lowReach = items.map((o) => o.reach).filter((v) => !reach.high(v)), highReach = items.map((o) => o.reach).filter(reach.high);
   const band = (v: number, list: number[], top: number, bottom: number) => {
     const lo = Math.sqrt(Math.min(...list)), hi = Math.sqrt(Math.max(...list)), pad = 24;
@@ -160,7 +130,6 @@ function OppChart({ items, pool, onPick, onPickAll, drag }: {
       cx: sx(list[0].base), cy: sy(list[0].reach), r: 7 + Math.sqrt(list.length) * 3.2 }))
       .sort((a, b) => (b.base / maxBase + b.reach / maxReach) - (a.base / maxBase + a.reach / maxReach));
   }, [items, W, H]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Within a column, points that would touch move sideways (a small swarm), never off their height.
   const placed = useMemo(() => {
     const done: Group[] = [];
     for (const g of [...groups].sort((a, b) => a.cy - b.cy)) {
@@ -269,7 +238,6 @@ export function GapBoard({ data, onLocate, onReveal }: {
   const [domain, setDomain] = useState("");
   const [open, setOpen] = useState("");
   const [mode, setMode] = useState<"map" | "list">("map");
-  // While a card or a gap row is being dragged, the 候选池 lights up as the place to drop it.
   const [dragging, setDragging] = useState(false);
   const [over, setOver] = useState(false);
   const [pool, setPool] = useState<Opportunity[]>(load);
@@ -287,13 +255,10 @@ export function GapBoard({ data, onLocate, onReveal }: {
   const inPool = new Set(pool.map((o) => o.key));
   const flip = (item: Opportunity) => setPool(inPool.has(item.key) ? pool.filter((o) => o.key !== item.key) : [...pool, item]);
   const add = (item: Opportunity) => { if (!inPool.has(item.key)) setPool([...pool, item]); };
-  // Both buttons always work (query 2026-1022 1809): with an empty pool the previews start from the best-ranked
-  // openings of what is on screen, marked as a suggestion, and one click puts them in the pool.
   const suggested = [...shown].sort((a, b) => (b.base + b.reach) - (a.base + a.reach)).slice(0, 6);
   const fromPool = pool.length > 0;
   const subject = fromPool ? pool : suggested;
   const proposal = subject.slice(0, MAX_PROPOSAL);
-  // 一期：导出统一为带水印 PDF（2026-12-02），不再提供可编辑的 Word。
   const [saved, setSaved] = useState("");
   const [saving, setSaving] = useState("");
   async function save(markdown: string, name: string) {
@@ -308,7 +273,6 @@ export function GapBoard({ data, onLocate, onReveal }: {
   const byKey = new Map([...all.blank, ...all.issue, ...all.combo].map((o) => [o.key, o]));
   const toggleIn = (o: Opportunity) => (inPool.has(o.key) ? flip(o) : add(o));
   const addAll = (list: Opportunity[]) => setPool((old) => [...old, ...list.filter((o) => !old.some((p) => p.key === o.key))]);
-  // Points in the chart are SVG, where native drag-and-drop is unreliable: they drag by pointer, with a ghost.
   const [ghost, setGhost] = useState<{ items: Opportunity[]; x: number; y: number } | null>(null);
   const carried = useRef<Opportunity[]>([]);
   const overTarget = (x: number, y: number) => Boolean(document.elementFromPoint(x, y)?.closest(".atlas-pool, .pool-dropbar"));

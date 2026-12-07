@@ -1,11 +1,3 @@
-/**
- * Project-relation sectors by NSFC department, then by application code (query 2026-10-10).
- *
- * Every department that has projects keeps its own sector, however small; only a large
- * department is subdivided by its leading codes, and its small codes merge within that
- * department, never across departments. A code whose first letter is no NSFC department is kept
- * apart for checking, and projects without a code are counted, not hidden.
- */
 export const DEPARTMENTS: Record<string, [string, string]> = {
   A: ["数理科学部", "#b45309"], B: ["化学科学部", "#a21caf"], C: ["生命科学部", "#047857"], D: ["地球科学部", "#4d7c0f"],
   E: ["工程与材料科学部", "#c2410c"], F: ["信息科学部", "#0e7490"], G: ["管理科学部", "#1d4ed8"], H: ["医学科学部", "#be123c"],
@@ -14,9 +6,7 @@ export const DEPARTMENTS: Record<string, [string, string]> = {
 export const UNKNOWN = "代码未知";
 export const UNCHECKED = "代码待核对";
 
-/** A department with at least this many projects is split into its leading codes. */
 const SPLIT_AT = 24;
-/** At most this many code sectors per department; a code needs this share of its department. */
 const MAX_CODES = 5;
 const MIN_SHARE = 0.08;
 const MIN_CODE = 6;
@@ -26,7 +16,6 @@ export type DepartmentCount = { dept: string; name: string; color: string; count
 
 const CODE = /^([A-Z])(\d{2})/;
 
-/** "H27" for a recognised code, UNCHECKED for an unknown department letter, UNKNOWN without a code. */
 export function codeOf(code?: string | null): { dept: string; code: string } {
   const match = CODE.exec(code ?? "");
   if (!match) return { dept: UNKNOWN, code: UNKNOWN };

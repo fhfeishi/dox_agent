@@ -8,11 +8,6 @@ import { escapeHtml } from "./exportFormat";
 
 export { downloadText, downloadUrl, escapeHtml } from "./exportFormat";
 
-/**
- * Render Markdown to an HTML string using the existing React renderer.
- * Browser-only; uses `react-dom/client` (already bundled) instead of `react-dom/server`,
- * which would add ~200KB to the main chunk.
- */
 export function markdownToHtml(text: string): string {
   const container = document.createElement("div");
   const root = createRoot(container);
@@ -26,12 +21,10 @@ export function markdownToHtml(text: string): string {
     );
   });
   const html = container.innerHTML;
-  // Unmount outside the render pass to avoid React's sync-unmount warning.
   queueMicrotask(() => root.unmount());
   return html;
 }
 
-/** Open the text in a new tab. Markdown is rendered to HTML; plain text stays `pre-wrap`. */
 export function openTextInNewTab(text: string, title: string, markdown = false) {
   const body = markdown ? markdownToHtml(text) : `<pre>${escapeHtml(text)}</pre>`;
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><title>${escapeHtml(title)}</title>

@@ -54,13 +54,7 @@ def config():
             value = value.get_secret_value()
         return env.get(name) or value
 
-    # 资料审查的型号也由「系统管理 → 模型接入」定（2026-12-02）：三类任务同一处配置，
-    # 不再靠 REVIEW_MODEL_NAME 这种只能改 .env 的隐式开关。显式设了 REVIEW_MODEL_* 仍优先，
-    # 保留给需要单独接一台审查模型的部署。
-    # 用户自己配的优先（设计 §7.8）；没配就回落全局那份。
     chosen = task_models.choice(settings.state_dir, "review", CURRENT_USER.get())
-    # 思考模式跟这一类任务的设置走（2026-12-03 用户定：默认开）。显式 REVIEW_MODEL_* 换过型号时
-    # 仍按目录里这个任务的选择发字段，供应商不认就会忽略，不会因此失败。
     wanted = task_models.thinking(settings.state_dir, "review", CURRENT_USER.get())
     catalogued = providers.resolve(*chosen)
     provider_key = ""
@@ -110,7 +104,6 @@ class Client:
         self.transport = transport
 
     def ask(self, stage, data):
-        # One bad reply or dropped connection should not end a multi-step review.
         try:
             return self._ask(stage, data)
         except TransientModelError:
@@ -142,10 +135,8 @@ class Client:
                 {"role": "user", "content": redact(json.dumps(data, ensure_ascii=False))},
             ],
         }
-        # 思考开关：qwen 是 enable_thinking，DeepSeek 是 thinking.type；没有开关的供应商为空。
         payload.update(c.get("thinking") or {})
         try:
-            # Direct like every model call: the system proxy is never used (user, 2026-10-20).
             with httpx.Client(timeout=min(c["timeout"], remaining), transport=self.transport,
                               trust_env=False) as http:
                 response = http.post(

@@ -5,18 +5,10 @@ export type SessionExportMeta = {
   title?: string;
   corpusName?: string;
   taskName?: string;
-  /** ISO timestamp; injected for deterministic tests. */
   exportedAt?: string;
-  /**
-   * 诊断信息（2026-12-04）：模型、思考设置、每轮耗时与检索范围。
-   *
-   * 原来这些单独下一个 JSON，绕过服务端、没有水印、也不受导出清单管理——一个能随手转发的
-   * 原件。现在并进会话 PDF 的附录：同一个出口、同一层水印、同一份记录。
-   */
   diagnostics?: { label: string; value: string }[];
 };
 
-/** Pure Markdown serialization of a whole session. Only completed answers are exported. */
 export function sessionToMarkdown(meta: SessionExportMeta, turns: Turn[]): string {
   const done = turns.filter((turn) => turn.outcome === "completed" && turn.answer);
   const stamp = meta.exportedAt ?? new Date().toISOString();
@@ -41,17 +33,11 @@ export function sessionToMarkdown(meta: SessionExportMeta, turns: Turn[]): strin
   return [header, ...blocks].join("\n\n---\n\n") + appendix + "\n";
 }
 
-/** 会话导出文件名（内容由服务端渲染成带水印 PDF）。 */
 export function sessionExportName(meta: SessionExportMeta): string {
   const base = sanitizeFileName(meta.title || "") || "dox-session";
   return `${base}-${fileStamp(meta.exportedAt)}.pdf`;
 }
 
-/**
- * 会话的技术信息（2026-12-04）：模型、范围、每轮用了哪个模型。
- *
- * 这些原来在「导出诊断 JSON」里。并进 PDF 之后仍然是同一批事实，只是不再另开一个无水印的出口。
- */
 export function sessionDiagnostics(turns: Turn[], taskName?: string): { label: string; value: string }[] {
   const done = turns.filter((turn) => turn.outcome === "completed");
   const models = [...new Set(done.map((turn) => turn.runInfo?.model).filter(Boolean))] as string[];

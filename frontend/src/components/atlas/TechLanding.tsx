@@ -11,14 +11,6 @@ import { fitChart } from "./chartFrame";
 
 const GAP = 40; // between columns, as BoxTree draws them
 
-/**
- * 01 关键技术 (query 2026-1030 1624; named 技术落点 until 1747): from a domain down to its technologies — 技术体系 › 研究方向 › 主题 ›
- * 技术条目 — each with its maturity and the basis for it, and a technology's file: its project and that
- * project's 问题 / 技术 / 成果 / 场景. Those four are recorded per project, not per technology, so the file says
- * "同一项目"; linking one technology to the problem it solves is not in the data yet.
- * Two readings of the same tree: 逐层展开, a tree that opens to the right like 五级谱系 (query 2026-11-02 17:09,
- * it replaced four column panes), and 成熟度矩阵 (system × level).
- */
 type Tree = DomainTree["systems"];
 type Node = Tree[number] | Tree[number]["directions"][number] | Tree[number]["directions"][number]["themes"][number];
 type Hit = { it: TreeProject["items"][number]; p: TreeProject; idx: number };
@@ -80,7 +72,6 @@ function ItemButton({ hit, on, onItem, level = true }: { hit: Hit; on: boolean; 
   </button>;
 }
 
-/** 领域 › 技术体系 › 研究方向 › 主题 › 技术条目, each level largest first. */
 function TechTree({ name, items, systems, onItem }: { name: string; items: number; systems: Tree; onItem: (pid: string, idx: number) => void }) {
   const byItems = <T extends Node>(nodes: T[]) => nodes.map((n, i) => ({ n, i })).sort((a, b) => flat(b.n).length - flat(a.n).length);
   const root: BoxNode = { key: "root", name, count: `${items} 条`, children: byItems(systems).map(({ n: s, i: si }) => ({
@@ -94,20 +85,13 @@ function TechTree({ name, items, systems, onItem }: { name: string; items: numbe
       })),
     })),
   })) };
-  // As 五级谱系: the first visit opens the largest branch down to its 主题 (four columns); the
-  // technologies of a 主题 are the explicit next step.
   const first: string[] = [];
   for (let n: BoxNode | undefined = root.children?.[0]; n && first.length < 2; n = n.children?.[0]) first.push(n.key);
   const [path, setPath] = useState(first);
-  // The window takes the room the page has left (query 2026-11-04): it used to be a fixed 420 px in
-  // a 1020 px window, which left the drawing small and most of the screen empty.
   const frame = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(520);
-  // Column widths follow the window's width; the height only decides how tall the rows are.
   const [widthScale, setWidthScale] = useState(1);
-  // The drawing's labels follow the page's type scale (2K/4K step --text-body up).
   const [font, setFont] = useState(14);
-  // Base column widths at 14 px; they grow with the type so 4K labels are not clipped.
   const widths = [180, 240, 240, 240, 300].map((w) => w * (font / 14));
   useLayoutEffect(() => {
     const el = frame.current;
@@ -118,19 +102,7 @@ function TechTree({ name, items, systems, onItem }: { name: string; items: numbe
       setHeight((old) => (Math.abs(old - next) < 1 ? old : next));
       const body = parseFloat(getComputedStyle(el).getPropertyValue("--text-body")) || 14;
       setFont((old) => (Math.abs(old - body) < 0.5 ? old : body));
-      // Only the columns actually shown count: 领域 + the levels the path has opened (at least 主题),
-      // and 技术条目 once a 主题 is opened. Counting all five made the base too wide, so the columns
-      // shrank while the type grew — which is what truncated the names.
       const shown = Math.min(widths.length, 4 + (path[3]?.startsWith("i:") ? 1 : 0));
-      // Fit the columns to the room exactly (minus ZoomPan's 16 px padding): when the drawing is
-      // wider than the window the fit scales by width and the height goes unused — which is what
-      // left the tree at 94% with empty space below it.
-      // Fit the drawing to the window's width exactly: BoxTree pads 8 px each side and ZoomPan
-      // another 16, so the drawing must be that much narrower than the window. When the drawing is
-      // wider the fit scales by width and the height goes unused (the tree stayed at 95%).
-      // The drawing's own width is `8 + Σ(column widths + gaps) + 8` (BoxTree), and ZoomPan fits it
-      // into `clientWidth - 16`. Solve for the column scale directly instead of approximating: any
-      // overshoot makes the fit scale by width, which wastes the height (the tree sat at 95%).
       const room = Math.max(320, box.clientWidth - 16);
       const gaps = GAP * (shown - 1);
       const nextScale = Math.min(2.2, Math.max(0.85,
@@ -152,8 +124,6 @@ function TechTree({ name, items, systems, onItem }: { name: string; items: numbe
 }
 
 function Matrix({ systems, item, onItem }: { systems: Tree; item: { pid: string; idx: number } | null; onItem: (pid: string, idx: number) => void }) {
-  // The card takes the room the page has left, as the tree does (query 2026-11-04); the table inside
-  // grows with it and its rows keep a comfortable height.
   const frame = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(480);
   useLayoutEffect(() => {
@@ -177,8 +147,6 @@ function Matrix({ systems, item, onItem }: { systems: Tree; item: { pid: string;
   const levels = rows.map((r) => levelsOf(r.n)), max = Math.max(1, ...levels.flat());
   const chosen = cell ? (cell.di === null ? systems[cell.si] : systems[cell.si]?.directions[cell.di]) : undefined;
   const list = chosen ? flat(chosen).filter(({ it }) => it.maturity === cell!.lv) : [];
-  // Head row, caption line and the 3 px gaps: what is left is shared by the rows, within a readable
-  // range, so the matrix fills the window without turning into slabs when a domain has few systems.
   const rowH = Math.round(Math.max(34, Math.min(96, (height - 74) / Math.max(1, rows.length))));
   return <div ref={frame} className="overflow-x-auto rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-3">
     <table className="w-full border-separate border-spacing-[3px] text-body" aria-label="技术体系 × 成熟度">

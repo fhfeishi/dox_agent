@@ -9,13 +9,10 @@ const POSTS = [
   { id: "leader", label: "部门领导" },
 ] as const;
 
-/** 调岗：改部门、科室、岗位；保存后立即按新归属判定。 */
 export function MoveUserDialog({ row, onClose, onDone }: {
   row: AccountRow; onClose: () => void; onDone: () => void;
 }) {
   const [department, setDepartment] = useState(row.department_id ?? "robot");
-  // 空字符串 = 未分配科室。未分配科室的成员（例如原科室被停用）要保持未分配，
-  // 不能因为打开调岗对话框就被塞进第一个科室（2026-12-07）。
   const [section, setSection] = useState(row.section_id ?? "");
   const [post, setPost] = useState(row.post ?? "member");
   const [busy, setBusy] = useState(false);
@@ -25,7 +22,6 @@ export function MoveUserDialog({ row, onClose, onDone }: {
   const save = async () => {
     setBusy(true); setError("");
     try {
-      // 部门领导不挂科室：传 null，由后端按岗位收口。
       await patchAccount(row.username, {
         post, department_id: department, section_id: isLeader ? null : section || null });
       onDone(); onClose();
@@ -40,7 +36,6 @@ export function MoveUserDialog({ row, onClose, onDone }: {
       <select aria-label="部门" className="mt-1 w-full rounded-md border border-[var(--hairline-strong)] px-2 py-1.5 text-body"
         value={department} onChange={(e) => {
           setDepartment(e.target.value);
-          // 只有当原科室不属于新部门时才清空，否则保留（用户可能只是想改部门）。
           const ids: string[] = sectionsOf(e.target.value).map(([id]) => id);
           if (!ids.includes(section)) setSection("");
         }}>

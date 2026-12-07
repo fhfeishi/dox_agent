@@ -16,12 +16,8 @@ import { useLayout } from "../layout";
 
 const KIND_LABEL: Record<string, string> = { fund: "基金报告库", demo: "演示库", unknown: "资料库" };
 type View = "target" | "timeline" | "relations" | "files";
-// 资料文件 first and opened by default (query 2026-1014 1642); 技术研判 was 四维浏览.
-// 年度分布 is a view of its own again beside the others (query 2026-1015 1714).
-// “资料文件” was renamed 资料管理 (query 2026-1019 1458).
 const VIEWS: [View, string][] = [["files", "资料管理"], ["target", "技术研判"], ["timeline", "年度分布"], ["relations", "项目关系"]];
 
-/** Corpus main-area view: 资料管理（增删改查）与技术研判、年度分布、项目关系。 */
 export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose: () => void }) {
   const profile = useAccessProfile();
   const {
@@ -59,7 +55,6 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
   }, [corpus?.description]);
 
   if (!corpus) return <p role="status" className="p-6">资料库正在读取或已不可用。<button onClick={onClose}>返回资料库列表</button></p>;
-  // 跨部门整库拒绝：连条目、计数、搜索框都不出现（设计 §6.4）。
   if (corpus.department_id && profile?.department_id && corpus.department_id !== profile.department_id) {
     return <NoAccess library={corpus.name} />;
   }
@@ -198,8 +193,6 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
   );
 }
 
-/** One menu for everything that changes a library (query 2026-1013 1522), instead of a row of buttons.
- * Only the administrator has it: choosing libraries for a conversation lives in the composer (query 2026-1030). */
 function ManageMenu({ corpus, busy, onRename, onDescribe, run, onClose }: {
   corpus: CorpusInfo; busy: boolean; onRename: () => void; onDescribe: () => void;
   run: (action: () => Promise<void>) => Promise<void>; onClose: () => void;
@@ -245,10 +238,6 @@ function ManageMenu({ corpus, busy, onRename, onDescribe, run, onClose }: {
   </div>;
 }
 
-/**
- * 文件级整理与只读对照, folded under 技术研判. Its lists run to thousands of entries, so they are built
- * only once it is opened (前端审查 O4), not hidden in the page from the start.
- */
 function FileLevel({ corpusId }: { corpusId: string }) {
   const [open, setOpen] = useState(false);
   return <details className="mt-5" onToggle={(e) => setOpen(e.currentTarget.open)}>

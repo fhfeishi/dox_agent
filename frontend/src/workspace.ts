@@ -4,11 +4,8 @@ import type { Options } from "./api";
 import { createBranch as makeBranch, deepCopy, trimBranches, type Branch } from "./branches";
 
 export type Saved<T = Record<string, unknown>> = { id: string; revision: number; title: string; data: T; updated_at?: string; source_status?: string;
-  /** The account that first saved it; "" for sessions saved before authorship was recorded. */
   created_by?: string };
-/** U1.2: `task_id` binds a session to one task; it lives next to `options`, not inside it. */
 export type SessionData = { turns: Turn[]; options: Options; archived?: boolean; pinned?: boolean; branches?: Branch[]; task_id?: string; task_version?: number; corpus_id?: string; corpus_confirmed?: boolean; corpus_ids?: string[]; source_session_id?: string; source_turn_index?: number;
-  /** Started in 资料管理 · 分析工作区 (query 2026-1020 1719): listed as 资料分析（精准问答） and reopened there. */
   origin?: SessionOrigin };
 export type SessionOrigin = "workspace";
 export const DEFAULT_TASK_ID = "task1";
@@ -146,15 +143,11 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
       data: { ...existing?.data, turns, options, branches,
         task_id: taskIdRef.current, task_version: taskVersionRef.current, corpus_id: corpusIdRef.current, corpus_confirmed: corpusConfirmedRef.current,
         corpus_ids: [...corpusIdsRef.current], origin: originRef.current } };
-    // Opening a session restores it into these states; that is not a change and is not saved back
-    // (节点审查 B3: merely viewing a page rewrote the session and raced other viewers).
     if (existing && next.title === existing.title && JSON.stringify(next.data) === JSON.stringify(existing.data)) return;
     pending.current = next;
     const timer = setTimeout(() => { void flush().catch(() => undefined); }, 500);
     return () => clearTimeout(timer);
   }, [turns, options, branches, active, loaded]);
-  /** `task` binds the session created from the task picker (U1.2); omitted means keep the stored one.
-   * `origin` marks a new session started in the analysis workspace. */
   async function select(id?: string, task?: string, corpus?: string, version?: number, origin?: SessionOrigin) {
     await flush();
     const item = sessionsRef.current.find(session => session.id === id);
@@ -163,7 +156,6 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
     taskIdRef.current = nextTask; setTaskId?.(nextTask);
     taskVersionRef.current = version ?? item?.data.task_version; setBoundTaskVersion(taskVersionRef.current);
     originRef.current = item ? item.data.origin : origin;
-    // Existing sessions restore their binding; a new session gets an unconfirmed candidate.
     const binding = item
       ? restoreCorpusSelection(item.data.corpus_id, item.data.corpus_ids, item.data.corpus_confirmed)
       : restoreCorpusSelection(corpus ?? "", corpus ? [corpus] : [], Boolean(corpus));
@@ -171,8 +163,6 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
     corpusIdsRef.current = binding.corpusIds; setCorpusIds?.(binding.corpusIds);
     corpusConfirmedRef.current = binding.confirmed; setCorpusConfirmed?.(binding.confirmed);
     activeRef.current = next; setActive(next); localStorage.setItem("dox-agent-session", next);
-    // The caller may save the new scope before React effects run. Keep save refs
-    // on the selected session so it cannot inherit the previous conversation.
     turnsRef.current = item ? restoreTurns(item.data.turns) : [];
     branchesRef.current = item?.data.branches ?? [];
     setTurns(turnsRef.current);
@@ -183,7 +173,6 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
       optionsRef.current = emptyOptions; setOptions(emptyOptions);
     }
   }
-  /** U5: snapshot the tail as a branch and hand back the truncated history; no new session. */
   async function branchInPlace(index: number) {
     const snapshot = makeBranch(turnsRef.current, index, branchesRef.current, optionsRef.current);
     const { branches: kept, trimmed } = trimBranches([...branchesRef.current, snapshot]);
@@ -192,7 +181,6 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
     return { history: deepCopy(origin.history), options: origin.options, branch: snapshot, trimmed };
   }
   function viewBranch(id: string) { return branchesRef.current.find(branch => branch.id === id) ?? null; }
-  /** Make a branch the main timeline; save the current main back as a branch unless it is empty. */
   async function restoreBranch(id: string) {
     const target = branchesRef.current.find(branch => branch.id === id);
     if (!target) return null;
@@ -208,9 +196,7 @@ export function useWorkspace(turns: Turn[], options: Options, setTurns: Dispatch
     await saveNow(restored, restoredOptions, next);
     return restored;
   }
-  /** U9: drop a session for good; deleting the active one falls back to the next visible session. */
   async function remove(id: string) {
-    // A queued PUT may otherwise recreate this row after DELETE has completed.
     await flush();
     await workspaceDelete(`/api/workspace/sessions/${id}`);
     if (pending.current?.id === id) pending.current = null;

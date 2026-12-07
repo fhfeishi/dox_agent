@@ -12,7 +12,6 @@ export type MapView = { x: number; y: number; k: number };
 type Bounds = { left: number; right: number; top: number; bottom: number };
 const HOME: MapView = { x: 0, y: 0, k: 1 };
 
-/** Display coordinates only: callers keep their data, statistics and hit targets. */
 export function usePanZoom(
   svg: RefObject<SVGSVGElement | null>,
   bounds: Bounds,
@@ -135,8 +134,6 @@ export function usePanZoom(
         Math.hypot(event.clientX - d.startX, event.clientY - d.startY) <= 5
       )
         return;
-      // Capture only a confirmed pan. Capturing on down retargets a node's click
-      // to the SVG and prevents 02's click-to-expand gesture.
       if (!d.moved) svg.current?.setPointerCapture(event.pointerId);
       d.moved = true;
       const a = point(d.x, d.y),

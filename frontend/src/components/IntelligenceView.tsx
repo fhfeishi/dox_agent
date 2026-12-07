@@ -20,13 +20,11 @@ export function IntelligenceView() {
   const [templateVersion, setTemplateVersion] = useState<number | undefined>(0);
   const templates = useQuery({ queryKey: ["templates", "published"], queryFn: () => fetchTemplates() });
   const chosenCorpus = corpus || corpusIds[0] || [...corpora].filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0]?.id || "";
-  // 对照资料库的范围要如实说明：整库对照只检索可读的那部分，跨科室的检索不到。
   const pickedCorpusName = [...corpora].find((item) => item.id === chosenCorpus)?.name;
   const libraryDocs = useDocuments(Boolean(pickedCorpusName), pickedCorpusName);
   const readableDocs = libraryDocs.documents.filter((doc) => doc.readable !== false).length;
   const allDocs = libraryDocs.documents.length;
   const purposes = useQuery({ queryKey: ["intelligence", "purposes"], queryFn: ({ signal }) => fetchIntelligencePurposes(signal) });
-  // Choosing a purpose takes up its template; another template can still be chosen afterwards.
   async function choosePurpose(key: string) {
     const chosen = purposes.data?.find((item) => item.key === key);
     setPurpose(key);
@@ -122,7 +120,6 @@ export function IntelligenceView() {
       {error ? <p role="alert" className="rounded-lg bg-red-50 p-4 text-body text-red-800">{error}</p> : null}
       {busy ? <GenerationProgress status="generating" stage_label={busy} /> : null}
       <div className="flex flex-wrap items-center gap-4"><Button disabled={Boolean(busy) || !inputs.length || !chosenCorpus || !template.trim()} onClick={() => void analyze()}>生成分析报告</Button><p role="status" className="text-body text-[var(--steel)]">{busy || (!inputs.length
-        // The button is disabled from the first visit; say what is missing instead of only what happens after.
         ? "先选择外部材料，再生成报告。" : !template.trim() ? "请先确认报告模版。" : "完成后自动保存到报告中心")}</p>{resultId ? <Button variant="ghost" onClick={() => showInspector({ kind: "artifact", artifactId: resultId })}>查看本次报告</Button> : null}</div>
     </div>
   </section>;

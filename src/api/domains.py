@@ -145,7 +145,6 @@ def domain_payload(info, library: dict, tree: dict, scenes_record: dict, blanks:
                         "directions": sorted(directions, key=lambda d: -d["items"])})
     systems.sort(key=lambda s: -s["items"])
 
-    # Scene × system by project: scenes and lineage items do not share item ids (see the docstring).
     project_systems: dict[str, set[str]] = defaultdict(set)
     for key, item in items.items():
         if owner.get(key):
@@ -168,7 +167,6 @@ def domain_payload(info, library: dict, tree: dict, scenes_record: dict, blanks:
     if len(scenes) >= 3:
         for system in systems:
             holders = [s for s in scenes if system["name"] in s["systems"]]
-            # A system the domain already uses in at least three scenes, missing from this one.
             if len(holders) >= 3:
                 combos += [{"scene": s["name"], "system": system["name"], "used_in": len(holders), "scenes": len(scenes)}
                            for s in scenes if system["name"] not in s["systems"] and s["projects"]]
@@ -189,7 +187,6 @@ def domain_payload(info, library: dict, tree: dict, scenes_record: dict, blanks:
         "by_year": by_year, "systems": systems, "scenes": scenes,
         "dimension_evidence": {key: value["evidence_projects"] for key, value in evidence.items()},
         "open_issues": open_issues, "solved_issues": solved, "blanks": blank_nodes, "combos": combos[:40],
-        # Without a lineage review there is no list of uncovered technologies: unknown, not zero.
         "blanks_checked": bool(blanks.get("nodes")),
         "top_funded": [{"title": p.get("title") or "", "number": p.get("number") or "", "unit": p.get("unit") or "",
                         "year": p.get("start_year"), "amount": round(value, 1)} for value, p in top],
@@ -251,7 +248,6 @@ def lineage_tree(info, library: dict, tree: dict) -> dict:
             systems.append({**node("未归入体系" if unplaced else category.get("name") or "", keys,
                                    "谱系生成时没有归入任何技术体系的条目" if unplaced else category.get("plain") or ""),
                             "unplaced": unplaced, "directions": sorted(directions, key=lambda d: -d["items"])})
-    # Placed systems by size; the unplaced branch always last.
     systems.sort(key=lambda s: (s["unplaced"], -s["items"]))
     return {"id": info.id, "name": info.name.removeprefix(PREFIX), "items": len(items), "systems": systems}
 
@@ -276,7 +272,6 @@ def install(app, ctx):
             tree = await lineage.read(info, library)
             scenes = await read_hierarchy(info, library)
             sources.append((info, library, tree, scenes, await asyncio.to_thread(read_json, info, "lineage_blanks.json")))
-        # 01 and its page headline use the same approved-award measure; missing awards stay unknown.
         scope = "project_total"
         domains = [domain_payload(info, library, tree, scenes, blanks, scope)
                    for info, library, tree, scenes, blanks in sources]

@@ -30,9 +30,7 @@ from .knowledge import tokens
 _BASE64_IMAGE = re.compile(r"data:image/[^;,]{0,80};base64,[A-Za-z0-9+/=]+", re.IGNORECASE)
 _MARKDOWN_HEADING = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*$")
 _HEADING_KINDS = frozenset({"title", "heading"})
-# Plan L2: tables/code/formulas are kept whole, never split across chunks.
 _ATOMIC_KINDS = frozenset({"table", "code", "formula", "equation", "image"})
-# Generic terms that must not create "coverage" on their own (D-L6 no-match judgement).
 _QUERY_STOP = frozenset({
     "的是", "是什么", "什么", "哪些", "哪个", "如何", "怎么", "怎样", "可以", "是否", "以及", "并且",
     "或者", "因为", "所以", "进行", "相关", "情况", "问题", "方面", "领域", "一个", "一种", "当前",
@@ -46,15 +44,15 @@ _QUERY_STOP = frozenset({
 class RetrievalConfig:
     """集中检索参数（D-L6）。``~`` 标记未校准，须由评测校准后才能当结论使用。"""
 
-    report_recall_m: int = 40  # ~ Layer A 报告级召回数（报告数少时近乎全覆盖）
-    per_doc_cand: int = 4  # 每报告保留的候选 chunk
-    per_doc_top_m: int = 3  # ~ 报告评分取自身前 m 个 chunk
+    report_recall_m: int = 40
+    per_doc_cand: int = 4
+    per_doc_top_m: int = 3
     rrf_k: int = 60
-    question_weight: float = 1.0  # q0 权重
-    keyword_weight: float = 0.8  # 规则补查询权重
-    min_term_cover: float = 0.3  # ~ 全局无匹配 + 逐文档绝对下限
-    rel_cover: float = 0.5  # 固定默认，仅观察（D-L10 逐文档相对阈值）
-    generic_df_ratio: float = 0.35  # 固定默认，仅观察（chunk 语料 DF 泛词判定）
+    question_weight: float = 1.0
+    keyword_weight: float = 0.8
+    min_term_cover: float = 0.3
+    rel_cover: float = 0.5
+    generic_df_ratio: float = 0.35
     min_reports: dict[str, int] = field(
         default_factory=lambda: {"task1": 1, "task2": 2, "task3": 3, "task4": 3}
     )
@@ -97,7 +95,6 @@ class ReportDoc:
     pi: str = ""
     rel_path: str = ""
     origin: str = ""
-    # 2026-11-09: which source the project fields came from, so a report can say so honestly.
     scheme: str = ""
     fact_basis: str = "filename"
 
@@ -107,21 +104,20 @@ class SelectedReport:
     doc: ReportDoc
     score: float
     term_cover: float
-    chunks: list[Chunk]  # 可引用集 = per_doc_cand（RRF 降序）；评分仅用 top_m
-    corpus_id: str = ""  # KB-4a: owning corpus for cross-corpus citations
+    chunks: list[Chunk]
+    corpus_id: str = ""
 
 
 @dataclass
 class RetrievalResult:
     reports: list[SelectedReport]
     matched: bool
-    reason: str = ""  # "" | "no_reports" | "direct"
-    partial: bool = False  # 命中但不足该任务的 MIN_REPORTS（D-L4 coverage_partial 场景）
+    reason: str = ""
+    partial: bool = False
     candidates: int = 0
     year_window: tuple[int, int] | None = None
-    # The chosen window held no project, so the search ran over every year instead (query 2026-1021).
     year_relaxed: bool = False
-    specific: tuple[str, ...] = ()  # D-L10 净化后的实词，供 L6 覆盖缺口判定
+    specific: tuple[str, ...] = ()
 
 
 def strip_base64(text: str) -> str:
@@ -309,7 +305,6 @@ def select_reports(
 ) -> RetrievalResult:
     """两级检索主路径：报告级召回 → 报告内 chunk 精排 → 报告评分 → 去重 → 选报告。"""
     config = config or RetrievalConfig()
-    # Explicit project years constrain candidates before ranking; they are not topic terms.
     period = re.search(r"(?<!\d)((?:19|20)\d{2})\s*[—–~～至到-]\s*((?:19|20)\d{2})(?!\d)", query)
     search_query = query[:period.start()] + query[period.end():] if period else query
     terms = _query_terms(search_query)
@@ -322,9 +317,6 @@ def select_reports(
         if windowed:
             docs = windowed
         else:
-            # 点选提问的时间维度 (query 2026-1021): a window with no project would end the turn with
-            # "没有匹配的报告" for a library whose projects simply ended earlier. Search every year
-            # instead and let the answer say the window came up empty.
             relaxed = True
     if not terms:
         return RetrievalResult(reports=[], matched=False, reason="direct")
@@ -333,16 +325,11 @@ def select_reports(
     queries = [terms]
     queries.extend(extra for extra in (_query_terms(text) for text in extra_queries or []) if extra)
 
-    # S3: Layer A 的 BM25 查询词用全部查询的并集，避免只命中扩展查询的报告被漏。
     layer_a_terms = list(dict.fromkeys(term for query_terms in queries for term in query_terms))
     corpus = [tokens(report_index_text(doc)) or ["_empty_"] for doc in docs]
     scores = [float(value) for value in BM25Plus(corpus).get_scores(layer_a_terms)]
     recalled = [docs[index] for index in
                 sorted(range(len(docs)), key=lambda i: (-scores[i], i))[: max(1, config.report_recall_m)]]
-    # A weak title match must not hide a document whose evidence occurs only in its body.
-    # Keep every lexical body candidate until the shared chunk ranking; an early top-k here
-    # would recreate the same false negative at a different layer.
-    # Tokenize each current chunk once; reuse for body recall and BM25 ranking.
     current_tokens = {chunk.chunk_id: tokens(chunk.text) or ["_empty_"]
                       for doc in docs for chunk in chunks_by_doc.get(doc.doc_id, [])
                       if chunk.version == doc.version}
@@ -359,14 +346,10 @@ def select_reports(
     def retry_full_corpus() -> RetrievalResult | None:
         if len(recalled) == len(docs):
             return None
-        # Title/heading recall can omit a document whose only match is in its body.
-        # Pay for a full chunk pass only when the bounded pass would say "no match".
         return select_reports(chunks_by_doc, reports, query,
                               config=replace(config, report_recall_m=len(docs)), task_id=task_id,
                               allowed_doc_ids=allowed_doc_ids, extra_queries=extra_queries)
 
-    # Layer B：在候选报告池内做一次 chunk 级精排，RRF 的 rank 是**池内全局排名**。
-    # 若改为“每文档各自排名”，每个文档第 1 名都会得到相同 RRF，无法区分强弱命中。
     pool = [chunk for doc in recalled for chunk in chunks_by_doc.get(doc.doc_id, [])
             if chunk.version == doc.version]
     chunks_by_id = {chunk.chunk_id: chunk for chunk in pool}
@@ -380,10 +363,6 @@ def select_reports(
             query_set = set(query_terms)
             values = [float(value) for value in bm25.get_scores(query_terms)]
             ranked = sorted(range(len(pool)), key=lambda i: (-values[i], i))
-            # BM25Plus adds a delta, so non-matching chunks still score > 0; require real
-            # token overlap (planner: no arbitrary 2-gram intersection).
-            # A long report must not consume the global cutoff before other reports compete.
-            # Retain each report's best evidence; the final report limit bounds output.
             hits = [i for i in ranked if query_set & set(pool_tokens[pool[i].chunk_id])]
             for rank, position in enumerate(hits, 1):
                 chunk_id = pool[position].chunk_id
@@ -396,8 +375,6 @@ def select_reports(
         per_doc[doc.doc_id] = sorted(per_doc.get(doc.doc_id, []),
                                      key=lambda cid: (-fused[cid], cid))[: config.per_doc_cand]
 
-    # D-L10：泛词按「文档级 chunk-DF」判定（词出现在某报告任一 chunk 即计入该报告），
-    # N = 候选报告数；实测 应用1.00/人工0.91/医疗0.34 → 仅 >=GENERIC_DF_RATIO 时净化。
     doc_tokens: dict[str, set[str]] = {}
     for chunk in pool:
         doc_tokens.setdefault(chunk.doc_id, set()).update(pool_tokens[chunk.chunk_id])
@@ -408,12 +385,9 @@ def select_reports(
             document_frequency[token] = document_frequency.get(token, 0) + 1
     generic = {token for token, count in document_frequency.items()
                if count / total >= config.generic_df_ratio}
-    # 候选集中 DF=0 的词项（bigram 分词跨词边界产生的垃圾词，或库中不存在的主题词）
-    # 在任何候选文档里都不可回答，计入覆盖率分母会系统性压低 cover 并造成假无匹配。
     present = {token for token in layer_a_terms if document_frequency.get(token, 0) > 0}
     topics = _query_topics(" ".join([search_query, *(extra_queries or [])]), docs)
     if topics:
-        # 主题级判定：泛词与覆盖率都用完整主题词，主题的 DF 按「全部 bigram 同现」计。
         topic_freq = {
             topic: sum(1 for tokens_in_doc in doc_tokens.values()
                        if all(piece in tokens_in_doc for piece in tokens(topic)))
@@ -426,17 +400,15 @@ def select_reports(
     else:
         specific = [token for token in layer_a_terms if token not in generic and token in present]
         if not specific and not present:
-            # 全部实词在库中 DF=0：主题确实不存在，保持诚实的无匹配判定。
             return RetrievalResult(reports=[], matched=False, reason="no_reports", specific=())
-    broad = not specific  # 实词全是泛词的宽泛领域查询：跳过逐文档阈值，标 coverage_partial
+    broad = not specific
 
     scored: list[tuple[float, float, ReportDoc, list[str]]] = []
     for doc in recalled:
         candidates = sorted(per_doc.get(doc.doc_id, []), key=lambda cid: (-fused[cid], cid))
         if not candidates:
             continue
-        top = candidates[: config.per_doc_top_m]  # 评分只用 per_doc_top_m
-        # S6b: 覆盖率基于 per_doc_cand（含 heading/正文），按 specific 词项计算。
+        top = candidates[: config.per_doc_top_m]
         hit_tokens: set[str] = set()
         for cid in candidates:
             hit_tokens.update(pool_tokens[cid])
@@ -462,7 +434,7 @@ def select_reports(
     kept: list[SelectedReport] = []
     seen_projects: set[str] = set()
     for score, cover, doc, ids in ranked:
-        project = doc.project_no or doc.doc_id  # 同项目去重：保留分最高一篇
+        project = doc.project_no or doc.doc_id
         if project in seen_projects or cover < floor:
             continue
         seen_projects.add(project)
@@ -470,7 +442,6 @@ def select_reports(
                                    chunks=[chunks_by_id[cid] for cid in ids]))
     minimum = config.min_reports.get(task_id, config.min_reports.get("task1", 1))
     partial = broad or len(kept) < minimum
-    # D-L10 保底：不足 MIN_REPORTS 时按报告分补足并标 coverage_partial。
     for score, cover, doc, ids in ranked:
         if len(kept) >= minimum:
             break
@@ -481,8 +452,6 @@ def select_reports(
         kept.append(SelectedReport(doc=doc, score=score, term_cover=cover,
                                    chunks=[chunks_by_id[cid] for cid in ids]))
     limit = config.max_reports.get(task_id, config.max_reports.get("task1", 3))
-    # Select complementary evidence for multi-topic questions, instead of spending
-    # the entire report budget on several documents covering the same topic.
     chosen: list[SelectedReport] = []
     uncovered = set(specific)
     def gain(item):

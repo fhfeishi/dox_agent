@@ -37,8 +37,6 @@ def migrate(root: Path, *, dry_run: bool = False) -> list[dict]:
             for item in sorted(legacy.iterdir()):
                 destination = archive / item.name
                 if destination.exists():
-                    # A record already in the archive wins; the legacy copy is left in place so a
-                    # human can compare them instead of one silently overwriting the other.
                     skipped += 1
                     continue
                 if not dry_run:

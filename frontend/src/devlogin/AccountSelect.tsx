@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { accountLabel, fetchDevAccounts, type DevAccount } from "./api";
 
-/**
- * DEV ONLY — the login page's account field as a dropdown.
- *
- * Falls back to the original text input when the development switch is off (the request returns
- * 404), so the production login page is unchanged. The `?u=` parameter of an identity tab wins over
- * the remembered username, which is what makes "open in a new tab" preselect the right account.
- */
 export function AccountSelect({ initial, onChange }: { initial: string; onChange: (username: string) => void }) {
   const [accounts, setAccounts] = useState<DevAccount[] | null | undefined>(undefined);
-  // Read once: re-running on every keystroke would refetch the roster for each character.
   const first = useRef(initial);
   const change = useRef(onChange);
   change.current = onChange;
@@ -22,7 +14,6 @@ export function AccountSelect({ initial, onChange }: { initial: string; onChange
       if (!value?.length) return;
       const wanted = new URLSearchParams(window.location.search).get("u") || first.current;
       const match = value.find((account) => account.username === wanted && !account.disabled);
-      // `?u=` in an identity tab wins over the remembered name, so the field must be written back.
       if (match && match.username !== first.current) change.current(match.username);
       else if (!match) change.current(value.find((account) => !account.disabled)?.username ?? value[0].username);
     });

@@ -14,11 +14,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-# A fund project number: seven or eight digits, or the alphanumeric form (U21A20373, 81930055).
 NUMBER = re.compile(r"(?<![0-9A-Za-z])([0-9]{7,8}|[A-Za-z][0-9]{2}[A-Za-z][0-9]{5})(?![0-9A-Za-z])")
-# A year window in the file name: 2022_2025, 2022-2025, 2022–2025, 2020_2024.
 YEARS = re.compile(r"(20[0-9]{2})\s*[_\-–—~至]\s*(20[0-9]{2})")
-# The title part of a fund file name: after the last year/number token, without the extension.
 TITLE = re.compile(r"(?:20[0-9]{2}[_\-–—~]*){1,2}.*?[_\-–—~]([^_\-–—~]{4,})\.(?:pdf|md|txt)$",
                    re.IGNORECASE)
 
@@ -41,7 +38,6 @@ def anchors_for(rel: str) -> list[dict]:
             found.append({"anchor": year, "kind": "year"})
     title = TITLE.search(name)
     if title:
-        # A long title is enough to be distinctive; keep the head so an OCR line break cannot hide it.
         fragment = _normalize(title.group(1))[:12]
         if len(fragment) >= 4:
             found.append({"anchor": fragment, "kind": "title"})

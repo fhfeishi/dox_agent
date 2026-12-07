@@ -1,11 +1,4 @@
 import type { Scope } from "./api";
-/**
- * 成果周期总结 (query 2026-1013 1637; in 成果 since 2026-1015 1142): analysis reports and review tasks of a time period. The server
- * picks the items by their real dates over every record (节点审查 A5, `/api/summaries/facts`),
- * counts repeated reviews of one application once (A4), each account its own work (query 2026-1023
- * 1044); this module turns that into the lists, the one-line summary and the domain tally.
- */
-// One set of rolling windows ending today (query 2026-1014 1716); the server counts them.
 export type Period = "week" | "month" | "quarter" | "half" | "year";
 export const PERIODS: { key: Period; label: string }[] = [
   { key: "week", label: "一周内" }, { key: "month", label: "一个月内" }, { key: "quarter", label: "一个季度内" },
@@ -32,7 +25,6 @@ export type WorkSummary = {
 
 const STATE = { 已完成: "done", 未完成: "failed", 进行中: "active" } as const;
 
-/** The period's items newest first, with counts by kind, state and domain. */
 export function fromFacts(facts: Facts): WorkSummary {
   const items: WorkItem[] = [
     ...facts.reports.map((r): WorkItem => ({ key: "a:" + r.id, kind: "report", id: r.id, title: r.title, type: r.kind, date: r.date,
@@ -50,7 +42,6 @@ export function fromFacts(facts: Facts): WorkSummary {
   };
 }
 
-/** One sentence for the period; it names counts and domains only, no judgement. */
 export function headline(summary: WorkSummary, label: string): string {
   if (!summary.items.length) return `${label}没有新的成果报告或审查任务。`;
   const parts = [summary.reports ? `${summary.reports} 份报告` : "", summary.reviews ? `${summary.reviews} 份申请书的审查` : ""].filter(Boolean);
@@ -59,14 +50,12 @@ export function headline(summary: WorkSummary, label: string): string {
   return `${label}共 ${parts.join("、")}${where ? `，主要涉及${where}` : ""}${open}。`;
 }
 
-/** The period counted on the server over every report and review (src/period_summary.py). */
 export async function fetchSummaryFacts(period: Period, scope: Scope, signal?: AbortSignal): Promise<Facts> {
   const response = await fetch(`/api/summaries/facts?period=${period}${scope === "all" ? "&scope=all" : ""}`, { signal });
   if (!response.ok) throw new Error("周期总结暂不可读");
   return response.json();
 }
 
-/** Writes the period's summary as a report in 报告中心 and returns it. */
 export async function createSummary(period: Period, scope: Scope): Promise<{ artifact_id: string }> {
   const response = await fetch("/api/summaries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ period, scope }) });
   const value = await response.json().catch(() => null);

@@ -16,7 +16,6 @@ import { Button, Pill } from "./ui";
 
 const TABS = { sys: "系统管理", aut: "授权管理", saf: "安全审计" } as const;
 
-/** 建号模板：模板只决定默认岗位与默认范围，落库后仍按（部门, 科室, 岗位）现算。 */
 const TEMPLATES = [
   { id: "leader", label: "部门领导", post: "leader", publicity: false },
   { id: "publicity", label: "科室成员-宣传管理", post: "member", publicity: true },
@@ -27,11 +26,6 @@ const TEMPLATES = [
 const time = (value: number) => new Date(value * 1000).toLocaleString("zh-CN", { hour12: false });
 const input = "rounded-md border border-[var(--hairline-strong)] bg-[var(--canvas)] px-2 py-1 text-caption";
 
-/**
- * 三员的控制台：系统管理员建号与开关，授权管理员审批，安全审计员只读事件。
- * 每个账户只看到自己那一个入口——不是禁用，是不渲染。
- */
-/** 审批时按需展开：标题、负责人、年份、方向、摘要（P0 现读，不建表）。 */
 function RequestBriefs({ docIds }: { docIds: string[] }) {
   const [briefs, setBriefs] = useState<DocBrief[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -70,13 +64,10 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const [section, setSection] = useState<"users" | "admins" | "org" | "mark" | "models">("users");
   const [mark, setMark] = useState<WatermarkConfig>({
     page: true, template: "{部门}-{科室}-{账户}", style: { ...DEFAULT_WATERMARK_STYLE },
-    // 与后端 DEFAULT_GRANT / DEFAULT_CLASSIFIED 一致；读到服务端配置后覆盖。
     grant: { enabled: true, date_format: "%Y.%m.%d", separator: " · " },
     classified: { text: "保密", color: [190, 60, 50], scale: 2.4, alpha: 0.1, angle_offset: 15 } });
   const [previewSecret, setPreviewSecret] = useState(false);
-  // 预览用谁的身份：默认当前管理员本人；勾上换成部门/科室齐全的示例成员。
   const [previewSample, setPreviewSample] = useState(false);
-  // 查阅层预览（2026-12-07）：带一个示例授权期（30 天），否则「身份 · 起止」这层根本看不到。
   const [previewGrant, setPreviewGrant] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
   const [org, setOrg] = useState<OrgDepartment[]>([]);
@@ -101,7 +92,6 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
 
   useEffect(() => { void run(reload); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [role]);
 
-  // Esc 与「返回」都能退出：管理台盖住整页，没有退路会把人困在里面。
   useEffect(() => {
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
     document.addEventListener("keydown", escape);
@@ -118,7 +108,6 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
       account_class: "business",
       post: template.post,
       department_id: draft.department,
-      // 部门领导不挂科室（设计 §9.0）：他的范围是整个部门，section_id 留空即可。
       section_id: template.post === "leader" ? null : template.publicity ? "publicity" : draft.section,
     });
     setDraft({ ...draft, username: "" });
@@ -157,7 +146,6 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   };
 
   const exportAudit = () => void run(async () => {
-    // 服务端生成带水印 PDF：文件在离开服务端前就已经有身份标记，且不可编辑。
     const url = URL.createObjectURL(await downloadAuditPdf());
     const link = document.createElement("a");
     link.href = url; link.download = `audit-${new Date().toISOString().slice(0, 10)}.pdf`; link.click();
@@ -165,7 +153,6 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   });
 
   const shownEvents = filter ? events.filter((event) => event.action.includes(filter) || event.actor.includes(filter)) : events;
-  /** 资料按“部门 / 科室”合并计数，审批时一眼看出要的是哪一类资料。 */
   const docGroups = (item: AccessRequest) => {
     const counts = new Map<string, number>();
     for (const doc of item.docs ?? []) {
@@ -180,12 +167,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const sections = DEPARTMENTS.find((item) => item.id === draft.department)?.sections ?? [];
   const template = TEMPLATES.find((item) => item.id === draft.template) ?? TEMPLATES[2];
   const admins = accounts.filter((row) => row.class === "admin");
-  // 停用科室后成员留在“未分配科室”，单独成组，等 sys 重新安排。
-  // 所有业务账户都进这张表。原来还要求 row.section_id 为真，于是部门领导（本来就没有科室）
-  // 整个从表里消失了——用户看不到他、也就没法调岗或停用（2026-12-07 实机反馈）。
   const users = accounts.filter((row) => row.class !== "admin");
-  // 部门领导本来就不挂科室（设计 §9.0），不能算「未分配科室」——否则他永远留在这张清单里，
-  // 点了「调岗」保存成功、下次刷新还在，看起来就像调岗没生效（2026-12-07 实机反馈）。
   const unassigned = accounts.filter((row) => row.class !== "admin" && row.post !== "leader" && !row.section_id);
 
   return createPortal(<div role="dialog" aria-modal="true" aria-label={tab}

@@ -15,11 +15,6 @@ import { Button, Segmented } from "./ui";
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
 export const personalLibrariesQuery = () => ({ queryKey: ["personal-libraries"], queryFn: ({ signal }: { signal: AbortSignal }) => fetchPersonalLibraries(signal) });
 
-/**
- * 加入个人资料库 (D-20261027-1): the documents ticked in a system library go into one of the account's
- * personal libraries, or a new one named here. Only references are kept; nothing is copied.
- */
-/** Closes a popover on an outside click or Escape. */
 function useDismiss(open: boolean, setOpen: (open: boolean) => void) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -32,7 +27,6 @@ function useDismiss(open: boolean, setOpen: (open: boolean) => void) {
   return box;
 }
 
-/** `up` opens the list above the button, for the selection bar at the foot of the page; `label` names a whole-library add. */
 export function AddToPersonal({ refs, up = false, label, block = false }: { refs: PersonalRef[]; up?: boolean; label?: string; block?: boolean }) {
   const queryClient = useQueryClient();
   const { showToast } = useLayout();
@@ -73,11 +67,6 @@ export function AddToPersonal({ refs, up = false, label, block = false }: { refs
   </div>;
 }
 
-/**
- * 上传到我的资料库 (query 2026-1030 1117): a system library is the administrator's, so from its 资料管理 an
- * account sends its own files to one of its personal libraries, or a new one named here; they are parsed in
- * the background there (D-20261028-2). The file chooser opens on the click itself, before any request.
- */
 export function UploadToPersonal({ primary = false }: { primary?: boolean }) {
   const queryClient = useQueryClient();
   const { showToast } = useLayout();
@@ -128,9 +117,6 @@ export function UploadToPersonal({ primary = false }: { primary?: boolean }) {
 }
 
 const UPLOAD_ACCEPT = ".pdf,.docx,.md,.markdown,.txt";
-// A personal library is for one task, so the scoped question uses that task's contract. task4 is
-// a report intake, not an answer contract: until report generation from a personal scope exists,
-// its direct question falls back to task1 rather than starting a parameter-collection turn.
 const ASK_QUESTIONS: Record<string, string> = {
   task1: "请概括这些资料的研究目标、方法与主要结论，并逐条给出出处。",
   task2: "请比较这些资料在研究对象、方法与应用上的异同，给出对比维度、差异结论与可比性前提，并逐条给出出处。",
@@ -138,11 +124,6 @@ const ASK_QUESTIONS: Record<string, string> = {
 };
 const fileName = (doc: DocumentInfo) => (doc.rel_path || doc.origin || "").split(/[\\/]/).pop() || doc.title;
 
-/**
- * 添加资料 (D-20261028-2): pick documents from one system library or another of the account's personal
- * libraries, or take the whole of it, then tidy up on the page by unticking and removing what is not
- * wanted. Documents already in the library are shown but cannot be ticked again.
- */
 function AddDocuments({ library, open, onClose, onAdded }: { library: PersonalLibrary; open: boolean; onClose: () => void;
   onAdded: (next: PersonalLibrary, added: number) => void }) {
   const { corpora } = useApp();
@@ -223,14 +204,8 @@ function AddDocuments({ library, open, onClose, onAdded }: { library: PersonalLi
   </SlideOver>;
 }
 
-/** A file on its way to the server, or one the server refused (wrong kind, same name, too large). */
 type Sending = { name: string; error?: string };
 
-/**
- * 任务模版 (2026-11-06): a personal library is for one task, and that task is an existing template —
- * a built-in task (version 0) or a published custom task, with a report template the same way. Both
- * lists come from the catalogues every session uses; nothing here defines a second set of templates.
- */
 function TaskBinding({ library, open, onClose, onSaved }: { library: PersonalLibrary; open: boolean; onClose: () => void;
   onSaved: (next: PersonalLibrary) => void }) {
   const tasks = useQuery({ queryKey: ["tasks"], queryFn: ({ signal }: { signal: AbortSignal }) => fetchTasks(signal), enabled: open });
@@ -241,8 +216,6 @@ function TaskBinding({ library, open, onClose, onSaved }: { library: PersonalLib
   const [error, setError] = useState("");
   useEffect(() => { if (open) { setTaskId(library.task_id ?? "task4"); setTemplateId(library.report_template_id ?? "comprehensive"); setError(""); } },
     [open, library.task_id, library.report_template_id]);
-  // A custom template is usable once published; a draft has no version yet and is not offered.
-  // A custom template is usable once published; a draft has no version yet and is not offered.
   const usable = (item: { kind?: string; status?: string; archived?: boolean; version?: number }) =>
     !item.archived && (item.kind !== "custom" || item.status === "published" || Boolean(item.version));
   const taskOptions = (tasks.data ?? []).filter(usable);
@@ -285,15 +258,6 @@ function TaskBinding({ library, open, onClose, onSaved }: { library: PersonalLib
   </SlideOver>;
 }
 
-/**
- * One personal library: its documents grouped by where they come from — a system library, or the files
- * uploaded to this (or another of the account's) personal library. A reference opens
- * the document's preview. Each source is checked on its own (前端复审 P1-2, P1-3): while its document list
- * is read the page says so; a read that failed offers a retry and is never shown as a removed document;
- * only a list read in full, or a deleted system library, marks a reference as gone. 就此提问 uses the ticked
- * references (all usable ones at first), so one question can use part of the library without changing it,
- * within six system libraries as any question.
- */
 export function PersonalLibraryPage() {
   const { libraryId = "" } = useParams();
   const navigate = useNavigate();
@@ -301,14 +265,11 @@ export function PersonalLibraryPage() {
   const { corpora, corporaLoaded, startResearch, sessionBusy } = useApp();
   const { openPreview, showToast } = useLayout();
   const personal = useQuery(personalLibrariesQuery());
-  // 资料 is the daily view; 分析 answers "what do I have for this task" from stored records (2026-11-06).
   const [view, setView] = useState<"files" | "analysis">("files");
   const analysis = useQuery(personalAnalysisQuery(libraryId));
-  // While uploads wait or parse, the library is read every two seconds; each finished file appears in it.
   const library = useQuery({ queryKey: ["personal-libraries", libraryId], queryFn: ({ signal }) => fetchPersonalLibrary(libraryId, signal),
     refetchInterval: (query) => query.state.data?.uploads?.some((item) => item.state !== "failed") ? 2000 : false });
   const data = library.data;
-  // The account's own uploads come first, then each library the references come from.
   const corpusIds = [...(data?.corpus_ids ?? [])].sort((x, y) => Number(y === `${UPLOADS_PREFIX}${libraryId}`) - Number(x === `${UPLOADS_PREFIX}${libraryId}`));
   const gone = (id: string) => Boolean(data?.refs.some((ref) => ref.corpus_id === id && ref.library_missing))
     || (!id.startsWith(UPLOADS_PREFIX) && (Boolean(corpora.find((c) => c.id === id)?.missing) || (corporaLoaded && !corpora.some((c) => c.id === id))));
@@ -337,7 +298,6 @@ export function PersonalLibraryPage() {
   const menuBox = useDismiss(menu, setMenu);
   const uploadedCount = data?.refs.filter((ref) => ref.corpus_id === ownUploads).length ?? 0;
   useEffect(() => { void queryClient.invalidateQueries({ queryKey: ["documents", ownUploads] }); }, [uploadedCount, ownUploads, queryClient]);
-  // A parsed or removed file changes the scope; the analysis is reread rather than kept stale.
   useEffect(() => { if (uploadedCount) void queryClient.invalidateQueries({ queryKey: ["personal-libraries", libraryId, "analysis"] }); },
     [uploadedCount, libraryId, queryClient]);
   const [dragging, setDragging] = useState(false);
@@ -345,10 +305,8 @@ export function PersonalLibraryPage() {
   function settle(next: PersonalLibrary) {
     queryClient.setQueryData<PersonalLibrary>(["personal-libraries", libraryId], (old) => ({ ...next, uploads: next.uploads ?? old?.uploads }));
     void queryClient.invalidateQueries({ queryKey: ["personal-libraries"], exact: true });
-    // Adding, removing or rebinding changes the scope the analysis summarizes.
     void queryClient.invalidateQueries({ queryKey: ["personal-libraries", libraryId, "analysis"] });
   }
-  // Files are sent one after another; the server queues them and parses one at a time.
   async function upload(files: File[]) {
     if (!files.length) return;
     setSending((old) => [...old.filter((item) => !item.error), ...files.map((file) => ({ name: file.name }))]);
@@ -393,9 +351,6 @@ export function PersonalLibraryPage() {
   }
   const isUpload = (ref: PersonalRef) => ref.corpus_id === ownUploads;
   const isPdf = (name: string) => /\.pdf$/i.test(name);
-  // 资料入库 checks page images against parsed blocks, so it only has work for PDFs; a Markdown or
-  // Word upload has no page to compare and the workbench would open empty. Only a PDF that is
-  // already indexed can be proofread; a queued or failed one has no parse yet (2026-11-06).
   const hasPdfUpload = usable.some((ref) => isUpload(ref) && isPdf(ref.title));
   const dropped = data.refs.filter((ref) => docOf(ref) && unticked.has(key(ref)));
   function remove(refs: PersonalRef[]) {
@@ -418,8 +373,6 @@ export function PersonalLibraryPage() {
     return corpus ? short(corpus.name) : "已删除的系统资料库";
   };
   const tick = (ref: PersonalRef, on: boolean) => setUnticked((old) => { const next = new Set(old); if (on) next.delete(key(ref)); else next.add(key(ref)); return next; });
-  // 前端审查 2026-1030 (版本 B, as 资料管理): sources with their counts on the left, reading on the right,
-  // what to do with the ticked documents in the bar at the foot.
   const needle = q.trim().toLowerCase();
   const titleOf = (ref: PersonalRef) => { const doc = docOf(ref), meta = fundMetaFromPath(doc?.rel_path || ref.title);
     return { doc, meta, title: meta?.title || doc?.title || ref.title || ref.doc_id }; };

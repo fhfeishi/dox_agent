@@ -22,7 +22,6 @@ from .knowledge import is_virtual_rel
 from .parse_cache import CACHE_FILE, cache_state
 from .targets import _load, _record_state
 
-# ``cache_state`` values: a published cache that agrees, and a complete parse not yet published.
 PUBLISHED = ("ok", "legacy")
 UNPUBLISHED = ("promotion_pending", "publish_pending")
 STAGES = ("source", "parse", "search", "extract")
@@ -31,7 +30,7 @@ STAGES = ("source", "parse", "search", "extract")
 def _source_state(rel: str, entry: dict, source_dir: Path) -> str:
     """``present`` / ``changed`` / ``missing`` — the original against the manifest, as ``current()``."""
     if is_virtual_rel(rel):
-        return "present"  # manual text and web pages have no file to compare
+        return "present"
     path = source_dir / rel
     try:
         stat = path.stat()
@@ -39,7 +38,6 @@ def _source_state(rel: str, entry: dict, source_dir: Path) -> str:
         return "missing"
     if stat.st_size == entry["size"] and stat.st_mtime_ns == entry["mtime_ns"]:
         return "present"
-    # A changed timestamp alone need not mean changed bytes, so compare the content before saying so.
     from .parsers import sha256_file
 
     try:
@@ -66,7 +64,7 @@ def _parse_state(entry: dict, version: str | None, parsed_root: Path) -> tuple[s
         return "failed", entry.get("last_error", "")
     rel = entry["rel_path"]
     if is_virtual_rel(rel):
-        return "none", ""  # text and web pages are never parsed
+        return "none", ""
     state = cache_state(parsed_root, rel, entry["sha256"], version)
     if state in PUBLISHED:
         return "cached", ""
@@ -74,8 +72,6 @@ def _parse_state(entry: dict, version: str | None, parsed_root: Path) -> tuple[s
         return "parsed", state
     directory = parsed_root / rel
     if not directory.is_dir():
-        # Only PDFs are parsed (MinerU); a text or Markdown source legitimately has no cache, so it
-        # has no parse stage to report rather than a missing one.
         return ("none", "") if not rel.lower().endswith(".pdf") else ("stale", "cache_missing")
     if (not (directory / CACHE_FILE).exists()
             and any(directory.glob("*.json")) and any(directory.glob("*.md"))):
@@ -118,7 +114,6 @@ def stage_view(knowledge, info) -> dict:
     manifest = knowledge.files()
     current_ids = {doc["doc_id"] for doc in knowledge.current()}
     published = {doc["doc_id"]: doc for doc in knowledge.all()}
-    # The cache must agree with the published version (B3), which is not always the current one.
     versions = {doc_id: doc["version"] for doc_id, doc in published.items()}
     parsed_root = info.root / PARSED_DIRNAME
     rows = []
@@ -127,12 +122,10 @@ def stage_view(knowledge, info) -> dict:
         parse, reason = _parse_state(entry, versions.get(doc_id), parsed_root)
         doc = published.get(doc_id)
         doc_row = {**doc, "source_sha256": entry["sha256"]} if doc else None
-        # One read per document: the stage view and the lifecycle answer from the same record.
         record, record_error = (records.load(info, doc_id) if doc_id else (None, ""))
         extract = _extract_state(info, doc_row, record, record_error)
         if extract == "current" and doc_id not in current_ids:
             extract = "stale"
-        # The one state a person reads: 处理中 / 待核对 / 已入库 / 失败, with its own reasons.
         lifecycle = records.lifecycle(record, doc_row) if doc_row else {"state": "处理中", "reasons": []}
         rows.append({
             "rel_path": rel,

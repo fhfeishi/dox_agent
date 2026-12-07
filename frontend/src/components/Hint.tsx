@@ -1,10 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
-/**
- * A keyword that carries its own explanation (query 2026-1022: "小字说明尽可能隐藏起来，鼠标移动到关键词
- * 或点击关键词才显示"). The word is dotted-underlined; hovering or focusing shows a small card, a click
- * pins it until the next click elsewhere or Escape. The page keeps its words and loses its footnotes.
- */
 export function Hint({ children, text, side = "bottom", align = "center", className = "" }: {
   children: ReactNode; text: ReactNode; side?: "top" | "bottom"; align?: "start" | "center" | "end"; className?: string;
 }) {

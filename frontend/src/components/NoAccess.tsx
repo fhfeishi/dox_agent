@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { Icon } from "./Icons";
 
-/** 跨部门访问：整页只留一句话和一条回去的路，不显示任何条目、计数或搜索框。 */
 export function NoAccess({ library }: { library?: string }) {
   return <main className="grid min-h-0 flex-1 place-items-center px-6 py-16">
     <div className="w-full max-w-[420px] rounded-2xl border border-[var(--hairline)] bg-[var(--canvas)] px-8 py-10 text-center">

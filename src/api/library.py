@@ -79,8 +79,6 @@ def install(app, ctx):
         current_ids = {doc["doc_id"] for doc in knowledge_for(info).current()} if info.sqlite is not None else set()
         failed = sum(1 for rel in on_disk if manifest.get(rel, {}).get("status") == "error")
         on_disk_indexed = sum(1 for rel in on_disk if manifest.get(rel, {}).get("doc_id") in current_ids)
-        # P0-3 B1: manual text and web pages have no file in source/; they are neither removed nor
-        # pending, and are counted on their own (current entries only), so indexed may exceed source.
         removed = sum(1 for rel in manifest if rel not in on_disk and not is_virtual_rel(rel))
         virtual = sum(1 for rel, entry in manifest.items()
                       if is_virtual_rel(rel) and entry["doc_id"] in current_ids)
@@ -180,7 +178,6 @@ def install(app, ctx):
         old = info.root
         def do_rename():
             if old.name.lower() == name.lower():
-                # Case-only rename: two-step so a case-insensitive FS does not see a conflict (T5).
                 temp = root / (".rename-" + uuid4().hex)
                 try:
                     os.rename(old, temp)
@@ -193,7 +190,6 @@ def install(app, ctx):
                 os.rename(old, target)
             origins_updated = False
             try:
-                # T1/T2: rewrite file-type origins but keep doc ids; DB write is transactional.
                 rewrite_origins(target / DB_DIRNAME / "knowledge.sqlite3", old, target, [])
                 origins_updated = True
                 overrides = load_corpus_overrides(settings)
@@ -201,8 +197,6 @@ def install(app, ctx):
                 overrides[corpus_id] = {**entry, "id": corpus_id, "rel": name}
                 save_corpus_overrides(settings, overrides)
             except Exception:
-                # The directory move and origin rewrite form one visible operation. Restore
-                # both before returning an error if registry persistence fails.
                 if origins_updated:
                     rewrite_origins(target / DB_DIRNAME / "knowledge.sqlite3", target, old, [])
                 os.rename(target, old)
@@ -352,7 +346,6 @@ def install(app, ctx):
             raise HTTPException(409, "资料库目录已缺失，刷新和入库前请先重新关联或移除失效记录")
         if request.app.state.jobs.busy("import", corpus_id):
             raise HTTPException(409, "该资料库正在导入")
-        # An explicit refresh may initialize source/; ordinary GET requests never do.
         try:
             await asyncio.to_thread(info.source_dir.mkdir, parents=True, exist_ok=True)
         except OSError as exc:
@@ -360,7 +353,6 @@ def install(app, ctx):
         job = {"status": "running", "total": 0, "completed": 0, "imported": 0, "changed": 0,
                "added": 0, "updated": 0, "skipped": 0, "deleted": 0, "forced": force, "errors": []}
 
-        # A persisted run (card B1): a restart leaves it “interrupted” rather than forgotten.
         async def run(job, report):
             async with request.app.state.import_lock:
                 kn = knowledge_for(info)
@@ -373,7 +365,6 @@ def install(app, ctx):
                     "errors": result["errors"], "status": "partial" if result["errors"] else "done"}
 
         try:
-            # On the event loop: start() schedules the work there (its two small writes are quick).
             return request.app.state.jobs.start("import", corpus_id, run, job, params={"force": force})
         except JobBusy as exc:
             raise HTTPException(409, "该资料库正在导入") from exc
@@ -446,9 +437,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/target/jobs/{job_id}")
     async def target_job(corpus_id: str, job_id: str):
-        # High#2 (2026-11-05): the corpus decides who may see its job. ``find_corpus`` answers for
-        # ``mine-<id>`` only when the signed-in account owns that library, so another account's
-        # job reads as "no such corpus" (404) instead of leaking its progress.
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
@@ -479,7 +467,6 @@ def install(app, ctx):
             for doc_id in payload.doc_ids:
                 try:
                     if payload.method == "rule":
-                        # 规则抽取：读模板表格，不调模型（2026-12-04，省 API 费用）。
                         result = await extract_rule_one(info, knowledge, doc_id)
                     else:
                         result = await extract_facts(info, knowledge, settings, doc_id, force=payload.force)
@@ -544,7 +531,6 @@ def install(app, ctx):
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在或目录缺失")
         library = knowledge_for(info)
-        # 检索必须按可读范围过滤：不筛的话科室成员能搜到其他科室的摘要，等于绕过 §3 的判定。
         store_now, reader = access_store_of(app), profile_of_request(app, request)
 
         def run():
@@ -629,8 +615,6 @@ def install(app, ctx):
                         handle.write(chunk)
                     handle.flush()
                     os.fsync(handle.fileno())
-                # Hard-link publication is atomic and fails if another upload created
-                # the destination; unlike replace(), it can never truncate an old file.
                 os.link(temporary, target)
             except FileExistsError as exc:
                 raise FileExistsError("同名文件已存在，请改名后上传") from exc
@@ -638,8 +622,6 @@ def install(app, ctx):
                 if temporary is not None:
                     temporary.unlink(missing_ok=True)
 
-        # Keep conflict check/publication and import serialized with other source
-        # mutations; use the existing lock rather than introducing another queue.
         async with app.state.import_lock:
             try:
                 await asyncio.to_thread(save)
@@ -649,8 +631,6 @@ def install(app, ctx):
                 raise HTTPException(413, str(exc)) from exc
             report = await asyncio.to_thread(import_defaults, knowledge_for(info), settings,
                                               root=info.source_dir, parsed_root=info.root / "parsed")
-        # The import covers the whole folder; report only this file's errors, or a file uploaded after a
-        # broken one is shown as failed although it was indexed (query 2026-1016 1814 baseline walk).
         own = [error for error in report["errors"] if error.get("source") == Path(name).name]
         copies = duplicate_sources(await asyncio.to_thread(knowledge_for(info).files))
         return {"rel_path": name, "added": report["added"], "updated": report["updated"],
@@ -689,7 +669,6 @@ def install(app, ctx):
 
     @router.get("/api/documents")
     async def documents(request: Request, corpus: str | None = None):
-        # No query parameter is a legacy alias for the same current first corpus.
         if corpus is None:
             actor = profile_of_request(app, request)
             current = access_store_of(app)
@@ -705,19 +684,15 @@ def install(app, ctx):
             ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
             kn = knowledge_for(info) if info.sqlite is not None else None
             if kn is None:
-                return []  # Read-only listing never creates a database for an empty corpus.
+                return []
         docs = await asyncio.to_thread(kn.current)
-        # D1: additive fields only; `status` is "indexed" because this list is the corpus.
         store, profile = access_store_of(app), profile_of_request(app, request)
         enriched = []
         for doc in docs:
             readable = True if store is None else store.readable(profile, doc["doc_id"])
-            # 科室归属用于把资料库按科室分组（存量分析 / 情报分析的资料选择）。
-            # 设计 §3 对「同部门跨科室」本来就允许看到摘要，所以科室名不算额外泄露。
             label = store.label(doc["doc_id"]) if store is not None else None
             group = {key: (label or {}).get(key) for key in ("department_id", "section_id")} if label else {}
             if not readable:
-                # 不可读：只给名称与条目编号，路径、版本、页数一概不出去（设计 §3）
                 enriched.append({"doc_id": doc["doc_id"], "title": doc.get("title", ""),
                                  "readable": False, "status": "locked", "meta": {}, **group})
                 continue
@@ -743,11 +718,8 @@ def install(app, ctx):
             raise HTTPException(404, "文档不存在") from exc
         if version and version != doc["version"]:
             raise HTTPException(422, "文档已更新，请重新搜索")
-        # P0-3 / security High#1: the file is the one this corpus's manifest lists under its own
-        # source directory. The stored origin is never a path to open: it may name another account's file.
         manifest = await asyncio.to_thread(kn.files)
         rel = next((item["rel_path"] for item in manifest.values() if item["doc_id"] == doc_id), None)
-        # P0-3 B1: manual text and web pages have no original file; decide before building any path.
         if rel is not None and is_virtual_rel(rel):
             raise HTTPException(404, "该文档不是本资料库内的本地文件，或原文已被移动")
         root = kn.source_root.resolve() if kn.source_root is not None else None

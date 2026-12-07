@@ -183,11 +183,8 @@ def read_mineru_blocks(out_dir: Path) -> list[RawBlock]:
     return blocks
 
 
-# F1: MINERU_CMD no longer runs through a shell; these template tokens only made sense there.
 _SHELL_TOKENS = {"|", "||", "&", "&&", ";", "<", ">", ">>", "2>", "2>&1"}
-# cmd.exe re-parses the arguments of .bat/.cmd programs even without shell=True.
 _CMD_META = set('&|<>^%!"()')
-# Rejected in uploaded names: shell/cmd quoting and substitution, plus characters Windows forbids.
 UNSAFE_NAME_CHARS = set('"`$<>|*?:\\')
 
 
@@ -204,7 +201,6 @@ def mineru_args(template: str, pdf: Path, out: Path, *, search_path: str | None 
     environment variables in the template are still expanded; pipes, ``&&`` or redirection are not.
     """
     windows = os.name == "nt" if windows is None else windows
-    # Windows: non-POSIX split keeps backslashes in paths such as C:\tools\mineru-kit.exe.
     tokens = shlex.split(template, posix=not windows)
     if windows:
         tokens = [token[1:-1] if len(token) >= 2 and token[0] == token[-1] == '"' else token for token in tokens]
@@ -221,8 +217,6 @@ def mineru_args(template: str, pdf: Path, out: Path, *, search_path: str | None 
     return args
 
 
-# Causes a reader can act on, for the PDF failures seen in practice (A1 pack, 2026-10-21): the file list
-# showed mineru's raw log tail — timestamps, module names, a temporary path. The full output is logged.
 MINERU_CAUSES = (
     (("data format error", "failed to load document", "not a pdf", "invalid pdf"), "文件不是有效的 PDF：可能已损坏，或只是改了扩展名"),
     (("password", "encrypted"), "PDF 设有密码，无法读取"),
@@ -257,8 +251,6 @@ def parse_pdf_pages(path: Path, settings: Settings, out_dir: Path) -> tuple[str,
     shutil.rmtree(out_dir, ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     environment = {**os.environ}
-    # B1: `mineru-kit` lives in the running venv's bin dir; make it resolvable even when
-    # launch.sh runs uvicorn without activating the venv.
     import sys
 
     environment["PATH"] = str(Path(sys.executable).parent) + os.pathsep + environment.get("PATH", "")
@@ -266,7 +258,6 @@ def parse_pdf_pages(path: Path, settings: Settings, out_dir: Path) -> tuple[str,
         environment["MINERU_HOME"] = str(settings.mineru_home)
     args = mineru_args(settings.mineru_cmd, path, out_dir, search_path=environment["PATH"])
     try:
-        # F1: no shell, so file names stay literal argv entries and are never parsed as commands.
         process = subprocess.Popen(args, env=environment, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, start_new_session=True)
     except OSError as exc:
@@ -290,7 +281,7 @@ def _kill_process_group(process) -> None:
     """Kill the whole mineru process tree (mineru may spawn workers that would be orphaned)."""
     try:
         os.killpg(os.getpgid(process.pid), signal.SIGKILL)
-    except (ProcessLookupError, PermissionError, OSError, AttributeError):  # AttributeError: no killpg on Windows
+    except (ProcessLookupError, PermissionError, OSError, AttributeError):
         process.kill()
     try:
         process.wait(timeout=10)
@@ -317,17 +308,14 @@ def parse_file(path: Path, settings: Settings, *, parsed_dir: Path | None = None
     if suffix in {".txt", ".md", ".markdown"}:
         markdown = read_text_file(path)
         pages = [Page(number=1, text=markdown)]
-        # Markdown keeps its own parser label so previews render it instead of a raw <pre>.
         parser = "markdown" if suffix in {".md", ".markdown"} else "utf8"
     elif suffix == ".pdf":
         out_dir = parsed_dir or path.parent / ".mineru" / path.stem
-        # L1: reuse the mineru cache; only run the CLI when no cached parse exists.
         markdown, pages = read_mineru_output(out_dir) if reuse_cache else ("", [])
         if not pages:
             markdown, pages = parse_pdf_pages(path, settings, out_dir)
         parser = "mineru"
     elif suffix == ".docx":
-        # K8: offline Word parsing (paragraphs + tables as text).
         import docx
 
         document = docx.Document(str(path))
@@ -433,10 +421,9 @@ def import_defaults(knowledge, settings: Settings, *, root: Path, force: bool = 
         current[path.resolve().relative_to(base).as_posix()] = path
 
     if parsed_root is not None:
-        sweep(Path(parsed_root), current)  # B2: before any import reads or writes the cache
+        sweep(Path(parsed_root), current)
     added = updated = skipped = 0
     imported = []
-    # P0-3 B1: ``:`` is reserved for virtual rels (manual:/web:); such a file is reported, not indexed.
     errors = [{"source": path.name, "error": "UnsafeName"} for path in refused]
     for rel, path in current.items():
         prev = manifest.get(rel)
@@ -452,7 +439,6 @@ def import_defaults(knowledge, settings: Settings, *, root: Path, force: bool = 
 
     deleted = 0
     for rel in list(manifest):
-        # Virtual rels (manual text, web pages) have no file on disk by design.
         if rel in current or manifest[rel]["status"] == "removed" or is_virtual_rel(rel):
             continue
         forget_source(knowledge, rel, Path(parsed_root).parent if parsed_root is not None else None)
@@ -471,9 +457,6 @@ def forget_source(knowledge, rel: str, corpus_root: Path | None) -> str | None:
     if corpus_root is not None and not is_virtual_rel(rel):
         drop_rel(Path(corpus_root) / PARSED_DIRNAME, rel)
     if corpus_root is not None and doc_id:
-        # ``archive`` is the current record directory; ``target`` may still hold a pre-2026-11-09
-        # record until the one-time migration, so both names are removed.
-        # ``records.remove`` takes the library only for its root, so a bare root is enough here.
         for directory in (records.ARCHIVE_DIRNAME, records.LEGACY_DIRNAME):
             (Path(corpus_root) / directory / f"{doc_id}.json").unlink(missing_ok=True)
         (Path(corpus_root) / records.ARCHIVE_DIRNAME / f"{doc_id}.lock").unlink(missing_ok=True)
@@ -513,12 +496,11 @@ def import_one(knowledge, settings: Settings, path: Path, rel: str, prev: dict |
         after = sha256_file(path)
         if after != digest:
             if staging is not None:
-                shutil.rmtree(staging, ignore_errors=True)  # U10: a parse of bytes that are gone
+                shutil.rmtree(staging, ignore_errors=True)
             raise ValueError("源文件在解析期间发生变化")
-        # KB-5/T1: reuse the manifest doc_id so a rename/reimport updates in place.
         result = knowledge.put(document, doc_id=(prev or {}).get("doc_id"),
                                source_file=(rel, stat.st_size, stat.st_mtime_ns, digest), blocks=blocks)
-    except Exception as exc:  # noqa: BLE001 - retain other sources on parser failure
+    except Exception as exc:
         _record_failure(knowledge, path, rel, prev, digest, after, exc)
         return exc
     return _promote_published(Path(parsed_root), rel, staging, result) if staging is not None else result
@@ -549,23 +531,21 @@ def _parse_pdf_cached(path: Path, rel: str, digest: str, settings: Settings, par
     canonical = canonical_dir(parsed_root, rel)
     if force:
         drop_marker(staging)
-    elif complete(staging, rel, digest):  # U9: a finished parse of these bytes, e.g. after a failed put
+    elif complete(staging, rel, digest):
         markdown, pages, blocks = load_output(staging)
         return _pdf_document(path, markdown, pages), blocks, staging
-    elif complete(canonical, rel, digest):  # the canonical cache already is this source's parse
+    elif complete(canonical, rel, digest):
         markdown, pages, blocks = load_output(canonical)
         return _pdf_document(path, markdown, pages), blocks, None
     elif first and canonical.is_dir() and not (canonical / CACHE_FILE).exists():
-        if (count := _legacy_pages(path, canonical)) is not None:  # decision ① (U1)
+        if (count := _legacy_pages(path, canonical)) is not None:
             write_cache(canonical, rel=rel, source_sha=digest, version=None, profile=LEGACY, pages=count,
                         quality=parse_quality(output_page_texts(canonical) or [], count))
             markdown, pages, blocks = load_output(canonical)
             return _pdf_document(path, markdown, pages), blocks, None
-    # Parsing writes only to staging (and a sibling for the retry); the canonical cache is never touched here.
     expected = pdf_page_count(path)
     markdown, pages, got, attempts, quality, selected_command = _parse_with_retry(path, settings, staging, expected)
     blocks = read_mineru_blocks(staging)
-    # The completion marker goes last: a staging directory with cache.json holds a whole parse.
     write_cache(staging, rel=rel, source_sha=digest, version=content_version_of(pages, markdown),
                 profile=parser_profile(settings, selected_command), pages=got,
                 attempts=[{key: value for key, value in attempt.items() if key != "command"} for attempt in attempts],
@@ -574,8 +554,8 @@ def _parse_pdf_cached(path: Path, rel: str, digest: str, settings: Settings, par
 
 
 TIER = re.compile(r"(--tier\s+)(\S+)")
-LOW_COVERAGE = 0.8  # below this share of pages with text, a retry is worth its cost
-NO_RETRY = {"tool_missing", "timeout"}  # a slower tier would not help (timeout) or cannot run
+LOW_COVERAGE = 0.8
+NO_RETRY = {"tool_missing", "timeout"}
 
 
 def _tier(command: str) -> str:
@@ -638,7 +618,7 @@ def _parse_with_retry(path: Path, settings: Settings, staging: Path, expected: i
             break
     try:
         if best is None:
-            shutil.rmtree(staging, ignore_errors=True)  # no usable output: nothing to reuse
+            shutil.rmtree(staging, ignore_errors=True)
             summary = "；".join(f"{attempt['tier'] or 'mineru'}：{attempt['message']}" for attempt in attempts)
             reason = attempts[-1]["reason"]
             raise ParseError(reason, summary if len(attempts) > 1 else attempts[0]["message"])
@@ -655,7 +635,6 @@ def _record_failure(knowledge, path: Path, rel: str, prev: dict | None, digest: 
                     exc: Exception) -> None:
     """P1/P2 failure. Decision ②: when the source equals the indexed one before and after the attempt,
     the document stays current and only the error is noted; otherwise the entry becomes ``error``."""
-    # Our own ValueErrors are written for the reader; anything else names its type.
     reason = str(exc) if type(exc) in (ValueError, ParseError) else f"{type(exc).__name__}: {exc}"
     try:
         stat = path.stat()
@@ -674,7 +653,7 @@ def _promote_published(parsed_root: Path, rel: str, staging: Path, result):
     """P3: never touches the manifest; a failure leaves the staging parse for ``reconcile_cache``."""
     try:
         promote(parsed_root, rel, staging)
-    except Exception as exc:  # noqa: BLE001 - the parse is already published
+    except Exception as exc:
         logger.warning("parse cache promotion pending for %s: %s", rel, exc)
         return {**result, "promotion_pending": True} if isinstance(result, dict) else result
     return result
@@ -733,7 +712,7 @@ def _republish(knowledge, path: Path, rel: str, prev: dict, staging: Path, parse
             raise ValueError("源文件在解析期间发生变化")
         result = knowledge.put(document, doc_id=prev["doc_id"],
                                source_file=(rel, stat.st_size, stat.st_mtime_ns, digest), blocks=blocks)
-    except Exception as exc:  # noqa: BLE001 - same P2 boundary as import_one
+    except Exception as exc:
         _record_failure(knowledge, path, rel, prev, digest, after, exc)
         return exc
     return _promote_published(parsed_root, rel, staging, result)

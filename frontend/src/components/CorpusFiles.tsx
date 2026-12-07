@@ -18,7 +18,6 @@ import { projectQuery } from "../projects";
 import { loadDocumentMarkdown } from "../documentText";
 import { Button, Pill, Segmented } from "./ui";
 
-// P0-4 stage values in a few characters; the tooltip carries the word (A3, 2026-11-04).
 const STAGE_SHORT: Record<string, string> = {
   cached: "已缓存", parsed: "已解析", stale: "待更新", failed: "失败", none: "—",
   current: "当前", superseded: "已被替代", missing: "无", invalid: "无效",
@@ -32,7 +31,6 @@ const STATUS_LABEL: Record<string, string> = {
   removed: "源文件缺失",
 };
 
-/** K7: source-file list / upload / rename / delete for one corpus. */
 export function CorpusFiles({
   corpusId,
   onChanged,
@@ -53,15 +51,12 @@ export function CorpusFiles({
   type UploadState = "waiting" | "uploading" | "indexed" | "parse-error" | "upload-error" | "stopped";
   type UploadItem = { file: File; path: string; state: UploadState; detail?: string };
   const client = useQueryClient();
-  // A system library's files are the administrator's to add, rename and delete (D-20261027-1).
   const admin = useAuth().role === "admin";
   const showPath = admin;
   const result = useQuery({ queryKey: ["library", corpusId, "files"],
     queryFn: ({ signal }) => fetchCorpusFiles(corpusId, signal), enabled: connected });
   const listing = result.data;
   const files: CorpusFile[] = listing?.files ?? [];
-  // A3: the per-document stage view, read once per library. It is a hint beside the status column:
-  // a failed request or a document without a row simply shows nothing, never blocking the list.
   const stagesResult = useQuery({ queryKey: ["library", corpusId, "parse-stages"],
     queryFn: ({ signal }) => fetchParseStages(corpusId, signal), enabled: connected, staleTime: 60000,
     retry: false });
@@ -74,14 +69,12 @@ export function CorpusFiles({
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<{ rel: string; name: string } | null>(null);
   const [params, setParams] = useSearchParams();
-  // P7 (Owner query 2026-1106 1012): an upload leaves a way into 资料入库, where the parse is reviewed.
   const navigate = useNavigate();
   const reviewParse = (rel?: string) => {
     const query = new URLSearchParams({ corpus: corpusId });
     if (rel) query.set("rel", rel);
     void navigate(`/ingest?${query.toString()}`);
   };
-  // Status is upkeep: only the administrator filters by it (前端审查 2026-1030).
   const filter = admin ? params.get("status") ?? "all" : "all";
   const search = params.get("q") ?? "";
   function updateFilter(key: string, value: string) {
@@ -94,8 +87,6 @@ export function CorpusFiles({
   const stopAfterCurrent = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const folderRef = useRef<HTMLInputElement>(null);
-  // What is ticked survives a reload in this tab (upgrade plan F2): a page refreshed mid-comparison
-  // keeps its materials. Per viewer and per library; the page works the same without storage.
   const pickedKey = "dox-picked:" + corpusId;
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
     try { const saved = JSON.parse(sessionStorage.getItem(pickedKey) ?? "[]"); return Array.isArray(saved) ? saved.filter((id) => typeof id === "string").slice(0, 20) : []; }
@@ -106,19 +97,13 @@ export function CorpusFiles({
     catch { /* storage unavailable: the selection simply does not outlive the page */ }
   }, [pickedKey, selectedIds]);
   const [chatBusy, setChatBusy] = useState(false);
-  // The workspace opens from a link (?workspace=1), and with &session= on the conversation 会话历史 reopened.
   const [chatOpen, setChatOpen] = useState(() => params.get("workspace") === "1");
-  // 报告资料问题（设计 §7.1.2）：记下正在报哪一份、什么类型、说明。
   const [issueFor, setIssueFor] = useState<string | null>(null);
   const [issueKind, setIssueKind] = useState<DocIssue["kind"]>("label");
   const [issueNote, setIssueNote] = useState("");
   const workspaceTask = params.get("task") ?? "";
-  // 一个项目只留一份资料（既定设置），列表只按文件呈现；分组由左侧的“时间 / 科室”决定。
   const projectsResult = useQuery({ ...projectQuery(corpusId), enabled: connected });
   const allProjects = projectsResult.data?.projects ?? [];
-  // 前端审查 A1/A2: narrow the projects by start year, or to what still needs a look. The funding figures
-  // leave out a project for one of three reasons, each its own filter (前端复审 P1-1): no approved amount,
-  // an amount in conflict, or no start year.
   const projects = allProjects;
   const pendingDocs = new Set(allProjects.filter((p) => p.identity_status === "pending").flatMap((p) => p.files.map((f) => f.document.doc_id)));
   const [page, setPage] = useState(0);
@@ -130,7 +115,6 @@ export function CorpusFiles({
   const [hovered, setHovered] = useState<DocumentInfo | null>(null);
   const [dragging, setDragging] = useState(false);
   const selectedDocs = selectedIds.flatMap((id) => documents.filter((d) => d.doc_id === id));
-  // 只有可读资料能进 LLM 对话；不可读的选中只用于“批量申请查阅”。
   const chatDocs = selectedDocs.filter((d) => d.readable !== false);
   const lockedIds = new Set(files.filter((f) => f.readable === false && f.doc_id).map((f) => f.doc_id!));
   const lockedSelected = selectedIds.filter((id) => lockedIds.has(id) || documents.find((d) => d.doc_id === id)?.readable === false);
@@ -151,7 +135,6 @@ export function CorpusFiles({
     else if (selectedIds.length >= 20) setNotice("一次最多选择 20 份资料，请先移除部分选择。");
     else setSelectedIds((old) => [...old, id]);
   }
-  // 整行可点：普通点击=只选它，Ctrl/⌘=加选，Shift=从锚点到这里的整段（按列表从上到下）。
   const anchor = useRef("");
   function pickRow(id: string, event: MouseEvent<HTMLLIElement>) {
     if ((event.target as HTMLElement).closest("button,a,input,label,summary,form")) return;
@@ -165,7 +148,6 @@ export function CorpusFiles({
       }
     }
     anchor.current = id;
-    // Windows 习惯：普通点击=只选它；再点一次已选中的唯一一行=取消选择。
     if (!event.ctrlKey && !event.metaKey) {
       if (selectedIds.length === 1 && selectedIds[0] === id) setSelectedIds([]);
       else setSelectedIds([id]);
@@ -211,7 +193,6 @@ export function CorpusFiles({
             setUploads((current) => current.map((item, i) => i === index ? { ...item, state: "parse-error", detail } : item));
           } else {
             setUploads((current) => current.map((item, i) => i === index ? { ...item, state: "indexed" } : item));
-            // 入库即录（P2）：同一次请求里把科室、保密与文件名能给出的字段写进系统。
             if (meta && profile?.department_id) {
               try {
                 const after = await fetchCorpusFiles(corpusId);
@@ -252,7 +233,6 @@ export function CorpusFiles({
   });
   for (const document of documents) {
     if (!represented.has(document.doc_id)) {
-      // Keyed by document: a report's Markdown and PDF versions share a title (query 2026-1015 1553).
       rows.push({ key: "doc:" + document.doc_id, file: { rel_path: document.title, size: 0, status: "indexed", doc_id: document.doc_id }, document, status: "indexed" });
     }
   }
@@ -262,7 +242,6 @@ export function CorpusFiles({
     indexed: rows.filter((row) => row.status === "indexed").length,
     failed: rows.filter((row) => row.status === "error").length,
   };
-  // 科室归属由 doc_labels 提供；整库一次取回，用于分组与「按科室」筛选。
   const rowDocIds = rows.flatMap((row) => (row.file.doc_id ? [row.file.doc_id] : row.document ? [row.document.doc_id] : []));
   const labelsResult = useQuery({ queryKey: ["access-labels", corpusId, "all", rowDocIds.length],
     enabled: rowDocIds.length > 0, queryFn: () => fetchLabels(rowDocIds), staleTime: 60000 });
@@ -274,7 +253,6 @@ export function CorpusFiles({
   };
   const yearOf = (row: (typeof rows)[number]) => fundMetaFromPath(row.file.rel_path)?.yearFrom ?? metaOf(row)?.year_from ?? null;
   const sectionOf = (row: (typeof rows)[number]) => {
-    // 文档列表已经带科室（2026-12-03）；标签接口还没回来时也能分组。
     const own = row.document?.section_id;
     if (own) return SECTION_NAME[own] ?? own;
     const id = row.file.doc_id ?? row.document?.doc_id ?? "";
@@ -290,7 +268,6 @@ export function CorpusFiles({
   const namedRows = needle
     ? visibleRows.filter((row) => `${row.file.rel_path} ${row.document?.title ?? ""}`.toLowerCase().includes(needle))
     : visibleRows;
-  // 「按时间 / 按科室」既是分组，也是筛选：点某一年或某一科室就只看它。
   const scopedRows = namedRows.filter((row) =>
     (!yearFilter || String(yearOf(row) ?? "") === yearFilter) && (!sectionFilter || sectionOf(row) === sectionFilter));
   const matchIds = new Set(matches.data?.hits.map((hit) => hit.doc_id) ?? []);
@@ -305,8 +282,6 @@ export function CorpusFiles({
     const header = groupOf(row);
     grouped.set(header, [...(grouped.get(header) ?? []), row]);
   }
-  // 分组标题要报这一组在**整个筛选结果**里的份数，不是当前页切到的那几份。
-  // 同时带上可读情况：红 => 这一组整体需要申请，绿 => 可以直接读。
   const isLocked = (row: (typeof rows)[number]) => row.document?.readable === false || row.file.readable === false;
   const groupTotal = new Map<string, { count: number; locked: number }>();
   for (const row of searchedRows) {
@@ -317,8 +292,6 @@ export function CorpusFiles({
   const displayRows: Array<{ header: string; count: number; locked: number } | (typeof pageRows)[number]> =
     [...grouped].flatMap(([header, rows]) => [{ header, ...(groupTotal.get(header) ?? { count: rows.length, locked: 0 }) }, ...rows]);
 
-  // 前端审查 2026-1030 (版本 B): filters with their counts in a left column, reading on the right; the
-  // library's upkeep (status, upload) is the administrator's and sits at the column's foot.
   const facet = (active: boolean) => `flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-body transition-colors duration-[var(--dur-quick)] ${active
     ? "bg-[var(--primary-soft)] font-semibold text-[var(--primary-pressed)]" : "text-[var(--text-2)] hover:bg-[var(--surface)]"}`;
   const railHead = "mb-1.5 px-2 text-caption font-semibold text-[var(--text-3)]";
@@ -436,7 +409,6 @@ export function CorpusFiles({
                   : <span className="rounded-sm bg-[var(--warn-bg)] px-1.5 font-normal text-[var(--warn-fg)]">可读 {entry.count - entry.locked} / {entry.count}</span>}
             </li>;
             const { key, file, document, status } = entry;
-            // 可读性以文件行为准：文档列表可能被分页/缓存挡住，文件清单始终完整。
             const locked = document?.readable === false || file.readable === false;
             const sectionId = file.doc_id ?? document?.doc_id ?? "";
             const label = labelsResult.data?.[sectionId];
@@ -610,7 +582,6 @@ export function CorpusFiles({
           scopeTotal={documents.length} onBusy={setChatBusy} projects={projects} task={workspaceTask}
           sessionId={params.get("session") ?? undefined} onRestore={(ids) => setSelectedIds(ids.slice(0, 20))}
           onRemove={(ids) => setSelectedIds((old) => old.filter((item) => !ids.includes(item)))} onClear={() => setSelectedIds([])} onClose={() => setChatOpen(false)} />
-          // What to do with ticked files is said in one place: this bar.
           : selectedDocs.length ? <div role="region" aria-label="已选资料"
             className="fixed bottom-6 left-1/2 z-[55] flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--canvas)] py-1.5 pr-1.5 pl-2 text-body shadow-[0_16px_40px_-16px_rgba(15,23,42,0.45)]">
             {/* 不可读的资料只用于批量申请；对话只吃可读资料。 */}

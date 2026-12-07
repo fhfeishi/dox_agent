@@ -28,7 +28,6 @@ function ease(x: number) {
   }
   return 1 - (1 - t) ** 3;
 }
-/** A resize may update the destination, but never restarts or cancels a flight. */
 export function useAtlasMotion(
   target: Layout,
   selectionKey: string,

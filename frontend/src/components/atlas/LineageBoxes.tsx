@@ -6,26 +6,18 @@ import { libraryColor } from "../../libraryColors";
 import { useLayout } from "../../layout";
 import { BoxTree, type BoxNode } from "./BoxTree";
 
-/**
- * 02 技术谱系 · B (query 2026-11-02 17:09): the same lineage as the radial roads (A) — 人工智能 › 领域 ›
- * 技术体系 › 研究方向 › 主题 › 项目 — as a tree that opens to the right, like 五级谱系. Only the opened
- * domain's tree is read; a project opens its record in the side panel.
- */
 export function LineageBoxes({ data, reveal }: { data: DomainsOverview; reveal?: { library: string; system?: string; at: number } }) {
   const { showInspector } = useLayout();
   const libraries = useQuery({ ...libraryOverviewQuery() });
   const domains = [...data.domains].sort((a, b) => b.projects - a.projects);
   const [path, setPath] = useState<string[]>(() => domains[0] ? [domains[0].id] : []);
   const tree = useQuery({ ...domainTreeQuery(path[0] ?? ""), enabled: Boolean(path[0]) });
-  // 03 缺口与机会 › 在技术谱系中看 opens that domain, at the system it names.
   const wanted = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (!reveal) return;
     wanted.current = reveal.system;
     setPath([reveal.library]);
   }, [reveal?.at]); // eslint-disable-line react-hooks/exhaustive-deps
-  // An opened domain unfolds like 五级谱系: its largest system and direction (or the named system),
-  // so the 主题 column shows; a 主题's projects are the explicit next step.
   useEffect(() => {
     const data = tree.data;
     if (!data || path.length !== 1 || data.id !== path[0]) return;
@@ -69,7 +61,6 @@ export function LineageBoxes({ data, reveal }: { data: DomainsOverview; reveal?:
     }
     setPath(next);
   };
-  // As tall as the radial map's frame (its drawing plus its 96 px bar and hint line), so switching views keeps the page still.
   return <div className="flex flex-col" style={{ height: "calc(var(--lineage-h) + 96px)" }}>
     {tree.error ? <p role="alert" className="px-4 pt-3 text-body text-[var(--red)]">{(tree.error as Error).message}</p> : null}
     <BoxTree root={root} path={path} onPath={choose} label="技术谱系树状图" fill

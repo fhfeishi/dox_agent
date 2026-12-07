@@ -2,14 +2,6 @@ import { useEffect, useState } from "react";
 import { fetchMyModels, resetMyModels, saveMyModels, type CatalogueModel, type ModelChoice, type MyModel } from "../api";
 import { Button } from "./ui";
 
-/**
- * 我的模型配置（设计 §7.8，2026-12-04）。
- *
- * 三层职责分清：管理员定「接入了什么」（在系统管理里），用户定「我怎么用」。这个面板只管后者——
- * 三类任务各用哪个模型、开不开思考。没改过的任务标「默认」，改了标「已改」并可以一键还原。
- *
- * 为什么允许每个用户自己配：报告页脚会写本次实际用的模型与思考设置，所以结果可复现、可对比。
- */
 export function ModelPanel({ compact = false }: { compact?: boolean }) {
   const [tasks, setTasks] = useState<MyModel[]>([]);
   const [catalogue, setCatalogue] = useState<CatalogueModel[]>([]);
@@ -17,7 +9,6 @@ export function ModelPanel({ compact = false }: { compact?: boolean }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // GET 一次就带回两样：我的三项配置 + 可用型号清单（接入层由管理员定，这里只读）。
   useEffect(() => {
     void fetchMyModels().then((data) => { setTasks(data.tasks); setCatalogue(data.models); },
       (e: Error) => setError(e.message));

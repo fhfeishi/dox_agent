@@ -1,9 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
-/**
- * Last-resort render guard: a single component throwing must not blank the whole app.
- * Shows the error instead of an empty page, so the failure stays observable (PROJECT §5).
- */
 export class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state: { error: Error | null } = { error: null };
 

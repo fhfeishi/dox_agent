@@ -18,7 +18,6 @@ def valid_value(field,value,source):
         if not isinstance(value,str) or not re.fullmatch(r'\d{4}(-\d{2}(-\d{2})?)?',value): return False
         try: date.fromisoformat(value if len(value)==10 else (value+'-01-01')[:10]); return True
         except ValueError: return False
-    # A unit name must appear in the cited passage; "无" is not a unit.
     if field=='organizations': return isinstance(value,str) and 2<=len(value)<=100 and value!='无' and compact(value) in compact(source)
     if not isinstance(value,str) or not value.strip(): return False
     if len(value)>(200 if field=='title' else 100): return False
@@ -45,7 +44,6 @@ def extract(doc,client=None,progress=lambda *a:None):
     if part:batches.append(part)
     if len(batches)*2>cfg['max_calls']:raise ModelError('完整读取所需调用超出配置上限，请调整预算或手工填写。')
     candidates={k:[] for k in FIELDS};notes=[];failed_chunks=[];coverage=set()
-    # Give the identifying context real source IDs so later batches can cite it.
     context_sources=[];context_size=0
     for source in sources:
         if context_size+len(source['text'])>3200:break
@@ -85,7 +83,6 @@ def extract(doc,client=None,progress=lambda *a:None):
         for row in rows:
             if row['value'] not in values:values.append(row['value'])
         if field=='organizations':
-            # Several units form a list, not a conflict; duplicates collapse by exact name.
             meta[field]=values;status='extracted' if values else 'missing'
         elif len(values)==1:meta[field]=values[0];status='extracted'
         elif values:status='conflict'

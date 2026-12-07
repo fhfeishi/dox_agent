@@ -11,14 +11,6 @@ import { LineageBoxes } from "./LineageBoxes";
 import { TechLanding } from "./TechLanding";
 import { IndexNotice } from "../IndexNotice";
 
-/**
- * 领域分析 · 全景 (query 2026-1021 1629, 2026-1022 1606): all libraries as research domains. Since query
- * 2026-1030 1624 it is one screen at a time, chosen from a fixed row of buttons instead of one long page:
- * 总览 (four figures, three conclusions, the domains), 01 领域格局 / 年度投入 / 关键技术, 02 技术谱系, 03 缺口与机会.
- * The screen is in the address (?screen=), so each one can be linked and the browser's back works.
- * The conclusions are sentences over the same numbers the screens draw, not a model's opinion.
- */
-/** Each line names the library its evidence starts from, when there is one. */
 function conclusions(data: DomainsOverview): { text: string; library?: string }[] {
   const byFunding = [...data.domains].sort((a, b) => b.funding - a.funding);
   const top2 = byFunding.slice(0, 2);
@@ -40,9 +32,6 @@ function conclusions(data: DomainsOverview): { text: string; library?: string }[
 }
 
 export type AtlasScreen = "summary" | "landscape" | "years" | "tech" | "lineage" | "gaps";
-// Since query 2026-1127 1532 the bar reads as a hierarchy: 技术谱系 stands apart as the trunk, and the
-// screens that read it are the branches — 领域总览 (the whole), 领域格局 / 年度投入 / 关键技术 (one domain),
-// 缺口与机会 (what it lacks). The groups carry no 01/02/03 label (1747); the arrangement carries the order.
 const SCREENS: { group: string; items: [AtlasScreen, string, string][] }[] = [
   { group: "lineage", items: [["lineage", "技术谱系", "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3"]] },
   { group: "summary", items: [["summary", "领域总览", "M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"]] },
@@ -53,7 +42,6 @@ const SCREENS: { group: string; items: [AtlasScreen, string, string][] }[] = [
 const RADIAL = "M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5";
 const TREE = "M3 10h5v4H3zM14 3h7v4h-7zM14 10h7v4h-7zM14 17h7v4h-7zM8 12h3M11 5v14M11 5h3M11 12h3M11 19h3";
 const SCREEN_KEYS = SCREENS.flatMap((g) => g.items.map(([k]) => k));
-/** 技术谱系: the trunk the other screens read (the bar draws them as its branches). */
 const TRUNK = SCREENS[0];
 const BRANCHES = SCREENS.slice(1);const HEADS: Record<AtlasScreen, [string, string]> = {
   summary: ["", ""],
@@ -73,19 +61,15 @@ export function DomainAtlas() {
   const screen = SCREEN_KEYS.find((k) => k === search.get("screen")) ?? "summary";
   const [location, setLocation] = useState<{ id: string; at: number }>();
   const [reveal, setReveal] = useState<{ library: string; system?: string; at: number }>();
-  // The single-domain views (谱系、项目关系、年度…) open from a library's panel in 领域格局.
   const analyse = (id: string) => setSearch({ view: "overview", domain: id });
-  // A screen change is a step the browser's back can undo; what each screen holds stays in the address.
   const show = (next: AtlasScreen, values: Record<string, string> = {}) => {
     setLocation(undefined); setReveal(undefined);
     setSearch((old) => { const p = new URLSearchParams(old); if (next === "summary") p.delete("screen"); else p.set("screen", next);
       for (const [k, v] of Object.entries(values)) p.set(k, v); return p; });
     document.querySelector("main")?.scrollTo({ top: 0 });
   };
-  // 定位: open 领域格局 with that library chosen (from the conclusions, the domain cards and 03's gaps).
   const locate = (id: string, lens?: string) => { show("landscape", lens ? { lens } : {}); setLocation({ id, at: Date.now() }); };
   if (isLoading) return <p role="status" className="p-8 text-body text-[var(--steel)]">正在汇总各领域资料…</p>;
-  // Without any lineage there is no 全景 yet, but each library's own views still open from here.
   if (error || !data) return <div className="mx-auto max-w-[var(--page-max)] space-y-3 px-5 py-7 sm:px-8">
     <IndexNotice error={error ?? new Error("研究领域全景暂不可读")} retry={() => { void refetch(); }} />
     {corpora.length ? <p className="flex flex-wrap items-center gap-2 text-body text-[var(--steel)]">按资料库查看：
@@ -93,7 +77,6 @@ export function DomainAtlas() {
         className="rounded-full border border-[var(--hairline-strong)] px-3 py-1 text-caption text-[var(--slate)] hover:border-[var(--primary)]">{c.name.replace(/^自然科学基金-/, "")}</button>)}</p> : null}
   </div>;
   const [title, lead] = HEADS[screen];
-  // 技术谱系: 放射图 | 向右展开的树 (query 2026-11-02 17:09), icons only; the choice stays in the address.
   const treeView = search.get("roads") === "tree";
   const setView = (tree: boolean) => setSearch((old) => { const p = new URLSearchParams(old); if (tree) p.set("roads", "tree"); else p.delete("roads"); return p; }, { replace: true });
   let body: ReactNode;
@@ -136,7 +119,6 @@ export function DomainAtlas() {
   </div>;
 }
 
-/** 总览: the four figures, the three conclusions each with a small picture of its evidence, and every domain. */
 function Summary({ data, onLocate, onShow }: { data: DomainsOverview; onLocate: (id: string, lens?: string) => void; onShow: (s: AtlasScreen, v?: Record<string, string>) => void }) {
   const T = data.totals, lines = conclusions(data), funded = T.funded_projects > 0;
   const byFunding = [...data.domains].sort((a, b) => b.funding - a.funding), top2 = byFunding.slice(0, 2);

@@ -20,9 +20,6 @@ import re
 _HEADING = re.compile(r"(?m)^##\s+(.+?)\s*$")
 _APPENDIX = "来源附录（系统记录）"
 
-# A heading's own numbering and trailing qualifier carry no meaning for "is this section present".
-# 「三、热点与趋势（仅限本次样本）」and 「三、热点与趋势」are the same section; 「五、」and 「六、」are not
-# distinguished because a dropped section shifts every later number.
 _NUMBERING = re.compile(r"^[（(]?[一二三四五六七八九十\d]+[）)]?[、.．)）]\s*")
 _QUALIFIER = re.compile(r"[（(][^）)]*[）)]\s*$")
 
@@ -54,9 +51,6 @@ def check_sections(markdown: str, template_markdown: str) -> list[str]:
             if normalise(wanted) not in present]
 
 
-# 「事实与研判分开」is the one constraint with a recorded real failure: the single 技术研判 report
-# produced on this machine had sections 「事实基础 / 推断方向 / 不确定性与前提」 and never used the word
-# 研判 at all. The check cannot judge quality; it can insist the split exists and is labelled.
 _JUDGMENT_WORDS = re.compile(r"判断|推断|研判|推测")
 _LIMITS = re.compile(r"局限|限制|不确定|样本不足|范围之外")
 _SCOPE = re.compile(r"资料范围|资料来源|检索范围|数据范围")
@@ -71,8 +65,6 @@ def check_judgment(markdown: str, *, task_type: str = "report") -> list[str]:
     if not judgments:
         return ["缺少研判章节：事实与判断要分开写，研判章节标题需含「判断」或「推断」"]
     problems = []
-    # "Fact and judgment are separate" is satisfied by the judgment section being one section
-    # among the others: a report whose every heading is a judgment has no factual part at all.
     if len(judgments) == len(headings):
         problems.append("事实与研判没有分开：所有章节都是判断，缺少陈列事实的章节")
     if not _LIMITS.search(markdown):
@@ -90,9 +82,6 @@ def check_scope(markdown: str) -> list[str]:
     return problems
 
 
-# Which templates actually ask for a judgment. A 资料综述 (``report_mode: review``) reports what the
-# material says; demanding a 研判 section there would send a good report back for repair over a
-# section its own template never asked for.
 JUDGMENT_TEMPLATES = ("intelligence", "future_directions", "hotspots")
 
 
@@ -103,8 +92,6 @@ def check_report(markdown: str, template_markdown: str = "", *, task_type: str =
     wants_judgment = task_type == "intelligence" or str(template_id).startswith(JUDGMENT_TEMPLATES)
     if wants_judgment:
         problems += check_judgment(markdown, task_type=task_type)
-    # A duplicate complaint about the same missing paragraph helps nobody: the judgment check and
-    # the scope check both notice a missing 局限 sentence.
     seen, unique = set(), []
     for problem in problems:
         if problem not in seen:

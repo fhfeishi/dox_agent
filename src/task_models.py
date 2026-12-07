@@ -23,19 +23,14 @@ from pathlib import Path
 
 from .agent import providers
 
-# 三类任务：键是稳定标识，值是界面上显示的名字。
 TASKS: dict[str, str] = {
     "analysis": "存量分析",
     "review": "资料审查",
     "intelligence": "情报分析",
 }
 
-# 一期默认：三类任务都用 qwen3.8-27b。它上下文 1M、能写 131k，报告与审查都够用。
 DEFAULT_MODEL = ("dashscope", "qwen3.8-27b")
 
-# 只有声明了思考开关的供应商才显示这个选项。判断依据是 Provider.thinking 有没有值，
-# 不另立一张名单：两张表迟早对不上（2026-12-03 就发生过——DeepSeek 其实支持
-# thinking.type，实测 disabled 后 reasoning_content 消失，名单里却只有 dashscope）。
 DEFAULT_THINKING = True
 
 

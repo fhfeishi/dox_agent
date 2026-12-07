@@ -3,12 +3,6 @@ import { useState } from "react";
 import { fetchIssues, ISSUE_KINDS, resolveIssue, type DocIssue } from "../api";
 import { Button } from "./ui";
 
-/**
- * 资料问题清单（设计 §7.1.2，2026-12-04）。
- *
- * 普通成员发现标注错、解析错、内容不对，现在有地方报了；这里是处理端——资料管理成员看本科室，
- * 三员看全部。不做评论、不做讨论串：一条问题就是一条待办，处理完就消失。
- */
 export function IssueList({ limit = 20 }: { limit?: number }) {
   const client = useQueryClient();
   const issues = useQuery({ queryKey: ["issues", "open"], queryFn: ({ signal }) => fetchIssues("open", signal), staleTime: 15_000 });

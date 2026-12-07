@@ -9,14 +9,9 @@ function Stat({ value, label, tone }: { value: number; label: string; tone?: "wa
   </div>;
 }
 
-/**
- * 右上角用户卡片：不是菜单，是「我是谁、我能读什么、我申请到哪一步」。
- * 数据来自 /api/access/card，一次请求拿全，展开时才取。
- */
 export function UserCard({ onOpenRequests, onOpenAdmin, footer }: {
   onOpenRequests: () => void;
   onOpenAdmin?: () => void;
-  /** 卡片底部的附加入口（开发期的「登入另一个用户」）；按角色渲染，生产形态为空。 */
   footer?: (card: ProfileCard) => ReactNode;
 }) {
   const [card, setCard] = useState<ProfileCard | null>(null);

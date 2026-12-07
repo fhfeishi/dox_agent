@@ -12,11 +12,9 @@ const short = (name: string) => name.replace(/^自然科学基金-/, "");
 
 export type TodoGroup = "资料处理" | "结构更新" | "身份核对" | "补录" | "未完成任务";
 export type Todo = { key: string; group: TodoGroup; what: string; detail: string; action: string; go: () => void;
-  /** 补录 only: how many projects lack an approved amount and an achievement list. */
   missing?: { funding: number; listed: number } };
 export const TODO_GROUPS: TodoGroup[] = ["资料处理", "结构更新", "身份核对", "补录", "未完成任务"];
 
-/** Whether a library needs a look before its material can be read and searched as expected. */
 export function libraryProblems(c: CorpusInfo): string[] {
   const problems: string[] = [];
   if (c.missing) problems.push("资料目录缺失");
@@ -28,17 +26,11 @@ export function libraryProblems(c: CorpusInfo): string[] {
   return problems;
 }
 
-/**
- * Everything that needs the administrator, each with the way straight to it (upgrade plan U4b): material
- * that did not read, library structure to refresh, project identities to confirm and work that did not
- * finish. 首页 and 概览 · 资料库建设 show this one list.
- */
 export function useAdminTodos(enabled = true) {
   const { corpora } = useApp();
   const { openCorpus, showInspector } = useLayout();
   const navigate = useNavigate();
   const overview = useQuery({ ...libraryOverviewQuery(), enabled });
-  // The administrator's to-do list covers every account's unfinished work (query 2026-1023 1044).
   const reviews = useQuery({ queryKey: ["admin", "reviews"], queryFn: () => fetchReviewRuns("all"), enabled });
   const reports = useQuery({ queryKey: ["admin", "artifacts"], queryFn: () => fetchArtifacts({ scope: "all" }), enabled });
   const libs = overview.data ?? [];
@@ -77,10 +69,6 @@ export function useAdminTodos(enabled = true) {
   return { todos, ready, errors, libs };
 }
 
-/**
- * One line for a kind of to-do that repeats across libraries (前端审查 R2): 首页 says “11 个资料库需补录”
- * once and leads to the full list on 资料库建设, instead of eleven identical rows.
- */
 function folded(todos: Todo[], onAll: () => void): Todo[] {
   const out: Todo[] = [];
   for (const group of TODO_GROUPS) {
@@ -94,14 +82,11 @@ function folded(todos: Todo[], onAll: () => void): Todo[] {
   return out;
 }
 
-/** The list itself: grouped, the first few shown, the rest one click away; an all-clear when empty. */
 export function AdminTodoList({ todos: every, ready, errors, limit = 6, onAll }: { todos: Todo[]; ready: boolean; errors: string[]; limit?: number;
-  /** Given on 首页: repeated kinds fold into one line that opens the full list. */
   onAll?: () => void }) {
   const [all, setAll] = useState(false);
   const todos = onAll ? folded(every, onAll) : every;
   const shown = all ? todos : todos.slice(0, limit);
-  // A failure is said, and what did load still shows; the all-clear only when everything was read.
   const failure = errors.length ? <p role="alert" className="text-body text-[var(--red)]">部分数据读取失败：{errors.join("；")}。以下仅列出已读取的事项。</p> : null;
   if (!ready && !todos.length && !failure) return <p role="status" className="text-body text-[var(--steel)]">正在读取维护事项…</p>;
   if (!todos.length && failure) return failure;
@@ -119,7 +104,6 @@ export function AdminTodoList({ todos: every, ready, errors, limit = 6, onAll }:
   </div>;
 }
 
-/** Each library's reading state for the administrator: libraries that need a look first, the rest folded. */
 export function LibraryHealth() {
   const { corpora } = useApp();
   const { openCorpus } = useLayout();

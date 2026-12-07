@@ -8,14 +8,6 @@ import type { Scope } from "../api";
 
 const STATE = { done: "已完成", active: "处理中", failed: "未完成" } as const;
 
-/**
- * 成果周期总结 (query 2026-1013 1637; a section of the 成果 page since 2026-1015 1142/1553): analysis reports and review tasks in a chosen period — a one-line
- * summary first, then finished and unfinished work. The server counts the period over every record,
- * merges repeated reviews of one application (节点审查 A4/A5); each account counts its own reports, saved
- * answers and reviews (query 2026-1023 1044). The facts are re-read whenever a report changes, every
- * half minute (every five seconds while work is in progress) and when the window regains focus, so a
- * window like 一周内 always ends now. Reports open in the right-hand panel, reviews on their own page.
- */
 export function PeriodSummary({ scope }: { scope: Scope }) {
   const { showInspector } = useLayout();
   const navigate = useNavigate();
@@ -31,8 +23,6 @@ export function PeriodSummary({ scope }: { scope: Scope }) {
   const label = PERIODS.find((p) => p.key === period)!.label;
   const summary = fromFacts(facts.data);
   const summaries = facts.data.summaries;
-  // Counted charts for the period; the year is shown by month, shorter periods by day. A chart with a
-  // single bar says nothing the sentence above it does not, so it is left out (节点审查 A4).
   const buckets = new Map<string, number>();
   const monthly = period === "quarter" || period === "half" || period === "year";
   for (const item of summary.items) { const key = monthly ? item.date.slice(0, 7) : item.date.slice(5, 10); buckets.set(key, (buckets.get(key) ?? 0) + 1); }

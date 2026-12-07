@@ -32,7 +32,6 @@ def generate(guides,kind='formal',client=None):
         payload={'sources':batch,'documents':[{'filename':g['filename'],'kind':g['kind']} for g in guides]}
         try: result=client.ask('00_plan',payload)
         except TruncatedModelError:
-            # Too many clauses for one reply: halve the passage set instead of failing the guideline.
             if len(batch)<2: raise
             half=len(batch)//2; batches[:0]=[batch[:half],batch[half:]]; continue
         for attempt in range(2):
@@ -58,8 +57,6 @@ def generate(guides,kind='formal',client=None):
                 check['execution']=spec
                 notes.append(f'“{check["title"]}”的数值由程序按原文识别为可执行规则，请核对对象、上限和单位后再启用。')
             elif check['method']=='calculation' and not check.get('execution'):
-                # Nothing the program can count (e.g. a cost ratio): left as calculation it blocks enabling
-                # the whole draft with no measure to pick (found 2026-1021 1629), so a person checks it.
                 check['method']='manual'
                 notes.append(f'“{check["title"]}”没有可由程序计算的对象，已改为人工核查；如需程序核对，可在条目中选择检查对象。')
             checks.append(check)

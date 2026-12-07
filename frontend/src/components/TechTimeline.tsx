@@ -2,18 +2,10 @@ import { useState } from "react";
 import { CATEGORY_COLORS, MATURITY_COLORS, type Lineage } from "../projects";
 import { ZoomPan } from "./ZoomPan";
 
-/** One row per project: the highest level its techniques in this branch reached. */
 type Row = { id: string; name: string; projectId: string; title: string; start: number; end: number; level: number; basis: string; group: string; count: number };
 
-// Up to DENSE projects every bar carries its project name; beyond that the year grid shows numbers.
 const W = 760, LEFT = 140, RIGHT = 16, TOP = 26, DENSE = 24, LANE = 20;
 
-/**
- * 项目周期与报告所述验证阶段 (query 2026-1009 1111, wording per 1627): x = each project's years,
- * band = the stage its report describes at completion. A bar spans the whole project period but
- * the stage is its end state, not the level in each year, so no "first reached" curve is drawn:
- * reports give no event dates. Every bar or cell opens its project.
- */
 export function TechTimeline({ lineage, itemIds, projects, groupOf, onOpen }: {
   lineage: Lineage; itemIds: string[];
   projects: Map<string, { title: string; start: number | null; end: number | null }>;
@@ -47,7 +39,6 @@ export function TechTimeline({ lineage, itemIds, projects, groupOf, onOpen }: {
   const color = (group: string) => CATEGORY_COLORS[groups.indexOf(group) % CATEGORY_COLORS.length];
   const dense = rows.length > DENSE;
 
-  // Bands from level 5 (top) to 0 (bottom); bars are packed into lanes so none overlap.
   const bands: { level: number; top: number; height: number; lanes: Map<string, number> }[] = [];
   let cursor = TOP;
   for (const level of [5, 4, 3, 2, 1, 0]) {
@@ -105,7 +96,6 @@ export function TechTimeline({ lineage, itemIds, projects, groupOf, onOpen }: {
             <rect x={x(row.start) + 2} y={b.top + 5 + (b.lanes.get(row.id) ?? 0) * LANE} width={x(row.end + 1) - x(row.start) - 4} height={15} rx={4}
               fill={color(row.group)} fillOpacity={0.85} />
             {(() => {
-              // Every bar is named: inside when it fits a few characters, otherwise just after its end.
               const room = Math.floor((x(row.end + 1) - x(row.start) - 14) / 11.5);
               const inside = room >= 4;
               const label = inside ? (row.title.length > room ? row.title.slice(0, room - 1) + "…" : row.title)

@@ -33,7 +33,6 @@ _parsed: dict[tuple[str, str, str], dict | None] = {}
 
 
 def _cached(corpus_id: str, doc_id: str, version: str, read) -> dict | None:
-    # Keyed by file version only, so a changed report is parsed again and nothing else is retained.
     key = (corpus_id, doc_id, version)
     if key not in _parsed:
         _parsed[key] = parse(read(doc_id, version))

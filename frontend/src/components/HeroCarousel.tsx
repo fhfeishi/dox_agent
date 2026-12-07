@@ -8,7 +8,6 @@ const wan = (yuan: number) => (yuan / 10000).toLocaleString("zh-CN", { maximumFr
 type Group = { key: string; name: string; color: string; ids: string[] };
 
 function groups(rows: LibraryOverview[]): Group[] {
-  // Hues are computed once for all slides (libraryColors.ts), so re-sorting a slide never repaints a library.
   const ranked = rankLibraries(rows);
   const named = ranked.slice(0, LIBRARY_HUES.length).map((r, i) => ({ key: r.corpus_id, name: short(r.name), color: LIBRARY_HUES[i], ids: [r.corpus_id] }));
   const rest = ranked.slice(LIBRARY_HUES.length);
@@ -17,11 +16,6 @@ function groups(rows: LibraryOverview[]): Group[] {
 
 const fmt = (n: number) => n.toLocaleString("zh-CN", { maximumFractionDigits: 0 });
 
-/**
- * Horizontal bars, one per library, in HTML so the text stays crisp at 12px whatever the banner width.
- * Libraries without a value are named once under the bars instead of taking a row each; bars grow in
- * left to right, a row at a time, when the slide appears.
- */
 function LibraryBars({ rows, value, label, colorOf, nameOf, missing }: { rows: LibraryOverview[]; value: (r: LibraryOverview) => number; label: (r: LibraryOverview) => string;
   colorOf: (id: string) => string; nameOf: (r: LibraryOverview) => string; missing?: string }) {
   const shown = rows.filter((r) => value(r) > 0);
@@ -39,10 +33,6 @@ function LibraryBars({ rows, value, label, colorOf, nameOf, missing }: { rows: L
   </figure>;
 }
 
-/**
- * Stacked columns per year for the last ten years, one segment per library group with a 1px seam;
- * columns rise from the axis when the slide appears and the busiest year's total is set in bold.
- */
 function YearStack({ rows, groups: gs, years, value, unit, nameOf }: { rows: LibraryOverview[]; groups: Group[]; years: number[]; value: (r: LibraryOverview, year: number) => number;
   unit: (v: number) => string; nameOf: (g: Group) => string }) {
   const of = (g: Group, y: number) => g.ids.reduce((n, id) => { const r = rows.find((x) => x.corpus_id === id); return n + (r ? value(r, y) : 0); }, 0);
@@ -71,7 +61,6 @@ function YearStack({ rows, groups: gs, years, value, unit, nameOf }: { rows: Lib
   </figure>;
 }
 
-/** Counts a figure up from zero when a slide appears; a still screen shows the final value at once. */
 function useCountUp(target: number, still: boolean) {
   const [shown, setShown] = useState(still ? target : 0);
   useEffect(() => {
@@ -86,16 +75,6 @@ function useCountUp(target: number, still: boolean) {
 
 type Slide = { key: string; label: string; title: string; value: number; unit: string; insight: string; note: string; chart: ReactNode };
 
-/**
- * The banner of the leader's 首页 (query 2026-1019 1458, replacing 1613's guide to the top bar): four
- * slides of the research landscape — projects and known funding by library, then both by start year over
- * the last ten years, each library in its own colour. Each slide leads with its total and one takeaway
- * computed from the same numbers as the chart. It turns every 7 seconds; hovering or focusing pauses it, and
- * the pause button stops it until pressed again (touch and keyboard readers, card U4a); the labels, the
- * arrows and the arrow keys switch by hand; reduced motion stops the turning and the
- * count-up. Funding is the one measure most reports state (funding.label, e.g. 批准资助金额); how many
- * projects state it is written on the slide.
- */
 export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -103,7 +82,6 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const [still] = useState(() => typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
   const gs = groups(rows);
   const colorOf = (id: string) => gs.find((g) => g.ids.includes(id))?.color ?? OTHER_LIBRARIES;
-  // Every library here is “AI与…”: the shared prefix moves to the eyebrow so the labels say what differs.
   const prefix = rows.length && rows.every((r) => short(r.name).startsWith("AI与")) ? "AI与" : "";
   const bare = (name: string) => prefix && name.startsWith(prefix) ? name.slice(prefix.length) : name;
   const nameOf = (r: LibraryOverview) => bare(short(r.name));

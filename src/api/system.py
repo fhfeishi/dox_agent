@@ -56,8 +56,6 @@ def install(app, ctx):
                 raise HTTPException(404, "资料库不存在")
             names.append(info.name)
             libraries.append(info)
-        # The first library's own scene / problem / system names: material for a thin selection, drawn
-        # differently on each new attempt so asking again starts from other names.
         vocabulary = {}
         if libraries and not libraries[0].missing:
             vocabulary = vocabulary_slice(await asyncio.to_thread(library_vocabulary, libraries[0].root),
@@ -68,30 +66,23 @@ def install(app, ctx):
                                               vocabulary, payload.avoid)
         except TimeoutError as exc:
             raise HTTPException(504, "生成问题超时，请重试或直接填写") from exc
-        except Exception as exc:  # provider/network errors surface as one readable message
+        except Exception as exc:
             logger.warning("compose question failed: %s: %s", type(exc).__name__, str(exc)[:300])
             reason = model_failure_message(exc, "生成问题超时")
             raise HTTPException(502, f"生成问题失败：{reason}" if reason else f"生成问题失败（{type(exc).__name__}），请重试或直接填写") from exc
-        # Which library names the question took up, so the panel can say what was added and that it
-        # came from this library, not from the model's memory.
         added = [name for names_ in vocabulary.values() for name in names_
                  if name in question and name != payload.scene.strip()]
         return {"question": question, "added": added}
 
     def model_payload(request: Request) -> dict:
-        # F6/Q4: exported variables first, then the project .env (via Settings).
         review = {k: v for k, v in (("REVIEW_MODEL_NAME", os.environ.get("REVIEW_MODEL_NAME") or settings.review_model_name),
                                     ("REVIEW_MODEL_BASE_URL", os.environ.get("REVIEW_MODEL_BASE_URL")
                                      or settings.review_model_base_url)) if v}
         provider_id, model_name = model_choice.current(settings.state_dir, request.state.user[0])
         return {
-            # The configured default stays visible: it is what every background pass uses (the
-            # review, the fact extraction) and what an account with no choice gets.
             "model": settings.model_name, "base_url": settings.model_base_url,
             "api_key_configured": bool(settings.model_api_key),
             "review_override": review,
-            # What this account may pick and what it picked. ``context`` is None when the window is
-            # not verified — the interface then shows the used count without drawing a proportion.
             "current": {"provider": provider_id, "model": model_name,
                         "context": providers.window(provider_id, model_name)},
             "available": providers.catalogue(),
@@ -114,9 +105,6 @@ def install(app, ctx):
                                payload.provider, payload.model)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        # 2026-11-25: switching tests the model in the same round trip. The old separate 状态 button
-        # existed only to run this check; folding it in here removes a button and answers the question
-        # the person actually has ("does this model work?") at the moment they ask it.
         check = await asyncio.to_thread(check_model, settings,
                                         choice=(payload.provider, payload.model))
         return {**model_payload(request), "reachable": bool(check.get("ok")),

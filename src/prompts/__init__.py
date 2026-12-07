@@ -13,10 +13,7 @@ TEMPLATES_DIR = ROOT.parent / "templates"
 BASE_FILE = "base.md"
 DEFAULT_TASK_ID = "task1"
 CHAT_TASK_IDS = ("task1", "task2", "task3", "task4")
-# Single authority for report section structure (§9.3); task4_report.md keeps only instructions.
 ANALYSIS_TEMPLATES = ("achievements", "hotspots", "future_directions", "comprehensive")
-# 情报分析: one template per purpose (query 2026-1020 1653) — each unfolds the material at its own
-# scale, along its own dimensions and towards its own question; ``intelligence`` stays the overview.
 INTELLIGENCE_TEMPLATES = ("intelligence", "intelligence_background", "intelligence_research",
                           "intelligence_feasibility", "intelligence_weakness")
 REPORT_TEMPLATES = ANALYSIS_TEMPLATES + INTELLIGENCE_TEMPLATES
@@ -45,15 +42,12 @@ TASKS: tuple[dict, ...] = (
      "example": "这个领域有哪些研究路线，已经实现了哪些工作，还有哪些工作可以做？",
      "output_hint": "事实/研判分段 + 方向性置信度 + 样本局限", "has_template": False, "file": "task3_assess.md",
      "artifacts": {"default": "text", "allowed": ["text"]}, "templates": [],
-     # 研判 asks for a defensible judgement over partial evidence, which is exactly where reasoning
-     # paid off in measurement: 9 s / flat answer vs 24 s / sharper one (2026-11-27).
      "thinking": True},
     {"id": "task4", "name": "专项报告", "description": "按模版生成可保存的结构化报告，走统一报告入口，不在聊天中生成正文。",
      "example": "生成一份面上项目成果报告。",
      "output_hint": "Markdown 报告 + 来源清单 + 局限", "has_template": True, "file": "task4_report.md",
      "intake_file": "task4_intake.md",
      "artifacts": {"default": "document", "allowed": ["document"]}, "templates": list(ANALYSIS_TEMPLATES),
-     # A report is long output: thinking multiplies the wait on a task already measured in minutes.
      "thinking": False},
 )
 
@@ -141,7 +135,6 @@ def list_tasks() -> list[dict]:
              "example": t["example"],
              "output_hint": t.get("output_hint", ""), "has_template": t["has_template"],
              "artifacts": t["artifacts"], "templates": t["templates"],
-             # What the 深度思考 switch starts as for this task (2026-11-27).
              "thinking": t.get("thinking", False),
              "outline": default_outline(t), "prompt": _read(t["file"])} for t in TASKS]
 

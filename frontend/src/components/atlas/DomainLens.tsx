@@ -34,7 +34,6 @@ import "./domain-lens.css";
 type Props = {
   libraries: LibraryOverview[];
   reveal?: { id: string; at: number };
-  /** 领域格局 shows the quadrant map, 年度投入 the year band; both read and write the same address (query 2026-1030 1624). */
   part: "map" | "years";
 };
 export function DomainLens(props: Props) {
@@ -283,7 +282,6 @@ function LensMap({ data, libraries, reveal, part }: Props & { data: AtlasData })
       const font =
         parseFloat(getComputedStyle(el ?? main!).getPropertyValue("--text-emphasis")) ||
         16;
-      // Without the map (年度投入) the stage is only the year band.
       const box = main!.getBoundingClientRect(),
         plot = el?.getBoundingClientRect() ?? box,
         matrix = main!.querySelector(".lens-matrix");
@@ -332,8 +330,6 @@ function LensMap({ data, libraries, reveal, part }: Props & { data: AtlasData })
     const viewport = main.closest("main");
     const scrolled = () => {
       read();
-      // Chrome may deliver an automatic scroll after pointerenter. Preserve the
-      // node under the pointer and refresh the tooltip's viewport coordinates.
       if (el)
         setGuide(
           el.querySelector<SVGGElement>(".lens-node:hover")?.dataset.node ?? null,

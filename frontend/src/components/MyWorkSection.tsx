@@ -10,20 +10,11 @@ import { useLayout } from "../layout";
 const REPORT_STATE: Record<string, string> = { completed: "已完成", failed: "未完成", draft: "草稿", generating: "生成中" };
 const ACTIVE = new Set(["queued", "running", "generating"]);
 
-/**
- * 我的工作 on the home page (节点审查 D1, merged into 工作首页 by the user's choice on 2026-10-14):
- * what this account started — conversations, reports and reviews — so a person picks up where they
- * left off. Authorship is recorded from 2026-10-13 on; earlier items have no author and stay in 成果.
- * This is a view of one's own work, not a visibility rule: other accounts can still open them.
- */
 export function MyWorkSection({ bare = false }: { bare?: boolean } = {}) {
   const { username, role } = useAuth();
   const { workspace, switchSession } = useApp();
   const { showInspector } = useLayout();
   const navigate = useNavigate();
-  // The server decides whose records these are (auth.visible_owners): an account's own, plus — for the
-  // administrator — the ones saved before authorship was recorded. Filtering again here would hide those
-  // and make 首页 say "还没有报告" while 报告中心's 我的 tab, under the same word, lists them.
   const reports = useQuery({
     queryKey: ["mine", "reports", username],
     queryFn: ({ signal }) => fetchArtifacts({ type: "report", limit: 20 }, signal),
@@ -53,8 +44,6 @@ export function MyWorkSection({ bare = false }: { bare?: boolean } = {}) {
       <section aria-label="我的对话" className={box}>
         <h3 className="mb-2 text-body font-semibold">我的对话</h3>
         {sessions.length ? sessions.map((s) => {
-          // 资料分析（精准问答） is 9 characters wide on its own; sharing one 370 px row with the title and
-          // the date cut every title down to “场景、问题…”. The source and the date get their own line.
           const source = s.data.origin === "workspace" ? TERMS.workspaceAnalysis.name : "";
           const date = s.updated_at?.slice(5, 10) ?? "";
           return <button key={s.id} type="button" onClick={() => void switchSession(s.id)} className={`${row} items-start`}>

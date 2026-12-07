@@ -24,7 +24,7 @@ def repair_explanations(client, payload, rows):
             if type(index) is int and index in pending:
                 repaired.setdefault(index, []).append(row)
     except ModelError:
-        pass  # The original supported rows survive a failed repair request.
+        pass
     notes = []
     output = [dict(row) if isinstance(row, dict) else row for row in rows]
     for index, fields in pending.items():
@@ -32,7 +32,6 @@ def repair_explanations(client, payload, rows):
         candidates = repaired.get(index, [])
         candidate = candidates[0] if len(candidates) == 1 else None
         if candidate and not missing_text(candidate) and candidate.get('status') == row.get('status'):
-            # A prose repair cannot replace evidence IDs or change the verdict.
             for key in fields: row[key] = candidate[key].strip()
             notes.append(f'规范审核第 {index+1} 项缺失的说明已由模型补全。')
             continue

@@ -39,12 +39,6 @@ function TraceNode({ index, title, last, children }: { index: number; title: str
   );
 }
 
-/**
- * How this answer found its material (user, 2026-10-20: which reports, and why), replacing the list of
- * internal steps. Folded, one line says what happened; open, the search reads as four stages: what was
- * looked for, which reports were chosen and where they match, what could not be covered, and what the
- * answer rests on. Timings and tokens sit in 技术信息 for administrators.
- */
 function Trace({ attempt, live, corpusName, onOpenSource, technical }: {
   attempt: Attempt; live: boolean; corpusName: (id: string) => string;
   onOpenSource?: (s: Source, n: number) => void; technical?: ReactNode;
@@ -55,8 +49,6 @@ function Trace({ attempt, live, corpusName, onOpenSource, technical }: {
   const answer = items.find((item): item is Extract<TraceItem, { kind: "answer" }> => item.kind === "answer");
   const search = searches.at(-1);
   const terms = searches[0]?.terms ?? [];
-  // Open while the answer is being found, so the search can be followed; folded to its one line once
-  // done, so the answer comes first (query 2026-1020 1719).
   const [open, setOpen] = useState(live);
   useEffect(() => { setOpen(live); }, [live]);
   const summary = live
@@ -228,7 +220,6 @@ function Metrics({ attempt, startedTick }: { attempt: Attempt; startedTick?: num
           : attempt.startedAt
             ? "未返回"
             : "—";
-  // 思考 ≈ 总耗时 − 首 token（首 token 之后到收束的生成阶段）。仅当两者都有时显示。
   const thinking =
     attempt.complete && attempt.totalMs != null && attempt.firstTokenMs != null
       ? attempt.totalMs - attempt.firstTokenMs
@@ -381,7 +372,6 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
     );
     return () => { active = false; };
   }, [taskId, taskVersion, currentTaskMatches]);
-  // The session may upgrade while an older intake remains visible; bind its report to that run's task version.
   const reportTask = currentTaskMatches ? activeTask : historicalTask?.id === taskId && historicalTask?.version === taskVersion ? historicalTask : undefined;
   const [local, setLocal] = useState<ReportInfo | null>(null);
   const report = local;
@@ -473,8 +463,6 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
         const [docs, files] = await Promise.all([
           fetchDocuments(corpusId, { failure: "无法读取所选资料库的文档范围" }), fetchCorpusFiles(corpusId),
         ]);
-        // The current document list omits stale entries; keep their manifest membership
-        // so an explicit selection reaches the server and receives a conflict response.
         const corpusDocIds = new Set([...docs.map((doc) => doc.doc_id),
           ...files.files.map((file) => file.doc_id).filter((id): id is string => Boolean(id))]);
         docIds = allowedDocIds.filter((id) => corpusDocIds.has(id));
@@ -499,7 +487,6 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
       setPreflight(scope);
       if (!scope.eligible_count) throw new Error("当前范围没有符合条件的资料。请调整项目年份、类别或资料范围，并查看缺失元数据。");
       const key = JSON.stringify({ request, fingerprint: scope.fingerprint });
-      // A changed scope starts a new child run; an unchanged failed request reuses its run id.
       const reportRunId = attempt.report || report || (lastRequest.current && lastRequest.current.key !== key)
         ? crypto.randomUUID() : lastRequest.current?.runId ?? `${attempt.runId.slice(0, 72)}-report`;
       lastRequest.current = { key, runId: reportRunId };
@@ -708,16 +695,12 @@ export function MessageView({
   onDraft?: () => void;
   onExport?: (format: "pdf") => void;
   onSaveArtifact?: () => void;
-  /** P10b: "针对此答追问" — the answer text, or the fragment the reader selected, is handed back. */
   onReplyTo?: (quote: string) => void;
   compact?: boolean;
 }) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  // A selected fragment inside the answer offers "就这段追问"; it is cleared once used.
   const [selection, setSelection] = useState("");
   const answerRef = useRef<HTMLDivElement>(null);
-  // Run records, token counts and timings are for administrators; others see elapsed time only while
-  // an answer is being written (节点审查 D4).
   const { role } = useAuth();
   const { corpora } = useApp();
   useEffect(() => {
@@ -792,8 +775,6 @@ export function MessageView({
       {attempt.answer ? (
         <div ref={answerRef}
           onMouseUp={() => {
-            // P10b: a fragment of this answer can become the quote of a follow-up. Too short is not
-            // a quote, and the server refuses more than 2000 characters.
             if (!onReplyTo) return;
             const picked = (window.getSelection()?.toString() ?? "").trim();
             setSelection(picked.length >= 4 && picked.length <= 2000 ? picked : "");
@@ -829,7 +810,6 @@ export function MessageView({
       {/* 对比分析的结论以表内 [n] 引用核对，不再追加整段引用来源列表（query 2026-1008 1547）。 */}
       {!compact && (attempt.runInfo?.task_id ?? attempt.options.task_id) !== "task2" ? <Sources attempt={attempt} onOpenSource={onOpenSource} /> : null}
       {!compact ? <ReportCard attempt={attempt} onReport={onReport} /> : null}
-
 
 
       {!compact ? (
@@ -930,7 +910,6 @@ export function BranchNote({ label, onOpen }: { label: string; onOpen: () => voi
   );
 }
 
-// Questions that show what each built-in task is for; a custom task offers its own example.
 const EXAMPLES: Record<string, string[]> = {
   task1: ["这批项目采用了哪些关键方法？逐条给出出处。", "已经实现了哪些工作，依据分别是什么？"],
   task2: ["比较这些项目的研究对象、方法和应用。", "对比相近方案的主要差异与适用条件。"],
@@ -938,7 +917,6 @@ const EXAMPLES: Record<string, string[]> = {
   task4: ["生成一份 2021 至 2025 年面上项目成果报告。"],
 };
 
-/** An empty conversation says which task it is and offers questions in that task's spirit. */
 export function EmptyState({ task, onPick }: { task?: { id: string; name: string; description?: string; example?: string }; onPick: (question: string) => void }) {
   const examples = task ? EXAMPLES[task.id] ?? (task.example ? [task.example] : []) : EXAMPLES.task1;
   return (

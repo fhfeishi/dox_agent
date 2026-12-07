@@ -31,7 +31,6 @@ export function ReviewEvidence() {
     } catch (cause) { setError((cause as Error).message); } finally { setBusy(""); }
   }
 
-  // query 2026-1013 1520: the client network is restricted, so local files come first.
   return (
     <Shell title="技术证据库">
       <Notice text={error} error />

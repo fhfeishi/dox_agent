@@ -162,11 +162,9 @@ async def summarize(info, library: dict, settings, dimension: str, name: str, *,
             "status": "未完成" if failure else "已完成", **({"error": failure} if failure else {}),
             "project_count": len({r["project_id"] for r in refs}),
             "unsupported_items": len(refs) - len(supported),
-            # Representatives are ranked by indexed evidence, never chosen by the model.
             "representatives": [{"project_id": pid, "title": next(r["project"] for r in supported if r["project_id"] == pid),
                                  "items": n} for pid, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]],
             **body, "gaps": gaps,
-            # Snapshot of the cited sources, so an outdated summary can still show what it read.
             "sources": [{k: r[k] for k in ("ref", "project_id", "project", "doc_id", "version", "item_id", "status", "quote", "locator")}
                         for r in supported],
         }

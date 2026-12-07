@@ -4,13 +4,6 @@ import type { DocumentInfo } from "./useDocuments";
 import { usePanelSize, type PanelSize } from "./panelSize";
 
 export type NavKey = "home" | "overview" | "chat" | "tasks" | "library" | "review" | "intelligence" | "results" | "experts";
-/**
- * What the right-hand panel shows.
- *
- * 2026-12-07：删掉 `"answer"`（本轮引用片段）这一种。它只能由页头的「本轮回答」按钮打开，
- * 而点正文里的引用 [1][2] 走的是 handleOpenSource → 打开原文预览，与它无关。
- * 一个专门显示引用清单的固定面板，信息不如正文里的引用角标+悬停，简化掉。
- */
 export type InspectorTarget = { kind: "task"; taskId: string; edit?: boolean } |
   { kind: "template"; templateId: string; edit?: boolean } |
   { kind: "web"; snapshotId: string } |
@@ -45,25 +38,17 @@ function inspectorIdentity(target: InspectorTarget): string {
 }
 export type PreviewTarget = { doc: DocumentInfo; page: number | null; corpusId?: string } | null;
 
-/**
- * The page's layout (upgrade plan F2): which work area is shown, what the right-hand panel shows and its
- * way back, the enlarged preview, the settings drawer, the side bar and the passing notice. It holds no
- * data and no conversation; the work context (store.tsx) and the pages use it through `useLayout()`.
- */
 export interface LayoutValue {
   nav: NavKey;
   setNav: (n: NavKey) => void;
   toast: string | null;
   showToast: (message: string) => void;
-  /** Open a preview for a specific corpus (browsing must not depend on the active corpus). */
   openPreview: (doc: DocumentInfo, page: number | null, corpusId: string) => void;
   openFullPreview: (doc: DocumentInfo, page: number | null, corpusId: string, returnToInspector?: boolean, focus?: string) => void;
-  /** 四维证据：统一走放大预览（可靠页码 PDF 跳页，否则在解析正文中定位引文）。 */
   openEvidence: (doc: DocumentInfo, page: number | null, corpusId: string, focus?: string) => void;
   closeFullPreview: () => void;
   previewDoc: PreviewTarget;
   setPreviewDoc: Dispatch<SetStateAction<PreviewTarget>>;
-  /** 放大预览承载的证据引文：命中时在解析正文中定位，为空表示按页码/普通预览打开。 */
   previewFocus: string | null;
   openCorpus: (id: string, view?: "files" | "target") => void;
   corpusView: "files" | "target";
@@ -74,14 +59,12 @@ export interface LayoutValue {
   drawerOpen: boolean;
   setDrawerOpen: Dispatch<SetStateAction<boolean>>;
   inspectorOpen: boolean;
-  /** The library chat is docked at the right; the page makes room for it as for the preview panel. */
   chatDocked: boolean;
   setChatDocked: (docked: boolean) => void;
   toggleInspector: () => void;
   inspectorTarget: InspectorTarget | null;
   inspectorCanGoBack: boolean;
   inspectorPinned: boolean;
-  /** Share of the window the preview panel and the docked 分析工作区 take (query 2026-1023 1044). */
   inspectorSize: PanelSize;
   setInspectorSize: (size: PanelSize) => void;
   dockSize: PanelSize;
@@ -118,7 +101,6 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [chatDocked, setChatDocked] = useState(false);
-  // 空栈 = 没有要预览的东西，面板不显示。
   const [inspectorStack, setInspectorStack] = useState<InspectorTarget[]>([]);
   const routeSearch = new URLSearchParams(location.search);
   const routeDoc = corpusView === "target" ? routeSearch.get("doc") : null;
@@ -145,7 +127,6 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   const [inspectorSize, setInspectorSize] = usePanelSize("inspector");
   const [dockSize, setDockSize] = usePanelSize("workspace");
   const inspectorNav = useRef<NavKey>(nav);
-  // U9.1: sidebar collapse survives a reload.
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => typeof localStorage !== "undefined" && localStorage.getItem("dox.sidebar.collapsed") === "1",
   );
@@ -168,7 +149,6 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (inspectorNav.current !== nav) {
       inspectorNav.current = nav;
-      // A preview belongs to the page it was opened on (query 2026-1015 1553): leaving the page closes it.
       if (!inspectorPinned) { setInspectorStack([]); if (!routeTargetKey) setInspectorOpen(false); }
     }
   }, [nav, inspectorPinned]);
@@ -180,14 +160,6 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     toastTimer.current = window.setTimeout(() => setToast(null), 2200);
   }
 
-  /** Preview a document together with the corpus it belongs to, so `/file` never hits the wrong library. */
-  /**
-   * 引用点击统一在右侧滑出窗口里打开（2026-12-07 实机反馈）。
-   *
-   * 原来按类型分流：PDF 走全屏卡片、其余走侧窗。于是「点引用」有时候出一张盖住整页的卡片、
-   * 有时候出侧窗，同一件事两种表现；PDF 那张卡片还没法用侧窗的 60/40/20 三档宽度。
-   * 现在一律侧窗，需要更大空间时用侧窗里的「放大」。
-   */
   function openPreview(doc: DocumentInfo, page: number | null, corpusId: string) {
     showInspector({ kind: "document", doc, page, corpusId });
   }
@@ -197,12 +169,9 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     setInspectorOpen(false);
     setFullPreviewReturnsToInspector(returnToInspector);
     setPreviewFocus(focus ?? null);
-    // 库内视图是主区而非抽屉：预览时不关闭它，返回后仍保留筛选、选中报告与滚动位置。
-    // 可靠页码在这里表现为 PDF 跳页，其余表现为正文定位。
     setPreviewDoc({ doc, page, corpusId });
   }
 
-  /** 四维证据入口：放大预览承载正文定位，关闭后回到该报告的四维分区。 */
   function openEvidence(doc: DocumentInfo, page: number | null, corpusId: string, focus?: string) {
     evidenceTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     openFullPreview(doc, page, corpusId, true, focus);
@@ -216,7 +185,6 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     requestAnimationFrame(() => evidenceTrigger.current?.focus());
   }
 
-  // A library opens on its files (query 2026-1014 1642), for a leader too (query 2026-1030 1117); 技术研判 is one click away.
   function openCorpus(id: string, view: "files" | "target" = "files") {
     setInspectorOpen(false);
     setDrawerOpen(false);
@@ -224,15 +192,12 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     void navigate(`/library/${encodeURIComponent(id)}/${view === "target" ? "targets/four-facets" : "documents"}`);
   }
 
-  // The latest-answer view is the 对话工作台's; elsewhere the panel shows only a preview that was asked for.
   const panelTarget = routeTarget ?? inspectorStack[inspectorStack.length - 1] ?? null;
   const panelOpen = inspectorOpen && panelTarget !== null;
 
   function toggleInspector() {
     if (inspectorOpen && routeTarget) { closeRouteTarget(); return; }
     if (!inspectorOpen) {
-      // W1 migration: legacy document/corpus surfaces still exist. Close them before
-      // showing the shared inspector so two right-side layers cannot conflict.
       setDrawerOpen(false);
       setPreviewDoc(null);
     }
@@ -252,9 +217,7 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     }
     setInspectorStack((stack) => {
       const current = stack[stack.length - 1];
-      // 栈可能是空的（2026-12-07 删掉默认的「本轮回答」之后），此时没有「同一个目标」可言。
       if (current && inspectorIdentity(current) === inspectorIdentity(target)) return stack;
-      // Another year replaces the year list on top instead of piling up (query 2026-1013 2012).
       if (current?.kind === "year" && target.kind === "year") return [...stack.slice(0, -1), target];
       return [...stack.slice(-3), target];
     });

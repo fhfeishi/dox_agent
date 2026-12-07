@@ -6,13 +6,8 @@ import { Button } from "./ui";
 import { MyRequestsDialog } from "./MyRequestsDialog";
 import { UserCard } from "./UserCard";
 import { ModelPanel } from "./ModelPanel";
-// DEV-LOGIN: 开发期「登入另一个用户」，放在用户卡片里；关闭时组件不渲染。
 import { IdentityMenu } from "../devlogin/IdentityMenu";
 
-/**
- * The account at the right of the top bar (query 2026-1013 1520 / 1522): an avatar that opens a small menu
- * with the account and its role group, the page guide, password change and sign-out.
- */
 export function UserMenu() {
   const { username, logout } = useAuth();
   const [open, setOpen] = useState(false);

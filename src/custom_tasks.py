@@ -118,7 +118,6 @@ def normalize_task(task: dict) -> dict:
     return value
 
 
-# Schema steps for custom_tasks.sqlite3, append-only (src/core/db.py).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, draft TEXT NOT NULL);"
     "CREATE TABLE IF NOT EXISTS versions (task_id TEXT NOT NULL, version INTEGER NOT NULL, "
@@ -138,8 +137,7 @@ class CustomTaskStore:
     def copy_builtin(self, source_task_id: str) -> dict:
         source = next((item for item in list_tasks() if item["id"] == source_task_id), None)
         if source is not None and source_task_id in {"task1", "task2", "task3", "task4"}:
-            source = {k: v for k, v in source.items() if k != "prompt"}  # built-in prompt stays server text
-            # The copy starts from the task's outline; the built-in prompt still runs underneath it.
+            source = {k: v for k, v in source.items() if k != "prompt"}
             task = {**source, "id": f"custom-{uuid4().hex}", "engine_task_id": source_task_id,
                     "kind": "custom", "status": "draft", "revision": 1, "version": 0,
                     "background": "", "goal": "", "requirements": "",
@@ -246,8 +244,6 @@ class CustomTaskStore:
                     validate_asset(skill, prompt)
                 except ValueError as exc:
                     raise TaskInvalid(str(exc)) from exc
-                # The current graph has a fixed retrieval path. A Skill cannot remove a tool
-                # that this engine will still use; reject the binding instead of implying isolation.
                 required_tools = ({"knowledge_search", "knowledge_read"}
                                   if task.get("engine_task_id") in {"task2", "task3"}
                                   else {"knowledge_search"})
@@ -262,7 +258,6 @@ class CustomTaskStore:
                 if any(item["key"] in skill["inputs"] and not item.get("required")
                        and item.get("default") is None for item in task.get("parameters", [])):
                     raise TaskInvalid("Skill 输入必须是任务必填参数或有默认值")
-                # Freeze both referenced definitions. Later edits or archives must not rewrite a published task.
                 task["skill_snapshot"] = {"skill": skill, "prompt": prompt}
             else:
                 task.pop("skill_snapshot", None)

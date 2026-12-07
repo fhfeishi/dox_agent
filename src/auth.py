@@ -30,20 +30,15 @@ from .launcher import code_version
 
 COOKIE = "dox_session"
 LIFETIME = 30 * 24 * 3600
-# 「已登录」的判据：会话最近这么长时间内被用过。10 分钟足够覆盖"我刚才开着的标签页"。
 ACTIVE_WINDOW = 10 * 60
 SESSION_LIFETIME = 7 * 24 * 3600
 Role = Literal["admin", "leader", "user"]
 USERNAME = re.compile(r"^[^\s/\\]{1,40}$")
 GUIDE = re.compile(r"^[a-z][a-z-]{0,30}$")
 SAFE = ("GET", "HEAD", "OPTIONS")
-# The signed-in account for this request, so stores can record who created a report or review
-# (节点审查 Q2); lists filter on it through visible_owners.
 CURRENT_USER: ContextVar[str] = ContextVar("current_user", default="")
-# The backend sources this process started with; the launcher compares it to find a stale service.
 CODE_VERSION = code_version(Path(__file__).resolve().parents[1])
 DEFAULT_PASSWORD = "123456"
-# query 2026-1013 1459: the three identity groups each start with one account.
 DEFAULT_ACCOUNTS = (("admin", "admin"), ("owner", "leader"), ("user", "user"))
 
 
@@ -84,7 +79,6 @@ def _schema_v1(db):
     db.execute("CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, role TEXT NOT NULL, salt TEXT, digest TEXT, created REAL)")
     db.execute("CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY CHECK(id=1), failures INTEGER, until REAL)")
     db.execute("CREATE TABLE IF NOT EXISTS guides (username TEXT, key TEXT, PRIMARY KEY (username, key))")
-    # The single-administrator layout's sessions carried no user and are dropped.
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='administrator'").fetchone():
         row = db.execute("SELECT salt,digest FROM administrator WHERE id=1").fetchone()
         if row:
@@ -98,7 +92,6 @@ def _schema_v2(db):
     """Failure counting is per account (2026-12-03): one shared row let a single mistyped password
     lock every account for a minute, which parallel development sessions hit constantly."""
     db.execute("CREATE TABLE IF NOT EXISTS attempts_by_user (username TEXT PRIMARY KEY, failures INTEGER NOT NULL, until REAL NOT NULL)")
-    # The old counter carried no account and is not worth migrating; a restart starts clean.
     db.execute("DROP TABLE IF EXISTS attempts")
 
 
@@ -110,11 +103,10 @@ def _schema_v3(db):
     four accounts as 已登录. A stale row is not an open tab.
     """
     columns = {row[1] for row in db.execute("PRAGMA table_info(sessions)")}
-    if "seen" not in columns:   # 迁移要能重复执行：手改过库的机器不应该卡在这里
+    if "seen" not in columns:
         db.execute("ALTER TABLE sessions ADD COLUMN seen REAL NOT NULL DEFAULT 0")
 
 
-# Schema steps for accounts.sqlite3, append-only (src/core/db.py).
 SCHEMA = [_schema_v1, _schema_v2, _schema_v3]
 
 
@@ -153,8 +145,6 @@ class Accounts:
         with self.connect() as db:
             row = db.execute("SELECT a.username, a.role FROM sessions s JOIN accounts a ON a.username = s.username "
                              "WHERE s.digest=? AND s.expires>?", (digest, now)).fetchone()
-            # Touch at most once a minute: a write per request would be wasteful, and the "signed in"
-            # question only needs minute-level freshness.
             if row is not None:
                 db.execute("UPDATE sessions SET seen=? WHERE digest=? AND seen<?", (now, digest, now - 60))
             return row
@@ -305,8 +295,6 @@ def install_auth(app, directory):
     accounts = Accounts(directory)
     app.state.accounts = accounts
     def cookie_name(request):
-        # Browsers isolate cookie hosts but not ports. Local test services must not replace the
-        # normal entry's login; replicas behind the same public entry still share one cookie name.
         port = request.url.port or (443 if request.url.scheme == "https" else 80)
         return f"{COOKIE}_{port}"
 
@@ -314,7 +302,6 @@ def install_auth(app, directory):
         token = request.cookies.get(cookie_name(request))
         if token:
             return token
-        # Adopt a still-valid seven-day cookie from before scoping without asking for a password.
         legacy = request.cookies.get(COOKIE)
         return legacy if accounts.user(legacy) else ""
 
@@ -334,7 +321,6 @@ def install_auth(app, directory):
                 origin = request.headers.get("origin")
                 if origin and urlsplit(origin).netloc != request.headers.get("host"):
                     return JSONResponse({"detail": "请求来源不匹配"}, status_code=403)
-            # DEV-LOGIN: the account picker must answer before a session exists.
             if path not in ("/api/auth/session", "/api/auth/login") and path not in getattr(app.state, "dev_paths", ()):
                 token = session_token(request)
                 user = accounts.user(token)
@@ -343,10 +329,6 @@ def install_auth(app, directory):
                 access = getattr(app.state, "access", None)
                 if access is not None and access.disabled(user[0]):
                     return JSONResponse({"detail": "该账户已停用，请联系系统管理员"}, status_code=401)
-                # 2026-12-07：三员不再被挡在业务之外。原先这里按 §10「三员互斥、不执行业务」
-                # 拦掉 /api/chat、/api/reports 等，但能力清单早就给了三员 run_analysis /
-                # run_review / run_intelligence——界面显示能做、后端一律 403，自相矛盾。
-                # 现按用户要求放开：三员可以跑存量分析、资料审查、情报分析。
                 request.state.user = user
                 request.state.session_token = token
                 CURRENT_USER.set(user[0])
@@ -368,10 +350,6 @@ def install_auth(app, directory):
     def session(request: Request):
         token = session_token(request)
         user = accounts.user(token)
-        # app_id and code_version let the launcher recognise a running copy (and an outdated one)
-        # without signing in; /api/health needs a session since accounts were added.
-        # 能力清单随会话一起下发（设计 §7.2.2，2026-12-04）：导航据此显示入口，
-        # 不用再单发一次请求，也不会出现「界面显示了但接口拒绝」的错位。
         caps: list[str] = []
         current = getattr(request.app.state, "access", None)
         if user and current is not None:

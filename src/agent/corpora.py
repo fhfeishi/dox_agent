@@ -21,19 +21,14 @@ from pathlib import Path
 
 from ..core.db import connect
 
-# Fund report files: <year_from>_<year_to>_<project_no>_<pi>_<title>.pdf (corpus_management §3.3).
-# Project-metadata archives reuse the same naming convention as Markdown, so both kinds
-# mark a corpus as ``fund`` and feed the filename-derived metadata.
 FUND_NAME_PATTERN = re.compile(r"^\d{4}_\d{4}_[A-Za-z0-9]+_[^_]+_.+\.(?:pdf|md|markdown)$", re.IGNORECASE)
-# Source files that make a corpus (raw material lives under ``<corpus>/source``).
 SOURCE_SUFFIXES = {".pdf", ".md", ".markdown", ".txt", ".docx"}
 
-# Fixed role subdirectories inside every corpus directory (方案 A).
 SOURCE_DIRNAME = "source"
 DB_DIRNAME = "datadb"
 VECTOR_DIRNAME = "vectordb"
-PARSED_DIRNAME = "parsed"  # MinerU cache per source rel (src/parse_cache.py)
-TARGET_DIRNAME = "target"  # legacy record dir; new records live in archive/ (src/records.py)
+PARSED_DIRNAME = "parsed"
+TARGET_DIRNAME = "target"
 ROLE_DIRNAMES = frozenset({SOURCE_DIRNAME, DB_DIRNAME, VECTOR_DIRNAME})
 
 
@@ -41,21 +36,21 @@ ROLE_DIRNAMES = frozenset({SOURCE_DIRNAME, DB_DIRNAME, VECTOR_DIRNAME})
 class CorpusInfo:
     id: str
     name: str
-    kind: str  # "fund" | config-provided | "unknown"
+    kind: str
     domain: str
-    rel_path: str  # posix path relative to the corpus root
-    root: Path  # corpus directory
-    source_dir: Path  # root/source — raw files
-    db_dir: Path  # root/datadb — sqlite
-    vectordb_dir: Path  # root/vectordb — vector store
+    rel_path: str
+    root: Path
+    source_dir: Path
+    db_dir: Path
+    vectordb_dir: Path
     sqlite: Path | None
     docs_count: int
-    preparation: str  # ready | empty | uninitialized
+    preparation: str
     is_default: bool = False
-    alias: str = ""  # optional friendly name persisted by id (KB-5); canonical name = dir_name
+    alias: str = ""
     dir_name: str = ""
-    description: str = ""  # W2: user-editable short note, kept separate from the directory name
-    missing: bool = False  # KB-5d: stable id present in corpora.json but its directory is gone
+    description: str = ""
+    missing: bool = False
 
 
 OVERRIDES_FILENAME = "corpora.json"
@@ -114,8 +109,6 @@ def load_corpus_overrides(settings) -> dict[str, dict]:
     data = _read_corpus_override_data(settings)
     overrides: dict[str, dict] = {}
     for key, value in data.items():
-        # Prefer alias; fall back to the legacy K6 display `name`. Drop `name` so clearing
-        # `alias` on rename actually takes effect (no shadowing).
         alias = str(value.get("alias") or value.get("name") or "")
         entry = {field: item for field, item in value.items() if field != "name"}
         if value.get("rel") or value.get("id"):
@@ -221,7 +214,7 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
     """
     root = corpus_root_for(settings)
     raw_persisted = _read_corpus_override_data(settings)
-    persisted = load_corpus_overrides(settings)  # id-keyed (KB-5a)
+    persisted = load_corpus_overrides(settings)
     config: dict[str, dict] = {}
     for entry in settings.corpora or []:
         rel = str(entry.get("path", "")).strip("/")
@@ -235,14 +228,13 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
 
     found: dict[str, CorpusInfo] = {}
     allow = enabled_corpora(settings)
-    # A normalized read must still rewrite legacy rel-keyed/name records.
     dirty = raw_persisted != persisted
     if root.is_dir():
         for child in sorted(path for path in root.iterdir() if path.is_dir() and not path.is_symlink()):
             if child.name.startswith(".") or child.name in ROLE_DIRNAMES:
                 continue
             if allow and child.name not in allow:
-                continue  # 未在架：目录保留，但不进入任何列表、概览或检索
+                continue
             rel = child.relative_to(root).as_posix()
             persisted_entry = by_rel.get(rel, {})
             config_entry = config.get(rel, {})
@@ -267,8 +259,6 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
                 docs_count=count, preparation=_preparation(count, sqlite_path.is_file()),
                 description=description,
             )
-            # Keep path-derived ids identifiable after an external move, while marking them
-            # as generated so explicit reassociation can distinguish them from owned ids.
             current = persisted.get(corpus_id)
             generated = bool(current.get("generated")) if current is not None else not bool(config_entry or created)
             if (current is None or current.get("rel") != rel or current.get("alias", "") != alias
@@ -279,13 +269,12 @@ def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
     if dirty and not readonly:
         save_corpus_overrides(settings, persisted)
 
-    # KB-5d: stable ids whose directory disappeared are surfaced as ``missing`` (not silently 404).
     for corpus_id, entry in persisted.items():
         rel = str(entry.get("rel", "")).strip("/")
         if not rel or rel in found or (root / rel).exists():
             continue
         if allow and Path(rel).name not in allow:
-            continue  # 未在架：目录删了也不报“缺失”，它本来就不该出现
+            continue
         alias = str(entry.get("alias") or entry.get("name") or "")
         root_dir = root / rel
         found[rel] = CorpusInfo(

@@ -20,12 +20,6 @@ export function ReportMarkdown({ markdown, figures = [], reportId, artifact, sou
     ...source, title: source.title ?? "", url: source.url ?? "", snippet: "",
     page: source.page ?? undefined, citation: source.citation ?? index + 1,
   }));
-  // 2026-11-12 1036: a parsed formula is ``$…$`` (src/parse_tables.py), and a formula shown as its
-  // own LaTeX source is worse than no formula at all — MinerU's reader renders it with KaTeX, so this
-  // one does too. Citation handling still wraps the same pipeline.
-  // 2026-11-12 1036: a merged or nested table stays HTML (src/parse_tables.py follows MinerU here),
-  // so raw HTML must reach the renderer — but only for that: the parser's own output is the only
-  // source of these strings, never a user's message.
   const rehype = [rehypeRaw, rehypeKatex,
     ...(onOpenSource ? [rehypeCitations({ sources: references, onCite: onOpenSource })] : [])];
   return <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={rehype}
@@ -47,12 +41,8 @@ export function ReportMarkdown({ markdown, figures = [], reportId, artifact, sou
       <img src={imageUrl} alt={alt ?? figure.caption} className="max-w-full" />
     </a>;
   }, table: ({ children }) => {
-    // 2026-11-12 1036: a wide table scrolls inside its own box instead of squeezing every column to
-    // fit — a formula column squeezed to 40px is unreadable. The wrapper (not the table) owns the
-    // overflow, so the table keeps its natural column widths.
     return <div className="md-table-wrap"><table>{children}</table></div>;
   }, pre: ({ children, ...props }) => {
-    // A ```dox-chart block is drawn as a chart (period summaries, query 2026-1013 1801).
     const child = Array.isArray(children) ? children[0] : children;
     const code = child as { props?: { className?: string; children?: unknown } } | undefined;
     if (code?.props?.className === "language-dox-chart") return <ChartBlock source={String(code.props.children ?? "")} />;

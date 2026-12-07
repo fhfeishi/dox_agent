@@ -81,7 +81,6 @@ def install(app, ctx):
                 "query": payload.query, "domains": payload.domains,
                 "time_filter": payload.time_filter, "results": {item["result_id"]: item for item in results},
                 "selected": set(), "expires_at": expires_at,
-                # The cache carries who made it, so nobody else can preview its results.
                 "created_by": owner(request),
             }
         return {"search_id": search_id, "expires_at": expires_at.isoformat(),
@@ -96,8 +95,6 @@ def install(app, ctx):
             search = app.state.searches.get(search_id)
             if search is None:
                 raise HTTPException(409, "搜索结果已过期，请重新搜索")
-            # #3: checked under the same lock as the selection, so another account can neither spend
-            # this search's three preview slots nor trigger a fetch on it.
             require_use(request, search, "这次搜索属于其他账户")
             result = search["results"].get(result_id)
             if result is None:
@@ -150,8 +147,6 @@ def install(app, ctx):
     async def confirm(preview_id: str, payload: WebConfirmRequest, request: Request):
         if bool(payload.target_corpus_id) == payload.save_for_run:
             raise HTTPException(422, "请选择一个目标资料库或仅用于本次运行")
-        # Using a page for one run is everyone's; adding it to a system library is the administrator's
-        # (D-20261027-1).
         if payload.target_corpus_id and request.state.user[1] != "admin":
             raise HTTPException(403, "只有管理员可以把网页加入系统资料库")
         async with app.state.import_lock:
@@ -159,8 +154,6 @@ def install(app, ctx):
             current = app.state.previews.get(preview_id)
             if current is None or current["expires_at"] <= datetime.now(UTC):
                 raise HTTPException(409, "预览已失效，请重新抓取")
-            # #4: the preview belongs to the account that fetched it. Checked before the library
-            # write and before the preview is dropped, so a refused confirm changes nothing.
             require_use(request, current, "这个预览属于其他账户")
             result = {}
             if payload.target_corpus_id:

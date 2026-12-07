@@ -11,11 +11,6 @@ import { TargetFocusedText } from "./TargetFocusedText";
 import { Pill } from "./ui";
 import type { DocumentInfo } from "../useDocuments";
 
-/**
- * Preview shell. PDFs show the original file directly (browser-native `/file` + `#page=`),
- * which is what "预览文件" should mean; other kinds fall back to the normalized-text reader
- * (Markdown render / raw toggle). `page` lets a citation jump land on the right PDF page.
- */
 export function DocumentPreview({
   doc,
   page,
@@ -26,12 +21,10 @@ export function DocumentPreview({
   doc: DocumentInfo | null;
   page?: number | null;
   corpus?: string;
-  /** 证据引文：命中时在解析正文中定位，优先于按页码打开原文件。 */
   focus?: string | null;
   onClose: () => void;
 }) {
   const quote = focus?.trim() ?? "";
-  // 文本定位不能落在页码上：有引文时一律走规范化正文定位。
   const isPdf = !!doc && doc.kind === "pdf" && !quote;
   return (
     <DocumentPanel
@@ -54,7 +47,6 @@ export function DocumentPreview({
       {isPdf && doc ? (
         <PdfViewer docId={doc.doc_id} version={doc.version} page={page ?? null} pages={doc.pages} corpus={corpus} />
       ) : (
-        // quote 非空不代表 doc 非空：两件都要成立才进入定位组件。
         doc && quote
           ? <TargetFocusedText doc={doc} corpus={corpus} quote={quote} />
           : <TextPreview doc={doc} corpus={corpus} />
@@ -63,11 +55,6 @@ export function DocumentPreview({
   );
 }
 
-/**
- * Non-PDF fallback: the normalized text reader. Its own download and new-window links serve the
- * enlarged reader; the side panel passes `tools={false}`, where the material card above already
- * offers asking, enlarging and downloading.
- */
 export function TextPreview({ doc, corpus, tools = true }: { doc: DocumentInfo | null; corpus?: string; tools?: boolean }) {
   const [text, setText] = useState("");
   const [markdown, setMarkdown] = useState(false);

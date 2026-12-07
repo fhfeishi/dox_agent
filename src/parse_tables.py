@@ -26,17 +26,11 @@ import re
 from bs4 import BeautifulSoup
 from bs4.element import NavigableString, Tag
 
-# A table larger than this is not worth expanding into a pipe table: the result would be thousands of
-# cells in one block, which no reader can use. Such a table falls back to its own text.
 MAX_TABLE_CELLS = 4000
 
 _TABLE_RE = re.compile(r"<table\b.*?</table>", re.IGNORECASE | re.DOTALL)
 _EQ_RE = re.compile(r"<eq>(.*?)</eq>", re.IGNORECASE | re.DOTALL)
 _TAG_RE = re.compile(r"</?[a-zA-Z][^<>]*>")
-# Characters Markdown would act on inside a formula. The formula is delimited by ``$…$`` and rendered
-# by KaTeX, which reads LaTeX commands such as ``\mathrm`` itself — so an escape must not touch a
-# backslash that starts a command. Only a literal ``_``/``*``/``~``/``[``/``]`` outside a command is
-# escaped, which keeps ``a_b`` literal while ``\mathrm{HBB}`` still reaches the renderer intact.
 _MATH_ESCAPE_RE = re.compile(r"(?<!\\)([*~`\[\]])")
 
 
@@ -65,7 +59,6 @@ def _cell_text(node: Tag | NavigableString) -> str:
         else:
             parts.append(_cell_text(child))
     text = "".join(parts)
-    # A newline inside a cell would end the pipe row; a pipe would start a new column.
     text = re.sub(r"\s*\n\s*", " ", text).strip()
     return text.replace("|", "\\|")
 
@@ -149,9 +142,6 @@ def block_markdown(text: str) -> str:
         converted = html_table_to_gfm(markup)
         if converted is not None:
             return "\n\n" + converted + "\n\n"
-        # A merged or nested table keeps its HTML, exactly as MinerU does: a browser renders the
-        # rowspan/colspan natively, where expanding it would repeat a merged cell's words. Only the
-        # formulas inside are rewritten to math delimiters.
         soup = BeautifulSoup(markup, "html.parser")
         table = soup.find("table")
         if table is None:
@@ -160,8 +150,6 @@ def block_markdown(text: str) -> str:
             cell.replace_with(_math(cell.get_text()))
         return "\n\n" + str(table) + "\n\n"
 
-    # Tables are converted first and then set aside, so the stray-tag strip below cannot eat the
-    # HTML a complex table deliberately keeps.
     kept: list[str] = []
 
     def hold_table(match: re.Match[str]) -> str:
@@ -170,7 +158,6 @@ def block_markdown(text: str) -> str:
 
     converted = _TABLE_RE.sub(hold_table, text)
     converted = _EQ_RE.sub(lambda match: _math(match.group(1)), converted)
-    # A stray tag that is not part of a table (a lone <span>, a leftover </p>).
     converted = _TAG_RE.sub("", converted)
     converted = html.unescape(converted)
     for index, table in enumerate(kept):

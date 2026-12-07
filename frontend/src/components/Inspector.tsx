@@ -24,8 +24,6 @@ import { LibraryPreview } from "./LibraryPreview";
 import { YearReports } from "./YearDistribution";
 import { useLayout } from "../layout";
 
-/** 本轮回答只保留「引用」（2026-12-04 实机反馈）：资料与会话两栏没有不可替代的信息，
- *  资料那栏还缺红绿可读区分，留着反而让人以为能在这里判断能不能读。想看资料去资料库。 */
 const OUTCOME_LABEL: Record<string, string> = {
   running: "进行中", completed: "已完成", interrupted: "已中断", failed: "未完成", timed_out: "已超时",
 };
@@ -88,7 +86,6 @@ export function Inspector() {
   const [retryNote, setRetryNote] = useState("");
   const { username, role } = useAuth();
   const deletable = artifact ? canDeleteArtifact(artifact, username, role) : false;
-  // A failed report runs again with its saved settings; the model is called again, so ask first (02 §1.3).
   async function retryArtifact(artifactId: string) {
     if (!window.confirm("将按原来的设置再次调用模型生成这份报告，确定吗？")) return;
     setRetrying(true);
@@ -109,8 +106,6 @@ export function Inspector() {
   const [runSnapshot, setRunSnapshot] = useState<RunSnapshot | null>(null);
   const [runSnapshotMissing, setRunSnapshotMissing] = useState(false);
 
-  // 2026-12-07：删掉「本轮回答」之后，面板可能没有任何目标（没点开任何东西）。
-  // 这里统一收窄一次，后面所有分支都用非空局部变量，避免满屏的 ?. 与空判断。
   const target = inspectorTarget;
   useEffect(() => {
     if (target?.kind !== "web") return;
@@ -208,8 +203,6 @@ export function Inspector() {
     }
   }
 
-  // B2: read the persisted run snapshot back for the execution summary; a legacy run without one
-  // is shown as "运行信息未记录" instead of failing silently. An artifact can target its own run.
   const latestRunId = turns[turns.length - 1]?.runId ?? "";
   const executionRunId = target?.kind === "execution" && target.runId
     ? target.runId : latestRunId;
@@ -246,7 +239,6 @@ export function Inspector() {
   const selectedTask = target?.kind === "task"
     ? tasks.find((item) => item.id === target.taskId) : null;
   const corpus = target?.kind === "corpus" ? corpora.find((item) => item.id === target.corpusId) : null;
-  // A2/B2: prefer the persisted snapshot's authoritative scope; fall back to the live run event.
   const effectiveCorpusIds = runSnapshot?.effective_corpus_ids?.length
     ? runSnapshot.effective_corpus_ids
     : latest?.runInfo?.effective_corpus_ids ?? [];
@@ -256,8 +248,6 @@ export function Inspector() {
   const runModel = runSnapshot?.model || latest?.runInfo?.model || "";
   const runPolicy = runSnapshot?.resource_policy || latest?.runInfo?.resource_policy || "";
   const runStatus = runSnapshot?.status || latest?.outcome || "";
-  // W5/W6-A: the run scope now includes confirmed web snapshots; show them next to the
-  // corpus scope so an answer backed by URLs is never described as local-only.
   const webSnapshotIds = ((runSnapshot?.params?.web_snapshot_ids as string[] | undefined)
     ?? latest?.runInfo?.web_snapshot_ids ?? []);
   const webVersions = (runSnapshot?.params?.web_snapshot_versions as
@@ -276,7 +266,6 @@ export function Inspector() {
       aria-hidden={!inspectorOpen}
       aria-label="预览面板"
       className={`${PANEL_SHELL} panel-motion fixed top-[52px] bottom-0 right-0 z-[70] w-full sm:top-[62px] sm:right-[10px] sm:bottom-[10px] sm:w-[var(--inspector-width)] sm:max-w-[calc(100vw-20px)] ${
-        // Beside the docked 分析工作区 it never runs off the left edge, whatever both widths are.
         chatDocked ? "xl:max-w-[calc(100vw-var(--dock-width)-40px)] " : ""}${
         inspectorOpen ? "translate-x-0" : "pointer-events-none translate-x-[calc(100%+20px)]"
       }`}
@@ -297,7 +286,6 @@ export function Inspector() {
             : target?.kind === "report" ? "报告预览"
             : target?.kind === "artifact" ? "报告"
             : target?.kind === "execution" ? "执行摘要" : "预览"}
-        // The subtitle names only what this view shows (query 2026-1013 1520).
         subtitle={target?.kind === "task" ? selectedTask?.name ?? ""
             : target?.kind === "corpus" || target?.kind === "target" ? corpus?.name ?? ""
             : target?.kind === "artifact" ? artifact?.title ?? ""

@@ -16,9 +16,6 @@ const polar = (r: number, deg: number) => {
   return [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
 };
 
-/** Projects placed by NSFC department and application code (angle) and start year (ring); links show shared topics. */
-/** Relation types a project pair can share. 成果 is deliberately absent: two projects both having,
- * say, a prototype or papers does not relate them, and outcomes are nearly unique per project. */
 const RELATIONS = {
   场景: { color: FACET_COLORS[0], note: "同属一个场景类别：应用对象相近，可横向比较。" },
   问题: { color: FACET_COLORS[1], note: "同属一个核心问题：面对同一类困难，可能互补或竞争。" },
@@ -34,7 +31,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
   const [year, setYear] = useState<number | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [relation, setRelation] = useState<Relation>("问题");
-  // Graded relations by description similarity (server, local embeddings, cached per library).
   const similarity = useQuery({
     queryKey: ["library", corpusId, "relations", relation], retry: false, staleTime: Infinity,
     queryFn: ({ signal }) => fetchProjectRelations(corpusId, relation, signal),
@@ -45,14 +41,12 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
   const undated = projects.length - dated.length;
 
   const layout = useMemo(() => {
-    // Every department with projects keeps a sector; only large ones are split by code.
     const built = buildSectors(dated.map((p) => p.code));
     const sectors = built.sectors;
     const keyOf = (p: Project) => built.keyOf(p.code);
     const years = [...new Set(dated.map((p) => p.start_year!))].sort((a, b) => a - b);
     const ring = (y: number) => years.length < 2 ? (R0 + RMAX) / 2 : R0 + ((RMAX - R0) * years.indexOf(y)) / (years.length - 1);
     const band = years.length < 2 ? 60 : (RMAX - R0) / (years.length - 1);
-    // Sector width follows project count (square-root damped) so a dominant code is not crushed.
     const weights = sectors.map((sector) => Math.sqrt(sector.count));
     const total = weights.reduce((a, b) => a + b, 0) || 1;
     const spans = weights.map((w) => Math.max(18, (360 * w) / total));
@@ -65,8 +59,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
         const cell = dated.filter((p) => keyOf(p) === sector.key && p.start_year === y).sort((a, b) => a.number.localeCompare(b.number));
         if (!cell.length) continue;
         const r = ring(y);
-        // Dots spread along the sector arc; a crowded cell stacks rows that stay inside its own
-        // year band, and dots shrink rather than overlap a neighbouring year.
         const span = spans[si];
         const arc = ((span - 8) * Math.PI * r) / 180;
         const perRow = Math.max(1, Math.floor(arc / 9));
@@ -86,7 +78,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
   }, [dated]);
 
   const focus = dated.find((p) => p.project_id === selected) ?? null;
-  // Groups per relation type: hierarchy categories, plus same-named technical topics for 技术.
   const groups = useMemo(() => {
     const byType: Record<Relation, Map<string, Set<string>>> = { 场景: new Map(), 问题: new Map(), 技术: new Map() };
     const add = (type: Relation, name: string, id: string) => byType[type].set(name, (byType[type].get(name) ?? new Set()).add(id));
@@ -105,7 +96,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
     for (const [name, ids] of groups[relation]) if (ids.size > 1) for (const id of ids) out.set(id, [...(out.get(id) ?? []), name]);
     return out;
   }, [groups, relation]);
-  // Degree = distinct projects sharing at least one group of the current type; drives colour depth.
   const degree = useMemo(() => {
     const out = new Map<string, number>();
     for (const p of dated) {
@@ -115,8 +105,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
     }
     return out;
   }, [dated, memberOf, groups, relation]);
-  // Hue = the project's category under the current relation (scene, core issue, or lineage
-  // system for 技术); depth = how many projects it relates to. Uncategorised projects stay grey.
   const categories = useMemo(() => {
     const of = new Map<string, string>();
     for (const scene of hierarchy?.state === "missing" ? [] : hierarchy?.scenes ?? []) {
@@ -125,7 +113,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
         if (relation === "问题") for (const id of issue.project_ids) if (!of.has(id)) of.set(id, issue.name);
       }
     }
-    // 技术: each project takes the lineage system of its first placed technique item.
     if (relation === "技术") for (const [itemId, item] of Object.entries(lineage?.items ?? {})) {
       const at = locateItem(lineage, itemId);
       if (at && !at.category.unplaced && !of.has(item.project_id)) of.set(item.project_id, at.category.name);
@@ -197,7 +184,6 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
               const mid = layout.starts[i] + layout.spans[i] / 2;
               const [lx, ly] = polar(RMAX + 36, mid);
               const anchor = Math.abs(lx - C) < 60 ? "middle" : lx > C ? "start" : "end";
-              // A department boundary is drawn heavier than a code boundary inside a department.
               const deptStart = i === 0 || layout.sectors[i - 1].dept !== sector.dept;
               return <g key={sector.key}>
                 <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={deptStart ? "#b9c0d0" : "#e8ebf2"} strokeWidth={deptStart ? 2.6 : 1.2} />

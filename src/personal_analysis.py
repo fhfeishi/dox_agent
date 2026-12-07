@@ -75,8 +75,6 @@ def _aggregate(rows: list[dict], corpus_ids: list[str], extraction_documents: in
         starts = {s["start_year"] for s in sources if s["start_year"] is not None}
         ends = {s["end_year"] for s in sources if s["end_year"] is not None}
         funding = [m for s in sources for m in s["funding"]]
-        # A project whose files state two different amounts for one scope has a conflict there;
-        # that scope is not summed rather than picking one. Same rule as ProjectIndex.aggregate.
         conflicts = sorted({
             scope for scope in {m["scope"] for m in funding}
             if len({m["amount_yuan"] for m in funding if m["scope"] == scope and m["amount_yuan"] is not None}) > 1
@@ -101,8 +99,6 @@ def _aggregate(rows: list[dict], corpus_ids: list[str], extraction_documents: in
                 "year_conflict": len(starts) > 1 or len(ends) > 1,
                 **{key: next((s[key] for s in sources if s.get(key)), "") for key in ("code", "admin", "unit")},
                 "corpus_ids": sorted({s["corpus_id"] for s in sources}),
-                # How many of the project's files carry a current four-dimension record; the page
-                # shows it per project so "extracted" is never inferred from the file count.
                 "extracted_files": sum(_file_extracted(s) for s in sources),
                 "files": [
                     {
@@ -147,7 +143,6 @@ def _aggregate(rows: list[dict], corpus_ids: list[str], extraction_documents: in
                       for name, ids in sorted(tagged.items(), key=lambda pair: (-len(pair[1]), pair[0]))],
         }
 
-    # Charts use 项目总金额 (总经费, else 批准资助; never 直接费用), 2026-11-09.
     amounts = []
     for project in identified:
         if project["start_year"] is None or "project_total" in project["funding_conflicts"]:
@@ -224,8 +219,6 @@ def scope_sources(settings, owner: str, library: dict, find_corpus, uploads_info
     upload_id = uploads_info(settings, owner, library).id
     sources = []
     for corpus_id, doc_ids in wanted.items():
-        # References to an upload of another personal library resolve through that library's
-        # upload corpus, which find_corpus only returns to its owner.
         info = find_corpus(corpus_id)
         if info is None:
             sources.append({"corpus_id": corpus_id, "kind": "personal" if corpus_id.startswith(MINE) else "system",
@@ -263,7 +256,7 @@ def analyze_library(app, owner: str, library_id: str) -> dict:
     unreadable = []
     for source in sources:
         if source["state"] == "missing":
-            continue  # its references stay listed with "library_missing"; nothing to read
+            continue
         info = find_corpus(source["corpus_id"])
         knowledge = knowledge_for(info)
         for doc in source["readable"]:
@@ -271,11 +264,11 @@ def analyze_library(app, owner: str, library_id: str) -> dict:
             state, _notice = _target_state(info, doc["doc_id"], doc)
             if state in extraction:
                 extraction[state] += 1
-            else:  # "unavailable" and any future state count as not extracted, never as current
+            else:
                 extraction["missing"] += 1
             try:
                 rows.append(_project_row(index, info, doc, source["corpus_id"], knowledge))
-            except Exception:  # noqa: BLE001 — one unreadable document must not hide the rest
+            except Exception:
                 unreadable.append(doc["doc_id"])
     aggregated = _aggregate(rows, [source["corpus_id"] for source in sources], extraction["documents"], unreadable)
     relations = _relations(aggregated["projects"])
@@ -289,7 +282,7 @@ def analyze_library(app, owner: str, library_id: str) -> dict:
             definition = app.state.custom_tasks.version(task_id, task_version or None)
             task_name = definition.get("name") or ""
             task_engine_id = definition.get("engine_task_id") or ""
-        except Exception:  # noqa: BLE001 — a deleted or unpublished task leaves the id visible
+        except Exception:
             task_name = ""
     return {
         "library_id": library_id,

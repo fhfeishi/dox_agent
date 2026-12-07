@@ -31,7 +31,7 @@ def schedule_review(app, settings, owner_id: str, question: str, answer: str) ->
     async def review():
         try:
             await expert_review.run(settings.state_dir, owner_id, question, answer, ask=ask)
-        except Exception as exc:  # noqa: BLE001 - background bookkeeping
+        except Exception as exc:
             logger.warning("expert review failed: %s", type(exc).__name__)
 
     app.state.expert_reviews = getattr(app.state, "expert_reviews", set())

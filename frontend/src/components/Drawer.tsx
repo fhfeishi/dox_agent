@@ -4,10 +4,6 @@ import { Icon } from "./Icons";
 const FOCUSABLE =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/**
- * Right-side modal drawer shell: overlay, Esc close, focus trap and focus restore.
- * Shared by the ops drawer and the corpus detail so the a11y behaviour lives in one place.
- */
 export function Drawer({
   open,
   onClose,

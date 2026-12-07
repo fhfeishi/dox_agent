@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { projectQuery, type Project } from "../projects";
 import { useLayout } from "../layout";
 
-/** A project's funding in the selected scope in 万元, or null when its reports give none or conflict. */
 function fundingWan(p: Project, scope: string): number | null {
   if (p.funding_conflicts.includes(scope)) return null;
   const money = p.funding.find((m) => m.scope === scope && m.amount_yuan !== null && m.currency === "CNY");
@@ -14,19 +13,10 @@ function fundingWan(p: Project, scope: string): number | null {
 const W = 760, H = 280, L = 56, R = 52, T = 22, B = 34;
 const fmt = (v: number) => v.toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 
-/**
- * 年度分布 (query 2026-1013 1745 / 1842 / 2026-1016 0919): projects per start year beside each
- * project's funding by start year, as two equal charts on one year axis. Hovering or choosing a year
- * marks it in both, and the line above them reads that year across both. Funding: known annual totals
- * as bars with a line (left axis) and each project as a point on its year's bar (right axis, query
- * 2026-1015 1142). Projects without a stated amount are counted, never plotted as zero. A bar opens
- * that year's projects on the right; a point opens its project.
- */
 export function YearDistribution({ corpusId, year, onYear }: { corpusId: string; year?: string; onYear?: (year: string) => void }) {
   const { showInspector } = useLayout();
   const [hover, setHover] = useState<number | null>(null);
   const result = useQuery(projectQuery(corpusId));
-  // query 2026-1013 2012: a bar opens the year's reports on the right, by mouse or keyboard.
   const pick = (value: number, count: number) => {
     if (!count) return;
     onYear?.(String(value));
@@ -36,20 +26,16 @@ export function YearDistribution({ corpusId, year, onYear }: { corpusId: string;
   if (!result.data) return <p role="status" className="text-body text-[var(--steel)]">正在读取项目…</p>;
   const projects = result.data.projects.filter((p) => p.identity_status === "identified");
   const dated = projects.filter((p) => p.start_year !== null);
-  // 2026-11-09: one chart measure, 项目总金额 = 总经费, else 批准资助金额. 直接费用 is a component
-  // and is never used as the total. No per-library "most stated" switching.
   const scope = "project_total";
   const scopeName = "项目总金额";
   const known = dated.flatMap((p) => { const v = fundingWan(p, scope); return v === null ? [] : [{ p, year: p.start_year!, wan: v }]; });
   const allYears = dated.map((p) => p.start_year!);
   const years = allYears.length ? Array.from({ length: Math.max(...allYears) - Math.min(...allYears) + 1 }, (_, i) => Math.min(...allYears) + i) : [];
-  // Projects per start year (query 2026-1016 0919: 项目数量, no longer report files).
   const counts = years.map((y) => ({ year: y, count: dated.filter((p) => p.start_year === y).length }));
   const totals = years.flatMap((y) => {
     const values = known.filter((k) => k.year === y).map((k) => k.wan);
     return values.length ? [{ year: y, sum: values.reduce((a, b) => a + b, 0), n: values.length }] : [];
   });
-  // Both charts share one frame and one year axis, so a year sits at the same place in each.
   const step = years.length ? (W - L - R) / years.length : 0;
   const x = (y: number) => L + step * (y - years[0] + 0.5);
   const bar = Math.min(48, step * 0.62);
@@ -136,11 +122,6 @@ export function YearDistribution({ corpusId, year, onYear }: { corpusId: string;
   </div>;
 }
 
-/**
- * One year's reports (query 2026-1013 2012), opened from a bar: the same set the bar counts — the
- * report files of projects that started that year — grouped by project. A file opens its text, a
- * project its detail; back returns here.
- */
 export function YearReports({ corpusId, year }: { corpusId: string; year: number }) {
   const { corpora } = useApp();
   const { showInspector, openPreview } = useLayout();

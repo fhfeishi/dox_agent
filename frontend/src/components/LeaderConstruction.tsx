@@ -7,14 +7,8 @@ const short = (name: string) => name.replace(/^自然科学基金-/, "");
 const day = (value?: string | null) => value ? value.slice(0, 10) : "未生成";
 const wan = (yuan: string | number) => (Number(yuan) / 10000).toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 
-/**
- * 资料库建设 for administrators (query 2026-1013 1637; the leader's version became 首页 in 2026-1016
- * 0946 / 1551): what each library holds and how far it is organised, with every number's base stated.
- * Choosing a row previews the library on the right.
- */
 export function LeaderConstruction({ onOpen }: { onOpen: (corpusId: string) => void }) {
   const result = useQuery({ ...libraryOverviewQuery() });
-  // Waiting and failure sit in the same column as the page they stand in for.
   const column = "mx-auto max-w-[var(--page-max)] px-5 py-7 text-body sm:px-8";
   if (result.error) return <div className={column}><IndexNotice error={result.error} retry={() => { void result.refetch(); }} /></div>;
   if (!result.data) return <p role="status" className={`${column} text-[var(--steel)]`}>正在读取资料库概况…</p>;
@@ -43,7 +37,6 @@ export function LeaderConstruction({ onOpen }: { onOpen: (corpusId: string) => v
           {["领域", "资料 / 项目", "技术研判", "场景 / 问题", "技术条目", "立项年份", "最近归纳"].map((h) => <th key={h} className="px-4 py-2.5 font-medium">{h}</th>)}
         </tr></thead>
         <tbody>{rows.map((row) => {
-          // Marginal facet counts do not establish their intersection; show each count directly.
           const facets = ["场景", "问题", "技术", "成果"].map(key => key + " " + (row.dimensions[key] ?? 0)).join(" · ");
           return <tr key={row.corpus_id} className="cursor-pointer border-t border-[var(--hairline)] hover:bg-[var(--surface)]" onClick={() => onOpen(row.corpus_id)}>
             <td className="px-4 py-2.5"><button type="button" className="text-left font-semibold text-[var(--link)] hover:underline">{short(row.name)}</button></td>

@@ -13,7 +13,6 @@ def verify(client,findings,technical,clauses,calculations,progress):
             if not isinstance(key,str) or key not in allowed: continue
             if action.get('decision') not in ('retain','downgrade') or not isinstance(action.get('reason'),str) or not action['reason'].strip(): continue
             grouped.setdefault(key,[]).append(action)
-        # Conflicting duplicates need a new decision, not an arbitrary first match.
         return {key:items[0] for key,items in grouped.items() if len({x['decision'] for x in items})==1}
     batches=[targets[i:i+10] for i in range(0,len(targets),10)]
     for i,batch in enumerate(batches):

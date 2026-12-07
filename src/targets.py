@@ -33,7 +33,6 @@ OUTPUT_KINDS = {
 }
 EVENT_TYPES = ("试验", "样机", "部署", "论文发表", "专利申请", "专利授权", "其他")
 EVENT_DATE = re.compile(r"\d{4}(?:-\d{2}(?:-\d{2})?)?(?:/\d{4}(?:-\d{2}(?:-\d{2})?)?)?")
-# relation type -> allowed (from, to) dimensions
 RELATION_TYPES = {
     "场景-问题": {("场景", "问题")},
     "针对": {("技术", "问题")},
@@ -66,8 +65,6 @@ def _record_state(record: dict | None, error: str, doc: dict) -> tuple[str, str]
     if record is None:
         return "missing", ""
     extraction = records.extraction_of(record)
-    # An archive record written by the facts stage has no ``extraction`` section at all; that is
-    # "not extracted yet", not a broken record. A legacy record with empty facets is still a record.
     if not extraction:
         return "missing", ""
     doc_version = record.get("doc_version") or record.get("version")
@@ -90,7 +87,6 @@ def _summary(info, doc: dict) -> dict:
     state, message = _record_state(record, error, doc)
     extraction = records.extraction_of(record)
     if state == "current" and record is not None:
-        # The list carries names/descriptions for filtering, never all document evidence.
         facets = {facet["key"]: {"state": facet["state"], "items": [
             {key: item[key] for key in ("id", "name", "desc", "status") if key in item}
             for item in facet.get("items", [])]} for facet in extraction["facets"]}
@@ -130,8 +126,6 @@ def target_detail(info, knowledge, doc_id: str) -> dict:
     record, error = _load(info, doc_id)
     state, message = _record_state(record, error, doc)
     if state == "missing":
-        # A record can exist for its project facts and parse before the four-dimension stage runs.
-        # Return that record rather than a 404 so the detail tabs still reach it.
         if record and (records.metadata_of(record) or records.parse_of(record)):
             extraction = {
                 "schema_version": SCHEMA_VERSION, "prompt_version": PROMPT_VERSION,
@@ -216,8 +210,6 @@ def _locate(markdown: str, segment_start: int, segment_end: int, quote: str,
             chunks: list[dict], is_pdf: bool) -> dict:
     start = markdown.find(quote, segment_start, segment_end)
     if start < 0:
-        # A section boundary can split a quote; accept it only when the full parsed body
-        # still contains it verbatim, so nothing outside the document can be cited.
         start = markdown.find(quote)
         if start < 0:
             raise ValueError("证据引文不在解析正文中")
@@ -261,7 +253,6 @@ def _event_date(raw: object, citations: list[dict]) -> tuple[str, str]:
         return "", "未知"
     if not EVENT_DATE.fullmatch(date):
         raise ValueError("事件日期格式非法")
-    # A year the model supplies must be readable in the quoted text, never inferred.
     for year in re.findall(r"\d{4}", date):
         if not _quoted(year, citations):
             raise ValueError("事件日期在引文中找不到")
@@ -409,7 +400,7 @@ def _normalize_segment(raw: dict, markdown: str, start: int, end: int,
     relations = []
     for relation in raw.get("relations", []):
         if not isinstance(relation, dict) or relation.get("basis") != "原文明示":
-            continue  # same-paragraph co-occurrence is not a relation
+            continue
 
         def build_relation(relation=relation):
             ends = []
@@ -464,8 +455,6 @@ def _norm(text: str) -> str:
 
 
 def _output_identity(entry: dict) -> str:
-    # A hard identifier (DOI, application number…) decides identity; look-alike titles
-    # without one stay separate rather than being merged on a guess.
     ids = sorted(f"{k.casefold()}={_norm(v)}" for k, v in entry["identifiers"].items())
     if ids:
         return f"{entry['kind']}\0" + "\0".join(ids)
@@ -592,8 +581,6 @@ async def extract_target(info, knowledge, settings, doc_id: str, *, force: bool 
     if not force and not needs_extraction(previous, previous_error, doc):
         return previous
 
-    # Corrections are an overlay on the parse; extraction reads what a person confirmed, not the
-    # raw MinerU text. The record keeps both hashes so a later overlay change marks it stale.
     markdown, _text_sha, _corrections_sha, _invalidated = await asyncio.to_thread(
         records.corrected_text, info, knowledge, doc)
     pieces = review_segments(markdown)
@@ -624,7 +611,6 @@ async def extract_target(info, knowledge, settings, doc_id: str, *, force: bool 
             middle = markdown.rfind("\n", start + 200, (start + end) // 2 + 200)
             if depth >= 2 or middle <= start or middle >= end:
                 raise ValueError("模型输出被截断，且分块已无法再缩小")
-            # Truncated output means this block holds more than one reply can carry: read halves.
             await read(start, middle, depth + 1)
             await read(middle, end, depth + 1)
             return
@@ -637,7 +623,6 @@ async def extract_target(info, knowledge, settings, doc_id: str, *, force: bool 
                     await read(start, end)
                     processed += 1
                 except ValueError as exc:
-                    # One bad block must not discard what other blocks already yielded.
                     failed.append({"span": [start + 1, end], "error": str(exc)})
     except TimeoutError:
         failure = "全文提取超过本次运行时限"
@@ -670,12 +655,10 @@ async def extract_target(info, knowledge, settings, doc_id: str, *, force: bool 
         "outputs_check": _outputs_check(markdown, outputs),
         **({"error": failure} if failure else {}),
     }
-    # 发布前再核对一次：提取期间资料若已变化，不能用旧正文的结果冒充当前版本。
     fresh = {item["doc_id"]: item for item in await asyncio.to_thread(knowledge.current)}.get(doc_id)
     if fresh is None or fresh["version"] != doc["version"] or (
             doc.get("source_sha256") and fresh.get("source_sha256") != doc.get("source_sha256")):
         raise TargetStale("资料已更新")
-    # A failed run never replaces a readable record; a complete one always does.
     previous_extraction = records.extraction_of(previous)
     keep_previous = previous_state == "current" and previous_extraction.get("process", {}).get("status") == "已完成"
     if complete or not keep_previous:

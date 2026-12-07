@@ -9,7 +9,6 @@ import { useLayout } from "../layout";
 
 const LEVELS = [{ min: 0, label: "全部" }, { min: 2, label: "攻关验证及以上" }, { min: 4, label: "成型技术及以上" }];
 
-/** Stage share as one colour bar (the overview's earlier look, restored per query 2026-1009 1743). */
 function TierBar({ tiers }: { tiers: number[] }) {
   const total = tiers.reduce((a, b) => a + b, 0) || 1;
   return <span className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--hairline)]" title={TIERS.map((t, i) => `${t.label} ${tiers[i]}`).join("；")}>
@@ -17,7 +16,6 @@ function TierBar({ tiers }: { tiers: number[] }) {
   </span>;
 }
 
-/** One field × stage: technical directions (L3), each opening its project items (L4) with stage and metrics. */
 function StagePanel({ cell, plain, titles, onTech, onProject }: { cell: MatrixCell; plain: string; titles: Map<string, string>;
   onTech: (node: string) => void; onProject: (id: string) => void }) {
   return <div className="mt-3">
@@ -40,12 +38,6 @@ function StagePanel({ cell, plain, titles, onTech, onProject }: { cell: MatrixCe
   </div>;
 }
 
-/**
- * 总览（原汇报视图，query 2026-1009 1544): the main board a senior reviewer reads first. Application
- * scenes with this period's breakthroughs and next-stage directions, the shared foundation as one
- * band underneath, and per scene a detail page with routes in plain words and result cards whose
- * metrics are quoted from the reports. The technology view stays the expert's full tree.
- */
 export function ReportBoard({ corpusId, hierarchy, onTech, onDim }: { corpusId: string; hierarchy: Hierarchy; onTech: (node: string) => void;
   onDim: (dim: "问题" | "成果", scene: string) => void }) {
   const { corpora } = useApp();
@@ -61,7 +53,6 @@ export function ReportBoard({ corpusId, hierarchy, onTech, onDim }: { corpusId: 
     总览需要本库的场景归纳和技术谱系。{!lineage.categories.length ? <button type="button" className="ml-1 text-[var(--link)] hover:underline" onClick={() => onTech("")}>到五级谱系中生成技术谱系 →</button> : "请先在“场景”页生成四维归纳。"}
   </div>;
 
-  // Title with the library's own name; the lineage branch name is the model's wording.
   const libraryName = corpora.find((c) => c.id === corpusId)?.name.replace(/^自然科学基金-/, "");
   const named = (value: ReturnType<typeof buildBoard>) => libraryName ? { ...value, branch: libraryName } : value;
   const board = named(buildBoard(hierarchy, lineage));

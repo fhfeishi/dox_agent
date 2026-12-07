@@ -4,15 +4,6 @@ import { useApp } from "../store";
 import { AccountsPanel } from "./AccountsPanel";
 import { useLayout } from "../layout";
 
-/**
- * Administrator settings: who may sign in, and the power action.
- *
- * It used to open with a 模型 section — name, endpoint, whether the key was set, a reachability
- * button. All of that moved to the composer's model block (2026-11-26): the person who switches
- * models is not necessarily the administrator, and one model surface beats a read-only copy of it
- * in a drawer only admins can open. Online document sources live in the corpus detail; chat/session
- * export lives in the chat top bar.
- */
 export function OpsDrawer() {
   const { disconnect, connected } = useApp();
   const { drawerOpen, setDrawerOpen } = useLayout();

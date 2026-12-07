@@ -16,7 +16,6 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .core.db import connect, migrate
 from .prompts import list_templates, report_template
 
-# Variables a template may declare; they can only reference declared report parameters.
 TEMPLATE_VARIABLES = ("domain", "year_range", "year_from", "year_to", "fund_type", "focus")
 
 
@@ -79,7 +78,6 @@ def normalize_template(template: dict) -> dict:
     return value
 
 
-# Schema steps for artifacts/templates.sqlite3, append-only (src/core/db.py).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS templates (id TEXT PRIMARY KEY, draft TEXT NOT NULL);"
     "CREATE TABLE IF NOT EXISTS versions (template_id TEXT NOT NULL, version INTEGER NOT NULL, "

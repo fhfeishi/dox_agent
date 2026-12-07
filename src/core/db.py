@@ -64,7 +64,6 @@ def _recover(path: Path) -> None:
     if not path.exists() or not journal.exists():
         return
     with connect(path) as db:
-        # A read takes the lock that makes SQLite notice and roll back the hot journal.
         db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone()
 
 
@@ -92,7 +91,7 @@ def _digest(path: Path) -> str:
 
 
 def _apply(db: sqlite3.Connection, steps: Sequence[Step], start: int):
-    db.isolation_level = None  # explicit transactions: one per step, version bump included
+    db.isolation_level = None
     for number, step in enumerate(steps[start:], start + 1):
         try:
             if isinstance(step, str):

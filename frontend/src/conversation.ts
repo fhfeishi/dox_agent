@@ -2,12 +2,10 @@ import type { Event, Message, Source, Options, Policy, RunInfo, ReportInfo } fro
 
 export type Attempt = {
   runId: string;
-  /** P10b: the answer this turn follows up on, when it is a follow-up ("针对此答追问"). */
   replyTo?: { runId: string; question: string; quote: string; index: number };
   steps: import("./api").Step[];
   telemetry?: import("./api").Telemetry;
   usage?: import("./api").Usage;
-  /** 2026-11-25: prompt size by origin, for the context ring. */
   context?: import("./api").ContextBreakdown;
   runInfo?: RunInfo;
   options: Options;
@@ -21,7 +19,6 @@ export type Attempt = {
   totalMs: number | null;
   elapsedMs: number | null;
   report?: Pick<ReportInfo, "report_id" | "artifact_id">;
-  /** The search as the reader follows it (TraceItem); kept with the answer for later tracing. */
   trace?: import("./api").TraceItem[];
 };
 export type Turn = Attempt & {
@@ -38,7 +35,6 @@ function copyOptions(options: Options): Options {
   return normalized;
 }
 
-/** Preserve the scope that produced a turn when revisiting it after session settings change. */
 export function turnScope(turn: Turn): Options {
   const scope = copyOptions(turn.options);
   if (turn.policy) scope.allowed_doc_ids = turn.policy.allowed_doc_ids ? [...turn.policy.allowed_doc_ids] : null;
@@ -50,20 +46,16 @@ export function turnScope(turn: Turn): Options {
   return scope;
 }
 
-/** Build the explicit retrieval set used by every new chat request. */
 export function corpusRequestOptions(_baseId: string, corpusIds: string[]): Pick<Options, "corpus_id" | "corpus_ids"> | null {
   const ids = [...new Set(corpusIds)];
   if (ids.length === 0 || ids.length > 6) return null;
   return { corpus_ids: ids };
 }
 
-/** Restore legacy and malformed persisted bindings conservatively before a session can send. */
 export function restoreCorpusSelection(baseValue: unknown, idsValue: unknown, _confirmedValue: unknown) {
   const baseId = typeof baseValue === "string" ? baseValue : "";
   const rawIds = idsValue === undefined ? (baseId ? [baseId] : []) : idsValue;
   const isStringList = Array.isArray(rawIds) && rawIds.every((id) => typeof id === "string" && id.length > 0);
-  // Keep over-limit and unknown ids visible so the user can repair the original range.
-  // A malformed non-string payload remains unbound and cannot silently select a different set.
   const ids = isStringList ? [...rawIds as string[]] : baseId ? [baseId] : [];
   return { corpusId: baseId || ids[0] || "", corpusIds: ids,
     confirmed: true };
@@ -74,9 +66,6 @@ export function newAttempt(options: Options = { allowed_doc_ids: null }): Attemp
 }
 
 export function newTurn(question: string, history: Turn[], options?: Options): Turn {
-  // 2026-11-25: an empty answer must not become history. The server requires every message to carry
-  // text, so replaying a turn that produced nothing made the *next* question fail with 422 — the
-  // failure of one turn took the following ones down with it.
   const previous = history
     .filter(t => t.complete && t.outcome === "completed" && t.answer.trim())
     .slice(-9).flatMap(t => [

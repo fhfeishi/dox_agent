@@ -103,7 +103,7 @@ def parse_document(path: Path, extract_fields=True, min_chars=100):
         for i, p in enumerate(reader.pages):
             text = clean(p.extract_text() or '')
             try: image = bool(p.images)
-            except Exception: image = True  # Unknown embedded content is not treated as fully read.
+            except Exception: image = True
             pages.append({'page': i+1, 'text': text})
             blocks.extend({'page': i+1, 'text': line, 'level': heading_level(line), 'image': image}
                           for line in text.splitlines() if line.strip())
@@ -134,7 +134,6 @@ def parse_document(path: Path, extract_fields=True, min_chars=100):
                             'level': int(match.group(1)) if match else (1 if style == 'Title' else heading_level(b.text))})
             else:
                 raw.append({'text': clean('\n'.join('\t'.join(c.text for c in r.cells) for r in b.rows)), 'level': 0, 'image': False})
-        # A paragraph holding only a picture is kept so its unread content stays visible.
         raw = [b for b in raw if b['text'].strip() or b['image']]
         blocks = [{**b, 'page': i+1} for i, b in enumerate(raw)]
         pages = [{'page': b['page'], 'text': b['text']} for b in blocks]
@@ -142,8 +141,6 @@ def parse_document(path: Path, extract_fields=True, min_chars=100):
     else: raise ValueError('请上传 PDF、DOC、DOCX、Markdown 或 TXT 文件。')
     blocks = [{**b, 'id': f'k{i+1}'} for i, b in enumerate(blocks)]
     full = '\n'.join(p['text'] for p in pages)
-    # Applications are long; a short result usually means a scan. A template outline may be short
-    # (query 2026-1014 1737), so callers reading templates ask for less.
     if len(compact(full)) < min_chars: raise ValueError('未提取到足够文字。扫描件暂不自动 OCR，请上传文字型 PDF 或 DOCX。')
     if len(full) > 1500000: raise ValueError('文字量超过演示版上限。')
     if not extract_fields:
@@ -166,7 +163,6 @@ def parse_document(path: Path, extract_fields=True, min_chars=100):
     if kind=='pdf':
         m=re.search(r'项目名称[：:]?(.{2,100}?)(?:英文名称|申请人|资助类别|资助类型|项目类别|申请代码)',head)
         if m: title=m.group(1)
-    # A storage path (often a UUID) is never a document title.
     if len(title)>200 or re.fullmatch(r'[0-9a-fA-F]{32}',title or ''): title=''
     category=field('资助类别|资助类型|项目类别')
     if not category:

@@ -4,7 +4,6 @@ import { accountsRequest, type Account } from "../authApi";
 import { Button } from "./ui";
 
 
-/** Administrator-only account list (query 2026-1013 1133): add leader/admin/user accounts, reset, delete. */
 export function AccountsPanel() {
   const { role, username: me } = useAuth();
   const [accounts, setAccounts] = useState<Account[]>([]);

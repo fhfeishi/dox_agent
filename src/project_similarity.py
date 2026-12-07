@@ -20,9 +20,9 @@ from .dense import local_model_path
 from .project_index import SCHEMA as PROJECT_INDEX_SCHEMA
 
 DIMENSIONS = ("场景", "问题", "技术")
-TOP = 12           # links kept per project for drawing and listing
-FLOOR = 0.55       # a pair below this cosine is never called related
-QUANTILE = 0.985   # only the closest ~1.5% of pairs in a library count as related
+TOP = 12
+FLOOR = 0.55
+QUANTILE = 0.985
 _model = None
 _model_lock = Lock()
 
@@ -57,7 +57,7 @@ class ProjectSimilarity:
     def __init__(self, path: Path, settings):
         self.path = Path(path)
         self.settings = settings
-        migrate(self.path, PROJECT_INDEX_SCHEMA)  # shares project_index.sqlite3
+        migrate(self.path, PROJECT_INDEX_SCHEMA)
 
     def _vectors(self, corpus: str, dimension: str, texts: dict[str, str]) -> np.ndarray:
         digests = {pid: hashlib.sha256(text.encode()).hexdigest() for pid, text in texts.items()}

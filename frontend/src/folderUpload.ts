@@ -1,9 +1,7 @@
-/** Browser directory entries are read in batches; uploaded relative paths stay inside the library. */
 export async function droppedFiles(items: DataTransferItemList, fallback: FileList): Promise<{ file: File; path: string }[]> {
   type Entry = { name: string; isFile: boolean; isDirectory: boolean;
     file: (ok: (file: File) => void, fail: (error: Error) => void) => void;
     createReader: () => { readEntries: (ok: (entries: Entry[]) => void, fail: (error: Error) => void) => void } };
-  // Capture entry handles during drop; browsers clear DataTransfer after the handler returns.
   const entries = Array.from(items).map((item) => (item as unknown as { webkitGetAsEntry?: () => Entry | null }).webkitGetAsEntry?.()).filter(Boolean) as Entry[];
   const ordinary = Array.from(fallback);
   const result: { file: File; path: string }[] = [];

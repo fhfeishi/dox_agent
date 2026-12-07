@@ -13,7 +13,6 @@ export const TONE_BG: Record<Tone, string> = {
   yellow: "bg-[var(--tint-yellow)] text-[var(--warn-fg)]",
 };
 
-/* ---------------------------------------------------------------- Pill */
 
 export function Pill({ tone = "gray", children }: { tone?: Tone; children: ReactNode }) {
   return (
@@ -25,12 +24,9 @@ export function Pill({ tone = "gray", children }: { tone?: Tone; children: React
   );
 }
 
-/* --------------------------------------------------------------- Button */
 
 type ButtonVariant = "primary" | "outline" | "ghost" | "quiet";
 
-// Interaction levels (领导体验优化 §4.1): primary = L1, one per area; outline = L2, open / export / expand,
-// whose border turns primary on hover; ghost = L3, toolbar and icon actions.
 const BUTTON: Record<ButtonVariant, string> = {
   primary:
     "bg-[var(--primary)] text-white hover:bg-[var(--primary-pressed)] active:translate-y-px border border-transparent",
@@ -88,13 +84,7 @@ export function Button({
   );
 }
 
-/* ------------------------------------------------------------ Segmented */
 
-/**
- * The one switch (领导体验优化 §4.1 L4): a track with the chosen option raised in white. Views, list
- * modes and categories use it instead of each page writing its own. `tabs` gives tab semantics (the
- * option changes what the panel below shows); otherwise options are pressed buttons.
- */
 export function Segmented<T extends string>({ label, value, options, onChange, tabs = false, className = "" }: {
   label: string; value: T; options: readonly (readonly [T, ReactNode])[]; onChange: (value: T) => void; tabs?: boolean; className?: string;
 }) {
@@ -107,7 +97,6 @@ export function Segmented<T extends string>({ label, value, options, onChange, t
   </div>;
 }
 
-/* ----------------------------------------------------------- ToolButton */
 
 export function ToolButton({
   icon,
@@ -143,13 +132,11 @@ export function ToolButton({
   );
 }
 
-/* -------------------------------------------------------------- Divider */
 
 export function VDivider() {
   return <span className="h-[18px] w-px shrink-0 bg-[var(--hairline)]" />;
 }
 
-/* ----------------------------------------------------------- PanelRow */
 
 export function PanelRow({
   icon,
@@ -202,7 +189,6 @@ export function GroupLabel({ children, className = "" }: { children: ReactNode; 
   );
 }
 
-/* --------------------------------------------------------------- Search */
 
 export function SearchField({
   value,
@@ -229,7 +215,6 @@ export function SearchField({
   );
 }
 
-/* --------------------------------------------------------------- Card */
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (

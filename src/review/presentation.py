@@ -2,8 +2,6 @@
 import re
 from copy import deepcopy
 
-# One scale for what to change (query 2026-1020 1719): 发现问题 and 修改建议 were two scales that did not
-# line up, so every item that asks for a change carries one 修改建议 level instead.
 LEVELS = {'high': '高', 'medium': '中', 'low': '低'}
 ACTIONABLE = ('issue', 'warning', 'advisory')
 

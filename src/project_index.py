@@ -63,12 +63,8 @@ def norm(value):
     return re.sub(r"\s+", " ", value or "").strip()
 
 
-# Schema steps for project_index.sqlite3, append-only (src/core/db.py). The file also holds the
-# similarity cache (project_similarity.py), which migrates it with this same list. project_documents
-# and project_vectors are rebuildable caches; topic_merges is manual work (design/系统.md §2).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS project_documents (corpus TEXT, doc TEXT, signature TEXT, payload TEXT, PRIMARY KEY(corpus,doc));"
-    # Manual topic grouping is a log over extracted names, never an edit of the evidence.
     "CREATE TABLE IF NOT EXISTS topic_merges (id TEXT PRIMARY KEY, corpus TEXT, dimension TEXT, name TEXT,"
     " members TEXT, replaces TEXT, created TEXT, undone TEXT);"
     "CREATE TABLE IF NOT EXISTS project_vectors (corpus TEXT, dim TEXT, project TEXT, digest TEXT,"
@@ -93,8 +89,8 @@ class ProjectIndex:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         migrate(self.path, SCHEMA)
-        self.schedule = None  # the application's Jobs runner, when attached
-        self._cache = {}  # at most one aggregate per corpus; shared revision is authoritative
+        self.schedule = None
+        self._cache = {}
         self._cache_lock = threading.RLock()
         self._pending = set()
         self._pending_lock = threading.Lock()
@@ -204,8 +200,6 @@ class ProjectIndex:
         if self.schedule is not None:
             self.schedule(info, knowledge)
             return
-        # Standalone callers (outside an application Jobs runner) still rebuild off the reader.
-        # This set only avoids redundant local threads; the database lease is the write guard.
         with self._pending_lock:
             if info.id in self._pending:
                 return
@@ -233,11 +227,8 @@ class ProjectIndex:
                 time.sleep(.05)
                 state = self._state(info.id)
         _, _, signatures = self._snapshot(info, knowledge)
-        # Never wait for an in-process lock while holding a SQLite read transaction:
-        # a writer waiting to commit could otherwise block the aggregator's next read.
         with self._cache_lock:
             cached = self._cache.get(info.id)
-        # Revision and document rows are read from one SQLite snapshot. No request writes.
         with self.connect(readonly=True) as db:
             db.execute("BEGIN")
             revision = db.execute("SELECT revision FROM index_state WHERE corpus=?", (info.id,)).fetchone()[0]
@@ -252,7 +243,6 @@ class ProjectIndex:
         with self._cache_lock:
             cached = self._cache.get(info.id)
             if cached is None or cached[0] != revision:
-                # An overlapping publication is handled on the next read by its shared revision.
                 if payloads is None:
                     return self.library(info, knowledge)
                 rows = [json.loads(row[0]) for row in payloads]
@@ -320,8 +310,6 @@ class ProjectIndex:
                 return self._state(info.id)[0]
             self._renew(info.id, owner)
             with self.connect() as db:
-                # A conditional UPDATE is the first statement acquiring a write lock: no
-                # read→write lock upgrade, and no SQLite-only BEGIN IMMEDIATE syntax.
                 now = datetime.now(UTC).isoformat()
                 claimed = db.execute("UPDATE index_state SET revision=revision+1,built_at=? WHERE corpus=? "
                                      "AND lease_owner=? AND lease_until>=?", (now, info.id, owner, now)).rowcount
@@ -357,23 +345,18 @@ class ProjectIndex:
             "NSFC" if "国家自然科学基金" in header or "自然科学基金" in (info.dir_name or info.name) else ""
         )
         if not family:
-            number = ""  # A filename pattern alone does not identify a funding system.
+            number = ""
         record, error = _load(info, doc["doc_id"])
         state, notice = _record_state(record, error, doc)
         extraction = records.extraction_of(record)
         coverage = extraction.get("process", {}).get("coverage", {})
         completed = state == "current" and extraction.get("process", {}).get("status") == "已完成"
-        # Project facts from the archive record win over the NSFC header/filename heuristics. The
-        # four-dimension section and the facts section are independent; a missing facts section
-        # keeps the old behaviour for every pre-2026-11-09 record.
         archive, _archive_error = records.load(info, doc["doc_id"])
         metadata = records.metadata_of(archive)
         project_facts = metadata.get("project") or {}
         facets = {}
         for key in DIMENSIONS:
             source = next((f for f in extraction.get("facets", []) if f["key"] == key), {})
-            # An incomplete file may contain partial evidence. Keep it explicitly partial;
-            # only current-version quotes are eligible, never substitute an old file's result.
             items = []
             if state == "current":
                 for item in source.get("items", []):
@@ -408,7 +391,6 @@ class ProjectIndex:
                     "version": doc["version"],
                 }
             )
-        # supportNum in the imported archive states no unit; the user confirmed it is 万元 (2026-10-20).
         if fields.get("supportNum") and not any(m["scope"] == "awarded" for m in money):
             try:
                 amount = str(Decimal(fields["supportNum"].strip()) * 10000)
@@ -424,9 +406,6 @@ class ProjectIndex:
                     "version": doc["version"],
                 }
             )
-        # 2026-11-09: one chart measure, 项目总金额 = 总经费 if stated, otherwise 批准资助金额.
-        # 直接费用 is a component, never a total; a conflicting 总经费 stays a conflict instead of
-        # silently falling back to another amount.
         total_rows = [m for m in money if m["scope"] == "total" and m.get("amount_yuan") is not None]
         total_values = {m["amount_yuan"] for m in total_rows}
         awarded_rows = [m for m in money if m["scope"] == "awarded" and m.get("amount_yuan") is not None]
@@ -444,8 +423,6 @@ class ProjectIndex:
         admin_value = str(fields.get("projectAdmin") or "").strip()
         unit_value = str(fields.get("dependUnit") or "").strip()
         start_year, end_year = meta.get("year_from"), meta.get("year_to")
-        # Facts layer overrides (2026-11-09). A value is only used when extraction found it; the
-        # header/filename value remains when the facts section is absent.
         if project_facts:
             scheme = project_facts.get("project_scheme", {}).get("value")
             if scheme:
@@ -462,9 +439,6 @@ class ProjectIndex:
                 identity_conflict = True
             if isinstance(metadata.get("funding"), list):
                 money = _metadata_funding(metadata, doc)
-                # 2026-12-04：元数据路径也要派生「项目总金额」。原来只有解析 header 的那条路径
-                # 做这件事，规则抽取写入的 awarded 因此统计不到，概览显示 0 个项目 / 0 万元。
-                # 规则与模型两条路都写 metadata，所以派生必须在这里补齐。
                 _totals = [m for m in money if m["scope"] == "total" and m.get("amount_yuan") is not None]
                 _awarded = [m for m in money if m["scope"] == "awarded" and m.get("amount_yuan") is not None]
                 if len({m["amount_yuan"] for m in _totals}) == 1:
@@ -478,7 +452,6 @@ class ProjectIndex:
             "title": title,
             "start_year": start_year,
             "end_year": end_year,
-            # Archive header fields as written; empty when the file does not state them.
             "code": str(fields.get("code") or "").strip(),
             "admin": admin_value,
             "unit": unit_value,
@@ -558,7 +531,7 @@ class ProjectIndex:
         dimensions = {}
         for key in DIMENSIONS:
             valid = [p for p in identified if p["facets"][key]["items"]]
-            tags = defaultdict(dict)  # Ordered per-project set: one project counts once per topic.
+            tags = defaultdict(dict)
             tag_items = defaultdict(set)
             members = defaultdict(set)
             for project in valid:
@@ -572,7 +545,6 @@ class ProjectIndex:
                     p["facets"][key]["covered_files"] == len(p["files"]) for p in identified
                 ),
                 "items": [
-                    # item_ids let a library-level synthesis cite evidence instead of re-describing it.
                     {"name": name, "project_ids": list(ids), "count": len(ids), "item_ids": sorted(tag_items[name]),
                      "members": sorted(members[name])}
                     for name, ids in sorted(tags.items(), key=lambda pair: (-len(pair[1]), pair[0]))

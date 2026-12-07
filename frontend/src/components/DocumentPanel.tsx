@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Icon } from "./Icons";
 
-/** Shared right slide-over shell for document preview. */
 export function DocumentPanel({
   open,
   onClose,
@@ -27,10 +26,6 @@ export function DocumentPanel({
     return () => document.removeEventListener("keydown", onKey);
   }, [open, onClose]);
   if (!open) return null;
-  // >=1024px the panel squeezes (no overlay) so the chat stays scrollable and clickable;
-  // narrower viewports keep the mask drawer. pointer-events pass through on the fixed root.
-  // Width is fluid: full on phones, ~92vw on tablets, and a viewport-scaled clamp on desktop
-  // (min 36rem, max 76rem) so large PDFs get a usable reading surface without covering everything.
   return (
     <div className="fixed inset-0 z-[75] flex justify-end lg:pointer-events-none">
       <div className="absolute inset-0 bg-black/30 lg:hidden" aria-hidden="true" onClick={onClose} />

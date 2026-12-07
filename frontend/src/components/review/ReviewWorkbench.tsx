@@ -16,7 +16,6 @@ function MetadataFields({ doc, onSave, onRetry }: {
 }) {
   const { showInspector } = useLayout();
   const [draft, setDraft] = useState<ReviewMetadata>(doc.metadata);
-  // Fields the user has typed into are kept while extraction polls; untouched fields follow the server.
   const [touched, setTouched] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -241,7 +240,6 @@ function SectionMapping({ doc, rule, onSummary }: { doc: ReviewDoc; rule: Review
   );
 }
 
-/** One step of the review: a label and its current value; details open on click (query 2026-1013 1133). */
 function StepTile({ step, label, value, open, onClick, onDrop }: {
   step: number; label: string; value: string; open: boolean; onClick: () => void; onDrop?: (file: File) => void;
 }) {
@@ -257,7 +255,6 @@ function StepTile({ step, label, value, open, onClick, onDrop }: {
   </button>;
 }
 
-/** The newest task of this kind, so a finished report is one click away; all records stay folded. */
 function LatestRun({ runs }: { runs: ReviewRun[] }) {
   const latest = runs[0];
   if (!latest) return null;
@@ -331,8 +328,6 @@ export function ReviewWorkbench() {
     void fetchReviewDocument(ident).then((value) => { if (active) setDoc(value); }, (cause) => { if (active) setError(cause.message); });
     return () => { active = false; };
   }, [search.get("proposal")]);
-  // Coming back restores what the address does not name: “使用此版本” returns with only ?template=,
-  // and the proposal already uploaded must stay chosen.
   useEffect(() => {
     const previous = new URLSearchParams(sessionStorage.getItem("review-workbench:" + reviewKind) ?? "");
     const missing = [...previous].filter(([key]) => !search.has(key));
@@ -341,7 +336,6 @@ export function ReviewWorkbench() {
   useEffect(() => {
     if (search.size) sessionStorage.setItem("review-workbench:" + reviewKind, search.toString());
   }, [reviewKind, search]);
-  // Poll only while a review is queued or running (节点审查 C1); returning to the page refreshes once.
   const reviewing = runs.some((run) => run.status === "queued" || run.status === "running");
   useEffect(() => {
     let active = true;
@@ -357,7 +351,6 @@ export function ReviewWorkbench() {
   }
 
   const usable = rules.filter((rule) => rule.kind === reviewKind && !rule.archived);
-  // A choice made for this review wins; otherwise the template an administrator applied, then the built-in one.
   const template = usable.find((rule) => rule.id === search.get("template") && rule.confirmed)
     ?? usable.find((rule) => rule.id === applied[reviewKind] && rule.confirmed)
     ?? usable.find((rule) => rule.id === "builtin-" + reviewKind && rule.confirmed) ?? usable.find((rule) => rule.confirmed) ?? null;
@@ -392,7 +385,6 @@ export function ReviewWorkbench() {
 
   const proposals = docs.filter((item) => item.id !== sheetId);
   const available = corpora.filter((item) => !item.missing);
-  // Default: the library the conversation currently uses, else the first one; always shown and changeable.
   const chosenLibrary = available.some((item) => item.id === library) ? library
     : available.find((item) => corpusIds.includes(item.id))?.id ?? available[0]?.id ?? "";
   const blockers = [

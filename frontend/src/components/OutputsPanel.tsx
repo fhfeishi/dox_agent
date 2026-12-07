@@ -6,10 +6,6 @@ import { useLayout } from "../layout";
 const ORDER = ["奖励", "专利", "专著", "期刊论文", "会议论文"];
 const rank = (type: string) => { const i = ORDER.indexOf(type); return i < 0 ? ORDER.length : i; };
 
-/**
- * 成果板块 (query 2026-1009 ④): what the scene's projects list in their own “成果列表” — counts by
- * type and the entries themselves — rather than one sentence taken from an abstract.
- */
 export function OutputsPanel({ corpusId, projectIds, label }: { corpusId: string; projectIds: string[]; label: string }) {
   const { openPreview } = useLayout();
   const [all, setAll] = useState(false);

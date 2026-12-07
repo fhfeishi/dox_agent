@@ -26,8 +26,6 @@ from . import expert_memory
 
 logger = logging.getLogger(__name__)
 
-# Hermes splits its prompt into "what a memory is" and "what not to capture"; the same split keeps
-# this one short enough to stay cheap while still refusing the failure modes we actually saw.
 REVIEW_PROMPT = """你在复盘一次刚结束的任务，判断其中有没有值得长期记住的内容。
 
 有两处存储，一条内容只进其中一处：
@@ -101,8 +99,6 @@ def apply(root: Path, owner_id: str, reply: dict[str, list[str]]) -> dict[str, i
                 if expert_memory.add(root, owner_id, target, item)["changed"]:
                     added[target] += 1
             except expert_memory.ExpertMemoryError as exc:
-                # A full store is the expected outcome once the person has used it for a while: the
-                # budget is the mechanism, so this is a log line, not an error to surface.
                 logger.info("expert review entry not stored (%s): %s", target, exc)
     return added
 
@@ -116,7 +112,7 @@ async def run(root: Path, owner_id: str, question: str, answer: str, *, ask=None
     store = expert_memory.load(root, owner_id)
     try:
         reply = await ask(build_messages(question, answer, store))
-    except Exception as exc:  # noqa: BLE001 - a review must never surface as a task failure
+    except Exception as exc:
         logger.warning("expert review failed: %s", type(exc).__name__)
         await asyncio.to_thread(record, root, owner_id,
                                 {"outcome": "failed", "reason": type(exc).__name__, "added": {}})
@@ -126,8 +122,6 @@ async def run(root: Path, owner_id: str, question: str, answer: str, *, ask=None
     return added
 
 
-# Why the last pass ended the way it did, so "nothing was learned" can be told apart from "the review
-# never ran": a person looking at an empty page needs that difference (2026-11-13).
 STATUS_FILE = ".last_review.json"
 
 
@@ -167,7 +161,7 @@ def model_asker(settings):
 
     try:
         conf = config()
-    except Exception:  # noqa: BLE001 - a missing config means no review, not a broken task
+    except Exception:
         return None
     if not conf["ready"]:
         return None
@@ -176,7 +170,6 @@ def model_asker(settings):
         import httpx
 
         payload = {"model": conf["model"], "temperature": 0.1, "max_tokens": 800, "messages": messages}
-        # Direct, like every model call in this project: the system proxy is never used.
         async with httpx.AsyncClient(timeout=conf["timeout"], trust_env=False) as http:
             response = await http.post(conf["base"] + "/chat/completions",
                                        headers={"Authorization": "Bearer " + conf["key"]}, json=payload)

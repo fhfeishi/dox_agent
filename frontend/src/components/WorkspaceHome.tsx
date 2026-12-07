@@ -5,7 +5,6 @@ import { workCards } from "../navigation";
 import { useApp } from "../store";
 import { fetchReviewRuns, type ReviewRun } from "../reviewApi";
 
-/** The latest run of each application and review kind, newest first, with how many runs it had. */
 function latestReviews(runs: ReviewRun[]) {
   const groups = new Map<string, { run: ReviewRun; count: number }>();
   for (const run of [...runs].sort((a, b) => b.created_at.localeCompare(a.created_at))) {
@@ -32,7 +31,6 @@ export function WorkspaceHome() {
   return role === "leader" ? <LeaderHome /> : <WorkHome />;
 }
 
-/** 首页 for administrators and users: report counts, starting work, 我的工作 and recent reports. */
 function WorkHome() {
   const { role, capabilities } = useAuth();
   const { corpora, corporaError, corporaLoaded } = useApp();
@@ -52,7 +50,6 @@ function WorkHome() {
     ...(recent.data?.reports ?? []).map((r) => ({ id: "a:" + r.artifact_id, title: r.title || "分析报告", date: r.created_at,
       status: r.status, type: r.task_id === "intelligence" ? "情报分析" : "存量分析", stage: undefined as number | undefined,
       stage_label: "", kind: "", open: () => showInspector({ kind: "artifact", artifactId: r.artifact_id }) })),
-    // Repeated reviews of one application are one line with the latest run (as in 成果周期总结).
     ...latestReviews(recent.data?.reviews ?? []).slice(0, 8).map(({ run: r, count }) => ({ id: "r:" + r.id,
       title: (r.document?.metadata?.title || r.document?.filename || "申请书") + (count > 1 ? `（共审查 ${count} 次）` : ""), date: r.created_at,
       status: r.status, type: r.request.kind === "professional" ? "专业审查" : "形式审查",
@@ -62,7 +59,6 @@ function WorkHome() {
   const total = totals.data;
   const fields = [...corpora].filter((c) => !c.missing).sort((a, b) => (b.indexed_count ?? 0) - (a.indexed_count ?? 0)).slice(0, 5);
   const readDate = (text: string) => new Date(text).toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
-  // Administrators start from what needs them (upgrade plan U4b): to-dos and library health above the work cards.
   const admin = role === "admin";
   const maintenance = useAdminTodos(admin);
   const troubled = corpora.filter((c) => libraryProblems(c).length).length;

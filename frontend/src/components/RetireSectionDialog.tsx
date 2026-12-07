@@ -1,7 +1,6 @@
 import { sectionDocumentsUrl } from "../access";
 import { Button } from "./ui";
 
-/** 停用科室前的确认：先告诉人还剩多少资料，再给一份带“已停用科室”水印的清单。 */
 export function RetireSectionDialog({ departmentId, sectionId, name, documents, busy,
                                       onCancel, onConfirm }: {
   departmentId: string; sectionId: string; name: string; documents: number; busy: boolean;

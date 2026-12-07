@@ -92,7 +92,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
                         continue
                     source = sources.get(item.get("source_id", ""))
                     if source:
-                        # The server copies the exact supplied source; the model never reconstructs it.
                         clean.append({**item, "page": source["page"], "quote": source["text"]})
                     elif quote_valid(item, part):
                         clean.append(item)
@@ -107,7 +106,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
                         "correction": f"上次第 {invalid} 项引用无效。重新输出完整 items，每项 source_id 必须逐字使用 sources 中的现有 ID。不要创造 ID 或自行重写引文。",
                     }
         except TruncatedModelError:
-            # Dense text yields more facts than one reply holds: halve the chunk instead of failing.
             if len(part) > 1:
                 queue[:0] = [part[:len(part) // 2], part[len(part) // 2:]]
             elif len(part[0]["text"]) > 480:
@@ -160,7 +158,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
                 "模版中有条目需要信息表；仅对已提供正文开展核对，不能声明完整申报材料通过。", "申报材料完整性", suggestion="补充申报信息表。"))
         tools = {f["id"]: f for f in calculations}
         authorities = {c["id"]: c for c in clauses}
-        # Program-executed checks are owned by the executor; the model only reads the rest.
         clauses_for_model = [c for c in clauses if not (c.get("method") == "calculation" and c.get("execution"))]
 
         progress(2, STAGES[2])
@@ -257,7 +254,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
     else:
         progress(3, STAGES[3])
         questions = {c["id"]: c for c in active_checks}
-        # Historical judgement needs dated evidence; undated material cannot show what was known then.
         eligible = [e for e in evidence if (e.get("published") and e["published"] <= cutoff)
                     or (mode != "historical" and not e.get("published"))]
         selected = eligible[:30]
@@ -304,7 +300,7 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
                 }
             question = questions[card["check_id"]]
             if question.get("evidence_need") == "internal" and clean["basis"].startswith("模型基于"):
-                clean["status"] = "advisory"  # A located internal argument needs no external evidence.
+                clean["status"] = "advisory"
                 clean["basis"] = "模型依据申请书原文的内部论证生成，须人工复核。"
             elif question.get("evidence_need") != "internal" and not clean.get("evidence_ids"):
                 clean["status"] = "pending"
@@ -314,7 +310,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
             clean.update(id=f"model-{i}", check_id=question["id"], topic=question["title"],
                          other_pages=card.get("other_pages", []) if clean.get("quote") else [])
             cards.append(clean)
-        # Opinions follow the template's question order, whatever order the model answered in.
         order = {q["id"]: i for i, q in enumerate(active_checks)}
         cards.sort(key=lambda c: order.get(c["check_id"], len(order)))
         covered_ids = {c["check_id"] for c in cards}

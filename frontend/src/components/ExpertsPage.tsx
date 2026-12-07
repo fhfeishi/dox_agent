@@ -6,13 +6,6 @@ import {
 } from "../api";
 import { Button, Card, GroupLabel } from "./ui";
 
-/** 专家 (2026-11-13): one expert per account, remembered as two short texts.
- *
- * The page exists to *correct* what was learned, not to configure it: the review pass writes after
- * each task, and the person deletes a line that is wrong or empties a store that has drifted. There
- * is no seat picker, no candidate queue and no JSON — those belonged to the five-table design whose
- * learning loop never closed.
- */
 export function ExpertsAdminPage() {
   const admin = useAuth().role === "admin";
   if (!admin) return <main className="p-[20px] text-body text-[var(--steel)]">专家仅管理员可见。</main>;
@@ -20,7 +13,6 @@ export function ExpertsAdminPage() {
 }
 
 
-/** What the last review pass did, or why nothing has been learned yet (2026-11-13). */
 function ReviewStatus({ last }: { last: ExpertLastReview }) {
   const at = last.at ? new Date(last.at).toLocaleString("zh-CN", { hour12: false }) : "";
   const added = (last.added?.profile ?? 0) + (last.added?.practice ?? 0);
@@ -61,7 +53,6 @@ export function ExpertsPage() {
   const save = async (target: "profile" | "practice") => {
     setBusy(target); setError(""); setNotice("");
     try {
-      // One entry per line: the store joins them with its own delimiter and enforces the budget.
       const items = (drafts[target] ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
       setMemory(await saveExpertMemory(target, items));
       setNotice("已保存");

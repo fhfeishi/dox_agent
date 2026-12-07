@@ -10,11 +10,6 @@ import { useApp } from "../store";
 import { Button, Card, Pill } from "./ui";
 import { useLayout } from "../layout";
 
-/**
- * Task and report templates (query 2026-1009 1541): one view that reads as an outline and turns
- * into an editor in place. Built-ins stay read-only; saving an edit of a built-in creates "my"
- * copy only at that moment, so browsing never leaves empty drafts behind.
- */
 
 export const TEMPLATES_CHANGED = "dox-templates-changed";
 const announce = () => window.dispatchEvent(new Event(TEMPLATES_CHANGED));
@@ -32,7 +27,6 @@ export function statusLabel(item: { kind?: string; status?: string; archived?: b
   return item.version ? `草稿 · 已发布 v${item.version}` : "未发布草稿";
 }
 
-/** Older custom tasks kept their text in separate fields; the editor shows them as one outline. */
 function outlineOf(task: TaskInfo) {
   if (task.outline?.trim()) return task.outline;
   const parts = ([["背景", task.background], ["目标", task.goal], ["具体要求", task.requirements], ["任务类别", task.category],
@@ -41,12 +35,10 @@ function outlineOf(task: TaskInfo) {
   return parts.join("\n\n");
 }
 
-/** Declared variables follow the outline text, so authors never keep a second list in sync. */
 const variablesIn = (content: string) => [...new Set([...content.matchAll(/\{\{\s*([a-z_]+)\s*\}\}/g)].map((m) => m[1]))];
 
 const hasHeading = (content: string) => /^#{1,6}\s+\S/m.test(content);
 
-/** Chapter titles for cards (the level-1 line is the template's own title). */
 export function sectionsOf(content = "") {
   return [...content.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1].trim()).filter((title) => !title.includes("{{"));
 }
@@ -57,7 +49,6 @@ function Outline({ text }: { text: string }) {
     : <p className="mt-[10px] text-caption text-[var(--stone)]">还没有大纲。</p>;
 }
 
-/** Same editor for every outline: write it, or flip to see how it reads. */
 function OutlineEditor({ label, value, onChange, rows = 14 }: { label: string; value: string; onChange: (value: string) => void; rows?: number }) {
   const [preview, setPreview] = useState(false);
   return <div>
@@ -118,7 +109,6 @@ export function TaskTemplatePanel({ taskId, edit }: { taskId: string; edit: bool
     if (listed) setTask(listed);
     else if (taskId.startsWith("custom-")) void fetchCustomTask(taskId).then(setTask, (e: Error) => setMessage(e.message));
   }, [taskId, tasks]);
-  // A report-type analysis task binds one of 存量分析's templates, never 情报分析's (query 2026-1014 1820).
   useEffect(() => { void fetchTemplates(undefined, true).then((all) => setLibrary(all.filter((t) => templateArea(t) === "analysis")), () => setLibrary([])); }, []);
   useEffect(() => {
     if (edit && task && !draft) setDraft({ ...task, name: task.kind === "custom" ? task.name : `${task.name}（我的）`, outline: outlineOf(task) });
@@ -136,7 +126,6 @@ export function TaskTemplatePanel({ taskId, edit }: { taskId: string; edit: bool
 
   const save = (publish: boolean) => act(async () => {
     if (!draft) return;
-    // Editing a built-in creates the user's copy now; the outline replaces the older field set.
     const target = task.kind === "custom" ? task : await copyTask(task.id);
     const saved = await saveTaskDraft({ ...draft, id: target.id, revision: target.revision,
       background: "", goal: "", requirements: "", category: "", boundaries: "", clarification_conditions: "", output_instructions: "" });

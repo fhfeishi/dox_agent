@@ -21,14 +21,6 @@ type Report = { kind: "report"; topic: string; scope: string; runId: string; sta
 
 const TASK_NAME: Record<string, string> = { task1: "精准问答", task2: "对比分析", task3: "技术研判", task4: "专项报告" };
 
-/** Questions to start with, by scope: the whole library, one project, or two and more to compare. */
-/**
- * 空态的建议问法（2026-12-03）：固定五条，不随范围变化。
- *
- * 原来按「有几个项目、几份资料」切换三组文案，每组都写得很具体（「场景、问题和应用对象有哪些共性？」），
- * 范围一变就未必问得通。改成与研究问题本身对应的通用维度，任何范围下都成立。
- * 「综合分析」不在这里：那是点选提问面板（QuickAsk）的职责，两处都有就重复了。
- */
 const STARTERS: (readonly [string, string])[] = [
   ["研究现状如何，差距在哪", "task3"],
   ["用了哪些技术路线", "task3"],
@@ -37,19 +29,8 @@ const STARTERS: (readonly [string, string])[] = [
   ["应用情况如何，前景怎样", "task3"],
 ];
 
-/**
- * 分析工作区 (query 2026-1016 1814, user's choice A): the right-hand panel of 资料管理 that carries one
- * scope — the projects and files ticked in the list — from asking and comparing to a delivered report,
- * so nothing is chosen twice. With nothing ticked it works on the whole library.
- *
- * Its conversation is an ordinary session on the chat engine (query 2026-1020 1719), marked as started
- * here: it is listed in 会话历史 as 资料分析（精准问答）, reopening it from there comes back to this panel
- * with the same materials ticked (`?workspace=1&session=`), and each answer has the same 复制 / 导出 MD /
- * 导出 Word / 保存到报告中心 and 资料检索 trace as in 对话工作台.
- */
 export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, task, scopeReadable, scopeTotal, sessionId, onRestore, onBusy, onRemove, onClear, onClose }: {
   corpusId: string; corpusName: string; documents: DocumentInfo[]; projects: Project[]; task: string;
-  /** 整库提问的真实范围：可读份数 / 全库份数。用来把「整个资料库」这句话说准。 */
   scopeReadable?: number; scopeTotal?: number; sessionId?: string;
   onRestore: (docIds: string[]) => void; onBusy: (busy: boolean) => void;
   onRemove: (docIds: string[]) => void; onClear: () => void; onClose: () => void;
@@ -88,20 +69,16 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   const [opened, setOpened] = useState(false);
   const [form, setForm] = useState<{ topic: string; template: string } | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
-  // 存量分析's templates, the comprehensive one first: it is the area's base template.
   const templates = useQuery({ queryKey: ["templates", "analysis"], queryFn: async ({ signal }) =>
     (await fetchTemplates(signal)).filter((t: TemplateSummary) => templateArea(t) === "analysis" && (t.kind !== "custom" || (t.version && t.status !== "archived")))
       .sort((a, b) => Number(b.id === "comprehensive") - Number(a.id === "comprehensive")) });
   const [sectionPick, setSectionPick] = useState<string[]>([]);
   const [sectionOpen, setSectionOpen] = useState(false);
-  // 科室勾选收窄范围（设计 §7.4）：勾了就只看这些科室，没勾就是全部已选资料。
   const inScope = sectionPick.length
     ? documents.filter((doc) => doc.section_id && sectionPick.includes(doc.section_id))
     : documents;
   const ids = inScope.map((d) => d.doc_id);
 
-  // Open this panel's conversation: the one asked for in the address, or a fresh one for this library.
-  // Only on opening: the address then follows the conversation and must not reopen it.
   const initialSession = useRef(sessionId);
   useEffect(() => {
     setChatDocked(true);
@@ -113,11 +90,9 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
     });
     return () => { live = false; setChatDocked(false); leaveWorkspace(); };
   }, [corpusId]);
-  // Ticking and unticking changes the scope of the next question.
   const idKey = ids.join(",");
   useEffect(() => { if (opened) setWorkspaceDocs(ids); }, [idKey, opened]);
   useEffect(() => { onBusy(busy); }, [busy]);
-  // Once asked, the address names the conversation, so a reload or a copied link comes back to it.
   useEffect(() => {
     if (!opened || !turns.length || !workspace.active) return;
     setParams((old) => { if (old.get("session") === workspace.active) return old;
@@ -125,24 +100,14 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
   }, [opened, turns.length, workspace.active]);
   useEffect(() => { bottom.current?.scrollIntoView({ block: "end" }); }, [turns.length, reports, form]);
 
-  // The scope in the reader's terms: which projects, how many files.
   const groups = projects.map((p) => ({ p, docs: p.files.map((f) => f.document.doc_id).filter((id) => ids.includes(id)) })).filter((g) => g.docs.length);
   const loose = ids.filter((id) => !groups.some((g) => g.docs.includes(id)));
-  /**
-   * 按科室的可读统计（设计 §7.4）：范围选择器按科室勾选，不逐份勾——510 份里逐份勾不可用。
-   *
-   * 必须按**全库**算，不能只看已勾的那几份：选择器的用途是「把范围从全库收窄到某几个科室」，
-   * 拿已选资料算出来的科室列表是循环论证——只勾了一份就只剩一个科室可挑。
-   */
   const sectionsQuery = useQuery({ queryKey: ["library", corpusId, "readable-sections"],
     queryFn: ({ signal }) => fetchReadableSections(corpusId, signal), enabled: connected, staleTime: 60_000 });
   const sectionStats = (sectionsQuery.data?.sections ?? [])
     .map((row) => ({ id: row.section_id, total: row.total, readable: row.readable }));
-  // 已选资料落在哪些科室：勾选框要反映「范围现在覆盖了这几个科室」，否则界面与实际不一致。
   const pickedSections = [...new Set(documents.map((doc) => doc.section_id).filter(Boolean))] as string[];
 
-  // 「整个资料库」是错的说法：科室成员只读得到本科室，整库提问实际只覆盖可读的那些。
-  // 说清「可读 N 份 / 全库 M 份」，读者才不会以为自己问的是整个库。
   const wholeLibrary = !ids.length;
   const readableCount = scopeReadable ?? documents.length;
   const libraryLabel = scopeTotal && scopeTotal > readableCount
@@ -166,7 +131,6 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
     setParams((old) => { const next = new URLSearchParams(old); next.delete("session"); return next; }, { replace: true });
   }
 
-  /** A report for exactly this scope: checked first (which files can enter and why others cannot), then generated. */
   async function generate(topic: string, templateId: string) {
     const template = templates.data?.find((t) => t.id === templateId);
     const runId = crypto.randomUUID();

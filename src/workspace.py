@@ -15,14 +15,11 @@ from .knowledge import Document, Page
 router = APIRouter(prefix="/api")
 
 
-# Schema steps for workspace.sqlite3, append-only (src/core/db.py). The file also holds the library
-# groups (corpus_groups.py), so both stores migrate it with this one list.
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, kind TEXT, revision INTEGER, payload TEXT);"
     "CREATE TABLE IF NOT EXISTS corpus_groups (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER, payload TEXT)",
     "CREATE TABLE IF NOT EXISTS model_checks (connection TEXT PRIMARY KEY,status TEXT NOT NULL,latency_ms INTEGER,"
     " error TEXT,checked_at TEXT,source TEXT)",
-    # Personal libraries (personal_libraries.py, D-20261027-1): one row per library, its owner's only.
     "CREATE TABLE IF NOT EXISTS personal_libraries (id TEXT PRIMARY KEY, owner TEXT NOT NULL, revision INTEGER NOT NULL,"
     " payload TEXT NOT NULL); CREATE INDEX IF NOT EXISTS personal_libraries_owner ON personal_libraries(owner)",
 ]
@@ -69,15 +66,10 @@ class Workspace:
             old = db.execute("SELECT revision, kind, payload FROM records WHERE id=?", (key,)).fetchone()
             if old and old[1] == kind:
                 owner = json.loads(old[2]).get("created_by", "")
-                # High#2 (2026-11-05): an existing session belongs to the account that saved it. The
-                # check runs in the same transaction as the revision check, so a stale or racing
-                # request cannot claim it, and a request from another account cannot overwrite it.
                 if kind == "sessions" and owner and owner != CURRENT_USER.get():
                     raise HTTPException(403, "这个会话属于其他账户")
             if (old and old[:2] != (record.revision, kind)) or (not old and record.revision != 0):
                 raise HTTPException(409, "内容已在其他页面更新，请刷新后继续，当前内容未覆盖")
-            # The account that first saved it, kept across later saves (节点审查: 我的工作). A first
-            # save binds the current account, so a new key can never be made to look like another's.
             payload["created_by"] = json.loads(old[2]).get("created_by", "") if old else CURRENT_USER.get()
             serialized = json.dumps(payload, ensure_ascii=False)
             db.execute("INSERT OR REPLACE INTO records VALUES (?, ?, ?, ?)", (key, kind, payload["revision"], serialized))
@@ -119,7 +111,6 @@ def note_status(note, knowledge):
 def list_records(kind: str, request: Request):
     if kind not in ("sessions", "notes"):
         raise HTTPException(404)
-    # Conversations are their author's (query 2026-1023 1044); notes stay shared source navigation.
     records = request.app.state.workspace.list(kind, visible_owners(request) if kind == "sessions" else None)
     if kind == "notes":
         for record in records:
@@ -156,8 +147,6 @@ def save_record(kind: str, key: str, record: Record, request: Request):
 
 
 class TextImport(BaseModel):
-    # P0-3: no client `origin`. A new document's id derives from its origin, so a client-chosen one
-    # could name an indexed file and replace that document's body; the server names every manual text.
     title: str = Field(min_length=1, max_length=200)
     text: str = Field(min_length=1, max_length=500000)
 

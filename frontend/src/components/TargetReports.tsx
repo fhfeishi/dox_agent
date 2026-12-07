@@ -87,7 +87,6 @@ export function TargetReports({ corpusId }: { corpusId: string }) {
   }
   function open(docId: string, index: number) {
     const row = items.find((item) => item.doc_id === docId);
-    // Pin the reader to the version visible in this list, including after a reload.
     setSearch((current) => { const next = new URLSearchParams(current);
       next.set("doc", docId); next.set("facet", String(index));
       if (row) next.set("version", row.version); return next;

@@ -19,7 +19,7 @@ def install(app, ctx):
 
     async def resolve(request: Request, doc_id: str, version: str | None, corpus: str | None):
         resolver = getattr(app.state, "resolve_document_file", None)
-        if resolver is None:  # pragma: no cover - install order guards this
+        if resolver is None:
             raise HTTPException(503, "资料服务尚未就绪")
         return await resolver(request, doc_id, version, corpus)
 
@@ -79,13 +79,12 @@ def install(app, ctx):
         require_readable(app, request, doc_id)
         path, media_type = await resolve(request, doc_id, version, corpus)
         current, profile = access_store(app), profile_of(app, request)
-        if current is None or profile is None:  # pragma: no cover - access is always installed
+        if current is None or profile is None:
             raise HTTPException(503, "权限服务尚未就绪")
         if not current.downloadable(profile, doc_id):
             raise HTTPException(403, "该账户不提供下载")
         label = current.label(doc_id) or {}
         grant = current.active_grant(profile.username, doc_id)
-        # 一期：原文一律以带水印 PDF 离开系统（图片保持原格式但同样加水印）。
         job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=path.stem,
                         data=await asyncio.to_thread(path.read_bytes), suffix=path.suffix,
                         **current.watermark_options(),
@@ -96,7 +95,7 @@ def install(app, ctx):
                                                               {"format": fmt, "kind": kind}))
         try:
             result = await build_async(job)
-        except Exception as exc:  # I16: never fall back to the unmarked original
+        except Exception as exc:
             raise HTTPException(415, "这份文件无法加水印，已拒绝下载") from exc
         return Response(result.data, media_type=result.media_type, headers=result.headers)
 
@@ -131,7 +130,7 @@ def install(app, ctx):
         """页面自带的 Markdown 导出为带水印 PDF（一期不提供可编辑格式）。"""
         profile = profile_of(app, request)
         current = access_store(app)
-        if profile is None or current is None:  # pragma: no cover
+        if profile is None or current is None:
             raise HTTPException(503, "权限服务尚未就绪")
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile, markdown=payload.markdown,
                         title="导出文档", **current.watermark_options(),

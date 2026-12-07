@@ -5,7 +5,6 @@ import { Icon } from "./Icons";
 
 const TASKS: [string, string][] = [["task1", "精准问答"], ["task2", "对比分析"], ["task3", "技术研判"], ["task4", "专项报告生成"]];
 const ELEMENTS = ["技术谱系", "场景", "问题", "关键技术", "成果"];
-// Grouped by the question a leader actually asks: where we are, what is missing, how we compare.
 const INTENTS = [
   "这个领域有哪些研究路线",
   "已经实现了哪些工作",
@@ -17,15 +16,9 @@ const INTENTS = [
   "与国内外同类研究差在哪",
 ];
 const MAX_INTENTS = 3;
-// The panel sends what is typed in the input box as the question's core. A question this panel itself
-// put there is not the user's words: asking again treats it as an earlier draft to move away from.
 const filled = new Set<string>();
 const NOTE_MAX = 300;
 
-/**
- * 时间维度 (query 2026-1021): the picked span becomes a `YYYY—YYYY` phrase in the question, which is
- * exactly what the retriever reads as a project-year filter, so choosing 近五年 also narrows the search.
- */
 const YEAR = new Date().getFullYear();
 const TIMES: { key: string; label: string; from: number; to: number }[] = [
   { key: "", label: "不限时间", from: 0, to: 0 },
@@ -35,7 +28,6 @@ const TIMES: { key: string; label: string; from: number; to: number }[] = [
   { key: "near15", label: "15 年内", from: YEAR - 15, to: YEAR },
 ];
 
-// Each task starts with a typical choice, so 生成问题 works the moment the page opens (query 2026-1015 1639).
 export const DEFAULTS: Record<string, { elements: string[]; intents: string[] }> = {
   task1: { elements: ["关键技术"], intents: ["已经实现了哪些工作"] },
   task2: { elements: ["技术谱系", "成果"], intents: ["有哪些代表性项目"] },
@@ -62,44 +54,26 @@ function Row({ label, hint, children }: { label: string; hint?: ReactNode; child
   </div>;
 }
 
-/**
- * Click-to-ask (query 2026-1009 ⑤): users pick a task, elements, a time window and follow-up asks; the
- * model writes them into one question that lands in the input box for editing before sending.
- *
- * It is a popover anchored above the composer (query 2026-1021): the earlier inline panel pushed the
- * page and the conversation up every time it opened, and its only exit was a small 收起 link. Now
- * clicking outside, Escape, the ✕ in its head and the toolbar button all close it; it never moves the
- * page; the toolbar button carries aria-expanded so the state is announced.
- */
 export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { taskId, corpusIds, askInTask, busy, sessionBusy, input } = useApp();
   const [task, setTask] = useState(TASKS.some(([id]) => id === taskId) ? taskId : "task1");
-  // Follow the session's task when it changes elsewhere (task menu, session list).
   useEffect(() => { if (TASKS.some(([id]) => id === taskId)) setTask(taskId); }, [taskId]);
   const [elements, setElements] = useState<string[]>(() => DEFAULTS[task].elements);
   const [intents, setIntents] = useState<string[]>(() => DEFAULTS[task].intents);
-  // Choosing another task brings that task's typical choice.
   useEffect(() => { setElements(DEFAULTS[task].elements); setIntents(DEFAULTS[task].intents); }, [task]);
   const [time, setTime] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  // Drafts for the current picks (query 2026-1021 1619): 换一个角度 adds one, ‹ › goes back to an
-  // earlier one, and changing any pick starts over, since the old drafts no longer match it.
   const [drafts, setDrafts] = useState<ComposedQuestion[]>([]);
   const [shown, setShown] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const scopeKey = corpusIds.join("|");
 
-  // Dismiss on click outside and on Escape. Clicks, not mousedown: a mousedown here would close on the
-  // toolbar button before its own click reopened, so that button could never shut the panel.
   useEffect(() => {
     if (!open) return;
     const onClick = (event: MouseEvent) => {
       const path = event.composedPath();
       if (panel.current && path.includes(panel.current)) return;
-      // The toolbar button owns the toggle. React flushes the effect that registered this listener
-      // before the same click finishes bubbling, so without this the button would open the panel and
-      // this listener would close it again — the panel could never be reopened (found 2026-1021).
       if (path.some((node) => node instanceof Element && (node.getAttribute("aria-controls") === "quick-ask-panel" || node.closest('[aria-modal="true"]')))) return;
       onClose();
     };
@@ -132,7 +106,6 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
   const picked = elements.length + intents.length + (time ? 1 : 0);
   const typed = input.trim();
   const note = filled.has(typed) ? "" : typed.slice(0, NOTE_MAX);
-  // Mirrors the server's SPARSE_PICKS: a thin selection with nothing typed may borrow a library angle.
   const sparse = !intents.includes("综合分析") && !note && elements.length + intents.length <= 2;
   const picks = JSON.stringify([task, scopeKey, elements, intents, time, note]);
   useEffect(() => { setDrafts([]); setShown(0); }, [picks]);
@@ -147,7 +120,6 @@ export function QuickAsk({ open, onClose }: { open: boolean; onClose: () => void
 
   async function generate() {
     setPending(true); setError("");
-    // Every earlier draft for these picks, plus a generated question still sitting in the input box.
     const earlier = [...drafts.map((item) => item.question), ...(typed && !note ? [typed] : [])];
     try {
       const next = await composeQuestion({

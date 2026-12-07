@@ -68,7 +68,6 @@ def render_skill(skill: dict, prompt: dict, inputs: dict) -> str:
     return f"{body}\n\n执行规则：{skill['rules']}\n输出契约：{skill['output_contract']}"
 
 
-# Schema steps for prompt_skills.sqlite3, append-only (src/core/db.py).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS assets (id TEXT PRIMARY KEY, draft TEXT NOT NULL);"
     "CREATE TABLE IF NOT EXISTS versions (id TEXT NOT NULL, version INTEGER NOT NULL, definition TEXT NOT NULL, PRIMARY KEY(id,version))",

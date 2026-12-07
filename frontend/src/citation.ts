@@ -4,18 +4,10 @@ type HastNode = { type: string; tagName?: string; value?: string; properties?: R
 type Segment = string | { n: number; raw: string };
 
 const CITATION_PATTERN = /\[(\d{1,3})\]/g;
-/** U2.4: code blocks, inline code and existing links keep their literal brackets. */
 const SKIP_TAGS = new Set(["code", "pre", "a", "script", "style"]);
 
 export type CitationHandler = (source: Source, n: number) => void;
 
-/**
- * U2.4 rehype plugin: rewrite `[n]` text nodes into anchor elements in the rendered
- * hast tree only — the Markdown source text is never rewritten. `n` maps to the
- * server-provided `citation` (falling back to the array index); numbers without a
- * matching source stay literal, and streaming works because `sources` arrives
- * before the first token.
- */
 export function rehypeCitations({ sources, onCite }: { sources: Source[]; onCite: CitationHandler }) {
   const byNumber = new Map<number, Source>();
   sources.forEach((source, index) => {
@@ -55,7 +47,6 @@ export function rehypeCitations({ sources, onCite }: { sources: Source[]; onCite
   }
 }
 
-/** Split a text node into literal strings and `[n]` citations, preserving the raw bracket text. */
 function splitCitations(value: string): Segment[] {
   const segments: Segment[] = [];
   let last = 0;

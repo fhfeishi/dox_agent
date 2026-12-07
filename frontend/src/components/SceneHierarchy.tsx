@@ -23,20 +23,17 @@ const STAGE_TONE: Record<string, string> = {
   已取得: "var(--primary-pressed)", 在研: "var(--steel)", 仅预期: "var(--steel)", 原文未提及: "var(--stone)",
 };
 
-/** The extracted topics a category groups; the category name itself is a summary. */
 function Members({ names }: { names?: string[] }) {
   if (!names?.length || (names.length === 1)) return null;
   return <details className="mt-1 text-caption text-[var(--steel)]"><summary className="cursor-pointer">归并 {names.length} 个原提取条目</summary>
     <p className="mt-1 leading-5">{names.join("、")}</p></details>;
 }
 
-/** A collapsible section whose open state is remembered per viewer (query 2026-1010 1537). */
 const LINEAGE_VIEWS = [["overview", "总览"], ["tree", "五级谱系"], ["roadmap", "路网"]] as const;
 
 export function EvidenceList({ corpusId, evidence, limit = 2, staleHint = "请重新生成层级" }: { corpusId: string; evidence: HierarchyEvidence[]; limit?: number; staleHint?: string }) {
   const { openPreview } = useLayout();
   const [error, setError] = useState("");
-  // Open the exact cited file version; a re-uploaded report must not silently answer for it.
   async function open(item: HierarchyEvidence) {
     setError("");
     try {
@@ -87,7 +84,6 @@ function AspectTable({ corpusId, achievements }: { corpusId: string; achievement
 }
 
 const DIMS = ["技术谱系", "场景", "问题", "技术", "成果"] as const;
-/** query 2026-1010 0914: each view answers one question; the line under the tabs says which. */
 const PURPOSE: Record<string, string> = {
   技术谱系: "技术谱系 · 由上到下：技术谱系总览（本库要点与各应用领域）、五级技术谱系（逐层查看技术与详情）、路网形式（全库谱系一张图）。",
   场景: "场景 · 为谁做：本库按服务对象归纳的应用领域；点开查看“问题 → 技术 → 成果”逻辑简图。",
@@ -102,17 +98,9 @@ function Pill({ text, color }: { text: string; color: string }) {
   return <span className="rounded-full px-2 py-0.5 text-caption" style={{ color, background: color + "18" }}>{text}</span>;
 }
 
-// 成果分析 dimensions (query 2026-1015 1518). Papers, patents, monographs and awards are counted from
-// each report's own 成果列表; the rest from the flagship achievements judged 已取得.
 const LISTED: [string, string[]][] = [["论文", ["期刊论文", "会议论文"]], ["专利", ["专利"]], ["专著", ["专著"]], ["奖励", ["奖励"]]];
 const JUDGED = ["人才/团队", "平台/基地", "数据与样本", "标准/许可", "转化与应用"];
 
-/**
- * Per-scene 成果分析 (query 2026-1015 1518): one radar of how many of the scene's projects show each
- * kind of outcome, a sentence naming the strongest, and — folded — the per-achievement aspect table
- * and the full 成果清单. Every axis says where its count comes from, so a paper-rich scene no longer
- * reads “论文 · 原文未提及” above hundreds of listed papers.
- */
 function OutcomeAnalysis({ corpusId, scene }: { corpusId: string; scene: Scene }) {
   const { data: outputs } = useQuery(outputsQuery(corpusId));
   const projects = scene.project_ids;
@@ -147,7 +135,6 @@ function OutcomeAnalysis({ corpusId, scene }: { corpusId: string; scene: Scene }
   </div>;
 }
 
-/** Projects behind an issue or route, opened in the inspector with one click. */
 function ProjectLinks({ corpusId, ids, facet }: { corpusId: string; ids: string[]; facet: string }) {
   const { showInspector } = useLayout();
   const { data } = useQuery(projectQuery(corpusId));
@@ -158,10 +145,6 @@ function ProjectLinks({ corpusId, ids, facet }: { corpusId: string; ids: string[
       className="text-left text-[var(--link)] hover:underline">{titles.get(id) ?? id}</button></li>)}</ul></details>;
 }
 
-/**
- * Corpus-level browsing by 技术谱系 / 场景 / 问题 / 技术 / 成果 (query 2026-1009 ④). Every card leads
- * somewhere: scenes open their logic diagram, issues and routes open projects and the lineage.
- */
 export function SceneHierarchy({ corpusId }: { corpusId: string }) {
   const { role } = useAuth();
   const [search, setSearch] = useSearchParams();
@@ -178,10 +161,8 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
   const sceneName = search.get("scene") ?? "";
   const node = search.get("node") ?? "";
   const lineageView = LINEAGE_VIEWS.some(([key]) => key === search.get("lineage")) ? search.get("lineage")! : "overview";
-  // 技术谱系 opens on the report view; the technology view is the expert's full tree.
   const { corpora } = useApp();
   const libraryName = corpora.find((c) => c.id === corpusId)?.name ?? corpusId;
-  // Overview cards and road-map stations open the node in the detail section and bring it into view.
   const toDetail = (key: string) => go({ node: key, lineage: "tree" });
   const go = (next: Record<string, string>) => setSearch((old) => {
     const value = new URLSearchParams(old);
@@ -195,7 +176,6 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
   const coverage = data.coverage ?? {};
   const scenes = sceneName ? data.scenes.filter((item) => item.name === sceneName) : data.scenes;
   const issues = data.scenes.flatMap((scene) => scene.issues);
-  // A typical route opens its own technique item in the lineage tree.
   const routeItem = (title: string) => {
     const route = data.scenes.flatMap((s) => s.issues.flatMap((i) => i.routes)).find((r) => r.title === title);
     return route && Object.entries(lineage?.items ?? {}).find(([, item]) =>

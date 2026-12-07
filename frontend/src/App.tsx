@@ -13,10 +13,6 @@ const DocumentPreview = lazy(() => import("./components/DocumentPreview").then((
 const Inspector = lazy(() => import("./components/Inspector").then((module) => ({ default: module.Inspector })));
 const OpsDrawer = lazy(() => import("./components/OpsDrawer").then((module) => ({ default: module.OpsDrawer })));
 
-/**
- * Layout composition only: top bar, then side panel → main view, plus the floating output
- * inspector and the overlays. No business logic lives here (see `store.tsx`).
- */
 export function App() {
   const location = useLocation();
   const {
@@ -47,9 +43,6 @@ export function App() {
       */}
       <div
         className={`relative flex min-w-0 flex-1 flex-col transition-[padding] duration-300 ease-[var(--ease-panel)] ${
-          // From 1024 px the page makes room instead of being covered (query 2026-1015 1639); below
-          // 1280 px a preview opened beside the library chat lies over the chat. Widths are the panels'
-          // 20 / 40 / 60 % choice (query 2026-1023 1044).
           inspectorOpen && chatDocked ? "lg:pr-[calc(var(--dock-width)+18px)] xl:pr-[calc(var(--inspector-width)+var(--dock-width)+28px)]"
             : inspectorOpen ? "lg:pr-[calc(var(--inspector-width)+28px)]" : chatDocked ? "lg:pr-[calc(var(--dock-width)+18px)]" : ""
         }`}

@@ -3,10 +3,6 @@ import { fetchLabels, saveLabel } from "../access";
 import { useAccessProfile } from "../useAccessProfile";
 import { Button } from "./ui";
 
-/**
- * 资料整理员的上传即打标（设计 §5）：科室 + 是否保密，两项都必填。
- * 科室默认取处理员自己的科室，改了要留痕；保密默认否但对勾选框必须做一次选择。
- */
 export function LabelDialog({ docId, title, onClose, onSaved }: {
   docId: string; title: string; onClose: () => void; onSaved: () => void;
 }) {

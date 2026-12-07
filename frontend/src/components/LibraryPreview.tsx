@@ -10,15 +10,9 @@ import { useLayout } from "../layout";
 
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
 
-/**
- * A library seen from the right-hand panel (query 2026-1013 1842): its numbers, what needs
- * attention, the key conclusions and where its projects concentrate — so choosing a library in the
- * admin view does not leave the page. Entering the library is one explicit button.
- */
 export function LibraryPreview({ corpusId }: { corpusId: string }) {
   const { corpora } = useApp();
   const { openCorpus } = useLayout();
-  // A leader reads the library, not its upkeep (节点审查 角色表; query 2026-1016 1551).
   const leader = useAuth().role === "leader";
   const navigate = useNavigate();
   const corpus = corpora.find((c) => c.id === corpusId);

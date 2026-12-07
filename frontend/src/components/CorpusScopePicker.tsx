@@ -5,22 +5,6 @@ import { SECTION_NAME } from "../accessOrg";
 import type { CorpusInfo } from "../api";
 import type { DocumentInfo } from "../useDocuments";
 
-/**
- * 对话资料库的选择（2026-12-07 重构，取代「按资料勾选 + 三个预设」）。
- *
- * 旧逻辑的问题：只列资料库，勾一下就代表「整个库」——科室成员勾「AI与医疗」看起来像能读全库，
- * 实际只有本科室 90 份。现在按资料库分成两层，把可读边界直接画出来：
- *
- *   资料库 AI与医疗              ← 勾整个库（= 库里我能读的全部）
- *     科室资料 影像与形态  90
- *     科室资料 控制与系统   0     ← 不可读，禁用并写明
- *   申请查阅的资料
- *     某份资料（来自 控制与系统）  ← 已批下来的授权，可多选
- *   申请查阅的保密资料            ← 二期
- *
- * 选出去的东西有两样：`sectionIds`（勾了哪些科室；null = 整个库）与 `docIds`（额外勾的资料）。
- * 服务端按「可读 ∩ 科室」再并上 docIds 收窄检索范围。
- */
 export function CorpusScopePicker({
   corpora, selectedIds, onToggleCorpus, onUseOnly, onDetails, disabled = false,
   documents, sectionIds, onSections, docIds, onDocs,
@@ -31,7 +15,6 @@ export function CorpusScopePicker({
   onUseOnly: (id: string) => void;
   onDetails: (id: string) => void;
   disabled?: boolean;
-  /** 所选资料库里的全部资料，用来数每个科室可读多少、总共多少。 */
   documents: DocumentInfo[];
   sectionIds: string[] | null;
   onSections: (ids: string[] | null) => void;
@@ -42,7 +25,6 @@ export function CorpusScopePicker({
   const grants = useQuery({ queryKey: ["grants", "mine"], queryFn: () => fetchGrants("mine", true), staleTime: 60_000 });
   const visible = corpora.filter((c) => `${c.name} ${c.domain} ${c.kind}`.toLowerCase().includes(query.trim().toLowerCase()));
 
-  // 每个科室：可读多少 / 共多少。不可读的科室勾了也不增加范围，所以要显示出来并禁用。
   const sections = new Map<string, { name: string; readable: number; total: number }>();
   for (const doc of documents) {
     const id = doc.section_id;
@@ -54,7 +36,6 @@ export function CorpusScopePicker({
   }
   const ordered = [...sections.entries()].sort((a, b) => b[1].readable - a[1].readable || b[1].total - a[1].total);
 
-  // 已申请可查阅的资料：按科室分组，方便认出「这份是哪个科室的」。
   const granted = (grants.data?.grants ?? []).filter((row: GrantRow) => documents.some((d) => d.doc_id === row.doc_id));
   const grantedBySection = new Map<string, GrantRow[]>();
   for (const row of granted) {
@@ -62,7 +43,6 @@ export function CorpusScopePicker({
     grantedBySection.set(key, [...(grantedBySection.get(key) ?? []), row]);
   }
 
-  // 当前科室范围内实际能读多少份：勾了科室就只数那些科室。
   const inScope = sectionIds === null
     ? documents.filter((doc) => doc.readable !== false).length
     : documents.filter((doc) => doc.readable !== false && doc.section_id && sectionIds.includes(doc.section_id)).length;
@@ -70,7 +50,6 @@ export function CorpusScopePicker({
   const pickedDocs = new Set(docIds ?? []);
   const toggleSection = (id: string) => {
     const next = picked.has(id) ? [...picked].filter((x) => x !== id) : [...picked, id];
-    // 一个都不勾 = 整个库（null），而不是「什么都不搜」。
     onSections(next.length ? next : null);
   };
   const toggleDoc = (id: string) => {

@@ -8,11 +8,6 @@ import type { DocumentInfo } from "../useDocuments";
 
 const WINDOW = 2200;
 
-/**
- * 证据定位视图：在规范化正文中定位引文并高亮，不重新换算行号（行号是阅读器口径）。
- * 后端返回的字符位置仅作提示，实际定位统一用逐字引文匹配；找不到时不伪造位置。
- * 默认显示带高亮的原文片段——Markdown 只是可选阅读入口，定位标记只在原文分支存在。
- */
 export function TargetFocusedText({ doc, corpus, quote }: { doc: DocumentInfo; corpus?: string; quote: string }) {
   const [text, setText] = useState("");
   const [markdown, setMarkdown] = useState(false);
@@ -48,7 +43,6 @@ export function TargetFocusedText({ doc, corpus, quote }: { doc: DocumentInfo; c
     };
   }, [text, quote]);
 
-  // 等定位标记真正渲染出来再滚动；从 Markdown 切回原文时同样重新定位。
   useEffect(() => {
     if (loading || renderMarkdown || range === null) return;
     marker.current?.scrollIntoView({ block: "center" });

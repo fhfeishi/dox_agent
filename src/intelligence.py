@@ -37,19 +37,17 @@ from .review.research import redact
 from .runs import request_fingerprint
 
 router = APIRouter(prefix="/api/intelligence")
-PURPOSES = {  # in the order of query 2026-1020 1653
+PURPOSES = {
     "comprehensive": "综合报告",
     "background": "技术背景",
     "research": "国内外研究现状",
     "feasibility": "可行性分析",
     "weakness": "痛点和薄弱点分析",
 }
-# Each purpose has its own built-in template (query 2026-1020 1653); the page picks it with the purpose.
 PURPOSE_TEMPLATES = {"comprehensive": "intelligence", "background": "intelligence_background",
                      "research": "intelligence_research", "feasibility": "intelligence_feasibility",
                      "weakness": "intelligence_weakness"}
 DEFAULT_TEMPLATE = report_template("intelligence")
-# What each purpose answers, shown with its choice so the difference is visible before generating.
 PURPOSE_FOCUS = {
     "comprehensive": "全貌判断：各方面要点与结论，供决策参考",
     "background": "从哪里来、解决什么问题、怎样构成、如何演进",
@@ -97,7 +95,6 @@ async def upload_input(request: Request, file: Annotated[UploadFile, File()], te
             with tempfile.TemporaryDirectory(prefix="dox-intelligence-") as directory:
                 path = Path(directory) / ("input" + suffix)
                 path.write_bytes(data)
-                # A report template is mostly headings and can be short (query 2026-1014 1737).
                 parsed = await asyncio.to_thread(parse_document, path, False, 10 if template else 100)
                 text = "\n\n".join(p["text"] for p in parsed["pages"])
         if not text.strip():
@@ -123,7 +120,7 @@ async def input_file(input_id: str, request: Request):
         raise HTTPException(410, "外部材料已清理")
     current = access_store_of(request.app)
     profile = profile_of(request.app, request)
-    if current is None or profile is None:  # pragma: no cover - access is always installed
+    if current is None or profile is None:
         raise HTTPException(503, "权限服务尚未就绪")
     suffix = Path(row[0]).suffix.lower()
     job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title=Path(row[0]).stem,
@@ -134,7 +131,7 @@ async def input_file(input_id: str, request: Request):
                                                           {"format": fmt}))
     try:
         result = await build_export(job)
-    except Exception as exc:  # I16: 不加一水印就不给文件
+    except Exception as exc:
         raise HTTPException(415, "这份材料无法加水印，已拒绝下载") from exc
     return Response(result.data, media_type=result.media_type, headers=result.headers)
 
@@ -215,7 +212,7 @@ async def analyze(payload: AnalysisRequest, request: Request):
 
     params = {
         **payload.model_dump(),
-        "domain": "情报分析-" + PURPOSES[payload.purpose],  # the report's name in 报告中心
+        "domain": "情报分析-" + PURPOSES[payload.purpose],
         "task_id": "intelligence",
         "template_id": payload.template_id
         or ("intelligence" if payload.template == DEFAULT_TEMPLATE else ""),
@@ -268,8 +265,6 @@ async def analyze(payload: AnalysisRequest, request: Request):
             for index, item in enumerate(inputs, 1)
         )
         local = local_material(local_sources, context.reports)
-        # R-SCN-07: the intelligence report reuses the library's stored hierarchy instead of
-        # synthesizing its own; only entries whose evidence is among this run's local sources show.
         hierarchy_section = ""
         info = next((candidate for candidate in await asyncio.to_thread(scan_corpora, settings)
                      if candidate.id == payload.corpus_id), None)
@@ -284,7 +279,6 @@ async def analyze(payload: AnalysisRequest, request: Request):
                     "generated_at": record.get("generated_at"), "scenes": len(record.get("scenes", [])),
                     "coverage": record.get("coverage", {}).get("targets", {}),
                 }
-        # 2026-11-13: the same account-level memory the other two paths use, as data before the rules.
         remembered = await asyncio.to_thread(expert_block, settings.state_dir, request.state.user[0])
         system = (
             (remembered or "")
@@ -302,7 +296,6 @@ async def analyze(payload: AnalysisRequest, request: Request):
             + payload.template
         )
         async with asyncio.timeout(settings.answer_timeout):
-            # 情报分析：按「模型接入」里这一类任务的设置（2026-12-02）。
             chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence",
                                              CURRENT_USER.get())
             wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence")
@@ -328,7 +321,6 @@ async def analyze(payload: AnalysisRequest, request: Request):
         params["visible_sources"] = sources
         params["coverage"] = {"external_inputs": len(inputs), "local_documents": len(context.reports)}
         saved = await asyncio.to_thread(store.finish_report, run_id, params, body, [])
-        # The task is over, so this is when the review pass runs — same rule as the other two paths.
         schedule_review(request.app, settings, request.state.user[0],
                         f"情报分析：{PURPOSES[payload.purpose][:40]}", body)
         await asyncio.to_thread(

@@ -128,7 +128,7 @@ def _pdfium_pages(path: Path) -> int:
 
 def _pypdf_pages(path: Path) -> int:
     from pypdf import PdfReader
-    return len(PdfReader(str(path)).pages)  # walks the full page tree; ``/Count`` alone is not trusted
+    return len(PdfReader(str(path)).pages)
 
 
 PAGE_COUNTERS = (("pdfium", _pdfium_pages), ("pypdf", _pypdf_pages))
@@ -142,14 +142,14 @@ def pdf_page_count(path: Path) -> int | None:
     for _, counter in PAGE_COUNTERS:
         try:
             pages = counter(path)
-        except Exception:  # noqa: BLE001 - try the next reader
+        except Exception:
             continue
         if pages > 0:
             return pages
     return None
 
 
-EMPTY_PAGE_CHARS = 20  # a page with less text than this counts as empty for coverage
+EMPTY_PAGE_CHARS = 20
 
 
 def parse_quality(page_texts: list[str], expected: int | None) -> dict:
@@ -327,7 +327,7 @@ def promote(parsed_root: Path, rel: str, staging: Path) -> None:
         shutil.rmtree(trash)
     for name in (STAGING, TRASH):
         try:
-            (parsed_root / name).rmdir()  # only when nothing else is pending there
+            (parsed_root / name).rmdir()
         except OSError:
             pass
 
@@ -358,6 +358,6 @@ def sweep(parsed_root: Path, sources: dict[str, Path]) -> None:
         if not keep:
             shutil.rmtree(directory, ignore_errors=True) if directory.is_dir() else directory.unlink(missing_ok=True)
     try:
-        staging_root.rmdir()  # only when empty
+        staging_root.rmdir()
     except OSError:
         pass

@@ -1,6 +1,4 @@
 import { MODEL_STATUS_EVENT, type ModelStatus, type Scope } from "./api";
-/** 形式审查（W8）：对接 /api/review/*，与主应用 /api/* 互相独立。
- * 审查上传的指南与申请书是工作材料，不进入资料库、不参与检索。 */
 
 export type ReviewMetadata = {
   application_budget?: number | null; organization_count?: number | null; patent_count?: number | null; university_present?: boolean | null; education?: string; submitted_at?: string;
@@ -64,7 +62,6 @@ export type ReviewCheck = {
 };
 export type ReviewKind = "formal" | "professional";
 export type ReviewRule = {
-  /** "" for a shared template (built-in or an administrator's); else the account it belongs to (D-20261028-1). */
   owner?: string;
   kind?: ReviewKind | null;
   source_kind?: "builtin" | "manual" | "upload";
@@ -98,7 +95,6 @@ export type ReviewMappingState = {
 };
 export type ReviewEvidence = {
   kind?: string; doc_id?: string; corpus_id?: string; version?: string;
-  /** Set for an uploaded local file (query 2026-1013 1520); its pages preview in the inspector. */
   filename?: string;
   id: string;
   title: string;
@@ -129,7 +125,6 @@ export type ReviewFinding = {
   counted_text?: string;
   stage_dates?: string[];
   verification_status?: string;
-  /** 修改建议 高 / 中 / 低 for an item that asks for a change; null when it asks for none. */
   level?: ReviewLevel | null;
   calculations?: { expression: string; computed_yuan: number; stated_yuan: number; ok: boolean }[];
 };
@@ -140,7 +135,6 @@ export type ReviewCard = {
   level?: ReviewLevel | null;
 };
 export type ReviewLevel = "high" | "medium" | "low";
-/** One scale for what to change (query 2026-1020 1719): red, amber, green. */
 export const REVIEW_LEVELS: { key: ReviewLevel; label: string; fg: string; bg: string; line: string; dot: string }[] = [
   { key: "high", label: "高", fg: "var(--danger-fg)", bg: "var(--danger-bg)", line: "var(--danger-line)", dot: "var(--red)" },
   { key: "medium", label: "中", fg: "var(--warn-fg)", bg: "var(--warn-bg)", line: "var(--warn-line)", dot: "var(--warn-dot)" },
@@ -157,7 +151,6 @@ export type ReviewReaderPoint = {
 };
 export type ReviewRun = {
   id: string;
-  /** The account that started it ("" for older runs); 首页的“我的工作” lists one's own. */
   created_by?: string;
   source_locations?: Record<string, { file_id: string; source_page: number; kind: string; filename: string }>;
   information_sheet?: ReviewDoc | null;
@@ -183,7 +176,6 @@ export type ReviewRun = {
     coverage?: { check_id: string; title: string; evidence_need: string; state: "evaluated" | "missing"; cards: number }[];
   };
   summary?: Record<string, number>;
-  /** On list rows: 修改建议 高 / 中 / 低 and 待核实 counts. */
   levels?: Record<ReviewLevel | "pending", number>;
   reader_report?: {
     summary: string;
@@ -223,7 +215,6 @@ export class ReviewApiError extends Error {
 async function readError(response: Response, fallback: string) {
   const payload = await response.json().catch(() => null);
   const detail = payload?.detail;
-  // FastAPI validation errors arrive as a list; show what was wrong instead of a bare status code.
   const fieldNames = (loc: unknown[]) => loc.filter((part) => typeof part === "string" && part !== "body")
     .map((part) => REVIEW_FIELD_LABEL[part as string] ?? part).join(" / ");
   const message = typeof detail === "string" ? detail
@@ -288,7 +279,6 @@ export async function testReviewModel(): Promise<{ ok: boolean; message?: string
 export function fetchReviewDocument(id: string): Promise<ReviewDoc> {
   return request(`/documents/${encodeURIComponent(id)}`, undefined, "申请书状态读取失败");
 }
-/** A review material's text by page: an application or information sheet, or an uploaded evidence file. */
 export function reviewSourceBase(fileId: string, evidence = false) {
   return "/api/review/" + (evidence ? "evidence/" : "documents/") + encodeURIComponent(fileId);
 }
@@ -316,7 +306,6 @@ export function saveReviewRule(rule: ReviewRule): Promise<ReviewRule> {
     body: JSON.stringify(rule),
   }, "模版保存失败");
 }
-/** Which template new reviews of each kind start with (应用); null = the built-in one. */
 export type ReviewApplied = Record<ReviewKind, string | null>;
 export function fetchReviewApplied(): Promise<ReviewApplied> {
   return request("/applied", undefined, "应用中的模版读取失败");
@@ -384,7 +373,6 @@ export function createReviewRun(input: { kind: ReviewKind; information_sheet_id?
     body: JSON.stringify(input),
   }, "审核任务创建失败");
 }
-/** The signed-in account's reviews; `scope: "all"` (administrator) every account's (query 2026-1023 1044). */
 export function fetchReviewRuns(scope: Scope = "mine"): Promise<ReviewRun[]> {
   return request(scope === "all" ? "/runs?scope=all" : "/runs", undefined, "审核记录读取失败");
 }
@@ -398,7 +386,6 @@ export const reviewExportUrl = (id: string, kind: "docx" | "json") =>
 
 export const REVIEW_SOURCE_LABEL: Record<string, string> = { builtin: "内置示例", manual: "网页建立", upload: "上传提取" };
 export const REVIEW_KIND_LABEL: Record<ReviewKind, string> = { formal: "形式审查", professional: "专业审查" };
-/** Executable measures a template item can bind; the server re-validates every value. */
 export const REVIEW_MEASURES: { field: string; label: string; unit: string; kind: "section" | "number" | "interval" | "text" }[] = [
   { field: "section_characters", label: "章节字符数", unit: "字符", kind: "section" },
   { field: "organizations", label: "申报单位数（按名单去重）", unit: "家", kind: "number" },
@@ -414,7 +401,6 @@ export const REVIEW_EVIDENCE_NEED_LABEL: Record<string, string> = {
 };
 
 
-/** Remove a template from the list (query 2026-1014 1737); past reviews keep their version. */
 export function deleteReviewRule(id: string): Promise<{ id: string; archived: boolean }> {
   return request(`/rules/${encodeURIComponent(id)}`, { method: "DELETE" }, "模版删除失败");
 }

@@ -82,12 +82,10 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
         app.state.personal_libraries = PersonalLibraries(settings.state_dir / "workspace.sqlite3")
         app.state.workspace = Workspace(workspace_path(settings, app.state.knowledge))
         app.state.knowledge.workspace = app.state.workspace
-        # W3-A: run snapshots live with the other application-level state.
         app.state.runs = RunStore(settings.state_dir / "runs.sqlite3")
         app.state.custom_tasks = CustomTaskStore(settings.state_dir / "custom_tasks.sqlite3")
         app.state.prompt_skills = PromptSkillStore(settings.state_dir / "prompt_skills.sqlite3")
         app.state.custom_templates = TemplateStore(settings.state_dir / "artifacts" / "templates.sqlite3")
-        # W3-B: first-class artifacts (answer snapshots + reports) in application state.
         app.state.project_index = ProjectIndex(settings.state_dir / "project_index.sqlite3")
         app.state.similarity = ProjectSimilarity(settings.state_dir / "project_index.sqlite3", settings)
         app.state.artifacts = ArtifactStore(settings.state_dir / "artifacts" / "artifacts.sqlite3")
@@ -102,20 +100,16 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
                 except Exception: logger.exception("artifact expiry cleanup failed")
         cleanup_task = asyncio.create_task(clean_artifacts())
         app.state.web_snapshots = WebSnapshotStore(settings.state_dir / "web_snapshots.sqlite3")
-        # W8: review storage with material isolation + interrupted-run recovery.
         review_init_storage(settings.state_dir / "review")
         app.state.import_lock = asyncio.Lock()
         app.state.previews = {}
         app.state.searches = {}
-        # H1/H2: per-corpus Knowledge cache (default corpus reuses app.state.knowledge),
-        # ingest job states and their tasks.
         app.state.corpus_knowledge = {}
         app.state.jobs = Jobs(app.state.runs)
         app.state.jobs.recover()
         loop = asyncio.get_running_loop()
 
         def start_index(info, kn):
-            # Local busy is only a queue optimisation. refresh() owns a shared, expiring lease.
             if app.state.jobs.busy("index", info.id):
                 return
 
@@ -124,7 +118,6 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
                 try:
                     revision = await asyncio.shield(worker)
                 except asyncio.CancelledError:
-                    # Let a synchronous publication finish/release its lease before closing stores.
                     await worker
                     raise
                 return {"status": "done", "revision": revision}
@@ -143,8 +136,8 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
                         logger.exception("project index preparation failed for %s", corpus.id)
 
         indexes_task = asyncio.create_task(prepare_indexes())
-        app.state.answers = {}       # run_id → AnswerLog of an answer being written or just written
-        app.state.answer_tasks = {}  # run_id → the task writing it
+        app.state.answers = {}
+        app.state.answer_tasks = {}
         app.state.preparation = "ready" if knowledge is not None else "running"
 
         async def prepare():
@@ -186,7 +179,6 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
     app.state.access = AccessStore(settings.user_dir)
     from .auth import install_auth
     install_auth(app, settings.user_dir)
-    # DEV-LOGIN: development-only account picker; no-op unless DOX_DEV_LOGIN=1.
     from .devlogin import install as install_devlogin
     install_devlogin(app, settings)
 
@@ -216,14 +208,10 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
         else:
             cached = app.state.corpus_knowledge.get(info.id)
             if cached is None:
-                # 方案 A: derived data stays inside the corpus dir (datadb/ + vectordb/), never
-                # in source/; a non-default corpus gets its own vector directory.
                 cached = Knowledge(db_path, settings=settings,
                                    vectordb_dir=info.vectordb_dir, source_root=info.source_dir)
                 app.state.corpus_knowledge[info.id] = cached
             instance = cached
-        # Retrieval prefers archive project facts and falls back to the filename for documents that
-        # predate the facts layer; the reader is bound to this library, so it cannot read another.
         instance.project_facts = facts_for(info)
         return instance
 
@@ -244,11 +232,9 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
                                       "message": "该资料库目录已缺失，请重新关联或解绑"})
         return knowledge_for(info)
 
-    # Each domain installs its own router (card B2), in the order the routes were declared; what they
-    # share from here travels in ctx.
     ctx = SimpleNamespace(settings=settings, knowledge=knowledge, graph_factory=graph_factory,
                           find_corpus=find_corpus, knowledge_for=knowledge_for, knowledge_for_request=knowledge_for_request)
-    app.state.corpus_ctx = ctx  # personal-library uploads are indexed with the same per-library Knowledge
+    app.state.corpus_ctx = ctx
     for domain in (api_system, api_assets, api_access, api_library, api_document_access, api_ingest_workbench,
                    api_expert_memory, api_web, api_chat, api_structure, api_domains, api_reports):
         domain.install(app, ctx)
@@ -257,8 +243,6 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
     async def frontend(asset_path: str):
         root = (DOX_AGENT_ROOT / "frontend/dist").resolve()
         path = (root / (asset_path or "index.html")).resolve()
-        # Keep library paths in sync with frontend/src/router.tsx (:corpusId children).
-        # Only known application routes use the SPA entry; missing APIs/assets stay 404.
         page_route = re.fullmatch(
             r"(?:library(?:/mine/[^/.]+|/(?P<corpus>[^/.]+)(?:/(?:documents(?:/[^/.]+)?|targets/four-facets))?)?"
             r"|review(?:/(?:formal|professional|guidelines|evidence|templates(?:/[^/.]+)?|runs/[^/.]+))?"
@@ -272,8 +256,6 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
             path = root / "index.html"
         if asset_path == "api" or asset_path.startswith("api/") or not path.is_relative_to(root) or not path.is_file():
             raise HTTPException(404, "页面未构建或资源不存在；请在 frontend 执行 npm run build")
-        # index.html must revalidate: after a rebuild its hashed asset names change, and a cached
-        # page would reference deleted files. Hashed assets are content-addressed, so cache hard.
         if path.name == "index.html":
             headers = {"Cache-Control": "no-cache, must-revalidate"}
         else:

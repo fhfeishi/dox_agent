@@ -22,20 +22,11 @@ export type OverviewArea = "build" | "domains";
 export const OVERVIEW_AREAS: { key: OverviewArea; label: string }[] = [
   { key: "build", label: "资料库建设" }, { key: "domains", label: "领域分析" }];
 type View = "panorama" | "overview" | "lineage" | "roadmap" | "relations" | "years" | "tech";
-// 全景 spans every library (query 2026-1021 1629) and is where 领域分析 opens; the rest read one domain.
 const VIEWS: { key: View; label: string; admin?: boolean }[] = [{ key: "panorama", label: "全景" },
   { key: "overview", label: "领域总览" }, { key: "lineage", label: "技术谱系" },
   { key: "roadmap", label: "路网形式" }, { key: "relations", label: "项目关系" }, { key: "years", label: "年度分布" },
   { key: "tech", label: "关键技术", admin: true }];
 
-/**
- * 概览 (query 2026-1014 1516): one overview for leaders and administrators under the same top bar as
- * the rest of the system, replacing the separate 领导视图 and 管理视图. Its three parts are chosen
- * from the top bar's 概览 menu, so the bar itself never changes: 资料库建设 (an administrator also sees
- * what needs handling and each library's organisation), 领域分析 (a domain from a dropdown, one view
- * at a time; 关键技术 for administrators). Period summaries of reports live in 成果 (query 2026-1015
- * 1142). Everything is counted from the libraries and the saved reports; nothing here is judged by a model.
- */
 export function Overview() {
   const { area: requestedArea = "build" } = useParams();
   const { role, capabilities } = useAuth();
@@ -43,7 +34,6 @@ export function Overview() {
   const { showInspector } = useLayout();
   const [search, setSearch] = useSearchParams();
   const admin = role === "admin";
-  // 近期工作 left 概览 (query 2026-1015 1142); period summaries of reports are in 成果.
   const area = requestedArea === "domains" ? "domains" : "build";
   const domains = corpora.filter((c) => !c.missing && (c.indexed_count ?? 0) > 0)
     .sort((a, b) => (b.indexed_count ?? 0) - (a.indexed_count ?? 0));
@@ -55,8 +45,6 @@ export function Overview() {
     for (const [key, v] of Object.entries(next)) { if (v) value.set(key, v); else value.delete(key); }
     return value;
   }, { replace: true });
-  // 概览对所有用户开放（设计 §7.2，2026-12-04）；「资料库建设」只给有 view_overview_build 的账户
-  // （三员）。其他人访问 /overview/build 时退回领域分析，而不是弹回首页——首页与概览是两件事。
   if (area === "build" && !capabilities.includes("view_overview_build"))
     return <Navigate to="/overview/domains" replace />;
   if (area === "domains" && (corporaError || !corporaLoaded)) return <main className="min-h-0 flex-1 overflow-y-auto p-8">
@@ -92,12 +80,10 @@ export function Overview() {
       : view === "panorama" ? <DomainAtlas />
       : view === "overview" ? <Domain key={current.id} corpusId={current.id} name={short(current.name)} />
       : view === "tech" ? <KeyTechnology key={current.id} corpusId={current.id} name={short(current.name)} />
-      // The lineage takes the full width (query 2026-1014 1642); other views keep a reading width.
       : <div className={view === "lineage" ? "px-5 py-4" : "mx-auto max-w-[var(--page-max)] px-5 py-7 sm:px-8"}><DomainView key={current.id + view} corpusId={current.id} name={short(current.name)} view={view} /></div>}
   </main>;
 }
 
-/** The four views beyond the overview, each the library workspace's own component, read only. */
 function DomainView({ corpusId, name, view }: { corpusId: string; name: string; view: Exclude<View, "overview" | "tech"> }) {
   const { showInspector } = useLayout();
   const [node, setNode] = useState("");
@@ -189,7 +175,6 @@ function Domain({ corpusId, name }: { corpusId: string; name: string }) {
     <p className="text-caption text-[var(--stone)]">结论由本库项目报告归纳计算；阶段为报告所述，不是正式技术成熟度评定。</p>
   </div>;
 }
-/** Key and supporting technologies and open problems of one domain, counted from its lineage and scenes. */
 function KeyTechnology({ corpusId, name }: { corpusId: string; name: string }) {
   const [, setSearch] = useSearchParams();
   const { data: lineage } = useQuery(lineageQuery(corpusId));

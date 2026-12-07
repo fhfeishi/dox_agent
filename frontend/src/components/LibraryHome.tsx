@@ -12,7 +12,6 @@ import { Button } from "./ui";
 
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
 
-/** Notify every list of a group change (the library header's 移动到分组 uses this too). */
 export async function changeGroups(revision: number, action: string, group_id = "", name = "", corpus_id = "") {
   const value = await postCorpusGroups({ revision, action, group_id, name, corpus_id });
   window.dispatchEvent(new Event("dox-groups-changed"));
@@ -31,13 +30,6 @@ export function useGroups() {
   return data;
 }
 
-/**
- * 资料库 (query 2026-1013 2012): every library as a card — name, what it holds, how many reports and
- * projects, where its projects concentrate — by group, with search. A card opens the library in the
- * same workspace; 信息 previews it on the right without leaving. Above them, the account's own
- * personal libraries (D-20261027-1), which anyone creates. System libraries and their groups are the
- * administrator's to create, rename and dissolve; the controls follow the server's rule.
- */
 export function LibraryHome() {
   const { corpora, corporaError, corporaLoaded, refreshCorpora } = useApp();
   const { openCorpus, showInspector, newCorpusOpen: creating, setNewCorpusOpen: setCreating } = useLayout();
@@ -61,7 +53,6 @@ export function LibraryHome() {
   const act = async (action: () => Promise<unknown>) => { setError(""); try { await action(); } catch (e) { setError((e as Error).message); } };
   const row = (id: string) => overview.data?.find((r) => r.corpus_id === id);
 
-  // Same column as 任务模版 and 成果, so list pages share one gutter (query 2026-1019 2021).
   return <main className="min-h-0 flex-1 overflow-y-auto px-5 py-7 sm:px-8">
     <div className="mx-auto max-w-[var(--page-max)] space-y-6">
       <header className="flex flex-wrap items-center gap-3">
@@ -134,7 +125,6 @@ export function LibraryHome() {
             const info = row(id);
             const fields = (info?.fields ?? []).slice(0, 2).map(([n]) => n).join("、");
             const state = c.missing ? "目录缺失" : c.job?.status === "running" ? "导入中" : c.preparation === "error" ? "加载失败" : !c.docs_count ? "空库" : "";
-            // The whole card opens the library; its information is the ⓘ in the corner (前端审查 V2).
             return <article key={id} className="group relative flex flex-col rounded-xl border border-[var(--hairline)] bg-[var(--surface)] transition-[border-color,box-shadow] hover:border-[var(--primary)] hover:shadow-sm">
               <button type="button" onClick={() => openCorpus(id)} aria-label={`打开资料库 ${short(c.name)}`} className="flex-1 p-4 pr-11 text-left">
                 <span className="flex items-center gap-2"><b className="min-w-0 flex-1 truncate text-emphasis" title={c.name}>{short(c.name)}</b>

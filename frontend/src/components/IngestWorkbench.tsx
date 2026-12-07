@@ -12,10 +12,8 @@ import { Icon } from "./Icons";
 import { ReportMarkdown } from "./ReportMarkdown";
 import { Button, Pill, Segmented } from "./ui";
 
-/** One entry of the library picker, whichever source it comes from. */
 type LibraryOption = { id: string; name: string };
 
-/** Block kinds the reader sees; body text carries no label. MinerU's raw type stays in the tooltip. */
 const TYPE_LABEL: Record<string, string> = {
   title: "标题", doc_title: "标题", paragraph_title: "标题",
   image: "图", figure: "图", image_body: "图", table: "表格", table_body: "表格",
@@ -24,9 +22,6 @@ const TYPE_LABEL: Record<string, string> = {
   header: "页眉", footer: "页脚", page_number: "页码", page_footnote: "脚注",
 };
 const TITLE_TYPES = new Set(["title", "doc_title", "paragraph_title"]);
-// 2026-11-12 1036: the block palette MinerU itself uses (docvortex ``visualization.py``
-// ``_BLOCK_COLORS``), kept as CSS tokens so a reader finds the same table or heading on both panes by
-// its colour. The values live in globals.css with the other colour roles.
 const KIND_COLOR: Record<string, string> = {
   text: "var(--kind-text)", ref_text: "var(--kind-ref)",
   doc_title: "var(--kind-doc-title)", paragraph_title: "var(--kind-title)", title: "var(--kind-title)",
@@ -41,15 +36,11 @@ const KIND_COLOR: Record<string, string> = {
 };
 const kindColor = (type: string) => KIND_COLOR[type] ?? "var(--primary)";
 
-/** A figure's width from its own bbox share, capped so a full-width figure is not a wall of pixels.
- *  2026-11-12 1036: ``40cqw`` would be 40 % of the *pane*, not of the page, so a small figure grew
- *  with the window. A pixel cap keeps the picture at a readable size at every window width. */
 function figureSize(bbox: number[] | null): { width?: string; maxWidth?: string } {
   if (!bbox) return {};
   const share = Math.min(100, Math.max(8, (bbox[2] - bbox[0]) * 100));
   return { width: `${share}%`, maxWidth: `${Math.max(160, Math.round(share * 6))}px` };
 }
-/** Plain words for the stage view's machine states (src/stages.py); anything else is shown as is. */
 const STAGE_WORD: Record<string, string> = {
   present: "在", missing: "缺失", cached: "已解析", none: "未解析", current: "最新", stale: "待更新",
   pending: "排队中", failed: "失败", error: "失败",
@@ -61,7 +52,6 @@ const STAGE_TONE: Record<string, "mint" | "yellow" | "rose" | "gray"> = {
 
 const ZOOMS = [1, 1.25, 1.5, 2, 3];
 
-/** `2020_2024_81930055_朱波峰_题目.pdf` → title + "2020–2024 · 81930055 · 朱波峰"; other names stay whole. */
 function describeFile(rel: string) {
   const name = rel.split("/").at(-1) ?? rel;
   const stem = name.replace(/\.pdf$/i, "");
@@ -70,7 +60,6 @@ function describeFile(rel: string) {
   return { title: match[5], meta: `${match[1]}–${match[2]} · ${match[3]} · ${match[4]}` };
 }
 
-/** 资料入库工作台：原文页与解析块逐块对照，点一块就地校对（R10 数据层，2026-11-05 版面重做）。 */
 export function IngestWorkbench() {
   const [search] = useSearchParams();
   const navigate = useNavigate();
@@ -81,8 +70,6 @@ export function IngestWorkbench() {
   const [files, setFiles] = useState<CorpusFile[]>([]);
   const [filter, setFilter] = useState("");
   const [rel, setRel] = useState(search.get("rel") ?? "");
-  // P7 (Owner query 2026-1106 1012): ``?rel=`` opens one file directly. Only the first mount keeps
-  // it — the corpus effect below clears the selection on every later library switch.
   const initialRel = useRef(search.get("rel") ?? "");
   const [archive, setArchive] = useState<ParseArchive | null>(null);
   const [page, setPage] = useState(0);
@@ -93,9 +80,6 @@ export function IngestWorkbench() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  // 2026-1112 1036: the two views are named for what they show — Markdown (the page as rendered
-  // text, each block at its own bbox) and JSON (the parser's own fields). 对齐/数据 were the same
-  // two things under internal names.
   const [view, setView] = useState<"align" | "json">("align");
   const [pageSize, setPageSize] = useState<{ w: number; h: number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -105,12 +89,8 @@ export function IngestWorkbench() {
   const [jumpTo, setJumpTo] = useState("");
   const [zoom, setZoom] = useState(1);
   const [split, setSplit] = useState(50);
-  // 2026-1111 1543: page-by-page is the only reading mode. Every block on the page is shown —
-  // page furniture included — so the parsed side matches what the source page displays.
-  // R11c #8: a failed read is an error state, not an endless "正在读取".
   const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(false);
-  // R11c #4: local undo/redo for the inline editor (at least 20 steps).
   const [past, setPast] = useState<string[]>([]);
   const [future, setFuture] = useState<string[]>([]);
   const [jobProgress, setJobProgress] = useState<CorpusJob | null>(null);
@@ -122,7 +102,6 @@ export function IngestWorkbench() {
   const pageScrollRef = useRef<HTMLDivElement>(null);
   const textScrollRef = useRef<HTMLDivElement>(null);
   const wheelState = useRef({ acc: 0, until: 0 });
-  // Scroll sync between the two panes in the 对齐 view; the ref stops the two handlers echoing.
   const syncing = useRef(false);
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const boxRefs = useRef(new Map<string, HTMLElement>());
@@ -147,14 +126,9 @@ export function IngestWorkbench() {
     setLoadError(""); setPast([]); setFuture([]);
   }, []);
 
-  // P6d: the page size is cleared when the image really changes — a page or file switch — because
-  // then ``onLoad`` fires again with the new dimensions. ``clearPage`` runs on saves and archive
-  // refreshes too, where the same image stays; clearing there left a non-A4 page on the A4 fallback.
   useEffect(() => { setPageSize(null); }, [corpusId, rel, page]);
 
-  // A switch clears everything the previous library / file / page filled before any new response arrives.
   useEffect(() => {
-    // A deep-linked file survives the first mount; later library switches clear the selection.
     const keep = initialRel.current;
     initialRel.current = "";
     setRel(keep); setArchive(null); setStages(null); setPage(0); clearPage(); setError(""); setNotice(""); setUploadReport([]);
@@ -162,7 +136,6 @@ export function IngestWorkbench() {
     let alive = true;
     void fetchCorpusFiles(corpusId).then((listing) => { if (alive) setFiles(listing.files); })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-    // The stage view also feeds the per-file parse state in the list.
     void fetchParseStages(corpusId).then((data) => { if (alive) setStages(data); }).catch(() => null);
     return () => { alive = false; };
   }, [corpusId, clearPage]);
@@ -191,33 +164,22 @@ export function IngestWorkbench() {
       setLoading(false);
       setBlocks(blockResult.body);
       setPageData(pageResult.body);
-      // R11c #8: a failed block read is reported, and editing stays disabled until a retry succeeds.
       setLoadError(blockResult.error || (blockResult.body ? "" : "这一页的解析块读取失败"));
     });
     return () => { alive = false; };
   }, [corpusId, rel, page, archive, clearPage, reloadToken]);
 
-  // 2026-11-12 1036: turning a page starts both panes at that page's first block. It does **not**
-  // reset the zoom — a reader who zoomed in to read a table keeps that zoom for the next page, which
-  // is what MinerU's viewer does; the old code left the zoom alone but always jumped to the top.
   useEffect(() => {
     if (view !== "align") return;
     if (pageScrollRef.current) pageScrollRef.current.scrollTop = 0;
     if (textScrollRef.current) textScrollRef.current.scrollTop = 0;
   }, [page, view]);
 
-  // 2026-11-12 1036: the two panes follow the *same block*, not the same scroll ratio.
-  // A page's blocks are laid out top to bottom on both sides, but a table occupies far more of the
-  // right pane than of the left, so mirroring ``scrollTop`` by proportion drifts: after one table the
-  // reader is looking at different content on each side. MinerU solves this by anchoring on a block,
-  // and so does this: whichever block is nearest the top of the scrolling pane decides where the
-  // other pane goes.
   useEffect(() => {
     if (view !== "align" || !archive?.exists || !blocks) return;
     const left = pageScrollRef.current;
     const right = textScrollRef.current;
     if (!left || !right) return;
-    // The block nearest the top edge of a pane, measured on its own scroll box.
     const topBlock = (pane: HTMLDivElement, refs: Map<string, HTMLElement>) => {
       const box = pane.getBoundingClientRect();
       let best: { id: string; offset: number } | null = null;
@@ -237,7 +199,6 @@ export function IngestWorkbench() {
       const target = toRefs.get(anchor.id);
       if (!target) return;
       syncing.current = true;
-      // Put the anchor's top at the same distance from the pane's top on both sides.
       const delta = target.getBoundingClientRect().top - to.getBoundingClientRect().top;
       to.scrollTop += delta - anchor.offset;
       requestAnimationFrame(() => { syncing.current = false; });
@@ -250,8 +211,6 @@ export function IngestWorkbench() {
       left.removeEventListener("scroll", leftHandler);
       right.removeEventListener("scroll", rightHandler);
     };
-    // Bind when the panes exist: ``archive?.exists`` and the block page only become available after
-    // the async loads, so binding once against empty refs would never fire.
   }, [view, page, rel, split, archive?.exists, blocks?.page, pageSize]);
 
   const pdfs = useMemo(() => files.filter((item) => item.rel_path.toLowerCase().endsWith(".pdf")), [files]);
@@ -284,13 +243,9 @@ export function IngestWorkbench() {
     setPage(clamped);
   };
 
-  // A stable handle for the native wheel listener below (it is bound once per page change).
   const jumpRef = useRef(jump);
   jumpRef.current = jump;
 
-  // Wheel over the source page turns pages: plain wheel = page (only once the page itself cannot
-  // scroll further in that direction), Ctrl/⌘ + wheel = zoom. A threshold plus a short cooldown
-  // keeps one trackpad gesture from skipping several pages.
   useEffect(() => {
     const boxes = [pageScrollRef.current, textScrollRef.current]
       .filter((box): box is HTMLDivElement => Boolean(box));
@@ -311,12 +266,10 @@ export function IngestWorkbench() {
         const atTop = box.scrollTop <= 1;
         const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 1;
         const goingUp = event.deltaY < 0;
-        // The pane still has somewhere to scroll: leave the gesture to the browser.
         if ((goingUp && !atTop) || (!goingUp && !atBottom)) return;
         event.preventDefault();
         const now = Date.now();
         if (now < wheelState.current.until) return;
-        // A reversal starts a fresh gesture instead of inheriting the previous direction's delta.
         if (wheelState.current.acc && Math.sign(wheelState.current.acc) !== Math.sign(event.deltaY)) {
           wheelState.current.acc = 0;
         }
@@ -333,7 +286,6 @@ export function IngestWorkbench() {
     return () => { for (const [box, handler] of handlers) box.removeEventListener("wheel", handler); };
   }, [pages, page]);
 
-  // A new page starts at its top, whichever control turned it (buttons, keyboard or wheel).
   useEffect(() => {
     pageScrollRef.current?.scrollTo({ top: 0 });
   }, [page, rel]);
@@ -361,7 +313,6 @@ export function IngestWorkbench() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  /** Selecting from one side brings the other side's counterpart into view. */
   const selectBlock = (id: string, from: "page" | "list") => {
     if (editing !== id && !leaveDraft("切换")) return;
     if (editing !== id) { setEditing(null); setDraft(""); }
@@ -385,15 +336,12 @@ export function IngestWorkbench() {
     const target = { corpusId, rel, page };
     setBusy("正在保存"); setError(""); setNotice("");
     try {
-      // ``before`` is the block's own parsed text so the backend can verify it is still that block;
-      // the save touches this block only and leaves the parse output alone (decision A: no republish).
       await saveParseCorrection(corpusId, rel, page, block.text, draft, { block_id: block.id, bbox: block.bbox });
       const [freshBlocks, freshPage, freshArchive] = await Promise.all([
         fetchParseBlocks(target.corpusId, target.rel, target.page).catch(() => null),
         fetchParsePage(target.corpusId, target.rel, target.page).catch(() => null),
         fetchParseArchive(target.corpusId, target.rel).catch(() => null),
       ]);
-      // Only apply the response if the reader is still on this page.
       if (target.corpusId === corpusId && target.rel === rel && target.page === page) {
         if (freshBlocks) setBlocks(freshBlocks);
         if (freshPage) setPageData(freshPage);
@@ -405,7 +353,6 @@ export function IngestWorkbench() {
     finally { setBusy(""); }
   };
 
-  /** One edit with history: at most 20 steps back, cleared when the editor opens or saves. */
   const edit = (next: string) => {
     setPast((stack) => [...stack, draft].slice(-20));
     setFuture([]);
@@ -425,7 +372,6 @@ export function IngestWorkbench() {
     setPast((stack) => [...stack, draft].slice(-20));
     setDraft(next);
   };
-  /** Wrap the selection in ``marker`` (B/I/S); with no selection, insert the pair and sit in the middle. */
   const wrapSelection = (marker: string) => {
     const area = editorRef.current;
     if (!area) { edit(draft + marker + marker); return; }
@@ -444,14 +390,12 @@ export function IngestWorkbench() {
   const editorKeys = (event: KeyboardEvent<HTMLTextAreaElement>, block: ParseBlock) => {
     if (event.key === "Escape") { event.preventDefault(); if (leaveDraft("取消")) cancelEdit(); }
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void saveBlock(block); }
-    // Ctrl+Z / Ctrl+Shift+Z (and Cmd on macOS) walk the local history (R11c #4).
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
       event.preventDefault();
       if (event.shiftKey) redo(); else undo();
     }
   };
 
-  /** The inline editor of one block (toolbar, textarea, original text). Shared by both views. */
   const renderEditor = (block: ParseBlock) => <div>
     <textarea ref={editorRef} value={draft} autoFocus onChange={(event) => edit(event.target.value)}
       onKeyDown={(event) => editorKeys(event, block)}
@@ -473,7 +417,6 @@ export function IngestWorkbench() {
     {block.text && block.text !== draft ? <p className="mt-[6px] text-caption text-[var(--text-3)]">原解析：{block.text}</p> : null}
   </div>;
 
-  /** A block's text/images as the flowing list shows it (no wrapper, no editing chrome). */
   const renderBlockBody = (block: ParseBlock) => {
     const corrected = correctedByBlock[block.id];
     const text = corrected ? corrected.after : block.text;
@@ -518,7 +461,6 @@ export function IngestWorkbench() {
           await uploadPersonalFile(corpusId.slice(UPLOADS_PREFIX.length), item);
           report.push({ name: item.name, indexed: false, detail: "已上传，后台正在解析" });
         } else {
-          // The upload response says which file was saved and which one failed to index.
           const result = await uploadCorpusFile(corpusId, item);
           const own = (result.errors ?? []).find((failure) => (failure.source ?? "") === item.name);
           report.push({ name: item.name, indexed: !own, detail: own ? `已保存，入库失败：${own.error}` : "已保存并入库" });
@@ -539,8 +481,6 @@ export function IngestWorkbench() {
       const started = await ingestCorpus(corpusId);
       setJobProgress(started);
       let job = started;
-      // R11c #5: an import runs in the background; the button stays busy and the result is reported
-      // only when the job reaches a terminal state (2 s apart, at most 60 checks ≈ 2 minutes).
       for (let attempt = 0; attempt < 60 && !TERMINAL.has(job.status); attempt += 1) {
         await new Promise((resolve) => setTimeout(resolve, 2000));
         job = await fetchCorpusJob(corpusId).catch(() => job);
@@ -553,7 +493,6 @@ export function IngestWorkbench() {
     finally { setBusy(""); setJobProgress(null); }
   };
 
-  // Draggable divider; the split stays within 28–72 % so both sides remain usable.
   const startDrag = () => {
     const move = (event: PointerEvent) => {
       const box = gridRef.current?.getBoundingClientRect();
@@ -570,7 +509,6 @@ export function IngestWorkbench() {
     setZoom(ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, index + direction))]);
   };
 
-  // Plain-language findings about this parse; the raw fields live under "解析详情".
   const findings: { tone: "yellow" | "rose"; text: string }[] = [];
   if (archive?.corrections?.invalidated) findings.push({ tone: "rose", text: "原件已更换，之前的校对已作废，需重新解析后再校对" });
   if (archive?.anchors?.missing.length) findings.push({ tone: "yellow",
@@ -734,7 +672,6 @@ export function IngestWorkbench() {
                       <img src={parsePageImageUrl(corpusId, rel, page, Math.min(3, Math.max(1.5, zoom * 1.5)))}
                         alt={`原文件第 ${page + 1} 页`} className="block w-full select-none" draggable={false}
                         onLoad={(event) => {
-                          // P6: the right canvas takes the page's own aspect ratio, so both panes agree.
                           const image = event.currentTarget;
                           if (image.naturalWidth && image.naturalHeight) {
                             setPageSize({ w: image.naturalWidth, h: image.naturalHeight });
@@ -748,9 +685,6 @@ export function IngestWorkbench() {
                           onClick={() => selectBlock(block.id, "page")}
                           onMouseEnter={() => setHovered(block.id)} onMouseLeave={() => setHovered(null)}
                           aria-label={`定位到解析块：${(block.text || TYPE_LABEL[block.type] || block.type).slice(0, 30)}`}
-                          // 2026-11-12 1036: the outline takes the block's own kind colour (MinerU's
-                          // palette), so a table on the page matches the table on the right without
-                          // hovering every box. Selected keeps the strong primary outline.
                           title={TYPE_LABEL[block.type] ?? block.type}
                           data-kind={block.type}
                           className={`absolute rounded-xs border transition-colors duration-[var(--dur-quick)] ${lit
@@ -820,8 +754,6 @@ export function IngestWorkbench() {
                         const isEditing = editing === block.id;
                         const active = selected === block.id || hovered === block.id;
                         const title = TITLE_TYPES.has(block.type);
-                        // A PDF line break is not a paragraph break (2026-1111 1617), but a table's
-                        // newlines are its row boundaries (2026-11-12 1036): only prose is re-flowed.
                         const source = corrected ? corrected.after : block.text;
                         const body = /(^|\n)\s*\|/.test(source) || /^\s*<table/i.test(source)
                           ? source.trim()
@@ -831,9 +763,6 @@ export function IngestWorkbench() {
                           ref={(node) => { if (node) rowRefs.current.set(block.id, node); else rowRefs.current.delete(block.id); }}
                           data-block-id={block.id}
                           onMouseEnter={() => setHovered(block.id)} onMouseLeave={() => setHovered(null)}
-                          // 2026-11-12 1036: a div with role="button" wrapping real buttons made the
-                          // nested controls unreachable by pointer (the parent swallowed the click).
-                          // The block stays keyboard-activatable but its own buttons win the pointer.
                           role={isEditing || !canWrite ? undefined : "group"}
                           tabIndex={isEditing || !canWrite ? undefined : 0}
                           onClick={isEditing || !canWrite ? undefined : () => selectBlock(block.id, "list")}
@@ -845,11 +774,7 @@ export function IngestWorkbench() {
                               startEdit(block);
                             }
                           }}
-                          // The left edge carries the block's kind colour, the same colour as its
-                          // overlay on the source page: that is the alignment cue.
                           style={{ borderLeftColor: active ? "var(--primary)" : kind,
-                            // The block keeps the source page's alignment (centred title, right-aligned
-                            // page number), which is what makes the two panes line up when read.
                             textAlign: block.align ?? "left" }}
                           className={`group relative border-l-2 py-[5px] pl-[10px] pr-[6px] transition-colors duration-[var(--dur-quick)] ${isEditing
                             ? "bg-[var(--surface)]"
@@ -949,7 +874,6 @@ function EmptyState({ title, body, action }: { title: string; body: string; acti
   </div>;
 }
 
-/** The parse's raw record, for whoever needs to check how it was produced. */
 function ParseDetail({ archive }: { archive: ParseArchive }) {
   const quality = archive.quality;
   const rows: [string, string][] = [
@@ -987,12 +911,10 @@ function ParseDetail({ archive }: { archive: ParseArchive }) {
   </div>;
 }
 
-/** 整库状态：每份资料的原件、解析、检索、提取四个阶段（只读）。 */
 function StagesView({ stages, name, onOpen }: { stages: ParseStages | null; name: string; onOpen: (rel: string) => void }) {
   const [onlyIssues, setOnlyIssues] = useState(false);
   if (!stages) return <EmptyState title="正在读取整库状态…" body="" />;
   const isPdf = (path: string) => path.toLowerCase().endsWith(".pdf");
-  // Only PDFs go through layout parsing; a Markdown or text file with no parse record is not a gap.
   const parseOk = (row: ParseStages["rows"][number]) => row.parse === "cached" || (!isPdf(row.rel_path) && row.parse === "none");
   const fine = (row: ParseStages["rows"][number]) => row.source === "present" && parseOk(row) && row.search === "current" && row.extract === "current";
   const ordered = [...stages.rows].sort((a, b) => Number(isPdf(b.rel_path)) - Number(isPdf(a.rel_path)));

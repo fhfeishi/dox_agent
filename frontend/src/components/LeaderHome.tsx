@@ -29,10 +29,6 @@ function SectionHead({ index, title, note }: { index: string; title: string; not
   </div>;
 }
 
-/**
- * The maturity cells of one preview row: a 100 % stacked bar of the 0–5 levels that stretches with the
- * row, so the rows read together as one chart, then the share at level 4 or above (the dark tail).
- */
 function MaturityCells({ row }: { row: LibraryOverview }) {
   const dist = row.lineage.maturity ?? [];
   if (!dist.some(Boolean)) return <>
@@ -47,12 +43,6 @@ function MaturityCells({ row }: { row: LibraryOverview }) {
   </>;
 }
 
-/**
- * §02 资料库概览 (query 2026-11-02 首页02): one quiet surface instead of a chart box plus a card grid.
- * Choosing a domain on the left only redraws the radar and its eyebrow — it never opens anything. The
- * eyebrow carries the domain's years and known funding, so the rows below do not repeat them. A row
- * (its 预览 ›) opens the right-hand 资料库预览; the page itself never navigates.
- */
 function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
   rows: LibraryOverview[]; chosen: LibraryOverview; choose: (id: string) => void; open: (id: string) => void; previewing: string;
 }) {
@@ -130,23 +120,12 @@ function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
   </div>;
 }
 
-/**
- * 首页 for leaders (query 2026-1016 1551 / 2026-1019 1458, after 1518 and the 0946 merge with 资料库建设):
- * the landscape banner, then 工作台, the libraries at a glance and 我的工作. The overview
- * pairs projects per domain (ranked bars: two domains hold most projects, so a radar across domains
- * would show only two spikes) with a radar of the chosen domain's application directions. Choosing a
- * domain stays on this page and only moves the chart; a preview row slides the library out on the right
- * (query 2026-1022 1606, 2026-11-02 首页02). No report or library counts and no recent progress (1142 / 1518); every number
- * names its basis (机关界面设计语言 “口径可信”).
- */
 export function LeaderHome() {
-  // Preview rows open the same right-hand slide-out as 领域分析 (query 2026-1022 1606), not the docked panel.
   const [preview, setPreview] = useState("");
   const [search, setSearch] = useSearchParams();
   const overview = useQuery({ ...libraryOverviewQuery() });
   const rows = [...(overview.data ?? [])].filter((r) => r.projects > 0).sort((a, b) => b.projects - a.projects);
   const chosen = rows.find((r) => r.corpus_id === search.get("domain")) ?? rows[0];
-  // The choice lives in the address, replaced rather than added, so a refresh keeps it and Back leaves the page.
   const choose = (id: string) => setSearch((old) => { const next = new URLSearchParams(old); next.set("domain", id); return next; }, { replace: true });
   const openLibrary = (id: string) => { choose(id); setPreview(id); };
 

@@ -5,19 +5,10 @@ import type { DocumentInfo } from "../useDocuments";
 
 const name = (path: string) => path.split("/").at(-1) ?? path;
 
-/**
- * 资料管理 by project (query 2026-1016 1814): one row per project with its years, number and lead;
- * ticking a project ticks all its readable files. A project with one file opens it from its title
- * (前端审查 O1: nearly every project has one report); one with several expands to its files. What needs
- * attention is said on the row — an unconfirmed project identity, a file that repeats another — so it
- * is seen where the material is chosen. Files that could not be read are listed after the projects.
- */
 export function ProjectList({ projects, files, selectedIds, onToggle, onPreview, onDelete, busy, query, filtered = false }: {
   projects: Project[]; files: CorpusFile[]; selectedIds: string[];
   onToggle: (docIds: string[], on: boolean) => void; onPreview?: (document: DocumentInfo) => void;
-  /** Absent when the account may not delete files (only administrators maintain system libraries). */
   onDelete?: (relPath: string) => void; busy: boolean; query: string;
-  /** A year or missing-information filter narrowed the list, so an empty one says that, not “no projects”. */
   filtered?: boolean;
 }) {
   const [open, setOpen] = useState<string[]>([]);
@@ -35,8 +26,6 @@ export function ProjectList({ projects, files, selectedIds, onToggle, onPreview,
       {shown.slice(0, limit).map((p) => {
         const ids = p.files.map((f) => f.document.doc_id);
         const picked = ids.filter((id) => selectedIds.includes(id)).length;
-        // Identical content is indexed once, so a copy is found through the files list: any file whose
-        // content repeats one of this project's files belongs here, named with what it repeats.
         const own = p.files.map((f) => byDoc.get(f.document.doc_id)?.rel_path).filter(Boolean) as string[];
         const copies = files.filter((f) => f.duplicate_of && (own.includes(f.duplicate_of) || own.includes(f.rel_path)));
         const pending = p.identity_status === "pending";

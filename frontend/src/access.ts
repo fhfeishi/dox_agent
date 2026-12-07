@@ -1,4 +1,3 @@
-/** Phase-1 permission client: the profile, access requests, and the three admin consoles. */
 
 export type AccessProfile = {
   username: string; class: "business" | "admin"; post: string | null; post_label: string;
@@ -41,7 +40,6 @@ export const decideRequest = (id: string, approve: boolean, note = "") =>
   });
 
 
-
 export type AuditEvent = {
   seq: number; ts: number; actor: string; action: string; object_type: string;
   object_id: string; decision: string; detail: Record<string, unknown>; hash: string;
@@ -75,7 +73,6 @@ export const createAccountFull = (body: NewAccount) =>
   json<{ username: string }>("/api/access/accounts", { method: "POST", body: JSON.stringify(body) });
 
 export const patchAccount = (username: string, body: {
-  // section_id 传 null = 明确「不分配科室」（部门领导、或原科室被停用的成员）。
   password?: string; post?: string; department_id?: string; section_id?: string | null; disabled?: boolean;
 }) => json<{ username: string }>(`/api/access/accounts/${encodeURIComponent(username)}`, {
   method: "PATCH", body: JSON.stringify(body),
@@ -84,7 +81,6 @@ export const patchAccount = (username: string, body: {
 export type DocLabel = { department_id: string; section_id: string; classified: boolean };
 
 export const fetchLabels = async (docIds: string[]) => {
-  // 接口单次最多 500 个 id；整库分组时按 400 一批取回再合并。
   const labels: Record<string, DocLabel | null> = {};
   for (let start = 0; start < docIds.length; start += 400) {
     const query = docIds.slice(start, start + 400).map(encodeURIComponent).join(",");
@@ -155,7 +151,6 @@ export const sectionDocumentsUrl = (departmentId: string, sectionId: string) =>
 export const patchSection = (id: string, body: { name?: string; active?: boolean; department_id?: string }) =>
   json<{ id: string; unassigned: number }>(`/api/access/sections/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(body) });
 
-/** 三类水印各自配置（设计 §7.7，2026-12-04）：个人层 + 查阅层 + 保密层。 */
 export type GrantWatermark = { enabled: boolean; date_format: string; separator: string };
 export type ClassifiedWatermark = { text: string; color: number[]; scale: number; alpha: number; angle_offset: number };
 export type WatermarkConfig = { page: boolean; template: string; style: WatermarkStyle;
@@ -166,7 +161,6 @@ export const fetchWatermark = () => json<WatermarkConfig>("/api/access/watermark
 export const saveWatermark = (body: WatermarkConfig) =>
   json<WatermarkConfig>("/api/access/watermark", { method: "POST", body: JSON.stringify(body) });
 
-/** 水印样式：字体、字号、角度、深浅、疏密。取值区间由后端收口。 */
 export type WatermarkStyle = {
   font: "hei" | "song";
   size: number;
@@ -180,7 +174,6 @@ export const WATERMARK_FONTS: { id: WatermarkStyle["font"]; label: string; hint:
   { id: "song", label: "宋体", hint: "有衬线，正式文件" },
 ];
 
-/** 色块只是“深 → 浅”的示意，用现成的墨色 token，不另立一套灰阶。 */
 export const WATERMARK_SHADES: { id: WatermarkStyle["shade"]; label: string; swatch: string }[] = [
   { id: "deep", label: "很黑", swatch: "var(--ink-deep)" },
   { id: "ink", label: "黑色", swatch: "var(--ink)" },
@@ -191,11 +184,6 @@ export const WATERMARK_SHADES: { id: WatermarkStyle["shade"]; label: string; swa
 export const DEFAULT_WATERMARK_STYLE: WatermarkStyle =
   { font: "hei", size: 12, angle: 30, shade: "gray", gap: 1 };
 
-/** 样张 PDF 按“正在编辑”的设置加水印后的第一页：改一个字、拖一下滑块都能立刻看到。 */
-/**
- * 预览图的地址。`sample` 决定用谁的身份：默认当前管理员本人，勾「示例科室成员」时换成
- * 一个部门/科室齐全的示例身份——三员自己是「全所-账户」，看不出部门科室的效果。
- */
 export const watermarkPreviewUrl = (template: string, classified: boolean, style: WatermarkStyle,
                                     options: { sample?: boolean; grant?: boolean;
                                                classifiedText?: string; classifiedScale?: number } = {}) => {
@@ -203,7 +191,6 @@ export const watermarkPreviewUrl = (template: string, classified: boolean, style
     template, classified: classified ? "true" : "false",
     font: style.font, size: String(style.size), angle: String(style.angle),
     shade: style.shade, gap: String(style.gap), sample: options.sample ? "1" : "0",
-    // 查阅层预览：服务端给一个 30 天后的到期日，才看得出「身份 · 起止」长什么样。
     grant: options.grant ? "1" : "0",
     t: String(Date.now()),
   });
@@ -212,7 +199,6 @@ export const watermarkPreviewUrl = (template: string, classified: boolean, style
   return `/api/access/watermark/preview.png?${query}`;
 };
 
-/** 授权清单里的一行：谁、哪份资料、谁批的、还剩几天。 */
 export type GrantRow = {
   id: string; account: string; doc_id: string; doc_title: string;
   granted_by: string; approved_by: string; from: number; until: number;
@@ -229,11 +215,9 @@ export const revokeGrant = (id: string, note = "") =>
     method: "POST", body: JSON.stringify({ note }),
   });
 
-/** 右上角用户卡片：身份 + 申请与授权的实况。 */
 export type ProfileCard = {
   username: string; type_label: string; interface: string;
   department: string; section: string; post_label: string; admin_label: string;
-  /** 三员角色；开发期的「登入另一个用户」只给系统管理员（sys）。 */
   admin_role: "sys" | "aut" | "saf" | null;
   stats: { pending: number; granted: number; rejected: number; expired: number;
            revoked: number; documents: number; expiring: number };
@@ -244,7 +228,6 @@ export type ProfileCard = {
 export const fetchProfileCard = () => json<ProfileCard>("/api/access/card");
 
 
-/** 模型接入：目录只有两个型号，三类任务各用哪个。 */
 export type TaskModel = {
   task: string; label: string; provider: string; model: string;
   thinking: boolean | null; thinking_supported: boolean;

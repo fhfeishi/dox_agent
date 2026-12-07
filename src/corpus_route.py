@@ -17,7 +17,6 @@ from .retrieval import _query_terms
 
 _profiles: dict[str, tuple[tuple, set[str], set[str]]] = {}
 NAME_WEIGHT = 3
-# Bigrams across a function character ("理中", "的人") say nothing about the topic.
 FUNCTION_CHARS = set("的中与和及在是有了等对为其之或并把被从向于以这那哪些什么如何怎样吗呢吧")
 
 

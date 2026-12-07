@@ -23,7 +23,6 @@ def report_mark(app, request, citations) -> tuple[str, bool, float | None]:
     grant = current.watermark()["grant"]
     classified = any((current.label(entry.get("doc_id", "")) or {}).get("classified")
                      for entry in citations)
-    # 引用里凡是靠授权才读得到的，取最早到期的那份：水印写的是「这批材料最晚能用到哪天」。
     untils = [grant["until"] for entry in citations
               if (grant := current.active_grant(profile.username, entry.get("doc_id", "")))]
     until = min(untils) if untils else None

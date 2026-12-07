@@ -6,13 +6,11 @@ not a post: its members see the whole department read-only without holding a spe
 
 from dataclasses import dataclass
 
-# Two libraries are in scope (2026-11-30); the other nine hold too little material to pilot.
 DEPARTMENTS: dict[str, str] = {
     "robot": "AI 与机器人自动化",
     "medical": "AI 与医疗",
 }
 
-# The two libraries in scope, by corpus display name; used to decide who may upload where.
 CORPUS_DEPARTMENTS = {
     "自然科学基金-AI与机器人自动化": "robot",
     "自然科学基金-AI与医疗": "medical",
@@ -38,12 +36,10 @@ SECTIONS: dict[str, list[tuple[str, str, str]]] = {
 POSTS = ("member", "handler", "leader")
 POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导"}
 ADMIN_ROLES = ("sys", "aut", "saf")
-# 2026-12-01: the three administrators are seeded once and are not creatable, deletable or
-# disableable from the interface; everything else is an ordinary account.
 BUILTIN_ADMINS = {"admin-sys": "sys", "admin-aut": "aut", "admin-saf": "saf"}
 ADMIN_LABELS = {"sys": "系统管理员", "aut": "授权管理员", "saf": "安全审计员"}
 
-COMPRESSION = ("L1", "L2", "L3")  # 登记 / 主题 / 内容
+COMPRESSION = ("L1", "L2", "L3")
 
 
 @dataclass(frozen=True)
@@ -51,7 +47,7 @@ class Profile:
     """What the permission layer needs to know about an account."""
 
     username: str
-    account_class: str  # business | admin
+    account_class: str
     post: str | None
     admin_role: str | None
     department_id: str | None
@@ -102,8 +98,6 @@ def section_type(department_id: str | None, section_id: str | None) -> str | Non
     return None
 
 
-# 能力清单（设计 §7.2.2，2026-12-04）：入口声明「需要什么能力」，账户有什么能力就显示什么入口。
-# 用 7 个角色硬套导航必然出错；能力是一层间接，新增岗位只加一行。
 CAPABILITIES: dict[str, str] = {
     "browse_library": "浏览资料库",
     "run_analysis": "运行存量分析",
@@ -119,7 +113,6 @@ CAPABILITIES: dict[str, str] = {
     "audit_experts": "专家审计",
 }
 
-# 所有登录账户都有：三类任务对三员同样开放，这不是特例，是「管理员先是一个用户」。
 _EVERYONE = (
     "browse_library", "run_analysis", "run_review", "run_intelligence",
     "view_overview_domains", "report_document_issue",

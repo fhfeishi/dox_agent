@@ -27,7 +27,6 @@ class LabelBody(BaseModel):
     department_id: str
     section_id: str
     classified: bool = False
-    # 跨科室移动必须说明理由（设计 §9.1）：原科室看到「已调出」时要能知道为什么。
     reason: str = Field(default="", max_length=200)
 
 
@@ -69,14 +68,11 @@ def _section_ids(current, department_id: str) -> set[str]:
 
 def _validate_profile(current, body: NewAccountBody) -> None:
     if body.account_class == "admin":
-        # 三员是部署时创建的初始账户，界面上不再新建。
         raise HTTPException(422, "系统管理员、授权管理员、安全审计员是初始账户，不能在界面新建")
     if body.post not in POSTS:
         raise HTTPException(422, "业务账户必须选择岗位")
     if body.department_id not in DEPARTMENTS:
         raise HTTPException(422, "业务账户必须选择部门")
-    # 部门领导是部门级，不挂科室（设计 §9.0，2026-12-04）：他的范围由 post 决定，
-    # section_id 对 readable() 没有影响。其他岗位必须落在本部门的某个科室里。
     if body.post == "leader":
         if body.section_id not in (None, ""):
             raise HTTPException(422, "部门领导不划科室")
@@ -117,7 +113,6 @@ def install(app, ctx):
                              if sid == profile.section_id), ""),
             "interface": store.interface_of(profile),
             "type_label": store.type_label(profile),
-            # 能力清单（设计 §7.2.2）：导航据此显示入口，不再按角色写死。
             "capabilities": capabilities(profile),
         }
 
@@ -141,16 +136,13 @@ def install(app, ctx):
             "section": section,
             "post_label": POST_LABELS.get(profile.post or "", ""),
             "admin_label": ADMIN_LABELS.get(profile.admin_role or "", ""),
-            # 开发期的「登入另一个用户」只对系统管理员开放（2026-12-03）。
             "admin_role": profile.admin_role,
             "stats": {
                 "pending": sum(1 for item in mine if item["state"] == "pending"),
-                # 收回后申请单仍是 granted，但用户看到的是「0 批」——统计按是否真的还能读算。
                 "granted": sum(1 for item in mine if item["state"] == "granted"
                                and store.any_active_grant(item["requester"], item["doc_ids"])),
                 "rejected": sum(1 for item in mine if item["state"] == "rejected"),
                 "expired": sum(1 for item in mine if item["state"] == "expired"),
-                # 被授权管理员提前收回的批次：用户要知道「不是我过期，是被收回」。
                 "revoked": sum(1 for item in mine if item["state"] == "granted"
                                and not store.any_active_grant(item["requester"], item["doc_ids"])),
                 "documents": len(active),
@@ -295,8 +287,6 @@ def install(app, ctx):
             department = body.department_id or target.department_id
             if post not in POSTS or department not in {item["id"] for item in store.org()}:
                 raise HTTPException(422, "岗位或部门不合法")
-            # 部门领导不挂科室（2026-12-07）：他的范围是部门级，section_id 对判定没有影响。
-            # 原来这里强制要走科室校验，于是把领导改成领导、或改他的部门时，会给他塞一个科室。
             if post == "leader":
                 section = None
             else:
@@ -313,7 +303,6 @@ def install(app, ctx):
     @router.get("/api/access/labels")
     async def labels(request: Request, corpus: str | None = None, doc_ids: str = ""):
         _profile(request)
-        # 科室归属是展示与分组用的，不是正文：任何已登录账户都可以读，用于「按科室」分组。
         wanted = [item for item in doc_ids.split(",") if item][:500]
         if not wanted:
             kn = await ctx.knowledge_for_request(corpus)
@@ -401,14 +390,13 @@ def install(app, ctx):
         for doc_id in doc_ids:
             label = store.label(doc_id)
             if label is None:
-                continue  # 未登记的按「未登记即开放」处理，不进科室统计
+                continue
             key = (label["department_id"], label["section_id"])
             row = rows.setdefault(key, {"department_id": key[0], "section_id": key[1],
                                         "total": 0, "readable": 0})
             row["total"] += 1
             if store.readable(profile, doc_id):
                 row["readable"] += 1
-        # 同一部门内按科室名排序，界面直接照着渲染。
         order = {sid: index for index, (sid, _, _) in
                  enumerate(SECTIONS.get(profile.department_id or "", []))}
         items = sorted(rows.values(), key=lambda r: (r["department_id"], order.get(r["section_id"], 99)))
@@ -449,7 +437,6 @@ def install(app, ctx):
                              "department": DEPARTMENTS.get(label.get("department_id") or "", "未标注部门"),
                              "section": section_name(label.get("department_id"), label.get("section_id")) or "未标注科室",
                              "classified": bool(label.get("classified"))})
-            # 授权被提前收回时，申请单本身仍是 granted，但用户要看到「已收回」而不是「已开通」。
             revoked = item["state"] == "granted" and not store.any_active_grant(item["requester"], item["doc_ids"])
             out.append({**item, "revoked": revoked,
                         "requester_department": DEPARTMENTS.get(applicant.department_id or "", ""),
@@ -506,7 +493,6 @@ def install(app, ctx):
         """scope=mine 是我的授权；scope=all 是授权管理员的授权清单（可收回）。"""
         profile = _profile(request)
         if scope != "all":
-            # 用户侧也带资料标题与归属：他看到的是「哪份资料能读到什么时候」。
             return {"grants": [grant_row(row, holder_name=profile.username) for row in
                                store.grants_for(profile.username, active_only=active_only)]}
         if profile.admin_role != "aut":
@@ -552,7 +538,6 @@ def install(app, ctx):
         page: bool = True
         template: str = Field(default="{部门}-{科室}-{账户}", max_length=120)
         style: WatermarkStyle = Field(default_factory=WatermarkStyle)
-        # 三类水印各自配置（2026-12-04）：不给就沿用当前值，老客户端不会把它们清空。
         grant: GrantWatermark | None = None
         classified: ClassifiedWatermark | None = None
 
@@ -629,8 +614,8 @@ def install(app, ctx):
         from ..agent import providers as catalogue
         profile = _profile(request)
         root = app.state.settings.state_dir
-        mine = task_models.read(root, profile.username)   # 含回落，界面直接用
-        global_ = task_models.read(root)                  # 用来标「这项是我改过的」
+        mine = task_models.read(root, profile.username)
+        global_ = task_models.read(root)
         models = [{"provider": item.id, "provider_label": item.label,
                    "model": model.name, "label": model.label, "context": model.context,
                    "max_output": model.max_output,
@@ -727,31 +712,23 @@ def install(app, ctx):
         from ..export.render import preview_page
 
         text = (template or store.watermark()["template"]).strip() or "{部门}-{科室}-{账户}"
-        # 预览按“正在编辑但还没保存”的样式渲染：改一个字、拖一下滑块都能立刻看到。
         style = {"font": font or store.watermark()["style"]["font"],
                  "size": size or store.watermark()["style"]["size"],
                  "angle": angle if angle >= 0 else store.watermark()["style"]["angle"],
                  "shade": shade or store.watermark()["style"]["shade"],
                  "gap": gap or store.watermark()["style"]["gap"]}
-        # 预览默认用**当前管理员本人**的身份（2026-12-04 实机反馈：看到「张三」会以为系统认错了人）。
-        # 三员自己是「全所-账户」，看不出部门科室的效果，所以给一个开关：勾上就换成示例科室成员。
-        # sample=-1 表示用记住的选择，0/1 是这一次的显式选择。
         if sample in (0, 1):
             store.set_setting("watermark.preview_sample", "1" if sample else "0")
         use_sample = (sample == 1) if sample in (0, 1) else store.setting("watermark.preview_sample", "") == "1"
         sample_profile = (Profile("示例成员", "business", "member", None, "robot", "perceive")
                           if use_sample else profile)
-        # 查阅层预览（2026-12-07）：带一个示例授权期，才看得出「身份 · 起止」长什么样。
-        # 默认给 30 天——和一次正常申请的天数一致，不是随便编的。
         now = datetime.now(UTC)
         until = (now + timedelta(days=30)).timestamp() if grant else None
-        # 保密层文案与字号倍数可以在这里试，不必先保存。
         secret = dict(store.watermark()["classified"])
         if classified_text.strip():
             secret["text"] = classified_text.strip()[:20]
         if classified_scale:
             secret["scale"] = max(1.0, min(6.0, classified_scale))
-        # 样张只出干净底页，水印交给下面的 preview_page 加一次；两次叠加会重影。
         sample_pdf = build(ExportJob(kind=Kind.SAMPLE, profile=sample_profile, title="资料样张"))
         data = preview_page(sample_pdf.data, page, profile=sample_profile, classified=classified,
                             until=until, template=text, marked=store.watermark()["page"],

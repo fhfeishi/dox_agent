@@ -4,7 +4,6 @@ import { FACETS, FACET_COLORS, mergeTopics, projectQuery, topicsQuery, undoTopic
 import { TopicSummaryPanel } from "./TopicSummaryPanel";
 import { Button, Pill } from "./ui";
 
-/** Merge synonymous topics, rename one, or undo; extracted labels and evidence stay unchanged. */
 export function TopicManager({ corpusId, dimension, items }: {
   corpusId: string; dimension: string; items: { name: string; count: number; members: string[] }[];
 }) {
@@ -62,7 +61,6 @@ export function TopicManager({ corpusId, dimension, items }: {
   );
 }
 
-/** 管理资料 → 四维条目整理: topic maintenance that feeds the hierarchy, kept out of the browse view. */
 export function TopicAdmin({ corpusId }: { corpusId: string }) {
   const { data } = useQuery(projectQuery(corpusId));
   const [dimension, setDimension] = useState<string>("场景");

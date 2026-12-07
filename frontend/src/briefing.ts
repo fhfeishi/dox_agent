@@ -1,12 +1,5 @@
 import type { Hierarchy, Lineage } from "./projects";
 
-/**
- * 总览（原汇报视图，query 2026-1009 1544): the lineage and the scene hierarchy re-read for senior
- * reviewers and managers. Application scenes lead (what problem, how far it got), shared
- * infrastructure is pulled out into one foundation band, maturity is shown as plain tiers and
- * metrics are lifted verbatim from the cited text. Nothing here is generated: every number and
- * name comes from hierarchy.json, lineage.json or their quotes.
- */
 
 export const TIERS = [
   { min: 5, label: "示范应用", color: "#b7791f", hint: "已有示范应用、推广或转化" },
@@ -24,12 +17,10 @@ const MILESTONES: [RegExp, string][] = [
   [/部署|落地|投入使用|投入实战|临床应用|装机/, "已落地应用"], [/推广|示范/, "推广示范"],
 ];
 
-/** Short indicator chips taken from the given texts: metrics first, then scale, then milestones. */
 export function indicators(texts: string[], limit = 4): string[] {
   const out: string[] = [];
   const add = (chip: string) => { if (!out.includes(chip)) out.push(chip); };
   const text = texts.join("；");
-  // A metric value is a fraction or a percentage; a bare integer ("准确率提高 12 个百分点") is not one.
   for (const m of text.matchAll(METRIC)) if (/[.%]/.test(m[2])) add(`${m[1]} ${m[2].replace(/\s+/g, "")}`);
   for (const m of text.matchAll(SCALE)) {
     const number = Number(m[1].replace(/[,，]/g, ""));
@@ -49,7 +40,6 @@ export type Board = { branch: string; projects: number; tiers: number[]; scenes:
 
 const tierIndex = (level: number) => TIERS.indexOf(tierOf(level));
 
-/** Library-wide summary: scenes with their issues and results, the shared foundation, stage tiers. */
 export function buildBoard(hierarchy: Hierarchy, lineage: Lineage): Board {
   const projectLevel = new Map<string, number>();
   for (const item of Object.values(lineage.items)) projectLevel.set(item.project_id, Math.max(projectLevel.get(item.project_id) ?? 0, item.maturity));
@@ -91,12 +81,6 @@ export function buildBoard(hierarchy: Hierarchy, lineage: Lineage): Board {
   };
 }
 
-/*
- * 专科 × 环节 (query 2026-1009 1720): every technique item of the library placed by the
- * application field it serves and the workflow stage it acts in, so the main board covers the
- * whole library rather than the hierarchy's typical routes. Fields come from the scene hierarchy,
- * stages from the lineage framework; items the model could not place stay in visible "未判定" lanes.
- */
 export const UNDETERMINED_FIELD = "领域未判定";
 export const UNDETERMINED_STAGE = "环节未判定";
 
@@ -124,7 +108,6 @@ function summarise(field: string, stage: string, items: MatrixItem[]): MatrixCel
     indicators: [...new Set(sorted.flatMap((i) => i.indicators))].slice(0, 3) };
 }
 
-/** Field names in display order (the scenes the lineage was placed into), and each item's field. */
 export function fieldResolver(lineage: Lineage) {
   const names = (lineage.fields ?? []).map((f) => f.name);
   const of = (key: string) => {
@@ -163,7 +146,6 @@ export function buildMatrix(lineage: Lineage, minLevel = 0): Matrix {
 
 export const matrixCell = (matrix: Matrix, field: string, stage: string) => matrix.cells.get(cellKey(field, stage))!;
 
-/** Reporting outline over the whole library: field → stage → leading directions with their best evidence. */
 export function matrixOutline(branch: string, matrix: Matrix, board: Board): string {
   const chips = (list: string[]) => list.length ? `；${list.join("，")}` : "";
   const lines = [`# ${branch} 技术谱系（汇报版）`, "",
@@ -193,11 +175,6 @@ export function matrixOutline(branch: string, matrix: Matrix, board: Board): str
   return lines.join("\n");
 }
 
-/**
- * Technology outline (query 2026-1010 1530): 技术体系 › 技术方向 › 方法主题 › leading project
- * techniques with their report-described stage and metrics. Up to `perTheme` techniques per
- * theme, highest stage first; counts say how many are left out.
- */
 export function lineageOutline(name: string, lineage: Lineage, perTheme = 3): string {
   const lines = [`# ${name} 技术谱系`, "", "层级：技术体系 › 技术方向 › 方法主题 › 项目技术〔报告所述阶段；指标〕", ""];
   for (const category of lineage.categories) {
@@ -224,11 +201,6 @@ export function lineageOutline(name: string, lineage: Lineage, perTheme = 3): st
 
 export type Insight = { title: string; headline: string; points: string[] };
 
-/**
- * 总览卡片 (query 2026-1010 1537): each card states one conclusion about this library — scale,
- * technical focus, application focus, maturity and open directions — computed from the lineage
- * and the scene hierarchy, with the supporting numbers underneath. Nothing is generated.
- */
 export function libraryInsights(board: Board, matrix: Matrix, lineage: Lineage, years: { start: number | null; end: number | null }[]): Insight[] {
   const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
   const projectsOf = (ids: string[]) => new Set(ids.map((id) => lineage.items[id]?.project_id).filter(Boolean)).size;
@@ -274,11 +246,6 @@ export function libraryInsights(board: Board, matrix: Matrix, lineage: Lineage, 
   return cards;
 }
 
-/**
- * One line for a field card: the workflow stage and technology system this field leans on more
- * than the library as a whole (share in the field ÷ share in the library, at least 3 items), so
- * cards differ instead of repeating the library-wide leader.
- */
 export function fieldHeadline(matrix: Matrix, lineage: Lineage, field: string): string {
   const row = matrix.rows.get(field);
   if (!row?.items.length) return "";

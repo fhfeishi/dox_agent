@@ -55,7 +55,6 @@ export type SendOverride = { question: string; history: Turn[]; options: Options
 
 export interface AppValue {
 
-  /* connection & model status */
   connected: boolean;
   setConnected: Dispatch<SetStateAction<boolean>>;
   ready: boolean;
@@ -69,7 +68,6 @@ export interface AppValue {
   disconnect: () => Promise<void>;
 
 
-  /* corpora & documents */
   corpora: CorpusInfo[];
   corporaError: string;
   corporaLoaded: boolean;
@@ -78,7 +76,6 @@ export interface AppValue {
   corpusConfirmed: boolean;
   corpusIds: string[];
   setSearchCorpusIds: (ids: string[]) => void;
-  /** Pick the library from each question (query 2026-1013 1520); a manual choice turns it off. */
   autoCorpus: boolean;
   setAutoCorpus: (on: boolean) => void;
   currentCorpus: CorpusInfo | null;
@@ -93,13 +90,11 @@ export interface AppValue {
   ingestBusy: boolean;
   runCorpusIngest: (id: string) => Promise<void>;
   startCorpusChat: (id: string) => Promise<void>;
-  /** One library, or several (a personal library's references span up to six system libraries). */
   startResearch: (corpusId: string | string[], docIds: string[] | null, taskId: string, question: string) => Promise<void>;
   askInTask: (taskId: string, question: string) => Promise<void>;
   targetJobs: Record<string, string>;
   rememberTargetJob: (corpusId: string, jobId: string) => void;
 
-  /* tasks */
   tasks: TaskInfo[];
   tasksError: string;
   taskId: string;
@@ -110,19 +105,16 @@ export interface AppValue {
   upgradeTaskVersion: () => Promise<void>;
   startTask: (taskId: string) => Promise<void>;
   refreshTasks: () => Promise<void>;
-  /* 分析工作区: its conversation is an ordinary session marked origin "workspace" */
   openWorkspace: (corpus: string, docIds: string[], sessionId?: string, fresh?: boolean) => Promise<string[] | null>;
   setWorkspaceDocs: (docIds: string[]) => void;
   leaveWorkspace: () => void;
   askWorkspace: (question: string, task: string, corpus: string, docIds: string[]) => Promise<void>;
 
-  /* workspace / sessions */
   workspace: ReturnType<typeof useWorkspace>;
   activeTitle: string;
   sessionBusy: boolean;
   switchSession: (id?: string, task?: string) => Promise<void>;
 
-  /* chat */
   turns: Turn[];
   busy: boolean;
   status: string;
@@ -133,12 +125,10 @@ export interface AppValue {
   options: Options;
   setOptions: Dispatch<SetStateAction<Options>>;
   send: (regenerate?: boolean, override?: SendOverride) => Promise<void>;
-  /** P10b: which answer the next question continues; cleared when it is sent. */
   replyTarget: ReplyTarget | null;
   setReplyTarget: (target: ReplyTarget | null) => void;
   regenerateAt: (index: number) => Promise<void>;
   setTurnReport: (index: number, report: import("./api").ReportInfo) => void;
-  /** W3-B: save a completed answer as a traceable artifact linked to its run. */
   saveAnswerArtifact: (runId: string, markdown: string, title?: string) => Promise<void>;
   stop: () => void;
   editing: EditState;
@@ -151,16 +141,11 @@ export interface AppValue {
   copyQuestion: (question: string) => Promise<void>;
   startedTick: number;
 
-  /* sources & preview */
   handleOpenSource: (source: Source, n: number) => void;
   openDocument: (docId: string, page?: number) => void;
   limitScope: (ids: string[] | null) => void;
 
 
-
-
-
-  /* export */
 }
 
 const AppContext = createContext<AppValue | null>(null);
@@ -171,11 +156,6 @@ export function useApp(): AppValue {
   return value;
 }
 
-/**
- * The work context: libraries, tasks, the conversation and its session, and the handlers that change
- * them. Pages read it through `useApp()`; where things are shown on the page is layout.tsx's
- * (`useLayout()`, upgrade plan F2), which this provider sits inside.
- */
 export function AppProvider({ children }: { children: ReactNode }) {
   const { role } = useAuth();
   const navigate = useNavigate();
@@ -185,7 +165,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const rememberTargetJob = (corpus: string, job: string) => setTargetJobs((current) => ({ ...current, [corpus]: job }));
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
-  // P10b: the answer this next question follows up on; a reply clears it once it is sent.
   const [replyTarget, setReplyTarget] = useState<ReplyTarget | null>(null);
   const returnFromWorkspace = useRef("");
   const [busy, setBusy] = useState(false);
@@ -210,8 +189,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [corpusId, setCorpusId] = useState("");
   const [corpusConfirmed, setCorpusConfirmed] = useState(false);
   const [corpusIds, setCorpusIds] = useState<string[]>([]);
-  // query 2026-1013 2012: every new conversation chooses its library from the question; choosing one by
-  // hand keeps it for this conversation only and is not remembered as a preference.
   const [autoCorpus, setAutoCorpus] = useState(true);
   const [ingestBusy, setIngestBusy] = useState(false);
   const [options, setOptions] = useState<Options>({ allowed_doc_ids: null });
@@ -291,8 +268,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }
   const { corpora, error: corporaError, loaded: corporaLoaded, refresh: refreshCorpora } = useCorpora(connected);
-  // With nothing chosen yet, start on the library with the most material, not the first by name
-  // (前端审查 A4); later sessions keep whatever was used last.
   const fullest = corpora.filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0] ?? null;
   const currentCorpus = corpusId
     ? corpora.find((c) => c.id === corpusId) ?? null
@@ -412,12 +387,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   async function send(regenerate = false, override?: SendOverride) {
-    // P10b: a pending 追问 makes this send a follow-up. The conversation simply continues — the same
-    // history, the same scope — and the turn additionally names the answer it is about, so the model
-    // knows which earlier reply "it" refers to. Clearing the target here keeps one path only.
     const replyTo = override?.replyTo ?? (regenerate ? null : replyTarget);
     if (!override && replyTarget) setReplyTarget(null);
-    // Auto library: rank libraries by the question, switch on a clear match, then send there.
     if (autoCorpus && !regenerate && !override && options.allowed_doc_ids === null && input.trim() && !controller.current && workspace.isSaved()) {
       const question = input.trim();
       try {
@@ -431,7 +402,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
         if (!best) showToast(`未能判断问题对应的资料库，沿用${current}`);
       } catch {
-        // Routing is a convenience; the answer still comes from the current scope, which is said plainly.
         showToast(`自动选择资料库暂不可用，本次沿用${corpora.find((c) => c.id === corpusIds[0])?.name ?? "当前资料库"}`);
       }
     }
@@ -467,8 +437,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setError("原限定范围中已没有所选资料；请重新选择资料，或明确选择全部文档。");
       return;
     }
-    // task_id is sent with chat; task4 goes through intake (parameter collection, no report body).
-    // Requests use the explicit conversation scope, independently of browsing.
     const effectiveOptions: Options = {
       ...scope, task_id: requestTaskId, task_version: requestTaskVersion,
       web_snapshot_ids: scope.web_snapshot_ids ?? [],
@@ -479,7 +447,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const turn = regenerate
       ? regenerateTurn(history[history.length - 1], history.slice(0, -1))
       : { ...newTurn(question, history, effectiveOptions), ...(replyTo ? { replyTo } : {}) };
-    // A replay carries its original turn scope; ordinary sends use the current session scope.
     const requestOptions: ChatRequestOptions = {
       ...turn.options,
       task_id: requestTaskId,
@@ -488,12 +455,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       corpus_id: corpusOptions.corpus_id,
       corpus_ids: corpusOptions.corpus_ids,
       web_snapshot_ids: scope.web_snapshot_ids ?? [],
-      // W3-A: the snapshot records the session and the client-visible defaults; the server still
-      // resolves and stores the authoritative effective corpus/doc scope.
       session_key: workspace.active || undefined,
-      // P10b: the server validates the run and the quote; the client only names them.
       ...(replyTo ? { reply_to: { run_id: replyTo.runId, index: replyTo.index, quote: replyTo.quote } } : {}),
-      // Absent means "whatever this task defaults to"; only an explicit choice travels.
       ...(typeof scope.thinking === "boolean" ? { thinking: scope.thinking } : {}),
       run_context: {
         resource_policy: scope.web_snapshot_ids?.length ? "local_plus_urls" : "local_only",
@@ -519,8 +482,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ? [...history, turn]
           : [...old, turn],
     );
-    // The question is kept at once: the answer now outlives the page (card B1), and a page closed a
-    // moment after 发送 must not lose the question the server is answering.
     void workspace.saveNow(latestTurns.current, options).catch(() => undefined);
     const update = (apply: (turn: Turn) => Turn) =>
       replaceTurns((old) => old.map((t, i) => (i === old.length - 1 ? apply(t) : t)));
@@ -542,8 +503,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         const elapsedMs = performance.now() - start;
         update((t) => stopTurn(t, request.signal.aborted, elapsedMs));
-        // B4: a run-conflict 409 (reused run_id) arrives as a plain string detail and is shown
-        // verbatim; recovery is a fresh send, which always generates a new run_id (regenerateTurn).
         const missingCorpus = e instanceof ApiError && typeof e.detail === "object" && e.detail !== null &&
           "missing" in e.detail && e.detail.missing === true;
         if (missingCorpus) {
@@ -574,7 +533,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   function stop() {
-    // Leaving the page no longer stops an answer (card B1), so 停止 has to tell the server.
     const turn = latestTurns.current.at(-1);
     if (turn && turn.outcome === "running") {
       resumed.current.add(turn.runId);  // stopped on purpose: not picked up again
@@ -583,11 +541,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     controller.current?.abort();
   }
 
-  /**
-   * An answer keeps being written after its page closes (user, 2026-10-20). Opening the session again
-   * picks it up: live if it is still being written, complete if it finished meanwhile. The turn is
-   * only replaced once the server sends something, so an answer it no longer has stays as it was.
-   */
   async function resumeAnswer(target: Turn) {
     if (controller.current || resumed.current.has(target.runId)) return;
     resumed.current.add(target.runId);
@@ -619,14 +572,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     if (started) await workspace.saveNow(latestTurns.current, options).catch(() => undefined);
   }
-  // Keyed on the session's last turn: a session's turns arrive after the session itself is chosen.
   const lastTurn = turns.at(-1);
   useEffect(() => {
     if (!workspace.loaded || !lastTurn || lastTurn.complete || lastTurn.outcome !== "interrupted" || lastTurn.runId.startsWith("legacy-")) return;
     void resumeAnswer(lastTurn);
   }, [workspace.active, workspace.loaded, lastTurn?.runId, lastTurn?.outcome]);
 
-  /** Regenerate the answer at `index`; later turns are dropped (they depended on it). */
   async function regenerateAt(index: number) {
     const current = latestTurns.current;
     const target = current[index];
@@ -689,7 +640,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }
 
   async function switchSession(id?: string, task?: string, corpus?: string, version?: number) {
-    // A conversation held in 分析工作区 reopens there, with the materials it was asked about.
     const saved = id ? workspace.sessions.find((s) => s.id === id) : undefined;
     if (saved?.data.origin === "workspace" && saved.data.corpus_id) {
       void navigate(`/library/${encodeURIComponent(saved.data.corpus_id)}/documents?workspace=1&session=${encodeURIComponent(saved.id)}`);
@@ -772,11 +722,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setError("该资料库目录不可用，请先重新关联");
       return;
     }
-    // Card chat starts a separate session; changing the current scope would rewrite the existing conversation.
     await switchSession(undefined, undefined, id);
   }
 
-  /** Click-to-ask: fill the composer; a different task starts a new session on the same corpora. */
   async function askInTask(task: string, question: string) {
     if (task === taskId) { setInput(question); return; }
     const keep = corpusIds;
@@ -785,7 +733,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await settleActiveRun();
       await workspace.saveNow(latestTurns.current, options);
       await workspace.select(undefined, task, keep[0]);
-      // With no library chosen yet the new conversation chooses one from the question as usual.
       if (keep.length) await workspace.saveCorpusSelection(keep[0], true, keep, { allowed_doc_ids: null });
       setEditing(null);
       setInput(question);
@@ -797,11 +744,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  /**
-   * Make the analysis workspace's conversation the active session (query 2026-1020 1719): the one named
-   * by `sessionId`, the current one if it is an untouched workspace conversation on this library, or a
-   * new one. Returns the materials a reopened conversation was asked about, null otherwise.
-   */
   async function openWorkspace(corpus: string, docIds: string[], sessionId?: string, fresh = false) {
     const saved = sessionId ? workspace.sessions.find((s) => s.id === sessionId && s.data.origin === "workspace") : undefined;
     const current = workspace.sessions.find((s) => s.id === workspace.active);
@@ -820,7 +762,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       returnFromWorkspace.current = latestTurns.current.length ? workspace.active : "";
       await workspace.select(undefined, "task1", corpus, undefined, "workspace");
-      // Not saved until the first question: opening the panel must not leave empty conversations behind.
       setOptions({ allowed_doc_ids: docIds.length ? docIds : null });
       setError("");
       return null;
@@ -829,14 +770,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  /** Closing the panel without asking anything puts back the conversation 对话工作台 had before. */
   function leaveWorkspace() {
     const previous = returnFromWorkspace.current;
     returnFromWorkspace.current = "";
     if (previous && !latestTurns.current.length && !controller.current) void workspace.select(previous);
   }
 
-  /** The ticked materials are the scope of the next question; earlier turns keep their own. */
   function setWorkspaceDocs(docIds: string[]) {
     setOptions((old) => ({ ...old, allowed_doc_ids: docIds.length ? [...new Set(docIds)] : null }));
   }
@@ -893,7 +832,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     const corpusId = source.corpus_id || effectiveCorpusId || "";
     try {
-      // Citation identity belongs to its source corpus; never infer kind or reuse another library's list.
       const items = await fetchDocuments(corpusId, { failure: "无法读取引用所属资料库" });
       const doc = items.find((item) => item.doc_id === source.doc_id);
       if (!doc) throw new Error("引用文档已移除或尚未完成索引");
@@ -985,8 +923,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       let newFiles = 0;
       let changedFiles = 0;
       let failures = 0;
-      // Sequential by design: reuse the per-corpus server job and its lock; attach to a job that
-      // is already running instead of starting a duplicate. Never widen scope on one failure.
       for (const [index, item] of targets.entries()) {
         setStatus(`正在处理 ${item.name}（${index + 1}/${targets.length}）…`);
         try {
@@ -1128,8 +1064,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openDocument,
       limitScope: (ids) => updateOptions((o) => ({ ...o, allowed_doc_ids: ids })),
       }),
-    // The handlers close over the latest state on every render; rebuilding the value
-    // keeps consumers in sync (the app is small enough that this is cheap).
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       layout,

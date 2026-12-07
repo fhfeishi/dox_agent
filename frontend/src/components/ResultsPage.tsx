@@ -19,7 +19,6 @@ type State = typeof STATES[number][0];
 const KIND_TONE = { analysis: "sky", review: "lav", intelligence: "mint" } as const;
 const KIND_LABEL: Record<Kind, string> = { analysis: "存量分析", review: "资料审查", intelligence: "情报分析" };
 const STATUS_LABEL: Record<string, string> = { completed: "已完成", draft: "草稿", failed: "未完成", generating: "生成中", running: "审查中", queued: "排队中" };
-// What produced a report, in 存量分析's task names; 领域分析 is a 专项报告 exported from 资料库预览 (query 2026-1023 1044).
 const TASK_LABEL: Record<string, string> = { task1: "精准问答", task2: "对比分析", task3: "技术研判", task4: "专项报告", period_summary: "工作总结" };
 const TEMPLATE_TAG: Record<string, string> = { domain_analysis: "领域分析" };
 export function reportTag(item: Pick<ArtifactSummary, "type" | "task_id" | "template_id">): string {
@@ -27,7 +26,6 @@ export function reportTag(item: Pick<ArtifactSummary, "type" | "task_id" | "temp
   return [TASK_LABEL[item.task_id], TEMPLATE_TAG[item.template_id]].filter(Boolean).join(" · ");
 }
 
-/** One report in the list, whichever tool produced it. */
 type Row = {
   key: string; kind: Kind; title: string; detail: string; status: string; date: string;
   corpusIds: string[]; artifact?: ArtifactSummary; runId?: string; author?: string;
@@ -44,16 +42,6 @@ const reviewRow = (run: ReviewRun): Row => ({
   corpusIds: run.request.corpus_ids ?? [], runId: run.id, author: run.created_by,
 });
 
-/**
- * 成果 (query 2026-1015 1553): a page of its own for every generated report, replacing the 成果 view
- * squeezed into the right-hand panel. Counts by kind first, then what is still being produced, the
- * report list (by kind, title, source library; recycle bin last). The rolling period summary is the
- * page's second view, so it no longer trails every list (query 2026-1015 1639); both fit any width.
- * Each account sees the reports it generated and the answers it saved (query 2026-1023 1044, replacing
- * 2026-1014 1516's one list for everyone); the administrator can switch to every account's. Analysis and
- * intelligence reports open in the right-hand preview for reading, editing and export; a review report
- * opens on its review page.
- */
 export function ResultsPage() {
   const { username, role } = useAuth();
   const { corpora } = useApp();
@@ -63,9 +51,7 @@ export function ResultsPage() {
   const [search, setSearch] = useSearchParams();
   const scope: Scope = role === "admin" && search.get("scope") === "all" ? "all" : "mine";
   const totals = useQuery(resultsSummaryQuery(scope));
-  // Reports and the period summary are two views of the page (query 2026-1015 1639).
   const view = search.get("view") === "period" ? "period" : "reports";
-  // URL filters are committed synchronously so rapid typing/selection cannot overwrite a pending filter.
   const filter = (values: Record<string, string>) => setSearch((old) => {
     const next = new URLSearchParams(old);
     for (const [key, value] of Object.entries(values)) {
@@ -133,15 +119,12 @@ export function ResultsPage() {
   const open = (row: Row) => row.runId ? void navigate(`/review/runs/${encodeURIComponent(row.runId)}?return=${encodeURIComponent("/results?" + search.toString())}`)
     : showInspector({ kind: "artifact", artifactId: row.key });
   const link = "text-body text-[var(--link)] hover:underline disabled:opacity-40";
-// Records with the same title and the same day are otherwise indistinguishable: "技术背景分析" twice on
-// 2026-10-08, "自然科学基金-AI与医疗" five times. The time of day is what tells them apart.
 const stamp = (iso: string) => {
   const at = new Date(iso);
   if (Number.isNaN(at.getTime())) return iso.slice(0, 10);
   return `${at.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" })} ${at.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}`;
 };
 
-  // The page scrolls on its own, like the other pages: the app frame is one screen high (query 2026-1015 1700).
   return <main className="min-h-0 flex-1 overflow-y-auto">
   <div className="@container mx-auto w-full max-w-[var(--page-max)] space-y-5 px-5 py-7 sm:px-8">
     <header className="flex flex-wrap items-center gap-x-4 gap-y-2">

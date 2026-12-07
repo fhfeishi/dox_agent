@@ -28,22 +28,17 @@ from .store import AccessStore
 
 ADMINS = (("admin-sys", "sys"), ("admin-aut", "aut"), ("admin-saf", "saf"))
 
-# 试点账户：给真实的人一个能登录的测试身份。admin 有旧账户就不动它。
 PILOTS = (
-    # 领导是部门级，不挂科室（2026-12-07）。
     ("owner", "leader", "robot", None),
     ("user", "member", "robot", "perceive"),
     ("admin", "member", "robot", "perceive"),
 )
 
-# 资料库目录名 -> 部门 id。与 src/agent/config.PILOT_CORPORA 一致，但这里不导入 settings，
-# 好让初始化能在不读 .env 的情况下被测试单独调用。
 LIBRARIES = {
     "自然科学基金-AI与机器人自动化": "robot",
     "自然科学基金-AI与医疗": "medical",
 }
 
-# lineage.json 的一级分类 -> 科室。一个项目按出现最多的分类落到一个科室。
 CATEGORY_SECTION = {
     "robot": {
         "计算机视觉与感知": "perceive", "传感与检测": "perceive",
@@ -64,7 +59,6 @@ CODE = re.compile(r"^\d{4}_\d{4}_([A-Za-z0-9]+)_")
 DEFAULT_PASSWORD = "123456"
 
 
-# ---------------------------------------------------------------- 读取资料库
 def dominant_from_categories(library: Path, mapping: dict[str, str]) -> dict[str, str]:
     """项目批准号 -> 科室 id，按 lineage.json 里出现最多的一级分类判定。"""
     path = library / "lineage.json"
@@ -115,7 +109,6 @@ def labelled_documents(store: AccessStore) -> set[str]:
         return {row[0] for row in db.execute("SELECT doc_id FROM doc_labels")}
 
 
-# ---------------------------------------------------------------- 初始化
 def ensure_admins(store: AccessStore, accounts, *, password: str = DEFAULT_PASSWORD) -> list[str]:
     """三个管理员：缺的建，角色不对的纠正。返回实际动过的用户名。
 

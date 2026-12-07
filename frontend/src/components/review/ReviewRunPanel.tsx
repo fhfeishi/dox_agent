@@ -16,7 +16,6 @@ export function ReviewRunPanel() {
     window.addEventListener("focus", load);
     return () => { active = false; window.removeEventListener("focus", load); };
   }, []);
-  // Keep the list current only while something is under review (节点审查 C1).
   const reviewing = runs.some((run) => run.status === "queued" || run.status === "running");
   useEffect(() => {
     if (!reviewing) return;

@@ -12,17 +12,6 @@ import { usePanZoom } from "./usePanZoom";
 import { PanZoomControls } from "./PanZoomControls";
 import { Button } from "../ui";
 
-/**
- * 02 技术谱系总览 as a radial road map (query 2026-1022 1606): 人工智能 at the centre, then each library,
- * its technology systems, research directions, themes and finally the projects, one ring further out
- * per level. A click grows a node's children out of it, a second click folds only that branch back. Roads are as wide as the technology they carry and take their library's colour (the
- * same hues as the 首页 banner); a node's fill is its mean maturity. Hovering lights the road back to
- * the centre; the path bar above names where you are and opens its details on the right.
- *
- * Nodes open independently. A blank-space double click explicitly enables/disables canvas input;
- * node clicks never enable wheel capture. A separate large viewport shares expansion and detail
- * routes while preserving the embedded camera and page position.
- */
 
 type Kind = "root" | "library" | "system" | "direction" | "theme" | "project" | "more";
 type Node = {
@@ -30,7 +19,6 @@ type Node = {
   library: string; children: Node[]; expandable: boolean; project?: TreeProject; hidden?: TreeProject[]; unplaced?: boolean;
 };
 const PROJECTS_SHOWN = 12;
-// Outer labels are cut to this many characters; the full name is in the hover card and the path bar.
 const LABEL_CHARS = 10;
 const short = (name: string) => name.replace(/^(自然科学基金-)?AI与/, "");
 
@@ -61,7 +49,6 @@ function build(data: DomainsOverview, trees: Map<string, DomainTree>, open: Set<
             maturity: theme.maturity, library: domain.id, children: [], expandable: theme.projects.length > 0 };
           dir.children.push(th);
           if (!open.has(tid)) continue;
-          // A theme shows its first projects; its 另 N 个 node opens the rest in place (query 2026-1022 1706).
           const all = full.has(tid);
           for (const project of all ? theme.projects : theme.projects.slice(0, PROJECTS_SHOWN)) {
             th.children.push({ id: `${tid}/${project.id}`, parent: tid, kind: "project", name: project.title, plain: "", items: 1,
@@ -80,23 +67,15 @@ function build(data: DomainsOverview, trees: Map<string, DomainTree>, open: Set<
 
 type Placed = { node: Node; x: number; y: number; angle: number; r: number; span: number };
 const DEPTH: Record<Kind, number> = { root: 0, library: 1, system: 2, direction: 3, theme: 4, project: 5, more: 5 };
-// Screen pixels: from the centre to the libraries, and from the end of a name to its children's ring.
 const FIRST_RING = 170, ROAD = 56;
 
-/** Drawn radius of a node (map units): the centre, project dots, or by technology count. */
 function nodeRadius(n: Node, maxItems: number) {
   return n.kind === "root" ? 34 : n.kind === "project" || n.kind === "more" ? 4.5 : 5 + Math.sqrt(n.items / maxItems) * 22;
 }
 const textWidth = (text: string, size: number) => [...text].reduce((w, c) => w + (c.charCodeAt(0) < 128 ? 0.58 : 1), 0) * size;
-/** An open node keeps its whole name; a leaf is cut to LABEL_CHARS (hover card and path bar show it whole). */
 const nameOf = (n: Node) => n.children.length || n.name.length <= LABEL_CHARS ? n.name : `${n.name.slice(0, LABEL_CHARS - 1)}…`;
 const nameSize = (n: Node, font: number) => (n.kind === "library" ? font * 1.05 : font);
 
-/**
- * Ring radii by depth, in screen pixels at zoom 1. Every name runs outwards along its spoke, and a
- * ring starts where the longest name of the open nodes on the ring inside it ends, plus a road: an
- * open branch continues after its parent's last character. `push` moves every ring further out.
- */
 function ringRadii(root: Node, font: number, maxItems: number, push: number) {
   const rings = [0, FIRST_RING + push];
   for (let level = root.children, d = 1; ; d++) {
@@ -107,16 +86,11 @@ function ringRadii(root: Node, font: number, maxItems: number, push: number) {
   }
 }
 
-/** The arc a subtree's names need: one line of text over its radius per shown name. */
 function need(n: Node, rings: number[], line: number): number {
   const own = n.kind === "root" ? 0 : line / rings[DEPTH[n.kind]];
   return Math.max(own, n.children.reduce((s, c) => s + need(c, rings, line), 0));
 }
 
-/**
- * Radial layout: a branch's arc is the sum of its names' needs, scaled so the whole tree fills the
- * circle, so each name gets the same clearance from its neighbours whichever branches are open.
- */
 function place(root: Node, rings: number[], line: number) {
   const out = new Map<string, Placed>();
   const walk = (n: Node, from: number, to: number) => {
@@ -134,12 +108,6 @@ function place(root: Node, rings: number[], line: number) {
   return out;
 }
 
-/**
- * Spreads outwards rather than shrinking or hiding (query 2026-10-26): the map keeps one screen
- * scale, so opening a branch never makes what is already there smaller. Rings move further out
- * until the names' arcs fit the circle and every name can be placed apart; the frame then grows to
- * hold the drawing. Selection does not take part, so a click never moves the map.
- */
 function arrange(root: Node, font: number, maxItems: number) {
   const line = font * 1.3;
   let count = 0;
@@ -155,7 +123,6 @@ function arrange(root: Node, font: number, maxItems: number) {
   return { rings, layout };
 }
 
-/** The part of the map a layout draws on, names included. */
 function extent(layout: Map<string, Placed>, maxItems: number, font: number) {
   let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
   for (const p of layout.values()) {
@@ -170,7 +137,6 @@ function extent(layout: Map<string, Placed>, maxItems: number, font: number) {
 
 type Label = { text: string; bold: boolean };
 type Box = { x: number; y: number; w: number; h: number; a: number };
-/** Separating-axis test for two rotated rectangles (centre, half sizes, angle). */
 function overlaps(p: Box, q: Box) {
   for (const a of [p.a, p.a + Math.PI / 2, q.a, q.a + Math.PI / 2]) {
     const ux = Math.cos(a), uy = Math.sin(a);
@@ -180,12 +146,6 @@ function overlaps(p: Box, q: Box) {
   return true;
 }
 
-/**
- * Checks that names stay apart, like a map: they go down in priority order (the active path,
- * libraries, open nodes, the active node's children, then inner rings first) along their spokes, and
- * a leaf whose name would cover another tries a short form. The layout spreads until all fit at zoom
- * 1, so dropping a name is only a safeguard; `size` is the text size in map units.
- */
 function fitLabels(layout: Map<string, Placed>, maxItems: number, size: number, path: Set<string>, active: string) {
   const out = new Map<string, Label>(), placed: Box[] = [];
   const nodes = [...layout.values()].filter((p) => p.node.kind !== "root");
@@ -209,7 +169,6 @@ function fitLabels(layout: Map<string, Placed>, maxItems: number, size: number, 
   return out;
 }
 
-/** A curved road between rings: leaves the parent along its own angle, arrives along the child's. */
 type Spot = { x: number; y: number; angle: number; r: number };
 function road(a: Spot, b: Spot) {
   const mid = (a.r + b.r) / 2;
@@ -237,7 +196,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
   const [detailTarget, setDetail] = useState<Node | null>(null);
   const detailContent = useRef<HTMLDivElement>(null);
   const overview = useQuery({ ...libraryOverviewQuery() });
-  // A library's deeper levels are read only once it is opened.
   const libs = data.domains.filter((d) => open.has(d.id)).map((d) => d.id);
   const queries = useQueries({ queries: libs.map((id) => domainTreeQuery(id)) });
   const trees = new Map<string, DomainTree>();
@@ -246,7 +204,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
 
   const root = useMemo(() => build(data, trees, open, full), [data, open, full, treeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 在技术谱系中看 from 03: open that library (and system), make it the active branch, bring it into view.
   useEffect(() => {
     if (!reveal) return;
     const sid = reveal.system ? `${reveal.library}/${reveal.system}` : "";
@@ -256,10 +213,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [reveal?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /**
-   * Opens what sits under the active node, one step short of a wall of labels: a system shows its
-   * directions and themes, a direction its themes and their first projects, a theme all its projects.
-   */
   function expandBranch(id: string) {
     const node = layout.get(id)?.node;
     const tree = node ? trees.get(node.library) : undefined;
@@ -281,7 +234,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     setFull((old) => new Set([...old, ...themes]));
   }
   const [font, setFont] = useState(14);
-  // The embedded frame: its width, and its default height (the CSS --lineage-h).
   const [frame, setFrame] = useState({ width: 1100, height: 700 });
   const maxItems = Math.max(...data.domains.map((d) => d.items));
   const arranged = useMemo(() => arrange(root, font, maxItems), [root, font, maxItems]);
@@ -290,7 +242,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
   const hue = (library: string) => (overview.data && library ? libraryColor(overview.data, library) : "var(--terrain-dot)");
 
 
-  // Expansion belongs to each node. Folding a parent hides, but remembers, its descendants.
   function toggle(node: Node) {
     setActive(node.id);
     if (node.kind === "project") { showDetail(node); return; }
@@ -307,17 +258,14 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
   const lit = hover ? lineage(hover) : null;
   const path = [...lineage(active)].reverse().map((id) => layout.get(id)?.node).filter(Boolean) as Node[];
 
-  // The two viewports share data/expansion, but have independent display coordinates.
   const svg = useRef<SVGSVGElement>(null);
   const largeSvg = useRef<SVGSVGElement>(null);
   const focusOn = useRef("");
-  // The square map is fitted to the shorter side of the frame: that side sets the scale.
   const [largeFrame, setLargeFrame] = useState({ width: 1100, height: 1100 });
   useEffect(() => {
     const measure = () => {
       if (svg.current) setFrame((old) => {
         const width = svg.current!.getBoundingClientRect().width || old.width;
-        // One drawing height for the three charts (query 2026-11-03 1630); see --atlas-chart-h.
         const height = chartHeight(document.documentElement) || 680;
         return width === old.width && height === old.height ? old : { width, height };
       });
@@ -333,11 +281,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     addEventListener("resize", measure);
     return () => { observer.disconnect(); removeEventListener("resize", measure); };
   }, [large]);
-  /**
-   * The embedded frame keeps one screen scale and grows to hold the drawing. It stays centred on 人工智能
-   * while the drawing fits around it, and otherwise follows the drawing; only a drawing wider than the
-   * frame is scaled down, just enough to fit.
-   */
   const target = useMemo(() => {
     const box = extent(layout, maxItems, font), pad = 24;
     const scale = Math.min(1, frame.width / (box.right - box.left + 2 * pad));
@@ -346,11 +289,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     return { left: from(box.left, box.right, width), top: from(box.top, box.bottom, height), width, height, scale };
   }, [layout, maxItems, font, frame]);
 
-  /**
-   * One motion for every change: nodes travel along their rings and outwards (polar), new ones from
-   * their parent's spot, while rings, roads, the frame height and the view move with them, 520 ms with
-   * an ease-out. An interrupted motion continues from where it is. Reduced motion jumps to the end.
-   */
   type Drawn = { pos: Map<string, { r: number; a: number }>; rings: number[]; view: typeof target };
   const drawnRef = useRef<Drawn | null>(null);
   const [drawn, setDrawn] = useState<Drawn | null>(null);
@@ -388,12 +326,10 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     const q = now.pos.get(id) ?? { r: layout.get(id)?.r ?? 0, a: layout.get(id)?.angle ?? 0 };
     return { x: Math.cos(q.a) * q.r, y: Math.sin(q.a) * q.r, angle: q.a, r: q.r };
   };
-  // The large view shows the same part of the map, fitted to the window.
   const largeScale = Math.min(largeFrame.width / now.view.width, largeFrame.height / now.view.height);
   const bounds = { left: target.left, right: target.left + target.width, top: target.top, bottom: target.top + target.height };
   const pan = usePanZoom(svg, bounds, engaged && !large);
   const largePan = usePanZoom(largeSvg, bounds, large);
-  // Only an explicit reveal from 03 moves the camera; opening another branch keeps the context.
   useEffect(() => {
     const id = focusOn.current;
     if (!id) return;
@@ -402,8 +338,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     const map = large ? largePan : pan;
     if (!p || p.node.kind === "root") { map.glideTo({ x: 0, y: 0, k: 1 }); return; }
     const k = { library: 1.25, system: 1.6, direction: 2, theme: 2.4, project: 2.4, more: 2.4, root: 1 }[p.node.kind];
-    // Centre between the node and the ring of its children, so the new fan is in view.
-    // A fitted frame is not centred on the map origin; its own centre is the target.
     const reach = (p.r + (arranged.rings[DEPTH[p.node.kind] + 1] ?? p.r + 150)) / 2;
     const cx = target.left + target.width / 2, cy = target.top + target.height / 2;
     map.glideTo({ x: cx - Math.cos(p.angle) * reach * k, y: cy - Math.sin(p.angle) * reach * k, k });
@@ -493,7 +427,6 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
   const loading = queries.some((q) => q.isLoading);
   const nodes = [...layout.values()];
   const onPath = new Set(path.map((n) => n.id));
-  // Name placement depends on the scale only, so it is recomputed on zoom but not on hover.
   const embeddedNames = useMemo(() => fitLabels(layout, maxItems, font / target.scale / pan.view.k, onPath, active),
     [layout, font, target.scale, pan.view.k, active]); // eslint-disable-line react-hooks/exhaustive-deps
   const largeNames = useMemo(() => large ? fitLabels(layout, maxItems, font / largeScale / largePan.view.k, onPath, active) : new Map<string, Label>(),
@@ -525,14 +458,12 @@ export function LineageRoads({ data, reveal }: { data: DomainsOverview; reveal?:
     const px = 1 / (isLarge ? largeScale : now.view.scale) / view.k;
     const line = font * px;
     const names = isLarge ? largeNames : embeddedNames;
-    // An open node's children fork from the end of its name, so the name reads on a clear stretch of road.
     function fork(id: string): Spot {
       const at = spot(id), n = layout.get(id)?.node, chosen = names.get(id);
       if (!n || n.kind === "root" || !chosen) return at;
       const d = nodeRadius(n, maxItems) + 0.4 * line + textWidth(chosen.text, chosen.bold ? line * 1.05 : line) + 4 * px;
       return { x: at.x + Math.cos(at.angle) * d, y: at.y + Math.sin(at.angle) * d, angle: at.angle, r: at.r + d };
     }
-    // Every name runs outwards along its spoke, turned upright on the left half.
     function label(n: Node, angle: number, r: number) {
       const chosen = names.get(n.id);
       if (!chosen) return null;

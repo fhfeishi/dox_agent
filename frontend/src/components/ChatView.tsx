@@ -146,9 +146,6 @@ export function ChatView() {
     };
   }, [exportOpen]);
 
-  // 存量分析 ▾ and 任务模版 open a task here (/chat?task=task2, query 2026-1020 1719): a new session with
-  // that task and its 点选提问 presets, then its walkthrough. An empty session of the same task is
-  // reused, and the parameter is dropped so a reload does not open yet another session.
   const [search, setSearch] = useSearchParams();
   const wanted = search.get("task");
   const [guideTask, setGuideTask] = useState<string | null>(null);
@@ -158,11 +155,9 @@ export function ChatView() {
     setSearch((old) => { const next = new URLSearchParams(old); next.delete("task"); return next; }, { replace: true });
     if (!tasks.some((item) => item.id === wanted)) return;
     const reuse = activeTask?.id === wanted && !turns.length;
-    // An untouched session left behind (no question asked) would only add another “新会话” to the list.
     const previous = workspace.sessions.find((item) => item.id === workspace.active);
     const untouched = previous && !previous.data.turns?.length && !turns.length ? previous.id : null;
     void (reuse ? Promise.resolve() : startTask(wanted)).then(async () => {
-      // Only once the task's own session is the active one (startTask can refuse, e.g. an archived task).
       let now: string | null = null;
       try { now = localStorage.getItem("dox-agent-session"); } catch { /* keep the old session */ }
       if (!reuse && untouched && now && now !== untouched) await workspace.remove(untouched).catch(() => undefined);
@@ -170,12 +165,9 @@ export function ChatView() {
     });
   }, [wanted, workspace.loaded, tasks.length]);
   const guided = guideTask ? tasks.find((item) => item.id === guideTask) : undefined;
-  // Only the four built-in tasks have a walkthrough; a custom task opens without one.
   const guideSteps = guided ? taskGuide(guided, DEFAULTS[guided.id]?.elements) : [];
   const { guidesSeen, seeGuide } = useAuth();  // the walkthrough covers the area's three-step card
 
-  // Follow a streaming answer only while the reader is at the bottom (query 2026-1020 1719: the
-  // page used to jump back down on every token, so nothing above could be read until it finished).
   const following = useRef(true);
   const [behind, setBehind] = useState(false);
   const turnCount = turns.length;

@@ -1,38 +1,20 @@
 import { useEffect, useState } from "react";
 import { accountLabel, fetchDevRoster, identityUrl, type DevAccount } from "./api";
 
-/**
- * DEV ONLY — 「登入另一个用户」：在用户卡片里列出账户，选一个就在新标签里登入它。
- *
- * 每个身份是独立子域名（w-<hash>.localhost:PORT），各自一个 Cookie 罐，所以当前这个身份
- * 不会被踢下线。已经在线的账户默认不可选：同一账户再开一个标签会互相顶掉，等于白开；
- * 确实要用同一账户时按「仍要打开」放行。
- *
- * 开关关闭时接口返回 404，这里渲染 null，用户卡片上就不会出现这一块。
- */
 export function IdentityMenu({ current, adminRole }: { current?: string; adminRole?: string | null }) {
   const [roster, setRoster] = useState<DevAccount[] | null>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    // 只给系统管理员：切换身份是开发调试动作，不该出现在普通成员的卡片里。
     if (adminRole !== "sys") return;
     void fetchDevRoster().then((value) => setRoster(value?.accounts ?? null));
   }, [adminRole]);
   if (adminRole !== "sys" || !roster?.length) return null;
 
   const usable = roster.filter((account) => !account.disabled);
-  // 当前身份不出现在任何列表里（它就在眼前），其余按是否已登录分两组。
   const others = usable.filter((account) => account.username !== current);
   const fresh = others.filter((account) => !account.signed_in);
   const online = others.filter((account) => account.signed_in);
 
-  /**
-   * 打开另一个身份（设计 §7.2.4，2026-12-04）。
-   *
-   * 已登录的账户**直接跳转到它已经在的那个标签**，不新开、不顶替：同一个 slug 的 window name
-   * 相同，`window.open` 就会复用那个标签。原来给的「仍要打开」会顶掉原标签，同一账户两个界面
-   * 抢一个 cookie，看起来像登录状态错乱。
-   */
   function launch(account: DevAccount) {
     window.open(identityUrl(account), account.slug);
     setOpen(false);

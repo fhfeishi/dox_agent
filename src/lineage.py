@@ -37,7 +37,6 @@ MAX_CATEGORIES = 8
 MAX_CHILDREN = 6
 MAX_THEMES = 6
 
-# In-process generation jobs: one per corpus, readable while running.
 _jobs: dict[str, dict] = {}
 
 
@@ -52,8 +51,6 @@ def items(library: dict) -> list[dict]:
             if item["name"] in seen:
                 continue
             seen.add(item["name"])
-            # Item ids derive from the item name, so the key adds the project: equal names in two
-            # projects are two leaves, not one.
             out.append({"id": f"{project['project_id']}|{item['id']}", "item_id": item["id"],
                         "name": item["name"], "desc": item.get("desc", ""),
                         "project_id": project["project_id"], "start": project.get("start_year"),
@@ -76,7 +73,7 @@ def _load(info) -> dict | None:
     except (OSError, UnicodeError, json.JSONDecodeError):
         return None
     if not isinstance(value, dict) or value.get("corpus_id") != info.id or "items" not in value:
-        return None  # files from the earlier route-only lineage are not this structure
+        return None
     return value
 
 
@@ -282,7 +279,6 @@ def _tree(categories: list[dict], entries: list[dict], placed: dict[str, dict]) 
             tree.append({"name": category["name"], "summary": category["summary"], "plain": category["plain"],
                          "children": children})
     if members.get(UNPLACED):
-        # Kept last and marked, never hidden: its size shows where the scheme does not fit yet.
         tree.append({"name": UNPLACED, "summary": "两轮归类后仍未归入上述体系的条目，如实列出，可逐条查看。",
                      "plain": "", "unplaced": True,
                      "children": [{"name": UNPLACED, "plain": "", "foundation": False,
@@ -296,7 +292,6 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
     if not entries:
         raise ValueError("本库还没有技术维度的整理条目，请先完成四维整理")
     job = _jobs[info.id] = {"status": "进行中", "done": 0, "total": len(entries), "started_at": datetime.now(UTC).isoformat()}
-    # Long structured replies: allow a slower single response instead of timing out and retrying.
     model = llm or model_for(settings, timeout=180)
     previous = await asyncio.to_thread(_load, info)
     scenes = await asyncio.to_thread(_scenes, info)
@@ -320,8 +315,6 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
             categories = _pin(categories, frame)
             if not categories:
                 raise ValueError("模型没有使用给定的技术体系")
-        # Application axis (query 2026-1009 1720): fields follow the scene hierarchy when it exists,
-        # stages are the domain's classic workflow steps; both are fixed for the whole placement.
         fields = [{"name": name, "plain": ""} for name in scenes] if scenes else _axis(raw, "fields", 8)
         stages = _axis(raw, "stages", 6)
         codes = _codes(categories)
@@ -331,14 +324,14 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
 
         async def place(batch: list[dict], retry: bool = False) -> None:
             nonlocal failed
-            for attempt in (1, 2):  # one retry: a slow or malformed reply should not drop the batch
+            for attempt in (1, 2):
                 try:
                     async with asyncio.timeout(settings.run_timeout):
                         reply = await model.ainvoke([SystemMessage(content=lineage_assign_instruction()),
                                                      HumanMessage(content=_batch_input(batch, categories, codes, retry,
                                                                                        fields, stages))])
                     found = _assignments(_json_object(reply.content), batch, codes, fields, stages)
-                    if retry:  # a second look may place an item, never un-place or re-rate one
+                    if retry:
                         found = {key: value for key, value in found.items() if value["theme"]}
                         for key, value in found.items():
                             first = placed.get(key, value)
@@ -348,7 +341,7 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
                     else:
                         placed.update(found)
                     break
-                except Exception as exc:  # noqa: BLE001 — timeout, bad JSON or provider error: only this batch is lost
+                except Exception as exc:
                     logger.warning("lineage batch attempt %s failed for %s: %s", attempt, info.id, exc)
             else:
                 failed += not retry
@@ -356,8 +349,6 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
 
         for start in range(0, len(batches), PARALLEL):
             await asyncio.gather(*(place(batch) for batch in batches[start:start + PARALLEL]))
-        # Second pass for items the first pass left out (query 2026-1009 1544: an "unclassified"
-        # trunk reads as a loose scheme to reviewers); what still does not fit stays listed.
         left = [e for e in entries if not (placed.get(e["id"]) or {}).get("theme")]
         retries = [left[i:i + BATCH] for i in range(0, len(left), BATCH)]
         for start in range(0, len(retries), PARALLEL):
@@ -373,7 +364,7 @@ async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
                                    if k in ("maturity", "basis", "field", "stage")}} for e in entries},
             "gaps": [f"{failed} 批条目归类失败，列入“{UNPLACED}”"] if failed else [],
         }
-    except Exception as exc:  # noqa: BLE001 — background job: every failure must end the job visibly
+    except Exception as exc:
         logger.warning("lineage generation failed for %s: %s", info.id, exc)
         error = ("技术谱系框架生成超时" if isinstance(exc, TimeoutError)
                  else str(exc) if isinstance(exc, ValueError) else f"模型调用失败（{type(exc).__name__}）")
@@ -400,8 +391,6 @@ async def read(info, library: dict) -> dict:
     base = {"corpus_id": info.id, "maturity_levels": MATURITY, **({"job": job} if job else {})}
     if not record:
         return {**base, "state": "missing", "branch": info.name, "categories": [], "items": {}, "gaps": []}
-    # Stale when the technique items changed, or when the scene hierarchy was rebuilt with other
-    # scene names than the fields this lineage was placed into (fields follow the scenes).
     scenes = await asyncio.to_thread(_scenes, info)
     reason = ("四维技术条目已变化" if record.get("fingerprint") != fingerprint(items(library))
               else "场景归纳已重新生成，应用领域需要随之更新"

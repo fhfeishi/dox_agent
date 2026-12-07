@@ -24,7 +24,7 @@ def require_readable(app, request: Request, doc_id: str) -> None:
 
 async def ensure_upload_rights(app, request: Request, find_corpus) -> None:
     """上传 / 改名 / 删除系统库文件：管理员，或本科室的资料管理成员（设计 §2）。"""
-    if request.state.user[1] == "admin":  # 旧 admin 账户仍可按管理员口径建库
+    if request.state.user[1] == "admin":
         return
     current, actor = store(app), profile(app, request)
     if current is None or actor is None or actor.is_admin:
@@ -42,7 +42,7 @@ def corpus_visible(current, actor, corpus_name: str) -> bool:
     """在架范围由 CORPORA_ENABLED 在扫描层决定；这里只做部门过滤。"""
     department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
     if department is None or actor is None or actor.is_admin or actor.department_id is None:
-        return True  # 没登记部门的库（测试库、临时库）不做部门过滤
+        return True
     return department == actor.department_id
 
 

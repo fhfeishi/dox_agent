@@ -2,7 +2,6 @@ import { Icon } from "./Icons";
 import { useApp } from "../store";
 import { useLayout } from "../layout";
 
-/** Bottom-center transient toast. */
 export function Toast() {
   const { toast } = useLayout();
   if (!toast) return null;
@@ -16,7 +15,6 @@ export function Toast() {
   );
 }
 
-/** Banner below the top bar (never over the navigation): connection lost or the corpus is still preparing / failed. */
 export function StatusBanner() {
   const { connected, ready, corpusReady, health, progress } = useApp();
   if (!connected || (ready && corpusReady)) return null;

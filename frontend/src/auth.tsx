@@ -1,10 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { fetchSession, login, logout as signOut, markGuideSeen, type Session } from "./authApi";
-// DEV-LOGIN: 登录页账户下拉；DOX_DEV_LOGIN 关闭时组件自身退回文本框。
 import { AccountSelect } from "./devlogin/AccountSelect";
 import type { Capability } from "./navigation";
 
-/** Roles choose the interface (query 2026-1013 1133): leader = lean leader view, admin = full + accounts, user = full. */
 export type Role = "admin" | "leader" | "user";
 type Auth = { logout: () => Promise<void>; username: string; role: Role; guidesSeen: string[];
   capabilities: Capability[]; seeGuide: (key: string) => void };
@@ -19,17 +17,12 @@ function rememberedLogin() {
     if (typeof value?.username === "string" && value.username.length <= 80)
       return { username: value.username, remember: value.remember !== false };
   } catch { /* Browser storage may be unavailable; signing in still works. */ }
-  // 默认值随一期权限一起改：三个管理员里第一个才是该先登的账户，
-  // 旧 "admin" 现在只是个未分配科室的试点账户（2026-12-03）。
   return { username: "admin-sys", remember: true };
 }
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [saved] = useState(rememberedLogin);
-  // ?u= 优先于「记住的账户」：身份标签页（登入另一个用户）打开的就是指定账户，
-  // 首帧就该是它。原来只用 localStorage 的值，先渲染成上一个账户再被异步改正，
-  // 看起来像「点了 user 却跳到 pm2」（2026-12-07 实机反馈）。
   const [username, setUsername] = useState(() => {
     if (typeof window === "undefined") return saved.username;
     return new URLSearchParams(window.location.search).get("u") || saved.username;

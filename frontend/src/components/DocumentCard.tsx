@@ -15,12 +15,6 @@ const time = (value: string) => {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString("zh-CN", { hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
 };
 
-/**
- * What a material is, before its text (upgrade plan F3b): its title, library, type and project years
- * first; size, pages, import time, state and version one click away. A field the record does not hold
- * says so instead of being guessed. The actions are the material's own, in one row: ask about it,
- * read it enlarged, download the original.
- */
 export function DocumentCard({ doc, page, corpusId }: { doc: DocumentInfo; page: number | null; corpusId: string }) {
   const { corpora } = useApp();
   const overview = useQuery(libraryOverviewQuery());
@@ -31,7 +25,6 @@ export function DocumentCard({ doc, page, corpusId }: { doc: DocumentInfo; page:
   const confirmed = project && project.identity_status === "identified" && !project.year_conflict && project.start_year;
   const extension = (doc.rel_path || doc.origin || "").split(".").pop()?.toLowerCase() ?? "";
   const type = TYPES[extension] ?? (doc.kind === "pdf" ? "PDF" : "文本");
-  // A document record may carry the absolute path it was imported from; the library lists files relative to its folder.
   const path = (doc.rel_path || doc.origin || "").replace(/\\/g, "/");
   const file = files.data?.files.find((item) => path === item.rel_path || path.endsWith("/" + item.rel_path));
   const unit = doc.kind === "pdf" ? "页" : "个文本块";

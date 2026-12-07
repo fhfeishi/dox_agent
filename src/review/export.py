@@ -8,7 +8,6 @@ from docx.shared import Cm, Pt, RGBColor
 from .presentation import LEVELS, present_report
 
 STATUS={'pass':'通过','pending':'待核实','na':'不适用'}
-# 修改建议 高 / 中 / 低 print in the report's red, amber and green, as on screen.
 LEVEL_COLOR={'high':'B42318','medium':'8A6100','low':'1E7A3C'}
 
 def mark(item):

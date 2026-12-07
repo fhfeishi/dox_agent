@@ -68,7 +68,6 @@ def _save(info, record: dict) -> None:
 
 def topics(library: dict) -> dict[str, dict[str, dict]]:
     """Extracted topic names per dimension, keyed by the normalized name used for matching."""
-    # Imported here: project_index imports targets, which imports reports, which imports this module.
     from .project_index import norm
 
     return {
@@ -239,7 +238,6 @@ def _validate(raw: dict, library: dict, info) -> tuple[list[dict], dict]:
                 drop("achievement", f"{scene_name} 下清单外的成果名称：{_text(raw_item.get('title'), 60)}")
                 continue
             title, topic = item
-            # An aspect may only cite this achievement's own evidence.
             answered = {aspect["aspect"] for aspect in (raw_item.get("aspects") or []) if isinstance(aspect, dict)}
             stages: dict[str, dict] = {}
             for aspect in (raw_item.get("aspects") if isinstance(raw_item.get("aspects"), list) else []):
@@ -270,7 +268,6 @@ def _validate(raw: dict, library: dict, info) -> tuple[list[dict], dict]:
             basis = raw_item.get("marker_basis") if isinstance(raw_item.get("marker_basis"), dict) else {}
             achievements.append({
                 "title": title, "summary": _text(raw_item.get("summary"), 300),
-                # Coverage count and representative project come from the index, never from the model.
                 "marker_basis": {"projects": topic["count"],
                                  "representative": titles.get(topic["project_ids"][0], "")
                                  if topic["project_ids"] else "",
@@ -307,7 +304,6 @@ async def synthesize(info, library: dict, settings, *, force: bool = False, llm=
             and previous.get("process", {}).get("status") == "已完成":
         return previous
 
-    # One long structured reply for the whole library: allow a slow response rather than fail at 60 s.
     model = llm or model_for(settings, timeout=180)
     deadline = asyncio.get_running_loop().time() + settings.run_timeout
     failure = ""
@@ -318,14 +314,13 @@ async def synthesize(info, library: dict, settings, *, force: bool = False, llm=
             scenes, coverage = await asyncio.to_thread(
                 _validate, _json_object(response.content), library, info)
             if scenes and not any(scene["achievements"] for scene in scenes) and topics(library)["成果"]:
-                # A reply that drops the whole outcome layer gets one corrective retry.
                 retry = await model.ainvoke(messages + [HumanMessage(content=(
                     "上次输出缺少全部 achievements。请按同样要求重新输出完整 JSON，"
                     "每个场景给出 3–5 项标志性成果，标题逐字取自成果主题清单。"))])
                 try:
                     again = await asyncio.to_thread(_validate, _json_object(retry.content), library, info)
                 except ValueError:
-                    again = ([], {})  # Keep the first, otherwise valid, reply.
+                    again = ([], {})
                 if any(scene["achievements"] for scene in again[0]):
                     scenes, coverage = again
     except TimeoutError:
@@ -334,7 +329,7 @@ async def synthesize(info, library: dict, settings, *, force: bool = False, llm=
     except ValueError as exc:
         failure = str(exc)
         scenes, coverage = [], {}
-    except Exception as exc:  # noqa: BLE001 — provider timeout or API error: record it, keep the previous version
+    except Exception as exc:
         failure = f"模型调用失败（{type(exc).__name__}）"
         scenes, coverage = [], {}
     record = {
@@ -347,7 +342,6 @@ async def synthesize(info, library: dict, settings, *, force: bool = False, llm=
         "coverage": coverage,
     }
     if failure and previous and previous.get("process", {}).get("status") == "已完成":
-        # A failed update must not erase a readable hierarchy, but it must not look current either.
         record["scenes"] = previous["scenes"]
         record["coverage"] = {**previous.get("coverage", {}), "update_error": failure}
     await asyncio.to_thread(_save, info, record)

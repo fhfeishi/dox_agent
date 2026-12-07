@@ -39,8 +39,6 @@ def search(knowledge, query: str, visible: set[str] | None = None) -> dict:
     scores = BM25Plus(corpus).get_scores(list(terms))
     ranked = sorted((i for i, words in enumerate(corpus) if terms.intersection(words)),
                     key=lambda i: (-scores[i], docs[i]["doc_id"]))[:LIMIT]
-    # A file search must keep both the abstract and report of one project.
-    # The research pipeline's project-level deduplication does not apply here.
     hits = []
     for i in ranked:
         doc = docs[i]

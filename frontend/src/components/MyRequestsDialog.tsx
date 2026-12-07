@@ -12,10 +12,6 @@ const STATE: Record<string, { label: string; tone: "mint" | "yellow" | "rose" | 
 
 const day = (value: number | null) => value ? new Date(value * 1000).toLocaleDateString("zh-CN") : "—";
 
-/**
- * 我的申请与授权：上面是我现在能读什么（含剩余天数），下面是我提交过的申请。
- * 审批结果与收回都会反映在这里——授权清单和用户视图读的是同一张 grants 表。
- */
 export function MyRequestsDialog({ onClose }: { onClose: () => void }) {
   const [items, setItems] = useState<AccessRequest[] | null>(null);
   const [grants, setGrants] = useState<GrantRow[] | null>(null);

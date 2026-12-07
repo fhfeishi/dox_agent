@@ -2,12 +2,6 @@ import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 
 export type CoachStep = { target?: string; title: string; body: ReactNode };
 
-/**
- * A step-by-step walkthrough over the page (query 2026-1020 1719): the page dims, the element a step is
- * about stays lit and outlined, and a card next to it explains it with 上一步 / 下一步. Elements are
- * found by their `data-guide` name; a step without one, or whose element is not on screen, centres
- * its card. ← and → move, Esc closes.
- */
 export function CoachMarks({ steps, label, onClose, footer, onStepChange }: { steps: CoachStep[]; label: string; onClose: () => void; footer?: ReactNode; onStepChange?: (target: string | undefined) => void }) {
   const [index, setIndex] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
@@ -23,7 +17,6 @@ export function CoachMarks({ steps, label, onClose, footer, onStepChange }: { st
     };
     document.querySelector<HTMLElement>(`[data-guide="${step.target}"]`)?.scrollIntoView({ block: "nearest" });
     measure();
-    // The next step may open its target panel in another component after this commit.
     const observer = new MutationObserver(measure);
     observer.observe(document.body, { childList: true, subtree: true });
     const frame = requestAnimationFrame(measure);
@@ -44,7 +37,6 @@ export function CoachMarks({ steps, label, onClose, footer, onStepChange }: { st
 
   const pad = 6;
   const width = 340;
-  // The card sits below the lit element when there is room, otherwise above it.
   const below = rect ? window.innerHeight - rect.bottom > 230 : false;
   const card = rect
     ? { left: Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)), top: Math.max(12, Math.min(window.innerHeight - 280, below ? rect.bottom + pad + 12 : rect.top - 260)) }
@@ -80,7 +72,6 @@ export function CoachMarks({ steps, label, onClose, footer, onStepChange }: { st
   );
 }
 
-/** What each built-in task asks of the reader, step by step (精准问答 / 对比分析 / 技术研判 / 专项报告). */
 const TASK_TIPS: Record<string, { does: string; scope: string; ask: string; after: string }> = {
   task1: { does: "回答一个具体问题：先给结论，再逐条列出依据 [n]，不推测。",
     scope: "问题越具体越好；只想查某几份资料时，点下方“资料范围”限定它们。",

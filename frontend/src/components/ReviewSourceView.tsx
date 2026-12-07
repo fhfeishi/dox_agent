@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchReviewSourcePages, reviewSourceBase } from "../reviewApi";
-/** Text of a review material — an application, information sheet or uploaded evidence file — by page. */
 export function ReviewSourceView({ fileId, page, evidence = false }: { fileId: string; page: number; evidence?: boolean }) {
   const focus = useRef<HTMLDivElement>(null);
   const base = reviewSourceBase(fileId, evidence);

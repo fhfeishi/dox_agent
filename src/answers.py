@@ -13,8 +13,6 @@ import asyncio
 import json
 from collections.abc import AsyncIterator
 
-# How long a finished answer's live log stays in memory for pages that come back (the replay
-# kept with the run covers the time after that).
 KEEP_SECONDS = 600
 
 
@@ -40,7 +38,7 @@ class AnswerLog:
         while True:
             async with self._changed:
                 await self._changed.wait_for(lambda seen=sent: len(self.chunks) > seen or self.done)
-                fresh, finished = self.chunks[sent:], self.done  # nothing is appended after done
+                fresh, finished = self.chunks[sent:], self.done
             for chunk in fresh:
                 yield chunk
             sent += len(fresh)

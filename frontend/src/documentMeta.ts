@@ -1,5 +1,3 @@
-/** Friendly labels for the stored parser field; flags parsers that predate the
- *  mineru switch so the preview can hint at a re-import. */
 export function parserLabel(parser?: string): string {
   if (!parser) return "解析器未知";
   if (parser.startsWith("liteparse")) return "liteparse（旧解析）";
@@ -10,7 +8,6 @@ export function parserLabel(parser?: string): string {
   return parser;
 }
 
-/** True when the document was parsed by liteparse (before K13/mineru). */
 export function isLegacyParser(parser?: string): boolean {
   return !!parser && parser.startsWith("liteparse");
 }

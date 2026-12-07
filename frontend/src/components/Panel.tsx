@@ -2,14 +2,8 @@ import { useRef, type ReactNode } from "react";
 import { Icon } from "./Icons";
 import type { PanelSize } from "../panelSize";
 
-// Left to right the stops read 60 %, 40 %, 20 %: pulling the knob towards the page widens the panel.
 const STOPS: readonly PanelSize[] = [60, 40, 20];
 
-/**
- * The panel width as one ○──○──○ slider (query 2026-1023 1156), the same in every right-hand panel and
- * always next to its ✕. Click a stop, drag along the line, or use ← → on the keyboard. Hidden on narrow
- * screens, where panels take the full width.
- */
 export function PanelSizeSwitch({ value, onChange }: { value: PanelSize; onChange: (size: PanelSize) => void }) {
   const track = useRef<HTMLSpanElement>(null);
   const index = Math.max(0, STOPS.indexOf(value));
@@ -35,10 +29,6 @@ export function PanelSizeSwitch({ value, onChange }: { value: PanelSize; onChang
   </span>;
 }
 
-/**
- * The shared look of the right-hand panels (query 2026-1015 1553): the preview panel and the library
- * chat use the same shell, header (back, title over a one-line subtitle, actions) and tabs.
- */
 export const PANEL_SHELL = "flex flex-col overflow-hidden border border-[var(--hairline)] bg-[var(--surface-soft)] shadow-[-8px_0_28px_-12px_rgba(15,23,42,0.18)] sm:rounded-xl";
 
 export function PanelButton({ label, onClick, active, disabled, children }: {

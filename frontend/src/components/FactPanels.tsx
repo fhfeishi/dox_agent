@@ -16,7 +16,6 @@ export const FIELD_LABEL: Record<string, string> = {
   principal_investigator: "负责人", start_date: "开始时间", end_date: "结束时间",
 };
 
-/** The single charting amount (2026-11-09): total funding only, never another term as a stand-in. */
 export function chartAmount(facts: ProjectFacts | null | undefined): { amount: number; currency: string } | null {
   const totals = (facts?.funding ?? []).filter((item) => item.term === "total" && item.amount);
   if (totals.length !== 1) return null;  // missing or conflicting: draw nothing rather than pick one
@@ -33,7 +32,6 @@ function Evidence({ field }: { field: FactField }) {
     {where} · “{first.quote}”</p>;
 }
 
-/** One project field: value, where it came from, and the quote it was read from. */
 function Field({ label, field }: { label: string; field?: FactField }) {
   if (!field) return <div className="rounded-lg border border-dashed border-[var(--hairline)] px-2 py-1.5">
     <div className="text-caption text-[var(--text-3)]">{label}</div>
@@ -52,7 +50,6 @@ function Field({ label, field }: { label: string; field?: FactField }) {
   </div>;
 }
 
-/** Funding facts: one line per stated amount; the terms are never summed or converted. */
 function FundingList({ funding }: { funding: FundingFact[] }) {
   if (!funding.length) return <p className="text-body text-[var(--stone)]">原文未写可识别的资金金额。</p>;
   const counts = new Map<string, number>();
@@ -75,19 +72,11 @@ function FundingList({ funding }: { funding: FundingFact[] }) {
   </ul>;
 }
 
-/**
- * 元数据 tab (2026-11-09): project identity and funding facts as stored in the archive record.
- * Nothing here is computed: a missing field says the document does not state it, and a conflicting
- * funding term is shown as two values rather than one chosen total.
- */
 export function MetadataPanel({ facts }: { facts?: ProjectFacts | null }) {
-  // Legacy records carry no metadata section at all (and normalize to {}); that is "not extracted",
-  // not a document that states nothing.
   if (!facts || !facts.status) return <p className="text-body text-[var(--steel)]">这份资料还没有抽取项目元数据与资金。</p>;
   if (facts.status === "failed") return <div className="rounded-lg border border-[var(--danger-line)] bg-[var(--danger-bg)] p-2 text-body text-[var(--danger-fg)]">
     项目元数据/资金抽取失败：{facts.process.error || "原因未记录"}
   </div>;
-  // A record written before the split has an empty metadata section: no project facts yet.
   const project = facts.project ?? {};
   const identity = project.identity || "待识别";
   const funding = facts.funding ?? [];
@@ -128,7 +117,6 @@ export function MetadataPanel({ facts }: { facts?: ProjectFacts | null }) {
   </div>;
 }
 
-/** 解析 tab (2026-11-09): what the parse produced and how far it got, with a way into the workbench. */
 export function ParsePanel({ parse, onOpenWorkbench }: { parse?: import("../api").ParseFacts | null; onOpenWorkbench?: () => void }) {
   if (!parse) return <p className="text-body text-[var(--steel)]">这份资料还没有解析记录。</p>;
   const quality = parse.quality;

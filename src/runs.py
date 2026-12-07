@@ -49,7 +49,6 @@ def _add_created_by(db: sqlite3.Connection) -> None:
         db.execute("ALTER TABLE runs ADD COLUMN created_by TEXT NOT NULL DEFAULT ''")
 
 
-# Schema steps for runs.sqlite3, append-only (src/core/db.py).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS runs ("
     "run_id TEXT PRIMARY KEY, contract_version INTEGER NOT NULL, "
@@ -58,14 +57,9 @@ SCHEMA = [
     "run_type TEXT NOT NULL, status TEXT NOT NULL, task_id TEXT NOT NULL DEFAULT '', "
     "model TEXT NOT NULL DEFAULT '', resource_policy TEXT NOT NULL DEFAULT '', "
     "fingerprint TEXT NOT NULL, payload TEXT NOT NULL, created_by TEXT NOT NULL DEFAULT '')",
-    # B1: the job runner asks for a library's latest import or extraction, and for unfinished runs.
     "CREATE INDEX IF NOT EXISTS runs_by_type ON runs(run_type, created_at);"
     "CREATE INDEX IF NOT EXISTS runs_by_status ON runs(status)",
-    # Appended, never inserted: stores made before authorship already have user_version=2.
     _add_created_by,
-    # A store touched by the first version of this change reached user_version=3 without the
-    # column (the ALTER sat at index 1, which its version had already skipped). This repeated,
-    # idempotent step exists only to carry that store forward.
     _add_created_by,
 ]
 
@@ -111,8 +105,6 @@ class RunStore:
             "requested_corpus_ids": list(fields.get("requested_corpus_ids", [])),
             "effective_corpus_ids": list(fields.get("effective_corpus_ids", [])),
             "allowed_doc_ids": fields.get("allowed_doc_ids", None),
-            # 服务端解析出的可读集合（整库提问时用）。与 allowed_doc_ids 分开存：
-            # 后者是「用户最多勾 20 份」的人为上限，前者是权限判定的结果，可以很大。
             "readable_doc_ids": fields.get("readable_doc_ids", None),
             "params": fields.get("params", {}),
             "param_sources": fields.get("param_sources", {}),
@@ -130,7 +122,6 @@ class RunStore:
             if row is not None:
                 if row[0] != fingerprint:
                     raise RunConflict(f"run_id「{run_id}」已被另一次不同请求使用")
-                # High#2 #5: the same request replayed by another account is a takeover, not a retry.
                 if row[2] and author and row[2] != author:
                     raise RunNotYours(f"run_id「{run_id}」属于其他账户")
                 return json.loads(row[1]), False
@@ -170,8 +161,6 @@ class RunStore:
             row = db.execute("SELECT payload, created_by FROM runs WHERE run_id=?", (run_id,)).fetchone()
         if row is None:
             raise KeyError("运行记录不存在")
-        # The author lives in its own column (High#2), not inside the payload: without it every
-        # caller would look like it was reading an ownerless run.
         return {**json.loads(row[0]), "created_by": row[1]}
 
     def latest(self, run_type: str, corpus_id: str) -> dict | None:

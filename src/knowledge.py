@@ -51,8 +51,6 @@ def lines_for(text: str) -> list[str]:
     ]
 
 
-# P0-3 B1: every published document has a manifest row. Non-file sources are named by these exact
-# origin prefixes only (never "contains a colon": ``C:\\a.pdf`` is a local path) and get a virtual rel.
 VIRTUAL_ORIGINS = (("manual:", "manual:"), ("http://", "web:"), ("https://", "web:"))
 VIRTUAL_RELS = ("manual:", "web:")
 
@@ -88,19 +86,16 @@ class Knowledge:
         self._chunks: list[dict] | None = None
         if settings is not None and settings.embedding_path.strip():
             from .dense import DenseIndex
-            # 方案 A: vector store is the corpus ``vectordb/`` sibling of ``datadb/`` (§10).
             directory = vectordb_dir or path.parent.parent / "vectordb"
             try:
                 self.dense = DenseIndex(directory, settings.embedding_path, settings.embedding_device, settings.embedding_query_prompt)
             except (ValueError, OSError) as exc:
-                # A path copied from another machine must not stop the service; BM25 still answers.
                 logging.getLogger(__name__).warning("向量模型不可用，检索退回 BM25：%s", exc)
                 self.dense = None
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS docs (
                 id TEXT PRIMARY KEY, version TEXT NOT NULL, payload TEXT NOT NULL)""")
-            # K1: source-file manifest for incremental import and deletion sync.
             db.execute("""CREATE TABLE IF NOT EXISTS files (
                 rel_path TEXT PRIMARY KEY, size INTEGER NOT NULL, mtime_ns INTEGER NOT NULL,
                 sha256 TEXT NOT NULL, doc_id TEXT, status TEXT NOT NULL, updated_at TEXT NOT NULL)""")
@@ -108,17 +103,13 @@ class Knowledge:
                 db.execute("ALTER TABLE files ADD COLUMN observed_sha256 TEXT NOT NULL DEFAULT ''")
             if "last_error" not in {row[1] for row in db.execute("PRAGMA table_info(files)")}:
                 db.execute("ALTER TABLE files ADD COLUMN last_error TEXT NOT NULL DEFAULT ''")
-            # K12: per-corpus settings (OCR mode/language and the last applied values).
             db.execute("""CREATE TABLE IF NOT EXISTS meta (
                 key TEXT PRIMARY KEY, value TEXT NOT NULL)""")
-            # L1: separate page text and markdown from the metadata payload so listing and
-            # retrieval never load full report text (R9).
             db.execute("""CREATE TABLE IF NOT EXISTS doc_pages (
                 doc_id TEXT NOT NULL, page INTEGER NOT NULL, text TEXT NOT NULL,
                 PRIMARY KEY (doc_id, page))""")
             db.execute("""CREATE TABLE IF NOT EXISTS doc_markdown (
                 doc_id TEXT PRIMARY KEY, markdown TEXT NOT NULL)""")
-            # L2/L3: atomic report chunks (page + heading) for report-level retrieval.
             db.execute("""CREATE TABLE IF NOT EXISTS chunks (
                 chunk_id TEXT PRIMARY KEY, doc_id TEXT NOT NULL, version TEXT NOT NULL,
                 title TEXT NOT NULL, heading TEXT NOT NULL, page INTEGER NOT NULL, text TEXT NOT NULL)""")
@@ -146,11 +137,7 @@ class Knowledge:
             frozen._memory_uri = uri
             frozen._memory_anchor = anchor
             frozen._live_source = self
-            # The facts reader is bound to the live library's archive; the frozen copy reads the
-            # same records, so retrieval can still prefer project facts over the filename.
             frozen.project_facts = getattr(self, "project_facts", None)
-            # Compare the scope before copying, inside the copied DB, and after copying.
-            # A source changed during backup must not silently disappear from the run.
             copied = {(doc["doc_id"], doc["version"], doc.get("source_sha256", ""))
                       for doc in frozen.current()}
             if copied != before:
@@ -184,12 +171,8 @@ class Knowledge:
             source_file: tuple[str, int, int, str] | None = None, blocks=None) -> dict:
         if not any(p.text.strip() for p in doc.pages):
             raise ValueError("解析结果为空，未入库")
-        # KB-5/T1: callers may pass a stable id (manifest) so a rename/reimport updates in place
-        # instead of inserting a second row under the new origin.
         doc_id = doc_id or hashlib.sha256(doc.origin.encode()).hexdigest()[:20]
         if source_file is None:
-            # P0-3 B1: a local file is only published through its manifest entry; there is no
-            # third, unlisted way in. Manual text and web pages get a virtual entry instead.
             rel = virtual_rel(doc.origin, doc_id)
             if rel is None:
                 raise ValueError("本地文件须经清单入库")
@@ -218,7 +201,6 @@ class Knowledge:
                        VALUES (?,?,?,?,?,?,?,?,?)""",
                        (rel, size, mtime_ns, digest, doc_id, "indexed",
                         datetime.now(UTC).isoformat(), digest, ""))
-        # The body, chunks and successful manifest pointer become visible together.
         self._chunks = None
         return {
             "doc_id": doc_id,
@@ -254,7 +236,6 @@ class Knowledge:
             if frozen_ids is not None and doc["doc_id"] not in frozen_ids:
                 continue
             item = by_id.get(doc["doc_id"])
-            # P0-3 B1 / U16: a document without a manifest entry is history, never current.
             if not item or item["status"] != "indexed":
                 continue
             if self.source_root is not None and not is_virtual_rel(item["rel_path"]):
@@ -262,7 +243,6 @@ class Knowledge:
                 try:
                     stat = path.stat()
                     if (stat.st_size != item["size"] or stat.st_mtime_ns != item["mtime_ns"]):
-                        # A changed timestamp alone need not invalidate a byte-identical file.
                         from .parsers import sha256_file
                         if sha256_file(path) != item["sha256"]:
                             continue
@@ -351,14 +331,10 @@ class Knowledge:
             if row["doc_id"] in current_ids:
                 by_doc.setdefault(row["doc_id"], []).append(Chunk(**row))
         reports = []
-        # A caller may attach a reader for archive facts (``app.state.corpus_ctx.facts_for``); without
-        # one, only the filename is available, which is exactly the pre-2026-11-09 behaviour.
         facts_reader = getattr(self, "project_facts", None)
         for doc in docs:
             chunks = by_doc.get(doc["doc_id"], [])
             headings = tuple(dict.fromkeys(chunk.heading for chunk in chunks if chunk.heading))
-            # Project facts first (2026-11-09); the filename is only the fallback for documents
-            # extracted before the facts layer existed.
             facts = facts_reader(doc["doc_id"]) if facts_reader else {}
             meta = {} if facts.get("has_facts") else metadata_from_filename(doc.get("origin", ""))
             reports.append(ReportDoc(doc_id=doc["doc_id"], version=doc["version"], title=doc["title"],
@@ -440,7 +416,6 @@ class Knowledge:
                 item = {"doc_id": chunk.doc_id, "version": chunk.version, "title": chunk.title,
                         "page": chunk.page, "heading": chunk.heading, "chunk_id": chunk.chunk_id,
                         "snippet": chunk.text[:500]}
-                # Keep one source from monopolising the first page while retaining score order.
                 count = per_doc.get(chunk.doc_id, 0)
                 (hits if count < 2 else deferred).append(item)
                 per_doc[chunk.doc_id] = count + 1

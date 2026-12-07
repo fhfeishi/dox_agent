@@ -236,7 +236,6 @@ export function Icon({
   );
 }
 
-/** Brand mark, independent of the stroke icon set */
 export function BrandMark({ size = 16, color = "#fff" }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>

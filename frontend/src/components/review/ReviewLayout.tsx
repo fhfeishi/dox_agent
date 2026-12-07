@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 
-// Shared layout has no data fetching or imports from review feature pages.
 const TABS: { to: string; label: string; keep?: boolean }[] = [
   { to: "/review/formal", label: "形式审查", keep: true },
   { to: "/review/professional", label: "专业审查", keep: true },
@@ -11,7 +10,6 @@ const TABS: { to: string; label: string; keep?: boolean }[] = [
 export function ReviewPageShell({ title, description = "", children }: { title: string; description?: string; children: ReactNode }) {
   const [search] = useSearchParams();
   const { pathname } = useLocation();
-  // Materials travel between the two task entries; templates are per task type and do not.
   const materials = new URLSearchParams([...search].filter(([key]) => key === "proposal" || key === "sheet")).toString();
   return (
     <section className="flex min-h-0 flex-1 flex-col bg-[var(--canvas)]">

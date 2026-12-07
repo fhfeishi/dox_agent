@@ -7,11 +7,9 @@ import { Button, Pill, type Tone } from "../ui";
 import { ReviewPageShell as Shell, ReviewNotice as Notice } from "./ReviewLayout";
 import { useLayout } from "../../layout";
 
-// Red, amber and green belong to 修改建议 alone; the states that ask for no change stay neutral.
 const STATUS_TONE: Record<string, Tone> = { pending: "sky", pass: "gray", na: "gray" };
 const LEVEL = Object.fromEntries(REVIEW_LEVELS.map((level) => [level.key, level]));
 type Item = ReviewFinding | ReviewCard;
-// Order of reading: 高 → 中 → 低, then 待核实, then what passed.
 const rank = (item: Item) => item.level ? REVIEW_LEVELS.findIndex((l) => l.key === item.level) : 3 + ["pending", "pass", "na"].indexOf(item.status);
 const byRank = <T extends Item>(rows: T[]) => [...rows].sort((a, b) => rank(a) - rank(b));
 
@@ -28,7 +26,6 @@ const PROFESSIONAL_TABS: Topic[] = [
   { key: "literature", label: "政策与文献" }, { key: "suggestions", label: "修改建议" },
 ];
 
-/** 修改建议 · 高/中/低 in its colour for an item that asks for a change; otherwise its plain state. */
 function Mark({ item }: { item: Pick<Item, "status" | "level"> }) {
   const level = item.level ? LEVEL[item.level] : null;
   if (!level) return <Pill tone={STATUS_TONE[item.status] ?? "gray"}>{REVIEW_STATUS_LABEL[item.status] ?? item.status}</Pill>;
@@ -37,7 +34,6 @@ function Mark({ item }: { item: Pick<Item, "status" | "level"> }) {
     <span aria-hidden="true" className="size-2 rounded-full" style={{ background: level.dot }} />修改建议 · {level.label}</span>;
 }
 
-/** The suggestion itself, tinted in its level's colour so what to change stands out. */
 function Advice({ item, label }: { item: Item; label: string }) {
   const level = item.level ? LEVEL[item.level] : null;
   return <div className="my-3 rounded-xl border-l-4 px-4 py-3 text-body leading-7"
@@ -52,7 +48,6 @@ export function ReviewRunPage() {
   const { handleOpenSource, corpora } = useApp();
   const { showInspector } = useLayout();
   const [search, setSearch] = useSearchParams();
-  // Only allow a local results route; a copied report URL must never redirect off-site.
   const requestedReturn = search.get("return") ?? "";
   const returnTo = /^\/results(?:\?|$)/.test(requestedReturn) ? requestedReturn : "/results";
   const returnLink = <Link to={returnTo} className="inline-flex text-body text-[var(--link)] hover:underline">← 返回报告中心</Link>;

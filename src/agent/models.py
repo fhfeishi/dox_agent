@@ -37,7 +37,6 @@ def read_model_status(settings: Settings, *, connection=None) -> dict:
 
 
 def record_model_status(settings: Settings, result: dict, *, source: str, connection=None) -> dict:
-    # Launcher checks run before app startup. Use exactly the schema all workspace stores use.
     from ..workspace import SCHEMA
     path = settings.state_dir / "workspace.sqlite3"
     migrate(path, SCHEMA)
@@ -57,8 +56,6 @@ def record_model_status(settings: Settings, result: dict, *, source: str, connec
 
 @lru_cache(maxsize=1)
 def _http_clients():
-    # Model calls always connect directly (user, 2026-10-20): trust_env=False keeps httpx from reading
-    # HTTP(S)_PROXY, ALL_PROXY or a .netrc, so a proxy set for the rest of the machine is never used.
     return httpx.Client(trust_env=False, timeout=60), httpx.AsyncClient(trust_env=False, timeout=60)
 
 
@@ -82,7 +79,6 @@ def check_model(settings: Settings, *, source: str = "system",
     configured-default behaviour used by the launch preflight."""
     result = _check_model(settings, choice)
     state = record_model_status(settings, result, source=source)
-    # Never persist or return a provider error that echoes the configured credential.
     return {**result, **({"error": state["error"]} if "error" in result else {}), "model_status": state}
 
 
@@ -110,7 +106,6 @@ def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> d
     payload = {"model": model_name, "messages": [{"role": "user", "content": "ping"}],
                "max_tokens": 8, "stream": False, **extra}
     try:
-        # Short timeout: this runs as a launch preflight and must not hold the start for 20 s.
         with httpx.Client(trust_env=False, timeout=8) as http:
             response = http.post(base + "/chat/completions",
                                  headers={"Authorization": "Bearer " + api_key.get_secret_value()},
@@ -157,13 +152,7 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
     """
     base_url, model_name, api_key = settings.model_base_url, settings.model_name, settings.model_api_key
     extra_body: dict = {}
-    # Output budget follows the model, not a constant. A flat 4096 was 3% of what qwen3.8-27b can
-    # write and is why an illustrated report died with "报告达到模型输出长度上限" (2026-11-27).
-    # A model outside the catalogue keeps the old 4096: nothing here may assume an unknown provider
-    # tolerates a large ``max_tokens``.
     max_tokens = 4096
-    # A graph built from a settings copy carries its provider here, so the same resolution happens
-    # without widening the graph factory's signature (2026-11-25).
     choice = choice or getattr(settings, "model_provider_choice", None)
     if choice is not None:
         found = providers.resolve(*choice)
@@ -171,8 +160,6 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
             provider, model = found
             base_url, model_name = provider.base_url, model.name
             api_key = provider_secret(settings, provider)
-            # Reasoning is off unless this turn asked for it. Left on by default it spent the output
-            # budget thinking and, before the budget fix, returned an empty answer.
             wanted = thinking if thinking is not None else bool(getattr(settings, "model_thinking", False))
             extra_body = providers.thinking_body(provider.id, model.name, wanted)
     budget = providers.max_output(*(choice or (providers.DEFAULT_PROVIDER, settings.model_name)))
@@ -187,7 +174,7 @@ def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple
         api_key=api_key.get_secret_value(),
         http_client=http_client,
         http_async_client=http_async_client,
-        http_socket_options=(),  # our own direct clients are used as given; keep langchain from replacing them
+        http_socket_options=(),
         temperature=0.1,
         timeout=timeout if timeout is not None else settings.answer_timeout,
         max_retries=1,

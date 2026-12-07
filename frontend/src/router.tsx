@@ -36,17 +36,14 @@ function LibraryPage() {
 }
 
 
-/** Every role works under the same top bar (query 2026-1014 1516); only the landing page differs. */
 function Root() {
   return <LayoutProvider><AppProvider><App /></AppProvider></LayoutProvider>;
 }
 
-/** Every role starts on 首页, which also holds 我的工作 (user's choice, 2026-10-14). */
 function RoleIndex() {
   return <Navigate to="/home" replace />;
 }
 
-/** 概览 is for administrators and leaders; a user who follows a link to it goes to 首页. */
 function OverviewPage() {
   const { role } = useAuth();
   if (role === "user") return <Navigate to="/home" replace />;
@@ -63,11 +60,8 @@ export const router = createBrowserRouter([{
     { path: "results/:artifactId", lazy: async () => ({ Component: (await import("./components/ReportPage")).ReportPage }) },
     { path: "chat", lazy: async () => ({ Component: (await import("./components/ChatView")).ChatView }) },
     { path: "library", Component: Outlet, children: [
-      // 资料库 opens on the library cards (query 2026-1013 2012); a card opens one in the same workspace.
       { index: true, lazy: async () => ({ Component: (await import("./components/LibraryHome")).LibraryHome }) },
-      // An account's own personal library (D-20261027-1).
       { path: "mine/:libraryId", lazy: async () => ({ Component: (await import("./components/PersonalLibrary")).PersonalLibraryPage }) },
-      // Server deep-link allowlist and existence check: src/main.py frontend().
       { path: ":corpusId", Component: LibraryPage, children: [
         { path: "documents" }, { path: "documents/:docId" }, { path: "targets/four-facets" },
       ] },

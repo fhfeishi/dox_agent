@@ -4,7 +4,6 @@ import { Button } from "./ui";
 
 const DAYS = [7, 15, 30] as const;
 
-/** 申请查阅：申请人自己选 7 / 15 / 30 天，审批人只决定同意与否（设计 §6）。 */
 export function RequestAccessDialog({ docIds, renewOf, onClose, onDone }: {
   docIds: string[]; renewOf?: string; onClose: () => void; onDone: (days: number) => void;
 }) {

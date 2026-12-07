@@ -20,8 +20,6 @@ from reportlab.pdfgen import canvas
 
 from .model import DEPARTMENTS, SECTIONS, Profile
 
-# 字体按平台找：Linux 用文泉驿/思源，Windows 用系统自带的黑体与宋体。
-# PDF 里只有 glyf 轮廓的字体能内嵌；思源是 CFF，只能给 PIL 用，所以黑体单独取一个 glyf 字体。
 _HEI_CANDIDATES = (
     "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
@@ -51,20 +49,14 @@ def _first_present(candidates: tuple[str, ...]) -> str:
 CJK_FONT = _first_present(_SANS_CANDIDATES)
 SERIF_FONT = _first_present(_SERIF_CANDIDATES)
 VECTOR_HEI = _first_present(_HEI_CANDIDATES)
-# 保密层的默认值（2026-12-04 起可配，见 DEFAULT_CLASSIFIED）。这三个常量保留为「默认值是什么」
-# 的可读来源，实际取值一律走 normalize_classified()。
 SECRET_TEXT = "保密"
 SECRET_COLOR = (190, 60, 50)
 SECRET_ALPHA = 0.10
 
-# 样式：一套取值同时驱动 PIL（页图）与 reportlab（PDF），两边看起来必须是同一张水印。
-# 字体只给“能不能内嵌”影响：PDF 需要 glyf 轮廓，所以黑体走文泉驿、宋体走 CID 的 STSong。
-# 加新字体的步骤见同目录 FONTS.md（放文件 → 登记 → 注册 → 前端加选项 → 跑测试）。
 FONT_CHOICES = {
     "hei": {"label": "黑体", "raster": VECTOR_HEI, "vector": "Hei", "cid": None},
     "song": {"label": "宋体", "raster": SERIF_FONT, "vector": "STSong-Light", "cid": "STSong-Light"},
 }
-# 深浅是给人看的词，落到灰度值（0=纯黑，1=白）。
 SHADE_CHOICES = {
     "deep": {"label": "很黑", "gray": 0.15, "alpha": 0.22},
     "ink": {"label": "黑色", "gray": 0.30, "alpha": 0.18},
@@ -75,8 +67,6 @@ SIZE_RANGE = (6.0, 48.0)
 ANGLE_RANGE = (0, 90)
 DEFAULT_STYLE = {"font": "hei", "size": 12.0, "angle": 30, "shade": "gray", "gap": 1.0}
 
-# 三类水印各自的默认值（设计 §7.7，2026-12-04）：三块独立配置，不是一套模板加两个硬编码常量。
-# 个人层用 template + style；查阅层决定是否附授权起止与日期格式；保密层决定文案、颜色、字号倍数。
 DEFAULT_GRANT = {"enabled": True, "date_format": "%Y.%m.%d", "separator": " · "}
 DEFAULT_CLASSIFIED = {"text": "保密", "color": [190, 60, 50], "scale": 2.4, "alpha": 0.10, "angle_offset": 15}
 
@@ -89,7 +79,6 @@ def normalize_grant(value: dict | None) -> dict:
             out[key] = bool(item)
         elif key == "date_format":
             text = str(item or "")
-            # 只允许日期占位符，防止把任意字符串塞进 strftime。
             if text and set(text) <= set("%Ymd./-"):
                 out[key] = text
         elif key == "separator":
@@ -144,7 +133,6 @@ def section_name(profile: Profile) -> str:
 
 
 DEFAULT_TEMPLATE = "{部门}-{科室}-{账户}"
-# 中文占位符是给“只会敲中文”的人准备的；英文旧写法继续认，避免老配置失效。
 PLACEHOLDERS = {
     "部门": "department", "科室": "section", "账户": "username", "日期": "date",
     "department": "department", "section": "section", "username": "username", "date": "date",
@@ -181,7 +169,7 @@ def render_template(template: str, profile: Profile, *, when: float | None = Non
 def identity(profile: Profile, template: str = DEFAULT_TEMPLATE) -> str:
     """责任水印：模板由 sys 在水印面板统一设置；没有占位符时就是一段固定中文。"""
     if profile.is_admin and template_fields(template):
-        return f"全所-{profile.username}"  # 三员没有部门科室，用“全所-账户”更准确
+        return f"全所-{profile.username}"
     return render_template(template, profile) or f"{department_name(profile)}-{section_name(profile)}-{profile.username}"
 
 
@@ -210,7 +198,6 @@ def _font(size: float, *, font: str = "hei") -> ImageFont.FreeTypeFont:
             return ImageFont.truetype(candidate, int(round(size)))
         except OSError:
             continue
-    # 一个中文字体都没有时不让导出崩掉：退回 PIL 内置位图字体，水印退化为拉丁字符宽度。
     return ImageFont.load_default(size=int(round(size)))
 
 
@@ -229,13 +216,11 @@ def _user_layer(size: tuple[int, int], text: str, style: dict | None = None) -> 
     width, height = size
     layer = Image.new("RGBA", size, (255, 255, 255, 0))
     draw = ImageDraw.Draw(layer)
-    # 页图按 A4 宽度缩放：同一条设置在小图和整页上看起来一样大。
     scale = max(0.6, width / 794.0)
     font = _font(style["size"] * scale, font=style["font"])
     color, alpha = _style_fill(style["shade"])
     box = draw.textbbox((0, 0), text, font=font)
     text_w, text_h = max(1, box[2] - box[0]), max(1, box[3] - box[1])
-    # 沿文字方向：一行接一行，只留 gap 的余量；垂直方向：整块留白，太密会糊住正文。
     step_x = text_w + 60 * style["gap"]
     step_y = max(text_h * 5.0, 44) * style["gap"]
     for y in range(-text_h, height + int(step_y), int(step_y)):
@@ -288,8 +273,6 @@ def stamp_image(image: Image.Image, *, profile: Profile, until: float | None = N
                                  _user_layer(canvas_image.size, text, style)).convert("RGB")
 
 
-# pypdfium2 不是线程安全的：两个请求同时渲染会 double free 打崩整个进程（实测）。
-# 渲染这一步串行化，代价是预览排队，换来的是服务不会挂。
 _PDFIUM_LOCK = threading.Lock()
 
 
@@ -312,8 +295,6 @@ def render_page(pdf_bytes: bytes, page: int, *, profile: Profile, until: float |
     return buffer.getvalue()
 
 
-# reportlab 的字体表不是线程安全的：并发预览时边查边注册会直接把进程打崩（实测 exit 139）。
-# 所以在导入时一次性注册好，之后只读。
 _FONT_LOCK = threading.Lock()
 _VECTOR_FONTS: dict[str, str] = {}
 
@@ -326,7 +307,7 @@ def _register_vector_fonts() -> None:
         try:
             pdfmetrics.registerFont(TTFont("Hei", VECTOR_HEI, subfontIndex=0))
             _VECTOR_FONTS["hei"] = "Hei"
-        except Exception:  # 字体缺失时黑体也退回宋体，导出不能因为字体失败
+        except Exception:
             _VECTOR_FONTS["hei"] = "STSong-Light"
         _VECTOR_FONTS["song"] = "STSong-Light"
 
@@ -367,7 +348,6 @@ def stamp_pdf(pdf_bytes: bytes, *, profile: Profile, until: float | None = None,
                     pdf.restoreState()
         size = style["size"]
         text_w = float(pdfmetrics.stringWidth(text, font, size))
-        # 字号由人定，但字太长时按页宽自动收一点，避免一行顶出纸外。
         while text_w > width * 0.92 and size > 6:
             size -= 0.5
             text_w = float(pdfmetrics.stringWidth(text, font, size))
@@ -410,5 +390,4 @@ def stamp_any(data: bytes, suffix: str, *, profile: Profile, until: float | None
     raise ValueError(f"unsupported suffix {suffix}")
 
 
-# 导入即注册：第一次导出不该承担字体初始化的风险（见 _register_vector_fonts）。
 _register_vector_fonts()

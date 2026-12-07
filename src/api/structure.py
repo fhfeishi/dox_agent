@@ -60,7 +60,7 @@ def lineage_metrics(tree: dict) -> dict:
 
 
 MATURITY_NAMES = ("未判定", "理论与方法研究", "算法与模型验证", "原型与样机验证", "系统集成与场景试验", "示范应用与转化")
-DOMAIN_TEMPLATE = "domain_analysis"  # 专项报告 · 领域分析: the tag 报告中心 shows next to the task
+DOMAIN_TEMPLATE = "domain_analysis"
 
 
 def domain_report(row: dict, today: str) -> tuple[str, str]:
@@ -146,7 +146,6 @@ def install(app, ctx):
         identified = coverage["identified_projects"]
         output_records = library_outputs(info.id, library, knowledge_for(info))["projects"]
         project_ids = {p["project_id"] for p in library["projects"] if p.get("identity_status") == "identified"}
-        # 2026-11-09: charts use 项目总金额 (总经费, else 批准资助金额; never 直接费用).
         approved = coverage["funding"].get("project_total", {})
         kinds = {"期刊论文", "会议论文", "专利", "奖励", "专著"}
         return {
@@ -158,14 +157,9 @@ def install(app, ctx):
                                  "outputs": sum(n for pid, record in output_records.items() if pid in project_ids
                                                 for kind, n in record.get("counts", {}).items() if kind in kinds)},
             "dimensions": {key: value["fully_processed_projects"] for key, value in coverage["dimensions"].items()},
-            # Projects whose material yielded something in that dimension (首页 地形图, query 2026-1021):
-            # the map asks "is this dimension represented", not "was every file processed".
             "dimension_evidence": {key: value["evidence_projects"] for key, value in coverage["dimensions"].items()},
             "start_years": sorted({p["start_year"] for p in library["projects"] if p.get("start_year")}),
-            # Per start year, for the leader's yearly charts (query 2026-1019 1458): identified projects.
             "by_year": per_year(library, lambda p: 1),
-            # Known funding per measure (amounts stated without conflict, never a missing one as zero);
-            # the endpoint keeps one measure for every library, see FUNDING_LABELS.
             "funding_scopes": {scope: {
                 "total_yuan": coverage["funding"].get(scope, {}).get("total_yuan", "0"),
                 "projects": coverage["funding"].get(scope, {}).get("eligible_projects", 0),
@@ -186,26 +180,20 @@ def install(app, ctx):
         for info in items:
             library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
             row = await asyncio.to_thread(library_overview, info, library)
-            # Maintenance state for the administrator view (query 2026-1013 1745).
             tree = await lineage.read(info, library)
             scenes = await read_hierarchy(info, library)
             row["lineage"].update(state=tree.get("state"), stale_reason=tree.get("stale_reason", ""),
                                   unplaced=sum(len(t["items"]) for c in tree.get("categories") or [] if c.get("unplaced")
                                                for d in c.get("children") or [] for t in d.get("themes") or []))
-            # 首页地形图 (query 2026-1021): the maturity spread the axes need, and the systems the
-            # preview drawer lists. Counted from the same lineage record, so no extra disk read.
             row["lineage"].update(lineage_metrics(tree))
             row["hierarchy"]["state"] = scenes.get("state")
             row["pending_identity"] = library["coverage"]["pending_identity_records"]
-            # Where the projects concentrate, for the leader's table: projects per application field,
-            # the same count as the domain radar and scene cards (节点审查 A1/D5).
             by_field: dict[str, set[str]] = {}
             for item in (tree.get("items") or {}).values():
                 if item.get("field"):
                     by_field.setdefault(item["field"], set()).add(item.get("project_id"))
             row["fields"] = sorted(([name, len(ids)] for name, ids in by_field.items()), key=lambda f: -f[1])
             result.append(row)
-        # 2026-11-09: one derived measure, 项目总金额; no per-library "most stated" switching.
         scope = "project_total"
         for row in result:
             chosen = row.pop("funding_scopes")[scope]

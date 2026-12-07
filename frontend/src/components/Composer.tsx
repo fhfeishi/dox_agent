@@ -94,10 +94,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
     openCorpus,
     showToast,
   } = useLayout();
-  // 点选提问 belongs to the start of a conversation; afterwards it is one button away, so the answers
-  // keep the screen (query 2026-1020 1719: the composer took half the page while reading).
   const empty = turns.length === 0;
-  // The newest turn is what the context ring describes: an older turn's sizes no longer apply.
   const latest = turns[turns.length - 1];
   const [panel, setPanel] = useState<"quick" | "corpus" | null>(null);
   const quickOpen = panel === "quick", corpusOpen = panel === "corpus";
@@ -139,8 +136,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
     el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
   }, [input]);
 
-  // P10b: choosing a follow-up target moves the caret to the composer, so the reader types the
-  // continuation immediately instead of hunting for the input.
   useEffect(() => {
     if (replyTarget) taRef.current?.focus();
   }, [replyTarget]);
@@ -150,11 +145,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
     void webSearchCapability().then((value) => setSearchAvailable(value.available), () => setSearchAvailable(false));
   }, [webOpen, webMode]);
 
-  // One dismiss handler for every composer popover: click outside closes that popover,
-  // Escape closes all of them. It closes on click, not mousedown: the library menu sits in the page
-  // flow above the input, so closing it on mousedown moved everything below before the mouse came
-  // up, and the first click on 重试保存 or 发送 was lost (found by browser_artifacts_live, 2026-10-19).
-  // The event path is used because a click inside a popover may remove its own target.
   useEffect(() => {
     if (!popOpen && !corpusOpen) return;
     const onDown = (e: MouseEvent) => {
@@ -179,10 +169,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   }, [popOpen, corpusOpen]);
 
   const problem = scopeProblem(corpusIds, corpora, options, corporaLoaded, corporaError, scopeDocumentsError);
-  // 深度思考 (2026-11-27): starts as the task's own default — on for 技术研判, off elsewhere,
-  // because reasoning sharpened a judgment answer (24 s) but multiplied the wait on long reports.
-  // An explicit toggle in this conversation overrides it; switching task returns to that task's
-  // default rather than carrying a choice made for a different kind of work.
   const taskThinking = tasks.find((t) => t.id === taskId)?.thinking ?? false;
   const deepThink = options.thinking ?? taskThinking;
   const thinkingFor = useRef(taskId);
@@ -285,7 +271,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
 
   const shortName = (id: string) => (corpora.find((c) => c.id === id)?.name ?? `不可用（${id}）`).replace(/^自然科学基金-/, "");
   const libraryNames = corpusIds.map((id) => corpora.find((item) => item.id === id)?.name ?? id).join("、");
-  // What the next send will use, in one line; shown on the task label rather than as a row of its own.
   const runConfig = `本次配置：${activeTask?.name ?? taskId} · ${libraryNames || "未选择资料库"} · ${options.allowed_doc_ids !== null ? `限定 ${scoped} 份资料` : "全部已入库资料"} · ${options.web_snapshot_ids?.length ? `本地资料 + ${options.web_snapshot_ids.length} 个指定网址快照` : "本地资料 · 网络关闭"}${role === "admin" ? ` · ${model || "模型未记录"}` : ""} · ${taskId === "task4" || activeTask?.engine_task_id === "task4" ? "中文 Markdown 报告" : "中文回答，保留引用"}`;
 
   return (

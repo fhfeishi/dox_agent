@@ -10,30 +10,11 @@ const fmt = (n: number) => n.toLocaleString("zh-CN", { maximumFractionDigits: 0 
 const shortPct = (n: number) => `${n.toLocaleString("zh-CN", { maximumFractionDigits: 1 })}%`;
 const clip = (text: string, length: number) => text.length > length ? `${text.slice(0, length)}…` : text;
 
-/**
- * 资料库预览 (query 2026-1021, second pass), sliding over the page instead of navigating away.
- *
- * The head answers "how big is it": projects, files, technology items and the share that reached a
- * real scene — the four figures a leader reads first. The body is four white cards on the page tint,
- * ordered the way the questions come: when the work was funded, what it divides into, how far it
- * travelled, and what actually shipped.
- *
- * The four-dimension coverage left this drawer: it is an extraction-quality measure, kept beside the
- * map where a gap changes what you do next, not repeated here where it adds a chart without adding a
- * decision. Everything else is still stored fact — the system summaries are the model's own `plain`
- * lines and each high-maturity item keeps the basis it quoted.
- *
- * It is the same right-hand panel as everywhere else (query 2026-1023 1044): the page stays visible,
- * the width can be set to 20 / 40 / 60 %, and 导出报告 saves these figures to 报告中心 as a
- * 专项报告 · 领域分析 of the signed-in account.
- */
 export function LibraryPreviewDrawer({ row: current, onClose, research }: { row: LibraryOverview | null; onClose: () => void; research?: AtlasMeasure }) {
   const { openCorpus, showInspector } = useLayout();
-  // 八个体系全展开会把成熟度与高成熟条目推到首屏之外；先给前五个，其余一次点开。
   const [expanded, setExpanded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ corpus: string; report?: ArtifactSummary; error?: string } | null>(null);
-  // The last library stays on the panel while it slides out.
   const last = useRef(current);
   const lastResearch = useRef(research);
   if (current) { last.current = current; lastResearch.current = research; }
@@ -54,7 +35,6 @@ export function LibraryPreviewDrawer({ row: current, onClose, research }: { row:
   const dist = row.lineage.maturity ?? [0, 0, 0, 0, 0, 0];
   const items = Math.max(1, row.lineage.items ?? 0);
 
-  // 年度：只用已记录的立项年份，跨度内没有项目的年份画空柱，不插值。
   const years = row.start_years?.length
     ? Array.from({ length: row.start_years.at(-1)! - row.start_years[0] + 1 }, (_, index) => row.start_years[0] + index)
     : [];

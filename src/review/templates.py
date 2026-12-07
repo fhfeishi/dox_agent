@@ -23,7 +23,6 @@ FORMAL = [
 ]
 PROOFREAD = ("proofread", "文字规范与错别字", "检查错别字、用词不当和明显的标点、格式不一致，给出原句、位置和建议改法。",
              "校对建议，不作为资格判断；专业术语和缩写不确定时提示核对。")
-# Report order (query 2026-1010 0914): goal → necessity → feasibility → advancement → risk → related work.
 PROFESSIONAL = [
     ("objective", "目标与合理性", "internal", "研究目标是否明确，技术路线能否支撑目标，论证是否自洽。"),
     ("necessity", "开展必要性", "internal", "说明问题来源与需求，评价开展本项目的必要性，非主流方向重点说明必要性。"),
@@ -109,7 +108,6 @@ def preserve_origins(data, old=None, known=()):
     held = [c["original"] for r in builtins() for c in r["checks"]] + list(known)
     for check in data["checks"]:
         previous = prior.get(check["id"])
-        # Original evidence is immutable; a edited requirement never borrows its authority.
         original = (previous or {}).get("original") or (origin(previous) if previous else None)
         if not original:
             supplied = check.get("original")
@@ -127,7 +125,6 @@ DATE = r"((?:19|20)\d{2})\s*(?:年|[-./])\s*(\d{1,2})\s*(?:月|[-./])\s*(\d{1,2}
 def suggest_execution(check):
     """Program-aligned numeric suggestion for an uploaded clause; a person still confirms it."""
     text = check["requirement"]
-    # 执行期 2027-01-01 至 2029-12-31 (query 2026-1021 1629): two full dates are the plan-interval check.
     dates = re.findall(DATE, text)
     if len(dates) == 2 and not check.get("execution"):
         start, end = (f"{y}-{int(m):02d}-{int(d):02d}" for y, m, d in dates)

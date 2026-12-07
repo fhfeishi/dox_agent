@@ -30,7 +30,6 @@ def section_window(text: str, start_line: int, budget: int = 16000) -> dict:
     left = max((i for i in headings if i <= target), default=0)
     right = min((i for i in headings if i > target), default=len(raw))
     target_begin, target_end, _ = next(block for block in blocks if block[0] <= target < block[1])
-    # Include the requested block, or explicitly omit it with forward progress.
     if len("\n".join(raw[left:target_end])) + 1 > budget:
         left = target_begin
     selected, used, end, omitted = [], 0, left, False

@@ -11,11 +11,6 @@ import { AccessAdmin } from "./AccessAdmin";
 
 type MenuSection = { to?: string; label: string; children?: { to: string; label: string }[] };
 
-/**
- * A top-bar entry that opens a menu of its pages (概览, 存量分析, 资料审查, 工作台); a section with
- * `children` folds open in place. The menu closes on choice, outside click or Esc, and keeps one
- * fixed entry order on every page for a role (query 2026-1014 1516).
- */
 function MenuTab({ label, sections, active, current }: { label: string; sections: MenuSection[]; active: boolean; current: (to: string) => boolean }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -68,26 +63,16 @@ function MenuTab({ label, sections, active, current }: { label: string; sections
 }
 
 function tab(active: boolean) {
-  // 2026-1127 1532: the bar is the map of the product, so an entry is read at a glance — 16 px semibold,
-  // and the current area is a solid primary chip rather than a tint that vanishes beside the brand.
   return `relative shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-emphasis font-semibold transition-colors ${active
     ? "bg-[var(--primary)] text-[var(--canvas)] shadow-sm" : "text-[var(--text-2)] hover:bg-[var(--surface)] hover:text-[var(--heading)]"}`;
 }
 
-/**
- * The top navigation bar (query 2026-1013 1522, 2026-1014 1516, 2026-1019 2021, 2026-1127 1532): one row
- * with the main areas in a fixed order — 首页, 概览, 资料库 ‖ 存量分析, 资料审查, 情报分析 ‖ 报告中心 — and
- * on the right the settings and the account. 存量分析 is a menu holding 对话工作台 first (2026-1127 1532);
- * the thin rules between groups come from the entry table (`divider`).
- */
 export function TopNav() {
   const { role, capabilities } = useAuth();
   const { pathname } = useLocation();
   const { llmTone, llmText } = useApp();
   const { nav, sidebarCollapsed, toggleSidebar, setDrawerOpen } = useLayout();
   const icon = "grid size-8 shrink-0 place-items-center rounded-lg text-[var(--slate)] hover:bg-[var(--surface)]";
-  // The full bar folds into one menu only when its entries do not fit (query 2026-1016: a laptop
-  // screen folded it at the old fixed 1280 px although the entries fit in about 950 px).
   const navRef = useRef<HTMLElement>(null);
   const [folded, setFolded] = useState(false);
   const needed = useRef(0);
@@ -101,8 +86,6 @@ export function TopNav() {
     };
     check();
     window.addEventListener("resize", check);
-    // Entries can grow after the first layout (web fonts, the account's role arriving): measure again
-    // whenever one of them changes size, or 报告中心 is clipped off the end of an unfolded bar.
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(check);
     for (const entry of Array.from(navRef.current?.children ?? [])) observer?.observe(entry);
     void document.fonts?.ready.then(check);
@@ -119,12 +102,9 @@ export function TopNav() {
   }, [role]);
   const adminLabel = access?.admin_role === "sys" ? "系统管理" : access?.admin_role === "aut" ? "授权管理" : access?.admin_role === "saf" ? "安全审计" : "";
   const current = (to: string) => isCurrent(to, pathname, search);
-  // One entry lit at a time (前端审查 V4). A menu page with a query (/chat?task=task2) lights only
-  // when the query matches; its menu still lights through the plain page for the same path (/chat).
   const hits = (page: { to: string }) => { const url = new URL(page.to, "http://local");
     return url.search ? current(page.to) : pathname.startsWith(url.pathname); };
   const isOn = (entry: NavEntry) => entry.pages ? nav === entry.key || entry.pages.some(hits) : nav === entry.key;
-  // One entry, whatever the role: a link, or a menu of its pages.
   const entryTab = (entry: NavEntry) => entry.pages
     ? <MenuTab key={entry.label} label={entry.label} sections={entry.pages} active={isOn(entry)} current={current} />
     : <Link key={entry.label} to={entry.to!} title={entry.hint} aria-current={isOn(entry) ? "page" : undefined} className={tab(isOn(entry))}>{entry.label}</Link>;

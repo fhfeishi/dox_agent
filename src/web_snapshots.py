@@ -10,7 +10,6 @@ from uuid import uuid4
 from .auth import CURRENT_USER
 from .core.db import connect, migrate
 
-# Schema steps for web_snapshots.sqlite3, append-only (src/core/db.py).
 SCHEMA = ["CREATE TABLE IF NOT EXISTS web_snapshots (id TEXT PRIMARY KEY, payload TEXT NOT NULL)"]
 
 
@@ -31,7 +30,6 @@ class WebSnapshotStore:
                     "fetched_at": fetched_at or datetime.now(UTC).isoformat(),
                     "content_hash": digest, "version": digest, "parse_status": "ready",
                     "parser": doc.parser, "markdown": content,
-                    # High#2 (2026-11-05): the account that confirmed the page owns the snapshot.
                     "created_by": CURRENT_USER.get() if created_by is None else created_by,
                     **(search or {})}
         with connect(self.path) as db:

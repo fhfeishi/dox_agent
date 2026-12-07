@@ -22,8 +22,6 @@ from .runs import RunStore, request_fingerprint
 logger = logging.getLogger(__name__)
 Progress = Callable[..., None]
 Work = Callable[[dict, Progress], Awaitable[dict]]
-# Runs whose unfinished state a restart must settle. Answers (chat) are written by their own task in
-# main.py (src/answers.py) but settle the same way; reports settle through their artifact.
 KINDS = ("import", "target", "chat")
 
 
@@ -38,8 +36,8 @@ def _now() -> str:
 class Jobs:
     def __init__(self, runs: RunStore):
         self.runs = runs
-        self.tasks: dict[str, asyncio.Task] = {}   # run_id → work in this process
-        self.keys: dict[tuple, str] = {}           # (kind, corpus_id) → its running run_id
+        self.tasks: dict[str, asyncio.Task] = {}
+        self.keys: dict[tuple, str] = {}
 
     def recover(self) -> list[str]:
         """Runs a previous process left unfinished are interrupted, not still running."""
@@ -89,7 +87,7 @@ class Jobs:
             state.update(fields)
             try:
                 self.runs.update(run_id, progress=dict(state))
-            except Exception:  # progress is advisory; the final state is written below
+            except Exception:
                 logger.warning("job progress not saved: %s", run_id, exc_info=True)
 
         async def run():
@@ -118,7 +116,6 @@ class Jobs:
                 task.cancel()
         if self.tasks:
             await asyncio.gather(*self.tasks.values(), return_exceptions=True)
-        # Work cancelled before it began never reached its own handler: record it as well.
         for run_id in self.tasks:
             snapshot = self.runs.get(run_id)
             if snapshot.get("status") == "running":

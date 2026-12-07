@@ -16,11 +16,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from .agent.models import model_for
 from .prompts import compose_question_instruction
 
-# A selection this thin, with nothing typed, reads as a generic question; the model may then add an
-# angle from the library's own vocabulary to make it a specific, professional one.
 SPARSE_PICKS = 2
-# Each attempt shows the model a different slice of the library vocabulary, so a new click starts from
-# different material and not only from "please differ".
 HINT_SIZES = {"场景": 4, "未解决问题": 3, "技术体系": 3}
 
 
@@ -81,7 +77,6 @@ def prompt_lines(task: str, elements: list[str], intents: list[str], domains: li
         lines.append(f"附带问题：{'；'.join(intents)}")
     if "综合分析" in intents:
         lines.append("综合分析范围：覆盖技术谱系、应用场景、核心问题、关键技术、成果、待突破缺口；缺少资料的要点说明不足，不编造。")
-        # 场景不再由使用者点选（2026-12-03）：那组词太专且随资料库变化，改为总是综合全部场景。
         lines.append("场景范围：综合全部场景，不另选单一场景收窄问题。")
     lines.append("选择情况：" + ("较少，可补充一个角度" if is_sparse(elements, intents, note) else "充分，不补充角度"))
     for kind, names in (vocabulary or {}).items():
@@ -103,7 +98,6 @@ async def compose(settings, task: str, elements: list[str], intents: list[str],
                   domains: list[str], note: str = "", period: str = "",
                   vocabulary: dict[str, list[str]] | None = None, avoid: list[str] | None = None) -> str:
     lines = prompt_lines(task, elements, intents, domains, note, period, vocabulary, avoid)
-    # Asking again must not return the same sentence: a warmer draw only when earlier ones are listed.
     model = model_for(settings).bind(temperature=0.9) if avoid else model_for(settings)
     async with asyncio.timeout(60):
         response = await model.ainvoke([

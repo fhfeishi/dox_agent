@@ -15,24 +15,13 @@ while the loader asked for ``"report"``, so a confirmed preference was never loa
 import re
 from pathlib import Path
 
-# Hermes separates entries with a lone § line; keeping the same delimiter means a file can be
-# compared with, or moved to, a Hermes install without translation.
 ENTRY_DELIMITER = "\n§\n"
 
-# Character budgets, not token budgets: they stay constant whatever model is configured (Hermes
-# makes the same choice). Chinese carries more meaning per character than English, so the English
-# 2200/1375 of Hermes would hold roughly twice as many facts here.
 PROFILE_LIMIT = 2000
 PRACTICE_LIMIT = 1500
 
 TARGETS = {"profile": ("profile.md", PROFILE_LIMIT), "practice": ("practice.md", PRACTICE_LIMIT)}
 
-# Built-in baseline: every account starts with these, because a person should not have to teach the
-# system what "objective" means before it is useful (user, 2026-11-25: 评价需要客观科学). They are
-# what the task prompts do NOT already say — those already demand citations, fact/inference separation
-# and no invented numbers, so repeating them here would be a third copy that drifts.
-#
-# Kept short on purpose: these are injected on every task, so a long list would crowd out the material.
 BASELINE_PROFILE = (
     "评价用可比较的维度，不用「好/差」「领先/落后」这类没有刻度的词",
     "评价一个对象时写明基准：跟什么比、比哪一项、在什么条件下",
@@ -50,14 +39,10 @@ BASELINE_PRACTICE = (
 
 
 
-# A profile entry says what output should look like; a practice entry says how to do the task.
-# Neither may state a fact about the material, a rule about permissions, or a conclusion about a
-# domain: those belong to the documents and to the task prompts, and a remembered one would
-# outlive the evidence it came from.
 FACT_SHAPES = re.compile(
-    r"(共|有|达|为)\s*\d+\s*(个|项|份|篇|人|家|万元|元|%)"      # "共 300 个项目", "占 42%"
-    r"|\d{4}\s*年.*(项目|课题|成果)"                             # a dated claim about the material
-    r"|(不存在|没有|缺乏|尚未).*(技术|研究|方向|领域)"            # a negative claim about a domain
+    r"(共|有|达|为)\s*\d+\s*(个|项|份|篇|人|家|万元|元|%)"
+    r"|\d{4}\s*年.*(项目|课题|成果)"
+    r"|(不存在|没有|缺乏|尚未).*(技术|研究|方向|领域)"
 )
 
 
@@ -173,8 +158,6 @@ def _write(root: Path, owner_id: str, target: str, items: list[str]) -> None:
             "写满不会自动压缩，因为被挤掉的那条可能正是下次要用的")
     path = _path(root, owner_id, target)
     path.parent.mkdir(parents=True, exist_ok=True)
-    # A previous version is kept beside the file rather than in a versions table: one snapshot is
-    # enough to undo a bad review pass, and the page shows only the current text.
     if path.exists():
         backup = path.with_suffix(path.suffix + ".prev")
         backup.write_bytes(path.read_bytes())
@@ -189,8 +172,6 @@ def block(root: Path, owner_id: str) -> str:
     """
     stored = load(root, owner_id)
     lines = []
-    # Baseline first, then what this account added: a personal rule refines the built-in ones, and
-    # neither replaces the task rules that come after this block.
     for target, label in (("profile", "评价与输出偏好"), ("practice", "做法")):
         items = baseline(target) + [item for item in stored[target] if item not in baseline(target)]
         lines.append(f"{label}：")

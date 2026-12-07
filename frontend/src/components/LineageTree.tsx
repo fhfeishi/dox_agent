@@ -15,23 +15,14 @@ import { Button } from "./ui";
 import { Chips, Tier, TierCounts, tierCounts } from "./StageMarks";
 import { useLayout } from "../layout";
 
-/** One colour per sub-library branch, stable by its place in the library list. */
 export function branchColor(corpusIds: string[], corpusId: string) {
   const index = corpusIds.indexOf(corpusId);
   return CATEGORY_COLORS[(index < 0 ? 0 : index) % CATEGORY_COLORS.length];
 }
 
-/**
- * Levels (query 2026-1010 1530 / 1537): R2 library › R3 技术体系 › R4 技术方向 › R5 方法主题 ›
- * R6 项目技术, shown only as R2–R6. Each level adds a distinction. Application field and workflow
- * stage are filters, not tree levels.
- */
 type TreeNode = { key: string; name: string; level: 0 | 1 | 2 | 3 | 4; summary?: string; plain?: string; foundation?: boolean;
   muted?: boolean; color: string; items: string[]; children: TreeNode[];
-  /** A knowledge node no project covers (query 2026-1010 1642), with why it belongs here. */
   blank?: boolean; reason?: string; covered?: number };
-/** Level marks (query 2026-1010 1537): R2 library › R3 体系 › R4 方向 › R5 主题 › R6 项目技术; the
- * boss prefers neutral marks over level names and counts. */
 const LEVEL_NAMES = ["R2", "R3", "R4", "R5", "R6"];
 const SELECTED = "#4f46e5";
 
@@ -64,7 +55,6 @@ function find(node: TreeNode, key: string, path: TreeNode[] = []): TreeNode[] | 
   return null;
 }
 
-/** Fits text to a pixel width at a font size; CJK glyphs are about one em wide. */
 function clip(text: string, width: number, size: number) {
   const room = Math.max(3, Math.floor(width / size));
   return text.length > room ? text.slice(0, room - 1) + "…" : text;
@@ -77,33 +67,23 @@ function orderedChildren(parent: TreeNode, projects: (ids: string[]) => number) 
     Number(Boolean(a.muted)) - Number(Boolean(b.muted)) || projects(b.items) - projects(a.items));
 }
 
-/**
- * 技术谱系图 (query 2026-1010 1124 / 1530): one column per level. Every column keeps its
- * siblings for comparison; only the selected path opens the next column. Cards are two lines —
- * professional name and a plain line — with the matching project count; a project technique
- * carries its report-described stage instead. Filters dim branches without matches (count 0).
- */
 function LineageColumns({ path, lineage, match, projects, onSelect, expandLeaf }: {
   path: TreeNode[]; lineage: Lineage; match: Set<string>; projects: (ids: string[]) => number; onSelect: (key: string) => void; expandLeaf: boolean;
 }) {
   const [open, setOpen] = useState<Set<string>>(new Set());
-  // The first four columns fit together; project-level drilldown keeps its wider technical labels.
   const COL_W = expandLeaf ? 262 : 190, GAP = expandLeaf ? 56 : 24;
   const hits = (node: TreeNode) => node.items.filter((id) => match.has(id));
-  // The library itself is the first column (R2), so all five levels R2–R6 are drawn.
   const columns: { parent: TreeNode; nodes: TreeNode[]; more: number }[] = [{ parent: { ...path[0], key: "", children: [path[0]] }, nodes: [path[0]], more: 0 }];
   for (let i = 0; i < path.length; i += 1) {
     const parent = path[i];
     if (parent.level === 3 && !expandLeaf) break;
     if (!parent.children.length) break;
-    // Branches by matching projects (the unplaced bucket last); techniques keep stage order.
     const sorted = orderedChildren(parent, (ids) => projects(ids.filter((id) => match.has(id))));
     const chosen = path[i + 1];
     let nodes = open.has(parent.key) ? sorted : sorted.slice(0, SHOWN);
     if (chosen && !nodes.includes(chosen)) nodes = [...nodes, chosen];
     columns.push({ parent, nodes, more: sorted.length - nodes.length });
   }
-  // Each column centres on its selected parent where it can, so the fan of edges stays short.
   const rowsOf = (c: number) => columns[c].nodes.length + (columns[c].more ? 1 : 0);
   const tops: number[] = [];
   columns.forEach((col, c) => {
@@ -116,7 +96,6 @@ function LineageColumns({ path, lineage, match, projects, onSelect, expandLeaf }
   const x = (c: number) => 12 + c * (COL_W + GAP);
   const y = (c: number, i: number) => tops[c] + i * ROW;
 
-  // Refit on a new branch without remounting, so 大窗口 stays open while nodes are clicked (query 2026-1014 1716).
   return <ZoomPan refit={columns.map((col) => col.parent.key).join("|")} width={width} height={height} label="技术谱系图谱" minHeight={360} minFit={0.72} alignEnd fill>
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="技术谱系图谱">
       {columns.map((col, c) => <text key={`h${c}`} x={x(c)} y={36} fontSize={12} fontWeight={700} fill="#8a90a6">
@@ -167,16 +146,10 @@ function LineageColumns({ path, lineage, match, projects, onSelect, expandLeaf }
   </ZoomPan>;
 }
 
-/**
- * Pane height: the whole visible area of the page's scrolling region, and the panes are brought to
- * its top when they open, so the lineage fills the screen (query 2026-1013 2012); both panes share
- * the height on wide screens, so the lineage and its detail line up.
- */
 function useFillHeight(box: React.RefObject<HTMLDivElement | null>, full: boolean) {
   const [height, setHeight] = useState(640);
   useEffect(() => {
     const scroller = (() => { let el = box.current?.parentElement; while (el && !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) el = el.parentElement; return el; })();
-    // 铺满屏幕 covers the window; otherwise the panes take the page's visible area.
     const measure = () => setHeight(Math.max(520, Math.round((full ? window.innerHeight : scroller?.clientHeight ?? window.innerHeight) - 24)));
     measure();
     if (!full) requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start" }));
@@ -186,7 +159,6 @@ function useFillHeight(box: React.RefObject<HTMLDivElement | null>, full: boolea
   return height;
 }
 
-/** Left/right panes of equal height with a draggable divider on wide screens; stacked on narrow ones. */
 function SplitPane({ left, right, full }: { left: ReactNode; right: ReactNode; full: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1280px)").matches);
@@ -202,7 +174,6 @@ function SplitPane({ left, right, full }: { left: ReactNode; right: ReactNode; f
   const height = useFillHeight(box, full);
   const save = (value: number) => { try { localStorage.setItem("dox-lineage-split", String(value)); } catch { /* preference only */ } };
   const set = (value: number) => { const next = Math.min(75, Math.max(35, value)); setShare(next); return next; };
-  // 铺满屏幕 (query 2026-1014 1642): the tree and its detail cover the whole window until Esc.
   const cover = full ? "fixed inset-0 z-[60] overflow-auto bg-[var(--canvas)] p-3" : "";
   if (!wide) return <div ref={box} className={`grid gap-4 ${cover}`}><div style={{ height }}>{left}</div>{right}</div>;
   return <div ref={box} className={`flex ${cover}`} style={full ? undefined : { height }}>
@@ -223,7 +194,6 @@ function SplitPane({ left, right, full }: { left: ReactNode; right: ReactNode; f
   </div>;
 }
 
-/** A section of the detail panel: a small heading and its body. */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section className="border-t border-[var(--hairline)] pt-3 first:border-t-0 first:pt-0">
     <h4 className="mb-1.5 text-caption font-semibold tracking-wide text-[var(--stone)]">{title}</h4>
@@ -231,10 +201,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   </section>;
 }
 
-/**
- * 技术谱系 · 细节 (query 2026-1010 1124 / 1530): field and stage filters, the column diagram, and
- * a detail panel ordered 技术定位 → 应用任务 → 实现与配套 → 项目与成果 → 原文依据.
- */
 export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   corpusId: string; focus: string; onFocus: (key: string) => void; onIssue: (scene: string) => void;
 }) {
@@ -265,7 +231,6 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   });
   const root = useMemo(() => data ? buildTree(withBlanks(data)) : null, [data]);
   const projectCount = (items: string[]) => new Set(items.map((id) => data?.items[id]?.project_id)).size;
-  // First visit opens one complete R2–R5 path; R6 project techniques remain an explicit next step.
   const initialPath: TreeNode[] = [];
   let first = root;
   while (first && initialPath.length < 4) { initialPath.push(first); first = orderedChildren(first, projectCount)[0] ?? null; }
@@ -273,7 +238,6 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   const node = path[path.length - 1];
   const leafId = node?.level === 4 ? node.items[0] : "";
   const leaf = leafId && data ? data.items[leafId] : null;
-  // The technique's own report record: original evidence and relations stated in the text.
   const source = useMemo(() => {
     const p = leaf ? library?.projects.find((project) => project.project_id === leaf.project_id) : undefined;
     const hit = p?.facets["技术"]?.items.find((it) => it.id === leaf?.item_id);
@@ -300,7 +264,6 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   const periods = new Map([...projects].map(([id, p]) => [id, { title: p.title, start: p.start_year, end: p.end_year }]));
   const open = (projectId: string) => showInspector({ kind: "project", corpusId, projectId, facet: "技术" });
   const running = data.job?.status === "进行中";
-  // Generating the lineage is library maintenance (administrators only).
   const generate = role !== "admin" ? null : <Button size="sm" variant={data.state === "missing" ? "primary" : "ghost"} disabled={run.isPending || running} onClick={() => run.mutate()}>
     {running ? "正在生成…" : data.state === "missing" ? "生成技术谱系" : "重新生成"}</Button>;
   const outline = async () => {
@@ -315,7 +278,6 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
     if (!at) return "未归入体系的条目";
     return node.level === 0 ? at.category.name : node.level === 1 ? at.child.name : at.theme.name;
   };
-  // Field and stage chips count projects, the same base as the radars and scene cards (节点审查 A1).
   const tally = (ids: string[], of: (id: string) => string) => [...ids.reduce((m, id) => m.set(of(id), (m.get(of(id)) ?? new Set()).add(data.items[id]?.project_id)),
     new Map<string, Set<string | undefined>>())].map(([v, set]): [string, number] => [v, set.size]).sort((a, b) => b[1] - a[1]);
 

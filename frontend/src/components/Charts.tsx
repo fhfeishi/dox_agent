@@ -1,13 +1,5 @@
-/**
- * Small SVG charts for the leader and admin views and for period-summary reports
- * (query 2026-1013 1801). Every value comes from counted data; a chart always says what it
- * counts in its note.
- */
-/** max: the total the values are counted against, such as the projects of the domain; a radar's
- * outer ring never goes beyond it. */
 export type ChartSpec = { type: "radar" | "bar"; title: string; labels: string[]; values: number[]; unit?: string; note?: string; max?: number };
 
-/** The smallest of 1, 2, 2.5, 5 × 10^k not below v, so a scale reads as a round number. */
 function ceiling(v: number) {
   if (v <= 1) return 1;
   const p = 10 ** Math.floor(Math.log10(v));
@@ -19,9 +11,6 @@ const clip = (text: string, n: number) => (text.length > n ? text.slice(0, n - 1
 export function RadarChart({ spec }: { spec: ChartSpec }) {
   const n = spec.labels.length;
   if (n < 3) return <BarChart spec={spec} />;
-  // The radius is the value on a scale from zero (query 2026-1016 1613), not the value against the
-  // largest one: equal values must not fill the web. The outer ring is a round number with headroom
-  // above the largest value, never beyond the total the values are counted against.
   const top = Math.max(...spec.values, 0);
   const size = 300, c = size / 2, r = 100, max = Math.max(top, 1, Math.min(spec.max ?? Infinity, ceiling(top * 1.25)));
   const point = (i: number, v: number) => {
@@ -71,7 +60,6 @@ export function Chart({ spec }: { spec: ChartSpec }) {
   return spec.type === "radar" ? <RadarChart spec={spec} /> : <BarChart spec={spec} />;
 }
 
-/** A ```dox-chart block in a report: JSON {type, title, labels, values, unit?, note?}. */
 export function ChartBlock({ source }: { source: string }) {
   try {
     const spec = JSON.parse(source) as ChartSpec;
@@ -82,18 +70,12 @@ export function ChartBlock({ source }: { source: string }) {
   }
 }
 
-/**
- * Where a domain's projects concentrate, by application field and by workflow stage. Both count
- * the lineage's technique items (unique projects), the same base as the overview cards, so the
- * numbers on one page agree.
- */
 export function FocusRadars({ fields, items, stages }: {
   fields: { name: string }[];
   items: Record<string, { project_id: string; field?: string; stage?: string }>;
   stages: { name: string }[];
 }) {
   const count = (key: "field" | "stage", name: string) => new Set(Object.values(items).filter((i) => i[key] === name).map((i) => i.project_id)).size;
-  // Projects left out of a chart are counted next to it, never silently dropped (节点审查 A3).
   const all = new Set(Object.values(items).map((i) => i.project_id));
   const outside = (key: "field" | "stage", names: { name: string }[]) => {
     const known = new Set(names.map((n) => n.name));
@@ -108,7 +90,6 @@ export function FocusRadars({ fields, items, stages }: {
     ...(stages.length ? [{ type: "radar" as const, title: "业务环节分布", labels: stages.map((s) => s.name), values: stages.map((s) => count("stage", s.name)), unit: " 项", max: all.size,
       note: note("落在该环节", "stage", stages) }] : []),
   ];
-  // Two side by side only where the container is wide enough, e.g. not in the right-hand panel.
   return <section aria-label="聚焦分布" className="@container">
     <div className="grid gap-3 @2xl:grid-cols-2">
       {charts.map((spec) => <div key={spec.title} className="rounded-xl border border-[var(--hairline)] bg-[var(--surface)] p-4"><Chart spec={spec} /></div>)}

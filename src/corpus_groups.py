@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from .agent.corpora import scan_corpora
 from .auth import ADMIN_ONLY
 from .core.db import connect, migrate
-from .workspace import SCHEMA as WORKSPACE_SCHEMA  # one schema for the shared workspace.sqlite3
+from .workspace import SCHEMA as WORKSPACE_SCHEMA
 
 router = APIRouter(prefix="/api/corpus-groups")
 

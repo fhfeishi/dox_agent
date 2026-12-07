@@ -32,26 +32,21 @@ from .custom_tasks import TaskMissing
 from .jobs import JobBusy
 from .parsers import forget_source, import_one
 from .prompts import list_tasks
-from .workspace import SCHEMA as WORKSPACE_SCHEMA  # one schema for the shared workspace.sqlite3
+from .workspace import SCHEMA as WORKSPACE_SCHEMA
 
 router = APIRouter(prefix="/api/personal-libraries")
 
 MAX_REFS = 2000
-MINE = "mine-"  # library id prefix of a personal library's uploads
+MINE = "mine-"
 MAX_UPLOAD_BYTES = 200 * 1024 * 1024
 
 
 class Ref(BaseModel):
     corpus_id: str = Field(min_length=1, max_length=200)
     doc_id: str = Field(min_length=1, max_length=200)
-    # What the document was called when added, so a reference whose document is gone still has a name.
     title: str = Field(default="", max_length=300)
 
 
-# The task a personal library is for is an existing task template, reused rather than redefined:
-# ``task_id``/``task_version`` point at a built-in (version 0) or a published custom task version,
-# and ``report_template_id``/``report_template_version`` at a built-in or published report template.
-# Defaults keep older libraries working: task4 专项报告 with the comprehensive template.
 DEFAULT_TASK_ID = "task4"
 DEFAULT_TEMPLATE = "comprehensive"
 
@@ -140,10 +135,6 @@ class PersonalLibraries:
                 library["name"] = change.name.strip()
             if change.description is not None:
                 library["description"] = change.description.strip()
-            # Re-binding the task is a change like any other. A new template comes as a pair
-            # (id + version); sending only ``report_template_version`` bumps the version of the
-            # template the library already uses, so a published template can be re-pinned without
-            # resending its id.
             setting = change.model_fields_set
             for key in ("task_id", "task_version"):
                 if key in setting:
@@ -268,7 +259,7 @@ async def library_analysis(library_id: str, request: Request):
     system-wide figures. ``/analysis`` never generates a hierarchical synthesis; that is a
     separate, user-triggered step so a small scope cannot pass an inferred scheme as evidence.
     """
-    from .personal_analysis import analyze_library  # late: the analysis module reads the store's helpers
+    from .personal_analysis import analyze_library
 
     owner_name = owner(request)
     try:
@@ -320,7 +311,7 @@ async def delete_library(library_id: str, request: Request):
     library = request.app.state.personal_libraries.get(owner(request), library_id)
     run_id = request.app.state.jobs.keys.get(("import", MINE + library_id))
     if run_id and not request.app.state.jobs.tasks[run_id].done():
-        request.app.state.jobs.tasks[run_id].cancel()  # its uploads are about to go
+        request.app.state.jobs.tasks[run_id].cancel()
     request.app.state.personal_libraries.delete(owner(request), library_id)
     request.app.state.corpus_knowledge.pop(MINE + library_id, None)
     shutil.rmtree(uploads_info(request.app.state.settings, owner(request), library).root, ignore_errors=True)
@@ -405,7 +396,7 @@ def start_queue(app, owner_: str, library_id: str) -> None:
 def again(app, owner_: str, library_id: str) -> None:
     store = app.state.personal_libraries
     if store.owner_of(library_id) != owner_:
-        return  # deleted meanwhile
+        return
     info = uploads_info(app.state.settings, owner_, store.get(owner_, library_id))
     files = manifest(app, info)
     if any(name not in files for name in source_files(info)):
@@ -413,7 +404,7 @@ def again(app, owner_: str, library_id: str) -> None:
 
 
 def add_ref(store, owner_: str, library_id: str, ref: Ref) -> None:
-    for _ in range(5):  # the library may change in another tab meanwhile
+    for _ in range(5):
         library = store.get(owner_, library_id)
         try:
             store.change(owner_, library_id, LibraryChange(revision=library["revision"], add=[ref]))
@@ -446,7 +437,7 @@ async def upload_file(library_id: str, request: Request, upload: UploadFile = Fi
                     if written > MAX_UPLOAD_BYTES:
                         raise ValueError("文件过大，单个文件不超过 200 MB")
                     handle.write(chunk)
-            os.link(temporary, target)  # fails, rather than replacing, if the name is taken
+            os.link(temporary, target)
         finally:
             Path(temporary).unlink(missing_ok=True)
 

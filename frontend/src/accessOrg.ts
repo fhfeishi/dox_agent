@@ -1,4 +1,3 @@
-/** The two departments and their sections: one source for the admin console, the ingest form and grouping. */
 export const DEPARTMENTS = [
   { id: "robot", name: "AI 与机器人自动化", sections: [
     ["perceive", "感知与视觉"], ["learn", "学习与决策"], ["control", "控制与系统"],

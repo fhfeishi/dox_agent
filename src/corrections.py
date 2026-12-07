@@ -93,7 +93,7 @@ def apply(text: str, page_corrections: dict | None) -> str:
     """The **page-level** correction applied to a page's text: ``before`` → ``after``, exactly.
 
     Block corrections are *not* applied here — they belong to a block, and replacing a page's text
-    by matching block text would hit whichever block happens to hold the same words first (R11 #1).
+    by matching block text would hit whichever block happens to hold the same words first (R11
     Use :func:`apply_blocks` when the parse has per-block data.
 
     ``before`` must occur in the text as written. A ``before`` that is not there changes nothing:
@@ -180,8 +180,6 @@ def save(directory: Path, source_sha: str, pages: dict, *, by: str = "",
     half-written overlay.
     """
     if not source_sha:
-        # B1: an overlay without the bytes it was written against can never be judged valid; refusing
-        # here keeps a None out of the file.
         raise ValueError("校对缺少原件 sha，拒绝写入")
     stamp = datetime.now(UTC).isoformat()
     entries = {}
@@ -210,7 +208,6 @@ def save(directory: Path, source_sha: str, pages: dict, *, by: str = "",
             blocks[str(block_id)] = record
         if blocks:
             saved["blocks"] = blocks
-        # A page entry with neither text nor blocks is meaningless; keep the file honest.
         if saved or blocks:
             entries[key] = saved
     data = {"source_sha256": source_sha, "pages": entries}

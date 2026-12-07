@@ -6,7 +6,6 @@ export type TurnExportMeta = {
   question?: string;
   corpusName?: string;
   taskName?: string;
-  /** ISO timestamp; injected for deterministic tests. */
   exportedAt?: string;
 };
 
@@ -16,7 +15,6 @@ function sourceLines(sources: Source[]): string {
     .join("\n");
 }
 
-/** Pure Markdown serialization of one answered turn (no DOM). */
 export function turnToMarkdown(meta: TurnExportMeta, attempt: Attempt): string {
   const stamp = meta.exportedAt ?? new Date().toISOString();
   const parts = [
@@ -29,11 +27,6 @@ export function turnToMarkdown(meta: TurnExportMeta, attempt: Attempt): string {
   return parts.join("\n\n") + "\n";
 }
 
-/**
- * Word-compatible HTML document (`.doc`). Pure string composition so it can be unit-tested;
- * `bodyHtml` is the already-rendered answer HTML.
- */
-/** 一次问答的导出文件名（内容由服务端渲染成带水印 PDF）。 */
 export function turnExportName(meta: TurnExportMeta): string {
   const base = sanitizeFileName(meta.question || "") || "dox-answer";
   return `${base}-${fileStamp(meta.exportedAt)}.pdf`;

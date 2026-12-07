@@ -10,7 +10,6 @@ import { useNavigate } from "react-router";
 import { TemplateLibrary, readText } from "./TemplateLibrary";
 import { useLayout } from "../layout";
 
-// One neutral icon tile for every task (前端审查 V1): the icon tells them apart, colour is kept for data.
 const TASK_STYLE: { tint: string; fg: string; icon: IconName }[] = [
   { tint: "var(--surface-cool)", fg: "var(--primary)", icon: "checklist" },
   { tint: "var(--surface-cool)", fg: "var(--primary)", icon: "competitors" },
@@ -52,18 +51,10 @@ const TASK_LIMIT = 8000;
 const fileName = (file: File, fallback: string) => file.name.replace(/\.(md|markdown|txt|docx|doc|pdf)$/i, "").slice(0, 80) || fallback;
 
 
-/**
- * 存量分析 (query 2026-1009 1541): task cards and the report template library. Preview and
- * modify open the same outline view (modify starts in edit mode); unpublished drafts can be
- * deleted, published ones archived and restored from the archived list.
- */
 export function TasksView() {
   const { tasks, tasksError, taskId, refreshTasks } = useApp();
   const { showInspector } = useLayout();
   const navigate = useNavigate();
-  // Every task starts in 对话工作台 with that task and its own 点选提问 presets (query 2026-1020 1719:
-  // choosing a library and material and landing in the analysis workspace was the wrong way in).
-  // Analysis tasks are shared, so administrators maintain them (节点审查 D2).
   const { role } = useAuth();
   const [showArchived, setShowArchived] = useState(false);
   const [manage, setManage] = useState(false);
@@ -106,7 +97,6 @@ export function TasksView() {
 
   const action = "rounded-md border border-[var(--hairline)] px-[9px] py-[4px] text-caption text-[var(--slate)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-45";
   const danger = "rounded-md px-[7px] py-[4px] text-caption text-[var(--stone)] hover:text-[var(--red)] disabled:opacity-45";
-  // The store keeps archived tasks so old sessions still resolve their names; the page splits them.
   const isArchived = (item: { archived?: boolean; status?: string }) => Boolean(item.archived) || item.status === "archived";
   const liveTasks = tasks.filter((t) => !isArchived(t));
   const archivedTasks = tasks.filter(isArchived);

@@ -7,7 +7,6 @@ import { Pill } from "./ui";
 import { useLayout } from "../layout";
 import { MetadataPanel, ParsePanel } from "./FactPanels";
 
-/** 报告详情：四个分区 + 原文明示关联 + 证据定位（版本不符显示“资料已更新”）。 */
 export function TargetReportView({ corpusId, docId }: { corpusId: string; docId: string }) {
   const { inspectorTarget, showInspector, openEvidence } = useLayout();
   const index = inspectorTarget?.kind === "target" ? inspectorTarget.index : 0;
@@ -25,7 +24,6 @@ export function TargetReportView({ corpusId, docId }: { corpusId: string; docId:
 
   function openEvidenceAt(evidence: TargetEvidence) {
     const isPdf = evidence.locator.basis === "pdf_page";
-    // 走放大预览：它才是承载“正文定位/跳页”的表面，关闭后回到该报告的四维分区。
     openEvidence({
         doc_id: detail!.document.doc_id,
         title: detail!.document.title,

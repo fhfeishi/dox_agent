@@ -10,19 +10,11 @@ const BASE: Record<TemplateArea, string> = { analysis: "comprehensive", intellig
 const LIMIT = 20000;
 const stripExtension = (name: string) => name.replace(/\.(md|markdown|txt|docx|doc|pdf)$/i, "").slice(0, 80);
 
-/** Text of an uploaded file: plain text is read here; Word and PDF are read by the server. */
 export async function readText(file: File): Promise<string> {
   if (/\.(md|markdown|txt)$/i.test(file.name)) return (await file.text()).trim();
   return (await uploadIntelligenceInput(file, true)).text.trim();
 }
 
-/**
- * The report templates of one area as cards (query 2026-1014 1737 / 1820): 存量分析 and 情报分析 each
- * list only their own. Anyone may 新建 (a copy of the area's built-in template to edit), 上传 (Word,
- * PDF, Markdown or text; chapters are extracted from the headings), 预览, 修改 and 删除. Built-in
- * templates are read only — modifying one saves a copy. A deleted published template is archived so
- * reports already written with it keep their version, and can be restored.
- */
 export function TemplateLibrary({ area }: { area: TemplateArea }) {
   const { showInspector } = useLayout();
   const [templates, setTemplates] = useState<TemplateSummary[]>([]);

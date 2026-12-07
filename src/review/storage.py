@@ -11,11 +11,8 @@ from pathlib import Path
 from ..core.db import connect as open_db
 from ..core.db import migrate
 
-# Set by the app at startup (routes.init_storage) from its own state directory. There is no default:
-# a default from the project settings once pointed code run outside the app at the real review data.
 DATA: Path | None = None
 
-# Schema steps for review/workspace.sqlite3, append-only (src/core/db.py).
 SCHEMA = [
     "CREATE TABLE IF NOT EXISTS objects (kind TEXT NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,updated TEXT NOT NULL,PRIMARY KEY(kind,id))",
     "DELETE FROM objects WHERE kind='model_connection'",
@@ -39,7 +36,6 @@ def init():
     DATA.mkdir(parents=True, exist_ok=True)
     migrate(DATA / "workspace.sqlite3", SCHEMA)
     with connect() as con:
-        # A process restart cannot silently leave jobs running forever.
         for row in con.execute("SELECT id,payload FROM objects WHERE kind='run'").fetchall():
             value = json.loads(row["payload"])
             if value.get("status") in ("queued", "running"):

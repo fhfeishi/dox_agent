@@ -1,4 +1,3 @@
-/** Stored project facts for 01. Missing measurements stay null; layers deduplicate project IDs. */
 export type AtlasProject = {
   id: string;
   title: string;
@@ -68,7 +67,6 @@ export const NODE_KINDS = {
   system: "技术体系",
   direction: "研究方向",
 };
-/** quads and verdicts run top-left, top-right, bottom-left, bottom-right; a verdict reads a quadrant (query 2026-1030 1624). */
 export const LENSES = {
   base: {
     name: "家底与深度",

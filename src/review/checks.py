@@ -80,8 +80,6 @@ def budget_checks(doc, rule):
             "budget-explanation", "budget", "预算表与说明金额", status, detail,
             "预算表与预算说明的科目标题金额交叉核对", p["page"],
             "需覆盖全部科目后才能确认文内一致性。" if status == "pending" else ""))
-        # Only parse explicit multiplicative equations. Combined sums, currency conversion
-        # and approximate amounts require manual review.
         number = r"\d+(?:\.\d+)?"
         units = r"(?:万元|元|万)?(?:/[月人天次])*(?:人次|个月|月|年|人|次|台|个|箱|篇|项|天)?"
         pattern = rf"((?:{number}{units}[×*])+{number}{units})[=＝]({number})(万元|万|元)"

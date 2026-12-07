@@ -100,8 +100,6 @@ def review_segments(markdown: str, max_chars: int = 6000) -> list[tuple[int, int
             end = min(start + max_chars, right)
             if markdown[start:end].strip():
                 pieces.append((start, end))
-    # One model call per tiny heading is prohibitively slow on real reports. Pack adjacent
-    # sections while preserving their exact character ranges for evidence tracing.
     packed: list[tuple[int, int]] = []
     for start, end in pieces:
         if packed and start == packed[-1][1] and end - packed[-1][0] <= max_chars:
@@ -208,8 +206,6 @@ def preflight_report(knowledge, params: dict) -> dict:
             "reasons": reasons, "observed_years": observed_years, "hint": hint}
 
 
-# 2026-11-13: the block carries its own fence and boundary sentence (src/expert_memory.block), so
-# the caller passes it through unchanged instead of wrapping it here.
 EXPERT_DATA_NOTE = ""
 
 
@@ -227,10 +223,7 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
     """
     hierarchy_record = params.pop("hierarchy_record", None)
     template_id = params["template_id"]
-    # The structural checks care whether this is a judgment-bearing task; the template decides it,
-    # which is the same rule the seat used to follow.
     report_task_type = "intelligence" if str(template_id).startswith("intelligence") else "report"
-    # Focus adds retrieval candidates inside the confirmed year/document scope; it is not a scope filter.
     query = params.get("domain", "")
     preflight = await asyncio.to_thread(preflight_report, knowledge, params)
     if params.get("scope_fingerprint") and params["scope_fingerprint"] != preflight["fingerprint"]:
@@ -241,8 +234,6 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
     model = llm or model_for(settings)
     deadline = asyncio.get_running_loop().time() + settings.run_timeout
     if params.get("report_mode", "theme") == "review":
-        # Freeze all eligible parsed bodies before the first model call. A review cannot
-        # quietly fall back to task4's top-10 retrieval or its excerpt budget.
         try:
             frozen = [(doc, await asyncio.to_thread(knowledge.read_markdown, doc["doc_id"], doc["version"]))
                       for doc in preflight["eligible"]]
@@ -301,7 +292,6 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
         current = await asyncio.to_thread(preflight_report, knowledge, params)
         if current["fingerprint"] != preflight["fingerprint"]:
             raise ScopeChanged("资料在检索期间发生变化，请重新预检后生成")
-        # Match source numbers to the documents actually sent to the writer.
         visible_reports = [report for report in context.reports if report["markdown"].strip()]
         params["coverage"] = {"eligible": len(eligible_ids), "retrieval_matches": len(result.reports),
                               "documents_in_model": len(visible_reports)}
@@ -345,13 +335,9 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
             if task_definition.get(key))
         task_values = params.get("task_params") or {}
         if task_values:
-            # The API has already resolved these against the immutable task version. They guide
-            # writing, while the server's corpus/date/category filter remains authoritative.
             labels = {item["key"]: item["label"] for item in task_definition.get("parameters", [])}
             custom_instruction += "\n本次任务输入（仅影响写作，不放宽资料范围）：\n" + "\n".join(
                 f"{labels.get(key, key)}（{key}）：{value}" for key, value in task_values.items())
-    # Imported here because hierarchy reads the project index, which reads targets, which reads
-    # this module; a module-level import would close the cycle.
     from .hierarchy import render_section as render_hierarchy
 
     hierarchy_section = render_hierarchy(hierarchy_record, sources)
@@ -362,8 +348,6 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
             "scenes": len(hierarchy_record.get("scenes", [])),
             "coverage": hierarchy_record.get("coverage", {}).get("targets", {}),
         }
-    # P5 (2026-11-05): the expert block is data prepended to the system message, never an instruction
-    # of its own — the sentence after it says so, and the task rules stay authoritative.
     expert_prefix = expert_block + "\n" if expert_block else ""
     messages = [
         SystemMessage(content=expert_prefix + task_instruction("task4", phase="report") + custom_instruction
@@ -400,16 +384,11 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
         return markdown.rstrip() + appendix + "\n"
 
     try:
-        # Segment summaries and final writing share one run budget. A fresh timeout here
-        # could double the configured limit after a long review.
         async with asyncio.timeout_at(deadline):
             response = await model.ainvoke(messages)
             if (getattr(response, "response_metadata", None) or {}).get("finish_reason") == "length":
                 raise ValueError("报告达到模型输出长度上限，未保存截断正文；请缩小篇幅或资料范围")
             content = response.content if isinstance(response.content, str) else str(response.content)
-            # 2026-11-13: the structural checks say *what* is missing, which the old "标题、章节或来源
-            # 编号问题" could not. Real data: five of seven comprehensive reports were missing a
-            # template section while every requirement was already in the prompt.
             complaints = check_report(content, template_content or "", task_type=report_task_type,
                                       template_id=template_id)
             if valid(content) and not complaints:
@@ -430,7 +409,5 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
     remaining = check_report(content, template_content or "", task_type=report_task_type,
                                       template_id=template_id)
     if remaining:
-        # The repair turn already had its chance; the report is still saved, with the complaint
-        # stated plainly, because a usable report with a missing section beats no report at all.
         logger.warning("report saved with structural problems: %s", remaining)
     return with_sources(content)

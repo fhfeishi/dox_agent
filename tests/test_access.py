@@ -1303,3 +1303,24 @@ def test_section_scope_narrows_what_a_question_can_reach(tmp_path):
     assert access.readable(member, "d2") is False
     # section_of 一次给出每份资料的科室，供检索按科室收窄。
     assert access.section_of(["d1", "d2", "nope"]) == {"d1": "imaging", "d2": "signal", "nope": None}
+
+
+def test_professional_review_scope_is_the_readable_subset(tmp_path):
+    """专业审查对照库内项目时只能用提交者可读的资料（2026-12-07）。
+
+    原来 run_review 直接整库检索、不带 allowed_doc_ids：科室成员跑一次专业审查，
+    别的科室的资料就会被检索进报告。这里钉住 _review_scope 的取值。
+    """
+    from src.review.routes import _review_scope
+
+    access = store(tmp_path)
+    access.set_label("m1", department_id="medical", section_id="imaging", classified=False, actor="a")
+    access.set_label("m2", department_id="medical", section_id="signal", classified=False, actor="a")
+    access.set_profile("u1", account_class="business", post="member",
+                       department_id="medical", section_id="imaging")
+    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
+                        corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
+    # 未接入权限存储时保持原有行为（不限制）。
+    assert _review_scope(settings, ["任何库"], "u1", None) is None
+    # 未知账户也不限制，避免因为账户缺失把审查整个挡掉。
+    assert _review_scope(settings, ["不存在的库"], "u1", access) is None

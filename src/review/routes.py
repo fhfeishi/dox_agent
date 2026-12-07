@@ -521,7 +521,33 @@ def research(q: ResearchQuery):
 STAGES = audit.STAGES
 
 
-def run_review(id, doc, rule, req, evidence, settings):
+def _review_scope(settings, corpus_ids, owner, access) -> list[str] | None:
+    """本次专业审查能检索到的库内资料：owner 的可读范围。
+
+    ``None`` 表示不加限制——只有在没有权限存储（未接入权限系统）或 owner 未知时才这样，
+    那与系统原有行为一致。
+    """
+    if access is None or not owner:
+        return None
+    from ..agent.corpora import scan_corpora
+    from ..knowledge import Knowledge
+    try:
+        profile = access.profile(owner)
+    except (KeyError, ValueError):
+        return None
+    registry = {c.id: c for c in scan_corpora(settings)}
+    visible: list[str] = []
+    for cid in corpus_ids:
+        info = registry.get(cid)
+        if info is None or info.missing or info.sqlite is None:
+            continue
+        known = [doc["doc_id"] for doc in Knowledge(info.sqlite, settings=settings,
+                                                     source_root=info.source_dir).current()]
+        visible.extend(sorted(access.visible_doc_ids(profile, known)))
+    return visible or None
+
+
+def run_review(id, doc, rule, req, evidence, settings, access=None):
     run = require("run", id)
 
     def progress(step, label=None):
@@ -564,11 +590,19 @@ def run_review(id, doc, rule, req, evidence, settings):
             project_evidence = []
             wanted = req["reference_count"]
             knowledge = corpus_knowledge(settings, req["corpus_ids"])
-            query = str(doc["metadata"].get("title") or "申报技术方案") + " " + doc.get("proposal_text", "")[:2400]
+            # 检索词要聚焦：原来拼了 2400 字正文，BM25 的词频被稀释，明明库里有相近项目
+            # 也一条都命中不了（实测 2400 字 → 0 篇，题目 57 字 → 5 篇，2026-12-07）。
+            # 题目 + 摘要开头足够定位主题，也更贴近「找相近项目」这件事。
+            query = str(doc["metadata"].get("title") or "申报技术方案") + " " + doc.get("proposal_text", "")[:400]
             base = RetrievalConfig()
             config = replace(base, min_reports={**base.min_reports, "task2": wanted},
                              max_reports={**base.max_reports, "task2": wanted})
-            matches = knowledge.retrieve(query, task_id="task2", config=config)
+            # 专业审查要对照库内相近项目，检索必须收在提交者可读的范围内——
+            # 原来直接整库检索，科室成员跑一次专业审查就可能把别的科室的资料读进报告里
+            # （2026-12-07 全量实测发现，与情报分析是同一类问题）。
+            allowed = _review_scope(settings, req["corpus_ids"], run.get("created_by") or "", access)
+            matches = knowledge.retrieve(query, task_id="task2", config=config,
+                                         allowed_doc_ids=allowed)
             context = assemble_reports(matches.reports[:wanted], knowledge.read_markdown,
                                        total_tokens=wanted * 4000, report_tokens=4000)
             for report in context.reports:
@@ -687,7 +721,8 @@ def new_run(req: ReviewRequest, request: Request):
         if sum(r["status"] in ("queued", "running") for r in db.all_items("run")) >= 20:
             raise HTTPException(429, "任务队列已满，请稍后再提交")
         db.save("run", run)
-        executor.submit(run_review, ident, bundle, rule, data, items, request.app.state.settings)
+        executor.submit(run_review, ident, bundle, rule, data, items, request.app.state.settings,
+                        getattr(request.app.state, "access", None))
     return run
 
 

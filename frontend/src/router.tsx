@@ -44,6 +44,21 @@ function RoleIndex() {
   return <Navigate to="/home" replace />;
 }
 
+/**
+ * /login 是登录页自己的地址（2026-12-07）。
+ *
+ * 「登入另一个用户」打开的 /login?u=<账户> 需要落在这里：AuthGate 会在未登录时渲染
+ * 登录表单，登录成功后把 ?u= 去掉、回到首页。原来路由表里没有这条，带 ?u= 的地址
+ * 落到 "*" 兜底，登录成功后停在 /login 显示「页面不存在」。
+ */
+function LoginIndex() {
+  const { role } = useAuth();
+  const [params] = useSearchParams();
+  if (!role) return null;
+  const wanted = params.get("u");
+  return <Navigate to={wanted ? `/?u=${encodeURIComponent(wanted)}` : "/"} replace />;
+}
+
 function OverviewPage() {
   const { role } = useAuth();
   if (role === "user") return <Navigate to="/home" replace />;
@@ -54,6 +69,7 @@ export const router = createBrowserRouter([{
   Component: () => <AuthGate><Root /></AuthGate>,
   children: [
     { index: true, Component: RoleIndex },
+    { path: "login", Component: LoginIndex },
     { path: "home", lazy: async () => ({ Component: (await import("./components/WorkspaceHome")).WorkspaceHome }) },
     { path: "overview/:area?", Component: OverviewPage },
     { path: "results", lazy: async () => ({ Component: (await import("./components/ResultsPage")).ResultsPage }) },

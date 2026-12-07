@@ -8,6 +8,7 @@ import { Button } from "./ui";
 import { TemplateLibrary } from "./TemplateLibrary";
 import { useLayout } from "../layout";
 import { useDocuments } from "../useDocuments";
+import { SECTION_NAME } from "../accessOrg";
 
 export function IntelligenceView() {
   const { corpora, corpusIds, workspace } = useApp();
@@ -20,10 +21,28 @@ export function IntelligenceView() {
   const [templateVersion, setTemplateVersion] = useState<number | undefined>(0);
   const templates = useQuery({ queryKey: ["templates", "published"], queryFn: () => fetchTemplates() });
   const chosenCorpus = corpus || corpusIds[0] || [...corpora].filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0]?.id || "";
-  const pickedCorpusName = [...corpora].find((item) => item.id === chosenCorpus)?.name;
-  const libraryDocs = useDocuments(Boolean(pickedCorpusName), pickedCorpusName);
-  const readableDocs = libraryDocs.documents.filter((doc) => doc.readable !== false).length;
-  const allDocs = libraryDocs.documents.length;
+  // useDocuments 要的是 corpus **id**。原来传的是名字，接口取不到资料，documents 恒为空，
+  // 于是下面的可读份数统计和科室范围从来没有出现过（2026-12-07 实机发现）。
+  const libraryDocs = useDocuments(Boolean(chosenCorpus), chosenCorpus);
+  const [sectionIds, setSectionIds] = useState<string[] | null>(null);
+  // 科室范围（2026-12-07）：整库对照和只看本科室是两件事，界面要能分开选。
+  const sectionRows = (() => {
+    const map = new Map<string, { name: string; readable: number; total: number }>();
+    for (const doc of libraryDocs.documents) {
+      const id = doc.section_id;
+      if (!id) continue;
+      const row = map.get(id) ?? { name: SECTION_NAME[id] ?? id, readable: 0, total: 0 };
+      row.total += 1;
+      if (doc.readable !== false) row.readable += 1;
+      map.set(id, row);
+    }
+    return [...map.entries()].sort((a, b) => b[1].readable - a[1].readable || b[1].total - a[1].total);
+  })();
+  const inScopeDocs = sectionIds === null
+    ? libraryDocs.documents
+    : libraryDocs.documents.filter((doc) => doc.section_id && sectionIds.includes(doc.section_id));
+  const readableDocs = inScopeDocs.filter((doc) => doc.readable !== false).length;
+  const allDocs = inScopeDocs.length;
   const purposes = useQuery({ queryKey: ["intelligence", "purposes"], queryFn: ({ signal }) => fetchIntelligencePurposes(signal) });
   async function choosePurpose(key: string) {
     const chosen = purposes.data?.find((item) => item.key === key);
@@ -57,7 +76,8 @@ export function IntelligenceView() {
     setBusy("正在核对外部材料与资料库，完成后自动保存报告"); setError("");
     try {
       const result = await analyzeIntelligence({ input_ids: inputs.map((item) => item.input_id), corpus_id: chosenCorpus,
-        purpose, template, template_id: templateId || null, template_version: templateVersion ?? null, input_template_id: templateInput?.input_id ?? null, session_key: workspace.active || "" });
+        purpose, template, template_id: templateId || null, template_version: templateVersion ?? null, input_template_id: templateInput?.input_id ?? null, session_key: workspace.active || "",
+        section_ids: sectionIds });
       setResultId(result.artifact_id);
       window.dispatchEvent(new Event("dox-artifacts-changed"));
       showInspector({ kind: "artifact", artifactId: result.artifact_id });
@@ -92,7 +112,28 @@ export function IntelligenceView() {
             <span className="block text-body font-medium">{item.label}</span>
             <span className="mt-0.5 block text-caption leading-5 text-[var(--steel)]">{item.focus}</span>
           </button>)}</div>
-          <label className="block text-body">对照资料库<select aria-label="情报分析资料库" className="mt-2 w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] p-3" value={chosenCorpus} disabled={Boolean(busy)} onChange={(e) => setCorpus(e.target.value)}>{corpora.filter((item) => !item.missing).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+          <label className="block text-body">对照资料库<select aria-label="情报分析资料库" className="mt-2 w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] p-3" value={chosenCorpus} disabled={Boolean(busy)} onChange={(e) => { setCorpus(e.target.value); setSectionIds(null); }}>{corpora.filter((item) => !item.missing).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+          {sectionRows.length ? <fieldset className="mt-3 rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] p-3">
+            <legend className="px-1 text-caption text-[var(--steel)]">对照范围</legend>
+            <label className="flex items-center gap-2 py-1 text-body">
+              <input type="radio" name="intel-scope" className="accent-[var(--primary)]"
+                aria-label="对照完整资料库" checked={sectionIds === null} disabled={Boolean(busy)}
+                onChange={() => setSectionIds(null)} />
+              <span className="flex-1">完整资料库</span>
+              <span className="text-caption text-[var(--steel)]">可读 {libraryDocs.documents.filter((doc) => doc.readable !== false).length} 份</span>
+            </label>
+            {sectionRows.map(([id, row]) => <label key={id} className="flex items-center gap-2 py-1 text-body">
+              <input type="radio" name="intel-scope" className="accent-[var(--primary)]"
+                aria-label={`对照科室资料 ${row.name}`}
+                disabled={Boolean(busy) || !row.readable}
+                checked={sectionIds?.length === 1 && sectionIds[0] === id}
+                onChange={() => setSectionIds([id])} />
+              <span className={`flex-1 ${row.readable ? "" : "text-[var(--stone)]"}`}>科室资料 {row.name}</span>
+              <span className={`text-caption ${row.readable ? "text-[var(--steel)]" : "text-[var(--danger-fg)]"}`}>
+                {row.readable} / {row.total}{row.readable ? "" : " 不可读"}
+              </span>
+            </label>)}
+          </fieldset> : null}
           {/* 整库对照只检索可读范围：跨科室的资料不在里面，界面必须先说清楚，别让人以为对照了整个库。 */}
           {allDocs ? <p className={`mt-2 rounded-lg border px-3 py-2 text-caption leading-6 ${readableDocs < allDocs ? "border-[var(--warn-line)] bg-[var(--warn-bg)] text-[var(--warn-fg)]" : "border-[var(--ok-line)] bg-[var(--ok-bg)] text-[var(--ok-fg)]"}`}>
             {readableDocs < allDocs

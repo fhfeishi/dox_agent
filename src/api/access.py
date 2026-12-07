@@ -8,6 +8,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from ..access import titles
 from ..access.model import (
     ADMIN_LABELS,
     BUILTIN_ADMINS,
@@ -117,7 +118,7 @@ def install(app, ctx):
         }
 
     @router.get("/api/access/card")
-    def card(request: Request):
+    async def card(request: Request):
         """右上角用户卡片：身份、可读范围、申请与授权的实况，一处看全。"""
         profile = _profile(request)
         now = time.time()
@@ -127,6 +128,8 @@ def install(app, ctx):
         expiring = [item for item in active if item["until"] - now <= 7 * 86400]
         section = next((sec["name"] for dept in store.org() if dept["id"] == profile.department_id
                         for sec in dept["sections"] if sec["id"] == profile.section_id), "")
+        recent_titles = await asyncio.to_thread(
+            titles.resolve, store, ctx, sorted({item["doc_id"] for item in active[:5]}))
         return {
             "username": profile.username,
             "type_label": store.type_label(profile),
@@ -148,7 +151,7 @@ def install(app, ctx):
                 "documents": len(active),
                 "expiring": len(expiring),
             },
-            "recent": [{**grant_row(item, holder_name=profile.username),
+            "recent": [{**grant_row(item, holder_name=profile.username, doc_titles=recent_titles),
                         "days_left": max(0, int((item["until"] - now) // 86400))}
                        for item in sorted(active, key=lambda row: row["until"])[:5]],
             "requests": mine[:5],
@@ -468,7 +471,7 @@ def install(app, ctx):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
-    def grant_row(row: dict, *, holder_name: str = "") -> dict:
+    def grant_row(row: dict, *, holder_name: str = "", doc_titles: dict[str, str] | None = None) -> dict:
         """授权清单要能直接读：谁、哪个科室、哪份资料、谁批的、还剩几天。"""
         account = row.get("account") or holder_name
         holder = store.profile(account)
@@ -479,7 +482,7 @@ def install(app, ctx):
                 "department": DEPARTMENTS.get(holder.department_id or "", ""),
                 "section": section,
                 "type_label": store.type_label(holder),
-                "doc_title": (store.meta(row["doc_id"]) or {}).get("title") or row["doc_id"],
+                "doc_title": (doc_titles or {}).get(row["doc_id"]) or row["doc_id"],
                 "doc_department": DEPARTMENTS.get((store.label(row["doc_id"]) or {}).get("department_id") or "", ""),
                 "doc_section": section_name((store.label(row["doc_id"]) or {}).get("department_id"),
                                             (store.label(row["doc_id"]) or {}).get("section_id")),
@@ -489,15 +492,16 @@ def install(app, ctx):
         note: str = Field(default="", max_length=200)
 
     @router.get("/api/access/grants")
-    def grants(request: Request, scope: str = "mine", active_only: bool = False):
+    async def grants(request: Request, scope: str = "mine", active_only: bool = False):
         """scope=mine 是我的授权；scope=all 是授权管理员的授权清单（可收回）。"""
         profile = _profile(request)
-        if scope != "all":
-            return {"grants": [grant_row(row, holder_name=profile.username) for row in
-                               store.grants_for(profile.username, active_only=active_only)]}
-        if profile.admin_role != "aut":
+        if scope == "all" and profile.admin_role != "aut":
             raise HTTPException(403, "只有授权管理员可以查看全部授权")
-        return {"grants": [grant_row(row) for row in store.all_grants(active_only=active_only)]}
+        rows = (store.all_grants(active_only=active_only) if scope == "all"
+                else store.grants_for(profile.username, active_only=active_only))
+        doc_titles = await asyncio.to_thread(titles.resolve, store, ctx,
+                                             sorted({row["doc_id"] for row in rows}))
+        return {"grants": [grant_row(row, holder_name=profile.username, doc_titles=doc_titles) for row in rows]}
 
     @router.post("/api/access/grants/{grant_id}/revoke")
     def revoke_grant(grant_id: str, request: Request, body: RevokeBody | None = None):

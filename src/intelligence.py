@@ -60,6 +60,8 @@ PURPOSE_FOCUS = {
 class AnalysisRequest(BaseModel):
     input_ids: list[str] = Field(min_length=1, max_length=6)
     corpus_id: str = Field(min_length=1)
+    # 科室范围（2026-12-07）：空 = 整库可读范围；给了就只在这些科室里对照。
+    section_ids: list[str] | None = Field(default=None, max_length=12)
     purpose: str = "comprehensive"
     template: str = Field(default=DEFAULT_TEMPLATE, min_length=1, max_length=12000)
     input_template_id: str | None = None
@@ -163,6 +165,30 @@ def corpus_knowledge(settings: Settings, corpus_ids):
     return KnowledgeGroup(members)
 
 
+def _readable_scope(request: Request, settings, payload) -> list[str] | None:
+    """本次对照能检索到的资料：可读范围 ∩ 所选科室。
+
+    返回 None 表示不收窄（调用方按整库检索）。这与对话工作台的规则一致：科室成员
+    默认只覆盖本科室，勾了科室就再收一层。
+    """
+    store = getattr(request.app.state, "access", None)
+    if store is None:
+        return None
+    owner = request.state.user[0]
+    profile = store.profile(owner)
+    info = next((item for item in scan_corpora(settings) if item.id == payload.corpus_id), None)
+    if info is None or info.missing or info.sqlite is None:
+        return None
+    kn = Knowledge(info.sqlite, settings=settings, source_root=info.source_dir)
+    known = [doc["doc_id"] for doc in kn.current()]
+    visible = sorted(store.visible_doc_ids(profile, known))
+    if payload.section_ids:
+        where = store.section_of(visible)
+        wanted = set(payload.section_ids)
+        visible = [doc_id for doc_id in visible if where.get(doc_id) in wanted]
+    return visible
+
+
 @router.post("/analyze", status_code=201)
 async def analyze(payload: AnalysisRequest, request: Request):
     if payload.purpose not in PURPOSES:
@@ -199,7 +225,9 @@ async def analyze(payload: AnalysisRequest, request: Request):
         raise HTTPException(422, "外部正文超过本次阅读预算，请缩小材料；系统不会静默截断全部输入")
     knowledge = await asyncio.to_thread(corpus_knowledge, settings, [payload.corpus_id])
     query = "\n".join(item["filename"] + " " + item["text"][:1800] for item in inputs)
-    selection = await asyncio.to_thread(knowledge.retrieve, query, task_id="task2")
+    allowed = await asyncio.to_thread(_readable_scope, request, settings, payload)
+    selection = await asyncio.to_thread(knowledge.retrieve, query, task_id="task2",
+                                        allowed_doc_ids=allowed)
     context = await asyncio.to_thread(
         assemble_reports,
         selection.reports,

@@ -105,7 +105,11 @@ PROVIDERS: tuple[Provider, ...] = (
     ),
 )
 
-DEFAULT_PROVIDER = "deepseek"
+# 一期默认模型（设计 §7.8，2026-12-07 对齐）：三类任务都用 qwen3.8-27b。
+# 这里原来写的是 deepseek——于是每个「没自己选过模型」的账户（新建的领导、成员）都会
+# 静悄悄走 DeepSeek 的接口，和界面上写的默认、页脚记的模型都对不上，也白烧 DeepSeek 额度。
+DEFAULT_PROVIDER = "dashscope"
+DEFAULT_MODEL = "qwen3.8-27b"
 
 
 def provider(provider_id: str) -> Provider | None:

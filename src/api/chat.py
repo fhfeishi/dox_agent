@@ -270,6 +270,7 @@ def install(app, ctx):
 
         if not selected_infos and not web_snapshots:
             raise HTTPException(409, "尚无可用资料库，请先新建资料库并添加文档")
+        readable_doc_ids: list[str] = []
         store = getattr(app.state, "access", None)
         if store is not None:
             profile = store.profile(request.state.user[0])
@@ -293,8 +294,10 @@ def install(app, ctx):
                 if candidates and not visible:
                     raise HTTPException(403, "本资料库里没有你可以查阅的资料，无法整库提问；"
                                              "可在资料库列表申请查阅")
-                if visible:
-                    payload = payload.model_copy(update={"allowed_doc_ids": visible})
+                # 可读集合放到单独的字段里（2026-12-07）。之前塞进 allowed_doc_ids，
+                # 而那个字段带着「最多 20 份」的上限——可读 91 份的科室成员、510 份的管理员
+                # 每次整库提问都会在这里被校验打回，精准问答直接不可用。
+                readable_doc_ids = visible
         if payload.allowed_doc_ids:
             selected_memberships = {doc_id: [] for doc_id in payload.allowed_doc_ids}
             stale_docs = []
@@ -346,6 +349,7 @@ def install(app, ctx):
                 requested_corpus_ids=requested_corpus_ids,
                 effective_corpus_ids=[cid for cid, _ in selected_infos],
                 allowed_doc_ids=payload.allowed_doc_ids,
+                readable_doc_ids=readable_doc_ids or None,
                 params={**effective_params, **({"web_snapshot_ids": payload.web_snapshot_ids,
                                                 "web_snapshot_versions": web_versions}
                                                if web_snapshots else {})},
@@ -411,22 +415,24 @@ def install(app, ctx):
                     **({"reply_to": reply_record} if reply_record else {}))
             # A2: declare the server-effective run context before any content, so the UI can show
             # the authoritative scope instead of only echoing the client request.
+            # 模型要在这里就解析好（2026-12-07）：原来上报的是 env 里的 MODEL_NAME，而实际调用
+            # 走的是账户的选择，两者可以不同——事件里写 deepseek、实际调 qwen，界面上就成了假话。
+            chosen = model_choice_current(settings.state_dir, request.state.user[0])
             yield sse("run", {"run_id": payload.run_id, "session_key": payload.session_key or "",
                               "task_id": payload.task_id,
                               "task_version": task_definition["version"] if task_definition else None,
-                              "model": settings.model_name,
+                              "model": chosen[1], "model_provider": chosen[0],
                               "resource_policy": resource_policy,
                               "web_snapshot_ids": payload.web_snapshot_ids,
                               "effective_corpus_ids": [cid for cid, _ in selected_infos],
-                              "allowed_doc_ids": payload.allowed_doc_ids})
+                              "allowed_doc_ids": payload.allowed_doc_ids,
+                              "readable_count": len(readable_doc_ids)})
             try:
                 async with asyncio.timeout(settings.run_timeout):
                     if engine_task_id != "task4":
                         frozen_knowledge = await asyncio.to_thread(chat_knowledge.freeze)
                         frozen_at = datetime.now(UTC).isoformat()
-                    # This account's model, resolved from the catalogue; falls back to MODEL_* when
-                    # it has no choice or the stored one is gone (2026-11-25).
-                    chosen = model_choice_current(settings.state_dir, request.state.user[0])
+                    # chosen 已在上面解析（给 run 事件用），这里直接用。
                     # 深度思考: the turn's choice, else this task's default. Resolved here because the
                     # graph only sees the settings copy (2026-11-27).
                     thinking = payload.thinking
@@ -484,7 +490,8 @@ def install(app, ctx):
                                          task_definition["skill_snapshot"]["skill"]["inputs"]})}
                                        if task_definition.get("skill_snapshot") else {})
                                     if task_definition else None),
-                                "options": {"allowed_doc_ids": payload.allowed_doc_ids},
+                                "options": {"allowed_doc_ids": payload.allowed_doc_ids,
+                                            "readable_doc_ids": readable_doc_ids or None},
                             },
                             stream_mode="custom",
                             config={"recursion_limit": 12, "tags": ["dox-agent", "agentic-rag"], "callbacks": [usage]},

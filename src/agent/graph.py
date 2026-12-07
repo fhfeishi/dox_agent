@@ -261,10 +261,10 @@ def build_graph(knowledge: Knowledge, settings: Settings, model=None):
         query = state["messages"][-1]["content"]
         result = await asyncio.to_thread(
             knowledge.retrieve, query, task_id=state.get("task_id", DEFAULT_TASK_ID),
-            allowed_doc_ids=policy["allowed_doc_ids"], extra_queries=state.get("missing") or None)
+            allowed_doc_ids=policy["scope_doc_ids"], extra_queries=state.get("missing") or None)
         # The retry includes the original question plus missing terms. Do not union
         # two bounded results: that doubles the report budget and duplicates citations.
-        allowed = policy["allowed_doc_ids"]
+        allowed = policy["scope_doc_ids"]
         writer({"event": "trace", "data": retrieval_trace(result, 2 if state.get("retry") else 1,
                                                            len(allowed) if allowed else None)})
         has_web = bool(state.get("web_snapshots"))

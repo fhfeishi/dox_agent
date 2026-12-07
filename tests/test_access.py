@@ -1,6 +1,8 @@
 """Phase-1 permission core: the decision, the request lifecycle, and the admin API boundaries."""
 
+import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from src.access.model import Profile
 from src.access.store import AccessStore
@@ -1262,3 +1264,23 @@ def test_a_leader_never_keeps_a_section(tmp_path):
     # 领导的能力清单里没有「入库」——那是资料管理成员的活。
     from src.access.model import capabilities
     assert "ingest_corpus" not in capabilities(access.profile("boss"))
+
+
+def test_a_wide_readable_scope_is_not_capped_at_twenty(tmp_path):
+    """整库提问的可读集合不受「用户最多勾 20 份」的限制（2026-12-07）。
+
+    之前把服务端解析出的可读集合塞进 allowed_doc_ids，那个字段带着 max_length=20——
+    可读 91 份的科室成员、510 份的管理员，每次整库提问都被校验打回，精准问答直接不可用。
+    现在可读集合走独立字段 readable_doc_ids，allowed_doc_ids 只放用户亲手勾的。
+    """
+    from src.agent.routing import TurnOptions
+
+    wide = [f"d{i:03d}" for i in range(91)]
+    # 可读集合可以很大
+    options = TurnOptions(readable_doc_ids=wide)
+    assert len(options.readable_doc_ids) == 91
+    # 用户勾选仍守 20 份上限
+    with pytest.raises(ValidationError):
+        TurnOptions(allowed_doc_ids=wide)
+    # 勾了就按勾的算，没勾就按可读集合
+    assert TurnOptions(allowed_doc_ids=["a"]).model_dump()["allowed_doc_ids"] == ["a"]

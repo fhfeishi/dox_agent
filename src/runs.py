@@ -111,6 +111,9 @@ class RunStore:
             "requested_corpus_ids": list(fields.get("requested_corpus_ids", [])),
             "effective_corpus_ids": list(fields.get("effective_corpus_ids", [])),
             "allowed_doc_ids": fields.get("allowed_doc_ids", None),
+            # 服务端解析出的可读集合（整库提问时用）。与 allowed_doc_ids 分开存：
+            # 后者是「用户最多勾 20 份」的人为上限，前者是权限判定的结果，可以很大。
+            "readable_doc_ids": fields.get("readable_doc_ids", None),
             "params": fields.get("params", {}),
             "param_sources": fields.get("param_sources", {}),
             "output_intent": fields.get("output_intent", ""),

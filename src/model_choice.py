@@ -61,5 +61,5 @@ def current(root: Path, owner_id: str) -> tuple[str, str]:
     chosen = read(root, owner_id)
     if chosen:
         return chosen
-    found = providers.resolve(providers.DEFAULT_PROVIDER, None)
+    found = providers.resolve(providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
     return (found[0].id, found[1].name) if found else (providers.DEFAULT_PROVIDER, "")

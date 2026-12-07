@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { fetchSession, login, logout as signOut, markGuideSeen, type Session } from "./authApi";
 import { AccountSelect } from "./devlogin/AccountSelect";
 import type { Capability } from "./navigation";
@@ -30,6 +30,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
   const [remember, setRemember] = useState(saved.remember);
   const [loading, setLoading] = useState(true);
   const [password, setPassword] = useState("");
+  const switching = useRef(false);
+  const wanted = typeof window === "undefined" ? ""
+    : new URLSearchParams(window.location.search).get("u") || "";
+  const mismatch = Boolean(wanted && session?.authenticated && session.username !== wanted);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   async function load() {
@@ -38,6 +42,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
     } catch (cause) { setError((cause as Error).message); }
     finally { setLoading(false); }
   }
+  useEffect(() => {
+    if (!mismatch || switching.current) return;
+    switching.current = true;
+    void logout().finally(() => { window.location.replace(`/login?u=${encodeURIComponent(wanted)}`); });
+  }, [mismatch, wanted]);
   useEffect(() => {
     void load();
     const focus = () => { void load(); };
@@ -55,6 +64,9 @@ export function AuthGate({ children }: { children: ReactNode }) {
     setSession((old) => old ? { ...old, guides_seen: [...new Set([...old.guides_seen, key])] } : old);
     markGuideSeen(key);
   }
+  if (mismatch) return <main className="grid min-h-screen place-items-center bg-[var(--surface)]">
+    <p role="status" className="text-body text-[var(--steel)]">正在切换到 {wanted}…</p>
+  </main>;
   if (session?.authenticated) return <AuthContext.Provider value={{ logout, seeGuide, username: session.username,
     role: (session.role || "user") as Role, guidesSeen: session.guides_seen ?? [],
     capabilities: session.capabilities ?? [] }}>{children}</AuthContext.Provider>;

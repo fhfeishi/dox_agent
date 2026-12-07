@@ -1,22 +1,30 @@
 import { useEffect, useState } from "react";
-import { accountLabel, fetchDevRoster, identityUrl, type DevAccount } from "./api";
+import { accountLabel, fetchDevRoster, identityUrl, type DevAccount, type DevRoster } from "./api";
 
 export function IdentityMenu({ current, adminRole }: { current?: string; adminRole?: string | null }) {
-  const [roster, setRoster] = useState<DevAccount[] | null>(null);
+  const [roster, setRoster] = useState<DevRoster | null>(null);
   const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
   useEffect(() => {
     if (adminRole !== "sys") return;
-    void fetchDevRoster().then((value) => setRoster(value?.accounts ?? null));
+    void fetchDevRoster().then(setRoster);
   }, [adminRole]);
-  if (adminRole !== "sys" || !roster?.length) return null;
+  if (adminRole !== "sys" || !roster?.accounts.length) return null;
 
-  const usable = roster.filter((account) => !account.disabled);
+  const usable = roster.accounts.filter((account) => !account.disabled);
   const others = usable.filter((account) => account.username !== current);
   const fresh = others.filter((account) => !account.signed_in);
   const online = others.filter((account) => account.signed_in);
 
-  function launch(account: DevAccount) {
-    window.open(identityUrl(account), account.slug);
+  function launch(account: DevAccount, reuse: boolean) {
+    const url = identityUrl(account, roster?.origin);
+    const name = `dox-${account.slug}`;
+    const opened = window.open(url, name);
+    if (!opened) {
+      setMessage("浏览器拦截了新标签，请允许本页打开弹出窗口后重试。");
+      return;
+    }
+    opened.focus();
     setOpen(false);
   }
 
@@ -31,16 +39,17 @@ export function IdentityMenu({ current, adminRole }: { current?: string; adminRo
   return <div className="px-3 py-2">
     <div className="mb-1.5 flex items-baseline gap-2">
       <p className="flex-1 text-caption font-semibold text-[var(--ink)]">登入另一个用户</p>
-      <button type="button" onClick={() => setOpen(false)}
+      <button type="button" onClick={() => { setOpen(false); setMessage(""); }}
         className="text-caption text-[var(--link)] hover:underline">收起</button>
     </div>
     <p className="mb-1.5 text-caption leading-5 text-[var(--steel)]">
       选一个账户，在新标签里登录它。当前身份（{current || "本账户"}）不受影响，两个身份各自独立。
     </p>
+    {message ? <p role="alert" className="mb-1.5 rounded border border-[var(--warn-line)] bg-[var(--warn-bg)] px-1.5 py-1 text-caption text-[var(--warn-fg)]">{message}</p> : null}
 
     {fresh.length ? <ul className="mb-1 max-h-[210px] space-y-0.5 overflow-y-auto">
       {fresh.map((account) => <li key={account.username}>
-        <button type="button" onClick={() => launch(account)} title={accountLabel(account)}
+        <button type="button" onClick={() => launch(account, false)} title={accountLabel(account)}
           className="flex w-full items-baseline gap-1.5 rounded px-1.5 py-1 text-left text-caption hover:bg-[var(--primary-soft)]">
           <span className="shrink-0 font-medium text-[var(--ink)]">{account.username}</span>
           <span className="min-w-0 flex-1 truncate text-[var(--steel)]">
@@ -59,7 +68,7 @@ export function IdentityMenu({ current, adminRole }: { current?: string; adminRo
       <summary className="cursor-pointer text-caption text-[var(--stone)]">已在另一个标签打开（{online.length}）</summary>
       <ul className="mt-1 max-h-[120px] space-y-0.5 overflow-y-auto">
         {online.map((account) => <li key={account.username}>
-          <button type="button" onClick={() => launch(account)} title={accountLabel(account)}
+          <button type="button" onClick={() => launch(account, true)} title={accountLabel(account)}
             className="flex w-full items-baseline gap-1.5 rounded px-1.5 py-1 text-left text-caption text-[var(--stone)] hover:bg-[var(--surface)]">
             <span className="shrink-0">{account.username}</span>
             <span className="min-w-0 flex-1 truncate">{accountLabel(account)}</span>

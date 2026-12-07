@@ -29,9 +29,13 @@ def test_default_admin_login_logout_and_private_api(tmp_path, monkeypatch):
         scoped = next(name for name in client.cookies if name.startswith("dox_session_"))
         token = client.cookies.get(scoped)
         client.cookies.clear()
+        # cookie 名带主机名与端口（2026-12-07）：旧的无主名不再被采纳，否则开发期的
+        # 多身份标签会共享同一个 cookie，互相顶掉登录状态。
         client.cookies.set("dox_session", token, domain="testserver.local", path="/")
-        assert client.get("/api/auth/session").json()["username"] == "admin"  # old login adopts new scope
-        assert scoped in client.cookies and "dox_session" not in client.cookies
+        assert client.get("/api/auth/session").json()["authenticated"] is False
+        client.cookies.clear()
+        client.cookies.set(scoped, token, domain="testserver.local", path="/")
+        assert client.get("/api/auth/session").json()["username"] == "admin"
         # Browser cookies are shared across ports: another data directory must not replace this login.
         other = create_app(Settings(_env_file=None, state_dir=tmp_path/"other-state", corpora_root=tmp_path/"other-corpora",
                                     user_dir=tmp_path/"other-usr"))
@@ -219,3 +223,35 @@ def test_three_administrators_may_run_the_three_business_functions(tmp_path):
             assert client.get("/api/health").status_code == 200
             assert client.delete("/api/artifacts/x1").status_code != 403
             client.post("/api/auth/logout")
+
+
+def test_each_identity_host_keeps_its_own_session(tmp_path):
+    """开发期多身份标签各自独立（2026-12-07）。
+
+    原来 cookie 名只带端口（dox_session_8010），而 cookie 默认整个域共享——在 w-abc
+    标签登录 user，会把 127.0.0.1 上的 admin-sys 顶掉。实机表现就是「点了 user，
+    却进了别人的界面」。现在名字里带主机名。
+    """
+    app = create_app(Settings(_env_file=None, state_dir=tmp_path/"state", corpora_root=tmp_path/"corpora",
+                              user_dir=tmp_path/"usr"))
+    with TestClient(app, base_url="http://127.0.0.1:8010") as main:
+        app.state.accounts.create("alpha", "123456", "user")
+        app.state.accounts.create("beta", "123456", "user")
+        assert main.post("/api/auth/login", json={"username": "alpha", "password": "123456"}).status_code == 200
+        main_cookie = next(name for name in main.cookies if name.startswith("dox_session_"))
+        assert "127_0_0_1" in main_cookie and "8010" in main_cookie
+        alpha_token = main.cookies.get(main_cookie)
+
+    with TestClient(app, base_url="http://w-abc.localhost:8010") as other:
+        assert other.post("/api/auth/login", json={"username": "beta", "password": "123456"}).status_code == 200
+        other_cookie = next(name for name in other.cookies if name.startswith("dox_session_"))
+        assert other_cookie != main_cookie
+        beta_token = other.cookies.get(other_cookie)
+        assert other.get("/api/auth/session").json()["username"] == "beta"
+
+    with TestClient(app, base_url="http://127.0.0.1:8010") as back:
+        back.cookies.set(main_cookie, alpha_token, domain="127.0.0.1", path="/")
+        assert back.get("/api/auth/session").json()["username"] == "alpha"
+        back.cookies.clear()
+        back.cookies.set(other_cookie, beta_token, domain="127.0.0.1", path="/")
+        assert back.get("/api/auth/session").json()["authenticated"] is False

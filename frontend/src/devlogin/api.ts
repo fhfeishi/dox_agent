@@ -29,13 +29,9 @@ export async function fetchDevAccounts(): Promise<DevAccount[] | null> {
   return (await fetchDevRoster())?.accounts ?? null;
 }
 
-export function identityUrl(account: DevAccount): string {
-  const { protocol, hostname, port } = window.location;
-  const suffix = port ? ":" + port : "";
-  if (hostname === "127.0.0.1" || hostname === "localhost" || hostname.endsWith(".localhost")) {
-    return `${protocol}//${account.slug}.localhost${suffix}/?u=${encodeURIComponent(account.username)}`;
-  }
-  return window.location.href;
+export function identityUrl(account: DevAccount, origin?: string): string {
+  const base = (origin || window.location.origin).replace(/\/$/, "");
+  return `${base}/login?u=${encodeURIComponent(account.username)}`;
 }
 
 export function accountLabel(account: DevAccount): string {

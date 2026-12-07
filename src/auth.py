@@ -295,15 +295,18 @@ def install_auth(app, directory):
     accounts = Accounts(directory)
     app.state.accounts = accounts
     def cookie_name(request):
+        """按主机名 + 端口分罐，开发期的多身份标签才不会互相顶掉。
+
+        原来只用端口：``dox_session_8010``。cookie 默认在整个域内共享，于是
+        ``w-abc.localhost`` 与 ``127.0.0.1`` 写的是同一个名字——在一个标签登录 user，
+        另一个标签的 admin-sys 会话就被顶掉，看起来像「点了 user 却进了别人的界面」。
+        """
         port = request.url.port or (443 if request.url.scheme == "https" else 80)
-        return f"{COOKIE}_{port}"
+        host = (request.url.hostname or "").replace(":", "_").replace(".", "_")
+        return f"{COOKIE}_{host}_{port}"
 
     def session_token(request):
-        token = request.cookies.get(cookie_name(request))
-        if token:
-            return token
-        legacy = request.cookies.get(COOKIE)
-        return legacy if accounts.user(legacy) else ""
+        return request.cookies.get(cookie_name(request)) or ""
 
     def set_cookie(result, request, token, max_age):
         result.set_cookie(cookie_name(request), token, max_age=max_age, httponly=True,

@@ -173,7 +173,16 @@ class Client:
             if response.status_code == 429:
                 raise ModelError("审查模型限流或额度不足，请检查账户后重试。")
             if response.is_error:
-                raise ModelError(f"审查模型服务返回 HTTP {response.status_code}，本次模型审核未完成。")
+                # 把服务端给的原因带出来：欠费、余额不足这类事，界面上只说「模型调用失败」
+                # 排查不了（2026-12-07 实测 DashScope 返回 Arrearage，提示欠费）。
+                reason = ""
+                try:
+                    reason = str((response.json() or {}).get("error", {}).get("message", ""))[:160]
+                except ValueError:
+                    reason = (response.text or "")[:160]
+                raise ModelError(
+                    f"审查模型服务返回 HTTP {response.status_code}，本次模型审核未完成。"
+                    + (f"原因：{reason}" if reason else ""))
             body = response.json()
             choice = body["choices"][0]
             if choice.get("finish_reason") == "length":

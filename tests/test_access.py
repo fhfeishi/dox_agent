@@ -1311,7 +1311,7 @@ def test_professional_review_scope_is_the_readable_subset(tmp_path):
     原来 run_review 直接整库检索、不带 allowed_doc_ids：科室成员跑一次专业审查，
     别的科室的资料就会被检索进报告。这里钉住 _review_scope 的取值。
     """
-    from src.review.routes import _review_scope
+    from src.review.scope import review_scope
 
     access = store(tmp_path)
     access.set_label("m1", department_id="medical", section_id="imaging", classified=False, actor="a")
@@ -1321,6 +1321,6 @@ def test_professional_review_scope_is_the_readable_subset(tmp_path):
     settings = Settings(_env_file=None, state_dir=tmp_path / "state",
                         corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
     # 未接入权限存储时保持原有行为（不限制）。
-    assert _review_scope(settings, ["任何库"], "u1", None) is None
+    assert review_scope(settings, ["任何库"], "u1", None) is None
     # 未知账户也不限制，避免因为账户缺失把审查整个挡掉。
-    assert _review_scope(settings, ["不存在的库"], "u1", access) is None
+    assert review_scope(settings, ["不存在的库"], "u1", access) is None

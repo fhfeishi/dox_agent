@@ -75,7 +75,8 @@ export const createAccountFull = (body: NewAccount) =>
   json<{ username: string }>("/api/access/accounts", { method: "POST", body: JSON.stringify(body) });
 
 export const patchAccount = (username: string, body: {
-  password?: string; post?: string; department_id?: string; section_id?: string; disabled?: boolean;
+  // section_id 传 null = 明确「不分配科室」（部门领导、或原科室被停用的成员）。
+  password?: string; post?: string; department_id?: string; section_id?: string | null; disabled?: boolean;
 }) => json<{ username: string }>(`/api/access/accounts/${encodeURIComponent(username)}`, {
   method: "PATCH", body: JSON.stringify(body),
 });

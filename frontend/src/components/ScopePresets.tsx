@@ -17,10 +17,11 @@ import type { DocumentInfo } from "../useDocuments";
  */
 export type ScopePreset = "department" | "section" | "granted";
 
+// 用词跟用户的说法对齐（2026-12-07）：资料库 / 科室资料 / 申请可查阅。
 const PRESET_LABEL: Record<ScopePreset, string> = {
-  department: "部门全部",
-  section: "仅本科室",
-  granted: "已申请可查阅",
+  department: "资料库",
+  section: "科室资料",
+  granted: "申请可查阅",
 };
 
 export function ScopePresets({ documents, selected, change, disabled, mySection }: {
@@ -39,9 +40,9 @@ export function ScopePresets({ documents, selected, change, disabled, mySection 
   const grantedDocs = documents.filter((doc) => grantedIds.has(doc.doc_id));
 
   const presets: { id: ScopePreset; count: number; hint: string; disabled?: boolean }[] = [
-    { id: "department", count: readable.length, hint: "本部门可读的全部资料" },
-    { id: "section", count: sectionDocs.length, hint: "只在自己科室里检索", disabled: !mySection },
-    { id: "granted", count: grantedDocs.length, hint: "只用已批下来的授权" },
+    { id: "department", count: readable.length, hint: "本部门可读的全部资料（跨科室的只到摘要）" },
+    { id: "section", count: sectionDocs.length, hint: "只在本科室里检索", disabled: !mySection },
+    { id: "granted", count: grantedDocs.length, hint: "只用已经批下来的授权" },
   ];
 
   /** 当前范围对应哪个预设；对不上就是「自定义」（逐份挑过）。 */
@@ -62,32 +63,34 @@ export function ScopePresets({ documents, selected, change, disabled, mySection 
     change(docs.length ? docs.map((doc) => doc.doc_id) : null);
   }
 
-  return <div className="mt-[12px] rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-[11px] py-[9px]">
+  // shrink-0 是关键（2026-12-07）：面板是 overflow:hidden 的 flex 列，块没有 shrink-0 时会被
+  // 资料库列表挤成零高度——按钮看着在画面上（溢出可见），但它的盒子已经没了，点不到。
+  return <div className="mt-[12px] shrink-0 rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-[11px] py-[9px]">
     <p className="text-caption font-medium text-[var(--ink)]">
       资料范围
       <span className="ml-1 font-normal text-[var(--stone)]">
         {active === "custom" ? `自定义（${selected?.length ?? 0} 份）` : PRESET_LABEL[active]}
       </span>
     </p>
-    <ul className="mt-[6px] flex flex-wrap gap-[6px]">
+    {/* 三个等宽分段按钮：点击目标够大，选中态用主色填充，一眼看出现在是哪一档。 */}
+    <div role="group" aria-label="资料范围" className="mt-[6px] grid grid-cols-3 gap-[4px]">
       {presets.map((preset) => {
         const on = active === preset.id;
-        return <li key={preset.id}>
-          <button type="button" disabled={disabled || preset.disabled || !preset.count}
-            aria-pressed={on} title={preset.hint}
-            onClick={() => apply(preset.id)}
-            className={`font-app inline-flex h-[26px] items-center gap-[5px] rounded-md border px-[8px] text-caption transition-colors disabled:opacity-40 ${on
-              ? "border-[var(--primary)] bg-[var(--primary-soft)] font-medium text-[var(--primary-pressed)]"
-              : "border-[var(--hairline-strong)] text-[var(--slate)] hover:bg-[var(--canvas)]"}`}>
-            {PRESET_LABEL[preset.id]}
-            <span className="tabular-nums text-[var(--stone)]">{preset.count}</span>
-          </button>
-        </li>;
+        const unavailable = disabled || preset.disabled || !preset.count;
+        return <button key={preset.id} type="button" disabled={unavailable}
+          aria-pressed={on} title={preset.disabled ? "你的账户没有科室归属" : preset.count ? preset.hint : "这一档没有资料"}
+          onClick={() => apply(preset.id)}
+          className={`font-app flex min-h-[44px] flex-col items-center justify-center rounded-md border px-[6px] py-[5px] text-caption transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${on
+            ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+            : "border-[var(--hairline-strong)] bg-[var(--canvas)] text-[var(--slate)] hover:border-[var(--primary)] hover:text-[var(--primary)]"}`}>
+          <span className="font-medium">{PRESET_LABEL[preset.id]}</span>
+          <span className={`tabular-nums ${on ? "text-white/80" : "text-[var(--stone)]"}`}>{preset.count} 份</span>
+        </button>;
       })}
-    </ul>
+    </div>
     {/* 部门领导与三员没有科室：领导读全部门、三员读全所，本来就不该按科室圈。 */}
     {mySection ? null : <p className="mt-[5px] text-caption leading-[1.5] text-[var(--stone)]">
-      你的账户是部门级（没有科室归属），「仅本科室」不适用；用「部门全部」即可。
+      你的账户是部门级（没有科室归属），「科室资料」不适用；用「资料库」即可。
     </p>}
     {/* 不可读的资料：给出申请入口，别让人在范围里白找。 */}
     {documents.length > readable.length ? <p className="mt-[5px] text-caption leading-[1.5] text-[var(--stone)]">

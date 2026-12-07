@@ -622,7 +622,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
             >
               <Icon name="list" size={15} />
               资料范围：
-              <b className="font-semibold text-[var(--primary)]">{options.allowed_doc_ids !== null ? `${scoped} 份` : "部门全部"}</b>
+              <b className="font-semibold text-[var(--primary)]">{options.allowed_doc_ids !== null ? `${scoped} 份` : "资料库"}</b>
             </button>
 
 

@@ -123,8 +123,6 @@ export function ChatView() {
     setReplyTarget,
   } = useApp();
   const {
-    inspectorOpen,
-    toggleInspector,
     showToast,
   } = useLayout();
 
@@ -264,13 +262,8 @@ export function ChatView() {
             </div>
           ) : null}
         </div>
-        <ToolButton
-          icon="panel"
-          label="本轮回答"
-          active={inspectorOpen}
-          onClick={toggleInspector}
-          title="本轮回答的引用、资料与会话"
-        />
+        {/* 2026-12-07：删掉「本轮回答」按钮。它只用于打开右侧的引用清单面板，而引用
+            本身在正文里就能看、点一下就打开原文预览——多一个固定面板只是多一层遮挡。 */}
       </header>
 
       <div className="relative flex min-h-0 flex-1 flex-col">

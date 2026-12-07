@@ -4,8 +4,14 @@ import type { DocumentInfo } from "./useDocuments";
 import { usePanelSize, type PanelSize } from "./panelSize";
 
 export type NavKey = "home" | "overview" | "chat" | "tasks" | "library" | "review" | "intelligence" | "results" | "experts";
-/** What the right-hand panel shows. "answer" is the 对话工作台's own view of the latest answer and is shown only there. */
-export type InspectorTarget = { kind: "answer" } | { kind: "task"; taskId: string; edit?: boolean } |
+/**
+ * What the right-hand panel shows.
+ *
+ * 2026-12-07：删掉 `"answer"`（本轮引用片段）这一种。它只能由页头的「本轮回答」按钮打开，
+ * 而点正文里的引用 [1][2] 走的是 handleOpenSource → 打开原文预览，与它无关。
+ * 一个专门显示引用清单的固定面板，信息不如正文里的引用角标+悬停，简化掉。
+ */
+export type InspectorTarget = { kind: "task"; taskId: string; edit?: boolean } |
   { kind: "template"; templateId: string; edit?: boolean } |
   { kind: "web"; snapshotId: string } |
   { kind: "input"; inputId: string } |
@@ -21,7 +27,6 @@ export type InspectorTarget = { kind: "answer" } | { kind: "task"; taskId: strin
 
 function inspectorIdentity(target: InspectorTarget): string {
   switch (target.kind) {
-    case "answer": return "answer";
     case "task": return `task:${target.taskId}${target.edit ? ":edit" : ""}`;
     case "template": return `template:${target.templateId}${target.edit ? ":edit" : ""}`;
     case "review-template": return "review-template:" + target.templateId;
@@ -73,7 +78,7 @@ export interface LayoutValue {
   chatDocked: boolean;
   setChatDocked: (docked: boolean) => void;
   toggleInspector: () => void;
-  inspectorTarget: InspectorTarget;
+  inspectorTarget: InspectorTarget | null;
   inspectorCanGoBack: boolean;
   inspectorPinned: boolean;
   /** Share of the window the preview panel and the docked 分析工作区 take (query 2026-1023 1044). */
@@ -113,7 +118,8 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [chatDocked, setChatDocked] = useState(false);
-  const [inspectorStack, setInspectorStack] = useState<InspectorTarget[]>([{ kind: "answer" }]);
+  // 空栈 = 没有要预览的东西，面板不显示。
+  const [inspectorStack, setInspectorStack] = useState<InspectorTarget[]>([]);
   const routeSearch = new URLSearchParams(location.search);
   const routeDoc = corpusView === "target" ? routeSearch.get("doc") : null;
   const routeFacet = Number(routeSearch.get("facet") ?? 0);
@@ -163,7 +169,7 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     if (inspectorNav.current !== nav) {
       inspectorNav.current = nav;
       // A preview belongs to the page it was opened on (query 2026-1015 1553): leaving the page closes it.
-      if (!inspectorPinned) { setInspectorStack([{ kind: "answer" }]); if (!routeTargetKey) setInspectorOpen(false); }
+      if (!inspectorPinned) { setInspectorStack([]); if (!routeTargetKey) setInspectorOpen(false); }
     }
   }, [nav, inspectorPinned]);
 
@@ -216,8 +222,8 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   }
 
   // The latest-answer view is the 对话工作台's; elsewhere the panel shows only a preview that was asked for.
-  const panelTarget = routeTarget ?? inspectorStack[inspectorStack.length - 1];
-  const panelOpen = inspectorOpen && (panelTarget.kind !== "answer" || nav === "chat");
+  const panelTarget = routeTarget ?? inspectorStack[inspectorStack.length - 1] ?? null;
+  const panelOpen = inspectorOpen && panelTarget !== null;
 
   function toggleInspector() {
     if (inspectorOpen && routeTarget) { closeRouteTarget(); return; }
@@ -266,7 +272,7 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     previewDoc, setPreviewDoc, previewFocus, openCorpus, corpusView, setCorpusView, closeCorpus,
     newCorpusOpen, setNewCorpusOpen, drawerOpen, setDrawerOpen,
     inspectorOpen: panelOpen, chatDocked, setChatDocked, toggleInspector, inspectorTarget: panelTarget,
-    inspectorCanGoBack: Boolean(routeTarget) || (inspectorStack.length > 1 && (nav === "chat" || inspectorStack[inspectorStack.length - 2].kind !== "answer")),
+    inspectorCanGoBack: Boolean(routeTarget) || inspectorStack.length > 1,
     inspectorPinned, inspectorSize, setInspectorSize, dockSize, setDockSize, showInspector, backInspector,
     toggleInspectorPinned: () => setInspectorPinned((pinned) => !pinned),
     sidebarCollapsed, toggleSidebar: () => setSidebarCollapsed((v) => !v),

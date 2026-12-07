@@ -464,7 +464,7 @@
 
 /* Workspace popovers share an anchor: switching never reflows the conversation or input. */
 .composer-panel { position: absolute; bottom: calc(100% + 12px); left: 0; right: 0; z-index: 70; display: flex; flex-direction: column; max-height: min(68dvh, 600px); overflow: hidden; border: 1px solid var(--hairline-strong); border-radius: var(--radius-xl); background: var(--canvas); box-shadow: 0 20px 56px -20px var(--line-cool-strong); }
-.composer-panel-heading { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--hairline-soft); font-size: var(--text-body); }
+.composer-panel-heading { display: flex; flex-shrink: 0; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--hairline-soft); font-size: var(--text-body); }
 .composer-panel-footer { display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding: 10px 16px; border-top: 1px solid var(--hairline-soft); background: var(--surface-soft); font-size: var(--text-body); }
 .panel-close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-md); color: var(--steel); }
 .panel-close:hover { background: var(--surface); color: var(--ink); }

@@ -61,23 +61,3 @@ export function PanelHeader({ title, subtitle, onBack, backLabel = "返回上一
     <div className="flex shrink-0 items-center gap-[2px]">{actions}</div>
   </div>;
 }
-
-export function PanelTabs<K extends string>({ tabs, value, onChange, label }: {
-  tabs: readonly (readonly [K, string])[]; value: K; onChange: (key: K) => void; label: string;
-}) {
-  return <div role="tablist" aria-label={label} className="flex gap-[2px] border-b border-[var(--hairline)] bg-[var(--canvas)] px-[10px]">
-    {tabs.map(([key, text]) => <button key={key} type="button" role="tab" aria-selected={value === key} tabIndex={value === key ? 0 : -1}
-      onKeyDown={(event) => {
-        const index = tabs.findIndex(([id]) => id === key);
-        const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1
-          : event.key === "ArrowRight" ? (index + 1) % tabs.length
-          : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length : -1;
-        if (next < 0) return;
-        event.preventDefault();
-        onChange(tabs[next][0]);
-        (event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next])?.focus();
-      }} onClick={() => onChange(key)}
-      className={`font-app -mb-px border-b-2 px-[10px] py-[8px] text-body transition-colors ${value === key
-        ? "border-b-[var(--primary)] font-semibold text-[var(--ink)]" : "border-b-transparent text-[var(--steel)] hover:text-[var(--charcoal)]"}`}>{text}</button>)}
-  </div>;
-}

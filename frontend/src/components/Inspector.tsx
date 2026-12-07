@@ -48,7 +48,6 @@ export function Inspector() {
   const {
     handleOpenSource,
     turns,
-    activeTask,
     tasks,
     corpora,
   } = useApp();
@@ -110,11 +109,14 @@ export function Inspector() {
   const [runSnapshot, setRunSnapshot] = useState<RunSnapshot | null>(null);
   const [runSnapshotMissing, setRunSnapshotMissing] = useState(false);
 
+  // 2026-12-07：删掉「本轮回答」之后，面板可能没有任何目标（没点开任何东西）。
+  // 这里统一收窄一次，后面所有分支都用非空局部变量，避免满屏的 ?. 与空判断。
+  const target = inspectorTarget;
   useEffect(() => {
-    if (inspectorTarget.kind !== "web") return;
+    if (target?.kind !== "web") return;
     let active = true;
     setWebSnapshot(null); setWebError("");
-    void fetchWebSnapshot(inspectorTarget.snapshotId).then(
+    void fetchWebSnapshot(target.snapshotId).then(
       (value) => { if (active) setWebSnapshot(value); },
       (error) => { if (active) setWebError(error instanceof Error ? error.message : "网页快照读取失败"); });
     return () => { active = false; };
@@ -132,7 +134,7 @@ export function Inspector() {
     return () => clearTimeout(timer);
   }, [artifact?.purge_after]);
   useEffect(() => {
-    if (inspectorTarget.kind !== "report") {
+    if (target?.kind !== "report") {
       setReport(null);
       setReportError("");
       return;
@@ -140,15 +142,15 @@ export function Inspector() {
     let active = true;
     setReport(null);
     setReportError("");
-    void fetchReport(inspectorTarget.reportId).then(
+    void fetchReport(target.reportId).then(
       (item) => { if (active) setReport(item); },
       (error) => { if (active) setReportError(error instanceof Error ? error.message : "报告读取失败"); },
     );
     return () => { active = false; };
-  }, [inspectorTarget.kind, inspectorTarget.kind === "report" ? inspectorTarget.reportId : "", artifactRefresh]);
+  }, [target?.kind, target?.kind === "report" ? target.reportId : "", artifactRefresh]);
 
   useEffect(() => {
-    if (inspectorTarget.kind !== "artifact") {
+    if (target?.kind !== "artifact") {
       setArtifact(null);
       setArtifactError("");
       setArtifactVersions([]);
@@ -161,25 +163,25 @@ export function Inspector() {
     setArtifactVersions([]);
     setEditingArtifact(false);
     setArtifactSaveError("");
-    void fetchArtifact(inspectorTarget.artifactId, undefined, true).then(
+    void fetchArtifact(target.artifactId, undefined, true).then(
       (item) => { if (active) setArtifact(item); },
       (error) => { if (active) setArtifactError(error instanceof Error ? error.message : "报告读取失败"); },
     );
-    void fetchArtifactVersions(inspectorTarget.artifactId, true).then(
+    void fetchArtifactVersions(target.artifactId, true).then(
       (items) => { if (active) setArtifactVersions(items); },
       (error) => { if (active) setArtifactSaveError(error instanceof Error ? error.message : "版本列表读取失败"); },
     );
     return () => { active = false; };
-  }, [inspectorTarget.kind, inspectorTarget.kind === "artifact" ? inspectorTarget.artifactId : "", artifactRefresh]);
+  }, [target?.kind, target?.kind === "artifact" ? target.artifactId : "", artifactRefresh]);
 
   async function saveArtifactVersion(status: "draft" | "completed") {
-    if (inspectorTarget.kind !== "artifact" || !artifactDraft.trim()) return;
+    if (target?.kind !== "artifact" || !artifactDraft.trim()) return;
     setSavingArtifact(true);
     setArtifactSaveError("");
     try {
-      const updated = await createArtifactVersion(inspectorTarget.artifactId, artifactDraft, status, artifact?.revision);
+      const updated = await createArtifactVersion(target.artifactId, artifactDraft, status, artifact?.revision);
       setArtifact(updated);
-      setArtifactVersions(await fetchArtifactVersions(inspectorTarget.artifactId, true));
+      setArtifactVersions(await fetchArtifactVersions(target.artifactId, true));
       setEditingArtifact(false);
       window.dispatchEvent(new Event("dox-artifacts-changed"));
     } catch (error) {
@@ -190,13 +192,13 @@ export function Inspector() {
   }
 
   async function updateFigure(figureId: string, replacementId?: string) {
-    if (inspectorTarget.kind !== "artifact") return;
+    if (target?.kind !== "artifact") return;
     setArtifactSaveError("");
     setSavingArtifact(true);
     try {
-      const updated = await changeArtifactFigure(inspectorTarget.artifactId, figureId, replacementId, artifact?.revision);
+      const updated = await changeArtifactFigure(target.artifactId, figureId, replacementId, artifact?.revision);
       setArtifact(updated);
-      setArtifactVersions(await fetchArtifactVersions(inspectorTarget.artifactId, true));
+      setArtifactVersions(await fetchArtifactVersions(target.artifactId, true));
       setEditingFigureId("");
       window.dispatchEvent(new Event("dox-artifacts-changed"));
     } catch (error) {
@@ -209,11 +211,11 @@ export function Inspector() {
   // B2: read the persisted run snapshot back for the execution summary; a legacy run without one
   // is shown as "运行信息未记录" instead of failing silently. An artifact can target its own run.
   const latestRunId = turns[turns.length - 1]?.runId ?? "";
-  const executionRunId = inspectorTarget.kind === "execution" && inspectorTarget.runId
-    ? inspectorTarget.runId : latestRunId;
+  const executionRunId = target?.kind === "execution" && target.runId
+    ? target.runId : latestRunId;
   const isLatestRun = executionRunId === latestRunId;
   useEffect(() => {
-    if (inspectorTarget.kind !== "execution" || !executionRunId) {
+    if (target?.kind !== "execution" || !executionRunId) {
       setRunSnapshot(null);
       setRunSnapshotMissing(false);
       return;
@@ -226,7 +228,7 @@ export function Inspector() {
       () => { if (active) setRunSnapshotMissing(true); },
     );
     return () => { active = false; };
-  }, [inspectorTarget.kind, executionRunId]);
+  }, [target?.kind, executionRunId]);
 
   useEffect(() => {
     if (!inspectorOpen || drawerOpen || previewDoc) return;
@@ -241,10 +243,9 @@ export function Inspector() {
   }, [inspectorOpen, drawerOpen, previewDoc, toggleInspector]);
 
   const latest = turns[turns.length - 1];
-  const citations = latest?.sources ?? [];
-  const selectedTask = inspectorTarget.kind === "task"
-    ? tasks.find((item) => item.id === inspectorTarget.taskId) : null;
-  const corpus = inspectorTarget.kind === "corpus" ? corpora.find((item) => item.id === inspectorTarget.corpusId) : null;
+  const selectedTask = target?.kind === "task"
+    ? tasks.find((item) => item.id === target.taskId) : null;
+  const corpus = target?.kind === "corpus" ? corpora.find((item) => item.id === target.corpusId) : null;
   // A2/B2: prefer the persisted snapshot's authoritative scope; fall back to the live run event.
   const effectiveCorpusIds = runSnapshot?.effective_corpus_ids?.length
     ? runSnapshot.effective_corpus_ids
@@ -282,37 +283,36 @@ export function Inspector() {
     >
       <PanelHeader
         onBack={inspectorCanGoBack ? backInspector : undefined}
-        title={inspectorTarget.kind === "task" ? (inspectorTarget.edit ? "编辑任务模版" : "任务模版")
-            : inspectorTarget.kind === "template" ? (inspectorTarget.edit ? "编辑报告模版" : "报告模版")
-            : inspectorTarget.kind === "target" ? "四维信息"
-            : inspectorTarget.kind === "corpus" ? "资料库预览"
-            : inspectorTarget.kind === "year" ? "年度资料"
-            : inspectorTarget.kind === "document" ? "资料预览"
-            : inspectorTarget.kind === "project" ? "项目详情"
-            : inspectorTarget.kind === "review-template" ? "审查模版"
-            : inspectorTarget.kind === "review-source" ? "审查原文"
-            : inspectorTarget.kind === "input" ? "外部原始材料"
-            : inspectorTarget.kind === "web" ? "网页快照"
-            : inspectorTarget.kind === "report" ? "报告预览"
-            : inspectorTarget.kind === "artifact" ? "报告"
-            : inspectorTarget.kind === "execution" ? "执行摘要" : "本轮回答"}
+        title={target?.kind === "task" ? (target.edit ? "编辑任务模版" : "任务模版")
+            : target?.kind === "template" ? (target.edit ? "编辑报告模版" : "报告模版")
+            : target?.kind === "target" ? "四维信息"
+            : target?.kind === "corpus" ? "资料库预览"
+            : target?.kind === "year" ? "年度资料"
+            : target?.kind === "document" ? "资料预览"
+            : target?.kind === "project" ? "项目详情"
+            : target?.kind === "review-template" ? "审查模版"
+            : target?.kind === "review-source" ? "审查原文"
+            : target?.kind === "input" ? "外部原始材料"
+            : target?.kind === "web" ? "网页快照"
+            : target?.kind === "report" ? "报告预览"
+            : target?.kind === "artifact" ? "报告"
+            : target?.kind === "execution" ? "执行摘要" : "预览"}
         // The subtitle names only what this view shows (query 2026-1013 1520).
-        subtitle={inspectorTarget.kind === "task" ? selectedTask?.name ?? ""
-            : inspectorTarget.kind === "corpus" || inspectorTarget.kind === "target" ? corpus?.name ?? ""
-            : inspectorTarget.kind === "artifact" ? artifact?.title ?? ""
-            : inspectorTarget.kind === "document" ? inspectorTarget.doc.title
-            : inspectorTarget.kind === "review-source" ? inspectorTarget.title ?? ""
-            : inspectorTarget.kind === "web" ? webSnapshot?.title ?? "正在读取网页"
-            : inspectorTarget.kind === "report" ? "本会话报告"
-            : inspectorTarget.kind === "execution" ? "最近一轮回答"
-            : inspectorTarget.kind === "answer" ? (activeTask ? activeTask.name : "专业问答") : ""}
+        subtitle={target?.kind === "task" ? selectedTask?.name ?? ""
+            : target?.kind === "corpus" || target?.kind === "target" ? corpus?.name ?? ""
+            : target?.kind === "artifact" ? artifact?.title ?? ""
+            : target?.kind === "document" ? target.doc.title
+            : target?.kind === "review-source" ? target.title ?? ""
+            : target?.kind === "web" ? webSnapshot?.title ?? "正在读取网页"
+            : target?.kind === "report" ? "本会话报告"
+            : target?.kind === "execution" ? "最近一轮回答" : ""}
         actions={<>
           <PanelButton label={inspectorPinned ? "取消固定预览面板" : "固定预览面板"} active={inspectorPinned} onClick={toggleInspectorPinned}>
             <Icon name="pin" size={14} /></PanelButton>
           <PanelSizeSwitch value={inspectorSize} onChange={setInspectorSize} />
           {/* A report can also be read on a page of its own, in a new browser tab (query 2026-1023 1044). */}
-          {inspectorTarget.kind === "artifact" ? <PanelButton label="在新页面中打开此报告"
-            onClick={() => window.open(`/results/${encodeURIComponent(inspectorTarget.artifactId)}`, "_blank", "noopener")}><Icon name="external" size={14} /></PanelButton> : null}
+          {target?.kind === "artifact" ? <PanelButton label="在新页面中打开此报告"
+            onClick={() => window.open(`/results/${encodeURIComponent(target.artifactId)}`, "_blank", "noopener")}><Icon name="external" size={14} /></PanelButton> : null}
           <PanelButton label="关闭预览面板" onClick={toggleInspector}><Icon name="close" size={14} strokeWidth={2} /></PanelButton>
         </>}
       />
@@ -322,26 +322,26 @@ export function Inspector() {
 
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-[18px] pt-[18px] pb-[20px]">
 
-        {inspectorTarget.kind === "task" ? (
+        {target?.kind === "task" ? (
           <>
             <SectionTitle>任务模版</SectionTitle>
-            <TaskTemplatePanel key={`${inspectorTarget.taskId}:${Boolean(inspectorTarget.edit)}`} taskId={inspectorTarget.taskId} edit={Boolean(inspectorTarget.edit)} />
+            <TaskTemplatePanel key={`${target.taskId}:${Boolean(target.edit)}`} taskId={target.taskId} edit={Boolean(target.edit)} />
           </>
         ) : null}
 
-        {inspectorTarget.kind === "target" ? (
-          <TargetReportView corpusId={inspectorTarget.corpusId} docId={inspectorTarget.docId} />
+        {target?.kind === "target" ? (
+          <TargetReportView corpusId={target.corpusId} docId={target.docId} />
         ) : null}
 
-        {inspectorTarget.kind === "corpus" ? <LibraryPreview corpusId={inspectorTarget.corpusId} /> : null}
-        {inspectorTarget.kind === "year" ? <YearReports corpusId={inspectorTarget.corpusId} year={inspectorTarget.year} /> : null}
+        {target?.kind === "corpus" ? <LibraryPreview corpusId={target.corpusId} /> : null}
+        {target?.kind === "year" ? <YearReports corpusId={target.corpusId} year={target.year} /> : null}
 
-        {inspectorTarget.kind === "report" ? (
+        {target?.kind === "report" ? (
           <>
             <SectionTitle>报告</SectionTitle>
             {reportError ? <p role="alert" className="text-caption text-[var(--red)]">{reportError}</p> : null}
             {!report && !reportError ? <p className="text-caption text-[var(--steel)]">正在读取报告…</p> : null}
-            {report?.report_id === inspectorTarget.reportId ? (
+            {report?.report_id === target.reportId ? (
               <Card>
                 <div className="mb-[12px] flex gap-[8px]">
                   <Button size="sm" onClick={() => void navigator.clipboard.writeText(report.markdown)}>复制</Button>
@@ -353,7 +353,7 @@ export function Inspector() {
           </>
         ) : null}
 
-        {inspectorTarget.kind === "artifact" ? (
+        {target?.kind === "artifact" ? (
           <>
             <SectionTitle aside={<span className="text-caption text-[var(--stone)]">{artifact ? ARTIFACT_TYPE_LABEL[artifact.type] ?? artifact.type : ""}</span>}>
               报告中心
@@ -361,7 +361,7 @@ export function Inspector() {
             {artifactError ? <p role="alert" className="text-caption text-[var(--red)]">{artifactError}</p> : null}
             {!artifact && !artifactError ? <p className="text-caption text-[var(--steel)]">正在读取…</p> : null}
             {artifact?.status === "generating" ? <GenerationProgress status="generating" /> : null}
-            {artifact?.artifact_id === inspectorTarget.artifactId ? (
+            {artifact?.artifact_id === target.artifactId ? (
               <Card>
                 <div className="mb-3 flex flex-wrap gap-2 text-body">
                   {artifact.lifecycle === "trashed" ? <><span>回收站只读 · 保留至 {artifact.purge_after ? new Date(artifact.purge_after).toLocaleString("zh-CN", { dateStyle: "medium", timeStyle: "short" }) : ""}</span><button onClick={() => void changeArtifactLifecycle(artifact,"restore").catch(e => setArtifactSaveError(e.message))}>还原</button>{deletable ? <button onClick={() => { if (window.confirm("彻底删除全部版本与独占附件？此操作不可恢复。")) void changeArtifactLifecycle(artifact,"purge").catch(e => setArtifactSaveError(e.message)); }}>彻底删除</button> : null}</> : deletable ? <button disabled={artifact.status === "generating"} onClick={() => void changeArtifactLifecycle(artifact,"trash").catch(e => setArtifactSaveError(e.message))}>移入回收站（保留7天）</button> : <span className="text-[var(--stone)]">仅生成人或管理员可删除</span>}
@@ -400,9 +400,9 @@ export function Inspector() {
                   查看版本
                   <select aria-label="报告版本" value={artifact.version} disabled={editingArtifact || savingArtifact}
                     onChange={(event) => {
-                      if (inspectorTarget.kind !== "artifact") return;
+                      if (target?.kind !== "artifact") return;
                       setArtifactSaveError("");
-                      void fetchArtifact(inspectorTarget.artifactId, Number(event.target.value), true).then(setArtifact,
+                      void fetchArtifact(target.artifactId, Number(event.target.value), true).then(setArtifact,
                         (error) => setArtifactSaveError(error instanceof Error ? error.message : "版本读取失败"));
                     }}
                     className="rounded-md border border-[var(--hairline)] bg-[var(--canvas)] px-[7px] py-[4px]">
@@ -470,14 +470,14 @@ export function Inspector() {
           </>
         ) : null}
 
-        {inspectorTarget.kind === "template" ? (
+        {target?.kind === "template" ? (
           <>
             <SectionTitle>报告模版</SectionTitle>
-            <ReportTemplatePanel key={`${inspectorTarget.templateId}:${Boolean(inspectorTarget.edit)}`} templateId={inspectorTarget.templateId} edit={Boolean(inspectorTarget.edit)} />
+            <ReportTemplatePanel key={`${target.templateId}:${Boolean(target.edit)}`} templateId={target.templateId} edit={Boolean(target.edit)} />
           </>
         ) : null}
 
-        {inspectorTarget.kind === "execution" ? (
+        {target?.kind === "execution" ? (
           <>
             <SectionTitle aside={<span className="text-caption text-[var(--stone)]">{runStatus ? OUTCOME_LABEL[runStatus] ?? runStatus : "无"}</span>}>
               运行概览
@@ -543,23 +543,23 @@ export function Inspector() {
           </>
         ) : null}
 
-        {inspectorTarget.kind === "document" ? (
+        {target?.kind === "document" ? (
           <>
-            <DocumentCard doc={inspectorTarget.doc} page={inspectorTarget.page} corpusId={inspectorTarget.corpusId} />
+            <DocumentCard doc={target.doc} page={target.page} corpusId={target.corpusId} />
             <SectionTitle>资料原文</SectionTitle>
-            {inspectorTarget.doc.focus ? (
-              <TargetFocusedText doc={inspectorTarget.doc} corpus={inspectorTarget.corpusId} quote={inspectorTarget.doc.focus} />
+            {target.doc.focus ? (
+              <TargetFocusedText doc={target.doc} corpus={target.corpusId} quote={target.doc.focus} />
             ) : (
-              <TextPreview doc={inspectorTarget.doc} corpus={inspectorTarget.corpusId} tools={false} />
+              <TextPreview doc={target.doc} corpus={target.corpusId} tools={false} />
             )}
           </>
         ) : null}
 
-        {inspectorTarget.kind === "review-template" ? <ReviewTemplatePreview templateId={inspectorTarget.templateId} /> : null}
-        {inspectorTarget.kind === "review-source" ? <ReviewSourceView fileId={inspectorTarget.fileId} page={inspectorTarget.page} evidence={inspectorTarget.evidence} /> : null}
-        {inspectorTarget.kind === "project" ? <ProjectDetail corpusId={inspectorTarget.corpusId} projectId={inspectorTarget.projectId} facet={inspectorTarget.facet} /> : null}
-        {inspectorTarget.kind === "input" ? <ExternalInputView inputId={inspectorTarget.inputId} /> : null}
-        {inspectorTarget.kind === "web" ? (
+        {target?.kind === "review-template" ? <ReviewTemplatePreview templateId={target.templateId} /> : null}
+        {target?.kind === "review-source" ? <ReviewSourceView fileId={target.fileId} page={target.page} evidence={target.evidence} /> : null}
+        {target?.kind === "project" ? <ProjectDetail corpusId={target.corpusId} projectId={target.projectId} facet={target.facet} /> : null}
+        {target?.kind === "input" ? <ExternalInputView inputId={target.inputId} /> : null}
+        {target?.kind === "web" ? (
           <div>
             <SectionTitle>已确认网页快照</SectionTitle>
             {webError ? <p role="alert" className="text-caption text-[var(--red)]">{webError}</p> : null}
@@ -570,63 +570,6 @@ export function Inspector() {
                 <Markdown remarkPlugins={[remarkGfm]}>{webSnapshot.markdown}</Markdown>
               </div>
             </> : !webError ? <p className="text-caption text-[var(--stone)]">正在读取…</p> : null}
-          </div>
-        ) : null}
-
-        {inspectorTarget.kind === "answer" ? (
-          <SectionTitle
-            aside={<span className="text-caption text-[var(--stone)]">{citations.length} 处引用</span>}
-          >
-            本轮引用片段
-          </SectionTitle>
-        ) : null}
-
-        {inspectorTarget.kind === "answer" && !citations.length ? (
-          <Card>
-            <p className="text-body leading-[1.6] text-[var(--steel)]">
-              本轮回答还没有引用。提问后，命中资料的来源会在这里逐条列出。
-            </p>
-          </Card>
-        ) : null}
-
-        {inspectorTarget.kind === "answer" ? (
-          <div className="flex flex-col gap-[10px]">
-            {citations.map((s, i) => {
-              const n = s.citation ?? i + 1;
-              return (
-                <Card key={`${n}-${i}`}>
-                  <div className="flex items-start gap-[8px]">
-                    <span className="mt-[2px] grid size-[16px] shrink-0 place-items-center rounded-sm bg-[var(--primary)] text-caption font-bold text-white">
-                      {n}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-body leading-[1.45] font-medium text-[var(--ink)]">
-                        {s.title}
-                      </div>
-                      <div className="mt-[3px] text-caption text-[var(--stone)]">
-                        第 {s.page ?? 1} 页
-                      </div>
-                    </div>
-                  </div>
-                  <p className="mt-[10px] text-body leading-[1.7] text-[var(--slate)]">
-                    {s.snippet}
-                  </p>
-                  <div className="mt-[8px] flex items-center justify-between gap-2">
-                    <span className="truncate text-caption text-[var(--stone)]">
-                      版本 {s.version ?? "—"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSource(s, n)}
-                      className="font-app inline-flex shrink-0 items-center gap-[5px] text-caption text-[var(--link)] hover:underline"
-                    >
-                      查看原文
-                      <Icon name="chevronRight" size={11} strokeWidth={2.4} />
-                    </button>
-                  </div>
-                </Card>
-              );
-            })}
           </div>
         ) : null}
 

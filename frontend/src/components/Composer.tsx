@@ -6,9 +6,8 @@ import { useApp } from "../store";
 import { confirmWeb, previewSearchResult, previewWeb, searchWeb, webSearchCapability, type WebPreview, type WebSearch } from "../api";
 import { Icon } from "./Icons";
 import { CorpusPicker } from "./CorpusPicker";
-import { ScopeSelector } from "./ScopeSelector";
-import { ModelPanel } from "./ModelPanel";
-import { fetchMyModels } from "../api";
+import { ScopePresets } from "./ScopePresets";
+import { fetchProfile } from "../access";
 import { useAuth } from "../auth";
 import { useLayout } from "../layout";
 import { Button } from "./ui";
@@ -103,31 +102,22 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   const empty = turns.length === 0;
   // The newest turn is what the context ring describes: an older turn's sizes no longer apply.
   const latest = turns[turns.length - 1];
-  const [panel, setPanel] = useState<"quick" | "corpus" | "scope" | "model" | null>(null);
-  const quickOpen = panel === "quick", corpusOpen = panel === "corpus", scopeOpen = panel === "scope",
-    modelOpen = panel === "model";
+  const [panel, setPanel] = useState<"quick" | "corpus" | null>(null);
+  const quickOpen = panel === "quick", corpusOpen = panel === "corpus";
   const setQuickOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
     (typeof open === "function" ? open(current === "quick") : open) ? "quick" : current === "quick" ? null : current);
   const setCorpusOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
     (typeof open === "function" ? open(current === "corpus") : open) ? "corpus" : current === "corpus" ? null : current);
-  // 当前生效的模型名：读一次自己的配置，取存量分析那一项；没读到就先显示默认。
-  const myModels = useQuery({ queryKey: ["my-models"], queryFn: ({ signal }) => fetchMyModels(signal), staleTime: 60_000 });
-  const modelLabel = myModels.data?.tasks.find((row) => row.task === "analysis")?.label
-    ?? myModels.data?.tasks.find((row) => row.task === "analysis")?.model
-    ?? "Qwen3.8 27B";
-  const setModelOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
-    (typeof open === "function" ? open(current === "model") : open) ? "model" : current === "model" ? null : current);
-  const setScopeOpen = (open: boolean | ((value: boolean) => boolean)) => setPanel((current) =>
-    (typeof open === "function" ? open(current === "scope") : open) ? "scope" : current === "scope" ? null : current);
   useEffect(() => { setPanel(null); }, [workspace.active]);
   useEffect(() => {
     if (guideTarget !== undefined) setPanel(guideTarget === "chat-quick" ? "quick" : guideTarget === "chat-libraries" ? "corpus" : null);
   }, [guideTarget]);
 
   const [uploadOpen, setUploadOpen] = useState(false);
+  // 当前账户的科室归属：决定「仅本科室」这个范围预设能不能用。
+  const myProfile = useQuery({ queryKey: ["access-me"], queryFn: fetchProfile, staleTime: 300_000 });
   const [uploadTarget, setUploadTarget] = useState("");
   const corpusButton = useRef<HTMLButtonElement>(null);
-  const scopeButton = useRef<HTMLButtonElement>(null);
   const [popOpen, setPopOpen] = useState(false);
   const [webOpen, setWebOpen] = useState(false);
   const [webMode, setWebMode] = useState<"url" | "search">("url");
@@ -146,7 +136,6 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   const taRef = useRef<HTMLTextAreaElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const corpusRef = useRef<HTMLDivElement>(null);
-  const scopeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = taRef.current;
@@ -172,21 +161,19 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
   // up, and the first click on 重试保存 or 发送 was lost (found by browser_artifacts_live, 2026-10-19).
   // The event path is used because a click inside a popover may remove its own target.
   useEffect(() => {
-    if (!popOpen && !corpusOpen && !scopeOpen) return;
+    if (!popOpen && !corpusOpen) return;
     const onDown = (e: MouseEvent) => {
       const path = e.composedPath();
       if (path.some((node) => node instanceof Element && node.closest('[aria-modal="true"]'))) return;
       const inside = (node: Element | null) => Boolean(node && path.includes(node));
       if (popOpen && !inside(popRef.current)) setPopOpen(false);
       if (corpusOpen && !inside(corpusRef.current) && !inside(corpusButton.current)) setCorpusOpen(false);
-      if (scopeOpen && !inside(scopeRef.current) && !inside(scopeButton.current)) setScopeOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setPopOpen(false);
       setCorpusOpen(false);
       if (corpusOpen) corpusButton.current?.focus();
-      setScopeOpen(false);
     };
     document.addEventListener("click", onDown);
     document.addEventListener("keydown", onKey);
@@ -194,7 +181,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
       document.removeEventListener("click", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [popOpen, corpusOpen, scopeOpen]);
+  }, [popOpen, corpusOpen]);
 
   const problem = scopeProblem(corpusIds, corpora, options, corporaLoaded, corporaError, scopeDocumentsError);
   // 深度思考 (2026-11-27): starts as the task's own default — on for 技术研判, off elsewhere,
@@ -451,28 +438,12 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
               onUseOnly={(id) => setSearchCorpusIds([id])}
               onDetails={openCorpus}
             />
-            <div className="composer-panel-footer"><button type="button" className="text-[var(--link)]" onClick={() => setNav("library")}>管理资料库 ↗</button><span className="flex-1" /><Button variant="primary" size="sm" onClick={() => setCorpusOpen(false)}>完成</Button></div>
-          </div>
-        ) : null}
-
-        {modelOpen ? (
-          <div className="composer-panel p-[16px]">
-            <ModelPanel compact />
-            <p className="mt-2 text-caption text-[var(--stone)]">
-              这里改的是你自己三类任务的默认搭配，与右上角「模型配置」是同一份设置。
-            </p>
-          </div>
-        ) : null}
-
-        {scopeOpen ? (
-          <div ref={scopeRef} className="composer-panel p-[16px]">
-            <ScopeSelector
-              documents={scopeDocuments}
-              selected={options.allowed_doc_ids}
+            {/* 资料范围挪到这里（2026-12-04）：库决定去哪找，预设决定找多宽，两件事挨着才对。 */}
+            <ScopePresets documents={scopeDocuments} selected={options.allowed_doc_ids}
               change={(ids) => setOptions((o) => ({ ...o, allowed_doc_ids: ids }))}
               disabled={busy || !connected || Boolean(scopeDocumentsError)}
-            />
-            {scopeDocumentsError ? <p role="alert" className="mt-[6px] text-caption text-[var(--red)]">{scopeDocumentsError}</p> : null}
+              mySection={myProfile.data?.section_id ?? null} />
+            <div className="composer-panel-footer"><button type="button" className="text-[var(--link)]" onClick={() => setNav("library")}>管理资料库 ↗</button><span className="flex-1" /><Button variant="primary" size="sm" onClick={() => setCorpusOpen(false)}>完成</Button></div>
           </div>
         ) : null}
 
@@ -642,30 +613,18 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
                 ? `${shortName(corpusIds[0])}${corpusIds.length > 1 ? ` 等 ${corpusIds.length} 个` : ""}` : "选择资料库"}</span>
             </button>
 
+            {/* 范围不再是独立面板：点它打开资料库面板，那里同时有「用哪个库」和「找多宽」。 */}
             <button
-              ref={scopeButton}
               type="button"
-              onClick={() => { setScopeOpen((v) => !v); setPopOpen(false); }}
-              aria-expanded={scopeOpen}
+              onClick={() => { setCorpusOpen((v) => !v); setPopOpen(false); }}
+              aria-expanded={corpusOpen}
               className="font-app inline-flex h-[30px] items-center gap-[6px] rounded-md px-[9px] text-body text-[var(--slate)] transition-colors hover:bg-[var(--surface)]"
             >
               <Icon name="list" size={15} />
               资料范围：
-              <b className="font-semibold text-[var(--primary)]">{options.allowed_doc_ids !== null ? `${scoped} 份` : "全部"}</b>
+              <b className="font-semibold text-[var(--primary)]">{options.allowed_doc_ids !== null ? `${scoped} 份` : "部门全部"}</b>
             </button>
 
-            {/* 模型就地切换（设计 §7.8）：默认 Qwen3.8 27B 思考开启，点开可换，不用跳出去。
-                会话开跑后不换——换了会让同一会话前后两轮的模型不一致，报告页脚也说不清。 */}
-            <button
-              type="button"
-              onClick={() => { setModelOpen((v) => !v); setPopOpen(false); }}
-              aria-expanded={modelOpen}
-              className="font-app inline-flex h-[30px] items-center gap-[6px] rounded-md px-[9px] text-body text-[var(--slate)] transition-colors hover:bg-[var(--surface)]"
-            >
-              <Icon name="settings" size={15} />
-              模型：
-              <b className="font-semibold text-[var(--primary)]">{modelLabel}</b>
-            </button>
 
             {options.web_snapshot_ids?.length ? (
               <span className="inline-flex h-[30px] items-center gap-[4px] rounded-md bg-[var(--tint-sky)] px-[9px] text-caption text-[var(--info-fg)]">

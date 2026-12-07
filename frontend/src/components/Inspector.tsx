@@ -5,11 +5,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "../auth";
 import { useApp } from "../store";
 import { Icon } from "./Icons";
-import { PANEL_SHELL, PanelButton, PanelHeader, PanelSizeSwitch, PanelTabs } from "./Panel";
-import { Button, Card, Pill } from "./ui";
-import { documentMeta } from "../documentMeta";
+import { PANEL_SHELL, PanelButton, PanelHeader, PanelSizeSwitch } from "./Panel";
+import { Button, Card } from "./ui";
 import { DocumentCard } from "./DocumentCard";
-import { canDeleteArtifact, changeArtifactLifecycle, retryReport, artifactExportUrl, fetchArtifacts, type ArtifactSummary, changeArtifactFigure, createArtifactVersion, fetchArtifact, fetchArtifactVersions, fetchFigureCandidates, fetchReport, fetchRun, fetchWebSnapshot, type ArtifactInfo, type ArtifactVersion, type ReportInfo, type RunSnapshot, type WebSnapshot } from "../api";
+import { canDeleteArtifact, changeArtifactLifecycle, retryReport, artifactExportUrl, changeArtifactFigure, createArtifactVersion, fetchArtifact, fetchArtifactVersions, fetchFigureCandidates, fetchReport, fetchRun, fetchWebSnapshot, type ArtifactInfo, type ArtifactVersion, type ReportInfo, type RunSnapshot, type WebSnapshot } from "../api";
 import { formatDuration } from "../conversation";
 import Markdown from "react-markdown";
 import { ReviewTemplatePreview } from "./ReviewTemplatePreview";
@@ -25,8 +24,8 @@ import { LibraryPreview } from "./LibraryPreview";
 import { YearReports } from "./YearDistribution";
 import { useLayout } from "../layout";
 
-type InspTab = "cite" | "src" | "session";
-
+/** 本轮回答只保留「引用」（2026-12-04 实机反馈）：资料与会话两栏没有不可替代的信息，
+ *  资料那栏还缺红绿可读区分，留着反而让人以为能在这里判断能不能读。想看资料去资料库。 */
 const OUTCOME_LABEL: Record<string, string> = {
   running: "进行中", completed: "已完成", interrupted: "已中断", failed: "未完成", timed_out: "已超时",
 };
@@ -44,36 +43,13 @@ function SectionTitle({ children, aside }: { children: ReactNode; aside?: ReactN
   );
 }
 
-/** The reports made in this conversation; the full list with the recycle bin is the 成果 page. */
-function SessionReports({ sessionKey }: { sessionKey: string }) {
-  const { showInspector } = useLayout();
-  const [items, setItems] = useState<ArtifactSummary[] | null>(null);
-  useEffect(() => {
-    const abort = new AbortController();
-    setItems(null);
-    fetchArtifacts({ session_key: sessionKey }, abort.signal).then(setItems, () => { if (!abort.signal.aborted) setItems([]); });
-    return () => abort.abort();
-  }, [sessionKey]);
-  if (!items) return <p className="mb-[14px] text-caption text-[var(--stone)]">正在读取…</p>;
-  if (!items.length) return <p className="mb-[14px] text-caption leading-[1.6] text-[var(--steel)]">本会话还没有报告。回答下方可“保存到报告中心”；专项报告在对话中的报告卡生成。</p>;
-  return <ul className="mb-[14px] space-y-[6px]">{items.map((item) => <li key={item.artifact_id}>
-    <button type="button" onClick={() => showInspector({ kind: "artifact", artifactId: item.artifact_id })}
-      className="block w-full truncate rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] px-[10px] py-[7px] text-left text-body text-[var(--ink)] hover:border-[var(--primary)]">{item.title || "未命名报告"}</button>
-  </li>)}</ul>;
-}
 
 export function Inspector() {
   const {
     handleOpenSource,
     turns,
-    currentCorpus,
     activeTask,
     tasks,
-    documents,
-    openDocument,
-    corpusReady,
-    workspace,
-    options,
     corpora,
   } = useApp();
   const {
@@ -99,7 +75,6 @@ export function Inspector() {
     return () => { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); };
   }, [inspectorOpen]);
 
-  const [tab, setTab] = useState<InspTab>("cite");
   const [report, setReport] = useState<ReportInfo | null>(null);
   const [reportError, setReportError] = useState("");
   const [webSnapshot, setWebSnapshot] = useState<WebSnapshot | null>(null);
@@ -266,7 +241,6 @@ export function Inspector() {
   }, [inspectorOpen, drawerOpen, previewDoc, toggleInspector]);
 
   const latest = turns[turns.length - 1];
-  const answered = turns.filter((t) => t.outcome === "completed").length;
   const citations = latest?.sources ?? [];
   const selectedTask = inspectorTarget.kind === "task"
     ? tasks.find((item) => item.id === inspectorTarget.taskId) : null;
@@ -344,8 +318,7 @@ export function Inspector() {
       />
 
       {/* Tabs only for the 对话工作台's latest answer (query 2026-1015 1553); every other view is a single preview. */}
-      {inspectorTarget.kind === "answer" ? <PanelTabs label="本轮回答" value={tab} onChange={setTab}
-        tabs={[["cite", "引用"], ["src", "资料"], ["session", "会话"]] as const} /> : null}
+      {/* 只有一栏时不画标签条：一个孤零零的「引用」标签没有信息量。 */}
 
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-[18px] pt-[18px] pb-[20px]">
 
@@ -600,49 +573,7 @@ export function Inspector() {
           </div>
         ) : null}
 
-        {inspectorTarget.kind === "answer" && tab === "session" ? (
-          <>
-            <SectionTitle
-              aside={
-                <span className="text-caption text-[var(--stone)]">本轮会话 · {answered} 轮已答</span>
-              }
-            >
-              会话
-            </SectionTitle>
-            <Card className="mb-[10px]">
-              <div className="text-body font-medium text-[var(--ink)]">
-                {currentCorpus?.name ?? "未选择资料库"}
-              </div>
-              <div className="mt-[6px] flex flex-wrap items-center gap-[8px] text-caption text-[var(--stone)]">
-                <Pill tone={corpusReady ? "mint" : "yellow"}>
-                  {corpusReady ? "已就绪" : "准备中"}
-                </Pill>
-                <span>{documents.length} 份文档</span>
-                {options.allowed_doc_ids ? (
-                  <span>限定 {options.allowed_doc_ids.length} 份</span>
-                ) : (
-                  <span>全部资料</span>
-                )}
-              </div>
-            </Card>
-
-            <SectionTitle>本会话报告</SectionTitle>
-            <SessionReports sessionKey={workspace.active} />
-
-            <SectionTitle>会话</SectionTitle>
-            <Card>
-              <div className="text-body text-[var(--charcoal)]">{workspace.message}</div>
-              <div className="mt-[6px] text-caption text-[var(--stone)]">
-                共 {workspace.sessions.length} 个会话 · {workspace.branches.length} 个分支
-              </div>
-              <div className="mt-[10px] flex gap-[8px]">
-                <Button size="sm" variant="ghost" onClick={() => showInspector({ kind: "execution" })}>查看执行摘要</Button>
-              </div>
-            </Card>
-          </>
-        ) : null}
-
-        {inspectorTarget.kind === "answer" && tab === "cite" ? (
+        {inspectorTarget.kind === "answer" ? (
           <SectionTitle
             aside={<span className="text-caption text-[var(--stone)]">{citations.length} 处引用</span>}
           >
@@ -650,7 +581,7 @@ export function Inspector() {
           </SectionTitle>
         ) : null}
 
-        {inspectorTarget.kind === "answer" && tab === "cite" && !citations.length ? (
+        {inspectorTarget.kind === "answer" && !citations.length ? (
           <Card>
             <p className="text-body leading-[1.6] text-[var(--steel)]">
               本轮回答还没有引用。提问后，命中资料的来源会在这里逐条列出。
@@ -658,7 +589,7 @@ export function Inspector() {
           </Card>
         ) : null}
 
-        {inspectorTarget.kind === "answer" && tab === "cite" ? (
+        {inspectorTarget.kind === "answer" ? (
           <div className="flex flex-col gap-[10px]">
             {citations.map((s, i) => {
               const n = s.citation ?? i + 1;
@@ -699,55 +630,6 @@ export function Inspector() {
           </div>
         ) : null}
 
-        {inspectorTarget.kind === "answer" && tab === "src" ? (
-          <>
-            <SectionTitle
-              aside={
-                <span className="text-caption text-[var(--stone)]">
-                  {currentCorpus ? currentCorpus.name : "未选择"}
-                </span>
-              }
-            >
-              资料
-            </SectionTitle>
-            <p className="mb-[12px] text-caption leading-[1.6] text-[var(--steel)]">
-              浏览不会改变检索范围；打开后为 PDF 原文或规范化正文。
-            </p>
-            {!corpusReady ? (
-              <Card>
-                <p className="text-body text-[var(--steel)]">资料库就绪后即可浏览。</p>
-              </Card>
-            ) : (
-              <div className="flex flex-col gap-[6px]">
-                {documents.slice(0, 60).map((doc) => (
-                  <button
-                    key={doc.doc_id}
-                    type="button"
-                    onClick={() => openDocument(doc.doc_id)}
-                    className="flex items-center gap-[11px] rounded-lg px-[8px] py-[9px] text-left transition-colors hover:bg-[var(--surface)]"
-                  >
-                    <span className="grid size-[26px] shrink-0 place-items-center rounded-sm bg-[var(--tint-sky)] text-[var(--link)]">
-                      <Icon name="doc" size={13} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-body font-medium text-[var(--ink)]">
-                        {doc.title}
-                      </span>
-                      <span className="block truncate text-caption text-[var(--stone)]">
-                        {documentMeta(doc)}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-                {!documents.length ? (
-                  <Card>
-                    <p className="text-body text-[var(--steel)]">当前资料库还没有已入库文档。</p>
-                  </Card>
-                ) : null}
-              </div>
-            )}
-          </>
-        ) : null}
       </div>
     </aside>
   );

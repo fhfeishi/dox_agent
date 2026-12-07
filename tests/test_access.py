@@ -1217,7 +1217,10 @@ def test_credential_watermark_follows_the_configured_format(tmp_path):
     text = credential(profile, until, "{账户}", {"enabled": True, "date_format": "%Y-%m-%d",
                                                  "separator": " | "})
     # 身份部分照常是「部门-科室-账户」，后面接配置的分隔符与起止。
-    assert text.endswith(" | 2026-12-04-2027-01-15"), text
+    # 起始日期是「今天」，不能写死——写死会让这条测试隔天就红（2026-12-07 实际踩到）。
+    from datetime import UTC, datetime
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
+    assert text.endswith(f" | {today}-2027-01-15"), text
     assert "u" in text
     # 关掉查阅层就退回纯身份水印——这是明确选择，不是漏加。
     plain = credential(profile, until, "{账户}", {"enabled": False})

@@ -27,7 +27,13 @@ function rememberedLogin() {
 export function AuthGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [saved] = useState(rememberedLogin);
-  const [username, setUsername] = useState(saved.username);
+  // ?u= 优先于「记住的账户」：身份标签页（登入另一个用户）打开的就是指定账户，
+  // 首帧就该是它。原来只用 localStorage 的值，先渲染成上一个账户再被异步改正，
+  // 看起来像「点了 user 却跳到 pm2」（2026-12-07 实机反馈）。
+  const [username, setUsername] = useState(() => {
+    if (typeof window === "undefined") return saved.username;
+    return new URLSearchParams(window.location.search).get("u") || saved.username;
+  });
   const [remember, setRemember] = useState(saved.remember);
   const [loading, setLoading] = useState(true);
   const [password, setPassword] = useState("");

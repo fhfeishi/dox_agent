@@ -299,7 +299,9 @@ def install(app, ctx):
                                              "可在资料库列表申请查阅")
                 # 按科室收窄：勾了科室就只在这些科室里检索。
                 # section_ids 为 [] 表示「一个科室都没勾」——那就只剩下面显式勾选的资料。
-                if payload.section_ids is not None:
+                # 空数组与 null 同义：都表示「不按科室收窄」。前端取消全部勾选时回落到 null，
+                # 但历史会话里可能存着 []（2026-12-07 实机 422 的来源），不能让它变成「搜不到东西」。
+                if payload.section_ids:
                     where = await asyncio.to_thread(store.section_of, visible)
                     allowed_sections = set(payload.section_ids)
                     visible = [doc_id for doc_id in visible

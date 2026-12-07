@@ -181,12 +181,15 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   }
 
   /** Preview a document together with the corpus it belongs to, so `/file` never hits the wrong library. */
+  /**
+   * 引用点击统一在右侧滑出窗口里打开（2026-12-07 实机反馈）。
+   *
+   * 原来按类型分流：PDF 走全屏卡片、其余走侧窗。于是「点引用」有时候出一张盖住整页的卡片、
+   * 有时候出侧窗，同一件事两种表现；PDF 那张卡片还没法用侧窗的 60/40/20 三档宽度。
+   * 现在一律侧窗，需要更大空间时用侧窗里的「放大」。
+   */
   function openPreview(doc: DocumentInfo, page: number | null, corpusId: string) {
-    if (doc.kind !== "pdf") {
-      showInspector({ kind: "document", doc, page, corpusId });
-      return;
-    }
-    openFullPreview(doc, page, corpusId, inspectorOpen);
+    showInspector({ kind: "document", doc, page, corpusId });
   }
 
   function openFullPreview(doc: DocumentInfo, page: number | null, corpusId: string, returnToInspector = false, focus?: string) {
@@ -249,9 +252,10 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
     }
     setInspectorStack((stack) => {
       const current = stack[stack.length - 1];
-      if (inspectorIdentity(current) === inspectorIdentity(target)) return stack;
+      // 栈可能是空的（2026-12-07 删掉默认的「本轮回答」之后），此时没有「同一个目标」可言。
+      if (current && inspectorIdentity(current) === inspectorIdentity(target)) return stack;
       // Another year replaces the year list on top instead of piling up (query 2026-1013 2012).
-      if (current.kind === "year" && target.kind === "year") return [...stack.slice(0, -1), target];
+      if (current?.kind === "year" && target.kind === "year") return [...stack.slice(0, -1), target];
       return [...stack.slice(-3), target];
     });
     setInspectorOpen(true);

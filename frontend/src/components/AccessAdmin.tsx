@@ -181,7 +181,9 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const template = TEMPLATES.find((item) => item.id === draft.template) ?? TEMPLATES[2];
   const admins = accounts.filter((row) => row.class === "admin");
   // 停用科室后成员留在“未分配科室”，单独成组，等 sys 重新安排。
-  const users = accounts.filter((row) => row.class !== "admin" && row.section_id);
+  // 所有业务账户都进这张表。原来还要求 row.section_id 为真，于是部门领导（本来就没有科室）
+  // 整个从表里消失了——用户看不到他、也就没法调岗或停用（2026-12-07 实机反馈）。
+  const users = accounts.filter((row) => row.class !== "admin");
   // 部门领导本来就不挂科室（设计 §9.0），不能算「未分配科室」——否则他永远留在这张清单里，
   // 点了「调岗」保存成功、下次刷新还在，看起来就像调岗没生效（2026-12-07 实机反馈）。
   const unassigned = accounts.filter((row) => row.class !== "admin" && row.post !== "leader" && !row.section_id);
@@ -249,8 +251,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
               <td className="py-2">{row.username}</td>
               <td>{row.type_label || row.post_label || "—"}</td>
               <td>{row.department || "—"}</td>
-              {/* 部门领导是部门级，没有科室——写「部门级」而不是「—」，「—」看着像数据缺失。 */}
-              <td>{row.section || (row.post === "leader" ? "部门级" : "—")}</td>
+              {/* 部门领导不挂科室，这一格写「—」：他确实不属于任何科室。 */}
+              <td>{row.section || "—"}</td>
               <td>{row.disabled ? <Pill tone="rose">已停用</Pill> : <Pill tone="mint">正常</Pill>}</td>
               <td className="space-x-2 whitespace-nowrap text-right">
                 <button className="text-caption text-[var(--link)] hover:underline" onClick={() => reset(row)}>重置密码</button>

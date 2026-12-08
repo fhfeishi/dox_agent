@@ -1324,3 +1324,34 @@ def test_professional_review_scope_is_the_readable_subset(tmp_path):
     assert review_scope(settings, ["任何库"], "u1", None) is None
     # 未知账户也不限制，避免因为账户缺失把审查整个挡掉。
     assert review_scope(settings, ["不存在的库"], "u1", access) is None
+
+
+def test_chief_reads_the_whole_institute(tmp_path):
+    """大领导（岗位 chief）读全所，且不是管理员（2026-12-08）。
+
+    所级岗位没有部门与科室；只按 department_id 比对会把他挡在所有资料之外。
+    同时他不能拿到 manage_system —— 系统管理入口只属于系统管理员。
+    """
+    from src.access.model import capabilities, interface_of
+    from src.access.request import corpus_visible, ensure_corpus_access
+
+    access = store(tmp_path)
+    access.set_label("r1", department_id="robot", section_id="perceive", classified=False, actor="a")
+    access.set_label("m1", department_id="medical", section_id="imaging", classified=False, actor="a")
+    access.set_profile("boss", account_class="business", post="chief")
+    boss = access.profile("boss")
+
+    assert boss.is_admin is False
+    assert access.type_label(boss) == "大领导"
+    assert interface_of(boss) == "chief"
+    # 两个部门的资料都读得到。
+    assert access.readable(boss, "r1") is True
+    assert access.readable(boss, "m1") is True
+    # 两个部门的资料库都进得去。
+    assert corpus_visible(access, boss, "自然科学基金-AI与机器人自动化") is True
+    assert corpus_visible(access, boss, "自然科学基金-AI与医疗") is True
+    ensure_corpus_access(access, boss, "自然科学基金-AI与医疗")
+    # 三种分析都能跑，但没有系统管理与授权管理。
+    caps = set(capabilities(boss))
+    assert {"run_analysis", "run_review", "run_intelligence"} <= caps
+    assert "manage_system" not in caps and "manage_access" not in caps and "view_audit" not in caps

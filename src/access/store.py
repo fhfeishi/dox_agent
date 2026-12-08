@@ -180,6 +180,8 @@ class AccessStore:
         from .model import ADMIN_LABELS
         if profile.is_admin:
             return ADMIN_LABELS.get(profile.admin_role or "", "管理员")
+        if profile.post == "chief":
+            return "大领导"
         if profile.post == "leader":
             return "部门领导"
         if profile.post == "handler":
@@ -193,6 +195,8 @@ class AccessStore:
     def interface_of(self, profile: Profile) -> str:
         if profile.is_admin:
             return "admin"
+        if profile.post == "chief":
+            return "chief"
         if profile.post == "handler":
             return "handler"
         if profile.post == "leader":
@@ -484,7 +488,9 @@ class AccessStore:
 
     def readable(self, profile: Profile, doc_id: str, now: float | None = None) -> bool:
         """The one decision. An unlabelled document stays open until a handler labels it."""
-        if profile.is_admin:
+        # 三员与大领导读全所（2026-12-08）：大领导是所级岗位，不挂部门，按部门比对会把他
+        # 挡在所有资料之外。
+        if profile.is_admin or profile.post == "chief":
             return True
         label = self.label(doc_id)
         if label is None:

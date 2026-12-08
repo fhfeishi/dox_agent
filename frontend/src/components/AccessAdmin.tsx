@@ -17,6 +17,8 @@ import { Button, Pill } from "./ui";
 const TABS = { sys: "系统管理", aut: "授权管理", saf: "安全审计" } as const;
 
 const TEMPLATES = [
+  // 大领导是所级岗位：不挂部门与科室，读全所资料，能跑三种分析，但没有系统管理入口。
+  { id: "chief", label: "大领导", post: "chief", publicity: false },
   { id: "leader", label: "部门领导", post: "leader", publicity: false },
   { id: "publicity", label: "科室成员-宣传管理", post: "member", publicity: true },
   { id: "member", label: "科室成员-技术向", post: "member", publicity: false },
@@ -107,8 +109,9 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
       password: draft.password,
       account_class: "business",
       post: template.post,
-      department_id: draft.department,
-      section_id: template.post === "leader" ? null : template.publicity ? "publicity" : draft.section,
+      department_id: template.post === "chief" ? null : draft.department,
+      section_id: template.post === "chief" ? null
+        : template.post === "leader" ? null : template.publicity ? "publicity" : draft.section,
     });
     setDraft({ ...draft, username: "" });
     setNotice(`已创建 ${draft.username}`);
@@ -168,7 +171,10 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const template = TEMPLATES.find((item) => item.id === draft.template) ?? TEMPLATES[2];
   const admins = accounts.filter((row) => row.class === "admin");
   const users = accounts.filter((row) => row.class !== "admin");
-  const unassigned = accounts.filter((row) => row.class !== "admin" && row.post !== "leader" && !row.section_id);
+  // 部门领导与大领导本来就不挂科室，不能算「未分配科室」——否则他们永远留在这张清单里，
+  // 点了「调岗」保存成功、下次刷新还在，看起来就像没生效（2026-12-07 起两次踩到）。
+  const unassigned = accounts.filter((row) => row.class !== "admin"
+    && row.post !== "leader" && row.post !== "chief" && !row.section_id);
 
   return createPortal(<div role="dialog" aria-modal="true" aria-label={tab}
     className="fixed inset-0 z-[60] flex flex-col bg-[var(--canvas)]">
@@ -206,13 +212,17 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                 onChange={(e) => setDraft({ ...draft, username: e.target.value })} />
               <input aria-label="初始密码" className={input} value={draft.password}
                 onChange={(e) => setDraft({ ...draft, password: e.target.value })} />
-              <select aria-label="部门" className={input} value={draft.department}
-                onChange={(e) => setDraft({ ...draft, department: e.target.value, section: DEPARTMENTS.find((d) => d.id === e.target.value)!.sections[0][0] })}>
-                {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-              </select>
+              {template.post === "chief"
+                ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">所级，不划部门与科室</span>
+                : <select aria-label="部门" className={input} value={draft.department}
+                    onChange={(e) => setDraft({ ...draft, department: e.target.value, section: DEPARTMENTS.find((d) => d.id === e.target.value)!.sections[0][0] })}>
+                    {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                  </select>}
               {/* 部门领导是部门级，不划科室（设计 §9.0，2026-12-04）；宣传管理固定宣传科；
-                  其余岗位要选具体科室。 */}
-              {template.post === "leader"
+                  其余岗位要选具体科室。大领导没有科室这一栏。 */}
+              {template.post === "chief"
+                ? null
+                : template.post === "leader"
                 ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">部门级，不划科室</span>
                 : template.publicity
                 ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">科室固定为宣传管理科</span>
@@ -250,7 +260,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
             <h2 className="mb-1 text-body font-semibold text-[var(--warn-fg)]">未分配科室成员（{unassigned.length}）</h2>
             <p className="mb-2 text-caption text-[var(--text-2)]">
               这些业务账户没有科室归属，通常是原科室已停用。账户与历史保留，用「调岗」安排到新的科室后即从此处消失。
-              部门领导不在此列——他本来就是部门级，没有科室是对的。
+              部门领导与大领导不在此列——前者是部门级、后者是所级，本来就没有科室。
             </p>
             <ul className="divide-y divide-[var(--hairline-soft)]">
               {unassigned.map((row) => <li key={row.username} className="flex items-center gap-2 py-1.5 text-body">

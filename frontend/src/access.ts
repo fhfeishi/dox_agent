@@ -73,7 +73,7 @@ export const createAccountFull = (body: NewAccount) =>
   json<{ username: string }>("/api/access/accounts", { method: "POST", body: JSON.stringify(body) });
 
 export const patchAccount = (username: string, body: {
-  password?: string; post?: string; department_id?: string; section_id?: string | null; disabled?: boolean;
+  password?: string; post?: string; department_id?: string | null; section_id?: string | null; disabled?: boolean;
 }) => json<{ username: string }>(`/api/access/accounts/${encodeURIComponent(username)}`, {
   method: "PATCH", body: JSON.stringify(body),
 });

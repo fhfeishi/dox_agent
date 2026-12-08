@@ -33,8 +33,13 @@ SECTIONS: dict[str, list[tuple[str, str, str]]] = {
     ],
 }
 
-POSTS = ("member", "handler", "leader")
-POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导"}
+# 大领导（chief）是所级岗位：读全所资料、能跑三种分析，但没有系统管理入口。
+# 不是 admin（不参与三员互斥、不进系统管理），也不挂部门与科室。
+POSTS = ("member", "handler", "leader", "chief")
+POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导",
+               "chief": "大领导"}
+# 不挂部门/科室的岗位：范围是「全所」，不是某个部门。
+ORGANISATION_FREE_POSTS = ("chief",)
 ADMIN_ROLES = ("sys", "aut", "saf")
 BUILTIN_ADMINS = {"admin-sys": "sys", "admin-aut": "aut", "admin-saf": "saf"}
 ADMIN_LABELS = {"sys": "系统管理员", "aut": "授权管理员", "saf": "安全审计员"}
@@ -62,6 +67,8 @@ def account_type_label(profile: "Profile") -> str:
     """The five account types the interface and documents use (§2)."""
     if profile.is_admin:
         return ADMIN_LABELS.get(profile.admin_role or "", "管理员")
+    if profile.post == "chief":
+        return "大领导"
     if profile.post == "leader":
         return "部门领导"
     if profile.post == "handler":
@@ -82,6 +89,8 @@ def interface_of(profile: "Profile") -> str:
     """Which interface profile an account gets (design §18): admin / handler / publicity / leader / member."""
     if profile.is_admin:
         return "admin"
+    if profile.post == "chief":
+        return "chief"
     if profile.post == "handler":
         return "handler"
     if profile.post == "leader":
@@ -136,3 +145,8 @@ def capabilities(profile: "Profile") -> list[str]:
     if profile.post == "handler":
         granted.add("ingest_corpus")
     return sorted(granted)
+
+
+def reads_whole_institute(profile: "Profile") -> bool:
+    """是否读全所资料：三员与大领导（岗位 chief）。"""
+    return profile is not None and (profile.is_admin or profile.post == "chief")

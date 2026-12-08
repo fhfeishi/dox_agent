@@ -38,10 +38,18 @@ async def ensure_upload_rights(app, request: Request, find_corpus) -> None:
         raise HTTPException(403, "只能维护本科室的资料")
 
 
+def _reads_whole_institute(actor) -> bool:
+    """三员与大领导读全所资料库（2026-12-08）。
+
+    大领导是所级岗位，没有部门；只按 ``department_id`` 比对会把他挡在所有库之外。
+    """
+    return actor is not None and (actor.is_admin or actor.post == "chief")
+
+
 def corpus_visible(current, actor, corpus_name: str) -> bool:
     """在架范围由 CORPORA_ENABLED 在扫描层决定；这里只做部门过滤。"""
     department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
-    if department is None or actor is None or actor.is_admin or actor.department_id is None:
+    if department is None or actor is None or _reads_whole_institute(actor) or actor.department_id is None:
         return True
     return department == actor.department_id
 
@@ -49,7 +57,8 @@ def corpus_visible(current, actor, corpus_name: str) -> bool:
 def ensure_corpus_access(current, actor, corpus_name: str) -> None:
     """跨部门的资料库整库拒绝：不给条目、不给计数，直接 403（设计 §6.4）。"""
     department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
-    if actor is not None and not actor.is_admin and department and department != actor.department_id:
+    if (actor is not None and not _reads_whole_institute(actor) and department
+            and department != actor.department_id):
         raise HTTPException(403, "无权访问其他部门的资料库")
 
 

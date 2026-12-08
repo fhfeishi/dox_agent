@@ -7,6 +7,7 @@ const POSTS = [
   { id: "member", label: "科室成员-技术向" },
   { id: "handler", label: "科室成员-资料管理" },
   { id: "leader", label: "部门领导" },
+  { id: "chief", label: "大领导" },
 ] as const;
 
 export function MoveUserDialog({ row, onClose, onDone }: {
@@ -19,11 +20,15 @@ export function MoveUserDialog({ row, onClose, onDone }: {
   const [error, setError] = useState("");
 
   const isLeader = post === "leader";
+  // 大领导是所级岗位：既没有部门也没有科室（2026-12-08）。
+  const isChief = post === "chief";
   const save = async () => {
     setBusy(true); setError("");
     try {
       await patchAccount(row.username, {
-        post, department_id: department, section_id: isLeader ? null : section || null });
+        post,
+        department_id: isChief ? null : department,
+        section_id: isChief || isLeader ? null : section || null });
       onDone(); onClose();
     } catch (cause) { setError((cause as Error).message); } finally { setBusy(false); }
   };
@@ -32,6 +37,9 @@ export function MoveUserDialog({ row, onClose, onDone }: {
     className="fixed inset-0 z-[70] grid place-items-center bg-[rgba(31,49,71,.18)] p-4">
     <div className="w-full max-w-[420px] rounded-2xl border border-[var(--hairline)] bg-[var(--canvas)] p-5">
       <h2 className="text-emphasis font-semibold">调整 {row.username}</h2>
+      {isChief ? <p className="mt-4 rounded-md border border-[var(--hairline)] px-2 py-1.5 text-caption text-[var(--steel)]">
+        大领导是所级岗位：不划部门与科室，可读全所资料。
+      </p> : <>
       <label className="mt-4 block text-caption text-[var(--steel)]">部门</label>
       <select aria-label="部门" className="mt-1 w-full rounded-md border border-[var(--hairline-strong)] px-2 py-1.5 text-body"
         value={department} onChange={(e) => {
@@ -41,14 +49,14 @@ export function MoveUserDialog({ row, onClose, onDone }: {
         }}>
         {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select>
-      {/* 部门领导不属于任何一个科室，选岗位为领导时不显示科室（2026-12-07）。 */}
-      {isLeader ? <p className="mt-3 text-caption text-[var(--steel)]">部门领导是部门级，不划科室</p> : <>
+      {isChief ? null : isLeader ? <p className="mt-3 text-caption text-[var(--steel)]">部门领导是部门级，不划科室</p> : <>
         <label className="mt-3 block text-caption text-[var(--steel)]">科室</label>
         <select aria-label="科室" className="mt-1 w-full rounded-md border border-[var(--hairline-strong)] px-2 py-1.5 text-body"
           value={section} onChange={(e) => setSection(e.target.value)}>
           <option value="">未分配科室</option>
           {sectionsOf(department).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
+      </>}
       </>}
       <label className="mt-3 block text-caption text-[var(--steel)]">岗位</label>
       <select aria-label="岗位" className="mt-1 w-full rounded-md border border-[var(--hairline-strong)] px-2 py-1.5 text-body"

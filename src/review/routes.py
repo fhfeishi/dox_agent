@@ -580,8 +580,17 @@ def run_review(id, doc, rule, req, evidence, settings, access=None):
             # 原来直接整库检索，科室成员跑一次专业审查就可能把别的科室的资料读进报告里
             # （2026-12-07 全量实测发现，与情报分析是同一类问题）。
             allowed = review_scope(settings, req["corpus_ids"], run.get("created_by") or "", access)
+            # 弱匹配不当作对照（2026-12-08）：min_reports 会把词覆盖率不达标的资料也补进来，
+            # 于是「对照 3 篇」实际是脑电、脑纹这类完全无关的项目，模型只能回「未提供对照项目」。
+            # partial 表示这份结果是凑数补的，宁可不给，也不要拿无关资料当依据。
             matches = knowledge.retrieve(query, task_id="task2", config=config,
                                          allowed_doc_ids=allowed)
+            if matches.partial:
+                matches = matches.__class__(reports=[], matched=False, partial=True,
+                                            candidates=matches.candidates,
+                                            year_window=matches.year_window,
+                                            year_relaxed=matches.year_relaxed,
+                                            specific=matches.specific)
             context = assemble_reports(matches.reports[:wanted], knowledge.read_markdown,
                                        total_tokens=wanted * 4000, report_tokens=4000)
             run.setdefault("technical", {})["retrieval"] = {

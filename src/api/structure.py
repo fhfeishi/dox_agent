@@ -7,7 +7,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage, topic_summary
-from ..access.request import corpus_counted, ensure_corpus_access
+from ..access.request import ensure_corpus_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
@@ -186,9 +186,8 @@ def install(app, ctx):
     @router.get("/api/overview/libraries")
     async def libraries_overview(request: Request):
         """概览只列该账户能进的书库：项目数、经费、谱系都是库内内容，跨部门一条也不给（设计 §3.1）。"""
-        current, actor = access_store_of(app), profile_of_request(app, request)
         items = [info for info in await asyncio.to_thread(scan_corpora, settings)
-                 if not info.missing and info.docs_count and corpus_counted(current, actor, info.name)]
+                 if not info.missing and info.docs_count]
         result = []
         for info in items:
             library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))

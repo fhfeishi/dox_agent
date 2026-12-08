@@ -52,12 +52,6 @@ def corpus_visible(current, actor, corpus_name: str) -> bool:
     return department == actor.department_id
 
 
-def corpus_counted(current, actor, corpus_name: str) -> bool:
-    if is_institute_corpus(corpus_name):
-        return True
-    return corpus_visible(current, actor, corpus_name)
-
-
 def ensure_corpus_access(current, actor, corpus_name: str) -> None:
     if is_institute_corpus(corpus_name) and actor is not None and not _reads_whole_institute(actor):
         raise HTTPException(403, "该资料库归全所共用，只有全所级账户可以查阅")

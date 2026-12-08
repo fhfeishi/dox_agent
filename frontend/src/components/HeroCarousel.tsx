@@ -16,22 +16,21 @@ function groups(rows: LibraryOverview[]): Group[] {
 
 const fmt = (n: number) => n.toLocaleString("zh-CN", { maximumFractionDigits: 0 });
 
-type Bar = { id: string; name: string; value: number; primary: string; secondary: string; color: string; note?: string };
+type Bar = { id: string; name: string; value: number; label: string; color: string; note?: string };
 
 function LibraryBars({ bars }: { bars: Bar[] }) {
   const max = Math.max(1, ...bars.map((b) => b.value));
-  return <figure role="img" aria-label="各资料库数值横条图" className="m-0 flex h-full w-full flex-col justify-center px-1">
-    <ul className="space-y-0.5">{bars.map((b, i) => <li key={b.id} title={`${b.name}：${b.primary}${b.secondary ? ` · ${b.secondary}` : ""}`}
-      className="grid grid-cols-[6em_minmax(0,1fr)_6.5em] items-center gap-x-2.5">
-      <span className="truncate text-right text-body text-[#e3ebf4]">{b.name}</span>
-      <span className="relative block h-4 min-w-0 overflow-hidden">
-        {b.note
-          ? <span aria-hidden="true" className="mt-1 block h-2 w-9 rounded-sm border border-dashed border-[#5d7590]" />
-          : <span className="hero-bar mt-1 block h-2 rounded-sm" style={{ width: `${Math.max(1.5, b.value / max * 100)}%`, background: b.color, animationDelay: `${i * 45}ms` }} />}
-      </span>
-      <span className="flex flex-col justify-center text-right leading-[15px]">
-        <span className={`text-body tabular-nums ${b.note ? "text-[#8fa3ba]" : "font-medium text-white"}`}>{b.note ?? b.primary}</span>
-        {b.secondary ? <span className="text-caption tabular-nums text-[#9fb2c7]">{b.secondary}</span> : null}
+  return <figure role="img" aria-label="各资料库数值横条图" className="m-0 flex h-full w-full flex-col justify-center">
+    <ul className="space-y-3">{bars.map((b, i) => <li key={b.id} title={`${b.name}：${b.note ?? b.label}`}
+      className="flex items-baseline gap-3">
+      <span className="w-[7em] shrink-0 truncate text-body text-[#cfdae6]">{b.name}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-2.5">
+        <span className="min-w-0 flex-1">
+          {b.note
+            ? <span aria-hidden="true" className="block h-2 w-10 rounded-full border border-dashed border-[#5d7590]" />
+            : <span className="hero-bar block h-2 rounded-full" style={{ width: `${Math.max(3, b.value / max * 100)}%`, minWidth: 8, background: b.color, animationDelay: `${i * 45}ms` }} />}
+        </span>
+        <span className={`w-[4.5em] shrink-0 text-right text-emphasis tabular-nums ${b.note ? "text-caption text-[#8fa3ba]" : "font-semibold text-white"}`}>{b.note ?? b.label}</span>
       </span>
     </li>)}</ul>
   </figure>;
@@ -102,19 +101,17 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const byProjects = [...rows].sort((a, b) => b.projects - a.projects);
   const byFunding = [...rows].sort((a, b) => Number(b.funding.total_yuan) - Number(a.funding.total_yuan));
   const share = (n: number, of: number) => of ? Math.round(n / of * 100) : 0;
-  const pct = (n: number, of: number) => n && share(n, of) < 1 ? "<1%" : `${share(n, of)}%`;
   const lead = byProjects.slice(0, 2);
   const slides: Slide[] = [
     { key: "projects", label: "领域项目分布", title: "领域项目分布", value: projects, unit: "个项目",
       insight: lead.length > 1 ? `${lead.map(nameOf).join("、")}两个领域占 ${share(lead[0].projects + lead[1].projects, projects)}%` : "",
       chart: <LibraryBars bars={byProjects.map((r) => ({ id: r.corpus_id, name: nameOf(r), value: r.projects,
-        primary: `${fmt(r.projects)} 个项目`, secondary: `${pct(r.projects, projects)}`, color: colorOf(r.corpus_id) }))} /> },
+        label: fmt(r.projects), color: colorOf(r.corpus_id) }))} /> },
     { key: "funding", label: "领域经费分布", title: "领域经费分布", value: fund / 10000, unit: "万元",
       insight: funded && byFunding[0] ? `${nameOf(byFunding[0])}最多：${wan(Number(byFunding[0].funding.total_yuan))} 万元，占 ${share(Number(byFunding[0].funding.total_yuan), fund)}%` : "报告尚未给出经费金额",
       chart: <LibraryBars bars={byFunding.map((r) => ({ id: r.corpus_id, name: nameOf(r),
         value: Number(r.funding.total_yuan), color: colorOf(r.corpus_id),
-        primary: Number(r.funding.total_yuan) ? `${wan(Number(r.funding.total_yuan))} 万元` : "",
-        secondary: Number(r.funding.total_yuan) ? `${r.funding.projects} 个项目给出` : "",
+        label: `${wan(Number(r.funding.total_yuan))} 万`,
         note: Number(r.funding.total_yuan) ? undefined : "未给出" }))} /> },
     { key: "years", label: "年度项目分布", title: "年度项目分布", value: perYear.reduce((a, b) => a + b, 0), unit: "个项目",
       insight: Math.max(...perYear) ? `${years[peakOf(perYear)]} 年立项最多：${fmt(perYear[peakOf(perYear)])} 个项目` : "",

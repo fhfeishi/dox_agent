@@ -18,7 +18,7 @@ from collections import defaultdict
 from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage
-from ..access.request import corpus_counted, ensure_corpus_access
+from ..access.request import ensure_corpus_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
@@ -298,10 +298,9 @@ def install(app, ctx):
     @router.get("/api/domains/atlas")
     async def domains_atlas(request: Request):
         """Read stored records only; project index and parsed outcome lists use their version caches."""
-        current, actor = access_store_of(app), profile_of_request(app, request)
         domains = []
         for info in await asyncio.to_thread(scan_corpora, ctx.settings):
-            if info.missing or not info.docs_count or not corpus_counted(current, actor, info.name):
+            if info.missing or not info.docs_count:
                 continue
             knowledge = knowledge_for(info)
             library = await asyncio.to_thread(app.state.project_index.library, info, knowledge)

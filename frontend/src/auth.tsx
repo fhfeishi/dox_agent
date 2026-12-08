@@ -2,12 +2,14 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { fetchSession, login, logout as signOut, markGuideSeen, type Session } from "./authApi";
 import { AccountSelect } from "./devlogin/AccountSelect";
 import type { Capability } from "./navigation";
+import type { Interface } from "./authApi";
 
 export type Role = "admin" | "leader" | "user";
 type Auth = { logout: () => Promise<void>; username: string; role: Role; guidesSeen: string[];
-  capabilities: Capability[]; seeGuide: (key: string) => void };
+  capabilities: Capability[]; interface: Interface | ""; can: (cap: Capability) => boolean;
+  seeGuide: (key: string) => void };
 const AuthContext = createContext<Auth>({ logout: async () => {}, username: "", role: "user", guidesSeen: [],
-  capabilities: [], seeGuide: () => {} });
+  capabilities: [], interface: "", can: () => false, seeGuide: () => {} });
 export const useAuth = () => useContext(AuthContext);
 export const ROLE_LABEL: Record<Role, string> = { admin: "管理员", leader: "领导", user: "普通用户" };
 
@@ -67,9 +69,13 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (mismatch) return <main className="grid min-h-screen place-items-center bg-[var(--surface)]">
     <p role="status" className="text-body text-[var(--steel)]">正在切换到 {wanted}…</p>
   </main>;
-  if (session?.authenticated) return <AuthContext.Provider value={{ logout, seeGuide, username: session.username,
-    role: (session.role || "user") as Role, guidesSeen: session.guides_seen ?? [],
-    capabilities: session.capabilities ?? [] }}>{children}</AuthContext.Provider>;
+  if (session?.authenticated) {
+    const capabilities = session.capabilities ?? [];
+    return <AuthContext.Provider value={{ logout, seeGuide, username: session.username,
+      role: (session.role || "user") as Role, guidesSeen: session.guides_seen ?? [],
+      capabilities, interface: session.interface ?? "",
+      can: (cap) => capabilities.includes(cap) }}>{children}</AuthContext.Provider>;
+  }
   if (loading) return <main className="grid min-h-screen place-items-center bg-[var(--surface)]">
     <p role="status" className="text-body text-[var(--steel)]">正在恢复登录…</p>
   </main>;

@@ -157,7 +157,8 @@ export function useApp(): AppValue {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { role } = useAuth();
+  const { can } = useAuth();
+  const canManage = can("manage_system");
   const navigate = useNavigate();
   const layout = useLayout();
   const { setNav, showToast, openPreview, showInspector } = layout;
@@ -319,7 +320,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setPreparation(typeof data.preparation === "string" ? data.preparation : "running");
         setHealth(
           !state.ready
-            ? (role === "admin" ? "请在 .env 配置模型密钥后重启" : "分析服务暂不可用，请联系管理员")
+            ? (canManage ? "请在 .env 配置模型密钥后重启" : "分析服务暂不可用，请联系管理员")
             : data.preparation === "running"
               ? "资料库正在加载"
               : data.preparation === "error"

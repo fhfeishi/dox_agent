@@ -47,7 +47,7 @@ function PopItem({
 }
 
 export function Composer({ guideTarget }: { guideTarget?: string }) {
-  const { role } = useAuth();
+  const { can } = useAuth();
   const {
     input,
     setInput,
@@ -271,7 +271,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
 
   const shortName = (id: string) => (corpora.find((c) => c.id === id)?.name ?? `不可用（${id}）`).replace(/^自然科学基金-/, "");
   const libraryNames = corpusIds.map((id) => corpora.find((item) => item.id === id)?.name ?? id).join("、");
-  const runConfig = `本次配置：${activeTask?.name ?? taskId} · ${libraryNames || "未选择资料库"} · ${options.allowed_doc_ids !== null ? `限定 ${scoped} 份资料` : "全部已入库资料"} · ${options.web_snapshot_ids?.length ? `本地资料 + ${options.web_snapshot_ids.length} 个指定网址快照` : "本地资料 · 网络关闭"}${role === "admin" ? ` · ${model || "模型未记录"}` : ""} · ${taskId === "task4" || activeTask?.engine_task_id === "task4" ? "中文 Markdown 报告" : "中文回答，保留引用"}`;
+  const runConfig = `本次配置：${activeTask?.name ?? taskId} · ${libraryNames || "未选择资料库"} · ${options.allowed_doc_ids !== null ? `限定 ${scoped} 份资料` : "全部已入库资料"} · ${options.web_snapshot_ids?.length ? `本地资料 + ${options.web_snapshot_ids.length} 个指定网址快照` : "本地资料 · 网络关闭"}${can("manage_system") ? ` · ${model || "模型未记录"}` : ""} · ${taskId === "task4" || activeTask?.engine_task_id === "task4" ? "中文 Markdown 报告" : "中文回答，保留引用"}`;
 
   return (
     <div className="chat-composer shrink-0 bg-gradient-to-t from-[var(--canvas)] via-[var(--canvas)] to-transparent px-[24px] pb-[14px]">
@@ -387,7 +387,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
             <div className="mt-[5px] flex flex-wrap items-center gap-[6px]">
               <button type="button" disabled={webBusy} onClick={() => void acceptWeb(item.preview_id, "run")} className="rounded border px-[7px] py-[3px]">仅用于本次运行</button>
               {/* Adding to a system library is the administrator's (D-20261027-1). */}
-              {role === "admin" ? <>
+              {can("manage_system") ? <>
               <select aria-label="网页目标资料库" value={webTarget} onChange={(event) => setWebTarget(event.target.value)} className="rounded border px-[5px] py-[3px]">
                 <option value="">选择目标库</option>{corpora.filter((corpus) => !corpus.missing).map((corpus) => <option key={corpus.id} value={corpus.id}>{corpus.name}</option>)}
               </select>
@@ -567,7 +567,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
                     />
                   )}
                   <span className="mx-[2px] my-[5px] block h-px bg-[var(--hairline-soft)]" />
-                  {role === "admin" ? <PopItem
+                  {can("manage_system") ? <PopItem
                     title="导入文件"
                     description="PDF / Word / Markdown / TXT"
                     icon={<Icon name="upload" size={14} strokeWidth={1.9} />}
@@ -576,7 +576,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
                       setUploadTarget(corpusIds.length === 1 ? corpusIds[0] : ""); setUploadOpen(true);
                     }}
                   /> : null}
-                  <PopItem title="指定网址" description={role === "admin" ? "先预览，再选择本次运行或一个资料库" : "先预览，再用于本次运行"} onClick={() => {
+                  <PopItem title="指定网址" description={can("manage_system") ? "先预览，再选择本次运行或一个资料库" : "先预览，再用于本次运行"} onClick={() => {
                     setPopOpen(false); setWebMode("url"); setWebOpen(true);
                   }} />
                   <PopItem title="受控搜索" description="限定域名与时间，勾选结果后再抓取" onClick={() => {

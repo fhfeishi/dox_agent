@@ -146,7 +146,7 @@ function ProjectLinks({ corpusId, ids, facet }: { corpusId: string; ids: string[
 }
 
 export function SceneHierarchy({ corpusId }: { corpusId: string }) {
-  const { role } = useAuth();
+  const { can } = useAuth();
   const [search, setSearch] = useSearchParams();
   const [notice, setNotice] = useState("");
   const client = useQueryClient();
@@ -190,7 +190,7 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
     技术: issues.reduce((n, issue) => n + issue.routes.length, 0),
     成果: data.scenes.reduce((n, scene) => n + scene.achievements.length, 0),
   };
-  const regenerate = role !== "admin" ? null : <Button size="sm" variant="ghost" disabled={busy} onClick={() => run.mutate(data.state !== "missing")}>
+  const regenerate = !can("ingest_corpus") ? null : <Button size="sm" variant="ghost" disabled={busy} onClick={() => run.mutate(data.state !== "missing")}>
     {busy ? "生成中…" : data.state === "missing" ? "生成四维归纳" : "重新生成"}</Button>;
   return <section aria-label="场景层级" className="mt-5 space-y-4">
     {/* One row of switches (前端审查 O3, V1): the five dimensions as tabs on a neutral track, each with its

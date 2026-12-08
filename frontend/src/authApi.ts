@@ -1,9 +1,11 @@
 import type { Role } from "./auth";
 import type { Capability } from "./navigation";
 
+export type Interface = "admin" | "chief" | "leader" | "handler" | "publicity" | "member";
+
 export type Session = {
   authenticated: boolean; username: string; role: Role | ""; guides_seen: string[];
-  capabilities?: Capability[];
+  capabilities?: Capability[]; interface?: Interface | "";
 };
 export type Account = { username: string; role: Role; created: number };
 

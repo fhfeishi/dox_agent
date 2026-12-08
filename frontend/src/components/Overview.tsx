@@ -29,11 +29,11 @@ const VIEWS: { key: View; label: string; admin?: boolean }[] = [{ key: "panorama
 
 export function Overview() {
   const { area: requestedArea = "build" } = useParams();
-  const { role, capabilities } = useAuth();
+  const { capabilities, can } = useAuth();
   const { corpora, corporaLoaded, corporaError, refreshCorpora } = useApp();
   const { showInspector } = useLayout();
   const [search, setSearch] = useSearchParams();
-  const admin = role === "admin";
+  const admin = can("manage_system");
   const area = requestedArea === "domains" ? "domains" : "build";
   const domains = corpora.filter((c) => !c.missing && (c.indexed_count ?? 0) > 0)
     .sort((a, b) => (b.indexed_count ?? 0) - (a.indexed_count ?? 0));

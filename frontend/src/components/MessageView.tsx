@@ -701,7 +701,7 @@ export function MessageView({
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [selection, setSelection] = useState("");
   const answerRef = useRef<HTMLDivElement>(null);
-  const { role } = useAuth();
+  const { can } = useAuth();
   const { corpora } = useApp();
   useEffect(() => {
     setCopyState("idle");
@@ -771,7 +771,7 @@ export function MessageView({
     <>
       {!compact ? <Trace attempt={attempt} live={running} onOpenSource={onOpenSource}
         corpusName={(id) => (corpora.find((item) => item.id === id)?.name ?? id).replace(/^自然科学基金-/, "")}
-        technical={role === "admin" ? <><Metrics attempt={attempt} startedTick={startedTick} /><StepList attempt={attempt} /><Telemetry attempt={attempt} /></> : undefined} /> : null}
+        technical={can("manage_system") ? <><Metrics attempt={attempt} startedTick={startedTick} /><StepList attempt={attempt} /><Telemetry attempt={attempt} /></> : undefined} /> : null}
       {attempt.answer ? (
         <div ref={answerRef}
           onMouseUp={() => {

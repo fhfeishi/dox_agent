@@ -60,8 +60,8 @@ function LoginIndex() {
 }
 
 function OverviewPage() {
-  const { role } = useAuth();
-  if (role === "user") return <Navigate to="/home" replace />;
+  const { can } = useAuth();
+  if (!can("view_overview_build") && !can("view_overview_domains")) return <Navigate to="/home" replace />;
   return <Suspense fallback={null}><Overview /></Suspense>;
 }
 

@@ -35,7 +35,7 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
   } = useLayout();
   const navigate = useNavigate();
   const [search] = useSearchParams();
-  const admin = useAuth().role === "admin";
+  const admin = useAuth().can("manage_system");
   const corpus = corpora.find((c) => c.id === corpusId) ?? null;
   const { documents, error, refresh } = useDocuments(connected, corpusId);
   const [busy, setBusy] = useState(false);

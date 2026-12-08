@@ -39,7 +39,7 @@ export function LibraryHome() {
   const overview = useQuery({ ...libraryOverviewQuery() });
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const admin = useAuth().role === "admin";
+  const admin = useAuth().can("manage_system");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const personal = useQuery(personalLibrariesQuery());

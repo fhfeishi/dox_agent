@@ -55,7 +55,7 @@ export function TasksView() {
   const { tasks, tasksError, taskId, refreshTasks } = useApp();
   const { showInspector } = useLayout();
   const navigate = useNavigate();
-  const { role } = useAuth();
+  const admin = useAuth().can("manage_system");
   const [showArchived, setShowArchived] = useState(false);
   const [manage, setManage] = useState(false);
   const [message, setMessage] = useState("");
@@ -105,7 +105,7 @@ export function TasksView() {
       title="任务模版"
       description="存量分析从这里开始：选一个任务模版进入对话工作台，按指引选择资料范围并提问。生成的报告可在“报告中心”查看。"
       actions={<>
-        {role === "admin" ? <Button variant="ghost" onClick={() => { setManage(!manage); setShowArchived(false); }}>{manage ? "结束任务管理" : "管理任务模版"}</Button> : null}
+        {admin ? <Button variant="ghost" onClick={() => { setManage(!manage); setShowArchived(false); }}>{manage ? "结束任务管理" : "管理任务模版"}</Button> : null}
         {manage ? <Button variant="ghost" onClick={() => setShowArchived(!showArchived)}>{showArchived ? "隐藏已归档" : "已归档"}</Button> : null}
         
       </>}

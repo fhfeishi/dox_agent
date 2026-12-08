@@ -27,12 +27,12 @@ import { CORPORA_COPY } from "../copy";
 
 
 export function WorkspaceHome() {
-  const { role } = useAuth();
-  return role === "leader" ? <LeaderHome /> : <WorkHome />;
+  const { interface: kind } = useAuth();
+  return kind === "leader" || kind === "chief" ? <LeaderHome /> : <WorkHome />;
 }
 
 function WorkHome() {
-  const { role, capabilities } = useAuth();
+  const { can, role, capabilities } = useAuth();
   const { corpora, corporaError, corporaLoaded } = useApp();
   const { showInspector, openCorpus } = useLayout();
   const navigate = useNavigate();
@@ -59,7 +59,7 @@ function WorkHome() {
   const total = totals.data;
   const fields = [...corpora].filter((c) => !c.missing).sort((a, b) => (b.indexed_count ?? 0) - (a.indexed_count ?? 0)).slice(0, 5);
   const readDate = (text: string) => new Date(text).toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
-  const admin = role === "admin";
+  const admin = can("manage_system");
   const maintenance = useAdminTodos(admin);
   const troubled = corpora.filter((c) => libraryProblems(c).length).length;
   return <main className="min-h-0 flex-1 overflow-y-auto bg-[var(--surface-cool)]">
@@ -130,7 +130,7 @@ function WorkHome() {
               <span className="shrink-0 text-caption tabular-nums text-[var(--steel)]">{c.indexed_count?.toLocaleString() ?? "—"} 份</span>
             </button></li>)}</ul>}
           <div className="mt-4 border-t border-[var(--line-cool-soft)] pt-4 text-caption leading-6 text-[var(--steel)]">按可检索文件份数展示，未作跨库去重。
-            {role !== "user" ? <Link to="/overview/build" className="mt-2 block text-[var(--link)] hover:underline">进入概览，了解资料建设与领域分布 →</Link> : null}</div>
+            {can("view_overview_build") || can("view_overview_domains") ? <Link to={can("view_overview_build") ? "/overview/build" : "/overview/domains"} className="mt-2 block text-[var(--link)] hover:underline">进入概览，了解资料建设与领域分布 →</Link> : null}</div>
         </section>}
       </div>
       <MyWorkSection />

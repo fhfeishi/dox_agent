@@ -84,8 +84,8 @@ export function Inspector() {
   const [savingArtifact, setSavingArtifact] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [retryNote, setRetryNote] = useState("");
-  const { username, role } = useAuth();
-  const deletable = artifact ? canDeleteArtifact(artifact, username, role) : false;
+  const { username, can } = useAuth();
+  const deletable = artifact ? canDeleteArtifact(artifact, username, can("manage_system")) : false;
   async function retryArtifact(artifactId: string) {
     if (!window.confirm("将按原来的设置再次调用模型生成这份报告，确定吗？")) return;
     setRetrying(true);

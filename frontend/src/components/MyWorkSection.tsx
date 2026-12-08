@@ -11,7 +11,7 @@ const REPORT_STATE: Record<string, string> = { completed: "已完成", failed: "
 const ACTIVE = new Set(["queued", "running", "generating"]);
 
 export function MyWorkSection({ bare = false }: { bare?: boolean } = {}) {
-  const { username, role } = useAuth();
+  const { username, can } = useAuth();
   const { workspace, switchSession } = useApp();
   const { showInspector } = useLayout();
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export function MyWorkSection({ bare = false }: { bare?: boolean } = {}) {
     {bare ? (working ? <p className="mb-2 text-caption text-[var(--steel)]">{working} 项正在处理，完成后在这里打开</p> : null)
       : <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
       <h2 className="text-emphasis font-semibold text-[var(--heading)]">我的工作</h2>
-      <span className="text-caption text-[var(--steel)]">{working ? `${working} 项正在处理，完成后在这里打开` : role === "admin"
+      <span className="text-caption text-[var(--steel)]">{working ? `${working} 项正在处理，完成后在这里打开` : can("manage_system")
         ? "本账户发起的对话、报告与审查（含未记录生成人的早期记录）；更早的内容在“报告中心”中"
         : "本账户发起的对话、报告与审查；更早的内容在“报告中心”中"}</span>
     </div>}

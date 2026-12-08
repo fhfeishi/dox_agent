@@ -119,11 +119,11 @@ export function MemberDashboard() {
 }
 
 export function Dashboard() {
-  const { role, capabilities } = useAuth();
+  const { capabilities, interface: kind } = useAuth();
   if (capabilities.includes("manage_system")) return <AdminDashboard role="sys" />;
   if (capabilities.includes("manage_access")) return <AdminDashboard role="aut" />;
   if (capabilities.includes("view_audit")) return <AdminDashboard role="saf" />;
   if (capabilities.includes("ingest_corpus")) return <HandlerDashboard />;
-  if (role === "leader") return <LeaderDashboard />;
+  if (kind === "leader" || kind === "chief") return <LeaderDashboard />;
   return <MemberDashboard />;
 }

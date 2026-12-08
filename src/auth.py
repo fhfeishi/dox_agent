@@ -341,9 +341,19 @@ def install_auth(app, directory):
         if request.state.user[1] != "admin":
             raise HTTPException(403, "只有管理员可以管理账户")
 
+    def _access_identity(request: Request, username: str) -> dict:
+        current = getattr(request.app.state, "access", None)
+        profile = current.profile(username) if current is not None and username else None
+        if profile is None:
+            return {"capabilities": [], "interface": ""}
+        from .access.model import capabilities, interface_of
+        return {"capabilities": capabilities(profile), "interface": interface_of(profile)}
+
     def response(request, username, remember):
         role = next(a["role"] for a in accounts.list() if a["username"] == username)
-        result = JSONResponse({"authenticated": True, "username": username, "role": role}, headers={"Cache-Control": "no-store"})
+        result = JSONResponse({"authenticated": True, "username": username, "role": role,
+                               **_access_identity(request, username)},
+                              headers={"Cache-Control": "no-store"})
         set_cookie(result, request, accounts.session(username, LIFETIME if remember else SESSION_LIFETIME),
                    LIFETIME if remember else None)
         clear_legacy(result, request)
@@ -353,17 +363,10 @@ def install_auth(app, directory):
     def session(request: Request):
         token = session_token(request)
         user = accounts.user(token)
-        caps: list[str] = []
-        current = getattr(request.app.state, "access", None)
-        if user and current is not None:
-            profile = current.profile(user[0])
-            if profile is not None:
-                from .access.model import capabilities
-                caps = capabilities(profile)
         result = JSONResponse({"authenticated": bool(user), "app_id": "dox-agent", "code_version": CODE_VERSION,
                              "username": user[0] if user else "", "role": user[1] if user else "",
-                             "capabilities": caps,
-                             "guides_seen": accounts.guides(user[0]) if user else []},
+                             "guides_seen": accounts.guides(user[0]) if user else [],
+                             **_access_identity(request, user[0] if user else "")},
                             headers={"Cache-Control": "no-store"})
         if user and cookie_name(request) not in request.cookies:
             set_cookie(result, request, token, SESSION_LIFETIME)

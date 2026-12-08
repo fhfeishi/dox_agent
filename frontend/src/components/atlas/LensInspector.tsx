@@ -42,7 +42,7 @@ export function LensInspector({
   onSelectRow,
   showLibrary,
 }: Props) {
-  const { role } = useAuth(),
+  const { interface: accountKind } = useAuth(),
     { openCorpus } = useLayout();
   const domain = model.nodes.get(d.node.domain),
     short = domain?.name.replace(/^AI与/, "");
@@ -104,7 +104,7 @@ export function LensInspector({
               {domain && d.node.kind === "domain" ? (
                 <a
                   className="ui-page-link"
-                  href={`/library/${encodeURIComponent(domain.id)}/${role === "leader" ? "targets/four-facets" : "documents"}`}
+                  href={`/library/${encodeURIComponent(domain.id)}/${accountKind === "leader" || accountKind === "chief" ? "targets/four-facets" : "documents"}`}
                   onClick={(e) => {
                     if (
                       e.button === 0 &&

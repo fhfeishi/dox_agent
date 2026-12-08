@@ -51,7 +51,7 @@ export function CorpusFiles({
   type UploadState = "waiting" | "uploading" | "indexed" | "parse-error" | "upload-error" | "stopped";
   type UploadItem = { file: File; path: string; state: UploadState; detail?: string };
   const client = useQueryClient();
-  const admin = useAuth().role === "admin";
+  const admin = useAuth().can("manage_system");
   const showPath = admin;
   const result = useQuery({ queryKey: ["library", corpusId, "files"],
     queryFn: ({ signal }) => fetchCorpusFiles(corpusId, signal), enabled: connected });

@@ -213,7 +213,7 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   }, [full]);
   const { corpora } = useApp();
   const { showInspector } = useLayout();
-  const { role } = useAuth();
+  const { can } = useAuth();
   const client = useQueryClient();
   const [notice, setNotice] = useState("");
   const [fields, setFields] = useState<string[]>([]);
@@ -264,7 +264,7 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   const periods = new Map([...projects].map(([id, p]) => [id, { title: p.title, start: p.start_year, end: p.end_year }]));
   const open = (projectId: string) => showInspector({ kind: "project", corpusId, projectId, facet: "技术" });
   const running = data.job?.status === "进行中";
-  const generate = role !== "admin" ? null : <Button size="sm" variant={data.state === "missing" ? "primary" : "ghost"} disabled={run.isPending || running} onClick={() => run.mutate()}>
+  const generate = !can("ingest_corpus") ? null : <Button size="sm" variant={data.state === "missing" ? "primary" : "ghost"} disabled={run.isPending || running} onClick={() => run.mutate()}>
     {running ? "正在生成…" : data.state === "missing" ? "生成技术谱系" : "重新生成"}</Button>;
   const outline = async () => {
     const name = corpora.find((c) => c.id === corpusId)?.name.replace(/^自然科学基金-/, "") ?? root.name;

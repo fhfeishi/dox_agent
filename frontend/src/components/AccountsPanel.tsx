@@ -5,13 +5,14 @@ import { Button } from "./ui";
 
 
 export function AccountsPanel() {
-  const { role, username: me } = useAuth();
+  const { can, username: me } = useAuth();
+  const admin = can("manage_system");
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [draft, setDraft] = useState({ username: "", password: "", role: "leader" as Role });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  useEffect(() => { if (role === "admin") void accountsRequest("").then(setAccounts, (e: Error) => setError(e.message)); }, [role]);
-  if (role !== "admin") return null;
+  useEffect(() => { if (admin) void accountsRequest("").then(setAccounts, (e: Error) => setError(e.message)); }, [admin]);
+  if (!admin) return null;
   const run = async (action: () => Promise<Account[]>, done: string) => {
     setError(""); setNotice("");
     try { setAccounts(await action()); setNotice(done); } catch (e) { setError((e as Error).message); }

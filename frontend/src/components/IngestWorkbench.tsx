@@ -63,7 +63,7 @@ function describeFile(rel: string) {
 export function IngestWorkbench() {
   const [search] = useSearchParams();
   const navigate = useNavigate();
-  const admin = useAuth().role === "admin";
+  const admin = useAuth().can("ingest_corpus");
   const [corpusId, setCorpusId] = useState(search.get("corpus") ?? "");
   const [corpora, setCorpora] = useState<CorpusInfo[]>([]);
   const [mine, setMine] = useState<LibraryOption[]>([]);

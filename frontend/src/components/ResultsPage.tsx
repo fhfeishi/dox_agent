@@ -43,13 +43,14 @@ const reviewRow = (run: ReviewRun): Row => ({
 });
 
 export function ResultsPage() {
-  const { username, role } = useAuth();
+  const { username, can } = useAuth();
   const { corpora } = useApp();
   const { showInspector } = useLayout();
   const navigate = useNavigate();
   const client = useQueryClient();
   const [search, setSearch] = useSearchParams();
-  const scope: Scope = role === "admin" && search.get("scope") === "all" ? "all" : "mine";
+  const admin = can("manage_system");
+  const scope: Scope = admin && search.get("scope") === "all" ? "all" : "mine";
   const totals = useQuery(resultsSummaryQuery(scope));
   const view = search.get("view") === "period" ? "period" : "reports";
   const filter = (values: Record<string, string>) => setSearch((old) => {
@@ -130,10 +131,10 @@ const stamp = (iso: string) => {
     <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <h1 className="text-page font-semibold text-[var(--ink)]">报告中心</h1>
       <Segmented tabs label="报告中心视图" value={view} onChange={setView} options={[["reports", "报告"], ["period", "周期总结"]]} />
-      {role === "admin" ? <Segmented label="查看范围" value={scope} onChange={(key) => filter({ scope: key === "all" ? "all" : "" })}
+      {admin ? <Segmented label="查看范围" value={scope} onChange={(key) => filter({ scope: key === "all" ? "all" : "" })}
         options={[["mine", "我的"], ["all", "全部账户"]]} /> : null}
       <p className="basis-full text-body text-[var(--steel)] @3xl:basis-auto">{scope === "all" ? "全部账户" : `账户 ${username}`}{view === "period"
-        ? "：按一周至一年汇总期内完成与进行中的工作，可生成总结报告。" : `：生成的报告与保存到报告中心的回答${role === "admin" && scope === "mine" ? "（含未记录生成人的早期报告）" : ""}。`}</p>
+        ? "：按一周至一年汇总期内完成与进行中的工作，可生成总结报告。" : `：生成的报告与保存到报告中心的回答${admin && scope === "mine" ? "（含未记录生成人的早期报告）" : ""}。`}</p>
     </header>
 
     {view === "period" ? <PeriodSummary scope={scope} /> : <>
@@ -204,10 +205,10 @@ const stamp = (iso: string) => {
               <span className="flex shrink-0 gap-3">
                 {group === "trash" && row.artifact ? <>
                   <button type="button" className={link} onClick={() => void lifecycle(row.artifact!, "restore")}>还原</button>
-                  {canDeleteArtifact(row.artifact, username, role) ? <button type="button" className="text-body text-[var(--red)] hover:underline" onClick={() => void lifecycle(row.artifact!, "purge")}>彻底删除</button> : null}
+                  {canDeleteArtifact(row.artifact, username, admin) ? <button type="button" className="text-body text-[var(--red)] hover:underline" onClick={() => void lifecycle(row.artifact!, "purge")}>彻底删除</button> : null}
                 </> : <>
                   <button type="button" className={link} onClick={() => open(row)}>打开</button>
-                  {row.artifact && canDeleteArtifact(row.artifact, username, role) ? <button type="button" className={link} disabled={row.status === "generating"} onClick={() => void lifecycle(row.artifact!, "trash")}>移入回收站</button> : null}
+                  {row.artifact && canDeleteArtifact(row.artifact, username, admin) ? <button type="button" className={link} disabled={row.status === "generating"} onClick={() => void lifecycle(row.artifact!, "trash")}>移入回收站</button> : null}
                 </>}
               </span>
             </div>

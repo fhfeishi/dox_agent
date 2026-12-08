@@ -82,7 +82,7 @@ const UPLOAD_KINDS: { kind: ReviewKind; lead: string }[] = [
 ];
 
 export function ReviewTemplates() {
-  const { role, username } = useAuth();
+  const { can, username } = useAuth();
   const navigate = useNavigate();
   const [rules, setRules] = useState<ReviewRule[]>([]);
   const [applied, setApplied] = useState<ReviewApplied>({ formal: null, professional: null });
@@ -96,7 +96,7 @@ export function ReviewTemplates() {
     .catch((cause) => setError((cause as Error).message));
   useEffect(() => { void reload(); }, []);
   const legacy = rules.filter((rule) => !rule.kind);
-  const admin = role === "admin";
+  const admin = can("manage_system");
 
   async function upload(files: File[]) {
     setBusy("读取模版"); setError(""); setNotice("");
@@ -255,8 +255,8 @@ function TemplateTile({ rule, admin, editable, applied, onApply, onDelete }: {
 
 export function ReviewTemplateDetail() {
   const { id = "" } = useParams();
-  const { role, username } = useAuth();
-  const admin = role === "admin";
+  const { can, username } = useAuth();
+  const admin = can("manage_system");
   const [search] = useSearchParams();
   const navigate = useNavigate();
   const back = search.get("back") ?? "";

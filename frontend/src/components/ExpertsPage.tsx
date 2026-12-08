@@ -7,7 +7,7 @@ import {
 import { Button, Card, GroupLabel } from "./ui";
 
 export function ExpertsAdminPage() {
-  const admin = useAuth().role === "admin";
+  const admin = useAuth().can("audit_experts");
   if (!admin) return <main className="p-[20px] text-body text-[var(--steel)]">专家仅管理员可见。</main>;
   return <ExpertsPage />;
 }

@@ -424,8 +424,8 @@ export type ArtifactSummary = {
   source_verification?: "verified" | "unverified" | "user_modified";
   run_available?: boolean;
 };
-export const canDeleteArtifact = (item: Pick<ArtifactSummary, "created_by">, username: string, role: string) =>
-  role === "admin" || (Boolean(item.created_by) && item.created_by === username);
+export const canDeleteArtifact = (item: Pick<ArtifactSummary, "created_by">, username: string, admin: boolean) =>
+  admin || (Boolean(item.created_by) && item.created_by === username);
 export type ArtifactInfo = ArtifactSummary & {
   version: number; markdown: string; citations: ({ input_id?: string; citation?: number; doc_id?: string; corpus_id?: string; version?: string; title?: string;
     page?: number | null; kind?: string; snapshot_id?: string; url?: string; fetched_at?: string })[];

@@ -21,7 +21,7 @@ const OVERVIEW_ADMIN = { title: "概览", steps: ["顶部“概览 ▾”切换�
 export const GUIDE_EVENT = "dox-guide";
 
 export function Guide({ area }: { area: string }) {
-  const { guidesSeen, seeGuide, role } = useAuth();
+  const { guidesSeen, seeGuide, can } = useAuth();
   const [forced, setForced] = useState(false);
   useEffect(() => {
     setForced(false);
@@ -29,7 +29,8 @@ export function Guide({ area }: { area: string }) {
     window.addEventListener(GUIDE_EVENT, show);
     return () => window.removeEventListener(GUIDE_EVENT, show);
   }, [area]);
-  const guide = role === "admin" && area === "library" ? LIBRARY_ADMIN : role === "admin" && area === "overview" ? OVERVIEW_ADMIN : GUIDES[area];
+  const admin = can("manage_system");
+  const guide = admin && area === "library" ? LIBRARY_ADMIN : admin && area === "overview" ? OVERVIEW_ADMIN : GUIDES[area];
   if (!guide || (!forced && guidesSeen.includes(area))) return null;
   const close = () => { setForced(false); if (!guidesSeen.includes(area)) seeGuide(area); };
   return <div data-area-guide={area} role="dialog" aria-label={`${guide.title} 操作指南`}

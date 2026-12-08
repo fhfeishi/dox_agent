@@ -68,7 +68,8 @@ function tab(active: boolean) {
 }
 
 export function TopNav() {
-  const { role, capabilities } = useAuth();
+  const { role, capabilities, can } = useAuth();
+  const admin = can("manage_system");
   const { pathname } = useLocation();
   const { llmTone, llmText } = useApp();
   const { nav, sidebarCollapsed, toggleSidebar, setDrawerOpen } = useLayout();
@@ -128,13 +129,13 @@ export function TopNav() {
     {/* 2026-11-26: the model switch lives in the composer's context block now — one model surface
         instead of two. Only an unavailable analysis service still shows here, because that is a
         workspace-wide problem the person cannot fix from the menu. */}
-    {role !== "admin" && llmText !== "正常" ? <span title={`分析服务：${llmText}`} aria-label={`分析服务：${llmText}`}
+    {!admin && llmText !== "正常" ? <span title={`分析服务：${llmText}`} aria-label={`分析服务：${llmText}`}
       className="hidden shrink-0 items-center gap-1.5 px-2.5 py-1 text-caption text-[var(--text-2)] sm:flex">
       <span className={`size-2 rounded-full ${llmTone}`} />分析服务{llmText}</span> : null}
     {adminLabel ? <button type="button" onClick={() => setPanel(true)}
       className="shrink-0 rounded-md border border-[var(--hairline-strong)] px-2.5 py-1 text-caption text-[var(--primary)] hover:bg-[var(--primary-soft)]"
       title={`${adminLabel}：${access?.username ?? ""}`}>{adminLabel}</button> : null}
-    {role === "admin" ? <button type="button" aria-label="设置" title="设置" onClick={() => setDrawerOpen(true)} className={icon}><Icon name="settings" size={17} /></button> : null}
+    {admin ? <button type="button" aria-label="设置" title="设置" onClick={() => setDrawerOpen(true)} className={icon}><Icon name="settings" size={17} /></button> : null}
     {panel && access ? <AccessAdmin profile={access} onClose={() => setPanel(false)} /> : null}
     <UserMenu />
   </header>;

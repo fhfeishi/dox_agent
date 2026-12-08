@@ -60,7 +60,6 @@ PURPOSE_FOCUS = {
 class AnalysisRequest(BaseModel):
     input_ids: list[str] = Field(min_length=1, max_length=6)
     corpus_id: str = Field(min_length=1)
-    # 科室范围（2026-12-07）：空 = 整库可读范围；给了就只在这些科室里对照。
     section_ids: list[str] | None = Field(default=None, max_length=12)
     purpose: str = "comprehensive"
     template: str = Field(default=DEFAULT_TEMPLATE, min_length=1, max_length=12000)

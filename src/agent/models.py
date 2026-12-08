@@ -83,11 +83,6 @@ def check_model(settings: Settings, *, source: str = "system",
 
 
 def _choice_connection(settings: Settings, choice: tuple[str, str] | None) -> dict | None:
-    """The row a checked catalogue entry belongs to; ``None`` keeps the configured ``MODEL_*`` row.
-
-    The launcher now preflights the *deployment default* rather than the raw ``MODEL_*``
-    (2026-12-08), so the record must be written under the same identity the top bar reads.
-    """
     found = providers.resolve(*choice) if choice else None
     if found is None:
         return None

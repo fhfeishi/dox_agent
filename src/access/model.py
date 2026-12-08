@@ -16,13 +16,6 @@ CORPUS_DEPARTMENTS = {
     "自然科学基金-AI与医疗": "medical",
 }
 
-# 全所共用库：归所里，不挂部门，也不下放（2026-12-08）。
-#
-# 这四个库是找回的旧库，只做 PDF 解析与信息提取，不打部门/科室标签，用途是让首页的
-# 四张轮播卡有跨领域的家底可比。因此它们有两层待遇：
-#   - 统计口径：所有账户的首页图表都计入，否则轮播卡只剩一个部门，看不出「各领域」；
-#   - 查阅口径：只有全所级账户（三员、大领导）能进资料库读条目，其余账户在资料库里看不到。
-# 两层必须分开判断，用同一个函数会把统计数字也藏起来。
 INSTITUTE_CORPORA = (
     "自然科学基金-AI与农业",
     "自然科学基金-AI与大数据",
@@ -33,6 +26,7 @@ INSTITUTE_CORPORA = (
 
 def is_institute_corpus(corpus_name: str) -> bool:
     return corpus_name in INSTITUTE_CORPORA
+
 
 SECTIONS: dict[str, list[tuple[str, str, str]]] = {
     "robot": [
@@ -51,12 +45,9 @@ SECTIONS: dict[str, list[tuple[str, str, str]]] = {
     ],
 }
 
-# 大领导（chief）是所级岗位：读全所资料、能跑三种分析，但没有系统管理入口。
-# 不是 admin（不参与三员互斥、不进系统管理），也不挂部门与科室。
 POSTS = ("member", "handler", "leader", "chief")
 POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导",
                "chief": "大领导"}
-# 不挂部门/科室的岗位：范围是「全所」，不是某个部门。
 ORGANISATION_FREE_POSTS = ("chief",)
 ADMIN_ROLES = ("sys", "aut", "saf")
 BUILTIN_ADMINS = {"admin-sys": "sys", "admin-aut": "aut", "admin-saf": "saf"}

@@ -51,8 +51,7 @@ function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
   return <div className="overflow-hidden rounded-2xl border border-[var(--line-cool)] bg-white">
     <div className="grid @3xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div role="group" aria-label="各领域项目数" className="p-5">
-        <h3 className="text-body font-semibold text-[var(--heading)]">各领域项目数</h3>
-        <p className="mb-3 text-caption text-[var(--text-3)]">按库内识别的项目计；选一个领域看它的应用方向</p>
+        <h3 className="mb-3 text-body font-semibold text-[var(--heading)]">各领域项目数</h3>
         <ul className="space-y-0.5">{rows.map((r) => {
           const on = r.corpus_id === chosen.corpus_id;
           return <li key={r.corpus_id}>
@@ -133,9 +132,6 @@ export function LeaderHome() {
     <div className="mx-auto max-w-[var(--page-max)] space-y-9 px-5 py-7 sm:px-8">
       {overview.data ? <HeroCarousel rows={rows} />
         : <div className="h-[300px] rounded-2xl bg-gradient-to-br from-[var(--banner-1)] via-[var(--banner-2)] to-[var(--banner-3)]" aria-hidden="true" />}
-      <p className="-mt-6 text-caption text-[var(--stone)]">项目在各库内按批准号去重，跨库合计未去重；经费按各报告所述金额统计，未给出的不补零。
-        全所共用库只计入统计，不在本部门资料库里列出。</p>
-
       {/* 工作台 (query 2026-1019 1458, formerly “开始今天的工作”): four large, square-ish entries. */}
       <section aria-label="工作台" className="@container">
         <SectionHead index="01" title="工作台" />
@@ -155,7 +151,7 @@ export function LeaderHome() {
 
       {/* Columns follow the section's own width, so the layout holds when the right-hand panel is open. */}
       <section aria-label="资料库概览" className="@container">
-        <SectionHead index="02" title="资料库概览" note="点领域切换图表；点资料库行在右侧预览" />
+        <SectionHead index="02" title="资料库概览" />
         {overview.error ? <IndexNotice error={overview.error} retry={() => { void overview.refetch(); }} />
           : !overview.data ? <p role="status" className="text-body text-[var(--steel)]">正在读取资料库概况…</p>
           : !chosen ? <p className="text-body text-[var(--steel)]">尚无已入库资料。</p>
@@ -167,7 +163,7 @@ export function LeaderHome() {
       <LibraryPreviewDrawer row={rows.find((r) => r.corpus_id === preview) ?? null} onClose={() => setPreview("")} />
 
       <div>
-        <SectionHead index="03" title="我的工作" note="本账户发起的对话、报告与审查" />
+        <SectionHead index="03" title="我的工作" />
         <MyWorkSection bare />
       </div>
     </div>

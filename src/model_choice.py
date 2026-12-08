@@ -57,11 +57,6 @@ def write(root: Path, owner_id: str, provider: str, model: str) -> tuple[str, st
 
 
 def configured(settings) -> tuple[str, str] | None:
-    """The ``MODEL_*`` pair as a catalogue entry, when it names one.
-
-    ``None`` means "the deployment runs a model the catalogue does not list". Nothing about that
-    model can be reported — no window, no thinking switch — so callers fall back to settings.
-    """
     found = providers.resolve(_catalogue_id(settings), settings.model_name)
     return (found[0].id, found[1].name) if found else None
 
@@ -75,13 +70,6 @@ def _catalogue_id(settings) -> str:
 
 
 def deployment_default(settings) -> tuple[str, str] | None:
-    """The model this deployment runs when an account has chosen nothing.
-
-    One function for the launcher preflight and for ``current``: the startup light and the top bar
-    must be the same connection row, or a green light at launch turns red on the first page load
-    (2026-12-08). The catalogue default wins when this deployment holds its key; otherwise the
-    configured ``MODEL_*`` is what actually answers, so that is what gets reported.
-    """
     found = providers.resolve(providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
     if found is not None:
         from .agent.models import provider_secret
@@ -91,14 +79,6 @@ def deployment_default(settings) -> tuple[str, str] | None:
 
 
 def current(root: Path, owner_id: str, settings=None) -> tuple[str, str] | None:
-    """The account's choice, else the catalogue default, else the configured ``MODEL_*``.
-
-    The order matters (2026-12-08). An account that chose a model gets it. Everyone else gets the
-    catalogue default **only when this deployment can actually call it** — a site that configured
-    just ``MODEL_API_KEY`` must keep running its configured model instead of asking for a
-    ``DASHSCOPE_API_KEY`` it does not have. ``None`` means "use settings as they are", which is what
-    ``model_for`` already does; the top bar reads the same rule so its light matches the answers.
-    """
     chosen = read(root, owner_id)
     if chosen:
         return chosen

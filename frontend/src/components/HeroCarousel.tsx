@@ -73,7 +73,7 @@ function useCountUp(target: number, still: boolean) {
   return shown;
 }
 
-type Slide = { key: string; label: string; title: string; value: number; unit: string; insight: string; note: string; chart: ReactNode };
+type Slide = { key: string; label: string; title: string; value: number; unit: string; insight: string; chart: ReactNode };
 
 export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const [index, setIndex] = useState(0);
@@ -88,7 +88,6 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const groupName = (g: Group) => g.key === "other" ? `其他 ${g.ids.length} 个领域` : bare(g.name);
   const projects = rows.reduce((n, r) => n + r.projects, 0);
   const funded = rows.reduce((n, r) => n + r.funding.projects, 0);
-  const measure = rows[0]?.funding.label ?? "经费";
   const fund = rows.reduce((n, r) => n + Number(r.funding.total_yuan), 0);
   const thisYear = new Date().getFullYear();
   const years = Array.from({ length: 10 }, (_, i) => thisYear - 9 + i);
@@ -104,20 +103,16 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const slides: Slide[] = [
     { key: "projects", label: "领域项目分布", title: "领域项目分布", value: projects, unit: "个项目",
       insight: lead.length > 1 ? `${lead.map(nameOf).join("、")}两个领域占 ${share(lead[0].projects + lead[1].projects, projects)}%` : "",
-      note: `${rows.length} 个领域资料库；项目在各库内按批准号去重，跨库合计未去重。`,
       chart: <LibraryBars rows={byProjects} value={(r) => r.projects} label={(r) => `${fmt(r.projects)} · ${pct(r.projects, projects)}`} colorOf={colorOf} nameOf={nameOf} /> },
     { key: "funding", label: "领域经费分布", title: "领域经费分布", value: fund / 10000, unit: "万元",
       insight: funded && byFunding[0] ? `${nameOf(byFunding[0])}最多：${wan(Number(byFunding[0].funding.total_yuan))} 万元，占 ${share(Number(byFunding[0].funding.total_yuan), fund)}%` : "报告尚未给出经费金额",
-      note: `已知${measure}合计：${funded} / ${projects} 个项目报告给出金额，其余未给出，不按零计。`,
       chart: <LibraryBars rows={byFunding} value={(r) => Number(r.funding.total_yuan)} label={(r) => `${wan(Number(r.funding.total_yuan))} 万元 · ${r.funding.projects} 项`}
         colorOf={colorOf} nameOf={nameOf} missing="报告未给出金额" /> },
     { key: "years", label: "年度项目分布", title: "年度项目分布", value: perYear.reduce((a, b) => a + b, 0), unit: "个项目",
       insight: Math.max(...perYear) ? `${years[peakOf(perYear)]} 年立项最多：${fmt(perYear[peakOf(perYear)])} 个项目` : "",
-      note: `${years[0]}–${years.at(-1)} 年按立项年份统计，颜色区分领域；柱顶为当年合计。`,
       chart: <YearStack rows={rows} groups={gs} years={years} value={(r, y) => r.by_year?.[y] ?? 0} unit={(v) => `${fmt(v)} 个项目`} nameOf={groupName} /> },
     { key: "year-funding", label: "年度项目经费分布", title: "年度项目经费分布", value: fundPerYear.reduce((a, b) => a + b, 0) / 10000, unit: "万元",
       insight: Math.max(...fundPerYear) ? `${years[peakOf(fundPerYear)]} 年立项项目经费最多：${wan(fundPerYear[peakOf(fundPerYear)])} 万元` : "报告尚未给出经费金额",
-      note: `${years[0]}–${years.at(-1)} 年已知${measure}，按项目立项年份归入，柱顶单位万元；只含给出金额的 ${funded} 个项目。`,
       chart: <YearStack rows={rows} groups={gs} years={years} value={(r, y) => (r.funding_by_year?.[y] ?? 0) / 10000} unit={(v) => `${fmt(v)} 万元`} nameOf={groupName} /> },
   ];
   const go = (next: number) => setIndex((next + slides.length) % slides.length);
@@ -146,7 +141,6 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
         <p className="mt-3 flex items-baseline gap-2"><b className="text-display leading-none font-semibold tabular-nums">{fmt(counted)}</b><span className="text-body text-[#c9d4e1]">{slide.unit}</span></p>
         {slide.insight ? <p className="mt-3.5 inline-flex max-w-full items-center gap-2 self-start rounded-2xl bg-white/[0.08] px-3 py-1 text-body text-[#eef3f8] ring-1 ring-white/10">
           <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#7cc4ff]" /><span>{slide.insight}</span></p> : null}
-        <p className="mt-3 max-w-[30em] text-caption leading-[18px] text-pretty text-[#8fa3ba]">{slide.note}</p>
       </div>
       <div className="relative hidden min-w-0 items-center border-l border-white/10 pl-8 md:flex">{slide.chart}</div>
     </div>

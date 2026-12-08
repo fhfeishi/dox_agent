@@ -20,7 +20,6 @@ export function MoveUserDialog({ row, onClose, onDone }: {
   const [error, setError] = useState("");
 
   const isLeader = post === "leader";
-  // 大领导是所级岗位：既没有部门也没有科室（2026-12-08）。
   const isChief = post === "chief";
   const save = async () => {
     setBusy(true); setError("");

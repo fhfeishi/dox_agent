@@ -488,8 +488,6 @@ class AccessStore:
 
     def readable(self, profile: Profile, doc_id: str, now: float | None = None) -> bool:
         """The one decision. An unlabelled document stays open until a handler labels it."""
-        # 三员与大领导读全所（2026-12-08）：大领导是所级岗位，不挂部门，按部门比对会把他
-        # 挡在所有资料之外。
         if profile.is_admin or profile.post == "chief":
             return True
         label = self.label(doc_id)

@@ -27,12 +27,6 @@ def install(app, ctx):
     router = APIRouter()
 
     def status_connection(request: Request) -> dict | None:
-        """该账户实际在用的模型连接（2026-12-08）。
-
-        顶栏「分析服务」读的是这张记录。原来不管账户选了什么，都按 .env 里的默认模型读——
-        默认模型换成 deepseek-flash 后，选了 qwen 的账户看到红点「检测失败」，而提问一直是通的。
-        记录按「地址 + 模型名 + 密钥」哈希分键，所以必须用同一个键读。
-        """
         user = getattr(request.state, "user", None)
         choice = (model_choice.current(settings.state_dir, user[0], settings) if user
                   else model_choice.deployment_default(settings))

@@ -48,7 +48,6 @@ def retrieval_title(current: dict, snapshot: dict) -> str:
         name = str(text or "").strip()
         if not name or name.endswith((".docx", ".pdf", ".doc")):
             continue
-        # 文件名式标题：以「申请书」开头且没有主题词，跳过。
         if name.startswith(("申请书", "附件")) and len(name) <= 24 and "_" in name:
             continue
         return name

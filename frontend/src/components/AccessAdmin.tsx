@@ -17,7 +17,6 @@ import { Button, Pill } from "./ui";
 const TABS = { sys: "系统管理", aut: "授权管理", saf: "安全审计" } as const;
 
 const TEMPLATES = [
-  // 大领导是所级岗位：不挂部门与科室，读全所资料，能跑三种分析，但没有系统管理入口。
   { id: "chief", label: "大领导", post: "chief", publicity: false },
   { id: "leader", label: "部门领导", post: "leader", publicity: false },
   { id: "publicity", label: "科室成员-宣传管理", post: "member", publicity: true },
@@ -171,8 +170,6 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const template = TEMPLATES.find((item) => item.id === draft.template) ?? TEMPLATES[2];
   const admins = accounts.filter((row) => row.class === "admin");
   const users = accounts.filter((row) => row.class !== "admin");
-  // 部门领导与大领导本来就不挂科室，不能算「未分配科室」——否则他们永远留在这张清单里，
-  // 点了「调岗」保存成功、下次刷新还在，看起来就像没生效（2026-12-07 起两次踩到）。
   const unassigned = accounts.filter((row) => row.class !== "admin"
     && row.post !== "leader" && row.post !== "chief" && !row.section_id);
 

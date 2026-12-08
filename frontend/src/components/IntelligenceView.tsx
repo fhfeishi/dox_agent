@@ -21,11 +21,8 @@ export function IntelligenceView() {
   const [templateVersion, setTemplateVersion] = useState<number | undefined>(0);
   const templates = useQuery({ queryKey: ["templates", "published"], queryFn: () => fetchTemplates() });
   const chosenCorpus = corpus || corpusIds[0] || [...corpora].filter((c) => !c.missing).sort((a, b) => (b.docs_count ?? 0) - (a.docs_count ?? 0))[0]?.id || "";
-  // useDocuments 要的是 corpus **id**。原来传的是名字，接口取不到资料，documents 恒为空，
-  // 于是下面的可读份数统计和科室范围从来没有出现过（2026-12-07 实机发现）。
   const libraryDocs = useDocuments(Boolean(chosenCorpus), chosenCorpus);
   const [sectionIds, setSectionIds] = useState<string[] | null>(null);
-  // 科室范围（2026-12-07）：整库对照和只看本科室是两件事，界面要能分开选。
   const sectionRows = (() => {
     const map = new Map<string, { name: string; readable: number; total: number }>();
     for (const doc of libraryDocs.documents) {

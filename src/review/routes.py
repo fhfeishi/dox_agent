@@ -565,24 +565,11 @@ def run_review(id, doc, rule, req, evidence, settings, access=None):
             project_evidence = []
             wanted = req["reference_count"]
             knowledge = corpus_knowledge(settings, req["corpus_ids"])
-            # 检索词要聚焦：原来拼了 2400 字正文，BM25 的词频被稀释，明明库里有相近项目
-            # 也一条都命中不了（实测 2400 字 → 0 篇，题目 57 字 → 5 篇，2026-12-07）。
-            # 题目 + 摘要开头足够定位主题，也更贴近「找相近项目」这件事。
-            # 检索词只取标题（2026-12-07 实测）：拼上正文会把 BM25 的词频稀释掉——
-            # 同一个库、同一个可读范围，标题 23 字 → 命中 5 篇；标题 + 400 字正文 → 0 篇。
-            # 标题要现取：运行里的 document 是提交那一刻的快照，那时元数据抽取可能还没完成，
-            # 标题会退化成文件名（申请书_xxx），拿它当检索词同样一条都命中不了。
             query = retrieval_title(require("document", doc["id"]), doc)
             base = RetrievalConfig()
             config = replace(base, min_reports={**base.min_reports, "task2": wanted},
                              max_reports={**base.max_reports, "task2": wanted})
-            # 专业审查要对照库内相近项目，检索必须收在提交者可读的范围内——
-            # 原来直接整库检索，科室成员跑一次专业审查就可能把别的科室的资料读进报告里
-            # （2026-12-07 全量实测发现，与情报分析是同一类问题）。
             allowed = review_scope(settings, req["corpus_ids"], run.get("created_by") or "", access)
-            # 弱匹配不当作对照（2026-12-08）：min_reports 会把词覆盖率不达标的资料也补进来，
-            # 于是「对照 3 篇」实际是脑电、脑纹这类完全无关的项目，模型只能回「未提供对照项目」。
-            # partial 表示这份结果是凑数补的，宁可不给，也不要拿无关资料当依据。
             matches = knowledge.retrieve(query, task_id="task2", config=config,
                                          allowed_doc_ids=allowed)
             if matches.partial:

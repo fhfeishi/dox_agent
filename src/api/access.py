@@ -74,7 +74,6 @@ def _validate_profile(current, body: NewAccountBody) -> None:
         raise HTTPException(422, "系统管理员、授权管理员、安全审计员是初始账户，不能在界面新建")
     if body.post not in POSTS:
         raise HTTPException(422, "业务账户必须选择岗位")
-    # 大领导是所级岗位，没有部门也没有科室（2026-12-08）。
     if body.post in ORGANISATION_FREE_POSTS:
         if body.department_id not in (None, "") or body.section_id not in (None, ""):
             raise HTTPException(422, "大领导不划部门与科室")

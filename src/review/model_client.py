@@ -102,10 +102,7 @@ def config():
         model=model,
         thinking=providers.thinking_body(chosen[0], chosen[1], bool(wanted)),
         ready=not placeholder and valid,
-        # 单次调用 180s 太紧：整篇申请书一次抽取实测会超过 180s，Windows 上更慢，
-        # 于是 ReadTimeout → TransientModelError → 整次审查判失败（2026-12-07 实机）。
         timeout=_number(pick("REVIEW_MODEL_TIMEOUT", settings.review_model_timeout), 300, 10, 600),
-        # 单次上限放宽后，总预算也要跟着留出余量：抽取 + 规范性审核 + 结论复核是多次调用。
         deadline=_number(pick("REVIEW_RUN_TIMEOUT", settings.review_run_timeout), 1200, 60, 1800),
         max_calls=_number(pick("REVIEW_MAX_CALLS", settings.review_max_calls), 32, 5, 60),
         chunk=_number(pick("REVIEW_CHUNK_CHARS", settings.review_chunk_chars), 12000, 2000, 20000),
@@ -173,8 +170,6 @@ class Client:
             if response.status_code == 429:
                 raise ModelError("审查模型限流或额度不足，请检查账户后重试。")
             if response.is_error:
-                # 把服务端给的原因带出来：欠费、余额不足这类事，界面上只说「模型调用失败」
-                # 排查不了（2026-12-07 实测 DashScope 返回 Arrearage，提示欠费）。
                 reason = ""
                 try:
                     reason = str((response.json() or {}).get("error", {}).get("message", ""))[:160]

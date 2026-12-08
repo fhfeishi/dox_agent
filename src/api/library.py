@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 
+from ..access.model import is_institute_corpus
 from ..access.request import corpus_visible, ensure_corpus_access, upload_rights_dependency
 from ..access.request import profile as profile_of_request
 from ..access.request import require_readable as require_doc_readable
@@ -111,6 +112,7 @@ def install(app, ctx):
             "alias": info.alias,
             "dir_name": info.dir_name or info.root.name,
             "description": info.description, "department_id": (access_store_of(app).department_of_corpus(info.name) if access_store_of(app) else None),
+            "institute": is_institute_corpus(info.name),
             "missing": info.missing,
             "index_progress": dense.progress if dense else None,
             "job": app.state.jobs.latest("import", info.id),
@@ -370,23 +372,25 @@ def install(app, ctx):
             raise HTTPException(409, "该资料库正在导入") from exc
 
     @router.get("/api/corpora/{corpus_id}/reports")
-    async def target_reports(corpus_id: str):
+    async def target_reports(corpus_id: str, request: Request):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         if info.sqlite is None:
             return []
         return await asyncio.to_thread(list_target_reports, info, knowledge_for(info))
 
     @router.get("/api/corpora/{corpus_id}/reports/{doc_id}/target")
-    async def target_report_detail(corpus_id: str, doc_id: str):
+    async def target_report_detail(corpus_id: str, doc_id: str, request: Request):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         try:
             return await asyncio.to_thread(target_detail, info, knowledge_for(info), doc_id)
         except TargetMissing as exc:
@@ -436,10 +440,11 @@ def install(app, ctx):
             raise HTTPException(409, "该资料库正在生成四维信息") from exc
 
     @router.get("/api/corpora/{corpus_id}/target/jobs/{job_id}")
-    async def target_job(corpus_id: str, job_id: str):
+    async def target_job(corpus_id: str, job_id: str, request: Request):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         job = await asyncio.to_thread(app.state.jobs.get, job_id, "target", corpus_id)
         if job is None:
             raise HTTPException(404, "四维提取任务不存在")
@@ -493,10 +498,11 @@ def install(app, ctx):
             raise HTTPException(409, "该资料库正在抽取信息") from exc
 
     @router.get("/api/corpora/{corpus_id}/facts/jobs/{job_id}")
-    async def facts_job(corpus_id: str, job_id: str):
+    async def facts_job(corpus_id: str, job_id: str, request: Request):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         job = await asyncio.to_thread(app.state.jobs.get, job_id, "facts", corpus_id)
         if job is None:
             raise HTTPException(404, "项目事实抽取任务不存在")
@@ -530,8 +536,9 @@ def install(app, ctx):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在或目录缺失")
-        library = knowledge_for(info)
         store_now, reader = access_store_of(app), profile_of_request(app, request)
+        ensure_corpus_access(store_now, reader, info.name)
+        library = knowledge_for(info)
 
         def run():
             from .. import corpus_search
@@ -547,6 +554,7 @@ def install(app, ctx):
         if info is None: raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         manifest = await asyncio.to_thread(knowledge_for(info).files) if info.sqlite is not None else {}
         current_ids = ({doc["doc_id"] for doc in await asyncio.to_thread(knowledge_for(info).current)}
                        if info.sqlite is not None else set())

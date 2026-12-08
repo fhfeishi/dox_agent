@@ -22,6 +22,9 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .. import corrections as corrections_store
+from ..access.request import ensure_corpus_access
+from ..access.request import profile as profile_of_request
+from ..access.request import store as access_store_of
 from ..agent.corpora import PARSED_DIRNAME
 from ..auth import require_admin
 from ..parse_anchors import check_anchors
@@ -207,12 +210,13 @@ def install(app, ctx):
     grades = getattr(ctx.settings, "parse_quality_grades", None) or {}
     router = APIRouter()
 
-    async def info_for(corpus_id: str):
+    async def info_for(corpus_id: str, request: Request):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         return info
 
     def directory_for(info, rel: str) -> Path:
@@ -267,9 +271,9 @@ def install(app, ctx):
         return current_source_sha(info, rel)
 
     @router.get("/api/corpora/{corpus_id}/parse/archive")
-    async def parse_archive(corpus_id: str, rel: str = Query(...)):
+    async def parse_archive(corpus_id: str, request: Request, rel: str = Query(...)):
         """One parse's dossier: cache marker (if any), quality, attempts, pages and images."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         directory = directory_for(info, rel)
 
         def read() -> dict:
@@ -325,19 +329,19 @@ def install(app, ctx):
         return {**body, "blocks": blocks, "corrections": entry}
 
     @router.get("/api/corpora/{corpus_id}/parse/blocks")
-    async def parse_blocks_of(corpus_id: str, rel: str = Query(...), page: int = Query(0, ge=0)):
+    async def parse_blocks_of(corpus_id: str, request: Request, rel: str = Query(...), page: int = Query(0, ge=0)):
         """The parse's blocks of one page with their bboxes, for the side-by-side editor."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         directory = directory_for(info, rel)
         if not directory.is_dir():
             raise HTTPException(404, "该资料尚无解析产物")
         return await asyncio.to_thread(blocks_with_corrections, info, rel, directory, page)
 
     @router.get("/api/corpora/{corpus_id}/parse/page-image")
-    async def parse_page_image(corpus_id: str, rel: str = Query(...), page: int = Query(0, ge=0),
+    async def parse_page_image(corpus_id: str, request: Request, rel: str = Query(...), page: int = Query(0, ge=0),
                                scale: float = Query(1.5, ge=0.5, le=3)):
         """Render the original PDF page as PNG; no file is written and MinerU does not run (R10)."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         if not rel or rel.startswith(".") or ".." in rel.split("/") or "\\" in rel:
             raise HTTPException(422, "资料路径非法")
         source = (info.source_dir / rel).resolve()
@@ -369,9 +373,9 @@ def install(app, ctx):
                         headers={"Cache-Control": "no-store"})
 
     @router.get("/api/corpora/{corpus_id}/parse/page/{page}")
-    async def parse_page(corpus_id: str, page: int, rel: str = Query(...)):
+    async def parse_page(corpus_id: str, request: Request, page: int, rel: str = Query(...)):
         """One page's text and its original images, for side-by-side proofreading."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         directory = directory_for(info, rel)
 
         def read() -> dict:
@@ -427,7 +431,7 @@ def install(app, ctx):
                 raise HTTPException(404, "资料库不存在")
         else:
             require_admin(request)
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         directory = directory_for(info, payload.rel)
         if not directory.is_dir():
             raise HTTPException(404, "该资料尚无解析产物")
@@ -487,9 +491,9 @@ def install(app, ctx):
         return await asyncio.to_thread(corrections_store.summary, directory, source_sha)
 
     @router.get("/api/corpora/{corpus_id}/parse/image")
-    async def parse_image(corpus_id: str, rel: str = Query(...), name: str = Query(...)):
+    async def parse_image(corpus_id: str, request: Request, rel: str = Query(...), name: str = Query(...)):
         """Serve one page image from parsed/<rel>/images, with a strict name and path check."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         directory = directory_for(info, rel)
         if not IMAGE_NAME.match(name):
             raise HTTPException(422, "图片名非法")
@@ -500,9 +504,9 @@ def install(app, ctx):
         return FileResponse(path, media_type=MEDIA.get(path.suffix.lower(), "application/octet-stream"))
 
     @router.get("/api/corpora/{corpus_id}/parse/stages")
-    async def parse_stages(corpus_id: str):
+    async def parse_stages(corpus_id: str, request: Request):
         """P0-4 stage view, read-only. An empty corpus has no database to read."""
-        info = await info_for(corpus_id)
+        info = await info_for(corpus_id, request)
         if info.sqlite is None:
             return {"corpus_id": info.id, "name": info.name, "documents": 0,
                     "counts": {}, "rows": []}

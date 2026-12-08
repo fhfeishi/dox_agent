@@ -1,6 +1,7 @@
 """Phase-1 permission core: the decision, the request lifecycle, and the admin API boundaries."""
 
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
@@ -1355,3 +1356,41 @@ def test_chief_reads_the_whole_institute(tmp_path):
     caps = set(capabilities(boss))
     assert {"run_analysis", "run_review", "run_intelligence"} <= caps
     assert "manage_system" not in caps and "manage_access" not in caps and "view_audit" not in caps
+
+
+def test_institute_corpora_count_for_everyone_but_open_only_to_the_institute_level(tmp_path):
+    """全所共用库分两层：统计人人有份，查阅只给全所级（2026-12-08）。
+
+    四个找回的旧库只做了 PDF 解析与信息提取，不打部门/科室标签，归所里。它们存在的理由是
+    让首页轮播卡有跨领域的家底可比，所以统计必须对所有人可见；但条目不下放到部门，
+    所以部门领导与科室成员在资料库里看不到，直接拿着 corpus_id 也进不去。
+    """
+    from src.access.model import INSTITUTE_CORPORA
+    from src.access.request import corpus_counted, corpus_visible, ensure_corpus_access
+
+    access = store(tmp_path)
+    access.set_profile("member", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    access.set_profile("boss", account_class="business", post="chief")
+    access.set_profile("robotboss", account_class="business", post="leader", department_id="robot")
+    member, boss, robotboss = access.profile("member"), access.profile("boss"), access.profile("robotboss")
+    shared = INSTITUTE_CORPORA[0]
+
+    # 统计口径：人人计入，否则轮播卡只剩一个部门。
+    assert corpus_counted(access, member, shared) is True
+    assert corpus_counted(access, robotboss, shared) is True
+    assert corpus_counted(access, boss, shared) is True
+    # 查阅口径：只有全所级能进资料库。
+    assert corpus_visible(access, member, shared) is False
+    assert corpus_visible(access, robotboss, shared) is False
+    assert corpus_visible(access, boss, shared) is True
+    # 列表里不显示不等于读不到：直接访问也要挡住。
+    with pytest.raises(HTTPException) as refused:
+        ensure_corpus_access(access, member, shared)
+    assert refused.value.status_code == 403
+    ensure_corpus_access(access, boss, shared)
+
+    # 本部门自己的库不受影响。
+    assert corpus_visible(access, member, "自然科学基金-AI与机器人自动化") is True
+    assert corpus_visible(access, member, "自然科学基金-AI与医疗") is False
+    assert corpus_counted(access, member, "自然科学基金-AI与医疗") is False

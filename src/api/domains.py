@@ -15,9 +15,12 @@ import asyncio
 import json
 from collections import defaultdict
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage
+from ..access.request import corpus_counted, ensure_corpus_access
+from ..access.request import profile as profile_of_request
+from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
 from ..agent.corpora import scan_corpora
 from ..hierarchy import read as read_hierarchy
@@ -293,11 +296,12 @@ def install(app, ctx):
         }
 
     @router.get("/api/domains/atlas")
-    async def domains_atlas():
+    async def domains_atlas(request: Request):
         """Read stored records only; project index and parsed outcome lists use their version caches."""
+        current, actor = access_store_of(app), profile_of_request(app, request)
         domains = []
         for info in await asyncio.to_thread(scan_corpora, ctx.settings):
-            if info.missing or not info.docs_count:
+            if info.missing or not info.docs_count or not corpus_counted(current, actor, info.name):
                 continue
             knowledge = knowledge_for(info)
             library = await asyncio.to_thread(app.state.project_index.library, info, knowledge)
@@ -312,11 +316,12 @@ def install(app, ctx):
                 "years": sorted({p["year"] for d in domains for p in d["projects"] if p["year"]}), "domains": domains}
 
     @router.get("/api/domains/{corpus_id}/tree")
-    async def domain_tree(corpus_id: str):
+    async def domain_tree(corpus_id: str, request: Request):
         """One library's lineage down to projects, read when 02 opens that library."""
         info = await asyncio.to_thread(ctx.find_corpus, corpus_id)
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在")
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
         library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
         tree = await lineage.read(info, library)
         return await asyncio.to_thread(lineage_tree, info, library, tree)

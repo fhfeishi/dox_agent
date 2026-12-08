@@ -8,6 +8,14 @@ from fastapi.testclient import TestClient
 # 需要验证名单行为的用例自己传 corpora_enabled=[...]。
 os.environ.setdefault("CORPORA_ENABLED", "[]")
 
+# 报告与摘要链路会构造模型客户端，缺密钥时在业务代码里抛 ValueError（2026-12-08）。
+# 真实 .env 里有密钥，机器之间因此表现不同：没有 .env 的机器上 14 条报告测试失败，
+# 有 .env 的机器上通过。这里给一个固定假密钥，让测试不依赖开发机的 .env；
+# 任何真实网络调用在测试里本来就是禁止的（模型客户端只被构造，不会被请求）。
+FIXTURE_KEYS = {"MODEL_API_KEY": "fixture-model-key", "DASHSCOPE_API_KEY": "fixture-dashscope-key"}
+for _name, _value in FIXTURE_KEYS.items():
+    os.environ.setdefault(_name, _value)
+
 
 @pytest.fixture(autouse=True)
 def authenticated_client(request, tmp_path, monkeypatch):

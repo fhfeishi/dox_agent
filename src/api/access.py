@@ -21,6 +21,7 @@ from ..access.model import (
     capabilities,
     section_name,
 )
+from ..access.request import corpus_visible
 from ..agent.corpora import scan_corpora
 
 
@@ -393,6 +394,8 @@ def install(app, ctx):
         info = await asyncio.to_thread(ctx.find_corpus, corpus_id)
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在或目录缺失")
+        if not corpus_visible(store, profile, info.name):
+            raise HTTPException(403, "无权访问其他部门的资料库")
         kn = await ctx.knowledge_for_request(corpus_id)
         doc_ids = [doc["doc_id"] for doc in await asyncio.to_thread(kn.current)]
         rows: dict[tuple[str, str], dict] = {}

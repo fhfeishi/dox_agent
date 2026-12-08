@@ -43,7 +43,7 @@ export type CorpusInfo = {
   id: string; name: string; kind: string; domain: string; rel_path: string;
   docs_count: number; preparation: string; is_default: boolean; missing?: boolean;
   source_count?: number; indexed_count?: number; pending_count?: number; failed_count?: number;
-  description?: string; department_id?: string | null;
+  description?: string; department_id?: string | null; institute?: boolean;
   index_progress: { stage: string; completed: number; total: number } | null;
   job: CorpusJob | null;
 };

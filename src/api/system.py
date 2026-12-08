@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Request
 from .. import model_choice
 from ..agent import providers
 from ..agent.corpora import default_corpus_info
-from ..agent.models import check_model, read_model_status
+from ..agent.models import check_model, provider_secret, read_model_status
 from ..compose_question import compose as compose_question
 from ..compose_question import library_vocabulary, vocabulary_slice
 from .common import (
@@ -26,18 +26,37 @@ def install(app, ctx):
     settings = ctx.settings
     router = APIRouter()
 
+    def status_connection(request: Request) -> dict | None:
+        """该账户实际在用的模型连接（2026-12-08）。
+
+        顶栏「分析服务」读的是这张记录。原来不管账户选了什么，都按 .env 里的默认模型读——
+        默认模型换成 deepseek-flash 后，选了 qwen 的账户看到红点「检测失败」，而提问一直是通的。
+        记录按「地址 + 模型名 + 密钥」哈希分键，所以必须用同一个键读。
+        """
+        user = getattr(request.state, "user", None)
+        choice = (model_choice.current(settings.state_dir, user[0], settings) if user
+                  else model_choice.deployment_default(settings))
+        found = providers.resolve(*choice) if choice else None
+        if found is None:
+            return None
+        provider, model = found
+        key = provider_secret(settings, provider)
+        return {"base": provider.base_url, "model": model.name,
+                "key": key.get_secret_value() if key else ""}
+
     @router.get("/api/health")
     async def health(request: Request):
         default_info = await asyncio.to_thread(default_corpus_info, settings)
         active_knowledge = knowledge_for(default_info) if default_info and not default_info.missing else None
         docs_count = await asyncio.to_thread(active_knowledge.count) if active_knowledge else 0
+        connection = status_connection(request)
         return {
             "status": "ok",
             "app_id": "dox-agent",
-            "model": settings.model_name,
+            "model": connection["model"] if connection else settings.model_name,
             "docs_count": docs_count,
-            "api_key_configured": bool(settings.model_api_key),
-            "model_status": await asyncio.to_thread(read_model_status, settings),
+            "api_key_configured": bool(connection and connection["key"]) if connection else bool(settings.model_api_key),
+            "model_status": await asyncio.to_thread(read_model_status, settings, connection=connection),
             "web_provider": settings.web_provider,
             "preparation": (request.app.state.preparation if default_info is None or active_knowledge is request.app.state.knowledge
                             else default_info.preparation),
@@ -78,7 +97,7 @@ def install(app, ctx):
         review = {k: v for k, v in (("REVIEW_MODEL_NAME", os.environ.get("REVIEW_MODEL_NAME") or settings.review_model_name),
                                     ("REVIEW_MODEL_BASE_URL", os.environ.get("REVIEW_MODEL_BASE_URL")
                                      or settings.review_model_base_url)) if v}
-        provider_id, model_name = model_choice.current(settings.state_dir, request.state.user[0])
+        provider_id, model_name = model_choice.current(settings.state_dir, request.state.user[0], settings)
         return {
             "model": settings.model_name, "base_url": settings.model_base_url,
             "api_key_configured": bool(settings.model_api_key),
@@ -117,7 +136,8 @@ def install(app, ctx):
         The model menu probes the current model when it opens (2026-11-26), so a person sees whether
         the model they are on actually answers instead of finding out mid-answer.
         """
-        choice = (payload.provider, payload.model) if payload else None
+        choice = (payload.provider, payload.model) if payload else model_choice.current(
+            settings.state_dir, request.state.user[0], settings)
         return await asyncio.to_thread(check_model, settings, choice=choice)
 
     app.include_router(router)

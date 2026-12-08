@@ -383,7 +383,7 @@ def install(app, ctx):
                     citations=[persisted_citation(source) for source in sources],
                     trace=trace,
                     **({"reply_to": reply_record} if reply_record else {}))
-            chosen = model_choice_current(settings.state_dir, request.state.user[0])
+            chosen = model_choice_current(settings.state_dir, request.state.user[0], settings)
             yield sse("run", {"run_id": payload.run_id, "session_key": payload.session_key or "",
                               "task_id": payload.task_id,
                               "task_version": task_definition["version"] if task_definition else None,

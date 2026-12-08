@@ -1,4 +1,14 @@
-"""Optional real-browser test with a local cookie-protected fixture, no real credentials."""
+"""Optional real-browser check: crawl4ai reuses a saved login state on a cookie-protected page.
+
+Not collected by pytest (no ``test_`` functions, needs a real browser). Run it explicitly:
+
+    .venv/bin/python tests/auth_smoke.py
+
+Prerequisites: ``crawl4ai`` installed and Playwright's Chromium available
+(``python -m playwright install chromium``). It starts its own local fixture server on a random
+port and never touches a real site or real credentials. When the browser cannot start, the run
+fails with crawl4ai's own message; that is an environment gap, not a product regression.
+"""
 
 import asyncio
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

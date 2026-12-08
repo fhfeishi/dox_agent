@@ -5,7 +5,7 @@ import httpx
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
-from src.agent import models
+from src.agent import models, providers
 from src.agent.config import Settings
 from src.core.db import connect, migrate
 from src.main import create_app
@@ -40,6 +40,19 @@ def setup(tmp_path, monkeypatch, *, separate=False):
     return settings, failures
 
 
+def health_connection(client):
+    """The connection the top bar reads: the account's effective model, as a plain dict."""
+    from src.agent.models import provider_secret
+    from src.model_choice import current
+
+    provider_id, model_name = current(client.app.state.settings.state_dir, "admin",
+                                      client.app.state.settings)
+    provider, model = providers.resolve(provider_id, model_name)
+    key = provider_secret(client.app.state.settings, provider)
+    return {"base": provider.base_url, "model": model.name,
+            "key": key.get_secret_value() if key else ""}
+
+
 def test_model_state_is_shared_and_recovers_after_failure(tmp_path, monkeypatch):
     settings, failures = setup(tmp_path, monkeypatch)
     from src.workspace import SCHEMA as workspace_schema
@@ -52,32 +65,35 @@ def test_model_state_is_shared_and_recovers_after_failure(tmp_path, monkeypatch)
     migrate(legacy, ["CREATE TABLE objects(kind TEXT,id TEXT,payload TEXT,updated TEXT,PRIMARY KEY(kind,id))"])
     with connect(legacy) as db:
         db.execute("INSERT INTO objects VALUES('model_connection','old',?,?)", ('{"status":"failed"}', "old"))
-    assert models.check_model(settings, source="launcher")["ok"]
+    from src.model_choice import deployment_default
+    assert models.check_model(settings, source="launcher", choice=deployment_default(settings))["ok"]
     with TestClient(create_app(settings)) as client:
         health = client.get("/api/health").json()
         assert "model_verified" not in health
+        # 2026-12-08：顶栏与启动自检读同一行。此部署配了 DASHSCOPE_API_KEY，目录默认 qwen 可用，
+        # 所以生效模型是 qwen，启动自检也按 qwen 记——两处同键，绿灯不会在进页面后变红。
+        assert health["model"] == "qwen3.8-27b"
         initial = health["model_status"]
         assert initial["status"] == "connected" and initial["checked_at"] and initial["latency_ms"] is not None
-        # 2026-12-02：资料审查的型号由「模型接入」定（默认 qwen3.8-27b），与主模型不是同一条连接，
-        # 所以它有自己的状态行，而不是共用主模型那一行。
+        # 主模型与审查模型同为 qwen 时就是同一条连接，于是共用这一行；真正的分离场景在
+        # test_review_override_uses_its_own_shared_connection_row 里用 REVIEW_MODEL_* 覆盖验证。
         review_initial = client.get("/api/review/health").json()["model_status"]
-        assert review_initial["status"] == "untested"
+        assert review_initial["status"] == "connected"
         with connect(workspace, readonly=True) as db:
             assert json.loads(db.execute("SELECT payload FROM records WHERE id='kept-note'").fetchone()[0])["title"] == "保留的笔记"
         with connect(legacy, readonly=True) as db:
             assert db.execute("SELECT COUNT(*) FROM objects WHERE kind='model_connection'").fetchone()[0] == 0
 
-        failures.add("main.test")
+        failures.add("dashscope.aliyuncs.com")
         failed = client.post("/api/model/check").json()
         assert failed["ok"] is False
-        # 主模型的失败不影响审查：两条连接各自记状态。
-        assert client.get("/api/review/health").json()["model_status"]["status"] == "untested"
         assert "fixture-main-key" not in json.dumps(failed)
         failures.clear()
         assert client.post("/api/model/check").json()["ok"]
         recovered = client.get("/api/health").json()["model_status"]
         assert recovered["status"] == "connected" and not recovered["error"]
-        assert models.read_model_status(settings) == recovered
+        # 记录写在「生效连接」那一行，所以按同一条连接读回来必须一模一样。
+        assert models.read_model_status(settings, connection=health_connection(client)) == recovered
 
 
 def test_review_override_uses_its_own_shared_connection_row(tmp_path, monkeypatch):

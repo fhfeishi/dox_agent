@@ -92,10 +92,12 @@ def model_check() -> int:
 
     from src.agent.config import get_settings
     from src.agent.models import check_model
+    from src.model_choice import deployment_default
 
     settings = get_settings()
-    print(f"模型：{settings.model_name} @ {settings.model_base_url}（直连，不使用系统代理）")
-    result = check_model(settings, source="launcher")
+    choice = deployment_default(settings)
+    print(f"模型：{choice[1] if choice else settings.model_name}（直连，不使用系统代理）")
+    result = check_model(settings, source="launcher", choice=choice)
     if result.get("ok"):
         print(f"模型连接正常（{result.get('latency_ms')} ms）")
         return 0

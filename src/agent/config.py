@@ -11,7 +11,14 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 DOX_AGENT_ROOT = Path(__file__).resolve().parents[2]
 CORPORA_ROOT_DEFAULT = DOX_AGENT_ROOT / ".knowledge"
-PILOT_CORPORA = ("自然科学基金-AI与机器人自动化", "自然科学基金-AI与医疗")
+PILOT_CORPORA = (
+    "自然科学基金-AI与机器人自动化",
+    "自然科学基金-AI与医疗",
+    "自然科学基金-AI与农业",
+    "自然科学基金-AI与大数据",
+    "自然科学基金-AI与材料",
+    "自然科学基金-AI与金融经济",
+)
 
 
 def env_files() -> tuple[Path, ...]:

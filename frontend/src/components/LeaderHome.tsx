@@ -133,7 +133,8 @@ export function LeaderHome() {
     <div className="mx-auto max-w-[var(--page-max)] space-y-9 px-5 py-7 sm:px-8">
       {overview.data ? <HeroCarousel rows={rows} />
         : <div className="h-[300px] rounded-2xl bg-gradient-to-br from-[var(--banner-1)] via-[var(--banner-2)] to-[var(--banner-3)]" aria-hidden="true" />}
-      <p className="-mt-6 text-caption text-[var(--stone)]">项目在各库内按批准号去重，跨库合计未去重；经费按各报告所述金额统计，未给出的不补零。</p>
+      <p className="-mt-6 text-caption text-[var(--stone)]">项目在各库内按批准号去重，跨库合计未去重；经费按各报告所述金额统计，未给出的不补零。
+        全所共用库只计入统计，不在本部门资料库里列出。</p>
 
       {/* 工作台 (query 2026-1019 1458, formerly “开始今天的工作”): four large, square-ish entries. */}
       <section aria-label="工作台" className="@container">

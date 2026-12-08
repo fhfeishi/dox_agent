@@ -78,8 +78,23 @@ def check_model(settings: Settings, *, source: str = "system",
     """``choice`` checks one catalogue entry (the model menu's switch test); absent keeps the
     configured-default behaviour used by the launch preflight."""
     result = _check_model(settings, choice)
-    state = record_model_status(settings, result, source=source)
+    state = record_model_status(settings, result, source=source, connection=_choice_connection(settings, choice))
     return {**result, **({"error": state["error"]} if "error" in result else {}), "model_status": state}
+
+
+def _choice_connection(settings: Settings, choice: tuple[str, str] | None) -> dict | None:
+    """The row a checked catalogue entry belongs to; ``None`` keeps the configured ``MODEL_*`` row.
+
+    The launcher now preflights the *deployment default* rather than the raw ``MODEL_*``
+    (2026-12-08), so the record must be written under the same identity the top bar reads.
+    """
+    found = providers.resolve(*choice) if choice else None
+    if found is None:
+        return None
+    provider, model = found
+    key = provider_secret(settings, provider)
+    return {"base": provider.base_url, "model": model.name,
+            "key": key.get_secret_value() if key else ""}
 
 
 def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> dict:

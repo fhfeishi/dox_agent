@@ -4,9 +4,12 @@ import asyncio
 import json
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage, topic_summary
+from ..access.request import corpus_counted, ensure_corpus_access
+from ..access.request import profile as profile_of_request
+from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
 from ..agent.corpora import scan_corpora
 from ..auth import ADMIN_ONLY
@@ -114,15 +117,22 @@ def install(app, ctx):
     router = APIRouter()
 
     @router.get("/api/corpora/{corpus_id}/projects")
-    async def library_projects(corpus_id: str):
-        return (await project_library(corpus_id))[1]
+    async def library_projects(corpus_id: str, request: Request):
+        return (await project_library(corpus_id, request))[1]
 
-    async def project_library(corpus_id):
+    def guard(request: Request, info) -> None:
+        """整库越权拒绝：项目、谱系、场景树都是库内内容，跨部门连计数都不给（设计 §6.4）。"""
+        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
+
+    async def project_library(corpus_id, request: Request | None = None):
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        guard(request, info)
+        if request is not None:
+            guard(request, info)
         return info, await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
 
     def per_year(library, value):
@@ -174,8 +184,11 @@ def install(app, ctx):
         }
 
     @router.get("/api/overview/libraries")
-    async def libraries_overview():
-        items = [info for info in await asyncio.to_thread(scan_corpora, settings) if not info.missing and info.docs_count]
+    async def libraries_overview(request: Request):
+        """概览只列该账户能进的书库：项目数、经费、谱系都是库内内容，跨部门一条也不给（设计 §3.1）。"""
+        current, actor = access_store_of(app), profile_of_request(app, request)
+        items = [info for info in await asyncio.to_thread(scan_corpora, settings)
+                 if not info.missing and info.docs_count and corpus_counted(current, actor, info.name)]
         result = []
         for info in items:
             library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
@@ -203,12 +216,12 @@ def install(app, ctx):
         return result
 
     @router.post("/api/domains/{corpus_id}/report", status_code=201)
-    async def save_domain_report(corpus_id: str):
+    async def save_domain_report(corpus_id: str, request: Request):
         """导出报告 from 资料库预览 (query 2026-1023 1044): saved to 报告中心 as the signed-in account's
         专项报告, tagged 领域分析."""
         from datetime import date
         from uuid import uuid4
-        row = next((r for r in await libraries_overview() if r["corpus_id"] == corpus_id), None)
+        row = next((r for r in await libraries_overview(request) if r["corpus_id"] == corpus_id), None)
         if row is None:
             raise HTTPException(404, "资料库不存在或还没有资料")
         title, markdown = domain_report(row, date.today().isoformat())
@@ -216,13 +229,17 @@ def install(app, ctx):
                                        corpus_ids=[corpus_id], task_id="task4", template_id=DOMAIN_TEMPLATE)
 
     @router.get("/api/corpora/{corpus_id}/topics")
-    async def topic_merges(corpus_id: str):
+    async def topic_merges(corpus_id: str, request: Request):
         """G1: manual topic grouping log; original extracted names stay with each item."""
+        info = await asyncio.to_thread(find_corpus, corpus_id)
+        if info is None:
+            raise HTTPException(404, "资料库不存在")
+        guard(request, info)
         return {"merges": await asyncio.to_thread(app.state.project_index.merges, corpus_id)}
 
     @router.post("/api/corpora/{corpus_id}/topics", dependencies=ADMIN_ONLY)
-    async def merge_topics(corpus_id: str, payload: TopicMerge):
-        _, library = await project_library(corpus_id)
+    async def merge_topics(corpus_id: str, payload: TopicMerge, request: Request):
+        _, library = await project_library(corpus_id, request)
         originals = {item["original_name"] for p in library["projects"] for item in p["facets"][payload.dimension]["items"]}
         try:
             await asyncio.to_thread(app.state.project_index.merge, corpus_id, payload.dimension,
@@ -242,9 +259,9 @@ def install(app, ctx):
         return {"merges": await asyncio.to_thread(app.state.project_index.merges, corpus_id)}
 
     @router.get("/api/corpora/{corpus_id}/relations")
-    async def project_relations(corpus_id: str, dimension: Literal["场景", "问题", "技术"]):
+    async def project_relations(corpus_id: str, dimension: Literal["场景", "问题", "技术"], request: Request):
         """Graded project relations by description similarity; 成果 is not a relation basis."""
-        info, library = await project_library(corpus_id)
+        info, library = await project_library(corpus_id, request)
         if not settings.embedding_path.strip():
             raise HTTPException(409, "未配置本地向量模型，无法计算相似关联")
         try:
@@ -253,15 +270,15 @@ def install(app, ctx):
             raise HTTPException(409, str(exc)) from exc
 
     @router.get("/api/corpora/{corpus_id}/lineage")
-    async def read_lineage(corpus_id: str):
+    async def read_lineage(corpus_id: str, request: Request):
         """Five-level technology lineage with per-item maturity; includes a running job's progress."""
-        info, library = await project_library(corpus_id)
+        info, library = await project_library(corpus_id, request)
         return await lineage.read(info, library)
 
     @router.post("/api/corpora/{corpus_id}/lineage", dependencies=ADMIN_ONLY, status_code=202)
-    async def generate_lineage(corpus_id: str):
+    async def generate_lineage(corpus_id: str, request: Request):
         """Starts (or joins) the background generation; poll GET for progress."""
-        info, library = await project_library(corpus_id)
+        info, library = await project_library(corpus_id, request)
         if not settings.model_api_key:
             raise HTTPException(503, "模型未配置，无法生成技术谱系")
         try:
@@ -271,33 +288,34 @@ def install(app, ctx):
         return await lineage.read(info, library)
 
     @router.get("/api/corpora/{corpus_id}/outputs")
-    async def corpus_outputs(corpus_id: str):
+    async def corpus_outputs(corpus_id: str, request: Request):
         """Each project's own 成果列表 (papers, patents, awards…), parsed from the report text."""
-        info, library = await project_library(corpus_id)
+        info, library = await project_library(corpus_id, request)
         return await asyncio.to_thread(library_outputs, info.id, library, knowledge_for(info))
 
     @router.get("/api/corpora/{corpus_id}/topic-summary")
-    async def read_topic_summary(corpus_id: str, dimension: Literal["场景", "问题", "技术", "成果"], name: str):
+    async def read_topic_summary(corpus_id: str, dimension: Literal["场景", "问题", "技术", "成果"], name: str, request: Request):
         """G2: saved grounded summary of one topic and whether its member evidence changed."""
-        info, library = await project_library(corpus_id)
+        info, library = await project_library(corpus_id, request)
         return await topic_summary.read(info, library, dimension, name)
 
     @router.post("/api/corpora/{corpus_id}/topic-summary")
-    async def generate_topic_summary(corpus_id: str, payload: TopicRef):
-        info, library = await project_library(corpus_id)
+    async def generate_topic_summary(corpus_id: str, payload: TopicRef, request: Request):
+        info, library = await project_library(corpus_id, request)
         try:
             return await topic_summary.summarize(info, library, settings, payload.dimension, payload.name)
         except topic_summary.NoEvidence as exc:
             raise HTTPException(409, str(exc)) from exc
 
     @router.get("/api/corpora/{corpus_id}/hierarchy")
-    async def corpus_hierarchy(corpus_id: str):
+    async def corpus_hierarchy(corpus_id: str, request: Request):
         """需求 §17: corpus-level scene → issue → tech route hierarchy and achievement aspects."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
+        guard(request, info)
         library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
         return await read_hierarchy(info, library)
 
@@ -320,7 +338,7 @@ def install(app, ctx):
         return await read_hierarchy(info, library)
 
     @router.get("/api/corpora/{corpus_id}/report-metadata")
-    async def report_metadata_coverage(corpus_id: str):
+    async def report_metadata_coverage(corpus_id: str, request: Request):
         """AC-12: per-corpus field coverage and content-free unmatched-document list."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
@@ -328,6 +346,7 @@ def install(app, ctx):
         if info.missing:
             raise HTTPException(409, {"missing": True, "corpus_id": corpus_id,
                                       "message": "该资料库目录已缺失，请重新关联或解绑"})
+        guard(request, info)
         if info.sqlite is None:
             return {"corpus_id": corpus_id, "total": 0,
                     "period": {"hits": 0, "missing": 0}, "category": {"hits": 0, "missing": 0},

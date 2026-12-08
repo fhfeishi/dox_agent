@@ -174,8 +174,7 @@ function Summary({ data, onLocate, onShow }: { data: DomainsOverview; onLocate: 
         <span className="mt-auto text-caption text-[var(--link)]">{cards[i].go}</span>
       </button></li>)}</ul>
     <section aria-label="各领域">
-      <h3 className="mb-2.5 flex flex-wrap items-baseline gap-2.5 text-emphasis font-semibold text-[var(--heading)]">{T.domains} 个领域
-        <span className="text-caption font-normal text-[var(--steel)]">色条是技术条目的成熟度分布（未判定 → 5 档）；点卡片在领域格局中定位</span></h3>
+      <h3 className="mb-2.5 text-emphasis font-semibold text-[var(--heading)]">{T.domains} 个领域</h3>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(196px,1fr))] gap-2.5">{domains.map((d) => {
         const total = d.levels.reduce((s, v) => s + v, 0) || 1;
         return <li key={d.id}><button type="button" onClick={() => onLocate(d.id)} aria-label={`在领域格局中定位 ${d.name}`}

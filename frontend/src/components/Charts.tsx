@@ -6,7 +6,12 @@ function ceiling(v: number) {
   return [1, 2, 2.5, 5, 10].map((m) => m * p).find((c) => c >= v)!;
 }
 
-const clip = (text: string, n: number) => (text.length > n ? text.slice(0, n - 1) + "…" : text);
+const wrap = (text: string, n: number): [string, string] => {
+  if (text.length <= n) return [text, ""];
+  const cut = text.lastIndexOf("与", n);
+  const at = cut > 2 ? cut : n;
+  return [text.slice(0, at), text.slice(at).length > n ? text.slice(at, at + n - 1) + "…" : text.slice(at)];
+};
 
 export function RadarChart({ spec }: { spec: ChartSpec }) {
   const n = spec.labels.length;
@@ -23,13 +28,18 @@ export function RadarChart({ spec }: { spec: ChartSpec }) {
     <svg role="img" aria-label={spec.title} viewBox={`-90 -6 ${size + 180} ${size + 12}`} className="mx-auto w-full max-w-[460px]">
       {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={ring(f)} fill="none" stroke="var(--hairline)" />)}
       {spec.labels.map((_, i) => { const [x, y] = point(i, 1); return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--hairline)" />; })}
-      {[0.5, 1].map((f) => <text key={f} x={c + 4} y={c - r * f + 10} fontSize="9" fill="var(--stone)">{Number((max * f).toFixed(1))}</text>)}
+      {[0.5, 1].map((f) => <text key={f} x={c + 4} y={c - r * f + 10} fontSize="11" fill="var(--stone)">{Number((max * f).toFixed(1))}</text>)}
       <polygon points={spec.values.map((v, i) => point(i, v / max).join(",")).join(" ")} fill="var(--primary)" fillOpacity=".22" stroke="var(--primary)" strokeWidth="2" />
       {spec.values.map((v, i) => { const [x, y] = point(i, v / max); return <circle key={i} cx={x} cy={y} r="3" fill="var(--primary)"><title>{spec.labels[i]}：{v}{spec.unit ?? ""}</title></circle>; })}
       {spec.labels.map((label, i) => {
         const [x, y] = point(i, 1.22);
-        return <text key={label} x={x} y={y} textAnchor={Math.abs(x - c) < 8 ? "middle" : x > c ? "start" : "end"} dominantBaseline="middle" fontSize="11" fill="var(--slate)">
-          {clip(label, 10)} {spec.values[i]}</text>;
+        const anchor = Math.abs(x - c) < 8 ? "middle" : x > c ? "start" : "end";
+        const [first, rest] = wrap(label, 9);
+        return <text key={label} x={x} y={y} textAnchor={anchor} dominantBaseline="middle" fontSize="12" fill="var(--slate)">
+          <title>{label}：{spec.values[i]}{spec.unit ?? ""}</title>
+          <tspan x={x} dy={rest ? "-0.45em" : "0"}>{first}</tspan>
+          {rest ? <tspan x={x} dy="1.15em">{rest} {spec.values[i]}</tspan> : <tspan dx="0.35em" fill="var(--ink)">{spec.values[i]}</tspan>}
+        </text>;
       })}
     </svg>
     <Caption spec={spec} scale={`外圈为 ${max}${spec.unit?.trim() ? " " + spec.unit.trim() : ""}${spec.max ? (max === spec.max ? "，即全部" : `，共 ${spec.max}`) : ""}`} />

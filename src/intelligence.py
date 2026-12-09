@@ -325,7 +325,8 @@ async def analyze(payload: AnalysisRequest, request: Request):
         async with asyncio.timeout(settings.intelligence_timeout):
             chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "intelligence",
                                              CURRENT_USER.get())
-            wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence")
+            wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "intelligence",
+                                             CURRENT_USER.get())
             response = await model_for(settings, timeout=settings.intelligence_timeout,
                                        choice=chosen, thinking=wanted).ainvoke(
                 [
@@ -346,6 +347,7 @@ async def analyze(payload: AnalysisRequest, request: Request):
         await asyncio.to_thread(knowledge.assert_current_sources, context.sources)
         if hierarchy_section:
             body = body.rstrip() + "\n\n" + hierarchy_section.rstrip() + "\n"
+        params["model"] = {"provider": chosen[0], "model": chosen[1], "thinking": wanted}
         params["visible_sources"] = sources
         params["coverage"] = {"external_inputs": len(inputs), "local_documents": len(context.reports)}
         saved = await asyncio.to_thread(store.finish_report, run_id, params, body, [])

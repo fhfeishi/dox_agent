@@ -26,7 +26,7 @@ export function ModelPanel({ compact = false }: { compact?: boolean }) {
   }
 
   const options = catalogue.length ? catalogue : [];
-  const input = "min-w-0 rounded-md border border-[var(--hairline-strong)] bg-[var(--canvas)] px-2 py-1 text-caption";
+  const input = "min-w-0 flex-1 rounded-md border border-[var(--hairline-strong)] bg-[var(--canvas)] px-2 py-1 text-caption";
 
   return <section aria-label="我的模型" className={compact ? "" : "mt-[22px]"}>
     {!compact ? <h3 className="text-body font-semibold text-[var(--ink)]">我的模型</h3> : null}

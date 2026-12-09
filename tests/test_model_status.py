@@ -42,11 +42,10 @@ def setup(tmp_path, monkeypatch, *, separate=False):
 
 def health_connection(client):
     """The connection the top bar reads: the account's effective model, as a plain dict."""
+    from src import task_models
     from src.agent.models import provider_secret
-    from src.model_choice import current
 
-    provider_id, model_name = current(client.app.state.settings.state_dir, "admin",
-                                      client.app.state.settings)
+    provider_id, model_name = task_models.choice(client.app.state.settings.state_dir, "analysis", "admin")
     provider, model = providers.resolve(provider_id, model_name)
     key = provider_secret(client.app.state.settings, provider)
     return {"base": provider.base_url, "model": model.name,
@@ -65,7 +64,7 @@ def test_model_state_is_shared_and_recovers_after_failure(tmp_path, monkeypatch)
     migrate(legacy, ["CREATE TABLE objects(kind TEXT,id TEXT,payload TEXT,updated TEXT,PRIMARY KEY(kind,id))"])
     with connect(legacy) as db:
         db.execute("INSERT INTO objects VALUES('model_connection','old',?,?)", ('{"status":"failed"}', "old"))
-    from src.model_choice import deployment_default
+    from src.task_models import deployment_default
     assert models.check_model(settings, source="launcher", choice=deployment_default(settings))["ok"]
     with TestClient(create_app(settings)) as client:
         health = client.get("/api/health").json()

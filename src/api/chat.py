@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
+from .. import task_models
 from ..agent import providers
 from ..agent.corpora import (
     CorpusInfo,
@@ -27,7 +28,6 @@ from ..custom_tasks import (
 from ..expert_memory import block as expert_block
 from ..expert_schedule import schedule_review
 from ..knowledge import KnowledgeGroup
-from ..model_choice import current as model_choice_current
 from ..prompt_skills import render_skill
 from ..prompts import TASKS, list_tasks
 from ..retrieval import fit_history
@@ -383,11 +383,14 @@ def install(app, ctx):
                     citations=[persisted_citation(source) for source in sources],
                     trace=trace,
                     **({"reply_to": reply_record} if reply_record else {}))
-            chosen = model_choice_current(settings.state_dir, request.state.user[0], settings)
+            analysis = (await asyncio.to_thread(task_models.read, settings.state_dir,
+                                                request.state.user[0]))["analysis"]
+            chosen = (analysis["provider"], analysis["model"])
             thinking = payload.thinking
             if thinking is None:
-                thinking = next((bool(task.get("thinking")) for task in TASKS
-                                 if task["id"] == engine_task_id), False)
+                thinking = (analysis["thinking"] if analysis["overridden"]
+                            else next((bool(task.get("thinking")) for task in TASKS
+                                       if task["id"] == engine_task_id), False))
             yield sse("run", {"run_id": payload.run_id, "session_key": payload.session_key or "",
                               "task_id": payload.task_id,
                               "task_version": task_definition["version"] if task_definition else None,

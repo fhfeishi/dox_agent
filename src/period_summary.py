@@ -187,7 +187,7 @@ def report_rows(store, owners: list[str] | None) -> list[dict]:
         cursor = page[-1]["cursor"]
 
 
-async def generate(app, period: str, model, owners: list[str] | None) -> dict:
+async def generate(app, period: str, model, owners: list[str] | None, record: dict | None = None) -> dict:
     """Gather, count, ask the model for the text, and save the summary as a report.
 
     The summary is a report record from the moment it starts (card B1): 报告中心 shows it as 生成中, a
@@ -229,6 +229,8 @@ async def generate(app, period: str, model, owners: list[str] | None) -> dict:
     run_id = "summary-" + uuid.uuid4().hex
     params = {"focus": f"工作总结 · {facts['period']}（{facts['start']} 至 {facts['end']}）", "domain": "工作总结",
               "task_id": TASK_ID, "period": period, "corpus_ids": corpus_ids}
+    if record:
+        params["model"] = record
     artifact = await asyncio.to_thread(store.begin_report, run_id, params)
     try:
         response = await model.ainvoke([SystemMessage(content=PROMPT), HumanMessage(content=json.dumps(for_model, ensure_ascii=False))])

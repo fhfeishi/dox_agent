@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  checkModel, fetchModel, saveModel, type ContextBreakdown, type ModelInfo, type Usage,
-} from "../api";
+import { fetchModel, type ContextBreakdown, type ModelInfo, type Usage } from "../api";
 
 export function ModelStatus({ usage, context }: { usage?: Usage; context?: ContextBreakdown }) {
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState<ModelInfo | null>(null);
-  const [busy, setBusy] = useState("");
-  const [error, setError] = useState("");
-  const [lights, setLights] = useState<Record<string, boolean>>({});
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -20,21 +15,7 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    setError("");
-    void (async () => {
-      try {
-        const data = await fetchModel();
-        if (cancelled) return;
-        setInfo(data);
-        if (data.current) {
-          const key = `${data.current.provider}/${data.current.model}`;
-          const check = await checkModel(data.current.provider, data.current.model);
-          if (!cancelled) setLights((current) => ({ ...current, [key]: Boolean(check.ok) }));
-        }
-      } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
-      }
-    })();
+    void fetchModel().then((data) => { if (!cancelled) setInfo(data); }).catch(() => {});
     const close = (event: MouseEvent) => {
       if (!box.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -47,21 +28,6 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
-
-  const choose = async (provider: string, model: string) => {
-    const key = `${provider}/${model}`;
-    setBusy(key);
-    setError("");
-    try {
-      const next = await saveModel(provider, model);
-      setInfo(next);
-      setLights((current) => ({ ...current, [key]: next.reachable !== false }));
-      if (next.reachable === false) setError(next.check_error || "这个模型没有响应");
-    } catch (e) {
-      setLights((current) => ({ ...current, [key]: false }));
-      setError(e instanceof Error ? e.message : String(e));
-    } finally { setBusy(""); }
-  };
 
   const current = info?.current;
   const modelName = current?.model ?? context?.model ?? "";
@@ -102,26 +68,9 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
         {window ? "分段为估算，合计与输入以模型回报为准。" : "这个模型的窗口大小未核实，因此不画比例。"}
       </p> : null}
 
-      <p className="mb-[6px] mt-[10px] text-caption font-semibold text-[var(--heading)]">切换模型</p>
-      {error ? <p role="alert" className="mb-[6px] text-caption text-[var(--danger-fg)]">{error}</p> : null}
-      {info?.available ? info.available.map((provider) => <div key={provider.id} className="mb-[8px]">
-        <p className="mb-[3px] text-caption text-[var(--text-3)]">{provider.label}</p>
-        {provider.models.map((model) => {
-          const key = `${provider.id}/${model.name}`;
-          const picked = current?.provider === provider.id && current?.model === model.name;
-          return <button key={model.name} type="button" disabled={Boolean(busy)} onClick={() => void choose(provider.id, model.name)}
-            className={`flex w-full items-center justify-between gap-2 rounded-lg px-[8px] py-[5px] text-left text-body transition-colors duration-[var(--dur-quick)] ${picked ? "bg-[var(--primary-soft)] text-[var(--primary)]" : "text-[var(--text-2)] hover:bg-[var(--surface)]"} disabled:opacity-50`}>
-            <span className="flex min-w-0 items-center gap-[6px]">
-              <Light state={busy === key ? "busy" : lights[key]} />
-              <span className="truncate">{model.label}</span>
-            </span>
-            <span className="shrink-0 tabular-nums text-caption text-[var(--text-3)]">{model.context ? `${Math.round(model.context / 1000)}k` : "未知"}</span>
-          </button>;
-        })}
-      </div>) : <p role="status" className="text-caption text-[var(--text-3)]">正在读取……</p>}
-      {info ? <p className="mt-[2px] border-t border-[var(--line-cool-soft)] pt-[8px] text-caption text-[var(--text-3)]">
-        后台任务（资料审查、事实抽取）固定用 {info.model}，切换只影响你的问答与报告。
-      </p> : null}
+      <p className="mt-[8px] border-t border-[var(--line-cool-soft)] pt-[8px] text-caption text-[var(--text-3)]">
+        换模型在右上角头像 → 模型配置里改，三类任务各一处。
+      </p>
     </div> : null}
   </div>;
 }
@@ -131,13 +80,6 @@ function Row({ label, value, muted }: { label: string; value: string; muted?: bo
     <span>{label}</span>
     <span className="tabular-nums text-[var(--heading)]">{value}</span>
   </div>;
-}
-
-function Light({ state }: { state?: boolean | "busy" }) {
-  if (state === "busy") return <span aria-hidden="true" className="size-[6px] shrink-0 animate-pulse rounded-full bg-[var(--text-3)]" />;
-  if (state === undefined) return <span aria-hidden="true" title="未测试" className="size-[6px] shrink-0 rounded-full border border-[var(--line-cool-strong)]" />;
-  return <span aria-hidden="true" title={state ? "连通" : "无响应"}
-    className={`size-[6px] shrink-0 rounded-full ${state ? "bg-[var(--green)]" : "bg-[var(--red)]"}`} />;
 }
 
 function Ring({ ratio }: { ratio: number }) {

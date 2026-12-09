@@ -5,7 +5,7 @@ import os
 
 from fastapi import APIRouter, HTTPException, Request
 
-from .. import model_choice
+from .. import task_models
 from ..agent import providers
 from ..agent.corpora import default_corpus_info
 from ..agent.models import check_model, provider_secret, read_model_status
@@ -14,7 +14,6 @@ from ..compose_question import library_vocabulary, vocabulary_slice
 from .common import (
     ComposeRequest,
     ModelCheck,
-    ModelChoice,
     logger,
     model_failure_message,
 )
@@ -28,8 +27,8 @@ def install(app, ctx):
 
     def status_connection(request: Request) -> dict | None:
         user = getattr(request.state, "user", None)
-        choice = (model_choice.current(settings.state_dir, user[0], settings) if user
-                  else model_choice.deployment_default(settings))
+        choice = (task_models.choice(settings.state_dir, "analysis", user[0]) if user
+                  else task_models.deployment_default(settings))
         found = providers.resolve(*choice) if choice else None
         if found is None:
             return None
@@ -90,7 +89,8 @@ def install(app, ctx):
         review = {k: v for k, v in (("REVIEW_MODEL_NAME", os.environ.get("REVIEW_MODEL_NAME") or settings.review_model_name),
                                     ("REVIEW_MODEL_BASE_URL", os.environ.get("REVIEW_MODEL_BASE_URL")
                                      or settings.review_model_base_url)) if v}
-        provider_id, model_name = model_choice.current(settings.state_dir, request.state.user[0], settings)
+        provider_id, model_name = task_models.choice(settings.state_dir, "analysis",
+                                                     request.state.user[0])
         return {
             "model": settings.model_name, "base_url": settings.model_base_url,
             "api_key_configured": bool(settings.model_api_key),
@@ -104,24 +104,6 @@ def install(app, ctx):
     async def model_info(request: Request):
         return model_payload(request)
 
-    @router.put("/api/model")
-    async def choose_model(payload: ModelChoice, request: Request):
-        """Set this account's model. Only a catalogue pair is accepted.
-
-        Deliberately no base_url or api_key field: those come from the catalogue and from .env, so a
-        signed-in account can choose *which* model answers but never *where* the request is sent or
-        with whose credential.
-        """
-        try:
-            model_choice.write(settings.state_dir, request.state.user[0],
-                               payload.provider, payload.model)
-        except ValueError as exc:
-            raise HTTPException(422, str(exc)) from exc
-        check = await asyncio.to_thread(check_model, settings,
-                                        choice=(payload.provider, payload.model))
-        return {**model_payload(request), "reachable": bool(check.get("ok")),
-                "check_error": check.get("error", "")}
-
     @router.post("/api/model/check")
     async def check_model_connection(request: Request, payload: ModelCheck | None = None):
         """Probe the configured default, or one catalogue entry when asked.
@@ -129,8 +111,8 @@ def install(app, ctx):
         The model menu probes the current model when it opens (2026-11-26), so a person sees whether
         the model they are on actually answers instead of finding out mid-answer.
         """
-        choice = (payload.provider, payload.model) if payload else model_choice.current(
-            settings.state_dir, request.state.user[0], settings)
+        choice = (payload.provider, payload.model) if payload else task_models.choice(
+            settings.state_dir, "analysis", request.state.user[0])
         return await asyncio.to_thread(check_model, settings, choice=choice)
 
     app.include_router(router)

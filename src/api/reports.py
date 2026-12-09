@@ -125,9 +125,15 @@ def install(app, ctx):
         owners = visible_owners(request, payload.scope)
         if not settings.model_api_key:
             raise HTTPException(409, "分析模型尚未配置")
+        chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis",
+                                         CURRENT_USER.get())
+        wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis",
+                                         CURRENT_USER.get())
+        record = {"provider": chosen[0], "model": chosen[1], "thinking": wanted}
         try:
             async with asyncio.timeout(settings.answer_timeout):
-                return await generate(app, payload.period, model_for(settings), owners)
+                return await generate(app, payload.period,
+                                      model_for(settings, choice=chosen, thinking=wanted), owners, record)
         except ValueError as exc:
             raise HTTPException(502, "总结未生成：" + str(exc)) from exc
         except Exception as exc:
@@ -385,7 +391,9 @@ def install(app, ctx):
             report_params["hierarchy_record"] = hierarchy_record
         chosen = await asyncio.to_thread(task_models.choice, settings.state_dir, "analysis",
                                          CURRENT_USER.get())
-        wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis")
+        wanted = await asyncio.to_thread(task_models.thinking, settings.state_dir, "analysis",
+                                         CURRENT_USER.get())
+        report_params["model"] = {"provider": chosen[0], "model": chosen[1], "thinking": wanted}
         expert_store = await asyncio.to_thread(
             expert_memory.load, settings.state_dir, request.state.user[0])
         expert_block = await asyncio.to_thread(
@@ -723,7 +731,7 @@ def install(app, ctx):
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile_of(app, request),
                         markdown=item["markdown"], title=item["title"] or filename,
                         images=images, classified=classified, until=until,
-                        footer=model_footer(settings),
+                        footer=model_footer(settings, (item.get("params") or {}).get("model")),
                         **(current.watermark_options() if current else {"template": DEFAULT_TEMPLATE}))
         try:
             result = await build_export(job)

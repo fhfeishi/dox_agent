@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from src import model_choice
+from src import task_models
 from src.agent import providers
 
 
@@ -66,10 +66,15 @@ def test_the_catalogue_carries_no_credential_and_no_per_request_endpoint():
 
 
 def test_a_choice_round_trips_and_isolated_per_account(tmp_path):
-    assert model_choice.current(tmp_path, "alice") == (providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
-    assert model_choice.write(tmp_path, "alice", "dashscope", "qwen3.8-27b") == ("dashscope", "qwen3.8-27b")
-    assert model_choice.current(tmp_path, "alice") == ("dashscope", "qwen3.8-27b")
-    assert model_choice.current(tmp_path, "bob") == (providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
+    """Per-account settings never leak: alice's override leaves bob on the global default."""
+    assert task_models.choice(tmp_path, "analysis", "alice") == task_models.DEFAULT_MODEL
+    task_models.write(tmp_path, {"analysis": {"provider": "deepseek", "model": "deepseek-flash",
+                                              "thinking": False}}, "alice")
+    assert task_models.choice(tmp_path, "analysis", "alice") == ("deepseek", "deepseek-flash")
+    assert task_models.thinking(tmp_path, "analysis", "alice") is False
+    assert task_models.choice(tmp_path, "analysis", "bob") == task_models.DEFAULT_MODEL
+    # A different task is untouched by the analysis override.
+    assert task_models.choice(tmp_path, "review", "alice") == task_models.DEFAULT_MODEL
 
 
 @pytest.mark.parametrize("provider,model", [
@@ -79,24 +84,23 @@ def test_a_choice_round_trips_and_isolated_per_account(tmp_path):
 ])
 def test_a_choice_outside_the_catalogue_is_refused(tmp_path, provider, model):
     with pytest.raises(ValueError, match="目录里没有这个模型"):
-        model_choice.write(tmp_path, "alice", provider, model)
-    # Nothing was written: the account keeps its previous choice.
-    assert model_choice.current(tmp_path, "alice") == (providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
+        task_models.write(tmp_path, {"analysis": {"provider": provider, "model": model}}, "alice")
+    # Nothing was written: the account keeps the default.
+    assert task_models.choice(tmp_path, "analysis", "alice") == task_models.DEFAULT_MODEL
 
 
 def test_a_choice_whose_catalogue_entry_was_removed_falls_back_instead_of_failing(tmp_path):
     """A stored pair can outlive a catalogue edit. The account then gets the default — an error on
     every request would be worse than a fallback nobody asked for."""
-    path = tmp_path / "model_choice" / "alice.json"
+    path = tmp_path / "user_models" / "alice.json"
     path.parent.mkdir(parents=True)
-    path.write_text(json.dumps({"provider": "retired", "model": "old"}), encoding="utf-8")
-    assert model_choice.read(tmp_path, "alice") is None
-    assert model_choice.current(tmp_path, "alice") == (providers.DEFAULT_PROVIDER, providers.DEFAULT_MODEL)
+    path.write_text(json.dumps({"analysis": {"provider": "retired", "model": "old"}}), encoding="utf-8")
+    assert task_models.choice(tmp_path, "analysis", "alice") == task_models.DEFAULT_MODEL
 
 
 def test_one_account_cannot_reach_another_or_escape_its_directory(tmp_path):
     with pytest.raises(ValueError, match="目录名"):
-        model_choice.read(tmp_path, "../etc")
+        task_models.read(tmp_path, "../etc")
 
 
 def test_the_output_budget_is_the_models_own_maximum_not_a_shared_constant():

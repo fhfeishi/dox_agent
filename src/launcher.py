@@ -92,7 +92,7 @@ def model_check() -> int:
 
     from src.agent.config import get_settings
     from src.agent.models import check_model
-    from src.model_choice import deployment_default
+    from src.task_models import deployment_default
 
     settings = get_settings()
     choice = deployment_default(settings)

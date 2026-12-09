@@ -38,6 +38,16 @@ def _path(root: Path) -> Path:
     return Path(root) / "task_models.json"
 
 
+def _check_user(username: str) -> None:
+    """账户标识直接当文件名用，先挡住能跳出目录的写法。
+
+    空串是「读全局那份」，不是错误；其余可疑值一律报错而不是静默回落到默认，
+    否则 ``../etc`` 会拿到「没有配置」的答案，把调用方传错值这件事藏起来。
+    """
+    if not username or "/" in username or "\\" in username or username in (".", ".."):
+        raise ValueError("账户标识不能用作目录名")
+
+
 def _user_path(root: Path, username: str) -> Path:
     """每个用户一份，与全局那份分开（设计 §7.8）。
 
@@ -55,6 +65,30 @@ def _clean(provider_id: str, model_name: str) -> tuple[str, str] | None:
     return (found[0].id, found[1].name) if found else None
 
 
+def configured(settings) -> tuple[str, str] | None:
+    """部署配置里的 MODEL_*，映射回目录里的 (provider, model)。"""
+    found = providers.resolve(_catalogue_id(settings), settings.model_name)
+    return (found[0].id, found[1].name) if found else None
+
+
+def _catalogue_id(settings) -> str:
+    base = (settings.model_base_url or "").rstrip("/")
+    for item in providers.PROVIDERS:
+        if item.base_url.rstrip("/") == base:
+            return item.id
+    return providers.DEFAULT_PROVIDER
+
+
+def deployment_default(settings) -> tuple[str, str] | None:
+    """没有任何账户选择时的模型：优先目录默认（密钥齐备时），否则用部署配置里的 MODEL_*。"""
+    found = providers.resolve(*DEFAULT_MODEL)
+    if found is not None:
+        from .agent.models import provider_secret
+        if provider_secret(settings, found[0]):
+            return (found[0].id, found[1].name)
+    return configured(settings)
+
+
 def supports_thinking(provider_id: str) -> bool:
     """供应商有没有思考开关，看 Provider.thinking 是不是空——这是唯一的真源。"""
     found = providers.provider(provider_id)
@@ -67,6 +101,8 @@ def read(root: Path, username: str = "") -> dict[str, dict]:
     给了 ``username`` 就先读该用户自己的配置，没有的条目回落到全局那份——用户不必
     把三类任务都配一遍，只改想改的。
     """
+    if username:
+        _check_user(username)
     raw: dict = {}
     try:
         data = json.loads(_path(root).read_text(encoding="utf-8"))
@@ -74,11 +110,14 @@ def read(root: Path, username: str = "") -> dict[str, dict]:
             raw = data
     except (OSError, ValueError):
         raw = {}
+    global_raw = raw
+    mine: dict = {}
     if username:
         try:
-            mine = json.loads(_user_path(root, username).read_text(encoding="utf-8"))
-            if isinstance(mine, dict):
-                raw = {**raw, **{k: v for k, v in mine.items() if isinstance(v, dict)}}
+            loaded = json.loads(_user_path(root, username).read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                mine = {k: v for k, v in loaded.items() if isinstance(v, dict)}
+                raw = {**raw, **mine}
         except (OSError, ValueError):
             pass
     result: dict[str, dict] = {}
@@ -93,6 +132,7 @@ def read(root: Path, username: str = "") -> dict[str, dict]:
             "model": chosen[1],
             "thinking": thinking if supports_thinking(chosen[0]) else None,
             "thinking_supported": supports_thinking(chosen[0]),
+            "overridden": bool(mine.get(key)) and mine.get(key) != global_raw.get(key),
         }
     return result
 

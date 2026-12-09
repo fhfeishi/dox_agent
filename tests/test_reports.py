@@ -348,6 +348,34 @@ def test_api_report_create_get_and_export(tmp_path, monkeypatch):
                                                  "template_id": "achievements"}).status_code == 422
 
 
+def test_report_footer_names_the_model_the_report_was_built_with(tmp_path, monkeypatch):
+    """页脚读报告生成时记下的模型，不是导出时的当前设置（2026-12-09 用户实测踩到）。
+
+    账户把「存量分析」留在 qwen、只把「情报分析」换成 deepseek 时，情报报告页脚曾经写 qwen——
+    因为导出侧读的是 ``analysis`` 槽。现在生成时把身份存进 ``report_params["model"]``，
+    导出侧读同一个键。这类错配是静默的：报告照常导出，只是署错了模型。
+    """
+    from src import task_models
+    from tests.helpers import pdf_text
+
+    monkeypatch.setattr("src.api.reports.model_for", lambda settings, **_: FakeModel())
+    app, store = setup(tmp_path)
+    add_report_doc(store)
+    task_models.write(tmp_path, {"analysis": {"provider": "deepseek", "model": "deepseek-flash",
+                                              "thinking": False}}, username="admin")
+    with TestClient(app) as client:
+        created = client.post("/api/reports", json={
+            "domain": "癫痫", "year_from": 2021, "year_to": 2025, "template_id": "achievements"})
+        assert created.status_code == 201
+        report_id = created.json()["report_id"]
+        saved = client.get(f"/api/reports/{report_id}").json()
+        assert saved["params"]["model"]["model"] == "deepseek-flash"
+        exported = client.get(f"/api/reports/{report_id}/export?format=pdf")
+        text = pdf_text(exported.content)
+        assert "DeepSeek Flash" in text and "思考关闭" in text
+        assert "Qwen3.8 27B" not in text
+
+
 def test_illustrated_report_keeps_verified_images_across_versions(tmp_path, monkeypatch):
     """A real PDF crop, source scope and OOXML/ZIP bytes must agree end to end."""
     class FigureModel:

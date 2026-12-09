@@ -1124,32 +1124,24 @@ def test_report_mark_upgrades_to_credential_when_a_grant_is_cited(tmp_path):
     assert "·" in mark and "-" in mark.split("·")[-1]
 
 
-def test_report_footer_names_the_model_actually_used(tmp_path):
-    """报告页脚写本次实际用的模型（设计 §7.8）。
+def test_report_footer_names_the_recorded_model_and_says_so_when_there_is_none():
+    """页脚只写报告生成时记下的模型；记不下来就明说，不拿当前设置顶替（2026-12-09）。
 
-    同一份报告，两个用户配不同模型结果会不同——可接受，前提是报告自己说清用了什么。
+    一份报告可能是存量分析、情报分析或周期总结产出的，导出时按当前设置去猜，会署错模型。
+    早期报告没有这条记录——写「未记录模型」比写一个可能错的型号有用。
     """
-    from src import task_models
-    from src.agent.config import Settings
     from src.export.footer import model_footer
 
-    settings = Settings(_env_file=None, state_dir=tmp_path / "state",
-                        corpora_root=tmp_path / "corpora", user_dir=tmp_path / "usr")
-    # 全局默认是 qwen3.8-27b；没有用户配置时页脚写它。
-    footer = model_footer(settings)
-    assert "Qwen3.8 27B" in footer and "生成于" in footer
+    recorded = {"provider": "deepseek", "model": "deepseek-flash", "thinking": False}
+    footer = model_footer(None, recorded)
+    assert "DeepSeek Flash" in footer and "思考关闭" in footer and "生成于" in footer
 
-    # 用户自己换成 deepseek-flash 并关掉思考，页脚要跟着变。
-    task_models.write(settings.state_dir,
-                      {"analysis": {"provider": "deepseek", "model": "deepseek-flash", "thinking": False}},
-                      username="u")
-    from src.auth import CURRENT_USER
-    token = CURRENT_USER.set("u")
-    try:
-        footer = model_footer(settings)
-    finally:
-        CURRENT_USER.reset(token)
-    assert "DeepSeek Flash" in footer and "思考关闭" in footer
+    thinking = model_footer(None, {"provider": "dashscope", "model": "qwen3.8-27b", "thinking": True})
+    assert "Qwen3.8 27B" in thinking and "思考开启" in thinking
+
+    plain = model_footer(None)
+    assert "未记录模型" in plain and "生成于" in plain
+    assert "Qwen3.8 27B" not in plain and "DeepSeek" not in plain
 
 
 def test_a_member_can_report_a_document_problem_and_a_handler_resolves_it(tmp_path):

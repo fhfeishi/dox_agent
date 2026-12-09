@@ -731,7 +731,7 @@ def install(app, ctx):
         job = ExportJob(kind=Kind.MARKDOWN, profile=profile_of(app, request),
                         markdown=item["markdown"], title=item["title"] or filename,
                         images=images, classified=classified, until=until,
-                        footer=model_footer(settings, (item.get("params") or {}).get("model")),
+                        footer=model_footer(settings, (item.get("report_params") or {}).get("model")),
                         **(current.watermark_options() if current else {"template": DEFAULT_TEMPLATE}))
         try:
             result = await build_export(job)

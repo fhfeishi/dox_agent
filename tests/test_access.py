@@ -561,6 +561,22 @@ def test_watermark_settings_are_sys_only_and_change_the_mark(tmp_path):
     assert identity(profile, "{username}@{department}") == "zhangsan@AI 与机器人自动化"
 
 
+def test_watermark_names_the_post_when_it_has_no_section(tmp_path):
+    """不挂科室的岗位用岗位名，不用「未分配科室」（2026-12-09 用户要求）。
+
+    按岗位而不是按人：同一类账户得到同样的一段，账户由模板里的 {账户} 区分。
+    """
+    from src.access.model import Profile
+    from src.access.watermark import identity
+
+    assert identity(Profile("chief1", "business", "chief", None, None, None)) == "全所-chief-chief1"
+    assert identity(Profile("owner", "business", "leader", None, "robot", None)) \
+        == "AI 与机器人自动化-leader-owner"
+    # 有科室的账户照旧写科室名。
+    assert identity(Profile("user", "business", "member", None, "robot", "perceive")) \
+        == "AI 与机器人自动化-感知与视觉-user"
+
+
 def test_deactivating_a_section_unassigns_its_members(tmp_path):
     app = _app(tmp_path)
     with TestClient(app) as client:

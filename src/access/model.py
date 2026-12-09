@@ -49,6 +49,7 @@ POSTS = ("member", "handler", "leader", "chief")
 POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导",
                "chief": "大领导"}
 ORGANISATION_FREE_POSTS = ("chief",)
+SECTIONLESS_POSTS = ORGANISATION_FREE_POSTS + ("leader",)
 ADMIN_ROLES = ("sys", "aut", "saf")
 BUILTIN_ADMINS = {"admin-sys": "sys", "admin-aut": "aut", "admin-saf": "saf"}
 ADMIN_LABELS = {"sys": "系统管理员", "aut": "授权管理员", "saf": "安全审计员"}

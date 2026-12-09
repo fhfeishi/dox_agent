@@ -18,7 +18,7 @@ from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-from .model import DEPARTMENTS, SECTIONS, Profile
+from .model import DEPARTMENTS, ORGANISATION_FREE_POSTS, SECTIONLESS_POSTS, SECTIONS, Profile
 
 _HEI_CANDIDATES = (
     "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
@@ -126,9 +126,17 @@ def department_name(profile: Profile) -> str:
 
 
 def section_name(profile: Profile) -> str:
+    """责任水印的第二段。
+
+    不挂科室的岗位（大领导、部门领导）用**岗位**而不是「未分配科室」——「未分配」读起来像
+    数据缺失，其实这个岗位本来就没有科室。按岗位而非按某个人，所以同一类账户得到同样的一段：
+    大领导永远是 ``chief``，部门领导永远是 ``leader``。账户仍由模板里的 ``{账户}`` 区分。
+    """
     for section_id, name, _ in SECTIONS.get(profile.department_id or "", []):
         if section_id == profile.section_id:
             return name
+    if profile.post in ORGANISATION_FREE_POSTS or profile.post in SECTIONLESS_POSTS:
+        return profile.post or "全所"
     return "未分配科室"
 
 

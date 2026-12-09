@@ -331,6 +331,7 @@ export function ChatView() {
                     </div>
                     <MessageView
                       attempt={turn}
+                      question={turn.question}
                       startedTick={i === turns.length - 1 ? startedTick : undefined}
                       onRegenerate={
                         connected && ready ? () => void regenerateAt(i) : undefined
@@ -363,7 +364,7 @@ export function ChatView() {
                             <p className="mb-[10px] text-caption text-[var(--stone)]">
                               版本 {version + 1}
                             </p>
-                            <MessageView attempt={attempt} onOpenSource={handleOpenSource} />
+                            <MessageView attempt={attempt} question={turn.question} onOpenSource={handleOpenSource} />
                           </div>
                         ))}
                       </details>
@@ -409,7 +410,7 @@ export function ChatView() {
                   <div className="mb-[10px] ml-auto max-w-[85%] rounded-xl bg-[var(--surface)] px-[14px] py-[9px] text-body whitespace-pre-wrap text-[var(--ink)]">
                     {turn.question}
                   </div>
-                  <MessageView attempt={turn} compact />
+                  <MessageView attempt={turn} question={turn.question} compact />
                 </div>
               ))}
             </section>

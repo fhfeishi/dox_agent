@@ -384,10 +384,14 @@ def install(app, ctx):
                     trace=trace,
                     **({"reply_to": reply_record} if reply_record else {}))
             chosen = model_choice_current(settings.state_dir, request.state.user[0], settings)
+            thinking = payload.thinking
+            if thinking is None:
+                thinking = next((bool(task.get("thinking")) for task in TASKS
+                                 if task["id"] == engine_task_id), False)
             yield sse("run", {"run_id": payload.run_id, "session_key": payload.session_key or "",
                               "task_id": payload.task_id,
                               "task_version": task_definition["version"] if task_definition else None,
-                              "model": chosen[1], "model_provider": chosen[0],
+                              "model": chosen[1], "model_provider": chosen[0], "thinking": thinking,
                               "resource_policy": resource_policy,
                               "web_snapshot_ids": payload.web_snapshot_ids,
                               "effective_corpus_ids": [cid for cid, _ in selected_infos],
@@ -398,10 +402,6 @@ def install(app, ctx):
                     if engine_task_id != "task4":
                         frozen_knowledge = await asyncio.to_thread(chat_knowledge.freeze)
                         frozen_at = datetime.now(UTC).isoformat()
-                    thinking = payload.thinking
-                    if thinking is None:
-                        thinking = next((bool(task.get("thinking")) for task in TASKS
-                                         if task["id"] == engine_task_id), False)
                     graph = graph_factory(frozen_knowledge or chat_knowledge,
                                           settings.model_copy(update={"model_name": chosen[1],
                                                                       "model_provider_choice": chosen,

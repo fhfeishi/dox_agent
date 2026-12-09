@@ -40,7 +40,8 @@ function TraceNode({ index, title, last, children }: { index: number; title: str
 }
 
 function Trace({ attempt, live, corpusName, onOpenSource, technical }: {
-  attempt: Attempt; live: boolean; corpusName: (id: string) => string;
+  attempt: Attempt;
+  question?: string; live: boolean; corpusName: (id: string) => string;
   onOpenSource?: (s: Source, n: number) => void; technical?: ReactNode;
 }) {
   const items = attempt.trace ?? [];
@@ -355,7 +356,7 @@ function Telemetry({ attempt }: { attempt: Attempt }) {
   );
 }
 
-function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (report: ReportInfo) => void }) {
+function ReportCard({ attempt, question, onReport }: { attempt: Attempt; question?: string; onReport?: (report: ReportInfo) => void }) {
   const { corpora, workspace, activeTask, handleOpenSource } = useApp();
   const { showInspector } = useLayout();
   const taskId = attempt.runInfo?.task_id ?? attempt.options.task_id;
@@ -654,6 +655,7 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
       {reportState ? <p role="status">{reportState} · 请到报告中心的回收站查看或还原。</p> : null}
       {report ? (
         <div className="mt-[8px]">
+          <AnswerMeta question={question} attempt={attempt} />
           <div className="markdown max-h-[360px] overflow-auto rounded-lg border border-[var(--hairline-soft)] bg-[var(--canvas)] p-[10px]">
             <ReportMarkdown sources={report.params?.visible_sources} onOpenSource={handleOpenSource} markdown={report.markdown} figures={report.figures} reportId={report.report_id} />
           </div>
@@ -675,8 +677,32 @@ function ReportCard({ attempt, onReport }: { attempt: Attempt; onReport?: (repor
   );
 }
 
+function AnswerMeta({ question, attempt }: { question?: string; attempt: Attempt }) {
+  const { corpora } = useApp();
+  const ids = attempt.runInfo?.effective_corpus_ids?.length
+    ? attempt.runInfo.effective_corpus_ids
+    : (attempt.options.corpus_ids?.length ? attempt.options.corpus_ids
+      : (attempt.options.corpus_id ? [attempt.options.corpus_id] : []));
+  const libraries = ids.map((id) => (corpora.find((item) => item.id === id)?.name ?? id).replace(/^自然科学基金-/, ""));
+  const limited = attempt.runInfo?.allowed_doc_ids;
+  const model = attempt.runInfo?.model;
+  const thinking = attempt.runInfo?.thinking;
+  const rows: [string, string][] = [];
+  if (question) rows.push(["询问", question]);
+  if (libraries.length) rows.push(["资料库", `${libraries.join("、")}${limited ? ` · 限定 ${limited.length} 份` : ""}`]);
+  if (model) rows.push(["模型", `${model}${thinking === undefined ? "" : thinking ? " · 深度思考 开启" : " · 深度思考 关闭"}`]);
+  if (!rows.length) return null;
+  return <dl aria-label="本次回答的提问与配置" className="mb-[14px] grid grid-cols-[auto_1fr] gap-x-[12px] gap-y-[6px] rounded-lg border border-[var(--hairline-soft)] bg-[var(--surface)] px-[12px] py-[10px] text-body">
+    {rows.map(([label, value]) => <div key={label} className="contents">
+      <dt className="whitespace-nowrap text-[var(--steel)]">{label}</dt>
+      <dd className="min-w-0 break-words text-[var(--ink)]">{value}</dd>
+    </div>)}
+  </dl>;
+}
+
 export function MessageView({
   attempt,
+  question,
   startedTick,
   onRegenerate,
   onOpenSource,
@@ -688,6 +714,7 @@ export function MessageView({
   compact = false,
 }: {
   attempt: Attempt;
+  question?: string;
   startedTick?: number;
   onRegenerate?: () => void;
   onOpenSource?: (source: Source, n: number) => void;
@@ -792,6 +819,7 @@ export function MessageView({
               已选 {selection.length} 字：{selection.slice(0, 40)}{selection.length > 40 ? "…" : ""}
             </span>
           </div> : null}
+          <AnswerMeta question={question} attempt={attempt} />
           <div className="markdown">
             <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins} components={components}>
               {attempt.answer}
@@ -809,7 +837,7 @@ export function MessageView({
 
       {/* 对比分析的结论以表内 [n] 引用核对，不再追加整段引用来源列表（query 2026-1008 1547）。 */}
       {!compact && (attempt.runInfo?.task_id ?? attempt.options.task_id) !== "task2" ? <Sources attempt={attempt} onOpenSource={onOpenSource} /> : null}
-      {!compact ? <ReportCard attempt={attempt} onReport={onReport} /> : null}
+      {!compact ? <ReportCard attempt={attempt} question={question} onReport={onReport} /> : null}
 
 
       {!compact ? (

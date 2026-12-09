@@ -83,8 +83,7 @@ def install(app, ctx):
             logger.warning("compose question failed: %s: %s", type(exc).__name__, str(exc)[:300])
             reason = model_failure_message(exc, "生成问题超时")
             raise HTTPException(502, f"生成问题失败：{reason}" if reason else f"生成问题失败（{type(exc).__name__}），请重试或直接填写") from exc
-        added = [name for names_ in vocabulary.values() for name in names_
-                 if name in question and name != payload.scene.strip()]
+        added = [name for names_ in vocabulary.values() for name in names_ if name in question]
         return {"question": question, "added": added}
 
     def model_payload(request: Request) -> dict:

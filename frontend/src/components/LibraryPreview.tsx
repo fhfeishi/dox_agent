@@ -6,13 +6,11 @@ import { hierarchyQuery, lineageQuery, projectQuery } from "../projects";
 import { useApp } from "../store";
 import { FocusRadars } from "./Charts";
 import { libraryOverviewQuery } from "../libraryQueries";
-import { useLayout } from "../layout";
 
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
 
 export function LibraryPreview({ corpusId }: { corpusId: string }) {
   const { corpora } = useApp();
-  const { openCorpus } = useLayout();
   const kind = useAuth().interface;
   const leader = kind === "leader" || kind === "chief";
   const navigate = useNavigate();
@@ -47,8 +45,6 @@ export function LibraryPreview({ corpusId }: { corpusId: string }) {
     </div>
     <div className="flex flex-wrap gap-2">
       {leader ? <button type="button" onClick={() => navigate(`/overview/domains?domain=${encodeURIComponent(corpusId)}`)} className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-body text-white">领域分析</button> : null}
-      <button type="button" onClick={() => openCorpus(corpusId)} className={leader ? "rounded-lg border border-[var(--hairline-strong)] px-3 py-1.5 text-body" : "rounded-lg bg-[var(--primary)] px-3 py-1.5 text-body text-white"}>进入资料库</button>
-      <button type="button" onClick={() => openCorpus(corpusId, "target")} className="rounded-lg border border-[var(--hairline-strong)] px-3 py-1.5 text-body">技术研判</button>
     </div>
     {facts.length ? <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xl bg-[var(--surface)] p-3 text-body">
       {facts.map(([k, v]) => <div key={k} className="contents"><dt className="text-[var(--steel)]">{k}</dt><dd>{v}</dd></div>)}

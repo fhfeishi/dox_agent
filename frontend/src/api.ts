@@ -507,7 +507,7 @@ export async function fetchReportMetadata(corpusId: string): Promise<ReportMetad
   const response = await fetch(`/api/corpora/${encodeURIComponent(corpusId)}/report-metadata`);
   return jsonOrThrow(response, "元数据覆盖不可用") as Promise<ReportMetadataCoverage>;
 }
-export type RunInfo = { run_id: string; session_key?: string; task_id?: string; task_version?: number | null; model?: string; resource_policy?: string; effective_corpus_ids?: string[]; allowed_doc_ids?: string[] | null; web_snapshot_ids?: string[] };
+export type RunInfo = { run_id: string; session_key?: string; task_id?: string; task_version?: number | null; model?: string; model_provider?: string; thinking?: boolean; resource_policy?: string; effective_corpus_ids?: string[]; allowed_doc_ids?: string[] | null; web_snapshot_ids?: string[] };
 export type TraceReport = { doc_id: string; corpus_id: string; title: string; project_no: string; pi: string; years: string;
   matched: string[]; cover: number; where: { page: number; heading: string }[] };
 export type TraceItem =

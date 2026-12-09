@@ -217,7 +217,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
           <p className="mt-0.5 text-right text-caption text-[var(--stone)]">{TASK_NAME[turn.runInfo?.task_id ?? turn.options.task_id ?? "task1"] ?? "精准问答"} · {turnScope(turn.runInfo?.allowed_doc_ids ?? turn.options.allowed_doc_ids)}</p>
         </div>
         <div className="rounded-2xl rounded-bl-md border border-[var(--hairline)] bg-[var(--canvas)] px-3 py-2.5">
-          <MessageView attempt={turn} startedTick={i === turns.length - 1 ? startedTick : undefined} onOpenSource={handleOpenSource}
+          <MessageView attempt={turn} question={turn.question} startedTick={i === turns.length - 1 ? startedTick : undefined} onOpenSource={handleOpenSource}
             onRegenerate={connected && ready && !busy ? () => void regenerateAt(i) : undefined}
             onReport={(report) => setTurnReport(i, report)}
             onSaveArtifact={turn.outcome === "completed" ? () => void saveAnswerArtifact(turn.runId, turn.answer, turn.question.slice(0, 60)) : undefined}

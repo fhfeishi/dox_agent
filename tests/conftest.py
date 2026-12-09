@@ -4,9 +4,11 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-# 部署默认锁死一期两个资料库；测试用自建语料根，必须关掉在架名单（显式 CORPORA_ENABLED=[]）。
-# 需要验证名单行为的用例自己传 corpora_enabled=[...]。
-os.environ.setdefault("CORPORA_ENABLED", "[]")
+# 测试用自建语料根，必须关掉在架名单（显式 CORPORA_ENABLED=[]，空集表示不限制）。
+# 用直接赋值而不是 setdefault：开发机 shell 里若导出过真实名单，setdefault 会被它压住，
+# 自建的 fixture 库被名单过滤掉，20 个文件共 160 条用例集体 409（2026-12-09 实测）。
+# 需要验证名单行为的用例自己传 corpora_enabled=[...]，不读这个环境变量。
+os.environ["CORPORA_ENABLED"] = "[]"
 
 # 报告与摘要链路会构造模型客户端，缺密钥时在业务代码里抛 ValueError（2026-12-08）。
 # 真实 .env 里有密钥，机器之间因此表现不同：没有 .env 的机器上 14 条报告测试失败，

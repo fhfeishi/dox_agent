@@ -144,7 +144,7 @@ def test_locked_document_shows_only_its_name_and_opens_after_approval(tmp_path):
     """The whole point of the pilot: a locked row, a request, then a readable document."""
     from src.agent.corpora import corpus_id_for
     from src.knowledge import Document, Knowledge, Page
-    from tests.helpers import put_listed
+    from tests.helpers import bind_corpus, put_listed
 
     root = tmp_path / ".knowledge"
     corpus = root / "fixture"
@@ -156,6 +156,7 @@ def test_locked_document_shows_only_its_name_and_opens_after_approval(tmp_path):
                                          kind="text", parser="text",
                                          pages=[Page(number=1, text="正文")]))
     app = create_app(settings, knowledge)
+    bind_corpus(app.state.access, "robot", "fixture")
     corpus_id = corpus_id_for("fixture")
     app.state.access.set_label(doc["doc_id"], department_id="robot", section_id="learn",
                                classified=False, actor="seed")
@@ -987,7 +988,7 @@ def test_corpus_search_hides_documents_from_other_sections(tmp_path):
     """
     from src.agent.corpora import corpus_id_for
     from src.knowledge import Document, Knowledge, Page
-    from tests.helpers import put_listed
+    from tests.helpers import bind_corpus, put_listed
 
     root = tmp_path / ".knowledge"
     corpus = root / "fixture"
@@ -1005,6 +1006,7 @@ def test_corpus_search_hides_documents_from_other_sections(tmp_path):
     other = add("学习与决策的一条资料", "2021_2025_P2_乙_资料.md")
     app = create_app(settings, knowledge)
     access = app.state.access
+    bind_corpus(access, "robot", "fixture")
     access.set_label(mine, department_id="robot", section_id="perceive",
                      classified=False, actor="seed")
     access.set_label(other, department_id="robot", section_id="learn",
@@ -1395,3 +1397,39 @@ def test_institute_corpora_open_only_to_the_institute_level(tmp_path):
 
     assert corpus_visible(access, member, "自然科学基金-AI与机器人自动化") is True
     assert corpus_visible(access, member, "自然科学基金-AI与医疗") is False
+
+
+def test_a_new_department_can_be_created_with_its_sections_and_used_at_once(tmp_path):
+    """建部门时一次填齐科室名，建完就能打标（2026-12-09）。
+
+    原来两处用写死的 DEPARTMENTS / SECTIONS 校验，新建部门的资料报「未知部门」——§9.2.5 那条
+    「建部门 → 建成员 → 上传打标」的唯一流程走不通。
+    """
+    access = store(tmp_path)
+    created = access.add_department("测试部门", "测试库", actor="admin-sys",
+                                    sections=[("影像与形态", "tech"), ("临床与数据", "tech"),
+                                              ("宣传管理科", "publicity")])
+    department_id = created["id"]
+    with access.connect() as db:
+        names = [row[0] for row in db.execute(
+            "SELECT name FROM sections WHERE department_id=? ORDER BY id", (department_id,))]
+    assert sorted(names) == sorted(["影像与形态", "临床与数据", "宣传管理科"])
+
+    # 打标不再报「未知部门」，部门也能按资料库名反查回来。
+    assert access.department_of_corpus("测试库") == department_id
+    labelled = access.set_label("doc-new", department_id=department_id,
+                                section_id=f"{department_id}-t1", classified=False, actor="admin-sys")
+    assert labelled["department_id"] == department_id
+
+
+def test_org_counts_are_admin_only(tmp_path):
+    """科室精确文档数只给系统管理员（§10.2）：8 份的科室报出「8」接近点名。"""
+    app = _app(tmp_path)
+    app.state.access.set_profile("member", account_class="business", post="member",
+                                 department_id="robot", section_id="perceive")
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "member", "password": "123456"})
+        assert client.get("/api/access/org").status_code == 403
+    with TestClient(app) as client:
+        client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
+        assert client.get("/api/access/org").status_code == 200

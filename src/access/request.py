@@ -35,7 +35,8 @@ async def ensure_upload_rights(app, request: Request, find_corpus) -> None:
     info = await asyncio.to_thread(find_corpus, request.path_params.get("corpus_id", ""))
     if info is None:
         raise HTTPException(404, "资料库不存在")
-    if CORPUS_DEPARTMENTS.get(info.name) != actor.department_id:
+    department = current.department_of_corpus(info.name) if current else CORPUS_DEPARTMENTS.get(info.name)
+    if department != actor.department_id:
         raise HTTPException(403, "只能维护本科室的资料")
 
 
@@ -43,10 +44,14 @@ def _reads_whole_institute(actor) -> bool:
     return actor is not None and (actor.is_admin or actor.post == "chief")
 
 
+def _corpus_department(current, corpus_name: str) -> str | None:
+    return current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
+
+
 def corpus_visible(current, actor, corpus_name: str) -> bool:
     if is_institute_corpus(corpus_name) and not _reads_whole_institute(actor):
         return False
-    department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
+    department = _corpus_department(current, corpus_name)
     if department is None or actor is None or _reads_whole_institute(actor) or actor.department_id is None:
         return True
     return department == actor.department_id
@@ -55,7 +60,7 @@ def corpus_visible(current, actor, corpus_name: str) -> bool:
 def ensure_corpus_access(current, actor, corpus_name: str) -> None:
     if is_institute_corpus(corpus_name) and actor is not None and not _reads_whole_institute(actor):
         raise HTTPException(403, "该资料库归全所共用，只有全所级账户可以查阅")
-    department = current.department_of_corpus(corpus_name) if current else CORPUS_DEPARTMENTS.get(corpus_name)
+    department = _corpus_department(current, corpus_name)
     if (actor is not None and not _reads_whole_institute(actor) and department
             and department != actor.department_id):
         raise HTTPException(403, "无权访问其他部门的资料库")

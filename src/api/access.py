@@ -165,12 +165,20 @@ def install(app, ctx):
 
     @router.get("/api/access/org")
     def org(request: Request):
-        _profile(request)
+        """组织面板专用：含每个科室的精确文档数。只有系统管理员能看——8 份的科室报出「8」
+        接近点名（§10.2），业务账户不该拿到这个视图。"""
+        if _profile(request).admin_role != "sys":
+            raise HTTPException(403, "只有系统管理员可以查看组织与科室计数")
         return {"departments": store.org()}
+
+    class SectionSpec(BaseModel):
+        name: str = Field(min_length=1, max_length=40)
+        type: Literal["tech", "publicity"] = "tech"
 
     class DepartmentBody(BaseModel):
         name: str = Field(min_length=1, max_length=60)
         corpus_name: str = Field(min_length=1, max_length=120)
+        sections: list[SectionSpec] = Field(default_factory=list, max_length=12)
 
     class SectionBody(BaseModel):
         department_id: str
@@ -191,7 +199,8 @@ def install(app, ctx):
         names = {info.name for info in await asyncio.to_thread(scan_corpora, ctx.settings)}
         if body.corpus_name not in names:
             raise HTTPException(422, "资料库不存在，请先在磁盘上建好资料库目录")
-        return store.add_department(body.name, body.corpus_name, actor=_profile(request).username)
+        return store.add_department(body.name, body.corpus_name, actor=_profile(request).username,
+                                    sections=[(item.name, item.type) for item in body.sections] or None)
 
     @router.patch("/api/access/departments/{department_id}")
     def patch_department(department_id: str, body: OrgPatch, request: Request):

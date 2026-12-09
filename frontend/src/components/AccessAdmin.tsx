@@ -10,7 +10,7 @@ import {
   createAccountFull, decideRequest, deleteAccount, downloadAuditPdf, fetchAccountRows, fetchAudit,
   fetchBrief, fetchOrg, fetchRequests, fetchWatermark, patchAccount, patchSection, renameDepartment,
   saveWatermark, watermarkPreviewUrl, type AccessProfile, type AccessRequest, type AccountRow,
-  type AuditEvent, type DocBrief, type OrgDepartment, type WatermarkConfig,
+  type AuditEvent, type DocBrief, type OrgDepartment, type SectionSpec, type WatermarkConfig,
 } from "../access";
 import { Button, Pill } from "./ui";
 
@@ -534,18 +534,23 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
           <div className="rounded-xl border border-[var(--hairline)] p-4">
             <h2 className="mb-2 text-body font-semibold">新增部门</h2>
             <p className="mb-2 text-caption text-[var(--steel)]">
-              部门与资料库 1:1；资料库必须是磁盘上已存在的目录。新增部门会带 4 个技术科室和 1 个宣传管理科，
-              新科室的资料需要重新上传并标记后才会进入权限判定。
+              部门与资料库 1:1；资料库必须是磁盘上已存在的目录。科室名一次填齐——写进标签后改名只改显示、
+              不改历史；留空则建 4 个技术科室和 1 个宣传管理科。最后一个按宣传管理科处理。
             </p>
             <div className="flex flex-wrap gap-2">
               <input aria-label="部门名称" placeholder="部门名称" className={input} id="new-dept-name" />
               <input aria-label="资料库名称" placeholder="资料库名称" className={input} id="new-dept-corpus" />
+              <input aria-label="科室名称" placeholder="科室名称（用、分隔，可留空）" className={input + " min-w-[240px]"} id="new-dept-sections" />
               <Button size="sm" variant="primary" onClick={() => {
                 const name = (document.getElementById("new-dept-name") as HTMLInputElement).value.trim();
                 const corpus = (document.getElementById("new-dept-corpus") as HTMLInputElement).value.trim();
+                const raw = (document.getElementById("new-dept-sections") as HTMLInputElement).value;
                 if (!name || !corpus) return;
+                const names = raw.split(/[、,，]/).map((item) => item.trim()).filter(Boolean);
+                const sections: SectionSpec[] = names.map((item, index) => ({
+                  name: item, type: index === names.length - 1 ? "publicity" : "tech" }));
                 void run(async () => {
-                  await addDepartment(name, corpus);
+                  await addDepartment(name, corpus, sections);
                   setNotice(`已新增部门 ${name}：新科室需要重新上传并标记资料，已有资料仍按原标签判定`);
                   await reload();
                 });

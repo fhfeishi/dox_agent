@@ -136,8 +136,9 @@ export type OrgDepartment = { id: string; name: string; corpus_name: string; sec
 
 export const fetchOrg = () => json<{ departments: OrgDepartment[] }>("/api/access/org");
 
-export const addDepartment = (name: string, corpusName: string) =>
-  json<{ id: string }>("/api/access/departments", { method: "POST", body: JSON.stringify({ name, corpus_name: corpusName }) });
+export type SectionSpec = { name: string; type: "tech" | "publicity" };
+export const addDepartment = (name: string, corpusName: string, sections: SectionSpec[] = []) =>
+  json<{ id: string }>("/api/access/departments", { method: "POST", body: JSON.stringify({ name, corpus_name: corpusName, sections }) });
 
 export const renameDepartment = (id: string, name: string) =>
   json<{ id: string }>(`/api/access/departments/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ name }) });

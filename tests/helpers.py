@@ -41,3 +41,9 @@ def pdf_text(data: bytes) -> str:
 
     reader = PdfReader(io.BytesIO(data))
     return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+
+def bind_corpus(access, department_id: str, corpus_name: str) -> None:
+    """把磁盘上的库绑到部门——未绑定的库按设计只给所级账户，普通用例要先用这个绑上。"""
+    with access.connect() as db:
+        db.execute("UPDATE departments SET corpus_name=? WHERE id=?", (corpus_name, department_id))

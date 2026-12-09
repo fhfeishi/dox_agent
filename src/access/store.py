@@ -242,16 +242,24 @@ class AccessStore:
                              (section_id, department_id)).fetchone()
         return row[0] if row else section_type(department_id, section_id)
 
-    def add_department(self, name: str, corpus_name: str, *, actor: str) -> dict:
+    def add_department(self, name: str, corpus_name: str, *, actor: str,
+                       sections: list[tuple[str, str]] | None = None) -> dict:
+        """建部门同时把科室建齐。
+
+        ``sections`` 是 ``[(名称, 类型)]``；不给就建默认的 4 技术 + 1 宣传管理。
+        科室名会写进 ``doc_labels.section_id`` 指向的记录、水印模板和可见性判定，占位名一旦
+        落进标签，改名只改显示、不改历史——所以建部门时能一次填对就别事后改。
+        """
         department_id = "d-" + secrets.token_hex(3)
+        planned = sections or ([(f"技术科室{i}", "tech") for i in range(1, 5)] + [("宣传管理科", "publicity")])
         with self.connect() as db:
             db.execute("INSERT INTO departments VALUES (?,?,?)", (department_id, name.strip(), corpus_name.strip()))
-            for section_id, section_name, kind in (
-                    [(f"{department_id}-t{i}", f"技术科室{i}", "tech") for i in range(1, 5)]
-                    + [(f"{department_id}-p", "宣传管理科", "publicity")]):
-                db.execute("INSERT INTO sections VALUES (?,?,?,?,1)", (section_id, department_id, section_name, kind))
+            for index, (section_name, kind) in enumerate(planned):
+                suffix = "p" if kind == "publicity" else f"t{index + 1}"
+                db.execute("INSERT INTO sections VALUES (?,?,?,?,1)",
+                           (f"{department_id}-{suffix}", department_id, section_name.strip(), kind))
         self.audit(actor, "org_add", "department", department_id, "created",
-                   {"name": name, "corpus": corpus_name})
+                   {"name": name, "corpus": corpus_name, "sections": [n for n, _ in planned]})
         return {"id": department_id}
 
     def rename_department(self, department_id: str, name: str, *, actor: str) -> None:
@@ -378,9 +386,13 @@ class AccessStore:
 
     def set_label(self, doc_id: str, *, department_id: str, section_id: str, classified: bool,
                   actor: str, reason: str = "") -> dict:
-        if department_id not in DEPARTMENTS:
+        with self.connect() as db:
+            known_department = db.execute("SELECT 1 FROM departments WHERE id=?", (department_id,)).fetchone()
+            known_section = db.execute(
+                "SELECT 1 FROM sections WHERE id=? AND department_id=?", (section_id, department_id)).fetchone()
+        if known_department is None:
             raise ValueError("未知部门")
-        if section_id not in {sid for sid, _, _ in SECTIONS[department_id]}:
+        if known_section is None:
             raise ValueError("未知科室")
         now = _now()
         with self.connect() as db:

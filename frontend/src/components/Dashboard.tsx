@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
-import { fetchLibraryOverview, type LibraryOverview } from "../api";
+import { fetchIssues, fetchLibraryOverview, type LibraryOverview } from "../api";
 import { useAuth } from "../auth";
 import { useApp } from "../store";
 
@@ -58,10 +58,12 @@ export function LeaderDashboard() {
 
 export function HandlerDashboard() {
   const overview = useQuery({ queryKey: ["dashboard", "libraries"], queryFn: ({ signal }) => fetchLibraryOverview(signal), staleTime: 120_000 });
+  const issues = useQuery({ queryKey: ["dashboard", "issues"], queryFn: ({ signal }) => fetchIssues("open", signal), staleTime: 60_000 });
   const rows = overview.data ?? [];
   const ready = Boolean(overview.data);
   return <Shell title="资料维护" note="本科室范围内">
     <Row tiles={[
+      { label: "待处理资料问题", value: issues.data ? `${issues.data.issues.length} 个` : "暂无", hint: "成员上报的标注 / 解析 / 内容问题" },
       { label: "身份待确认", value: ready ? `${sum(rows, (r) => r.pending_identity || 0)} 个` : "暂无", hint: "项目名/批准号待核对" },
       { label: "谱系未归入", value: ready ? `${sum(rows, (r) => r.lineage?.unplaced || 0)} 条` : "暂无", hint: "技术条目未进体系" },
       { label: "四维待更新", value: ready ? `${sum(rows, (r) => r.index?.stale_docs || 0)} 份` : "暂无", hint: "整理结果已过期" },

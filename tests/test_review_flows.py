@@ -224,8 +224,8 @@ def test_two_material_tasks_are_independent_and_keep_program_findings(tmp_path, 
         assert professional["request"]["kind"] == "professional"
         assert professional["technical"]["cards"] and not professional["findings"]
         assert professional["technical"]["cards"][0]["quote"]
-        assert client.get("/api/review/runs/" + professional["id"] + "/export/docx").status_code == 200
-        assert client.get("/api/review/runs/" + with_sheet["id"] + "/export/docx").status_code == 200
+        assert client.get("/api/review/runs/" + professional["id"] + "/export/pdf").status_code == 200
+        assert client.get("/api/review/runs/" + with_sheet["id"] + "/export/pdf").status_code == 200
         assert professional["technical"]["local_matches"] == 0
         assert "资料" in professional["reader_report"]["summary"] or professional["technical"]["summary"]
 

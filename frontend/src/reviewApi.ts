@@ -381,7 +381,7 @@ export function fetchReviewRun(id: string): Promise<ReviewRun> {
 }
 export const reviewDocumentFileUrl = (id: string) => `/api/review/documents/${encodeURIComponent(id)}/file`;
 export const reviewGuidelineFileUrl = (id: string) => `/api/review/guidelines/${encodeURIComponent(id)}/file`;
-export const reviewExportUrl = (id: string, kind: "docx" | "json") =>
+export const reviewExportUrl = (id: string, kind: "pdf" | "json") =>
   `/api/review/runs/${encodeURIComponent(id)}/export/${kind}`;
 
 export const REVIEW_SOURCE_LABEL: Record<string, string> = { builtin: "内置示例", manual: "网页建立", upload: "上传提取" };

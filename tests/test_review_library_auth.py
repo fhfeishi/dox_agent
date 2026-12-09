@@ -30,11 +30,14 @@ def bench(tmp_path_factory):
 def make_run(run_id: str, owner: str, *, status: str = "completed") -> dict:
     """A finished review run written straight into the review store, owned by ``owner``."""
     run = {"id": run_id, "created_at": review_storage.now(), "created_by": owner, "status": status,
-           "stage": 3, "stage_label": "已完成", "request": {"corpus_ids": [], "evidence_ids": []},
-           "rule": {"id": "r1", "title": "预审规则", "checks": []}, "document": {"id": "d1", "title": "申请书"},
+           "stage": 3, "stage_label": "已完成",
+           "request": {"kind": "formal", "corpus_ids": [], "evidence_ids": []},
+           "rule": {"id": "r1", "name": "预审规则", "version": 1, "scope_note": "", "checks": []},
+           "document": {"id": "d1", "kind": "docx", "filename": "申请书.docx",
+                        "metadata": {"title": "申请书"}},
            "information_sheet": None, "findings": [], "mappings": {"revision": 0, "rows": []},
            "evidence_selection": {"corpus_ids": [], "evidence_ids": []}, "source_locations": [],
-           "input_versions": [], "technical": {"cards": []}}
+           "input_versions": [], "technical": {"summary": "本次未执行专业技术评议。", "cards": [], "coverage": [], "evidence": []}}
     return review_storage.save("run", run)
 
 
@@ -45,12 +48,12 @@ def test_review_run_read_and_export_enforce_owner(bench):
     # The author reads their own run and exports it.
     login(client, "user")
     assert client.get("/api/review/runs/run-user").status_code == 200
-    assert client.get("/api/review/runs/run-user/export/json").status_code == 200
+    assert client.get("/api/review/runs/run-user/export/pdf").status_code == 200
     # Another ordinary account cannot read it, and an administrator cannot either (it has an author).
     for name in ("admin", "owner"):
         login(client, name)
         assert client.get("/api/review/runs/run-user").status_code == 403, name
-        assert client.get("/api/review/runs/run-user/export/json").status_code == 403, name
+        assert client.get("/api/review/runs/run-user/export/pdf").status_code == 403, name
     # The administrator's own run stays theirs.
     login(client, "admin")
     assert client.get("/api/review/runs/run-admin").status_code == 200
@@ -73,14 +76,14 @@ def test_denied_review_export_creates_no_files(bench):
     make_run("run-files", "user")
     output = review_storage.DATA / "reports" / "run-files"
     login(client, "admin")
-    assert client.get("/api/review/runs/run-files/export/json").status_code == 403
-    assert client.get("/api/review/runs/run-files/export/docx").status_code == 403
+    assert client.get("/api/review/runs/run-files/export/pdf").status_code == 403
     # Authorisation runs before the directory is made, so nothing was left behind.
     assert not output.exists()
-    # The author's own export does create the file, which shows the check is not simply blocking.
+    # The author's own export succeeds, which shows the check is not simply blocking.
     login(client, "user")
-    assert client.get("/api/review/runs/run-files/export/json").status_code == 200
-    assert (output / "report.json").is_file()
+    exported = client.get("/api/review/runs/run-files/export/pdf")
+    assert exported.status_code == 200
+    assert exported.content[:4] == b"%PDF"
 
 
 def test_target_job_requires_personal_corpus_access(bench):

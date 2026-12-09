@@ -13,10 +13,11 @@ import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
 from ..access.request import profile as profile_of
@@ -28,7 +29,6 @@ from ..export import ExportJob, Kind, build
 from . import audit, guidelines, metadata, sections, templates
 from . import storage as db
 from .download import stamped
-from .export import export_report
 from .model_client import Client, ModelError, config, model_configured
 from .models import (
     AppliedChoice,
@@ -41,6 +41,7 @@ from .models import (
 )
 from .parser import parse_document
 from .presentation import LEVELS, present_report, suggestion_level
+from .report_markdown import export_markdown
 from .research import redact, search_crossref
 from .scope import retrieval_title, review_scope
 
@@ -159,7 +160,7 @@ def start_metadata(id):
         revision = doc.get("metadata_revision", 0)
         doc["metadata_extraction"] = {"status": "running", "method": "model", "stage_label": "等待模型读取申请书"}
         db.save("document", doc)
-        _metadata_futures[id] = metadata_executor.submit(extract_document_metadata, id, revision)
+        _metadata_futures[id] = metadata_executor.submit(copy_context().run, extract_document_metadata, id, revision)
     return public_doc(require("document", id))
 
 
@@ -699,8 +700,9 @@ def new_run(req: ReviewRequest, request: Request):
         if sum(r["status"] in ("queued", "running") for r in db.all_items("run")) >= 20:
             raise HTTPException(429, "任务队列已满，请稍后再提交")
         db.save("run", run)
-        executor.submit(run_review, ident, bundle, rule, data, items, request.app.state.settings,
-                        getattr(request.app.state, "access", None))
+        context = copy_context()
+        executor.submit(context.run, run_review, ident, bundle, rule, data, items,
+                        request.app.state.settings, getattr(request.app.state, "access", None))
     return run
 
 
@@ -749,30 +751,22 @@ def run(id: str, request: Request):
     return present_report(readable_run(id, request))
 
 
-@router.get("/runs/{id}/export/{kind}")
-def download(id: str, kind: str, request: Request):
+@router.get("/runs/{id}/export/pdf")
+def download(id: str, request: Request):
+    """形式审查与专业审查共用这一个出口：Markdown 直出，统一渲染 PDF 并加水印。"""
     run = readable_run(id, request)
     if run["status"] != "completed":
         raise HTTPException(409, "审核尚未完成。")
-    output = db.DATA / "reports" / id
-    output.mkdir(parents=True, exist_ok=True)
-    if kind == "docx":
-        path = export_report(run, output / "report.docx")
-        profile = profile_of(request.app, request)
-        current = access_store_of(request.app)
-        job = ExportJob(kind=Kind.DOCUMENT, profile=profile, title="申请书预审报告",
-                        data=path.read_bytes(), suffix=".docx",
-                        template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
-                        style=current.watermark()["style"] if current else None)
-        try:
-            result = build(job)
-        except ValueError as exc:
-            raise HTTPException(415, "审核报告无法转为 PDF，已拒绝导出") from exc
-        if current and profile:
-            current.audit(profile.username, "review_export", "review", id, "pdf")
-        return Response(result.data, media_type=result.media_type, headers=result.headers)
-    if kind == "json":
-        path = output / "report.json"
-        path.write_text(json.dumps(run, ensure_ascii=False, indent=2), encoding="utf-8")
-        return FileResponse(path, filename="审核结果.json")
-    raise HTTPException(404, "不支持该导出格式。")
+    profile = profile_of(request.app, request)
+    current = access_store_of(request.app)
+    job = ExportJob(kind=Kind.MARKDOWN, profile=profile, title="申请书预审报告",
+                    markdown=export_markdown(run),
+                    template=current.watermark()["template"] if current else DEFAULT_TEMPLATE,
+                    style=current.watermark()["style"] if current else None)
+    try:
+        result = build(job)
+    except ValueError as exc:
+        raise HTTPException(415, "审核报告无法转为 PDF，已拒绝导出") from exc
+    if current and profile:
+        current.audit(profile.username, "review_export", "review", id, "pdf")
+    return Response(result.data, media_type=result.media_type, headers=result.headers)

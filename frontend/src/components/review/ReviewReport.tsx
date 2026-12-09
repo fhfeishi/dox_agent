@@ -169,7 +169,7 @@ export function ReviewRunPage() {
           <span>生成：{localTime(run.created_at)}</span><details><summary className="cursor-pointer">生成人</summary>{run.created_by || "未记录"}</details>
         </div>
         <div className="mt-4 flex flex-wrap gap-4 text-body text-[var(--primary)]">
-          {run.status === "completed" ? <a href={reviewExportUrl(run.id, "docx")}>下载 Word 报告</a> : null}
+          {run.status === "completed" ? <a href={reviewExportUrl(run.id, "pdf")}>下载 PDF 报告</a> : null}
           <button type="button" className="hover:underline" onClick={() => showInspector({ kind: "review-source", fileId: doc.id, page: 1, title: doc.filename })}>查看原申请书</button>
           <Link to={"/review/" + (formal ? "professional" : "formal") + "?proposal=" + encodeURIComponent(doc.id) + (run.information_sheet ? "&sheet=" + encodeURIComponent(run.information_sheet.id) : "")}>使用这些材料开展{formal ? "专业审查" : "形式审查"}</Link>
         </div>

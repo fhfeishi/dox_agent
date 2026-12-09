@@ -35,7 +35,8 @@ export function UserMenu() {
       className="grid size-8 place-items-center rounded-full bg-[var(--primary)] text-body font-semibold text-white hover:opacity-90">
       {username.slice(0, 1).toUpperCase()}
     </button>
-    {open ? <div role="menu" aria-label="账户菜单" className="fixed top-[52px] right-3 z-[90] w-[280px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-2 shadow-xl">
+    {open ? <div role="menu" aria-label="账户菜单"
+      className="fixed top-[52px] right-3 z-[90] w-[280px] max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-2 shadow-xl">
       <div className="border-b border-[var(--hairline)] pb-2">
         <UserCard onOpenRequests={() => { setOpen(false); setMine(true); }}
           footer={(card) => <IdentityMenu current={username} adminRole={card.admin_role} />} />

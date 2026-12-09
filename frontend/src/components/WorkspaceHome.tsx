@@ -130,7 +130,7 @@ function WorkHome() {
               <span className="shrink-0 text-caption tabular-nums text-[var(--steel)]">{c.indexed_count?.toLocaleString() ?? "—"} 份</span>
             </button></li>)}</ul>}
           <div className="mt-4 border-t border-[var(--line-cool-soft)] pt-4 text-caption leading-6 text-[var(--steel)]">按可检索文件份数展示，未作跨库去重。
-            {can("view_overview_build") || can("view_overview_domains") ? <Link to={can("view_overview_build") ? "/overview/build" : "/overview/domains"} className="mt-2 block text-[var(--link)] hover:underline">进入概览，了解资料建设与领域分布 →</Link> : null}</div>
+            <Link to="/overview/build" className="mt-2 block text-[var(--link)] hover:underline">进入概览，了解资料建设与领域分布 →</Link></div>
         </section>}
       </div>
       <MyWorkSection />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../auth";
 import { buildBoard, buildMatrix, libraryInsights, tierOf } from "../briefing";
@@ -29,7 +29,7 @@ const VIEWS: { key: View; label: string; admin?: boolean }[] = [{ key: "panorama
 
 export function Overview() {
   const { area: requestedArea = "build" } = useParams();
-  const { capabilities, can } = useAuth();
+  const { can } = useAuth();
   const { corpora, corporaLoaded, corporaError, refreshCorpora } = useApp();
   const { showInspector } = useLayout();
   const [search, setSearch] = useSearchParams();
@@ -45,8 +45,6 @@ export function Overview() {
     for (const [key, v] of Object.entries(next)) { if (v) value.set(key, v); else value.delete(key); }
     return value;
   }, { replace: true });
-  if (area === "build" && !capabilities.includes("view_overview_build"))
-    return <Navigate to="/overview/domains" replace />;
   if (area === "domains" && (corporaError || !corporaLoaded)) return <main className="min-h-0 flex-1 overflow-y-auto p-8">
     {corporaError ? <div role="alert" className="flex items-center gap-3 text-body text-[var(--red)]">
       <span>{CORPORA_COPY.error}：{corporaError}</span><Button size="sm" variant="ghost" onClick={refreshCorpora}>{CORPORA_COPY.retry}</Button>

@@ -41,7 +41,7 @@ export const REVIEW_PAGES: NavPage[] = [
 export const NAV: NavEntry[] = [
   { key: "home", label: TERMS.home.name, to: "/home", hint: "开始工作、我的工作、最近报告", roles: ALL },
   { key: "overview", label: TERMS.overview.name, roles: ALL,
-    pages: [{ to: "/overview/build", label: TERMS.build.name, requires: "view_overview_build" },
+    pages: [{ to: "/overview/build", label: TERMS.build.name },
             { to: "/overview/domains", label: TERMS.domains.name, requires: "view_overview_domains" }] },
   { key: "library", label: TERMS.library.name, to: "/library", roles: ALL,
     card: { title: TERMS.libraryBrowse.name, text: "按领域浏览项目资料与原文", to: "/library", icon: "library", accent: "var(--area-library)" } },

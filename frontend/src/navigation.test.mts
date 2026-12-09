@@ -43,13 +43,12 @@ test('the folded menu and the 首页 cards hold the same entries as the bar', ()
         .map((entry) => entry.label));
     assert.deepEqual(workCards(role, CAPS[role]).map((card) => card.title), ['资料查阅', '存量分析', '资料审查', '情报分析']);
   }
-  // 2026-12-04: 概览 is open to all, but 资料库建设 needs view_overview_build — a plain member
-  // gets 领域分析 only, while an administrator gets both.
+  // 2026-12-09: 资料库建设 opened to everyone — both pages show for every account.
   const pagesOf = (role: 'admin' | 'user') => {
     const entry = foldedFor(role, CAPS[role]).find((item) => item.label === '概览');
     return entry && 'children' in entry ? entry.children.map((page) => page.label) : [];
   };
-  assert.deepEqual(pagesOf('user'), ['领域分析']);
+  assert.deepEqual(pagesOf('user'), ['资料库建设', '领域分析']);
   assert.deepEqual(pagesOf('admin'), ['资料库建设', '领域分析']);
 });
 

@@ -133,7 +133,7 @@ CAPABILITIES: dict[str, str] = {
 
 _EVERYONE = (
     "browse_library", "run_analysis", "run_review", "run_intelligence",
-    "view_overview_domains", "report_document_issue",
+    "view_overview_domains", "view_overview_build", "report_document_issue",
 )
 
 
@@ -143,7 +143,7 @@ def capabilities(profile: "Profile") -> list[str]:
         return []
     granted = set(_EVERYONE)
     if profile.is_admin:
-        granted |= {"view_overview_build", "ingest_corpus", "audit_experts"}
+        granted |= {"ingest_corpus", "audit_experts"}
         if profile.admin_role == "sys":
             granted.add("manage_system")
         elif profile.admin_role == "aut":

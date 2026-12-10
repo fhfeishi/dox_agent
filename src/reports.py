@@ -47,7 +47,6 @@ def _label_and_value(cell: str) -> tuple[str, str] | None:
 
 
 def report_category(markdown: str) -> tuple[str | None, str]:
-    """Read the explicit fund category from the header; conflicting labels stay ambiguous."""
     values: list[str] = []
     title_block_started = False
     title_block_open = False
@@ -91,7 +90,6 @@ def project_period(origin: str) -> tuple[int | None, int | None]:
 
 
 def review_segments(markdown: str, max_chars: int = 6000) -> list[tuple[int, int, str]]:
-    """Cover parsed text by section, splitting oversized sections without dropping chars."""
     boundaries = sorted({0, len(markdown), *[match.start() for match in
                                            re.finditer(r"(?m)^#{1,6}\s", markdown)]})
     pieces = []
@@ -214,13 +212,7 @@ async def generate_markdown(knowledge, settings, params: dict, *, llm=None,
                             task_definition: dict | None = None,
                             visible_sources: list[dict] | None = None,
                             expert_block: str | None = None) -> str:
-    """Generate report Markdown from the selected reports and the template instruction.
-
-    ``template_content`` lets a published custom template's Markdown replace the built-in
-    structure; variables already substituted by the caller. ``params["hierarchy_record"]`` is the
-    library's stored scene hierarchy (需求 §17 R-SCN-07); the server renders it from that frozen
-    record and replaces the key with a small snapshot, so the model never rewrites it.
-    """
+    """Generate report Markdown from the selected reports and the template instruction."""
     hierarchy_record = params.pop("hierarchy_record", None)
     template_id = params["template_id"]
     report_task_type = "intelligence" if str(template_id).startswith("intelligence") else "report"

@@ -1,9 +1,4 @@
-"""审查报告正文：Markdown 直出，再交给统一导出管线渲染 PDF 并加水印。
-
-2026-12-09 之前这条路径先构造 DOCX、再 docx→markdown→PDF 两次转换，排版有损：
-时间戳原样带出 `2026-12-08T02:22:50.347413+00:00`，句子被拦腰折断。改为直接产出
-Markdown，一次渲染，格式由 PDF 渲染器统一控制。
-"""
+"""审查报告正文：Markdown 直出，再交给统一导出管线渲染 PDF 并加水印。"""
 
 from datetime import datetime
 
@@ -14,7 +9,6 @@ LEVEL_TAG = {"high": "高", "medium": "中", "low": "低"}
 
 
 def _when(value: str) -> str:
-    """ISO 时间 → 2026-12-08 10:22（本地时区），解析不了就原样返回。"""
     try:
         return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d %H:%M")
     except (ValueError, AttributeError):

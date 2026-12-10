@@ -1,9 +1,4 @@
-"""形式审查 API：/api/review/* 前缀挂载，与既有接口语义隔离。
-
-删减说明（2026-09-29 裁决）：删除 /documents/sample 样例端点、use_model=false 独立程序
-核对路径、local_review 关键词本地评议；TrustedHost/Origin 与静态托管由主应用提供。
-存储初始化与中断任务恢复由 init_storage() 在主应用 lifespan 中调用。
-"""
+"""形式审查 API：/api/review/* 前缀挂载，与既有接口语义隔离。"""
 from __future__ import annotations
 
 import hashlib
@@ -314,9 +309,6 @@ def save_rule(rule: RulePack, request: Request):
 
 @router.delete("/rules/{id}")
 def delete_rule(id: str, request: Request):
-    """删除 a template (query 2026-1014 1737): it leaves the list and the workbench; reviews already run
-    keep the version they used. Built-in templates are read only; a shared template is the
-    administrator's to delete, an account's own template that account's (D-20261028-1)."""
     rule = visible_rule(id, request)
     if id.startswith("builtin-") or rule.get("source_kind") == "builtin":
         raise HTTPException(403, "内置模版不能删除。")
@@ -328,9 +320,6 @@ def delete_rule(id: str, request: Request):
 
 
 def applied_rules():
-    """The template each review kind starts from (query 2026-1021 1629 应用): set by an administrator
-    for everyone. A choice that is no longer usable — deleted, back to draft, or another kind — reads
-    as none, so the workbench falls back to the built-in template instead of offering a broken one."""
     stored = db.get("applied", "default") or {}
     result = {}
     for kind in ("formal", "professional"):
@@ -346,8 +335,6 @@ def applied():
 
 @router.put("/applied", dependencies=ADMIN_ONLY)
 def apply_rule(choice: AppliedChoice):
-    """应用 / 不应用: from now on new reviews of this kind start with the template; reviews already
-    run keep the version they used. ``rule_id`` null returns the kind to the built-in template."""
     if choice.rule_id:
         rule = require("rule", choice.rule_id)
         if rule.get("kind") != choice.kind:
@@ -462,8 +449,6 @@ def evidence():
 
 @router.post("/evidence/upload")
 async def upload_evidence(file: UploadFile = File(...), published: str = Form(""), title: str = Form("")):
-    """A local document as evidence (query 2026-1013 1520): the client network is restricted, so
-    local files come first. Its extracted text is what the reviewer model reads."""
     from datetime import date
     if published:
         try:
@@ -725,19 +710,11 @@ def _list_row(run: dict) -> dict:
 
 @router.get("/runs")
 def runs(request: Request, scope: str = "mine"):
-    """The signed-in account's reviews (query 2026-1023 1044), see auth.visible_owners."""
     owners = visible_owners(request, scope)
     return [_list_row(r) for r in db.all_items("run") if owners is None or (r.get("created_by") or "") in owners]
 
 
 def readable_run(id: str, request: Request) -> dict:
-    """A review run after authorisation (High#2, 2026-11-05).
-
-    ``require`` only answers "does this record exist"; it is shared with rules, documents and
-    templates, whose visibility differs, so it is deliberately left alone. A run is readable by the
-    account recorded on it or by an administrator, and a run from before authorship was recorded
-    belongs to the administrator — the same ownerless rule the rest of the application follows.
-    """
     run = require("run", id)
     username, role = request.state.user[:2]
     owner = run.get("created_by") or ""

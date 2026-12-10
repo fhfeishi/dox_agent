@@ -1,8 +1,3 @@
-"""Permission state for phase 1: profiles, document labels, grants, requests, audit.
-
-Kept in its own SQLite file next to the accounts so the two migrations never fight over one
-``user_version``. Every decision is made here and nowhere else — routes ask, they do not judge.
-"""
 
 import hashlib
 import json
@@ -15,10 +10,7 @@ from .model import CORPUS_DEPARTMENTS, DEPARTMENTS, SECTIONS, Profile, section_t
 
 
 def _drop_compression(db):
-    """删掉 doc_labels.compression（旧库才有）。
-
-    迁移要能重复执行：列不存在时直接跳过，手改过库的机器不会卡在「no such column」。
-    """
+    """删掉 doc_labels.compression（旧库才有）。"""
     columns = {row[1] for row in db.execute("PRAGMA table_info(doc_labels)")}
     if "compression" in columns:
         db.execute("ALTER TABLE doc_labels DROP COLUMN compression")
@@ -129,11 +121,7 @@ class AccessStore:
                        (key, value))
 
     def watermark(self) -> dict:
-        """水印配置：场景开关 + 文案模板 + 样式。下载/报告/审计强制开启，页图可关。
-
-        样式（字体/字号/角度/深浅/疏密）由 `normalize_style` 收口：老配置没有 style 字段时
-        直接落到默认值，不需要迁移。
-        """
+        """水印配置：场景开关 + 文案模板 + 样式。下载/报告/审计强制开启，页图可关。"""
         import json
 
         from .watermark import DEFAULT_STYLE, normalize_style
@@ -154,11 +142,7 @@ class AccessStore:
         return config
 
     def watermark_options(self) -> dict:
-        """ExportJob 需要的水印参数，一处取齐（设计 §7.7）。
-
-        三类水印各有配置，逐个 `watermark()["x"]` 取值既啰嗦又容易漏——漏掉 grant 就会让
-        含授权资料的报告退回纯身份水印，而这种错在界面上看不出来。
-        """
+        """ExportJob 需要的水印参数，一处取齐（设计 §7.7）。"""
         config = self.watermark()
         return {"template": config["template"], "style": config["style"],
                 "grant": config["grant"], "classified_config": config["classified"]}
@@ -244,12 +228,7 @@ class AccessStore:
 
     def add_department(self, name: str, corpus_name: str, *, actor: str,
                        sections: list[tuple[str, str]] | None = None) -> dict:
-        """建部门同时把科室建齐。
-
-        ``sections`` 是 ``[(名称, 类型)]``；不给就建默认的 4 技术 + 1 宣传管理。
-        科室名会写进 ``doc_labels.section_id`` 指向的记录、水印模板和可见性判定，占位名一旦
-        落进标签，改名只改显示、不改历史——所以建部门时能一次填对就别事后改。
-        """
+        """建部门同时把科室建齐。"""
         department_id = "d-" + secrets.token_hex(3)
         planned = sections or ([(f"技术科室{i}", "tech") for i in range(1, 5)] + [("宣传管理科", "publicity")])
         with self.connect() as db:
@@ -523,11 +502,7 @@ class AccessStore:
         return {doc_id for doc_id in doc_ids if self.readable(profile, doc_id)}
 
     def section_of(self, doc_ids: list[str]) -> dict[str, str | None]:
-        """每份资料归属的科室 id（没有标签的给 None）。
-
-        对话资料库要按科室收窄检索范围，得先知道每份资料在哪个科室。一次查完，不要
-        逐份去问——510 份时那是 510 次往返。
-        """
+        """每份资料归属的科室 id（没有标签的给 None）。"""
         if not doc_ids:
             return {}
         found: dict[str, str | None] = {}
@@ -541,11 +516,7 @@ class AccessStore:
         return {doc_id: found.get(doc_id) for doc_id in doc_ids}
 
     def has_labels(self) -> bool:
-        """是否已经有任何部门/科室标签。
-
-        ``readable()`` 对没有标签的文档一律返回 True（按"未登记即开放"处理），所以没有任何
-        标签时不存在越界，调用方可以不去枚举资料库里的文档——那一步很贵，空库上还会白读一遍。
-        """
+        """是否已经有任何部门/科室标签。"""
         with self.connect() as db:
             return db.execute("SELECT 1 FROM doc_labels LIMIT 1").fetchone() is not None
 
@@ -658,7 +629,6 @@ class AccessStore:
         return self.request(request_id)
 
     def renew_direct(self, request_id: str, *, actor: str, note: str = "") -> dict:
-        """Rolling renewal: push every granted doc to now + days, capped at 90 days from now."""
         item = self.request(request_id)
         if item["state"] != "granted":
             raise ValueError("只有已开通的申请可以续期")

@@ -1,9 +1,3 @@
-"""The dispatcher: one entry point for every export, and the only place that decides policy.
-
-A caller describes the export; ``build`` resolves the watermark, picks the renderer, writes the
-audit event and returns the bytes with their filename. Routes keep their own access check — this
-module never reads permissions, so an export cannot become a bypass.
-"""
 
 import asyncio
 from collections.abc import Callable

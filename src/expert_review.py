@@ -1,21 +1,3 @@
-"""After a task ends, one cheap model pass decides whether anything should be remembered.
-
-Modelled on Hermes Agent's ``agent/background_review.py``: when the work is over, a forked pass
-replays what happened and asks "should anything be saved?", writing straight to the store. It runs
-in the background, so a slow or failing review never delays or breaks the answer the person is
-reading.
-
-Two of Hermes' rules are load-bearing here, because a remembered line outlives the conversation
-that produced it:
-
-- save only what is grounded in this conversation — a message or a tool result that can be pointed
-  at; never infer traits, skill level or preferences from topic or tone;
-- never turn a one-off request into a standing preference unless the person marked it general
-  ("以后", "总是", "记住").
-
-The review is asked for JSON so a malformed reply is a parse error rather than a silently wrong
-write, and the store's own ``check_entry`` still runs on every entry it returns.
-"""
 
 import asyncio
 import json
@@ -64,16 +46,12 @@ def _existing(store: dict[str, list[str]]) -> str:
 
 
 def build_messages(question: str, answer: str, store: dict[str, list[str]]) -> list[dict]:
-    """The review's own two messages. The existing entries go in so a repeated lesson is merged
-    instead of appended a second time."""
     body = (f"这次任务：\n问题：{question}\n\n结果：{answer}\n\n"
             f"{_existing(store)}\n\n请判断有没有值得记住的内容。")
     return [{"role": "system", "content": REVIEW_PROMPT}, {"role": "user", "content": body}]
 
 
 def parse_reply(text: str) -> dict[str, list[str]]:
-    """The reply as two entry lists. Anything that is not the expected shape yields nothing —
-    a review that cannot be read must not guess at what to remember."""
     raw = (text or "").strip()
     if raw.startswith("```"):
         raw = raw.split("```")[1] if len(raw.split("```")) > 1 else raw
@@ -90,8 +68,6 @@ def parse_reply(text: str) -> dict[str, list[str]]:
 
 
 def apply(root: Path, owner_id: str, reply: dict[str, list[str]]) -> dict[str, int]:
-    """Write what the review returned, one entry at a time; one rejected entry does not stop the
-    rest. Returns how many entries were actually added, per store."""
     added = {"profile": 0, "practice": 0}
     for target, items in reply.items():
         for item in items:
@@ -104,8 +80,6 @@ def apply(root: Path, owner_id: str, reply: dict[str, list[str]]) -> dict[str, i
 
 
 async def run(root: Path, owner_id: str, question: str, answer: str, *, ask=None) -> dict[str, int]:
-    """Review one finished task. ``ask`` is the model call (messages -> reply text), injected so the
-    whole pass can be tested without a provider."""
     if ask is None:
         await asyncio.to_thread(record, root, owner_id, {"outcome": "not_configured", "added": {}})
         return {"profile": 0, "practice": 0}
@@ -126,8 +100,6 @@ STATUS_FILE = ".last_review.json"
 
 
 def record(root: Path, owner_id: str, result: dict) -> None:
-    """Remember the outcome of one pass. Best effort: a failure to write this must not fail a review
-    that already succeeded."""
     try:
         path = expert_memory.directory(root, owner_id) / STATUS_FILE
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -151,12 +123,6 @@ def _now() -> str:
 
 
 def model_asker(settings):
-    """A single cheap call for the review pass, or ``None`` when no model is configured.
-
-    The review reuses the project's review-model settings (``REVIEW_MODEL_*``, falling back to
-    ``MODEL_*``) rather than adding another knob: it is the same kind of low-stakes background call.
-    One call, no retries — a review that fails is simply a review that found nothing.
-    """
     from .review.model_client import config
 
     try:

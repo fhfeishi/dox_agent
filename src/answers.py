@@ -1,13 +1,3 @@
-"""Answers that outlive the page that asked for them (upgrade plan card B1; user, 2026-10-20).
-
-An answer is produced by its own task, not by the HTTP response: every server-sent event goes into the
-run's ``AnswerLog`` and each page that wants the answer *follows* the log from the start. Closing the
-page ends one follower and nothing else, so the answer keeps going and is there when the person comes
-back. Stopping is an explicit request (cancel), because leaving is no longer one.
-
-When the answer completes, its events, with the tokens joined into one, are kept with the run
-(``replay``). That lets a page come back after the in-memory log is gone, including after a restart.
-"""
 
 import asyncio
 import json
@@ -51,7 +41,6 @@ def event_name(chunk: str) -> str:
 
 
 def replay(chunks: list[str]) -> list[str]:
-    """The events of a finished answer with its tokens joined into one, in the first token's place."""
     tokens = [json.loads(chunk.split("data: ", 1)[1]).get("text", "") for chunk in chunks if event_name(chunk) == "token"]
     merged = f"event: token\ndata: {json.dumps({'text': ''.join(tokens)}, ensure_ascii=False)}\n\n"
     out, placed = [], False

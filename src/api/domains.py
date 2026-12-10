@@ -1,13 +1,3 @@
-"""研究领域全景 for 领域分析 (query 2026-1021 1629): every library as one research domain, in one read.
-
-Three sections read it:
-- the conclusions at the top: funding, technology items and mean maturity per domain.
-- 02 技术谱系总览: each domain's technology systems; ``/tree`` adds directions, themes and projects.
-- 03 缺口与机会: technologies the lineage review found uncovered, scene problems not yet solved, and
-  scene × system combinations the domain uses elsewhere but not in that scene.
-
-Everything is counted from stored records (project index, lineage, scene hierarchy, lineage blanks).
-"""
 
 from __future__ import annotations
 
@@ -49,7 +39,6 @@ def share(part: float, whole: float) -> float:
 
 
 def amount(project: dict, scope: str) -> float | None:
-    """The project's stated amount in 万元 for the scope, None when absent or conflicting."""
     if scope in (project.get("funding_conflicts") or []):
         return None
     for money in project.get("funding") or []:
@@ -71,7 +60,6 @@ def system_owner(tree: dict) -> dict[str, str]:
 
 
 def atlas_domain(info, library: dict, tree: dict, outputs: dict) -> dict:
-    """Project-level facts for 01, so every selected window/layer can deduplicate project IDs."""
     kinds = {"期刊论文", "会议论文", "专利", "奖励", "专著"}
     records = outputs.get("projects") or {}
     projects = [{"id": p["project_id"], "title": p.get("title") or p["project_id"],
@@ -197,14 +185,6 @@ def domain_payload(info, library: dict, tree: dict, scenes_record: dict, blanks:
 
 
 def lineage_tree(info, library: dict, tree: dict) -> dict:
-    """One library as 技术体系 → 研究方向 → 主题 → 项目, for 02's radial road map (query 2026-1022 1606).
-
-    Every level carries how many technology items it holds and their judged mean maturity; a theme
-    lists the projects its items came from, each with the highest maturity it reached there, the
-    items themselves (name, maturity, the model's stated basis) and the project's first document, so a
-    project node can say what it contributed and open its source (query 2026-1022 1706). Items the
-    lineage left unplaced stay in the tree as a separate 未归入体系 branch rather than disappearing.
-    """
     projects = {p["project_id"]: p for p in library["projects"]}
     items = tree.get("items") or {}
 
@@ -297,7 +277,6 @@ def install(app, ctx):
 
     @router.get("/api/domains/atlas")
     async def domains_atlas(request: Request):
-        """Read stored records only; project index and parsed outcome lists use their version caches."""
         domains = []
         for info in await asyncio.to_thread(scan_corpora, ctx.settings):
             if info.missing or not info.docs_count:

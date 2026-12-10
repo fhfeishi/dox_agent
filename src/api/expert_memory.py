@@ -1,15 +1,3 @@
-"""The expert memory's only reading surface: the administrator's page (2026-11-13).
-
-Admin-only, and still only ever that account's own text — the store's directory is built from the
-signed-in id, so there is no cross-account view. The reason for ``ADMIN_ONLY`` is the product rule
-rather than secrecy: the expert layer works in the background and ordinary accounts must not be
-asked to think about it, so the page (and the API behind it) belongs to the one role that audits
-the system. The review pass writes and every task loads through ``src.expert_memory`` directly, so
-a normal account's memory still accumulates and still takes effect with no route access at all.
-
-This replaces the fourteen-route seat/preference/candidate/skill API: with two bounded texts there
-is nothing to approve, no version to promote and no seat to choose.
-"""
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field

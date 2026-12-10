@@ -1,4 +1,3 @@
-"""Project identity precedes aggregation; derived rows never overwrite source evidence."""
 
 import hashlib
 import json
@@ -39,7 +38,6 @@ def _year(value: object) -> int | None:
 
 
 def _metadata_funding(facts: dict, doc: dict) -> list[dict]:
-    """Funding facts as index money rows; amount is never computed beyond an explicit unit."""
     out = []
     for item in facts.get("funding") or []:
         term = item.get("term")

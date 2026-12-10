@@ -21,7 +21,6 @@ class WebSnapshotStore:
 
     def save(self, doc, *, fetched_at: str | None = None, search: dict | None = None,
              created_by: str | None = None) -> dict:
-        """Persist one confirmed page. ``created_by`` is the signed-in account, never the client's."""
         parsed = urlsplit(doc.origin)
         url = urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path or "/", parsed.query, ""))
         content = doc.markdown or "\n\n".join(page.text for page in doc.pages)
@@ -49,8 +48,6 @@ class WebSnapshotStore:
         return self.get(snapshot_id).get("created_by", "")
 
     def owned_by(self, snapshot_id: str, username: str, *, admin: bool = False) -> bool:
-        """Whether ``username`` may use this snapshot: its author, or an administrator for an
-        ownerless page (the same rule every ownerless record follows)."""
         author = self.owner_of(snapshot_id)
         if not author:
             return admin

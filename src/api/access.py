@@ -165,8 +165,7 @@ def install(app, ctx):
 
     @router.get("/api/access/org")
     def org(request: Request):
-        """组织面板专用：含每个科室的精确文档数。只有系统管理员能看——8 份的科室报出「8」
-        接近点名（§10.2），业务账户不该拿到这个视图。"""
+        """组织面板专用：含每个科室的精确文档数。只有系统管理员能看——8 份的科室报出「8」"""
         if _profile(request).admin_role != "sys":
             raise HTTPException(403, "只有系统管理员可以查看组织与科室计数")
         return {"departments": store.org()}
@@ -393,11 +392,7 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/readable-sections")
     async def readable_sections(corpus_id: str, request: Request):
-        """某库各科室的「可读 / 共」份数（设计 §7.4）。
-
-        范围选择器按科室勾选，不逐份勾——510 份里逐份勾不可用。这里一次给出每个科室的
-        两个数字，界面据此显示「可读 90 / 90」或「可读 0 / 199  需申请」。
-        """
+        """某库各科室的「可读 / 共」份数（设计 §7.4）。"""
         profile = _profile(request)
         info = await asyncio.to_thread(ctx.find_corpus, corpus_id)
         if info is None or info.missing:
@@ -608,10 +603,7 @@ def install(app, ctx):
 
     @router.get("/api/access/models")
     def catalogue(request: Request):
-        """接入层清单（设计 §7.8）：有哪些模型、上下文多大、能否思考、强度有几级。
-
-        只管「接入了什么」，不出现「三类任务各用哪个」——那是用户自己的事。
-        """
+        """接入层清单（设计 §7.8）：有哪些模型、上下文多大、能否思考、强度有几级。"""
         from ..agent import providers
         profile = _profile(request)
         if "manage_system" not in capabilities(profile):
@@ -626,11 +618,7 @@ def install(app, ctx):
 
     @router.get("/api/access/my-models")
     def my_models(request: Request):
-        """我的模型（设计 §7.8）：三类任务各用哪个、开不开思考。
-
-        与「模型接入」分开：那边是管理员定的可用清单与能力，这边是每个用户自己的搭配。
-        没配过的任务回落到全局那份，所以用户不必三类都配一遍。
-        """
+        """我的模型（设计 §7.8）：三类任务各用哪个、开不开思考。"""
         from .. import task_models
         from ..agent import providers as catalogue
         profile = _profile(request)

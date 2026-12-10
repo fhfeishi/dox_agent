@@ -1,9 +1,4 @@
-"""DEV ONLY — ``GET /api/dev/accounts`` for the login-page account picker.
-
-The list is read from ``app.state.accounts`` and ``app.state.access``, the same stores the
-administrator console uses, so a new or disabled account shows up without a second roster.
-Never returns a password, salt, digest or creation time.
-"""
+"""DEV ONLY — ``GET /api/dev/accounts`` for the login-page account picker."""
 
 import hashlib
 
@@ -14,7 +9,6 @@ from .flag import enabled
 
 
 def slug(username: str) -> str:
-    """Stable subdomain label for one account: same username always gives the same address."""
     return "w-" + hashlib.sha1(username.encode("utf-8")).hexdigest()[:6]
 
 

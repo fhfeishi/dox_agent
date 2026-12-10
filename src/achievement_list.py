@@ -1,9 +1,3 @@
-"""成果板块 (query 2026-1009 ④): parse each report's own “成果列表” section.
-
-Outcomes extracted from abstracts are single sentences; the report's achievement list is the
-authoritative record of papers, patents, awards and monographs. Parsing it is deterministic, so
-the counts and titles shown are exactly what the report lists.
-"""
 
 from __future__ import annotations
 
@@ -15,7 +9,6 @@ ITEM = re.compile(r"^\d+\.\s*\[(?P<type>[^\]]{1,12})\]\s*(?P<title>.+?)(?:\s+—
 
 
 def parse(markdown: str) -> dict | None:
-    """``None`` when the report has no achievement list (e.g. a PDF without that section)."""
     match = SECTION.search(markdown)
     if not match:
         return None
@@ -40,7 +33,6 @@ def _cached(corpus_id: str, doc_id: str, version: str, read) -> dict | None:
 
 
 def library_outputs(corpus_id: str, library: dict, knowledge) -> dict:
-    """Per project: the parsed list of its first file that has one, with the file it came from."""
     projects: dict[str, dict] = {}
     files = listed = 0
     for project in library.get("projects", []):

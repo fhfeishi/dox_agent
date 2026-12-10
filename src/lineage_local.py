@@ -1,18 +1,3 @@
-"""本地谱系归类：不调模型，把新条目归进已有的谱系树（2026-12-04）。
-
-背景：`lineage.synthesize` 要两次模型调用（先建框架，再分批归类）。框架（9 个类目、8 个
-应用领域、6 个阶段）是稳定的，一年也未必变一次；真正需要随资料增长而更新的只有「新条目
-该挂在哪个主题下」。
-
-所以这里只做归类，不重建框架：
-
-1. 从已有 `lineage.json` 读出全部「类目 → 技术方向 → 主题」路径与它们的条目文字；
-2. 给每个主题算一份关键词画像（该主题下已有条目的字词）；
-3. 新条目按关键词重合度找最像的主题；找不到像的进「未归入体系的条目」，不硬塞；
-4. 成熟度与阶段也按同样的办法从邻居借——邻居都是同一主题的条目，语义相近。
-
-结果与模型路径同形状，`generated_at` 与 `method` 标明是本地归类，界面能区分来源。
-"""
 
 from __future__ import annotations
 
@@ -79,11 +64,7 @@ def _profile(paths: list[dict], placed: dict[str, dict]) -> list[dict]:
 
 
 def _ranker(paths: list[dict]):
-    """BM25 语料与打分器；语料是每个主题的条目文字。
-
-    用 BM25 而不是自己算 TF-IDF：项目已经依赖 rank-bm25，它的词频饱和与长度归一化正是
-    这里要的——主题越大越不该因为词多而占便宜。
-    """
+    """BM25 语料与打分器；语料是每个主题的条目文字。"""
     from rank_bm25 import BM25Plus
     corpus = [_words(path["text"]) or Counter({"_empty_": 1}) for path in paths]
     bags = [{word: count for word, count in bag.items()} for bag in corpus]
@@ -114,10 +95,7 @@ def _stage(text: str, stages: list[str]) -> str:
 
 
 def place(record: dict, entries: list[dict], threshold: float = 0.18) -> dict:
-    """把 ``entries`` 归进 ``record`` 的树里，返回新的 record。
-
-    只在原有路径上加条目，不新建类目或主题——框架是评审过的，本地规则没有资格改它。
-    """
+    """把 ``entries`` 归进 ``record`` 的树里，返回新的 record。"""
     tree = copy.deepcopy(record.get("categories") or [])
     placed = dict(record.get("items") or {})
     fields = [f.get("name", "") for f in record.get("fields") or []]

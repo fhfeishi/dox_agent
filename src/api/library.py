@@ -66,11 +66,7 @@ def install(app, ctx):
     router = APIRouter()
 
     def corpus_counts(info: CorpusInfo) -> dict:
-        """KM-S2: lightweight file counts for the overview card (read-only, never parses).
-        ``indexed_count`` is the searchable document count; ``source_count`` is what currently
-        sits in ``source/``. A source file is pending when the manifest has not indexed it (new or
-        removed); a manifest parse error is counted separately so the card can distinguish the two.
-        """
+        """KM-S2: lightweight file counts for the overview card (read-only, never parses)."""
         if info.missing or not info.source_dir.is_dir():
             on_disk: dict[str, Path] = {}
         else:
@@ -121,7 +117,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/route")
     async def route_corpus(q: str = Query(min_length=1, max_length=2000)):
-        """query 2026-1013 1520: libraries ranked by how well their own terms match a question."""
         from ..corpus_route import rank
         items = await asyncio.to_thread(scan_corpora, settings)
         return await asyncio.to_thread(rank, q, items)
@@ -216,7 +211,6 @@ def install(app, ctx):
 
     @router.put("/api/corpora/{corpus_id}/description", dependencies=ADMIN_ONLY)
     async def set_corpus_description(request: Request, corpus_id: str, payload: CorpusDescription):
-        """W2: user-editable short note, separate from the directory name (which stays canonical)."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
@@ -240,7 +234,6 @@ def install(app, ctx):
 
     @router.delete("/api/corpora/{corpus_id}", dependencies=ADMIN_ONLY)
     async def delete_corpus(corpus_id: str, purge_source: bool = False):
-        """K6: delete derived data by default; ``purge_source=true`` also removes source files."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
@@ -340,7 +333,6 @@ def install(app, ctx):
 
     @router.post("/api/corpora/{corpus_id}/ingest", status_code=202, dependencies=ADMIN_ONLY)
     async def corpus_ingest(request: Request, corpus_id: str, force: bool = False):
-        """H2/K13: import one corpus; ``force`` re-parses everything (e.g. after a parser change)."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
@@ -452,7 +444,6 @@ def install(app, ctx):
 
     @router.post("/api/corpora/{corpus_id}/facts", dependencies=ADMIN_ONLY, status_code=202)
     async def facts_extract(request: Request, corpus_id: str, payload: TargetExtractRequest):
-        """Extract project identity and funding facts (2026-11-09), separate from the four dimensions."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")
@@ -549,7 +540,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/files")
     async def corpus_files(request: Request, corpus_id: str):
-        """Source file status (and per-file readability) without creating an index database."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None: raise HTTPException(404, "资料库不存在")
         if info.missing:
@@ -590,7 +580,6 @@ def install(app, ctx):
     upload_rights = upload_rights_dependency(app, find_corpus)
     @router.post("/api/corpora/{corpus_id}/files", status_code=201, dependencies=[Depends(upload_rights)])
     async def upload_corpus_file(corpus_id: str, upload: UploadFile = File(...), relative_path: str | None = None):
-        """K7: stream an md/pdf/txt into ``source/`` then import incrementally (资料管理成员或管理员)."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None: raise HTTPException(404, "资料库不存在")
         name = safe_file_name(upload.filename or "")
@@ -747,7 +736,6 @@ def install(app, ctx):
 
     @router.get("/api/documents/{doc_id}/markdown")
     async def document_markdown(request: Request, doc_id: str, version: str | None = None, corpus: str | None = None):
-        """L1: parsed markdown body for rendering previews — no 300-char line splits or line windows."""
         require_doc_readable(app, request, doc_id)
         kn = await knowledge_for_request(corpus)
         try:

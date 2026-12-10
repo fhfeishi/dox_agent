@@ -1,8 +1,3 @@
-"""Personal libraries (D-20261027-1, D-20261028-2): an account's own named set of documents. A document
-is either a reference to one in a system library, which is never copied, or a file the owner uploaded.
-Each library keeps its uploads in its own small library (``mine-<id>``) under the owner's workspace
-directory, parsed and indexed like a system library, so previewing and asking work the same way.
-Only the owner sees, changes or deletes a personal library or its uploads."""
 
 import asyncio
 import hashlib
@@ -163,8 +158,6 @@ class PersonalLibraries:
 
 
 def workspace_dir(settings, owner: str) -> Path:
-    """The account's workspace (资料库数据接口 R2): ``<user_dir>/<account>/workspace``. A name that is not
-    a plain file name on every system gets a stable hashed folder instead."""
     safe = re.fullmatch(r"[\w-]+(\.[\w-]+)*", owner) is not None
     return Path(settings.user_dir) / (owner if safe else "u-" + hashlib.sha1(owner.encode()).hexdigest()[:12]) / "workspace"
 
@@ -178,8 +171,6 @@ def uploads_info(settings, owner: str, library: dict) -> CorpusInfo:
 
 
 def find_uploads(app, corpus_id: str) -> CorpusInfo | None:
-    """The uploads library behind ``mine-<id>``, for its owner only (the signed-in account of this request);
-    for anyone else it does not exist, wherever the id is used (documents, preview, asking)."""
     library_id = corpus_id[len(MINE):]
     store = app.state.personal_libraries
     owner_ = CURRENT_USER.get()
@@ -193,23 +184,18 @@ def owner(request: Request) -> str:
 
 
 def known_libraries(request: Request) -> dict[str, bool]:
-    """Library id → whether it is gone: the system libraries, and the uploads of this account's own
-    personal libraries."""
     known = {info.id: info.missing for info in scan_corpora(request.app.state.settings)}
     known.update({MINE + library["id"]: False for library in request.app.state.personal_libraries.list(owner(request))})
     return known
 
 
 def with_status(library: dict, known: dict[str, bool]) -> dict:
-    """Each reference says whether its library is still there; the document itself is checked
-    by the page, which reads that library's document list anyway."""
     refs = [{**ref, "library_missing": known.get(ref["corpus_id"], True)} for ref in library["refs"]]
     return {**library, "refs": refs, "corpus_ids": list(dict.fromkeys(ref["corpus_id"] for ref in library["refs"]))}
 
 
 @router.get("")
 def list_libraries(request: Request):
-    """The signed-in account's personal libraries, newest first, without their references."""
     return [{**{k: v for k, v in library.items() if k != "refs"}, "count": len(library["refs"]),
              "uploads": sum(ref["corpus_id"] == MINE + library["id"] for ref in library["refs"]),
              "corpus_ids": list(dict.fromkeys(ref["corpus_id"] for ref in library["refs"]))}
@@ -242,7 +228,6 @@ def create_library(payload: LibraryCreate, request: Request):
 
 @router.get("/{library_id}")
 def read_library(library_id: str, request: Request):
-    """The library, its references, and ``uploads``: files still waiting, being parsed, or that failed."""
     library = request.app.state.personal_libraries.get(owner(request), library_id)
     info = uploads_info(request.app.state.settings, owner(request), library)
     busy = request.app.state.jobs.busy("import", info.id)
@@ -251,14 +236,6 @@ def read_library(library_id: str, request: Request):
 
 @router.get("/{library_id}/analysis")
 async def library_analysis(library_id: str, request: Request):
-    """This task's picture, read only from stored records (2026-11-06).
-
-    Everything is scoped to the library's own documents: system references reuse the four-dimension
-    records and project rows already stored in the system libraries, uploads reuse their own
-    library. Nothing here calls a model, writes into a system library, or counts toward the
-    system-wide figures. ``/analysis`` never generates a hierarchical synthesis; that is a
-    separate, user-triggered step so a small scope cannot pass an inferred scheme as evidence.
-    """
     from .personal_analysis import analyze_library
 
     owner_name = owner(request)
@@ -272,8 +249,6 @@ async def library_analysis(library_id: str, request: Request):
 
 @router.patch("/{library_id}")
 async def change_library(library_id: str, change: LibraryChange, request: Request):
-    """Removing an uploaded document from the library it was uploaded to deletes the file too: it has no
-    other home. Removing a reference never touches the system library."""
     known = await asyncio.to_thread(known_libraries, request)
     if any(ref.corpus_id not in known for ref in change.add):
         raise HTTPException(422, "引用的资料库不存在")
@@ -328,7 +303,6 @@ def safe_upload_name(name: str) -> str:
 
 
 def source_files(info: CorpusInfo) -> dict[str, Path]:
-    """Uploaded files by name, oldest first (the order they are parsed in); unfinished writes excluded."""
     if not info.source_dir.is_dir():
         return {}
     files = [path for path in info.source_dir.iterdir() if path.is_file() and not path.name.startswith(".")]
@@ -340,8 +314,6 @@ def manifest(app, info: CorpusInfo) -> dict[str, dict]:
 
 
 def upload_states(app, info: CorpusInfo, busy: bool) -> list[dict]:
-    """Files not (yet) in the library: ``queued`` and ``parsing`` while the queue runs, ``failed`` with
-    the parser's reason. A failed file stays until the owner removes it, so it is not parsed again."""
     files = manifest(app, info)
     states, first = [], True
     for name in source_files(info):
@@ -355,9 +327,6 @@ def upload_states(app, info: CorpusInfo, busy: bool) -> list[dict]:
 
 
 def start_queue(app, owner_: str, library_id: str) -> None:
-    """Parse this library's waiting uploads one at a time (sharing the import lock with the system
-    libraries, so one MinerU runs at a time), adding each to the library as soon as it is indexed.
-    If a run is already going it picks the new file up; one that has just finished checks again."""
     store = app.state.personal_libraries
     info = uploads_info(app.state.settings, owner_, store.get(owner_, library_id))
     jobs = app.state.jobs
@@ -417,9 +386,6 @@ def add_ref(store, owner_: str, library_id: str, ref: Ref) -> None:
 
 @router.post("/{library_id}/files", status_code=202)
 async def upload_file(library_id: str, request: Request, upload: UploadFile = File(...)):
-    """Upload one file into a personal library. It is saved under the owner's workspace and queued;
-    parsing runs in the background and adds it to the library when done (``uploads`` on the library
-    shows where it is). A file with the same name is refused rather than replaced."""
     store = request.app.state.personal_libraries
     library = await asyncio.to_thread(store.get, owner(request), library_id)
     name = safe_upload_name(upload.filename or "")
@@ -453,7 +419,6 @@ async def upload_file(library_id: str, request: Request, upload: UploadFile = Fi
 
 @router.delete("/{library_id}/files/{name}")
 async def remove_failed_upload(library_id: str, name: str, request: Request):
-    """Remove an uploaded file that failed to parse (an indexed one is removed with the library's PATCH)."""
     library = await asyncio.to_thread(request.app.state.personal_libraries.get, owner(request), library_id)
     info = uploads_info(request.app.state.settings, owner(request), library)
     entry = (await asyncio.to_thread(manifest, request.app, info)).get(name)

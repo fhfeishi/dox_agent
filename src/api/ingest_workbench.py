@@ -1,14 +1,3 @@
-"""Parse workbench behind the 资料入库 page (2026-11-04).
-
-Everything here reads except one write: ``PUT .../parse/corrections`` saves a page's human correction
-into ``corrections.json`` next to ``cache.json``. That write touches no other file — no cache.json,
-no manifest, no SQLite row, no MinerU product — so a correction never republishes a document
-(decision A, 2026-11-04). The workbench exposes the real MinerU products already on disk
-(markdown/middle_json/images), the P0 quality facts, the per-document stage view and the correction
-overlay, so an operator can inspect a parse before deciding to publish. Legacy parsed directories
-(no ``cache.json``) are supported: quality is recomputed from the products, and a correction takes
-its source identity from the source file itself.
-"""
 
 from __future__ import annotations
 
@@ -49,12 +38,6 @@ DECORATIVE_TYPES = frozenset({"header", "footer", "page_number", "page_footnote"
 
 
 def _text_align(bbox: list[float] | None) -> str:
-    """Left, centre or right, read from the block's own box (2026-11-12 1036).
-
-    The parser records no alignment, but the box does: a title spanning 0.34–0.66 of the page is
-    centred, one ending at the right margin is right-aligned. A margin of 0.06 is wider than any
-    ordinary paragraph's left indent, so body text stays left.
-    """
     if not bbox:
         return "left"
     left, right = bbox[0], bbox[2]
@@ -66,11 +49,6 @@ def _text_align(bbox: list[float] | None) -> str:
 
 
 class CorrectionRequest(BaseModel):
-    """One page's correction: the text as the parse has it, and the text it should read as.
-
-    An empty ``before`` replaces the whole page: a page MinerU left blank has no text to match, so
-    the reader supplies its content outright (M4, 2026-11-04). It is still scoped to this page.
-    """
 
     rel: str = Field(min_length=1, max_length=500)
     page: int = Field(ge=0)
@@ -87,14 +65,7 @@ def _overlap(left: list[float], right: list[float]) -> float:
 
 
 def _attach_captions(blocks: list[dict]) -> None:
-    """Give a figure/table its nearby text caption, and mark that block as attached.
-
-    MinerU 4 in this corpus does not emit ``image_caption``/``table_caption`` types; the caption is
-    an ordinary ``text`` block such as "图 1 边缘端功能" or "表1. 计划执行情况". A caption belongs to
-    the nearest visual block above or below it, must overlap horizontally, and must not be a long
-    paragraph. It is rendered under the image/table instead of as a separate row, which is what the
-    reader is looking for. No caption is invented: only a text block that starts with 图/表 is used.
-    """
+    """Give a figure/table its nearby text caption, and mark that block as attached."""
     visuals = {"image", "chart", "table", "figure", "image_body", "table_body"}
     for block in blocks:
         text = str(block.get("text") or "").strip()
@@ -123,7 +94,6 @@ def _attach_captions(blocks: list[dict]) -> None:
 
 
 def _markdown_pages(directory: Path) -> list[str]:
-    """Fallback page split for parses without a middle JSON: markdown is grouped by its page images."""
     path = directory / "markdown.md"
     if not path.is_file():
         return []
@@ -140,11 +110,6 @@ def _markdown_pages(directory: Path) -> list[str]:
 
 
 def _continues_from(pages: list, page: int) -> int:
-    """The first page of a run that continues across pages (2026-11-12 1036).
-
-    ``continues_prev`` on page N says the text started on N-1; if N-1's first block also continues,
-    the run started even earlier. Walking back gives the reader the page to jump to.
-    """
     first = page
     while first > 0:
         previous = pages[first - 1].get("blocks") if isinstance(pages[first - 1], dict) else None
@@ -158,16 +123,6 @@ def _continues_from(pages: list, page: int) -> int:
 
 
 def build_parse_blocks(directory: Path, page: int) -> dict:
-    """One page of a MinerU parse as the blocks a reader sees (R10, 2026-11-12 1036).
-
-    Module level rather than a closure inside ``install`` so the block contract can be tested without
-    a running app: a block keeps its stable id, its normalised bbox and its text, and a block with no
-    text is reported with ``no_text=True`` rather than dropped — a blank block is exactly what a
-    proofreader has to see (a figure, an empty cell, a failed OCR line).
-
-    ``text`` is Markdown a reader can render (pipe tables, ``$…$``); ``raw_text`` keeps the parser's
-    own string (an HTML table, ``<eq>``), which is what JSON view and a correction record show.
-    """
     path = directory / "middle_json.json"
     if not path.is_file():
         raise HTTPException(404, "这份解析没有逐块数据（缺 middle_json.json）")
@@ -229,21 +184,12 @@ def install(app, ctx):
         return directory
 
     def current_source_sha(info, rel: str) -> str | None:
-        """sha256 of the source file as it is **now**; None when it is gone or escapes the library.
-
-        B1 (2026-11-04): the identity a correction is judged against is the source's own bytes, not
-        the marker's. ``cache.json`` records what was parsed once; when the file was replaced or
-        deleted while that marker stayed, trusting the marker kept a stale parse and its overlay
-        looking valid. A legacy parse has no marker at all, so the source file is the only identity
-        either way.
-        """
         source = (info.source_dir / rel).resolve()
         if not source.is_relative_to(info.source_dir.resolve()) or not source.is_file():
             return None
         return sha256_file(source)
 
     def pdf_page_count_or_none(path: Path) -> int | None:
-        """Pages of the source PDF, or None when no reader can tell (a legacy parse's guard)."""
         try:
             import pypdfium2
             with pypdfium2.PdfDocument(str(path)) as pdf:
@@ -252,20 +198,11 @@ def install(app, ctx):
             return None
 
     def parse_blocks(directory: Path, page: int) -> dict:
-        """``{page, page_count, blocks}`` from the middle JSON, in reading order (R10).
-
-        A block keeps its stable ``id`` (``p{page}-b{index}``), its normalised ``bbox`` and its text;
-        a block with no text is reported with ``no_text=True`` rather than dropped, because a blank
-        block is exactly what a proofreader has to see (a figure, an empty cell, a failed OCR line).
-        """
+        """``{page, page_count, blocks}`` from the middle JSON, in reading order (R10)."""
         return build_parse_blocks(directory, page)
 
     def source_sha_for(info, rel: str, directory: Path) -> str | None:
-        """The current source sha for reading, computed only when an overlay exists.
-
-        A plain read of a library without corrections must not hash every source file, so the hash
-        is computed only when ``corrections.json`` is there to be judged.
-        """
+        """The current source sha for reading, computed only when an overlay exists."""
         if not (directory / corrections_store.CORRECTIONS_FILE).is_file():
             return None
         return current_source_sha(info, rel)
@@ -312,12 +249,7 @@ def install(app, ctx):
         return await asyncio.to_thread(read)
 
     def blocks_with_corrections(info, rel: str, directory: Path, page: int) -> dict:
-        """The page's blocks, each with its own correction applied by block id (R11 #1).
-
-        Only this block's ``text`` changes; ``original_text`` keeps what MinerU produced, so the
-        reader can always show the change and the block list keeps its identity. An empty block is
-        returned with ``no_text=True`` rather than dropped, so the list matches the page one-to-one.
-        """
+        """The page's blocks, each with its own correction applied by block id (R11 #1)."""
         body = parse_blocks(directory, page)
         overlay = corrections_store.load(directory, source_sha_for(info, rel, directory))
         entry = overlay["pages"].get(str(page))
@@ -340,7 +272,6 @@ def install(app, ctx):
     @router.get("/api/corpora/{corpus_id}/parse/page-image")
     async def parse_page_image(corpus_id: str, request: Request, rel: str = Query(...), page: int = Query(0, ge=0),
                                scale: float = Query(1.5, ge=0.5, le=3)):
-        """Render the original PDF page as PNG; no file is written and MinerU does not run (R10)."""
         info = await info_for(corpus_id, request)
         if not rel or rel.startswith(".") or ".." in rel.split("/") or "\\" in rel:
             raise HTTPException(422, "资料路径非法")
@@ -406,23 +337,6 @@ def install(app, ctx):
 
     @router.put("/api/corpora/{corpus_id}/parse/corrections")
     async def save_correction(corpus_id: str, payload: CorrectionRequest, request: Request):
-        """Save one page's correction into ``corrections.json`` (decision A, 2026-11-04).
-
-        The write lands next to ``cache.json`` and touches nothing else: no ``Knowledge.put``, no
-        ``docs.version``, no ``cache.json`` rewrite, so the parse and what SQLite publishes stay as
-        they were and the correction is an overlay applied on read.
-
-        Source identity: the marker's ``source_sha256`` when the directory has one; otherwise (a
-        legacy parse without ``cache.json``) the sha256 of ``<corpus>/source/<rel>`` is computed now.
-        A correction is only valid for the bytes it was written against, so this must never be
-        None — a source that is gone cannot be proofread (422).
-
-        Identity is decided here, not left to ``find_corpus``: a system library takes the same
-        administrator check every other system-library write uses, and ``mine-<id>`` is checked
-        against ``personal_libraries.owner(request)`` — anyone else, the administrator included,
-        gets 404 as if the library did not exist. ``find_corpus`` already filters ``mine-`` by the
-        signed-in account, but a write endpoint must not rely on that alone.
-        """
         if corpus_id.startswith(MINE):
             library_id = corpus_id[len(MINE):]
             store = request.app.state.personal_libraries
@@ -492,7 +406,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/parse/image")
     async def parse_image(corpus_id: str, request: Request, rel: str = Query(...), name: str = Query(...)):
-        """Serve one page image from parsed/<rel>/images, with a strict name and path check."""
         info = await info_for(corpus_id, request)
         directory = directory_for(info, rel)
         if not IMAGE_NAME.match(name):

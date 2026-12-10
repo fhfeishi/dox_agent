@@ -769,7 +769,7 @@ export type IntelligenceInput = { input_id: string; filename: string; version: s
 export type IntelligencePurpose = { key: string; label: string; focus: string; template_id: string };
 export type IntelligenceRequest = { input_ids: string[]; corpus_id: string; purpose: string; template: string; template_id: string | null;
   template_version: number | null; input_template_id: string | null; session_key: string;
-  /** 科室范围：空 = 整库可读范围；给了就只在这些科室里对照（2026-12-07）。 */
+  
   section_ids?: string[] | null };
 
 export async function fetchIntelligencePurposes(signal?: AbortSignal): Promise<IntelligencePurpose[]> {

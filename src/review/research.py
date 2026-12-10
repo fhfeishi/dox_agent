@@ -1,8 +1,4 @@
-"""Bounded evidence matching utilities; documents are untrusted data.
-
-删减说明：local_review 关键词本地评议与 TOPICS/seeded 人脸伪造硬编码已按裁决删除。
-保留：PII 脱敏 redact、模型评议结果校验 validate_model_result、Crossref 题录检索。
-"""
+"""Bounded evidence matching utilities; documents are untrusted data."""
 import re
 
 import httpx

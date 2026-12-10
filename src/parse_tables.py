@@ -1,22 +1,3 @@
-"""Parse blocks as Markdown the reader can actually render (2026-11-12 1036).
-
-MinerU writes a table's content as an HTML ``<table>`` string (``table_body.content``), and its
-inline formulas as ``<eq>…</eq>``. A block's text therefore carries raw markup. Handing that to a
-Markdown renderer that does not execute HTML (``react-markdown`` without ``rehype-raw``) printed the
-markup literally under the table — the source leak reported in query 2026-1112 1036 — and a leaked
-``<table>`` is also tall enough to overlap the blocks below it.
-
-This module converts that markup into the two forms a reader can use:
-
-- a table becomes a GFM pipe table, with ``rowspan``/``colspan`` expanded into a real grid so no cell
-  is lost (MinerU's own renderer keeps a merged table as raw HTML, which is exactly what a browser
-  without HTML support cannot show);
-- an inline ``<eq>`` becomes ``$…$``;
-- any remaining tag is unwrapped, keeping its text.
-
-Nothing is invented: a cell keeps its own words, and a table with no readable cell still returns its
-plain text so the reader sees the block rather than an empty box.
-"""
 
 from __future__ import annotations
 
@@ -35,7 +16,6 @@ _MATH_ESCAPE_RE = re.compile(r"(?<!\\)([*~`\[\]])")
 
 
 def _cell_text(node: Tag | NavigableString) -> str:
-    """One cell's words as Markdown: ``<eq>`` to ``$…$``, tags unwrapped, pipes escaped."""
     if isinstance(node, NavigableString):
         return html.unescape(str(node))
     parts: list[str] = []
@@ -64,12 +44,6 @@ def _cell_text(node: Tag | NavigableString) -> str:
 
 
 def _is_complex_table(table: Tag) -> bool:
-    """Whether GFM cannot carry this table without losing structure (MinerU's own rule).
-
-    A merged cell (``rowspan``/``colspan``), a nested table or a cell holding block content is not
-    expressible as a pipe table. Expanding a merged cell into repeated text invents cells that the
-    document does not have, which is why MinerU keeps such a table as HTML instead.
-    """
     if table.find("table") is not None:
         return True
     for cell in table.find_all(("th", "td")):
@@ -81,11 +55,7 @@ def _is_complex_table(table: Tag) -> bool:
 
 
 def _expand_grid(table: Tag) -> list[list[str]]:
-    """The table as a rectangular grid for the *simple* case (no merged cells).
-
-    Merged cells are handled by keeping the table as HTML; this grid therefore only fills the shape
-    a pipe table can carry, and a row shorter than the widest one is padded with empty cells.
-    """
+    """The table as a rectangular grid for the *simple* case (no merged cells)."""
     grid: list[list[str]] = []
     for row in table.find_all("tr"):
         cells = row.find_all(("th", "td"), recursive=False)
@@ -98,7 +68,6 @@ def _expand_grid(table: Tag) -> list[list[str]]:
 
 
 def html_table_to_gfm(markup: str) -> str | None:
-    """One ``<table>`` as GFM when it is simple; None when it must stay HTML (see the caller)."""
     soup = BeautifulSoup(markup, "html.parser")
     table = soup.find("table")
     if table is None:
@@ -118,22 +87,12 @@ def html_table_to_gfm(markup: str) -> str | None:
 
 
 def _math(latex: str) -> str:
-    """One formula as ``$…$``, its LaTeX passed through untouched.
-
-    ``remark-math`` claims a ``$…$`` span before Markdown sees its contents, so ``*`` and ``_`` inside
-    a formula are not emphasis and must not be escaped — escaping them would hand KaTeX a broken
-    formula (``a\\_b`` instead of the subscript ``a_b``).
-    """
+    """One formula as ``$…$``, its LaTeX passed through untouched."""
     return f"${html.unescape(latex).strip()}$"
 
 
 def block_markdown(text: str) -> str:
-    """A block's text as Markdown: tables become pipe tables, formulas become ``$…$``.
-
-    Text outside a table is kept as written (it may already be Markdown), except that leftover
-    ``<eq>`` tags are converted and any other stray tag is unwrapped so no markup reaches the reader
-    as literal angle brackets.
-    """
+    """A block's text as Markdown: tables become pipe tables, formulas become ``$…$``."""
     if not text:
         return ""
 

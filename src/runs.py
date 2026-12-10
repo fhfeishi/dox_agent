@@ -1,11 +1,4 @@
-"""W3-A: minimal RunSnapshot — the server-side record required before artifacts.
-
-One snapshot is keyed by ``run_id`` and stores the server-effective task, corpus scope,
-document whitelist, resource policy, model, status and the observable usage/telemetry that
-finished runs report. It deliberately stays small: W4 adds immutable task versions and full
-parameter schemas, W6 adds network snapshots. The store is application-level
-(``STATE_DIR/runs.sqlite3``) and never mutates corpus data.
-"""
+"""W3-A: minimal RunSnapshot — the server-side record required before artifacts."""
 
 import hashlib
 import json
@@ -39,11 +32,6 @@ def _now() -> str:
 
 
 def _add_created_by(db: sqlite3.Connection) -> None:
-    """High#2 (#5): a run belongs to the account that started it; recorded once, never overwritten.
-
-    Callable rather than a raw ALTER at a fixed index: an existing store's ``user_version`` skips
-    every step before it, and a fresh store already gets the column from CREATE TABLE.
-    """
     columns = {row[1] for row in db.execute("PRAGMA table_info(runs)")}
     if "created_by" not in columns:
         db.execute("ALTER TABLE runs ADD COLUMN created_by TEXT NOT NULL DEFAULT ''")
@@ -74,17 +62,7 @@ class RunStore:
         return connect(self.path)
 
     def create(self, run_id: str, fingerprint: str, *, owner: str | None = None, **fields) -> tuple[dict, bool]:
-        """Create a snapshot, or return the existing one for the same fingerprint.
-
-        A different fingerprint for the same ``run_id`` conflicts (409 at the API boundary), so
-        one snapshot can never stand for two different executions.
-
-        High#2 (#5, 2026-11-05): the run records the account that created it (``owner``, defaulting to
-        the request's ``CURRENT_USER``). A second request for an existing run is checked against that
-        author *inside the same transaction* as the fingerprint comparison, so a client cannot take
-        over someone else's run by reusing its id. A run from before authorship was recorded has no
-        author; it is treated as the administrator's, like every other ownerless record.
-        """
+        """Create a snapshot, or return the existing one for the same fingerprint."""
         timestamp = _now()
         snapshot = {
             "contract_version": CONTRACT_VERSION,
@@ -142,7 +120,6 @@ class RunStore:
         return row[0] if row else None
 
     def update(self, run_id: str, **fields) -> dict:
-        """Merge observable completion fields (status/ended_at/metrics/citations) into a run."""
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT payload FROM runs WHERE run_id=?", (run_id,)).fetchone()
@@ -164,7 +141,6 @@ class RunStore:
         return {**json.loads(row[0]), "created_by": row[1]}
 
     def latest(self, run_type: str, corpus_id: str) -> dict | None:
-        """The newest run of a type for one library (imports, extractions: a handful per library)."""
         with self.connect() as db:
             rows = db.execute("SELECT payload FROM runs WHERE run_type=? ORDER BY created_at DESC", (run_type,)).fetchall()
         return next((s for s in map(json.loads, (r[0] for r in rows)) if corpus_id in s.get("effective_corpus_ids", [])), None)

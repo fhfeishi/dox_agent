@@ -36,7 +36,6 @@ def visible(text):
 
 
 def text_blocks(path, markdown):
-    """Paragraph blocks with explicit heading levels; images stay visible as unread content."""
     blocks, lines = [], []
 
     def flush():
@@ -70,11 +69,6 @@ def _rfonts(rpr, attr):
 
 
 def run_fonts(document, paragraph):
-    """Effective East-Asian font and size per text run: run → paragraph style chain → defaults.
-
-    A theme font or a value no level states stays None, so the check reports it as unread
-    instead of guessing.
-    """
     defaults = document.styles.element.find(qn('w:docDefaults'))
     default_rpr = defaults.find(qn('w:rPrDefault') + '/' + qn('w:rPr')) if defaults is not None else None
     out = []

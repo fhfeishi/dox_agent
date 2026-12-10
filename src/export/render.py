@@ -1,8 +1,3 @@
-"""Renderers: Markdown, tables, documents and page images → watermarked PDF (or PNG for previews).
-
-A renderer knows only "bytes in, bytes out" plus the watermark to apply. It never reads the database,
-never decides access, never picks a filename — those belong to the job and the dispatcher.
-"""
 
 
 from ..access.model import Profile
@@ -14,6 +9,7 @@ TEXT_SUFFIXES = {".md", ".markdown", ".txt"}
 
 class RenderError(ValueError):
     """The source cannot become a PDF (unreadable encoding, unsupported type, corrupt file)."""
+    pass
 
 
 def _decode(data: bytes) -> str:
@@ -42,7 +38,6 @@ def document(data: bytes, suffix: str, *, profile: Profile, template: str = DEFA
              classified: bool = False, until: float | None = None, title: str = "",
              style: dict | None = None, grant: dict | None = None,
              classified_config: dict | None = None) -> bytes:
-    """Any stored original → watermarked PDF. Word is converted; PDFs are stamped in place."""
     suffix = suffix.lower()
     if suffix == ".pdf":
         return stamp_pdf(data, profile=profile, until=until, classified=classified,
@@ -63,7 +58,6 @@ def image(data: bytes, suffix: str, *, profile: Profile, template: str = DEFAULT
           classified: bool = False, until: float | None = None,
           style: dict | None = None, grant: dict | None = None,
           classified_config: dict | None = None) -> tuple[bytes, str]:
-    """Images keep their own format but still carry the mark; returns (bytes, media_type)."""
     stamped = stamp_any(data, suffix.lower(), profile=profile, until=until,
                         classified=classified, template=template, style=style,
                         grant=grant, classified_config=classified_config)

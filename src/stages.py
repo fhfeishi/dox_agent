@@ -1,16 +1,4 @@
-"""P0-4: a read-only per-document stage view for one corpus.
-
-Each source file moves through four stages — ``source`` (the original on disk), ``parse`` (the
-MinerU cache), ``search`` (the searchable document in SQLite) and ``extract`` (its four-facet
-record) — plus a library-level ``index`` (the generated lineage/hierarchy). The stages fail and
-recover independently: a parse can fail while the previously published text is still searchable, and
-a source can be missing while its text stays readable. Reporting one merged word hides exactly those
-cases, so every stage gets its own value and the library reports counts per stage.
-
-Nothing here writes: no database, no cache, no ``mtime``. It reads the manifest, the published
-documents, ``parsed/`` and ``archive/`` (with legacy ``target/``) and derives the values. Values follow the P0-4 design
-(``.logsdev/pipeline梳理和优化-20261103/reviews/2026-11-02_Opus_数据处理分析.md`` §4.1).
-"""
+"""P0-4: a read-only per-document stage view for one corpus."""
 
 from __future__ import annotations
 
@@ -28,7 +16,6 @@ STAGES = ("source", "parse", "search", "extract")
 
 
 def _source_state(rel: str, entry: dict, source_dir: Path) -> str:
-    """``present`` / ``changed`` / ``missing`` — the original against the manifest, as ``current()``."""
     if is_virtual_rel(rel):
         return "present"
     path = source_dir / rel
@@ -48,18 +35,6 @@ def _source_state(rel: str, entry: dict, source_dir: Path) -> str:
 
 
 def _parse_state(entry: dict, version: str | None, parsed_root: Path) -> tuple[str, str]:
-    """``(state, reason)`` for the MinerU cache: ``none`` / ``cached`` / ``parsed`` / ``stale`` / ``failed``.
-
-    ``cached`` is a cache that agrees with what SQLite publishes; ``parsed`` is a complete parse that
-    has not been published (or promoted) yet; ``stale`` is a cache on disk that disagrees — a state to
-    show, never to auto-fix (B3).
-
-    A parse produced before P0-1 has no ``cache.json``, so ``cache_state`` cannot confirm it. Its
-    directory and pages still exist and the document is published, which is the same "adopted legacy
-    cache" P0-1 recognises; reporting all of them ``stale`` would tell the reader nothing about the
-    one case that matters. They read ``cached`` with reason ``legacy-unmarked``, and a directory with
-    no pages at all is the one that reads ``stale``.
-    """
     if entry["status"] == "error" or entry.get("last_error"):
         return "failed", entry.get("last_error", "")
     rel = entry["rel_path"]
@@ -80,11 +55,6 @@ def _parse_state(entry: dict, version: str | None, parsed_root: Path) -> tuple[s
 
 
 def _search_state(entry: dict, current_ids: set[str]) -> str:
-    """``current`` / ``superseded`` / ``failed`` / ``none`` — whether new work may use this document.
-
-    ``superseded`` is a published document that ``current()`` no longer offers (its source changed,
-    or the file is gone): the text stays readable for history, but new work must not cite it.
-    """
     if not entry["doc_id"]:
         return "none"
     if entry["status"] == "error":
@@ -95,7 +65,6 @@ def _search_state(entry: dict, current_ids: set[str]) -> str:
 
 
 def _extract_state(info, doc: dict | None, record: dict | None = None, error: str = "") -> str:
-    """``missing`` / ``current`` / ``stale`` / ``invalid``, from the four-facet record (``targets``)."""
     if doc is None:
         return "missing"
     if record is None and not error:
@@ -105,12 +74,7 @@ def _extract_state(info, doc: dict | None, record: dict | None = None, error: st
 
 
 def stage_view(knowledge, info) -> dict:
-    """The stage view of one corpus: per-document rows plus counts for every stage.
-
-    ``rows`` carry ``rel_path``, ``doc_id``, ``last_error``, the four stage values and ``parse_reason``
-    (why ``parse`` reads as it does, empty when there is nothing to explain); ``counts`` counts each
-    value across the documents. Read-only, so it is safe to run against a live library.
-    """
+    """The stage view of one corpus: per-document rows plus counts for every stage."""
     manifest = knowledge.files()
     current_ids = {doc["doc_id"] for doc in knowledge.current()}
     published = {doc["doc_id"]: doc for doc in knowledge.all()}

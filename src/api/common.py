@@ -1,4 +1,3 @@
-"""Request models and helpers the domain routers share (split out of main.py, card B2)."""
 
 import json
 import logging
@@ -25,11 +24,6 @@ MAX_PREVIEW_BYTES = 200 * 1024 * 1024
 
 
 def local_path_in_roots(origin: str, settings) -> tuple[Path, str] | None:
-    """D3: resolve a stored origin to ``(file, corpus-relative path)``, only inside a configured root.
-
-    Web and manual origins have no file; anything outside the roots is refused, so a stored
-    origin can never be turned into an arbitrary filesystem read.
-    """
     if "://" in origin or origin.startswith("manual:"):
         return None
     try:
@@ -62,7 +56,6 @@ class ChatMessage(BaseModel):
 
 
 class RunContext(BaseModel):
-    """W3-A: versioned, user-visible run parameters carried by the client (not authoritative scope)."""
     model_config = ConfigDict(extra="forbid")
     visible_params: dict[str, object] = Field(default_factory=dict)
     param_sources: dict[str, str] = Field(default_factory=dict)
@@ -71,13 +64,6 @@ class RunContext(BaseModel):
 
 
 class ReplyTo(BaseModel):
-    """P10a (2026-11-06): this turn continues the conversation from one earlier answer.
-
-    ``run_id`` names the answered run; ``index`` is the position the reader sees (第 N 个回答) and is
-    only echoed as a label; ``quote`` is an optional fragment the reader selected. The server
-    re-derives the answer text from its own replay, so a quote is checked against the record, not
-    trusted as client text.
-    """
 
     model_config = ConfigDict(extra="forbid")
     run_id: str = Field(min_length=8, max_length=80)
@@ -208,7 +194,6 @@ class ModelCheck(BaseModel):
 
 
 class ModelChoice(BaseModel):
-    """Which catalogue entry to use. Two strings only — no endpoint, no credential (2026-11-25)."""
     model_config = ConfigDict(extra="forbid")
     provider: str = Field(min_length=1, max_length=40)
     model: str = Field(min_length=1, max_length=80)
@@ -401,11 +386,6 @@ class TargetExtractRequest(BaseModel):
 
 
 def workspace_path(settings, knowledge) -> Path:
-    """K0: keep sessions/notes in the app-level ``state_dir``, independent of the active corpus.
-
-    One-time migration copies a legacy ``<corpus>/datadb/workspace.sqlite3`` if the app-level
-    file does not exist yet, so history survives the move.
-    """
     target = settings.state_dir / "workspace.sqlite3"
     legacy = knowledge.path.parent / "workspace.sqlite3"
     if not target.exists() and legacy.exists():
@@ -423,7 +403,6 @@ FUNDING_LABELS = {"awarded": "批准资助金额", "direct": "直接费用", "to
 
 
 def model_failure_message(exc: BaseException, timeout_hint: str) -> str:
-    """A readable reason for a failed model call; the provider's own text stays in the log."""
     name = type(exc).__name__
     if "Timeout" in name:
         return timeout_hint
@@ -435,8 +414,6 @@ def model_failure_message(exc: BaseException, timeout_hint: str) -> str:
 
 
 def duplicate_sources(manifest: dict[str, dict]) -> dict[str, str]:
-    """Files whose content equals an earlier one, mapped to that file (query 2026-1016 1814: a copy
-    under another name is pointed out, and the user keeps or deletes it)."""
     first: dict[str, str] = {}
     copies: dict[str, str] = {}
     for rel, entry in sorted(manifest.items(), key=lambda item: (item[1].get("updated_at") or "", item[0])):

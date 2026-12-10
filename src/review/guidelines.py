@@ -1,4 +1,3 @@
-"""Draft a review template from uploaded requirement text; every clause keeps its source."""
 import uuid
 from datetime import date
 

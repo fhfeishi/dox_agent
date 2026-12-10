@@ -1,9 +1,3 @@
-"""Markdown → watermarked PDF. One renderer for every export that leaves the server.
-
-Word and Excel exports are gone by design (2026-12-02): a PDF cannot be edited, so the watermark
-cannot be stripped by deleting a header. The Markdown is laid out with reportlab (CID font), then
-the responsibility/attribute marks are merged in as a vector overlay.
-"""
 
 import io
 import re
@@ -164,7 +158,6 @@ def markdown_to_pdf(markdown: str, *, title: str = "", images: dict[str, bytes] 
 
 
 def sample_pdf(title: str = "资料样张", body: str | None = None) -> bytes:
-    """One A4 page of plausible Chinese text: the watermark preview renders this, not a mock-up."""
     body = body or (
         "# " + title + "\n\n"
         "本页用于预览水印效果。水印会在每一页重复出现，覆盖正文但不遮挡阅读。\n\n"

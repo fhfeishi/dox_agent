@@ -1,11 +1,4 @@
-"""Deterministic report-level retrieval graph (L6).
-
-Flow: ``understand → retrieve → assemble → validate → answer → finish``. There is no
-LLM-driven search/read tool loop; retrieval is deterministic (``Knowledge.retrieve``),
-context is the selected reports' full markdown under a token budget, and ``validate``
-performs at most one bounded re-retrieve for missing topic terms before answering. The
-answer contract (SSE events, ``[n]`` citations) is unchanged.
-"""
+"""Deterministic report-level retrieval graph (L6)."""
 
 import asyncio
 import re
@@ -27,7 +20,6 @@ from .routing import TurnOptions, answer_policy, resolve_policy
 
 
 def fit_web_body(text: str, budget_tokens: int) -> tuple[str, bool]:
-    """W6-A: bound one confirmed web snapshot by the remaining context budget (D-L8 estimate)."""
     if budget_tokens <= 0:
         return "", True
     if estimate_tokens(text) <= budget_tokens:
@@ -81,7 +73,6 @@ _FUND_TYPES = ("面上项目", "重点项目", "联合基金项目", "重大研�
 
 
 def extract_report_params(messages: list[dict], corpus_domain: str = "") -> dict:
-    """G10b: accumulate report fields across user turns; a later value overrides an earlier one."""
     params: dict = {"domain": corpus_domain} if corpus_domain else {}
     for message in messages:
         if message.get("role") != "user":
@@ -168,9 +159,6 @@ def intake_reply(params: dict) -> tuple[str, bool]:
 
 
 def retrieval_trace(result, round_: int, limited: int | None) -> dict:
-    """What the search did, in the reader's terms (user, 2026-10-20: which material was found and why,
-    so a run can be traced later): the terms it looked for, how much it looked through, and for each
-    chosen report which of those terms it holds and where. Facts only, no model reasoning."""
     reports = []
     for report in result.reports:
         held = set()

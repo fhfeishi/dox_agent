@@ -1,4 +1,3 @@
-"""A printable table (audit log, section inventory) with the same identity mark as every export."""
 
 import io
 

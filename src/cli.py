@@ -33,12 +33,6 @@ def main():
 
 
 async def ask(store: Knowledge, settings, question: str) -> dict:
-    """Answer one question with the current graph, as the web chat does, without a server.
-
-    Fixed in F4/Q3 (2026-10-19): this used to pass the removed ``rounds``/``evidence`` state and
-    read ``result["evidence"]``, which the graph no longer returns. Sources now come from the
-    graph's ``sources`` event. Old version: git show 4ce4616:src/cli.py
-    """
     from .agent.graph import build_graph
     from .agent.models import tracing
 

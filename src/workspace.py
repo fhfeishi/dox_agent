@@ -41,13 +41,11 @@ class Workspace:
         return connect(self.path)
 
     def list(self, kind, owners=None):
-        """Records newest first; ``owners`` keeps those accounts' (``""``: saved before authorship was recorded)."""
         with self.connect() as db:
             items = [json.loads(row[0]) for row in db.execute("SELECT payload FROM records WHERE kind=? ORDER BY rowid DESC", (kind,))]
         return items if owners is None else [item for item in items if item.get("created_by", "") in owners]
 
     def get(self, kind, key):
-        """One record, or None. Reads the payload only; authorisation belongs to the caller."""
         with self.connect() as db:
             row = db.execute("SELECT kind, payload FROM records WHERE id=?", (key,)).fetchone()
         if row is None or row[0] != kind:
@@ -77,12 +75,7 @@ class Workspace:
 
 
     def delete(self, kind, key):
-        """Remove one session or note; unknown ids and kind mismatches are 404.
-
-        A session is its author's to delete (High#2, 2026-11-05); notes stay shared, so their
-        deletion is unchanged. The payload is read in the same transaction as the delete, so the
-        check cannot be raced by a write in between.
-        """
+        """Remove one session or note; unknown ids and kind mismatches are 404."""
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT kind, payload FROM records WHERE id=?", (key,)).fetchone()

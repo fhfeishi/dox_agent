@@ -1,22 +1,3 @@
-"""Scope analysis for a personal library (2026-11-06): one task's materials, read in one range.
-
-A personal library collects references to system-library documents and its own uploads
-(``personal_libraries.py``). The analysis page answers "what do I have for this task" from what is
-already stored: each system document's archive record (``archive/<doc_id>.json``), each
-document's project row (``project_index.py``) and its own upload library (``mine-<id>``).
-
-Three rules keep this honest:
-
-- Nothing here is inferred. A reference whose document, library or extraction is gone keeps its
-  reference and is counted as a gap; the counts behind each number are returned with it.
-- A system library's per-document records already exist, so references cost no model calls. This
-  module never writes into a system library and never touches its index rows: aggregation runs in
-  memory over one project row per document.
-- "Too few to say anything" is shown as such. A mean over fewer than three projects, or a relation
-  between fewer than two, is not computed and the reason is returned instead.
-
-Only the owner sees a personal library; the caller passes the account it resolved.
-"""
 
 from collections import defaultdict
 from decimal import Decimal
@@ -30,12 +11,6 @@ MIN_PROJECTS_FOR_RELATION = 2
 
 
 def _project_row(index: ProjectIndex, info, doc: dict, corpus_id: str, knowledge) -> dict:
-    """The document's project row, read the same way ``ProjectIndex.refresh`` builds it.
-
-    Reuse, not regeneration: ``ProjectIndex.document`` reads the stored archive record and the
-    markdown header, and writes nothing. The row keeps ``corpus_id`` so a document found in two
-    libraries still says where it came from.
-    """
     text = knowledge.read_markdown(doc["doc_id"], doc["version"]) if knowledge is not None else ""
     row = index.document(info, doc, text or "")
     row["corpus_id"] = corpus_id
@@ -43,29 +18,16 @@ def _project_row(index: ProjectIndex, info, doc: dict, corpus_id: str, knowledge
 
 
 def _target_state(info, doc_id: str, doc: dict) -> tuple[str, str]:
-    """The stored four-dimension record's state for one current document.
-
-    ``_load`` takes the document id, not the document row: the record file is
-    ``archive/<doc_id>.json`` (legacy ``target/`` is read the same way) and the version it was made
-    from is compared inside the record.
-    """
+    """The stored four-dimension record's state for one current document."""
     record, error = _load(info, doc_id)
     return _record_state(record, error, doc)
 
 
 def _file_extracted(row: dict) -> bool:
-    """True when the document's stored record is current and completed (any dimension extracted)."""
     return row.get("state") == "current" and any(facet["items"] for facet in row["facets"].values())
 
 
 def _aggregate(rows: list[dict], corpus_ids: list[str], extraction_documents: int, unreadable: list[str]) -> dict:
-    """Projects grouped by approval number across the scope, counting each project once.
-
-    The grouping rule matches ``ProjectIndex.aggregate``: the same number in two libraries is one
-    project, and a document without a number is its own pending record rather than merged into
-    another. ``sources`` counts which library a project came from, so the page can say
-    "来自 N 个库" without losing where each file lives.
-    """
     groups: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         identity = (row["family"] + ":" + row["number"]) if row["number"] else "pending:" + row["file"]["doc_id"]
@@ -176,12 +138,7 @@ def _aggregate(rows: list[dict], corpus_ids: list[str], extraction_documents: in
 
 
 def _relations(projects: list[dict]) -> dict:
-    """Which projects share extracted topics; a count, not a similarity score.
-
-    Similarity here is "both projects were credited with the same technology / scene / problem
-    item". It is not duplicate funding, and with fewer than two identified projects it is not
-    computed at all.
-    """
+    """Which projects share extracted topics; a count, not a similarity score."""
     identified = [p for p in projects if p["identity_status"] == "identified"]
     if len(identified) < MIN_PROJECTS_FOR_RELATION:
         return {"nodes": [], "edges": [],
@@ -208,11 +165,6 @@ def _relations(projects: list[dict]) -> dict:
 
 
 def scope_sources(settings, owner: str, library: dict, find_corpus, uploads_info, knowledge_for) -> list[dict]:
-    """The scope's sources: each system library or upload library, with the documents it contributes.
-
-    A system reference is kept even when its library or document is gone, so the page can say
-    "原资料已不在"; the analysis counts only what is still readable.
-    """
     wanted: dict[str, set[str]] = defaultdict(set)
     for ref in library["refs"]:
         wanted[ref["corpus_id"]].add(ref["doc_id"])
@@ -239,11 +191,7 @@ def scope_sources(settings, owner: str, library: dict, find_corpus, uploads_info
 
 
 def analyze_library(app, owner: str, library_id: str) -> dict:
-    """One personal library's task picture, built from stored records only.
-
-    Nothing is generated: no model call, no write outside the caller's own upload index (which the
-    normal project-index refresh may schedule, exactly as asking about an upload does today).
-    """
+    """One personal library's task picture, built from stored records only."""
     store: PersonalLibraries = app.state.personal_libraries
     settings = app.state.settings
     library = store.get(owner, library_id)

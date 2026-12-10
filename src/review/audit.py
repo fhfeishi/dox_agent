@@ -1,9 +1,4 @@
-"""五阶段审核管线：指南动态清单 + 确定性预算复算 + 校验后的引用回填。
-
-删减说明（2026-09-29 裁决）：删除 legacy 手工规则分支（words/age/budget_cap 条款构造、
-02_guidelines 阶段与 require({'words','eligibility','budget'}) 覆盖检查）；单引擎下
-engine 恒为 guideline，规则与检查项只来自用户已确认启用的指南清单。
-"""
+"""五阶段审核管线：指南动态清单 + 确定性预算复算 + 校验后的引用回填。"""
 import re
 
 from .checks import budget_checks, finding, guideline_checks
@@ -124,7 +119,6 @@ def review(doc, rule, evidence, cutoff, progress, client=None, guidelines=None, 
     anchors = {f["source_id"]: f for f in facts if f.get("source_id")}
 
     def attach_sources(result, key):
-        """An item may rest on several passages; it is anchored on the first one that exists."""
         for item in result.get(key, []):
             if not isinstance(item, dict):
                 continue

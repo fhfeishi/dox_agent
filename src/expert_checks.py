@@ -1,19 +1,3 @@
-"""Deterministic checks on a generated report (2026-11-13).
-
-The expert texts change what the model reads; they cannot guarantee what it writes. Real data: of
-seven ``comprehensive`` reports on this machine, five were missing sections the template asks for —
-most often 「五、四维技术图谱」 — while every requirement was already stated in the prompts
-(``base.md``, ``task4_report.md``). The requirement existed; nothing checked it.
-
-These checks are the missing half. They are pure functions of (markdown, template) so they can be
-tested without a model, and their output is a list of complaints specific enough to hand to the
-existing repair turn (``src/reports.py``): "缺少章节：五、四维技术图谱" is actionable in a way that
-"标题、章节或来源编号问题" was not.
-
-Matching is normalised rather than exact, because real reports drift in two ways this project has
-actually produced: the numbering moves when a section is dropped ("六、来源清单与局限" written as
-"五、来源清单与局限") and a qualifier is appended ("三、热点与趋势（仅限本次样本）").
-"""
 
 import re
 
@@ -31,7 +15,6 @@ def sections(markdown: str) -> list[str]:
 
 
 def normalise(title: str) -> str:
-    """A heading reduced to what makes it that section: no numbering, no trailing qualifier."""
     text = _NUMBERING.sub("", (title or "").strip())
     text = _QUALIFIER.sub("", text).strip()
     return re.sub(r"\s+", "", text)
@@ -57,7 +40,6 @@ _SCOPE = re.compile(r"资料范围|资料来源|检索范围|数据范围")
 
 
 def check_judgment(markdown: str, *, task_type: str = "report") -> list[str]:
-    """A judgment-bearing task must separate fact from inference and label the inference."""
     if task_type not in ("report", "intelligence", "assess"):
         return []
     headings = sections(markdown)
@@ -73,7 +55,6 @@ def check_judgment(markdown: str, *, task_type: str = "report") -> list[str]:
 
 
 def check_scope(markdown: str) -> list[str]:
-    """``base.md`` §13 requires 「资料范围与局限」 at the end of an answer; reports rarely comply."""
     problems = []
     if not _SCOPE.search(markdown or ""):
         problems.append("缺少资料范围：开头或结尾要写明这次用了哪些资料")

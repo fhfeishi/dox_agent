@@ -1,9 +1,3 @@
-"""Fixed professional Q&A policy: corpus-grounded answers with optional document scope.
-
-Intent classification and the user-facing strategy switches (``query_routing`` /
-``evidence_level`` / ``execution_mode``) are intentionally removed.  Every turn is a
-professional, evidence-bound question; the only per-turn variable is the document scope.
-"""
 
 import asyncio
 
@@ -18,12 +12,6 @@ class TurnOptions(BaseModel):
 
 async def resolve_policy(options: TurnOptions, knowledge, preparation: str = "ready",
                          has_web_sources: bool = False) -> dict:
-    """Return the fixed professional policy; only document scope or corpus state can change it.
-
-    ``has_web_sources`` (W6-A) keeps a confirmed web snapshot usable when the selected corpus
-    is not ready: the run still reports the real corpus state via ``stop_reason``, but the
-    "cannot verify" notice no longer short-circuits the answer, so the snapshot is not dropped.
-    """
     policy = options.model_dump()
     policy["scope_doc_ids"] = (policy["allowed_doc_ids"]
                                if policy["allowed_doc_ids"] is not None else policy["readable_doc_ids"])

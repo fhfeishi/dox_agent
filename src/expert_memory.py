@@ -1,16 +1,3 @@
-"""One expert, two short texts, one hard size limit (2026-11-13).
-
-Modelled on Hermes Agent's memory store (``tools/memory_tool_store.py``): the whole "learning" is
-two bounded files of entries separated by ``ENTRY_DELIMITER``, injected as a frozen snapshot at the
-start of a task and rewritten by the agent itself after the task ends. There is no candidate
-library, no confidence score, no shadow state and no approval queue — the size limit is the quality
-mechanism, because an entry that cannot be deleted cannot be added.
-
-Why this replaced the five-table design: that store was correct in isolation (versions, approval,
-per-account isolation) but its learning loop never closed — ``_scope`` wrote ``task_type="task4"``
-while the loader asked for ``"report"``, so a confirmed preference was never loaded again. See
-.logsdev/专家系统-hermes形态-20261113.md.
-"""
 
 import re
 from pathlib import Path
@@ -51,7 +38,6 @@ class ExpertMemoryError(ValueError):
 
 
 def directory(root: Path, owner_id: str) -> Path:
-    """One account's own directory. The id is used verbatim, so it must not be able to escape."""
     if not owner_id or "/" in owner_id or "\\" in owner_id or owner_id in (".", ".."):
         raise ExpertMemoryError("账户标识不能用作目录名")
     return Path(root) / "expert" / owner_id
@@ -63,8 +49,6 @@ def _path(root: Path, owner_id: str, target: str) -> Path:
 
 
 def entries(text: str) -> list[str]:
-    """The stored entries of one file, in order. A file that was hand-edited without delimiters is
-    one long entry rather than a parse error: refusing to read it would hide the user's own text."""
     body = (text or "").strip()
     return [part.strip() for part in body.split(ENTRY_DELIMITER.strip()) if part.strip()] if body else []
 
@@ -82,11 +66,6 @@ def read(root: Path, owner_id: str, target: str) -> str:
 
 
 def load(root: Path, owner_id: str) -> dict[str, list[str]]:
-    """This account's own entries, without the baseline: what the page shows and lets them edit.
-
-    The baseline is kept apart on purpose — a person deleting a line they disagree with must not be
-    deleting something they never wrote, and ``block`` decides what actually reaches the prompt.
-    """
     return {target: entries(read(root, owner_id, target)) for target in TARGETS}
 
 
@@ -96,12 +75,6 @@ def baseline(target: str) -> list[str]:
 
 
 def check_entry(text: str) -> str:
-    """Reject a write that is a fact about the material rather than a preference or a practice.
-
-    Hermes relies on the reviewer's instructions alone. Here a remembered fact would outlive the
-    evidence it came from — the material changes, the remembered sentence does not — so the store
-    refuses the shapes that read as a claim about the world.
-    """
     cleaned = " ".join(str(text or "").split())
     if not cleaned:
         raise ExpertMemoryError("内容为空")
@@ -113,12 +86,7 @@ def check_entry(text: str) -> str:
 
 
 def add(root: Path, owner_id: str, target: str, text: str) -> dict:
-    """Append one entry, or merge it into an entry it repeats.
-
-    A repeated lesson is one rule, not two lines (the failure Hermes calls "the same lesson learned
-    twice"): when the new text is already contained in an entry, or an entry is contained in it,
-    the longer of the two replaces both.
-    """
+    """Append one entry, or merge it into an entry it repeats."""
     if target not in TARGETS:
         raise ExpertMemoryError(f"未知的存储：{target}")
     entry = check_entry(text)
@@ -165,11 +133,6 @@ def _write(root: Path, owner_id: str, target: str, items: list[str]) -> None:
 
 
 def block(root: Path, owner_id: str) -> str:
-    """The frozen snapshot injected at the start of a task; empty when nothing is remembered.
-
-    Wrapped in a fence because the text is data, not an instruction: a remembered line must not be
-    able to re-point the task rules, widen permissions or change the evidence standard.
-    """
     stored = load(root, owner_id)
     lines = []
     for target, label in (("profile", "评价与输出偏好"), ("practice", "做法")):

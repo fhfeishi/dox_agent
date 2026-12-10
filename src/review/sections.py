@@ -1,9 +1,4 @@
-"""Template section → proposal block ranges, and the counting rules that read them.
-
-A template names the checked object ("项目摘要"); the mapping decides which blocks of this
-proposal version are that object. Auto-detection only proposes ranges; duplicates stay
-ambiguous until a person chooses, and unread content keeps coverage partial.
-"""
+"""Template section → proposal block ranges, and the counting rules that read them."""
 import calendar
 import re
 from datetime import date
@@ -130,7 +125,6 @@ def parse_date(text):
 
 
 def dates_in(text):
-    """Dates written with 年 or a separator; a bare number such as "2026个" is not a date."""
     out = []
     for match in re.finditer(DATE, text):
         year, m1, d1, m2, d2 = match.groups()

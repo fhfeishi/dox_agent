@@ -1,22 +1,3 @@
-"""One way to open and evolve the application's SQLite files (upgrade plan card B3).
-
-``connect`` gives every store the same timeout and foreign-key setting, and closes the connection when
-its ``with`` block ends (``sqlite3.connect`` only commits there, which left handles open until garbage
-collection). ``migrate`` brings a file to the newest of its ordered schema steps, recorded in
-``PRAGMA user_version``:
-
-- a new or empty file is migrated in place;
-- a file that holds data is first backed up, then the steps run on a staged copy, the copy passes
-  ``PRAGMA integrity_check`` and only then replaces the original in one rename — a failure at any
-  step leaves the original untouched;
-- each migration of a file with data writes ``<file>.migration.json`` naming the backup and a digest
-  of the migrated file, so ``restore`` puts the backup back only while nothing has been written since;
-  after new writes it refuses rather than lose them.
-
-Steps are SQL scripts or functions taking the connection; each runs in its own transaction together
-with the version bump. Steps are append-only: an applied step is never edited, a change is a new step.
-The journal mode stays the default (rollback journal) for now; see .logsdev/design/系统.md §3.
-"""
 
 import hashlib
 import json
@@ -43,7 +24,6 @@ class _Closing(sqlite3.Connection):
 
 
 def connect(path: Path | str, *, timeout: float = TIMEOUT, readonly: bool = False, uri: bool = False) -> sqlite3.Connection:
-    """A connection that commits (or rolls back) and closes at the end of its ``with`` block."""
     target = f"{Path(path).resolve().as_uri()}?mode=ro" if readonly else str(path)
     db = sqlite3.connect(target, timeout=timeout, uri=readonly or uri, factory=_Closing)
     db.execute("PRAGMA foreign_keys = ON")
@@ -51,14 +31,6 @@ def connect(path: Path | str, *, timeout: float = TIMEOUT, readonly: bool = Fals
 
 
 def _recover(path: Path) -> None:
-    """Let SQLite roll back a journal a crashed writer left behind (2026-11-13).
-
-    A process killed mid-transaction leaves ``<db>-journal`` with a valid header. SQLite rolls it
-    back the next time it opens the file *for writing*; the rollback is itself a write. Probing
-    such a file through a read-only connection failed with "attempt to write a readonly
-    database", and because every store probes in ``migrate`` during startup the app never came up.
-    Every read-only helper below recovers first, so any of them may be the first to touch the file.
-    """
     path = Path(path)
     journal = path.with_name(path.name + "-journal")
     if not path.exists() or not journal.exists():
@@ -80,7 +52,6 @@ def _has_tables(path: Path) -> bool:
 
 
 def _copy(source: Path, dest: Path):
-    """A consistent copy through SQLite's backup API (safe while other readers are open)."""
     _recover(Path(source))
     with connect(source, readonly=True) as old, connect(dest) as new:
         old.backup(new)
@@ -147,7 +118,6 @@ def migrate(path: Path | str, steps: Sequence[Step], *, backups: Path | None = N
 
 
 def restore(path: Path | str) -> Path:
-    """Undo the last migration of ``path`` from its backup, only while nothing was written since."""
     path = Path(path)
     marker = path.with_name(path.name + ".migration.json")
     if not marker.exists():

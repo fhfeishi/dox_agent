@@ -1,7 +1,4 @@
-"""Read main-story text from Word 97+ binary documents; never execute Office.
-Format: Microsoft [MS-DOC] 2.4.1, FibRgFcLcb97, PlcPcd and FcCompressed.
-https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/1caae71f-35c4-49d7-adf0-af5fc766331c
-"""
+"""Read main-story text from Word 97+ binary documents; never execute Office."""
 import struct
 
 import olefile

@@ -50,9 +50,6 @@ data/
 .data/*
 .venv-win/
 # Local reference template snapshot (104MB, incl. node_modules)
-.logsdev/archive/*
-!.logsdev/archive/2026-10-19-节点/
-.logsdev/*.png
 
 # Committed evaluation fixtures under tests/data/ (the generic data/ rule would ignore them)
 !tests/data/
@@ -64,9 +61,7 @@ data/
 service.log
 *.log
 # Kept locally, not tracked (user, 2026-10-20)
-.logsdev/interactions/
 .workbuddy/
-.logsdev/design/资料库外置与数据分组实施方案.md
 
 # Agent skill installs via `npx skills add`: 7 MB per skill and copied into every agent
 # directory, so they stay local (user, 2026-10-21). Reinstall with
@@ -81,5 +76,7 @@ skills-lock.json
 
 # Local MinerU models and its home (downloaded with modelscope, several GB; 资料库数据接口 E1)
 /.models/
-# 界面模板 HTML 原型（2026-12-02）：待评审的探索稿，本地留存，不入库。
-.logsdev/权限系统-design/design/界面模板/
+
+# 架构分层与模块化工作台（2026-12-08，用户指令）：与 .logsdev 的权威载体分开，
+# 是本地学习与讨论材料，不入库。
+.strata/

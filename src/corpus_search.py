@@ -1,8 +1,4 @@
-"""资料库内的文件名/正文检索（BM25），按可读范围过滤。
-
-单独成模块的原因有两个：``api/library.py`` 已经贴着 800 行上限，而这段逻辑本身和路由无关；
-另外过滤规则值得单独测——漏掉它就是把别的科室的摘要交出去（2026-12-03 实测漏了 17 份）。
-"""
+"""资料库内的文件名/正文检索（BM25），按可读范围过滤。"""
 
 from __future__ import annotations
 
@@ -13,11 +9,7 @@ SNIPPET = 400
 
 
 def search(knowledge, query: str, visible: set[str] | None = None) -> dict:
-    """在 ``knowledge`` 里检索 ``query``，只返回 ``visible`` 内的文档。
-
-    ``visible`` 为 ``None`` 表示不设限（三员、或还没有任何标签的库）。不可读的条目整条
-    不出现，而不是出现再打码：摘要本身就是内容。
-    """
+    """在 ``knowledge`` 里检索 ``query``，只返回 ``visible`` 内的文档。"""
     from rank_bm25 import BM25Plus
 
     from .knowledge import tokens

@@ -1,16 +1,3 @@
-"""One archive record per document (2026-11-09).
-
-A corpus keeps two different things apart:
-
-- ``parsed/<rel>/`` is the parse product of one source file: MinerU output, cache marker, corrections.
-- ``archive/<doc_id>.json`` is the semantic record of one document: source identity, parse facts,
-  project metadata, funding facts and the four-dimension extraction.
-
-The record is keyed by ``doc_id`` because a document keeps its id when its path changes; the parse
-directory stays keyed by source-relative path because it is an artifact of that file. The old
-``target/<doc_id>.json`` files are read as legacy records: their top-level extraction fields are
-wrapped into the new envelope, and nothing is rewritten until the document is extracted again.
-"""
 
 from __future__ import annotations
 
@@ -121,7 +108,6 @@ def _record_lock(info, doc_id: str):
 
 
 def save(info, record: dict) -> None:
-    """Write one record atomically; the caller has already serialized same-document writes."""
     target = path(info, record["doc_id"])
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=".record-", suffix=".json", dir=target.parent)
@@ -137,7 +123,6 @@ def save(info, record: dict) -> None:
 
 
 def mtime(info, doc_id: str) -> int | None:
-    """Last write of the record file; a lock file is not a record and is never considered."""
     for candidate in (path(info, doc_id), legacy_path(info, doc_id)):
         try:
             stat = candidate.stat()
@@ -186,15 +171,6 @@ def _sha(path_: Path) -> str:
 
 
 def corrected_text(info, knowledge, doc: dict) -> tuple[str, str, str, bool]:
-    """The text extraction must read: the stored body with the current correction overlay applied.
-
-    Returns ``(text, text_sha256, corrections_sha256, corrections_invalidated)``. A page-level
-    correction is applied when its ``before`` still matches; a blank-before correction (a page the
-    parser left empty) makes the whole text fall back to page texts, because there is no anchor in
-    the Markdown to replace. A block correction is applied by its own ``before`` text; with no
-    anchor it falls back the same way. An overlay written against other source bytes is reported as
-    invalidated and not applied.
-    """
     rel = _rel(knowledge, doc["doc_id"])
     parsed_dir = info.root / "parsed" / rel if rel else None
     markdown = knowledge.read_markdown(doc["doc_id"], doc["version"])
@@ -277,13 +253,6 @@ def _versions(existing: dict, parse: dict, **changes) -> dict:
 
 
 def project_facts(info, doc_id: str) -> dict:
-    """The project identity/funding facts of one document, flattened for readers that have no ``info``.
-
-    ``ProjectIndex`` and ``ReportDoc`` need the four values the filename used to supply (number,
-    years, PI) plus the scheme; this returns them from the archive record only, with no fallback —
-    a caller decides what to do when a fact is absent. A date keeps its stated precision and is
-    reduced to a year only here, which is the unit the report window compares.
-    """
     record, error = load(info, doc_id)
     if error:
         return {}
@@ -352,12 +321,6 @@ STATE_FAILED = "失败"
 
 
 def lifecycle(record: dict | None, doc: dict, *, running: bool = False) -> dict:
-    """``{state, reasons}`` for one document; ``running`` says a parse/extraction job is active.
-
-    Nothing is inferred: a missing section is "not done yet", a section that failed is "失败", and
-    "待核对" names the concrete reasons (missing required project fields, conflicting funding, a low
-    parse grade, rejected extraction items) rather than a vague warning.
-    """
     if running:
         return {"state": STATE_PROCESSING, "reasons": []}
     parse = parse_of(record)

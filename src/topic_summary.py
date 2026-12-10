@@ -1,11 +1,4 @@
-"""Grounded per-topic summaries (需求 §14.3–14.4, G2).
-
-A topic summary is generated on request for one dimension/topic. Every point must cite the
-numbered member items it rests on; achieved and expected outcomes never share a point.
-Counts and representative projects come from the project index. Each summary keeps the
-fingerprint of its own member items, so a source change only marks the affected topics
-as needing an update, and a failed update keeps the previous readable version.
-"""
+"""Grounded per-topic summaries (需求 §14.3–14.4, G2)."""
 
 from __future__ import annotations
 
@@ -79,7 +72,6 @@ def fingerprint(refs: list[dict]) -> str:
 
 
 def _with_quotes(info, refs: list[dict]) -> list[dict]:
-    """Attach current-version quotes; an item without a readable quote cannot support a point."""
     by_doc: dict[tuple[str, str], set[str]] = {}
     for ref in refs:
         by_doc.setdefault((ref["doc_id"], ref["version"]), set()).add(ref["item_id"])

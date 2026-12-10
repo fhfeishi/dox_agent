@@ -1,7 +1,3 @@
-"""Deterministic budget checks. Missing data and unsupported scope never become passes.
-
-单引擎删减后仅保留预算确定性复算；legacy 字数/章节/年龄核对已按裁决删除。
-"""
 import re
 from datetime import date
 from decimal import Decimal
@@ -212,7 +208,6 @@ def schedule_result(doc, check, spec):
 
 
 def font_result(doc, check, spec):
-    """DOCX body text only; fonts no style level declares stay unread instead of guessed."""
     if doc["kind"] != "docx":
         return "pending", "该文件格式不记录可核对的字体信息，未检查（仅 DOCX 正文支持）。", {"coverage": "none"}
     size = spec["field"] == "docx_font_size"

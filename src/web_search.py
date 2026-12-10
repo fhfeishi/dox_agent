@@ -1,4 +1,3 @@
-"""Explicit, bounded Firecrawl search; results are never evidence until selected and parsed."""
 
 import ipaddress
 import re

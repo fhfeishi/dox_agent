@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { branchFromTurn, restoreCorpusSelection, restoreTurns, type Turn } from "./conversation";
 
-/**
- * 旧会话里可能存着超过 20 份的 allowed_doc_ids（2026-12-07 之前「与所选对话」把整批资料
- * 塞进了那个字段）。它现在只允许 20 份，直接重放会被打回成「处理失败」。读回来时把超限的
- * 丢掉，退回科室范围——这本来就是那批资料想表达的语义。
- */
+
 function saneOptions(options: Options): Options {
   const ids = options.allowed_doc_ids;
   if (!ids || ids.length <= 20) return options;

@@ -22,13 +22,6 @@ PILOT_CORPORA = (
 
 
 def env_files() -> tuple[Path, ...]:
-    """The .env files Settings reads; later files win, and exported variables beat all of them.
-
-    Changed in F6/Q4 (2026-10-19): the parent directory's .env (DOX_AGENT_ROOT.parent / ".env") used
-    to be read automatically. It is now read only when DOX_ENV_FILE names it (or any other file),
-    with the same lower priority than the project .env. Old line:
-    env_file=(DOX_AGENT_ROOT.parent / ".env", DOX_AGENT_ROOT / ".env"). See .logsdev/cleanup-log.md.
-    """
     extra = os.environ.get("DOX_ENV_FILE")
     return (Path(extra), DOX_AGENT_ROOT / ".env") if extra else (DOX_AGENT_ROOT / ".env",)
 
@@ -99,7 +92,6 @@ class Settings(BaseSettings):
     @field_validator("parse_quality_grades", mode="before")
     @classmethod
     def _parse_grades(cls, value):
-        """A JSON object from the environment; anything else is empty, i.e. no grading (A2-b)."""
         if value is None or value == "":
             return {}
         if isinstance(value, str):

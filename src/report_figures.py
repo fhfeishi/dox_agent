@@ -38,7 +38,6 @@ def _near_panel(a: list, b: list) -> bool:
 
 
 def _verified_image(pdf_path: Path, page_idx: int, bbox: list, image_path: Path) -> bytes | None:
-    """Old MinerU caches have no PDF digest, so compare each image with today's PDF page."""
     try:
         data = image_path.read_bytes()
         with Image.open(io.BytesIO(data)) as original:

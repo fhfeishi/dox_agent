@@ -75,12 +75,6 @@ def install(app, ctx):
             logger.warning("failed report artifact record unavailable for run: %s", run_id)
 
     def may_read(request: Request, owner: str) -> bool:
-        """High#2 (2026-11-05): a record is readable by its author or an administrator.
-
-        A record with no recorded author predates authorship and belongs to the administrator,
-        the same rule deletion already follows (user, 2026-10-20). The signed-in account is the
-        only source of identity here: session keys and run ids sent by the client prove nothing.
-        """
         username, role = request.state.user[:2]
         if not owner:
             return role == "admin"
@@ -91,11 +85,7 @@ def install(app, ctx):
             raise HTTPException(403, message)
 
     def may_write(request: Request, owner: str) -> bool:
-        """Writing (a new version, a figure change) is the author's or an administrator's.
-
-        Same rule deletion already follows (user, 2026-10-20); an ownerless record predates
-        authorship and belongs to the administrator.
-        """
+        """Writing (a new version, a figure change) is the author's or an administrator's."""
         username, role = request.state.user[:2]
         if not owner:
             return role == "admin"
@@ -119,8 +109,6 @@ def install(app, ctx):
 
     @router.post("/api/summaries", status_code=201)
     async def create_summary(payload: SummaryRequest, request: Request):
-        """A period work summary (query 2026-1013 1801): counted charts plus model-written sections,
-        saved as a report. Runs only when someone asks for it, over the asking account's work."""
         from ..period_summary import generate
         owners = visible_owners(request, payload.scope)
         if not settings.model_api_key:
@@ -142,9 +130,6 @@ def install(app, ctx):
 
     @router.get("/api/summaries/facts")
     async def summary_facts(period: str, request: Request, scope: str = "mine"):
-        """近期工作 counted on the server over every record of the period (节点审查 A4/A5): repeated
-        reviews of one application count once. Each account counts its own work (query 2026-1023 1044),
-        read fresh on every request, so a report saved a moment ago is already in."""
         from ..period_summary import PERIODS, TASK_ID, gather, owned_runs, owner_label, report_rows
         from ..review import storage as review_db
         if period not in PERIODS:
@@ -160,8 +145,6 @@ def install(app, ctx):
 
     @router.get("/api/results/summary")
     async def results_summary(request: Request, scope: str = "mine"):
-        """Report totals of the accounts the list shows (query 2026-1023 1044), independent of list
-        pagination. Saved answers count with 存量分析, as they are listed there."""
         owners = visible_owners(request, scope)
         def count():
             from ..review import storage as review_storage
@@ -192,11 +175,7 @@ def install(app, ctx):
         return await asyncio.to_thread(count)
 
     async def check_report_links(payload: ReportRequest, request: Request) -> None:
-        """#4: a report may only be built on the caller's own session and parent run.
-
-        An authorisation failure stops here; it must not fall into the "historical run without a
-        snapshot" path, which is about data that never existed, not about someone else's data.
-        """
+        """#4: a report may only be built on the caller's own session and parent run."""
         if payload.parent_run_id:
             try:
                 parent = await asyncio.to_thread(app.state.runs.get, payload.parent_run_id)
@@ -457,10 +436,6 @@ def install(app, ctx):
 
     @router.post("/api/artifacts/{artifact_id}/retry", status_code=201)
     async def retry_report(artifact_id: str, request: Request):
-        """Run a failed or interrupted report again with the settings it was started with (card B1).
-
-        The new attempt is a report of its own, checked and generated like any other; once it is
-        saved, the failed record moves to the recycle bin, where it can still be restored."""
         try:
             item = await asyncio.to_thread(app.state.artifacts.get, artifact_id)
         except KeyError as exc:
@@ -486,11 +461,7 @@ def install(app, ctx):
         return response
 
     async def report_for(request: Request, report_id: str) -> dict:
-        """The report, after checking the caller may read it (High#2 #2/#3).
-
-        Every reader of a report by id goes through here, so a direct read, a figure and an export
-        cannot disagree about who may see it.
-        """
+        """The report, after checking the caller may read it (High#2 #2/#3)."""
         try:
             report = await asyncio.to_thread(app.state.artifacts.get_report, report_id)
         except KeyError as exc:
@@ -519,9 +490,6 @@ def install(app, ctx):
 
     async def resolve_artifact(artifact_id: str, version: int | None = None, include_trashed=False,
                                request: Request | None = None) -> dict:
-        """The artifact after authorisation (High#2 #6): ``report:`` aliases, an explicit version and
-        trashed records all resolve through this one path, and the author is checked on the
-        normalised id before anything is read from the version tables."""
         try:
             if artifact_id.startswith("report:"):
                 artifact_id = await asyncio.to_thread(app.state.artifacts.report_identity, artifact_id[7:])
@@ -535,7 +503,6 @@ def install(app, ctx):
     @router.get("/api/artifacts")
     async def list_artifacts(request: Request, session_key: str | None = None, type: str | None = None, status: str | None = None, limit: int = 50, view: str = "active", cursor: str | None = None,
                              created_by: str | None = None, scope: str = "mine"):
-        """报告中心 lists the signed-in account's reports and saved answers (query 2026-1023 1044)."""
         if view not in ("active","trash"): raise HTTPException(422,"未知的报告中心视图")
         owners = visible_owners(request, scope)
         items=await asyncio.to_thread(app.state.artifacts.list,session_key=session_key,type=type,status=status,limit=limit,view=view,cursor=cursor,created_by=created_by,owners=owners)
@@ -549,8 +516,6 @@ def install(app, ctx):
         return int(value[1:-1])
 
     def may_delete(request: Request, item: dict) -> bool:
-        """Moving a report to the recycle bin or purging it is for its author or an administrator
-        (user, 2026-10-20). Reports from before authorship was recorded are the administrator's."""
         username, role = request.state.user[:2]
         return role == "admin" or (bool(item.get("created_by")) and item["created_by"] == username)
 

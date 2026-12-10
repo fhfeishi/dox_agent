@@ -1,15 +1,3 @@
-"""Local accounts with three roles; salted credentials and revocable server-side sessions.
-
-An internal system: the store starts with ``admin`` (administrator), ``owner`` (leader) and ``user``
-(user), all ``123456``, and every password needs only
-four characters; new accounts default to ``123456``. Roles (query 2026-1013 1133) choose the interface: ``leader`` gets the lean leader view, ``admin``
-the full system plus account management, ``user`` the full workbench. Leaders also use the workbench
-(query 1842). Enforced on the API: library maintenance (libraries, files, imports, generated
-structure, groups), shared analysis tasks and review templates, and account management are the
-administrator's. Stores record who created a report, review or session (``CURRENT_USER``), and
-lists show each account its own (``visible_owners``, query 2026-1023 1044). Each account also
-remembers which first-visit guides it has dismissed.
-"""
 import hashlib
 import hmac
 import re
@@ -74,8 +62,6 @@ def _check_password(password: str):
 
 
 def _schema_v1(db):
-    """Accounts as they stood when migrations were introduced (B3), with the one-time move from the
-    single-administrator layout; idempotent, so an existing file adopts it unchanged."""
     db.execute("CREATE TABLE IF NOT EXISTS accounts (username TEXT PRIMARY KEY, role TEXT NOT NULL, salt TEXT, digest TEXT, created REAL)")
     db.execute("CREATE TABLE IF NOT EXISTS attempts (id INTEGER PRIMARY KEY CHECK(id=1), failures INTEGER, until REAL)")
     db.execute("CREATE TABLE IF NOT EXISTS guides (username TEXT, key TEXT, PRIMARY KEY (username, key))")
@@ -89,19 +75,11 @@ def _schema_v1(db):
 
 
 def _schema_v2(db):
-    """Failure counting is per account (2026-12-03): one shared row let a single mistyped password
-    lock every account for a minute, which parallel development sessions hit constantly."""
     db.execute("CREATE TABLE IF NOT EXISTS attempts_by_user (username TEXT PRIMARY KEY, failures INTEGER NOT NULL, until REAL NOT NULL)")
     db.execute("DROP TABLE IF EXISTS attempts")
 
 
 def _schema_v3(db):
-    """Sessions remember when they were last used (2026-12-03).
-
-    Without it "signed in" could only mean "has an unexpired session", and a 30-day lifetime made
-    every account look logged in for a month after one test login — a fresh service start showed
-    four accounts as 已登录. A stale row is not an open tab.
-    """
     columns = {row[1] for row in db.execute("PRAGMA table_info(sessions)")}
     if "seen" not in columns:
         db.execute("ALTER TABLE sessions ADD COLUMN seen REAL NOT NULL DEFAULT 0")
@@ -137,7 +115,6 @@ class Accounts:
         return salt, self.password_digest(password, salt)
 
     def user(self, token):
-        """(username, role) for a live session, else None. Also records that the session is in use."""
         if not token:
             return None
         digest = hashlib.sha256(token.encode()).hexdigest()
@@ -181,12 +158,7 @@ class Accounts:
             db.execute("DELETE FROM sessions WHERE digest=?", (hashlib.sha256(token.encode()).hexdigest(),))
 
     def signed_in(self, within: float = ACTIVE_WINDOW) -> set[str]:
-        """最近 ``within`` 秒内用过、且未过期的会话所属账户。
-
-        开发期的「登入另一个用户」用它避开已经登录的身份。判据是"最近还在用"，不是"有未
-        过期会话"：会话寿命 30 天，按后者算的话一次测试登录会让该账户在界面上"已登录"一
-        个月，服务刚启动也照样显示一堆在线（2026-12-03 实测 4 个）。
-        """
+        """最近 ``within`` 秒内用过、且未过期的会话所属账户。"""
         now = time.time()
         with self.connect() as db:
             return {row[0] for row in db.execute(
@@ -229,7 +201,6 @@ class Accounts:
                 db.execute("UPDATE accounts SET role=? WHERE username=?", (role, username))
 
     def change_own(self, username, token, old, new):
-        """The signed-in user's own password; other sessions of that account end, this one stays."""
         _check_password(new)
         with self.connect() as db:
             account = db.execute("SELECT salt,digest FROM accounts WHERE username=?", (username,)).fetchone()
@@ -262,13 +233,6 @@ class Accounts:
 
 
 def require_admin(request: Request):
-    """Administrator-only writes to the system libraries (D-20261027-1 supersedes query 2026-1016 0919):
-    creating, renaming, describing, grouping and deleting them; adding, renaming, deleting and importing
-    their files; adding a manual text; re-linking a folder on disk; and the model-heavy regeneration of
-    their structure (four-facet extraction, topic merges, lineage, hierarchy). Shared analysis tasks,
-    their prompt assets and review templates are the administrator's too (节点审查 D2); report templates
-    stay open because 情报分析 lets anyone save their own. Each such endpoint declares ``ADMIN_ONLY``
-    (card B2), and scripts/permission_matrix.py measures the result against design/系统.md §5."""
     if request.state.user[1] != "admin":
         raise HTTPException(403, "该操作需要管理员账户")
 
@@ -277,10 +241,6 @@ ADMIN_ONLY = [Depends(require_admin)]
 
 
 def visible_owners(request: Request, scope: str = "mine") -> list[str] | None:
-    """Whose reports, reviews and conversations a list shows (query 2026-1023 1044): the signed-in
-    account's own. Records from before authorship was recorded have no author and are the
-    administrator's, as for deleting them; ``scope="all"`` lets the administrator see every account's.
-    ``None`` means no filter. A record opened by its id is not filtered here."""
     username, role = request.state.user[:2]
     if scope not in ("mine", "all"):
         raise HTTPException(422, "未知的查看范围")
@@ -295,12 +255,7 @@ def install_auth(app, directory):
     accounts = Accounts(directory)
     app.state.accounts = accounts
     def cookie_name(request):
-        """按主机名 + 端口分罐，开发期的多身份标签才不会互相顶掉。
-
-        原来只用端口：``dox_session_8010``。cookie 默认在整个域内共享，于是
-        ``w-abc.localhost`` 与 ``127.0.0.1`` 写的是同一个名字——在一个标签登录 user，
-        另一个标签的 admin-sys 会话就被顶掉，看起来像「点了 user 却进了别人的界面」。
-        """
+        """按主机名 + 端口分罐，开发期的多身份标签才不会互相顶掉。"""
         port = request.url.port or (443 if request.url.scheme == "https" else 80)
         host = (request.url.hostname or "").replace(":", "_").replace(".", "_")
         return f"{COOKIE}_{host}_{port}"

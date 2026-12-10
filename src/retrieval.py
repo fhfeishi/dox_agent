@@ -1,19 +1,4 @@
-"""L 阶段检索核心：报告级混合检索（chunk → report → full markdown）。
-
-只做检索，不改回答契约（HTTP/SSE 形状不变）。纯逻辑、与存储无关：调用方提供
-已解析报告的块（mineru block 或等价结构），本模块负责
-
-- L2 分块：以 block 为原子、带页号与标题，分块前剥离 base64 图片；
-- L3b 报告级索引：由 title + heading + 文件名元数据（项目号/年份）构成；
-- L4a 两级选择：Layer A 报告级召回 → Layer B 报告内 chunk 精排（加权 RRF）
-  → 报告评分（每文档自身 top-m RRF 累计）→ 按项目去重 → 主题词覆盖率无匹配判据。
-
-约定与边界：
-- 默认参数多为 uncalibrated（见 .logsdev/ITERATION.md §7.7）；只校准 4 项。
-- 本轮不含 dense / rerank / MMR / LLM 多查询（默认延后）；BM25-only 即可验收。
-- Knowledge 持久化块经本模块检索，供对话图与报告生成装配正文；
-  引用按文档编号，匹配片段位置保存在 locations。
-"""
+"""L 阶段检索核心：报告级混合检索（chunk → report → full markdown）。"""
 
 from __future__ import annotations
 
@@ -251,11 +236,7 @@ _TRAILING_AUX = "与和及的在有是按并就都也而"
 
 
 def _query_topics(query: str, docs: list[ReportDoc], *, min_len: int = 2, max_len: int = 12) -> list[str]:
-    """查询主题抽取：候选库标题最长匹配 + 拉丁词；结尾助词剥离。
-
-    主题词只来自候选库标题：bigram 分词在跨词边界产生的垃圾词（'径规'、'助诊' 等半词）
-    不会成为覆盖率判定的词项；库中不存在的主题保持 DF=0 的无匹配语义。
-    """
+    """查询主题抽取：候选库标题最长匹配 + 拉丁词；结尾助词剥离。"""
     blob = " ".join(doc.title for doc in docs)
     blob_lower = blob.lower()
     topics: list[str] = []
@@ -478,11 +459,6 @@ def estimate_tokens(text: str) -> int:
 
 
 def fit_history(messages: list[dict], budget_tokens: int) -> list[dict]:
-    """S5: drop the oldest complete turn until within budget; always keep the last user message.
-
-    system/task prompts are counted separately; truncation happens once before the graph sees
-    the history, so every node reads the same bounded messages.
-    """
     kept = [dict(message) for message in messages]
     while len(kept) > 1 and sum(estimate_tokens(m["content"]) for m in kept) > budget_tokens:
         drop = 2 if kept[0]["role"] == "user" and len(kept) > 2 else 1
@@ -491,7 +467,6 @@ def fit_history(messages: list[dict], budget_tokens: int) -> list[dict]:
 
 
 def report_header(doc: ReportDoc) -> str:
-    """L5 report context: title/project metadata, with filename years labeled as project years."""
     parts = [f"《{doc.title}》"]
     if doc.project_no:
         parts.append(f"项目号 {doc.project_no}")
@@ -504,7 +479,6 @@ def report_header(doc: ReportDoc) -> str:
 
 
 def chunk_source(chunk: Chunk, citation: int, corpus_id: str = "") -> dict:
-    """D-L1: one matched chunk as a citable source ``[citation]`` (with its corpus for /file)."""
     return {"citation": citation, "chunk_id": chunk.chunk_id, "doc_id": chunk.doc_id,
             "corpus_id": corpus_id, "version": chunk.version, "title": chunk.title, "page": chunk.page,
             "heading": chunk.heading, "snippet": chunk.text[:300],
@@ -541,12 +515,7 @@ class AssembledContext:
 
 def assemble_reports(selected: list[SelectedReport], read_markdown, *, total_tokens: int,
                      report_tokens: int) -> AssembledContext:
-    """L5: pack selected reports' markdown within budget and map chunks to ``[n]``.
-
-    Ordered by report score; per-report allowance is ``report_tokens`` capped by the remaining
-    total. Markdown is clipped by line token budget; clipped/failed reports are recorded in
-    ``truncated``. Full section-aware truncation (hit section + headings) stays uncalibrated.
-    """
+    """L5: pack selected reports' markdown within budget and map chunks to ``[n]``."""
     reports: list[dict] = []
     sources: list[dict] = []
     truncated: list[str] = []
@@ -574,11 +543,6 @@ def assemble_reports(selected: list[SelectedReport], read_markdown, *, total_tok
 
 def retrieve_multi(sources, query: str, *, task_id: str = "task1", allowed_doc_ids=None,
                    config=None, extra_queries=None) -> RetrievalResult:
-    """KB-4a: per-corpus retrieval, fused by **report rank** (not raw BM25) → merged reports.
-
-    ``sources`` is ``[(corpus_id, knowledge)]``. Cross-corpus scores are never compared; RRF
-    over ``(corpus_id, doc_id)`` ranks, then project/origin dedup. Budgets stay global.
-    """
     config = config or RetrievalConfig()
     results = [(corpus_id, knowledge.retrieve(query, task_id=task_id, allowed_doc_ids=allowed_doc_ids,
                                               config=config, extra_queries=extra_queries))

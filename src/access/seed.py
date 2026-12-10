@@ -1,19 +1,4 @@
-"""一期权限的开箱初始化：三个管理员、试点账户、文档的部门/科室标签。
-
-为什么要有这个模块
-------------------
-账号库（``.local/``）不入版本库，所以每台新机器、每次删掉 ``.local`` 之后都是空的。
-在此之前唯一的做法是记得手动跑 ``scripts/seed_access.py``——没有文档提这件事，新部署
-的人只会看到一个能登录、但没有任何管理台入口的旧 ``admin`` 账户（2026-12-03 实测）。
-
-这个模块把初始化做成**幂等**的，让启动脚本可以每次都调用而不会重复干活：
-
-- 三个管理员：按用户名 + ``admin_role`` 判断。已经对了就跳过，不重置口令。
-- 试点账户（owner/user/admin）：只在没有部门归属时补一次。
-- 文档标签：数一遍 ``doc_labels`` 和在架文档数，齐了就不重写；不齐只补缺的那些。
-
-调用方：``src/launcher.py seed``（launch.cmd / launch.sh 调）、``scripts/seed_access.py``（手动）。
-"""
+"""一期权限的开箱初始化：三个管理员、试点账户、文档的部门/科室标签。"""
 
 from __future__ import annotations
 
@@ -110,10 +95,7 @@ def labelled_documents(store: AccessStore) -> set[str]:
 
 
 def ensure_admins(store: AccessStore, accounts, *, password: str = DEFAULT_PASSWORD) -> list[str]:
-    """三个管理员：缺的建，角色不对的纠正。返回实际动过的用户名。
-
-    已经正确的账户完全不碰——重复执行不能重置别人改过的口令。
-    """
+    """三个管理员：缺的建，角色不对的纠正。返回实际动过的用户名。"""
     touched = []
     existing = {item["username"] for item in accounts.list()}
     for username, role in ADMINS:
@@ -144,10 +126,7 @@ def ensure_pilots(store: AccessStore, accounts) -> list[str]:
 
 
 def ensure_labels(store: AccessStore, root: Path, libraries: dict[str, str] | None = None) -> dict[str, dict]:
-    """给在架文档打部门/科室标签。已有标签的跳过，只补缺的。
-
-    返回每个库的统计：``total`` 文档数、``added`` 本次新写的、``unmapped`` 没有分类命中的。
-    """
+    """给在架文档打部门/科室标签。已有标签的跳过，只补缺的。"""
     libraries = libraries or LIBRARIES
     done = labelled_documents(store)
     report: dict[str, dict] = {}
@@ -176,11 +155,7 @@ def ensure_labels(store: AccessStore, root: Path, libraries: dict[str, str] | No
 
 def run(root: Path, user_dir: Path, *, password: str = DEFAULT_PASSWORD,
         with_labels: bool = True, accounts=None) -> dict:
-    """把初始化做成一次可重复调用的操作。
-
-    ``root`` 是项目根（找 ``.knowledge``），``user_dir`` 是 ``.local/usr``。
-    返回做了什么，调用方据此决定要不要打印。
-    """
+    """把初始化做成一次可重复调用的操作。"""
     if accounts is None:
         from ..auth import Accounts
         accounts = Accounts(user_dir)

@@ -1,12 +1,3 @@
-"""Pick the library a question is about (query 2026-1013 1520).
-
-Non-technical users should not have to know which library to ask. Each library is profiled by
-its own words — name, alias and description, its report titles, the scene hierarchy (scenes,
-core problems, routes) and the technology lineage (systems, directions, themes) — and a question is matched against
-those terms. A term found in many libraries says little, so matches are weighted by how rare
-the term is across libraries, and terms of the library's own name count three times. Nothing is
-generated and no model is called; callers treat a low score as "no clear match".
-"""
 import json
 import math
 import sqlite3
@@ -65,7 +56,6 @@ def _titles(db: Path | None) -> list[str]:
 
 
 def profile(info) -> tuple[set[str], set[str]]:
-    """(all terms, name terms) of one library, rebuilt when its database, hierarchy or lineage changes."""
     files = [info.root / "hierarchy.json", info.root / "lineage.json"]
     stamps = [f.stat().st_mtime_ns if f.exists() else 0 for f in files + ([info.sqlite] if info.sqlite else [])]
     stamp = tuple(stamps) + (info.name, info.alias, info.description)
@@ -82,7 +72,6 @@ def profile(info) -> tuple[set[str], set[str]]:
 
 
 def rank(question: str, infos) -> list[dict]:
-    """Libraries that share terms with the question, best first, with the matched terms."""
     usable = [info for info in infos if not info.missing and info.docs_count]
     profiles = {info.id: profile(info) for info in usable}
     asked = _terms(question)

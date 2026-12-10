@@ -19,8 +19,6 @@ INTERRUPTED = "服务重启，生成已中断"
 
 
 def report_title(params: dict) -> str:
-    """A report is named after the question it answers; the domain alone named every report of a
-    library alike (“机器人”, “机器人” …). Intake reports without a question keep the domain."""
     focus = " ".join(str(params.get("focus") or "").split())
     if focus and focus not in ("无", "不限"):
         return focus if len(focus) <= 60 else focus[:59] + "…"
@@ -32,8 +30,6 @@ def _now() -> str:
 
 
 def _schema_v1(db):
-    """The schema as it stood when migrations were introduced (B3), including the column additions
-    earlier versions made on open; idempotent, so an existing file adopts it unchanged."""
     db.execute(
         "CREATE TABLE IF NOT EXISTS artifacts ("
         "id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, "
@@ -179,12 +175,6 @@ class ArtifactStore:
         )
 
     def list_reports(self, *, session_key=None, run_id=None, limit=20, offset=0, owners=None):
-        """Report metadata for a session, newest first (High#2 #1, 2026-11-05).
-
-        ``owners`` keeps the reports of those accounts (``""``: recorded before authorship); the
-        filter runs in SQL **before** LIMIT/OFFSET, so a page cannot be filled with records the
-        reader may not see and then emptied.
-        """
         with self.connect() as db:
             clauses = ["type='report'", "trashed_at IS NULL", "generated_version IS NOT NULL"]
             args = []
@@ -734,11 +724,6 @@ class ArtifactStore:
         created_by: str | None = None,
         owners: list[str] | None = None,
     ) -> list[dict]:
-        """Metadata-only list. ``session_key=None`` means global; ``""`` filters empty session.
-        ``owners`` keeps the records of those accounts (``""``: no recorded author), see auth.visible_owners.
-
-        The distinction matters for the §16.15 cross-session semantics (omitted vs explicit empty).
-        """
         limit = max(1, min(limit, 200))
         clauses, args = (
             (["trashed_at IS NOT NULL", "purge_after>?"], [_now()])

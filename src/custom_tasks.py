@@ -31,7 +31,6 @@ RESERVED_KEYS = {"task_id", "task_version", "corpus_id", "corpus_ids", "allowed_
 
 
 class TaskParameter(BaseModel):
-    """A bounded, declarative input; task definitions cannot grant runtime capabilities."""
 
     model_config = ConfigDict(extra="forbid")
     key: str = Field(min_length=1, max_length=40, pattern=r"^[a-z][a-z0-9_]*$")
@@ -268,7 +267,6 @@ class CustomTaskStore:
         return task
 
     def delete(self, task_id: str) -> None:
-        """Remove a never-published draft; published tasks are archived so runs keep their version."""
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT draft FROM tasks WHERE id=?", (task_id,)).fetchone()

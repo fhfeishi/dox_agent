@@ -1,4 +1,3 @@
-"""Document reads that leave the server: watermarked downloads and page images (design §7)."""
 
 import asyncio
 

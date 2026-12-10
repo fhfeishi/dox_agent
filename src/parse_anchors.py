@@ -1,13 +1,3 @@
-"""A2-a (2026-11-04): check the parse against anchors taken from the file name.
-
-A parse can be complete and still wrong: the text of another document, a shifted page, a missing
-title. The cheap, objective check is to look for facts the file name already states — the project
-number, the year window, the title — in the page text. Everything here is local: regular
-expressions and string comparison, no model call, no file written.
-
-Anchors are *hints*, never a verdict: a missing anchor means "the reader should look at this page",
-not "the parse is bad". ``matched`` and ``missing`` count the anchors, not the pages.
-"""
 
 from __future__ import annotations
 
@@ -26,7 +16,6 @@ def _normalize(text: str) -> str:
 
 
 def anchors_for(rel: str) -> list[dict]:
-    """``[{anchor, kind}]`` from a source-relative path; the file name is what states them."""
     name = Path(rel).name
     found: list[dict] = []
     number = NUMBER.search(name)
@@ -45,13 +34,7 @@ def anchors_for(rel: str) -> list[dict]:
 
 
 def check_anchors(rel: str, page_texts: list[str] | None) -> dict:
-    """Locate each anchor of ``rel`` in the page text: ``{checked, matched, missing}``.
-
-    ``checked`` has one entry per anchor and page (the first page the anchor appears on, ``None``
-    when absent); ``missing`` lists the anchors nothing matched, so the reader knows what to check.
-    ``page_texts=None`` means the parse has no per-page text at all: every anchor is missing, and
-    ``page_count`` is 0 rather than an error.
-    """
+    """Locate each anchor of ``rel`` in the page text: ``{checked, matched, missing}``."""
     anchors = anchors_for(rel)
     texts = page_texts or []
     checked: list[dict] = []

@@ -1,8 +1,3 @@
-"""Phase-1 permission model: two departments, five sections each, three business posts.
-
-The department is the library; a section is one of its five groups. Publicity is a section *type*,
-not a post: its members see the whole department read-only without holding a special role.
-"""
 
 from dataclasses import dataclass
 
@@ -96,7 +91,6 @@ def section_name(department_id: str | None, section_id: str | None) -> str:
 
 
 def interface_of(profile: "Profile") -> str:
-    """Which interface profile an account gets (design §18): admin / handler / publicity / leader / member."""
     if profile.is_admin:
         return "admin"
     if profile.post == "chief":

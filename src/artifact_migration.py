@@ -1,4 +1,3 @@
-"""Explicit offline migration. Run with --state-dir and --backup-dir after stopping the service."""
 
 import argparse
 import json

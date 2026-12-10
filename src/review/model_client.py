@@ -1,4 +1,3 @@
-"""OpenAI-compatible JSON client for review stages; placeholder credentials never leave this process."""
 import hashlib
 import json
 import logging
@@ -31,15 +30,11 @@ class TruncatedModelError(ModelError):
 
 class TransientModelError(ModelError):
     """Network failure or unparseable reply; worth exactly one retry within the call budget."""
+    pass
 
 
 def _json_object(text: str) -> dict:
-    """模型回包里的 JSON 对象。
-
-    直接 json.loads 太脆：同一份提示词，qwen 有时会套一层 ```json 围栏，或在对象前后
-    带一句说明。这不是错误，重试一次通常还是同样的形状——2026-12-07 实测就是这样把
-    整次审查和情报分析打成 502 的。这里先剥围栏，再取第一个 { 到最后一个 } 之间。
-    """
+    """模型回包里的 JSON 对象。"""
     raw = (text or "").strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1] if "\n" in raw else ""
@@ -62,11 +57,7 @@ def _number(value, default, low, high):
 
 
 def config():
-    """REVIEW_MODEL_* 可选覆盖优先；未设置时复用主配置 MODEL_*。
-
-    F6/Q4: values come from the exported environment first (as before), then from Settings, which
-    also reads the project .env. Before this change .env-only REVIEW_* values were ignored.
-    """
+    """REVIEW_MODEL_* 可选覆盖优先；未设置时复用主配置 MODEL_*。"""
     settings = get_settings()
     env = os.environ
 

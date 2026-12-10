@@ -1,10 +1,4 @@
-"""W4-B: versioned user output-template definitions stored with application state.
-
-A template is a product-level Markdown section structure plus an optional variable contract.
-Built-in templates (``src/templates/*.md``) stay the read-only source and can be copied into a
-custom draft; editing an already published custom template produces a new draft, and publishing
-appends an immutable version so old reports keep reading their original structure.
-"""
+"""W4-B: versioned user output-template definitions stored with application state."""
 
 import json
 import re
@@ -32,7 +26,6 @@ class TemplateInvalid(ValueError):
 
 
 class OutputTemplate(BaseModel):
-    """A bounded Markdown structure; templates cannot add execution or capability fields."""
 
     model_config = ConfigDict(extra="forbid")
     name: str = Field(min_length=1, max_length=80)
@@ -58,7 +51,6 @@ class OutputTemplate(BaseModel):
 
 
 def render_template(content: str, values: dict) -> str:
-    """Substitute declared ``{{var}}`` slots; declared variables are validated before publish."""
     def replace(match: "re.Match[str]") -> str:
         value = values.get(match.group(1))
         return str(value) if value not in (None, "") else "（未指定）"
@@ -164,7 +156,6 @@ class TemplateStore:
         return template
 
     def delete(self, template_id: str) -> None:
-        """Remove a never-published draft; published templates are archived so bindings keep working."""
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT draft FROM templates WHERE id=?", (template_id,)).fetchone()

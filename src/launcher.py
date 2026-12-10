@@ -26,7 +26,6 @@ def service_url(host: str, port: int) -> str:
 
 
 def _listening(host: str, port: int) -> bool:
-    """Whether something accepts connections on the port (a bind can fail on leftovers alone)."""
     try:
         with socket.create_connection(("127.0.0.1" if host in ("0.0.0.0", "") else host, port), timeout=1):
             return True
@@ -84,7 +83,6 @@ def frontend_signature(frontend: Path) -> str:
 
 
 def model_check() -> int:
-    """One real request to the configured model, always direct (never the system proxy)."""
     sys.path.insert(0, str(Path.cwd()))
     import ipaddress
     import socket
@@ -117,7 +115,6 @@ def model_check() -> int:
 
 
 def frontend(frontend: Path, action: str) -> int:
-    """``check``: 0 when dist/ was built from the current sources, 1 when a build is needed. ``stamp``: record a finished build."""
     stamp = frontend / FRONTEND_STAMP
     if action == "stamp":
         stamp.write_text(frontend_signature(frontend))
@@ -130,11 +127,7 @@ def frontend(frontend: Path, action: str) -> int:
 
 
 def open_when_ready(url: str, timeout: float = 180) -> bool:
-    """Wait until the service answers, then open the page in the default browser.
-
-    Under WSL the Windows browser is opened through cmd.exe; elsewhere Python's webbrowser picks the
-    platform's default (os.startfile on Windows, xdg-open or open on Linux and macOS).
-    """
+    """Wait until the service answers, then open the page in the default browser."""
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -167,13 +160,7 @@ def open_when_ready(url: str, timeout: float = 180) -> bool:
 
 
 def serve(host: str, port: int, app: str = "src.main:app") -> int:
-    """Run the service until Ctrl+C, then leave at once.
-
-    Reviews, metadata extraction and reports run in worker threads. Python's exit waits for every
-    running one, so after Ctrl+C the console stayed blocked for minutes (query: Windows launch.cmd
-    could not be stopped). Requests still open get at most 5 s; unfinished background jobs are
-    marked interrupted when the service next starts.
-    """
+    """Run the service until Ctrl+C, then leave at once."""
     import logging
     import signal
 
@@ -194,11 +181,7 @@ def serve(host: str, port: int, app: str = "src.main:app") -> int:
 
 
 def console_is_utf8() -> None:
-    """Windows 控制台默认是 GBK/cp936，中文日志会变成乱码。
-
-    把标准输出重新按 UTF-8 打开；控制台本身编码不支持时用 replace 兜底，
-    宁可少数几个字变成问号，也不要整行日志读不了。
-    """
+    """Windows 控制台默认是 GBK/cp936，中文日志会变成乱码。"""
     if os.name != "nt":
         return
     for stream in (sys.stdout, sys.stderr):
@@ -209,12 +192,7 @@ def console_is_utf8() -> None:
 
 
 def seed() -> int:
-    """Create the three admins and the document labels, once.
-
-    Idempotent by design so launch.cmd / launch.sh can call it on every start: the accounts
-    store lives in ``.local/``, which is not in the repository, so a fresh machine has none.
-    Prints only when it actually did something; a no-op stays quiet.
-    """
+    """Create the three admins and the document labels, once."""
     from src.access import seed as access_seed
     from src.agent.config import get_settings
 

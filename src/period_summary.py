@@ -1,9 +1,3 @@
-"""Period work summaries for the leader and admin views (query 2026-1013 1801).
-
-The server gathers what happened in a period — analysis reports and review tasks — and counts it
-into charts. The model only writes the text sections from those facts (``prompts/period_summary.md``);
-every number in the saved report comes from the counting here, drawn as ```dox-chart blocks.
-"""
 import asyncio
 import json
 import re
@@ -25,7 +19,6 @@ TASK_ID = "period_summary"
 
 
 def period_start(period: str, now: datetime) -> datetime:
-    """Local midnight of the window's first day: the last 7, 30, 90, 180 or 365 days including today."""
     if period not in DAYS:
         raise ValueError("未知时间段")
     day = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -43,7 +36,6 @@ def _when(value: str | None) -> datetime | None:
 
 
 def local_day(value: str | None) -> str:
-    """The local calendar day of a stored time; stored UTC times otherwise land on yesterday before 08:00."""
     when = _when(value)
     return when.date().isoformat() if when else ""
 
@@ -81,12 +73,6 @@ def owner_label(owners: list[str] | None) -> str:
 
 
 def gather(period: str, now: datetime, reports: list[dict], runs: list[dict], names: dict[str, str], owner: str = "全部账户") -> dict:
-    """Facts of the period: reports (with body excerpts) and review tasks, newest first.
-
-    节点审查 A4: repeated reviews of one application (same file content) in one kind count once (the
-    newest, with how many runs it took). The caller passes one account's records (query 2026-1023
-    1044); an answer saved to 报告中心 is work of the period as much as a generated report.
-    """
     start = period_start(period, now)
     inside = lambda value: in_period(period, now, value)
     short = lambda cid: names.get(cid, cid).replace("自然科学基金-", "")
@@ -118,7 +104,6 @@ def gather(period: str, now: datetime, reports: list[dict], runs: list[dict], na
 
 
 def charts(facts: dict, scenes_of) -> list[dict]:
-    """Counted charts: work by domain, by kind, over time, and the busiest domain's field focus."""
     items = facts["reports"] + facts["reviews"]
     by_domain: dict[str, int] = {}
     for item in items:
@@ -158,7 +143,6 @@ def charts(facts: dict, scenes_of) -> list[dict]:
 
 
 def markdown(facts: dict, text: dict, figures: list[dict]) -> str:
-    """The saved report: headline, charts, the model's sections, then how it was counted."""
     lines = [f"# 工作总结 · {facts['period']}（{facts['start']} 至 {facts['end']}）", "", str(text.get("headline") or "").strip(), ""]
     lines += ["## 数据概览", ""] if figures else []
     for figure in figures:
@@ -176,8 +160,6 @@ def markdown(facts: dict, text: dict, figures: list[dict]) -> str:
 
 
 def report_rows(store, owners: list[str] | None) -> list[dict]:
-    """Every active report and saved answer of these accounts, page by page: a period count must not
-    stop at a list limit (节点审查 A5)."""
     rows, cursor = [], None
     while True:
         page = store.list(limit=200, cursor=cursor, owners=owners)
@@ -188,10 +170,7 @@ def report_rows(store, owners: list[str] | None) -> list[dict]:
 
 
 async def generate(app, period: str, model, owners: list[str] | None, record: dict | None = None) -> dict:
-    """Gather, count, ask the model for the text, and save the summary as a report.
-
-    The summary is a report record from the moment it starts (card B1): 报告中心 shows it as 生成中, a
-    page closed meanwhile does not lose it, a failure says why, and a restart marks it 已中断."""
+    """Gather, count, ask the model for the text, and save the summary as a report."""
     from .agent.corpora import scan_corpora
     from .review import storage as review_db
 

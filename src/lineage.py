@@ -1,12 +1,3 @@
-"""Technology lineage (query 2026-1009 ④ and 1111): a five-level tree with maturity per item.
-
-Levels: library branch → technology system → direction → theme → each project's own technique
-item. The model first drafts systems and directions from the item names, then places items in
-batches and rates how far each project took that technique (1–5, 0 = not determinable), citing
-the project's own text. Item names, projects and years are never generated: they come from the
-four-dimension extraction and the project index, so every leaf and every timeline bar traces
-back to a report.
-"""
 
 from __future__ import annotations
 
@@ -41,7 +32,6 @@ _jobs: dict[str, dict] = {}
 
 
 def items(library: dict) -> list[dict]:
-    """Every technique item once per project, with the project's years and achieved outcomes."""
     out: list[dict] = []
     for project in library.get("projects", []):
         outcomes = [f"{o['name']}：{o.get('desc', '')[:50]}" for o in project.get("facets", {}).get("成果", {}).get("items", [])
@@ -90,7 +80,6 @@ def _save(info, record: dict) -> None:
 
 
 def _axis(raw: dict, key: str, limit: int) -> list[dict]:
-    """Application fields or workflow stages: short distinct names with an optional plain line."""
     out, seen = [], set()
     for entry in (raw.get(key) or [])[:limit]:
         name = _text(entry.get("name") if isinstance(entry, dict) else entry, 16)
@@ -101,7 +90,6 @@ def _axis(raw: dict, key: str, limit: int) -> list[dict]:
 
 
 def _scenes(info) -> list[str]:
-    """Scene names of the corpus hierarchy, reused as the application fields so both views agree."""
     try:
         value = json.loads((info.root / "hierarchy.json").read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
@@ -110,11 +98,6 @@ def _scenes(info) -> list[str]:
 
 
 def _frame(info) -> list[dict]:
-    """A library's fixed top level (``lineage_frame.json``: systems with name, plain, boundary).
-
-    Query 2026-1010 1530: a reviewed set of technology systems can be pinned per library (e.g.
-    the five medical systems); the model then only proposes directions and themes beneath them.
-    """
     try:
         value = json.loads((info.root / "lineage_frame.json").read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
@@ -124,13 +107,6 @@ def _frame(info) -> list[dict]:
 
 
 def _blanks(info, categories: list[dict]) -> list[dict]:
-    """Blank knowledge nodes (``lineage_blanks.json``) that complete the lineage's story.
-
-    Query 2026-1010 1642: established directions and themes no project in the library covers.
-    They are proposed from general domain knowledge, kept apart from the generated lineage and
-    shown as gaps (``covered``: projects found touching it elsewhere in the lineage, 0 = a true gap); a node is kept only when its parent path exists (in the lineage or among the
-    blanks listed before it), so a regenerated lineage simply drops blanks that no longer fit.
-    """
     try:
         value = json.loads((info.root / "lineage_blanks.json").read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
@@ -160,14 +136,12 @@ def _blanks(info, categories: list[dict]) -> list[dict]:
 
 
 def _pin(categories: list[dict], frame: list[dict]) -> list[dict]:
-    """Keep only the pinned systems, in the frame's order and wording; others' items stay unplaced."""
     by_name = {c["name"]: c for c in categories}
     return [{**by_name[f["name"]], "plain": f["plain"] or by_name[f["name"]]["plain"],
              "summary": f["boundary"] or by_name[f["name"]]["summary"]} for f in frame if f["name"] in by_name]
 
 
 def _themes(raw_themes) -> tuple[list[str], dict[str, str]]:
-    """Theme names (deduplicated) and their plain lines; a theme may be a string or {name, plain}."""
     names, plain = [], {}
     for entry in (raw_themes or [])[:MAX_THEMES]:
         name = _text(entry.get("name") if isinstance(entry, dict) else entry, 24)
@@ -203,7 +177,6 @@ def _framework(raw: dict) -> tuple[str, list[dict]]:
 
 
 def _codes(categories: list[dict]) -> dict[str, tuple[int, int, str]]:
-    """K1… → (system index, direction index, theme name); codes keep the model's choice exact."""
     codes, n = {}, 0
     for c, category in enumerate(categories):
         for d, child in enumerate(category["children"]):
@@ -242,7 +215,6 @@ def _pick(value, names: list[dict], prefix: str) -> str:
 
 def _assignments(raw: dict, batch: list[dict], codes: dict, fields: list[dict] = (),
                  stages: list[dict] = ()) -> dict[str, dict]:
-    """Valid rows only; an unknown theme stays unplaced and a bad level stays undetermined."""
     result: dict[str, dict] = {}
     for row in raw.get("items") or []:
         if not isinstance(row, dict) or not str(row.get("ref", "")).startswith("T"):
@@ -287,7 +259,6 @@ def _tree(categories: list[dict], entries: list[dict], placed: dict[str, dict]) 
 
 
 async def synthesize(info, library: dict, settings, *, llm=None) -> dict:
-    """Framework call, then batched placement; a failure keeps the previous tree and says so."""
     entries = items(library)
     if not entries:
         raise ValueError("本库还没有技术维度的整理条目，请先完成四维整理")

@@ -1,15 +1,3 @@
-"""One-time migration: ``<corpus>/target/`` → ``<corpus>/archive/`` (2026-11-09).
-
-The archive record is the same envelope the application now reads (``src/records.py``): a legacy
-``target/<doc_id>.json`` is valid input, so the migration only moves the directory. Nothing is
-rewritten, no model is called, and the operation is idempotent — running it twice changes nothing
-the second time.
-
-Usage (service stopped):
-
-    python -m src.record_migration --root .knowledge
-    python -m src.record_migration --root .knowledge --dry-run
-"""
 
 from __future__ import annotations
 

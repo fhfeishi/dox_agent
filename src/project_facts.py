@@ -1,12 +1,3 @@
-"""Project identity and funding facts for one document (2026-11-09).
-
-The four-dimension template answers what a project did; this module answers which project it is and
-what money the document states. It is deliberately separate from ``targets.py``: every value here
-has a quote and a locator, no amount is computed, and no field falls back to the filename.
-
-The default dictionary is NSFC-shaped because real client material is not here yet. Adding a
-horizontal/vertical term is a dictionary change, not a new extraction pipeline.
-"""
 
 from __future__ import annotations
 
@@ -222,13 +213,7 @@ def _unit(quote: str, raw: object, scheme: str = "") -> tuple[str, str]:
 
 
 def _funding(raw: object, text: str, chunks: list[dict], scheme: str = "") -> tuple[list[dict], list[dict]]:
-    """资金条目逐条校验，坏的那条进 rejected，不毁整份。
-
-    2026-12-03 实测：解析出的表格常常只剩「| 资助金额 | 245.0 |」，单位（万元）在解析
-    时丢了。原来这种情况抛 ValueError，外层把整份判成 failed——项目名、负责人、批准号
-    全都没存下来。设计 §4.2.1 说得很清楚：资金缺失标「未给出」，不影响资料可读。
-    所以这里按 _project 的做法逐条拒收，好的照存。
-    """
+    """资金条目逐条校验，坏的那条进 rejected，不毁整份。"""
     if raw is None:
         return [], []
     if not isinstance(raw, list):
@@ -325,7 +310,6 @@ async def extract_facts(info, knowledge, settings, doc_id: str, *, force: bool =
 
 
 def facts_state(record: dict | None, doc: dict) -> tuple[str, str]:
-    """``current`` / ``stale`` / ``missing`` / ``partial`` / ``failed`` for the metadata section."""
     metadata = records.metadata_of(record)
     if not metadata:
         return "missing", ""

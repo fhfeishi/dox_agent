@@ -7,8 +7,6 @@ ACTIONABLE = ('issue', 'warning', 'advisory')
 
 
 def suggestion_level(item):
-    """高 for a breach of a definite requirement; otherwise the model's level, 中 when it gave none.
-    Pending, passed and not-applicable items ask for no change and have no level."""
     status = item.get('status')
     if status not in ACTIONABLE:
         return None

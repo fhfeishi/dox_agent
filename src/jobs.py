@@ -1,15 +1,4 @@
-"""One way to run long work in this single-process service (upgrade plan card B1).
-
-A job is a run in ``runs.sqlite3`` before any work starts. Its progress is written there as it moves,
-so leaving the page never loses it and every reader sees the same state. Work runs in an asyncio task,
-and blocking steps go to a thread inside the work. A restart cannot leave a run "running" forever:
-``recover`` turns what the previous process left unfinished into ``interrupted``. Shutting down
-cancels running work, which records the same state.
-
-Run status: ``running`` → ``completed`` | ``failed`` | ``interrupted``. The work also keeps its own
-progress record (``progress``), which is what the existing endpoints return, e.g. an import's
-``{"status": "done", "completed": 12, ...}``.
-"""
+"""One way to run long work in this single-process service (upgrade plan card B1)."""
 
 import asyncio
 import logging
@@ -72,7 +61,6 @@ class Jobs:
                 "ended_at": snapshot.get("ended_at") or None}
 
     def start(self, kind: str, corpus_id: str, work: Work, progress: dict, *, params: dict | None = None) -> dict:
-        """Record the run, then start ``work(progress, report)``; ``report(**fields)`` saves progress."""
         if self.busy(kind, corpus_id):
             raise JobBusy(kind)
         run_id = f"{kind}-{uuid4().hex}"

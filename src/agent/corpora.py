@@ -1,12 +1,3 @@
-"""H1: corpus registry — each corpus is a self-contained directory under CORPORA_ROOT.
-
-Layout (方案 A, 2026-09-22): ``CORPORA_ROOT/<corpus>/`` holds ``source/`` (raw files,
-possibly nested by domain), ``datadb/`` (sqlite) and ``vectordb/`` (vector store), so one
-corpus can be moved, backed up or deleted as a single directory. Diagnostic scanning is read-only;
-normal scanning persists discovered registry entries. §10: all persistence lives
-under CORPORA_ROOT; the default corpus is the first present directory in name order, and
-``.state/`` (a dot dir, skipped by scanning) holds workspace/reports/overrides.
-"""
 
 from __future__ import annotations
 
@@ -75,11 +66,7 @@ def rewrite_origins(db_path: Path, old_root: Path, new_root: Path, log: list[str
 
 
 def corpus_id_for(rel_path: str) -> str:
-    """K6a: injective, length-bounded id derived from the corpus-root-relative path.
-
-    ``sha1(rel_path)[:8]`` keeps ``a b`` and ``a-b`` distinct; the slug is only for
-    readability and is capped so the total stays within ``ChatRequest.corpus_id`` (120).
-    """
+    """K6a: injective, length-bounded id derived from the corpus-root-relative path."""
     digest = hashlib.sha1(rel_path.encode("utf-8")).hexdigest()[:8]
     slug = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff._-]+", "-", rel_path).strip("-.")
     room = 120 - len(digest) - 1
@@ -102,10 +89,6 @@ def _read_corpus_override_data(settings) -> dict:
 
 
 def load_corpus_overrides(settings) -> dict[str, dict]:
-    """§11/KB-5a: id-keyed overrides ``{id: {id, rel, alias?, created?, kind?, domain?}}``.
-
-    Legacy rel-keyed entries (K6) are converted on read; the scan writes the stable id back.
-    """
     data = _read_corpus_override_data(settings)
     overrides: dict[str, dict] = {}
     for key, value in data.items():
@@ -139,7 +122,6 @@ _RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL",
 
 
 def valid_corpus_name(name: str) -> bool:
-    """Filesystem-safe corpus directory name (T5: separators, reserved names, trailing dot/space)."""
     name = name.strip() if isinstance(name, str) else ""
     if not name or len(name) > 80 or name.startswith(".") or name in ROLE_DIRNAMES:
         return False
@@ -170,10 +152,7 @@ def default_db_path(settings) -> Path:
 
 
 def _docs_count(sqlite_path: Path, *, readonly: bool = False) -> int:
-    """Count through a read-only connection; diagnostic mode propagates failures.
-
-    Normal management scans retain their writable fallback for shared filesystems.
-    """
+    """Count through a read-only connection; diagnostic mode propagates failures."""
     try:
         with connect(sqlite_path, readonly=True, timeout=30) as db:
             return int(db.execute("SELECT COUNT(*) FROM docs").fetchone()[0])
@@ -205,13 +184,6 @@ def enabled_corpora(settings) -> set[str]:
 
 
 def scan_corpora(settings, *, readonly: bool = False) -> list[CorpusInfo]:
-    """List legal direct child directories in stable name order, including empty corpora.
-
-    Raw files live (recursively) under ``<corpus>/source``; sqlite and vector store live in
-    ``<corpus>/datadb`` and ``<corpus>/vectordb``. Legacy aliases are retained as metadata but
-    the directory name is the displayed name. With readonly=True, registry changes stay in
-    memory and database read failures are reported without a writable fallback.
-    """
     root = corpus_root_for(settings)
     raw_persisted = _read_corpus_override_data(settings)
     persisted = load_corpus_overrides(settings)

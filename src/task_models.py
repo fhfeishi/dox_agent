@@ -1,22 +1,3 @@
-"""每类任务用哪个模型（2026-12-02）。
-
-一期只接两个模型：DashScope 的 ``qwen3.8-27b`` 与 DeepSeek 的 ``deepseek-flash``。
-
-**两层职责**（设计 §7.8，2026-12-04 明确）：
-
-- 接入层（系统管理员）：有哪些模型可选、能否开思考、强度有哪几级。在「系统管理 → 模型接入」。
-- 使用层（每个用户）：三类任务各用哪个、开不开思考。在右上角「模型配置」或对话工作台里。
-
-使用层写 ``<state_dir>/user_models/<username>.json``，没配的条目回落到
-``<state_dir>/task_models.json`` 里的全局默认。默认值是代码常量，不由管理员配——
-否则「管理员改默认」会悄悄改变所有人的结果，而报告页脚记的是实际用的模型，两者对不上时无法追责。
-
-三个约束：
-
-- 只认目录里的型号。目录在 ``agent.providers``，是静态表，请求改不了它；这里也只存两个字符串。
-- 键与 URL、密钥无关。端点与凭证永远来自目录和 ``.env``，选模型改不了请求去哪儿。
-- 读到的值不可信。型号被移出目录时返回默认值，而不是让每类任务都报错。
-"""
 
 import json
 from pathlib import Path
@@ -39,21 +20,13 @@ def _path(root: Path) -> Path:
 
 
 def _check_user(username: str) -> None:
-    """账户标识直接当文件名用，先挡住能跳出目录的写法。
-
-    空串是「读全局那份」，不是错误；其余可疑值一律报错而不是静默回落到默认，
-    否则 ``../etc`` 会拿到「没有配置」的答案，把调用方传错值这件事藏起来。
-    """
+    """账户标识直接当文件名用，先挡住能跳出目录的写法。"""
     if not username or "/" in username or "\\" in username or username in (".", ".."):
         raise ValueError("账户标识不能用作目录名")
 
 
 def _user_path(root: Path, username: str) -> Path:
-    """每个用户一份，与全局那份分开（设计 §7.8）。
-
-    两层：管理员定「哪些模型可用、各自能力」，用户自己定「三类任务各用哪个、开不开思考」。
-    同一个账户永远落到同一个文件名，不用哈希——本地单机部署，用户名本身已经受限。
-    """
+    """每个用户一份，与全局那份分开（设计 §7.8）。"""
     return Path(root) / "user_models" / f"{username}.json"
 
 
@@ -96,11 +69,7 @@ def supports_thinking(provider_id: str) -> bool:
 
 
 def read(root: Path, username: str = "") -> dict[str, dict]:
-    """三类任务的当前设置；缺失或失效的条目回落到默认值，不抛错。
-
-    给了 ``username`` 就先读该用户自己的配置，没有的条目回落到全局那份——用户不必
-    把三类任务都配一遍，只改想改的。
-    """
+    """三类任务的当前设置；缺失或失效的条目回落到默认值，不抛错。"""
     if username:
         _check_user(username)
     raw: dict = {}
@@ -138,11 +107,7 @@ def read(root: Path, username: str = "") -> dict[str, dict]:
 
 
 def reset(root: Path, username: str) -> dict[str, dict]:
-    """删掉这个用户自己的配置，三类任务回到全局默认。
-
-    不是「写回默认值」：写回会在文件里留下与全局相同的条目，界面就分不清「没配过」与
-    「配成了和默认一样」。删掉才是真的还原。
-    """
+    """删掉这个用户自己的配置，三类任务回到全局默认。"""
     path = _user_path(root, username)
     if path.exists():
         path.unlink()
@@ -150,10 +115,7 @@ def reset(root: Path, username: str) -> dict[str, dict]:
 
 
 def write(root: Path, choices: dict[str, dict], username: str = "") -> dict[str, dict]:
-    """整批保存。未知任务键被忽略，目录外的型号报错——不做部分成功。
-
-    ``username`` 非空时写进该用户的配置，全局那份不动。
-    """
+    """整批保存。未知任务键被忽略，目录外的型号报错——不做部分成功。"""
     current = read(root, username)
     for key, value in choices.items():
         if key not in TASKS:

@@ -103,7 +103,6 @@ def validate_enabled(rule):
 
 
 def preserve_origins(data, old=None, known=()):
-    """Keep each item's first-recorded requirement; a copy inherits it only if the server holds it."""
     prior = {c["id"]: c for c in (old or {}).get("checks", [])}
     held = [c["original"] for r in builtins() for c in r["checks"]] + list(known)
     for check in data["checks"]:
@@ -123,7 +122,6 @@ DATE = r"((?:19|20)\d{2})\s*(?:年|[-./])\s*(\d{1,2})\s*(?:月|[-./])\s*(\d{1,2}
 
 
 def suggest_execution(check):
-    """Program-aligned numeric suggestion for an uploaded clause; a person still confirms it."""
     text = check["requirement"]
     dates = re.findall(DATE, text)
     if len(dates) == 2 and not check.get("execution"):

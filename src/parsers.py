@@ -1,4 +1,3 @@
-"""Replaceable ingestion functions: local mineru (PDF), docx, Crawl4AI or Firecrawl."""
 
 import asyncio
 import hashlib
@@ -60,13 +59,7 @@ def _first_file(directory: Path, names: list[str]) -> Path | None:
 
 
 def _block_text(block: dict) -> str:
-    """Flatten mineru block content to text (content may nest lists/dicts).
-
-    2026-11-12 1036: an ``equation_inline`` child is a formula, not prose. MinerU nests it inside a
-    text block's ``content`` list, so joining everything as plain text dropped the formula markers and
-    left ``\\mathrm{D}1>0`` as literal backslashes in the paragraph. Keeping the ``<eq>`` wrapper lets
-    the Markdown conversion turn it into ``$…$`` (src/parse_tables.py) and the reader render it.
-    """
+    """Flatten mineru block content to text (content may nest lists/dicts)."""
     def flatten(node: object) -> str:
         if isinstance(node, str):
             return node
@@ -84,12 +77,7 @@ def _block_text(block: dict) -> str:
 
 
 def _block_images(block: dict) -> list[str]:
-    """Image file names referenced by one mineru block, in document order.
-
-    A figure block keeps its picture under ``content[].image_path`` (sometimes nested one level
-    deeper for charts/tables). Only the base name is returned: the reader serves it from the
-    parse's own ``images/`` directory, so a path from the JSON can never escape that directory.
-    """
+    """Image file names referenced by one mineru block, in document order."""
     names: list[str] = []
 
     def walk(node: object) -> None:
@@ -113,7 +101,6 @@ def _block_images(block: dict) -> list[str]:
 
 
 def _extract_archives(out_dir: Path) -> None:
-    """K13: ``--format zip`` writes a single archive; unpack it in place before reading."""
     import zipfile
 
     for archive in sorted(out_dir.glob("*.zip")):
@@ -150,12 +137,7 @@ def _mineru_grouped(out_dir: Path) -> list[tuple[int, list]]:
 
 
 def read_mineru_output(out_dir: Path) -> tuple[str, list[Page]]:
-    """K13: read a mineru output dir into ``(markdown, pages)``.
-
-    v4 emits one ``*.md`` (base64 images) plus a middle JSON with ``pages[].page_idx``;
-    classic emits ``full.md`` plus ``*_content_list.json`` blocks with ``page_idx``.
-    Page numbers come from the JSON; without it the markdown is a single page.
-    """
+    """K13: read a mineru output dir into ``(markdown, pages)``."""
     _extract_archives(out_dir)
     markdown = _mineru_markdown(out_dir)
     by_page: dict[int, list[str]] = {}
@@ -195,11 +177,6 @@ def unsafe_name(name: str) -> bool:
 
 def mineru_args(template: str, pdf: Path, out: Path, *, search_path: str | None = None,
                 windows: bool | None = None) -> list[str]:
-    """F1: split MINERU_CMD into argv first, then fill ``{pdf}``/``{out}`` into single arguments.
-
-    Quotes in the template (the default wraps ``"{pdf}"``) only group words. ``~`` and
-    environment variables in the template are still expanded; pipes, ``&&`` or redirection are not.
-    """
     windows = os.name == "nt" if windows is None else windows
     tokens = shlex.split(template, posix=not windows)
     if windows:
@@ -235,11 +212,6 @@ def mineru_failure(output: str) -> str:
 
 
 class ParseError(ValueError):
-    """A PDF parse that did not produce usable output; ``reason`` is a stable code for the record.
-
-    Codes: ``tool_missing``, ``timeout``, ``tool_crash``, ``empty_output``, ``incomplete_output``
-    (no per-page JSON), ``page_mismatch``.
-    """
 
     def __init__(self, reason: str, message: str):
         super().__init__(message)
@@ -278,7 +250,6 @@ def parse_pdf_pages(path: Path, settings: Settings, out_dir: Path) -> tuple[str,
 
 
 def _kill_process_group(process) -> None:
-    """Kill the whole mineru process tree (mineru may spawn workers that would be orphaned)."""
     try:
         os.killpg(os.getpgid(process.pid), signal.SIGKILL)
     except (ProcessLookupError, PermissionError, OSError, AttributeError):
@@ -290,8 +261,6 @@ def _kill_process_group(process) -> None:
 
 
 def read_text_file(path: Path) -> str:
-    """TXT/Markdown in UTF-8 (with or without BOM), or the GB18030 family most Chinese Windows tools
-    still write (资料库数据接口 §2.1); anything else is refused rather than read as mojibake."""
     raw = path.read_bytes()
     for encoding in ("utf-8-sig", "gb18030"):
         try:
@@ -404,13 +373,7 @@ async def parse_web(url: str, settings: Settings) -> Document:
 
 
 def import_defaults(knowledge, settings: Settings, *, root: Path, force: bool = False, parsed_root: Path | None = None) -> dict:
-    """K1: incremental local import backed by the `files` manifest.
-
-    Collects one corpus ``source/`` recursively (§10: no legacy dual root). Unchanged files are
-    skipped; changed/new files are re-parsed; source files that disappeared are removed from the
-    manifest and from `docs`. An empty manifest is the first backfill and re-parses everything
-    once. ``parsed_root`` caches mineru output per file (K13).
-    """
+    """K1: incremental local import backed by the `files` manifest."""
     manifest = knowledge.files()
     base = Path(root).resolve()
     if not base.is_dir():
@@ -449,10 +412,6 @@ def import_defaults(knowledge, settings: Settings, *, root: Path, force: bool = 
 
 
 def forget_source(knowledge, rel: str, corpus_root: Path | None) -> str | None:
-    """P0-2: everything derived from one source goes with it — SQLite rows (``drop_file``), the parse
-    cache under ``parsed/`` and the four-dimension record ``target/<doc_id>.json``. Every per-file
-    deletion path (admin delete, rename, import pruning, personal uploads) calls this; deleting a
-    whole library removes its directories instead. Idempotent. Returns the dropped doc_id."""
     doc_id = knowledge.drop_file(rel)
     if corpus_root is not None and not is_virtual_rel(rel):
         drop_rel(Path(corpus_root) / PARSED_DIRNAME, rel)
@@ -465,15 +424,6 @@ def forget_source(knowledge, rel: str, corpus_root: Path | None) -> str | None:
 
 def import_one(knowledge, settings: Settings, path: Path, rel: str, prev: dict | None, *, force: bool = False,
                parsed_root: Path | None = None):
-    """Import one source file: ``"skipped"`` when unchanged, the stored result when indexed, or the
-    exception when it failed (also recorded in the manifest with a reason the reader can use).
-
-    P0-1 / B3: three stages with separate failure handling. P1 parses (or reuses a complete staging
-    parse) and validates; P2 publishes body, chunks and manifest in one SQLite transaction; a P1/P2
-    failure is recorded against ``prev`` (decision ②: an unchanged source keeps its current
-    document). P3 promotes the staging parse to the canonical cache *after* publication, in its own
-    try: it never rewrites the manifest, and an unfinished promotion is completed by the next import.
-    """
     cached = parsed_root is not None and path.suffix.lower() == ".pdf"
     digest = after = ""
     staging: Path | None = None
@@ -512,8 +462,6 @@ def _pdf_document(path: Path, markdown: str, pages: list[Page]) -> Document:
 
 
 def _legacy_pages(path: Path, directory: Path) -> int | None:
-    """Decision ① guard: a pre-P0 cache is adopted only when its middle JSON has as many pages as the
-    PDF's full page tree (N2: a truncated cache). It cannot prove the cache belongs to this source."""
     expected, got = pdf_page_count(path), output_page_count(directory)
     if expected is None or got != expected:
         return None
@@ -564,7 +512,6 @@ def _tier(command: str) -> str:
 
 
 def _parse_commands(settings: Settings) -> list[str]:
-    """The MinerU command, then the same command at the fallback tier when that differs."""
     commands = [settings.mineru_cmd]
     fallback = settings.mineru_fallback_tier.strip()
     if fallback and fallback != "flash" and _tier(settings.mineru_cmd) and _tier(settings.mineru_cmd) != fallback:
@@ -573,7 +520,6 @@ def _parse_commands(settings: Settings) -> list[str]:
 
 
 def _one_attempt(path: Path, settings: Settings, command: str, out_dir: Path, expected: int | None):
-    """``(record, (markdown, pages, got, quality) or None)``; usable output may still have low coverage."""
     record = {"tool": "mineru", "tier": _tier(command), "command": command}
     start = time.monotonic()
     try:
@@ -597,12 +543,6 @@ def _one_attempt(path: Path, settings: Settings, command: str, out_dir: Path, ex
 
 
 def _parse_with_retry(path: Path, settings: Settings, staging: Path, expected: int | None):
-    """Parse into ``staging``; when the first tier fails or covers too few pages, retry at the fallback
-    tier into a sibling directory and keep the better result. Raises ``ParseError`` naming every attempt.
-
-    A PDF whose page count no reader can tell is still parsed; its quality says ``page_count_checked:
-    false`` instead of the parse being refused.
-    """
     attempts: list[dict] = []
     best: tuple[Path, tuple, str] | None = None
     retry_dir = staging.with_name(staging.name + "-retry")
@@ -633,8 +573,6 @@ def _parse_with_retry(path: Path, settings: Settings, staging: Path, expected: i
 
 def _record_failure(knowledge, path: Path, rel: str, prev: dict | None, digest: str, after: str,
                     exc: Exception) -> None:
-    """P1/P2 failure. Decision ②: when the source equals the indexed one before and after the attempt,
-    the document stays current and only the error is noted; otherwise the entry becomes ``error``."""
     reason = str(exc) if type(exc) in (ValueError, ParseError) else f"{type(exc).__name__}: {exc}"
     try:
         stat = path.stat()
@@ -650,7 +588,6 @@ def _record_failure(knowledge, path: Path, rel: str, prev: dict | None, digest: 
 
 
 def _promote_published(parsed_root: Path, rel: str, staging: Path, result):
-    """P3: never touches the manifest; a failure leaves the staging parse for ``reconcile_cache``."""
     try:
         promote(parsed_root, rel, staging)
     except Exception as exc:
@@ -660,18 +597,6 @@ def _promote_published(parsed_root: Path, rel: str, staging: Path, result):
 
 
 def reconcile_cache(knowledge, path: Path, rel: str, prev: dict, parsed_root: Path):
-    """B3: before an indexed PDF is skipped, bring its cache in line with what SQLite publishes.
-
-    Identities: ``S`` = manifest source sha, ``V`` = ``docs.version``. First match wins:
-    1. complete staging at ``S`` with version ``V`` → published but not promoted: promote;
-    2. complete staging at ``S`` with another version → parsed but not published (e.g. a forced
-       reparse interrupted before put, or put failed): publish it, then promote;
-    3. canonical ``cache.json`` at ``S`` and ``V`` (or an adopted legacy cache) → consistent;
-    4. canonical directory without ``cache.json`` (pre-P0) → adopt as legacy if the page guard holds;
-    5. otherwise a canonical directory that disagrees → ``cache_mismatch``: nothing reads it;
-    6. no cache at all → ``cache_missing``. Neither 5 nor 6 reparses; the document stays current.
-    MinerU never runs here.
-    """
     source_sha = prev["sha256"]
     try:
         version = knowledge.get(prev["doc_id"])["version"] if prev["doc_id"] else None
@@ -697,8 +622,6 @@ def reconcile_cache(knowledge, path: Path, rel: str, prev: dict, parsed_root: Pa
 
 
 def _republish(knowledge, path: Path, rel: str, prev: dict, staging: Path, parsed_root: Path):
-    """B3 #2: publish a complete staging parse of the indexed source (no MinerU), then promote it.
-    The source identity is checked again: staging integrity does not prove the source is unchanged."""
     digest = after = ""
     try:
         stat = path.stat()
@@ -719,12 +642,6 @@ def _republish(knowledge, path: Path, rel: str, prev: dict, staging: Path, parse
 
 
 def collect_sources(root: Path, *, refused: list[Path] | None = None) -> list[Path]:
-    """Recursively collect regular source files without following links or hiding scan errors.
-
-    A ``:`` in any part of the path relative to ``root`` (file or folder name) could make the rel
-    look like a virtual manifest rel (``manual:<id>``); such a file is left out and, when ``refused``
-    is given, appended there for the caller to report. Only the relative parts are checked, so a
-    Windows drive in ``root`` (``C:\\``) is never refused."""
     base = Path(root)
     if not base.is_dir():
         raise FileNotFoundError(f"资料目录不可读取：{base}")

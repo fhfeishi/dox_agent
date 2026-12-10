@@ -41,12 +41,7 @@ from .common import (
 
 
 def _replay_text(replay: list[str]) -> str:
-    """The answer body of a finished run, rebuilt from its own token events.
-
-    ``replay`` holds the SSE chunks the client saw; joining the token events is the same text the
-    reader was shown, so a quote can be checked against what actually arrived — not against a
-    client-supplied copy.
-    """
+    """The answer body of a finished run, rebuilt from its own token events."""
     parts = []
     for chunk in replay:
         for line in str(chunk).splitlines():
@@ -62,27 +57,13 @@ def _replay_text(replay: list[str]) -> str:
 
 
 def _messages_with_reply(messages: list[dict], block: str) -> list[dict]:
-    """Put the follow-up context in the history, immediately before this turn's question.
-
-    It goes in as an ``assistant`` message rather than into the system prompt: the block is a record
-    of an earlier turn, which is what an assistant message means, and the graph's own system rules
-    stay exactly as they are. The sentence inside the block says it is data, so it cannot be read
-    as a new instruction.
-    """
     if not block or not messages:
         return messages
     return [*messages[:-1], {"role": "assistant", "content": block}, messages[-1]]
 
 
 def _reply_block(snapshot: dict, answer_text: str, quote: str) -> str:
-    """The pointer a follow-up carries: which earlier answer this question continues.
-
-    The answer itself is already in the history (a follow-up continues the conversation, it does not
-    start a new one), so this block is a *reference*, not a copy: it names the turn, repeats the
-    earlier question, and shows the fragment at stake — the selected quote, or the opening of the
-    answer when nothing was selected. Repeating the whole answer would double the context the history
-    already carries and make the two copies drift.
-    """
+    """The pointer a follow-up carries: which earlier answer this question continues."""
     question = str((snapshot.get("params") or {}).get("question") or "")
     if quote:
         at = answer_text.find(quote)
@@ -104,12 +85,6 @@ def install(app, ctx):
     graph_factory = ctx.graph_factory
 
     def run_owner(request: Request, run_id: str) -> dict:
-        """The run snapshot, after checking the caller started it (High#2, 2026-11-05).
-
-        The signed-in account is the only identity here: a run id, a session key or a matching
-        fingerprint sent by the client proves nothing about who owns the run. A run recorded before
-        authorship belongs to the administrator, the same rule every ownerless record follows.
-        """
         try:
             snapshot = app.state.runs.get(run_id)
         except KeyError as exc:
@@ -545,7 +520,6 @@ def install(app, ctx):
 
     @router.get("/api/runs/{run_id}/events")
     async def run_events(run_id: str, request: Request):
-        """An answer's events from the start: live while it is being written, then from the run."""
         snapshot = await asyncio.to_thread(run_owner, request, run_id)
         log = app.state.answers.get(run_id)
         if log is not None:
@@ -557,7 +531,6 @@ def install(app, ctx):
 
     @router.post("/api/runs/{run_id}/cancel")
     async def cancel_run(run_id: str, request: Request):
-        """Stop an answer on purpose; leaving the page no longer does (the model would keep billing)."""
         await asyncio.to_thread(run_owner, request, run_id)
         task = app.state.answer_tasks.get(run_id)
         if task is None or task.done():

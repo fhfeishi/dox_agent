@@ -60,12 +60,7 @@ def _http_clients():
 
 
 def provider_secret(settings: Settings, provider: providers.Provider):
-    """The configured key for a provider, read from settings only.
-
-    The catalogue names an environment variable; nothing about the key ever comes from a request, so
-    an account can choose a model but cannot point the server at its own endpoint or credential.
-    Public because the review client resolves its key the same way (2026-12-02).
-    """
+    """The configured key for a provider, read from settings only."""
     if provider.key_env == "MODEL_API_KEY":
         return settings.model_api_key
     if provider.key_env == "DASHSCOPE_API_KEY":
@@ -75,8 +70,6 @@ def provider_secret(settings: Settings, provider: providers.Provider):
 
 def check_model(settings: Settings, *, source: str = "system",
                 choice: tuple[str, str] | None = None) -> dict:
-    """``choice`` checks one catalogue entry (the model menu's switch test); absent keeps the
-    configured-default behaviour used by the launch preflight."""
     result = _check_model(settings, choice)
     state = record_model_status(settings, result, source=source, connection=_choice_connection(settings, choice))
     return {**result, **({"error": state["error"]} if "error" in result else {}), "model_status": state}
@@ -93,14 +86,7 @@ def _choice_connection(settings: Settings, choice: tuple[str, str] | None) -> di
 
 
 def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> dict:
-    """One minimal completion; proves address, key and model name together.
-
-    A model-list request is not enough: a retired or misspelled model name still lists fine but fails
-    every later call, which shows up as a broken demo instead of a configuration error.
-
-    ``choice`` checks one catalogue entry instead of the configured default — what the model menu
-    does right after a switch, so a green light means *this* model answered, not some other one.
-    """
+    """One minimal completion; proves address, key and model name together."""
     base, model_name, api_key = settings.model_base_url.rstrip("/"), settings.model_name, settings.model_api_key
     extra: dict = {}
     if choice is not None:
@@ -147,19 +133,6 @@ def _check_model(settings: Settings, choice: tuple[str, str] | None = None) -> d
 
 def model_for(settings: Settings, timeout: float | None = None, *, choice: tuple[str, str] | None = None,
               thinking: bool | None = None):
-    """A chat model client. Without an explicit timeout it waits as long as an answer may take
-    (``answer_timeout``): a question over whole reports can wait over a minute for its first token,
-    which the former fixed 60 s cut off as a failed answer (query 2026-1015 1518).
-
-    ``choice`` is ``(provider_id, model_name)`` from the catalogue in ``providers``. Absent — or no
-    longer in the catalogue — the configured ``MODEL_*`` is used, so every existing caller keeps its
-    behaviour and a removed catalogue entry degrades instead of failing.
-
-    ``thinking`` turns the model's reasoning on. Default off (2026-11-27): extraction, report
-    generation and the other background passes want speed and a stable shape, not deliberation. The
-    chat path is the one that decides per task, and it passes the answer down on the settings copy
-    (``model_thinking``) because the graph factory's signature must not grow.
-    """
     base_url, model_name, api_key = settings.model_base_url, settings.model_name, settings.model_api_key
     extra_body: dict = {}
     max_tokens = 4096

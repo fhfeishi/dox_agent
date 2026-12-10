@@ -1,9 +1,4 @@
-"""Watermarks for everything that leaves the server.
-
-Three layers, orthogonal (design §7): the attribute mark (`保密`) follows the document, the
-responsibility mark follows the action, and the credential mark follows the grant. They are baked
-in on the server; the browser never receives an unmarked original.
-"""
+"""Watermarks for everything that leaves the server."""
 
 import io
 import threading
@@ -126,12 +121,7 @@ def department_name(profile: Profile) -> str:
 
 
 def section_name(profile: Profile) -> str:
-    """责任水印的第二段。
-
-    不挂科室的岗位（大领导、部门领导）用**岗位**而不是「未分配科室」——「未分配」读起来像
-    数据缺失，其实这个岗位本来就没有科室。按岗位而非按某个人，所以同一类账户得到同样的一段：
-    大领导永远是 ``chief``，部门领导永远是 ``leader``。账户仍由模板里的 ``{账户}`` 区分。
-    """
+    """责任水印的第二段。"""
     for section_id, name, _ in SECTIONS.get(profile.department_id or "", []):
         if section_id == profile.section_id:
             return name
@@ -183,11 +173,7 @@ def identity(profile: Profile, template: str = DEFAULT_TEMPLATE) -> str:
 
 def credential(profile: Profile, until: float | None, template: str = DEFAULT_TEMPLATE,
                config: dict | None = None) -> str:
-    """身份 + 授权起止; used when the read is covered by a grant.
-
-    起止格式与分隔符可配（设计 §7.7）。关闭时退回纯身份水印——这是管理员的明确选择，
-    不是漏加。
-    """
+    """身份 + 授权起止; used when the read is covered by a grant."""
     if not until:
         return identity(profile, template)
     grant = normalize_grant(config)
@@ -216,10 +202,7 @@ def _style_fill(shade: str) -> tuple[tuple[int, int, int], int]:
 
 
 def _user_layer(size: tuple[int, int], text: str, style: dict | None = None) -> Image.Image:
-    """按 style 平铺身份水印：字号、角度、字体、深浅、疏密都是可调项。
-
-    步长跟着实测文字宽度走，长部门名不会叠成一团；gap 只做整体疏密，不改字宽。
-    """
+    """按 style 平铺身份水印：字号、角度、字体、深浅、疏密都是可调项。"""
     style = normalize_style(style)
     width, height = size
     layer = Image.new("RGBA", size, (255, 255, 255, 0))
@@ -288,7 +271,6 @@ def render_page(pdf_bytes: bytes, page: int, *, profile: Profile, until: float |
                 classified: bool = False, scale: float = 1.5, template: str = DEFAULT_TEMPLATE,
                 marked: bool = True, style: dict | None = None, grant: dict | None = None,
                 classified_config: dict | None = None) -> bytes:
-    """One PDF page as a PNG; page is 1-based. ``marked=False`` is the admin's explicit preview choice."""
     with _PDFIUM_LOCK, pdfium.PdfDocument(pdf_bytes) as document:
         if page < 1 or page > len(document):
             raise ValueError("页码超出范围")

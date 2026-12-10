@@ -1,11 +1,4 @@
-"""Reproducible report-level retrieval evaluation (L7).
-
-Reuses the retrieval engine — no separate framework. Metrics: ``report_recall@k``,
-``MRR``, retrieval latency (P50/P95), average context tokens, no-match rate and
-project-dedup accuracy. Only the four calibrated parameters are exposed via CLI
-(``MIN_TERM_COVER``, ``PER_DOC_TOP_M``, ``MIN/MAX_REPORTS``); ``REL_COVER`` and
-``GENERIC_DF_RATIO`` stay at their fixed defaults.
-"""
+"""Reproducible report-level retrieval evaluation (L7)."""
 
 import argparse
 import json

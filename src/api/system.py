@@ -106,11 +106,7 @@ def install(app, ctx):
 
     @router.post("/api/model/check")
     async def check_model_connection(request: Request, payload: ModelCheck | None = None):
-        """Probe the configured default, or one catalogue entry when asked.
-
-        The model menu probes the current model when it opens (2026-11-26), so a person sees whether
-        the model they are on actually answers instead of finding out mid-answer.
-        """
+        """Probe the configured default, or one catalogue entry when asked."""
         choice = (payload.provider, payload.model) if payload else task_models.choice(
             settings.state_dir, "analysis", request.state.user[0])
         return await asyncio.to_thread(check_model, settings, choice=choice)

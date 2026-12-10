@@ -50,12 +50,10 @@ class TargetStale(ValueError):
 
 
 def _load(info, doc_id: str) -> tuple[dict | None, str]:
-    """The archive record, with legacy ``target/<doc_id>.json`` read as the same envelope."""
     return records.load(info, doc_id)
 
 
 def _save(info, record: dict) -> None:
-    """Low-level write; extraction goes through ``records.write_extraction`` to keep the envelope."""
     records.save(info, record)
 
 
@@ -225,7 +223,6 @@ def _locate(markdown: str, segment_start: int, segment_end: int, quote: str,
 
 
 def _clean(value: object, limit: int) -> str:
-    """Optional free text: anything non-text or oversized is dropped rather than trusted."""
     return value.strip() if isinstance(value, str) and len(value.strip()) <= limit else ""
 
 
@@ -316,9 +313,7 @@ def _normalize_event(raw: dict, local_id: str, citations: list[dict]) -> dict:
 
 def _normalize_segment(raw: dict, markdown: str, start: int, end: int,
                        chunks: list[dict], is_pdf: bool) -> dict:
-    """Validate one model reply. Structure errors abort the segment; a single bad entry
-    (missing/forged quote, unreadable date, illegal enum) is rejected and logged, so one
-    forged fact never discards the rest of the segment."""
+    """Validate one model reply. Structure errors abort the segment; a single bad entry"""
     facets = raw.get("facets")
     if not isinstance(facets, list):
         raise ValueError("四维结果缺少 facets")
@@ -423,11 +418,7 @@ def _normalize_segment(raw: dict, markdown: str, start: int, end: int,
 
 
 def item_evidence(info, doc_id: str, version: str, item_ids: set[str]) -> dict[str, list[dict]]:
-    """Current-version quotes for the given facet item ids, keyed by item id.
-
-    A library-level synthesis cites item ids instead of re-reading documents; this keeps the
-    citation bound to the same file version the index reports (需求 §17 R-SCN-03/05).
-    """
+    """Current-version quotes for the given facet item ids, keyed by item id."""
     record, error = _load(info, doc_id)
     extraction = records.extraction_of(record)
     if error or not record or (record.get("doc_version") or record.get("version")) != version:
@@ -462,8 +453,6 @@ def _output_identity(entry: dict) -> str:
 
 
 class _Merge:
-    """Accumulates validated segments into one record; ids are derived from content so a
-    re-extraction of the same text yields the same ids downstream already reference."""
 
     def __init__(self, version: str):
         self.version = version
@@ -541,7 +530,6 @@ class _Merge:
 
 
 def _outputs_check(markdown: str, outputs: list[dict]) -> dict | None:
-    """Reconcile extracted project outputs with the report's own 成果列表（N）, when it has one."""
     listed = achievement_list.parse(markdown)
     if listed is None:
         return None
@@ -564,7 +552,6 @@ class _Exhausted(Exception):
 
 
 def needs_extraction(record: dict | None, error: str, doc: dict) -> bool:
-    """True unless a completed record of the current schema already matches this document."""
     state, _ = _record_state(record, error, doc)
     extraction = records.extraction_of(record)
     return not (state == "current" and extraction.get("process", {}).get("status") == "已完成")

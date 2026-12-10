@@ -1,9 +1,3 @@
-"""Watermark identity for exported reports: who exported it, whether it carries 保密, and
-whether any cited document came in through a grant (design §7.7).
-
-三类水印按「是否含」升级，不按内容比例：报告里只要有一份资料是靠申请查阅拿到的，
-整份就升级为时间水印（身份 + 授权起止），并在首页注明来源科室。
-"""
 
 from .request import profile as profile_of
 from .request import store as store_of
@@ -11,10 +5,7 @@ from .watermark import credential, identity
 
 
 def report_mark(app, request, citations) -> tuple[str, bool, float | None]:
-    """(水印文案, 是否含保密, 最早到期时间)。
-
-    有第三项就说明含申请查阅的资料，导出时据此升级为时间水印；``None`` 表示全是自己科室的。
-    """
+    """(水印文案, 是否含保密, 最早到期时间)。"""
     profile = profile_of(app, request)
     current = store_of(app)
     if not (profile and current):

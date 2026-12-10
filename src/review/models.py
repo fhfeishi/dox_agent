@@ -1,8 +1,4 @@
-"""形式审查请求与规则数据模型。
-
-单引擎：只保留指南驱动动态检查清单。legacy 手工规则（words/age/required_sections/
-budget_cap）、use_model=false 路径按 2026-09-29 裁决整体删除，不保留兼容字段。
-"""
+"""形式审查请求与规则数据模型。"""
 from datetime import date
 from typing import Literal
 

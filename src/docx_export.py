@@ -1,8 +1,3 @@
-"""W3-B: real OOXML (.docx) export from report/answer Markdown (frozen spec §16.15.4).
-
-The prior "Word" export was Word-compatible HTML (``.doc``); this is a genuine ``.docx`` built
-with python-docx so headings, tables and paragraphs survive a round trip.
-"""
 
 import io
 import json
@@ -35,7 +30,6 @@ def _plain(text: str) -> str:
 
 
 def _add_text(paragraph, value: str) -> None:
-    """Keep readable link text and a clickable external relationship in the same paragraph."""
     cursor = 0
     for match in _LINK.finditer(value):
         paragraph.add_run(_plain(value[cursor:match.start()]))
@@ -113,7 +107,6 @@ def _styles(document) -> None:
 
 
 def _append_sources(document, citations: list[dict]) -> None:
-    """G10e-D: a readable source appendix, so a Word reader can check every [n] citation."""
     if not citations:
         return
     document.add_heading("引用来源", level=2)
@@ -135,7 +128,6 @@ def _append_sources(document, citations: list[dict]) -> None:
 
 
 def _chart_tables(markdown: str) -> str:
-    """Chart blocks of period summaries (```dox-chart JSON) become a titled table in Word."""
     def table(match):
         try:
             spec = json.loads(match.group(1))
@@ -150,11 +142,7 @@ def _chart_tables(markdown: str) -> str:
 def markdown_to_docx(markdown: str, images: dict[str, bytes] | None = None,
                      citations: list[dict] | None = None, *, watermark: str = "",
                      classified: bool = False) -> bytes:
-    """Render Markdown headings, lists, tables and paragraphs into a real ``.docx``.
-
-    ``citations`` (G10e-D) appends a source appendix so every ``[n]`` stays checkable;
-    it never rewrites the body. Formulas are still rejected instead of being dropped.
-    """
+    """Render Markdown headings, lists, tables and paragraphs into a real ``.docx``."""
     if re.search(r"(?m)^\s*\$\$|\\\[|\\\(", markdown) or _INLINE_MATH.search(markdown):
         raise ValueError("当前 Word 导出尚不支持公式排版，请先下载 Markdown 原文")
     markdown = _chart_tables(markdown)

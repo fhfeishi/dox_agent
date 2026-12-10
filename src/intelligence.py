@@ -71,7 +71,6 @@ class AnalysisRequest(BaseModel):
 
 @router.get("/purposes")
 async def purposes():
-    """The purposes of an intelligence analysis, each with what it answers and its own template."""
     return [{"key": key, "label": label, "focus": PURPOSE_FOCUS[key], "template_id": PURPOSE_TEMPLATES[key]}
             for key, label in PURPOSES.items()]
 
@@ -143,9 +142,6 @@ async def remove_input(input_id: str, request: Request):
 
 
 def local_material(local_sources: list[dict], reports: list[dict]) -> str:
-    """Library reports numbered with their own citations. assemble_reports gives a source only to a
-    report that has matched chunks, so sources pair with those reports in order, not with every report;
-    pairing by position mislabelled every report after one without chunks (found by lint B905, 2026-10-19)."""
     cited = [report for report in reports if report.get("chunks")]
     return "\n\n".join(f"[{source['citation']}] {report['doc'].title}\n{report['markdown']}"
                          for source, report in zip(local_sources, cited, strict=True))
@@ -165,11 +161,7 @@ def corpus_knowledge(settings: Settings, corpus_ids):
 
 
 def _readable_scope(request: Request, settings, payload) -> list[str] | None:
-    """本次对照能检索到的资料：可读范围 ∩ 所选科室。
-
-    返回 None 表示不收窄（调用方按整库检索）。这与对话工作台的规则一致：科室成员
-    默认只覆盖本科室，勾了科室就再收一层。
-    """
+    """本次对照能检索到的资料：可读范围 ∩ 所选科室。"""
     store = getattr(request.app.state, "access", None)
     if store is None:
         return None

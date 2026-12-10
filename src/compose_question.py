@@ -1,9 +1,3 @@
-"""Click-to-ask: one model call turns selected keywords into an editable question (query 2026-1009 ⑤).
-
-query 2026-1021 1619 made it work from what the user already has, not only from the chips: the text
-typed in the input box is the core of the question, a thin selection is filled out with the library's
-own scene, problem and system names (never invented facts), and asking again gives a different angle.
-"""
 
 from __future__ import annotations
 
@@ -21,11 +15,6 @@ HINT_SIZES = {"场景": 4, "未解决问题": 3, "技术体系": 3}
 
 
 def library_vocabulary(root) -> dict[str, list[str]]:
-    """Scene, open-problem and technology-system names already extracted for one library.
-
-    Read from the stored hierarchy and lineage records; a library without them yields empty lists, and
-    the question is then composed from the picks alone.
-    """
     def read(name):
         try:
             return json.loads((root / name).read_text(encoding="utf-8"))
@@ -42,7 +31,6 @@ def library_vocabulary(root) -> dict[str, list[str]]:
 
 
 def vocabulary_slice(vocabulary: dict[str, list[str]], attempt: int) -> dict[str, list[str]]:
-    """A few names per kind; attempt 0 takes the largest, later attempts a reproducible other draw."""
     picked = {}
     for kind, size in HINT_SIZES.items():
         names = vocabulary.get(kind) or []
@@ -60,12 +48,7 @@ def is_sparse(elements: list[str], intents: list[str], note: str) -> bool:
 def prompt_lines(task: str, elements: list[str], intents: list[str], domains: list[str],
                  note: str = "", period: str = "",
                  vocabulary: dict[str, list[str]] | None = None, avoid: list[str] | None = None) -> list[str]:
-    """The model's input as ordered lines.
-
-    The year span picked in 点选提问 (query 2026-1021) is its own line before the elements, not folded
-    into the free note: the question must carry the same ``YYYY—YYYY`` phrase the retriever filters
-    on, and a note's wording must not be able to swallow it. An empty span adds no line.
-    """
+    """The model's input as ordered lines."""
     lines = [f"任务：{task}", f"资料库：{'、'.join(domains) or '未指定'}"]
     if note:
         lines.append(f"使用者已输入：{note}")
@@ -87,7 +70,6 @@ def prompt_lines(task: str, elements: list[str], intents: list[str], domains: li
 
 
 def keep_period(text: str, period: str) -> str:
-    """The span must reach the retriever verbatim; a model that rewrote it as 近五年 gets it back."""
     if not period or period in text:
         return text
     body = text.rstrip("。？?！!")

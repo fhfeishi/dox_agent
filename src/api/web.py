@@ -24,15 +24,10 @@ def install(app, ctx):
     router = APIRouter()
 
     def owner(request: Request) -> str:
-        """The signed-in account. It is never taken from the request body (High#2, 2026-11-05)."""
         return request.state.user[0]
 
     def may_use(request: Request, author: str) -> bool:
-        """A cached search, preview or snapshot belongs to the account that made it.
-
-        An entry with no recorded author predates authorship and belongs to the administrator,
-        the same rule every ownerless record follows. The client's own fields prove nothing.
-        """
+        """A cached search, preview or snapshot belongs to the account that made it."""
         username, role = request.state.user[:2]
         if not author:
             return role == "admin"
@@ -169,8 +164,7 @@ def install(app, ctx):
 
     @router.get("/api/web/snapshots/{snapshot_id}")
     async def read_web_snapshot(snapshot_id: str, request: Request):
-        """A snapshot is readable by its author or an administrator; ownerless ones are the
-        administrator's. Chat consumption uses the same rule via ``read_snapshot``."""
+        """A snapshot is readable by its author or an administrator; ownerless ones are the"""
         try:
             snapshot = await asyncio.to_thread(app.state.web_snapshots.get, snapshot_id)
         except KeyError as exc:

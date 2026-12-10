@@ -56,7 +56,6 @@ VIRTUAL_RELS = ("manual:", "web:")
 
 
 def is_virtual_rel(rel: str) -> bool:
-    """A manifest rel for a non-file source; real rels never hold ``:`` (``collect_sources``)."""
     return rel.startswith(VIRTUAL_RELS)
 
 
@@ -69,7 +68,6 @@ def _body(pages: list[dict], markdown: str) -> bytes:
 
 
 def content_version_of(pages: list[Page], markdown: str) -> str:
-    """L1: the published identity of one parse: page text and markdown, not the source bytes."""
     return hashlib.sha256(_body([p.model_dump() for p in pages], markdown)).hexdigest()[:20]
 
 
@@ -287,7 +285,6 @@ class Knowledge:
         return json.loads(row[0]).get("pages", [])
 
     def read_markdown(self, doc_id: str, version: str | None = None) -> str:
-        """L1: version-checked markdown body (context rendering), never loaded by ``all()``."""
         doc = self.get(doc_id)
         if version and version != doc["version"]:
             raise ValueError("文档已更新，请重新搜索")
@@ -320,7 +317,6 @@ class Knowledge:
 
     def retrieve(self, query: str, *, task_id: str = "task1", allowed_doc_ids: list[str] | None = None,
                  config=None, extra_queries: list[str] | None = None):
-        """L4a: report-level retrieval over persisted chunks; delegates to ``retrieval.py``."""
         from .retrieval import Chunk, ReportDoc, metadata_from_filename, select_reports
 
         allowed = set(allowed_doc_ids) if allowed_doc_ids is not None else None
@@ -371,9 +367,6 @@ class Knowledge:
                         last_error[:300]))
 
     def drop_file(self, rel_path: str) -> str | None:
-        """K1 / P0-2: a removed source leaves every table in one transaction — the manifest row, the
-        document, its chunks, page text and markdown. Idempotent: an unknown rel changes nothing.
-        Files outside SQLite (parse cache, target record) are removed by ``parsers.forget_source``."""
         with self.connect() as db:
             row = db.execute("SELECT doc_id FROM files WHERE rel_path=?", (rel_path,)).fetchone()
             db.execute("DELETE FROM files WHERE rel_path=?", (rel_path,))
@@ -401,11 +394,6 @@ class Knowledge:
 
     def search(self, query: str, limit: int = 6, *, allowed_doc_ids: list[str] | None = None,
                task_id: str = "task1") -> list[dict]:
-        """L5b: single index — delegate to the report-level engine and return chunk locators.
-
-        ``task_id`` selects the task-specific retrieval budget (min/max reports); callers that
-        hold a session task must pass it so the task contract is not silently ignored.
-        """
         limit = max(1, min(limit, 10))
         result = self.retrieve(query, task_id=task_id, allowed_doc_ids=allowed_doc_ids)
         hits: list[dict] = []
@@ -496,7 +484,6 @@ class Knowledge:
 
 
 class ReadOnlyKnowledge(Knowledge):
-    """Open only the existing schema needed by stage_view, without initialization or dense indexing."""
 
     def __init__(self, path: Path, *, source_root: Path | None = None):
         self.path = path
@@ -523,10 +510,7 @@ class ReadOnlyKnowledge(Knowledge):
 
 
 class KnowledgeGroup:
-    """KB-4a: a retrieval set of corpora; delegates retrieval/reading across members.
-
-    Carries corpus identity for every chat, including single-corpus requests.
-    """
+    """KB-4a: a retrieval set of corpora; delegates retrieval/reading across members."""
 
     def __init__(self, members: list[tuple[str, Knowledge]]):
         self.members = list(members)
@@ -572,12 +556,6 @@ class KnowledgeGroup:
 
 
 def backfill_virtual_manifest(knowledge: Knowledge, apply: bool = False) -> dict:
-    """P0-3 B1: list (dry run) or write the virtual manifest rows that pre-B1 documents lack.
-
-    Manual text and web pages get the same row ``put`` now writes, so a rerun changes nothing.
-    A local-path document without a manifest row is not repaired: it stays out of ``current()``
-    and is reported for the owner. The same function serves the dry run and the migration.
-    """
     with knowledge.connect() as db:
         listed = {row[0] for row in db.execute("SELECT doc_id FROM files WHERE doc_id IS NOT NULL")}
         rows = db.execute("SELECT id, payload FROM docs ORDER BY id").fetchall()

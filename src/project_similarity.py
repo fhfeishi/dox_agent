@@ -1,11 +1,4 @@
-"""Graded project relations by semantic similarity of four-dimension descriptions.
-
-Extracted topic names are nearly unique per project, so shared labels relate almost no one and
-category membership relates everyone in a category equally. Comparing what each project says
-about its 场景 / 问题 / 技术 gives a graded relation: a link means the descriptions are close,
-never inheritance, duplication or ranking. 成果 is not a relation basis (outcome types such as
-"prototype" or "papers" do not relate projects).
-"""
+"""Graded project relations by semantic similarity of four-dimension descriptions."""
 
 from __future__ import annotations
 
@@ -41,7 +34,6 @@ def _embedder(path: str, device: str):
 
 
 def project_texts(library: dict, dimension: str) -> dict[str, str]:
-    """One description per identified project: its items' names and descriptions, file order."""
     out = {}
     for project in library["projects"]:
         if project["identity_status"] != "identified":

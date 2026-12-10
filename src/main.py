@@ -197,7 +197,6 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
         return None
 
     def facts_for(info):
-        """Archive project facts for one document (2026-11-09), bound to its own library."""
         return lambda doc_id: records.project_facts(info, doc_id)
 
     def knowledge_for(info: CorpusInfo) -> Knowledge:

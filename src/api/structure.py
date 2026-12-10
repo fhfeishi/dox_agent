@@ -1,4 +1,3 @@
-"""A library's structure: projects, overview, topics, lineage, outputs and hierarchy."""
 
 import asyncio
 import json
@@ -25,13 +24,6 @@ from .common import (
 
 
 def lineage_metrics(tree: dict) -> dict:
-    """Maturity spread, high-maturity samples and the systems that hold the items (首页 地形图, query
-    2026-1021). Every number here counts stored items; nothing is inferred.
-
-    Maturity is the model's own 0–5 rating per item (src/lineage.py MATURITY): 0 = not determinable,
-    5 = demonstrated application. The mean includes 0, so a library that extracted many method names
-    reads lower — the six-level spread next to it is what tells a long tail from a genuinely shallow one.
-    """
     items = tree.get("items") or {}
     levels = [0] * 6
     for item in items.values():
@@ -67,9 +59,6 @@ DOMAIN_TEMPLATE = "domain_analysis"
 
 
 def domain_report(row: dict, today: str) -> tuple[str, str]:
-    """领域分析 report from a library's 资料库预览 (query 2026-1023 1044): the same counted figures the
-    preview shows — yearly projects, technology systems, maturity spread, items in real scenes — as a
-    report with ```dox-chart blocks. Nothing is written by a model, so every line is a stored count."""
     name = row["name"].replace("自然科学基金-", "")
     lineage = row["lineage"]
     years = row.get("start_years") or []
@@ -144,8 +133,6 @@ def install(app, ctx):
         return totals
 
     def library_overview(info, library):
-        """One library's construction status: material, projects, four-dimension coverage, funding
-        and when its scene hierarchy and technology lineage were generated (query 2026-1013 1637)."""
         def read(name):
             try:
                 return json.loads((info.root / name).read_text(encoding="utf-8"))
@@ -216,8 +203,6 @@ def install(app, ctx):
 
     @router.post("/api/domains/{corpus_id}/report", status_code=201)
     async def save_domain_report(corpus_id: str, request: Request):
-        """导出报告 from 资料库预览 (query 2026-1023 1044): saved to 报告中心 as the signed-in account's
-        专项报告, tagged 领域分析."""
         from datetime import date
         from uuid import uuid4
         row = next((r for r in await libraries_overview(request) if r["corpus_id"] == corpus_id), None)
@@ -270,7 +255,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/lineage")
     async def read_lineage(corpus_id: str, request: Request):
-        """Five-level technology lineage with per-item maturity; includes a running job's progress."""
         info, library = await project_library(corpus_id, request)
         return await lineage.read(info, library)
 
@@ -308,7 +292,6 @@ def install(app, ctx):
 
     @router.get("/api/corpora/{corpus_id}/hierarchy")
     async def corpus_hierarchy(corpus_id: str, request: Request):
-        """需求 §17: corpus-level scene → issue → tech route hierarchy and achievement aspects."""
         info = await asyncio.to_thread(find_corpus, corpus_id)
         if info is None:
             raise HTTPException(404, "资料库不存在")

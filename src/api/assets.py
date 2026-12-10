@@ -291,7 +291,6 @@ def install(app, ctx):
 
     @router.get("/api/templates/{template_id}")
     async def template_detail(template_id: str, version: int | None = None):
-        """W1/W4-B: built-in structure or a custom published version, for the inspector preview."""
         builtin = next((item for item in list_templates() if item["id"] == template_id), None)
         if builtin is not None:
             return {**builtin, "kind": "builtin", "variables": [], "version": 0}

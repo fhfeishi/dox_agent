@@ -45,6 +45,8 @@ export const NAV: NavEntry[] = [
             { to: "/overview/domains", label: TERMS.domains.name, requires: "view_overview_domains" }] },
   { key: "library", label: TERMS.library.name, to: "/library", roles: ALL,
     card: { title: TERMS.libraryBrowse.name, text: "按领域浏览项目资料与原文", to: "/library", icon: "library", accent: "var(--area-library)" } },
+  { key: "proposal", label: TERMS.proposal.name, to: "/proposal", roles: ALL, requires: "run_proposal",
+    card: { title: "立项报告", text: "对照资料库与材料撰写立项论证", to: "/proposal", icon: "review", accent: "var(--area-review)" } },
   { key: "tasks", label: TERMS.tasks.name, pages: TASK_PAGES,
     hint: "对话工作台与四个任务：精准问答、对比分析、技术研判、专项报告；另有任务模版", roles: ALL, workbench: true, divider: true,
     card: { title: TERMS.tasks.name, text: "对比项目、研判趋势、形成报告", to: "/tasks", icon: "tasks", accent: "var(--area-analysis)" } },

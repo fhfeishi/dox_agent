@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { workCards } from "../navigation";
+import { useAuth } from "../auth";
 import { RadarChart } from "./Charts";
 import { Icon } from "./Icons";
 import { MyWorkSection } from "./MyWorkSection";
@@ -117,6 +118,7 @@ function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
 }
 
 export function LeaderHome() {
+  const { capabilities } = useAuth();
   const [preview, setPreview] = useState("");
   const [search, setSearch] = useSearchParams();
   const overview = useQuery({ ...libraryOverviewQuery() });
@@ -132,8 +134,8 @@ export function LeaderHome() {
 
       <section aria-label="工作台" className="@container">
         <SectionHead index="01" title="工作台" />
-        <div className="grid grid-cols-2 gap-4 @5xl:grid-cols-4">
-          {workCards("leader").map((w) => <Link key={w.to} to={w.to}
+        <div className="grid grid-cols-2 gap-4 @5xl:grid-cols-5">
+          {workCards("leader", capabilities).map((w) => <Link key={w.to} to={w.to}
             className="group relative flex min-h-[158px] flex-col overflow-hidden rounded-2xl border border-[var(--line-cool)] bg-white p-5 transition-[border-color,box-shadow] hover:border-[var(--line-cool-strong)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
             <span aria-hidden="true" className="pointer-events-none absolute -right-3 -bottom-4 opacity-[0.06]" style={{ color: w.accent }}><Icon name={w.icon} size={112} /></span>
             <span className="relative flex items-center gap-3">

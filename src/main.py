@@ -245,7 +245,7 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
         page_route = re.fullmatch(
             r"(?:library(?:/mine/[^/.]+|/(?P<corpus>[^/.]+)(?:/(?:documents(?:/[^/.]+)?|targets/four-facets))?)?"
             r"|review(?:/(?:formal|professional|guidelines|evidence|templates(?:/[^/.]+)?|runs/[^/.]+))?"
-            r"|login|home|ingest|experts|results(?:/[^/.]+)?|overview(?:/(?:build|domains))?|chat|tasks(?:/results)?|intelligence|artifacts|prompts)/?", asset_path)
+            r"|login|home|ingest|experts|results(?:/[^/.]+)?|overview(?:/(?:build|domains))?|chat|tasks(?:/results)?|intelligence|proposal|artifacts|prompts)/?", asset_path)
         if page_route:
             corpus_id = page_route.group("corpus")
             if corpus_id:

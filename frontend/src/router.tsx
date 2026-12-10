@@ -81,6 +81,7 @@ export const router = createBrowserRouter([{
       { path: "results", element: <Navigate to="/results" replace /> },
     ] },
     { path: "intelligence", lazy: async () => ({ Component: (await import("./components/IntelligenceView")).IntelligenceView }) },
+    { path: "proposal", lazy: async () => ({ Component: (await import("./components/IntelligenceView")).ProposalView }) },
     { path: "ingest", lazy: async () => ({ Component: (await import("./components/IngestWorkbench")).IngestWorkbench }) },
     { path: "experts", lazy: async () => ({ Component: (await import("./components/ExpertsPage")).ExpertsAdminPage }) },
     { path: "artifacts", element: <Navigate to="/results" replace /> },

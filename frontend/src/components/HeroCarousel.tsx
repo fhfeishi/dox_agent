@@ -86,9 +86,8 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const gs = groups(rows);
   const colorOf = (id: string) => gs.find((g) => g.ids.includes(id))?.color ?? OTHER_LIBRARIES;
   const prefix = rows.length && rows.every((r) => short(r.name).startsWith("AI与")) ? "AI与" : "";
-  const bare = (name: string) => prefix && name.startsWith(prefix) ? name.slice(prefix.length) : name;
-  const nameOf = (r: LibraryOverview) => bare(short(r.name));
-  const groupName = (g: Group) => g.key === "other" ? `其他 ${g.ids.length} 个领域` : bare(g.name);
+  const nameOf = (r: LibraryOverview) => short(r.name);
+  const groupName = (g: Group) => g.key === "other" ? `其他 ${g.ids.length} 个领域` : g.name;
   const projects = rows.reduce((n, r) => n + r.projects, 0);
   const funded = rows.reduce((n, r) => n + r.funding.projects, 0);
   const fund = rows.reduce((n, r) => n + Number(r.funding.total_yuan), 0);
@@ -103,27 +102,27 @@ export function HeroCarousel({ rows }: { rows: LibraryOverview[] }) {
   const share = (n: number, of: number) => of ? Math.round(n / of * 100) : 0;
   const lead = byProjects.slice(0, 2);
   const slides: Slide[] = [
-    { key: "projects", label: "领域项目分布", title: "领域项目分布", value: projects, unit: "个项目",
+    { key: "projects", label: "技术谱系项目", title: "技术谱系项目", value: projects, unit: "个项目",
       insight: lead.length > 1 ? `${lead.map(nameOf).join("、")}两个领域占 ${share(lead[0].projects + lead[1].projects, projects)}%` : "",
       chart: <LibraryBars bars={byProjects.map((r) => ({ id: r.corpus_id, name: nameOf(r), value: r.projects,
         label: fmt(r.projects), color: colorOf(r.corpus_id) }))} /> },
-    { key: "funding", label: "领域经费分布", title: "领域经费分布", value: fund / 10000, unit: "万元",
+    { key: "funding", label: "技术谱系经费", title: "技术谱系经费", value: fund / 10000, unit: "万元",
       insight: funded && byFunding[0] ? `${nameOf(byFunding[0])}最多：${wan(Number(byFunding[0].funding.total_yuan))} 万元，占 ${share(Number(byFunding[0].funding.total_yuan), fund)}%` : "报告尚未给出经费金额",
       chart: <LibraryBars bars={byFunding.map((r) => ({ id: r.corpus_id, name: nameOf(r),
         value: Number(r.funding.total_yuan), color: colorOf(r.corpus_id),
         label: `${wan(Number(r.funding.total_yuan))} 万`,
         note: Number(r.funding.total_yuan) ? undefined : "未给出" }))} /> },
-    { key: "years", label: "年度项目分布", title: "年度项目分布", value: perYear.reduce((a, b) => a + b, 0), unit: "个项目",
+    { key: "years", label: "年度技术谱系项目", title: "年度技术谱系项目", value: perYear.reduce((a, b) => a + b, 0), unit: "个项目",
       insight: Math.max(...perYear) ? `${years[peakOf(perYear)]} 年立项最多：${fmt(perYear[peakOf(perYear)])} 个项目` : "",
       chart: <YearStack rows={rows} groups={gs} years={years} value={(r, y) => r.by_year?.[y] ?? 0} unit={(v) => `${fmt(v)} 个项目`} nameOf={groupName} /> },
-    { key: "year-funding", label: "年度项目经费分布", title: "年度项目经费分布", value: fundPerYear.reduce((a, b) => a + b, 0) / 10000, unit: "万元",
+    { key: "year-funding", label: "年度技术谱系经费", title: "年度技术谱系经费", value: fundPerYear.reduce((a, b) => a + b, 0) / 10000, unit: "万元",
       insight: Math.max(...fundPerYear) ? `${years[peakOf(fundPerYear)]} 年立项项目经费最多：${wan(fundPerYear[peakOf(fundPerYear)])} 万元` : "报告尚未给出经费金额",
       chart: <YearStack rows={rows} groups={gs} years={years} value={(r, y) => (r.funding_by_year?.[y] ?? 0) / 10000} unit={(v) => `${fmt(v)} 万元`} nameOf={groupName} /> },
   ];
   const go = (next: number) => setIndex((next + slides.length) % slides.length);
   useEffect(() => {
     if (paused || held || still) return;
-    const timer = window.setTimeout(() => go(index + 1), 7000);
+    const timer = window.setTimeout(() => go(index + 1), 2000);
     return () => window.clearTimeout(timer);
   }, [index, paused, held, still]);
   const slide = slides[index];

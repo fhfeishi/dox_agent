@@ -3,7 +3,7 @@ import { useLocation, useMatch, useNavigate } from "react-router";
 import type { DocumentInfo } from "./useDocuments";
 import { usePanelSize, type PanelSize } from "./panelSize";
 
-export type NavKey = "home" | "overview" | "chat" | "tasks" | "library" | "review" | "intelligence" | "results" | "experts";
+export type NavKey = "home" | "overview" | "chat" | "tasks" | "library" | "proposal" | "review" | "intelligence" | "results" | "experts";
 export type InspectorTarget = { kind: "task"; taskId: string; edit?: boolean } |
   { kind: "template"; templateId: string; edit?: boolean } |
   { kind: "web"; snapshotId: string } |
@@ -88,8 +88,9 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const routeParams: { corpusId?: string } = useMatch("/library/:corpusId/*")?.params ?? {};
-  const navPaths: Record<NavKey, string> = { home: "/home", overview: "/overview", chat: "/chat", library: "/library", tasks: "/tasks", review: "/review", intelligence: "/intelligence", results: "/results", experts: "/experts" };
+  const navPaths: Record<NavKey, string> = { home: "/home", overview: "/overview", chat: "/chat", library: "/library", proposal: "/proposal", tasks: "/tasks", review: "/review", intelligence: "/intelligence", results: "/results", experts: "/experts" };
   const nav: NavKey = location.pathname === "/home" ? "home" : location.pathname.startsWith("/overview") ? "overview" : location.pathname.startsWith("/library") || location.pathname.startsWith("/ingest") ? "library"
+    : location.pathname.startsWith("/proposal") ? "proposal"
     : location.pathname.startsWith("/tasks") ? "tasks" : location.pathname.startsWith("/results") ? "results"
       : location.pathname.startsWith("/intelligence") ? "intelligence" : location.pathname.startsWith("/experts") ? "experts"
         : location.pathname.startsWith("/review") ? "review" : "chat";

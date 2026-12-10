@@ -20,11 +20,11 @@ const bar = (role: 'admin' | 'leader' | 'user') =>
 test('each role sees its bar in the order of query 2026-1019 2021 and 2026-1127 1532', () => {
   // 2026-11-06: the expert layer is invisible to normal accounts; only the administrator audits it.
   // 2026-1127 1532: 对话工作台 is the first page of 存量分析, not an entry of its own.
-  assert.deepEqual(bar('admin'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心', '专家审计']);
+  assert.deepEqual(bar('admin'), ['首页', '概览▾', '资料库', '存量分析▾', '形审专审▾', '情报分析', '报告中心', '专家审计']);
   // 2026-12-04: 概览 opens to every account (design §7.2); its 资料库建设 child stays with 三员.
-  assert.deepEqual(bar('user'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心']);
+  assert.deepEqual(bar('user'), ['首页', '概览▾', '资料库', '存量分析▾', '形审专审▾', '情报分析', '报告中心']);
   // 2026-12-07: 部门领导的「工作台」拆开了——三件事是并列的主功能，不再折进二级菜单。
-  assert.deepEqual(bar('leader'), ['首页', '概览▾', '资料库', '存量分析▾', '资料审查▾', '情报分析', '报告中心']);
+  assert.deepEqual(bar('leader'), ['首页', '概览▾', '资料库', '存量分析▾', '形审专审▾', '情报分析', '报告中心']);
 });
 
 test('存量分析 lists 对话工作台 first and 任务模版 last (query 2026-1127 1532)', () => {
@@ -41,7 +41,7 @@ test('the folded menu and the 首页 cards hold the same entries as the bar', ()
     assert.deepEqual(foldedFor(role, CAPS[role]).map((item) => item.label),
       NAV.filter((entry) => entry.requires ? CAPS[role].includes(entry.requires as never) : entry.roles.includes(role))
         .map((entry) => entry.label));
-    assert.deepEqual(workCards(role, CAPS[role]).map((card) => card.title), ['资料查阅', '存量分析', '资料审查', '情报分析']);
+    assert.deepEqual(workCards(role, CAPS[role]).map((card) => card.title), ['资料库', '存量分析', '形审专审', '情报分析']);
   }
   // 2026-12-09: 资料库建设 opened to everyone — both pages show for every account.
   const pagesOf = (role: 'admin' | 'user') => {

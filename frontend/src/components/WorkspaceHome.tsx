@@ -28,7 +28,7 @@ import { CORPORA_COPY } from "../copy";
 
 export function WorkspaceHome() {
   const { interface: kind } = useAuth();
-  return kind === "leader" || kind === "chief" ? <LeaderHome /> : <WorkHome />;
+  return kind === "leader" || kind === "chief" || kind === "agency" ? <LeaderHome /> : <WorkHome />;
 }
 
 function WorkHome() {

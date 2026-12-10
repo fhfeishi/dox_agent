@@ -1,7 +1,7 @@
 import type { Role } from "./auth";
 import type { Capability } from "./navigation";
 
-export type Interface = "admin" | "chief" | "leader" | "handler" | "publicity" | "member";
+export type Interface = "admin" | "chief" | "agency" | "leader" | "handler" | "publicity" | "member";
 
 export type Session = {
   authenticated: boolean; username: string; role: Role | ""; guides_seen: string[];

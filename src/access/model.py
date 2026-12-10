@@ -40,10 +40,10 @@ SECTIONS: dict[str, list[tuple[str, str, str]]] = {
     ],
 }
 
-POSTS = ("member", "handler", "leader", "chief")
+POSTS = ("member", "handler", "leader", "chief", "agency")
 POST_LABELS = {"member": "科室成员", "handler": "科室成员-资料管理", "leader": "部门领导",
-               "chief": "大领导"}
-ORGANISATION_FREE_POSTS = ("chief",)
+               "chief": "大领导", "agency": "机关人员"}
+ORGANISATION_FREE_POSTS = ("chief", "agency")
 SECTIONLESS_POSTS = ORGANISATION_FREE_POSTS + ("leader",)
 ADMIN_ROLES = ("sys", "aut", "saf")
 BUILTIN_ADMINS = {"admin-sys": "sys", "admin-aut": "aut", "admin-saf": "saf"}
@@ -93,8 +93,8 @@ def section_name(department_id: str | None, section_id: str | None) -> str:
 def interface_of(profile: "Profile") -> str:
     if profile.is_admin:
         return "admin"
-    if profile.post == "chief":
-        return "chief"
+    if profile.post in ("chief", "agency"):
+        return profile.post
     if profile.post == "handler":
         return "handler"
     if profile.post == "leader":
@@ -124,6 +124,7 @@ CAPABILITIES: dict[str, str] = {
     "view_audit": "安全审计",
     "manage_system": "系统管理",
     "audit_experts": "专家审计",
+    "run_proposal": "生成立项报告",
 }
 
 _EVERYONE = (
@@ -148,9 +149,11 @@ def capabilities(profile: "Profile") -> list[str]:
         return sorted(granted)
     if profile.post == "handler":
         granted.add("ingest_corpus")
+    if profile.post == "agency":
+        granted.add("run_proposal")
     return sorted(granted)
 
 
 def reads_whole_institute(profile: "Profile") -> bool:
     """是否读全所资料：三员与大领导（岗位 chief）。"""
-    return profile is not None and (profile.is_admin or profile.post == "chief")
+    return profile is not None and (profile.is_admin or profile.post in ("chief", "agency"))

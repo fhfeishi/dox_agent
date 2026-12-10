@@ -104,7 +104,7 @@ export function LensInspector({
               {domain && d.node.kind === "domain" ? (
                 <a
                   className="ui-page-link"
-                  href={`/library/${encodeURIComponent(domain.id)}/${accountKind === "leader" || accountKind === "chief" ? "targets/four-facets" : "documents"}`}
+                  href={`/library/${encodeURIComponent(domain.id)}/${accountKind === "leader" || accountKind === "chief" || accountKind === "agency" ? "targets/four-facets" : "documents"}`}
                   onClick={(e) => {
                     if (
                       e.button === 0 &&

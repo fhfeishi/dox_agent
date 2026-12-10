@@ -68,7 +68,7 @@ export function ModelSettingsPanel({ onNotice }: { onNotice: (text: string) => v
     <div className="rounded-xl border border-[var(--hairline)] p-4">
       <h2 className="text-body font-semibold">三类任务各用哪个</h2>
       <p className="mt-1 text-caption text-[var(--steel)]">
-        这些任务的默认模型。资料审查与存量分析用同一份设置，同一批材料两次跑的结果才可比。
+        这些任务的默认模型。形审专审与存量分析用同一份设置，同一批材料两次跑的结果才可比。
       </p>
       <div className="mt-3 space-y-3">
         {data.tasks.map((row) => {

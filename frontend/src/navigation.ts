@@ -7,7 +7,7 @@ export type Capability =
   | "browse_library" | "run_analysis" | "run_review" | "run_intelligence"
   | "view_overview_domains" | "view_overview_build" | "ingest_corpus"
   | "report_document_issue" | "manage_access" | "view_audit" | "manage_system"
-  | "audit_experts";
+  | "audit_experts" | "run_proposal";
 export type NavPage = { to: string; label: string; requires?: Capability };
 export type NavEntry = {
   key: NavKey;

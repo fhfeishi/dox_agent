@@ -1433,3 +1433,21 @@ def test_org_counts_are_admin_only(tmp_path):
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "admin-sys", "password": "123456"})
         assert client.get("/api/access/org").status_code == 200
+
+
+def test_agency_post_reads_the_whole_institute_and_owns_the_proposal_task(tmp_path):
+    """机关人员与大领导同级：读全所、不挂部门科室，多一个「生成立项报告」能力。"""
+    access = store(tmp_path)
+    access.set_profile("j1", account_class="business", post="agency")
+    profile = access.profile("j1")
+
+    assert profile.department_id is None and profile.section_id is None
+    assert access.type_label(profile) == "机关人员"
+    assert access.interface_of(profile) == "agency"
+    caps = set(__import__("src.access.model", fromlist=["capabilities"]).capabilities(profile))
+    assert "run_proposal" in caps
+    assert {"run_analysis", "run_review", "run_intelligence"} <= caps
+    assert not caps & {"manage_system", "manage_access", "view_audit"}
+
+    from src.access.watermark import identity
+    assert identity(profile) == "全所-agency-j1"

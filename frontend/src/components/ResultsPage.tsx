@@ -13,11 +13,11 @@ import { useLayout } from "../layout";
 
 type Group = "all" | "analysis" | "review" | "intelligence" | "trash";
 type Kind = Exclude<Group, "all" | "trash">;
-const GROUPS: [Group, string][] = [["all", "全部"], ["analysis", "存量分析"], ["review", "资料审查"], ["intelligence", "情报分析"], ["trash", "回收站"]];
+const GROUPS: [Group, string][] = [["all", "全部"], ["analysis", "存量分析"], ["review", "形审专审"], ["intelligence", "情报分析"], ["trash", "回收站"]];
 const STATES = [["all", "全部状态"], ["active", "生成中"], ["completed", "已完成"], ["failed", "未完成"], ["draft", "草稿"]] as const;
 type State = typeof STATES[number][0];
 const KIND_TONE = { analysis: "sky", review: "lav", intelligence: "mint" } as const;
-const KIND_LABEL: Record<Kind, string> = { analysis: "存量分析", review: "资料审查", intelligence: "情报分析" };
+const KIND_LABEL: Record<Kind, string> = { analysis: "存量分析", review: "形审专审", intelligence: "情报分析" };
 const STATUS_LABEL: Record<string, string> = { completed: "已完成", draft: "草稿", failed: "未完成", generating: "生成中", running: "审查中", queued: "排队中" };
 const TASK_LABEL: Record<string, string> = { task1: "精准问答", task2: "对比分析", task3: "技术研判", task4: "专项报告", period_summary: "工作总结" };
 const TEMPLATE_TAG: Record<string, string> = { domain_analysis: "领域分析" };
@@ -185,15 +185,15 @@ const stamp = (iso: string) => {
         <button type="button" className={link + " ml-3"} onClick={() => setRevision(value => value + 1)}>重新加载</button></p> : null}
       {lastTrash ? <p role="status" className="text-body text-[var(--steel)]">已移入回收站
         <button type="button" className="ml-2 text-[var(--link)]" onClick={() => void lifecycle(lastTrash, "restore")}>撤销</button></p> : null}
-      {group === "trash" ? <p className="text-caption text-[var(--stone)]">删除后保留 7 天，到期自动清理且不可恢复。资料审查记录不进入回收站。</p> : null}
+      {group === "trash" ? <p className="text-caption text-[var(--stone)]">删除后保留 7 天，到期自动清理且不可恢复。形审专审记录不进入回收站。</p> : null}
       {artifacts && artifacts.length >= 200 ? <p className="text-caption text-[var(--stone)]">分析与情报报告显示最近 200 份，顶部统计包含全部报告。</p> : null}
       {!loaded && error ? null : !loaded ? <p role="status" className="py-6 text-center text-body text-[var(--steel)]">正在读取报告…</p>
         : !shown.length ? <div className="rounded-xl border border-dashed border-[var(--line-cool-strong)] py-8 text-center text-body text-[var(--text-3)]">
-          <p>{needle || library || state !== "all" ? "没有符合条件的报告。" : group === "trash" ? "回收站为空。" : "还没有报告。可在存量分析、资料审查或情报分析中生成，或把对话中的回答保存到报告中心。"}</p>
+          <p>{needle || library || state !== "all" ? "没有符合条件的报告。" : group === "trash" ? "回收站为空。" : "还没有报告。可在存量分析、形审专审或情报分析中生成，或把对话中的回答保存到报告中心。"}</p>
 
           {!needle && !library && state === "all" && group !== "trash" ? <div className="mt-3 flex flex-wrap justify-center gap-2">
             <Button size="sm" onClick={() => navigate("/tasks")}>去存量分析</Button>
-            <Button size="sm" onClick={() => navigate("/review/formal")}>去资料审查</Button>
+            <Button size="sm" onClick={() => navigate("/review/formal")}>去形审专审</Button>
             <Button size="sm" onClick={() => navigate("/intelligence")}>去情报分析</Button>
           </div> : null}
         </div>

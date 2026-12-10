@@ -41,7 +41,7 @@ async def ensure_upload_rights(app, request: Request, find_corpus) -> None:
 
 
 def _reads_whole_institute(actor) -> bool:
-    return actor is not None and (actor.is_admin or actor.post == "chief")
+    return actor is not None and (actor.is_admin or actor.post in ("chief", "agency"))
 
 
 def _corpus_department(current, corpus_name: str) -> str | None:

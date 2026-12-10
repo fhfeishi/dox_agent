@@ -126,6 +126,6 @@ export function Dashboard() {
   if (capabilities.includes("manage_access")) return <AdminDashboard role="aut" />;
   if (capabilities.includes("view_audit")) return <AdminDashboard role="saf" />;
   if (capabilities.includes("ingest_corpus")) return <HandlerDashboard />;
-  if (kind === "leader" || kind === "chief") return <LeaderDashboard />;
+  if (kind === "leader" || kind === "chief" || kind === "agency") return <LeaderDashboard />;
   return <MemberDashboard />;
 }

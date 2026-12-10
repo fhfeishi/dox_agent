@@ -92,7 +92,7 @@ def _validate_profile(current, body: NewAccountBody) -> None:
 def _legacy_role(body: NewAccountBody) -> str:
     if body.account_class == "admin":
         return "admin"
-    return "leader" if body.post in ("leader", "chief") else "user"
+    return "leader" if body.post in ("leader", "chief", "agency") else "user"
 
 
 def _profile(request: Request):

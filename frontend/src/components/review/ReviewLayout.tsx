@@ -15,7 +15,7 @@ export function ReviewPageShell({ title, description = "", children }: { title: 
     <section className="flex min-h-0 flex-1 flex-col bg-[var(--canvas)]">
       <header className="shrink-0 border-b border-[var(--hairline)]">
         <div className="mx-auto flex min-h-[52px] w-full max-w-[var(--page-max)] flex-wrap items-center gap-[6px] px-5 py-2 sm:px-8">
-        <span className="text-body font-semibold text-[var(--ink)]">资料审查</span>
+        <span className="text-body font-semibold text-[var(--ink)]">形审专审</span>
         <span className="flex-1" />
         {TABS.map((tab) => (
           <Link key={tab.to} to={tab.keep && materials ? tab.to + "?" + materials : tab.to} aria-current={pathname.startsWith(tab.to) ? "page" : undefined}

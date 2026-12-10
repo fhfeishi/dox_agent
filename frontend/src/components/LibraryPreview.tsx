@@ -12,7 +12,7 @@ const short = (name: string) => name.replace(/^自然科学基金-/, "");
 export function LibraryPreview({ corpusId }: { corpusId: string }) {
   const { corpora } = useApp();
   const kind = useAuth().interface;
-  const leader = kind === "leader" || kind === "chief";
+  const leader = kind === "leader" || kind === "chief" || kind === "agency";
   const navigate = useNavigate();
   const corpus = corpora.find((c) => c.id === corpusId);
   const overview = useQuery({ ...libraryOverviewQuery() });

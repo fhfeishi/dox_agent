@@ -16,8 +16,12 @@ import { Button, Pill } from "./ui";
 
 const TABS = { sys: "系统管理", aut: "授权管理", saf: "安全审计" } as const;
 
+const ORG_FREE = new Set(["chief", "agency"]);
+const isOrgFree = (post: string) => ORG_FREE.has(post);
+
 const TEMPLATES = [
   { id: "chief", label: "大领导", post: "chief", publicity: false },
+  { id: "agency", label: "机关人员", post: "agency", publicity: false },
   { id: "leader", label: "部门领导", post: "leader", publicity: false },
   { id: "publicity", label: "科室成员-宣传管理", post: "member", publicity: true },
   { id: "member", label: "科室成员-技术向", post: "member", publicity: false },
@@ -108,8 +112,8 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
       password: draft.password,
       account_class: "business",
       post: template.post,
-      department_id: template.post === "chief" ? null : draft.department,
-      section_id: template.post === "chief" ? null
+      department_id: isOrgFree(template.post) ? null : draft.department,
+      section_id: isOrgFree(template.post) ? null
         : template.post === "leader" ? null : template.publicity ? "publicity" : draft.section,
     });
     setDraft({ ...draft, username: "" });
@@ -171,7 +175,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
   const admins = accounts.filter((row) => row.class === "admin");
   const users = accounts.filter((row) => row.class !== "admin");
   const unassigned = accounts.filter((row) => row.class !== "admin"
-    && row.post !== "leader" && row.post !== "chief" && !row.section_id);
+    && !["leader", "chief", "agency"].includes(row.post ?? "") && !row.section_id);
 
   return createPortal(<div role="dialog" aria-modal="true" aria-label={tab}
     className="fixed inset-0 z-[60] flex flex-col bg-[var(--canvas)]">
@@ -209,14 +213,14 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                 onChange={(e) => setDraft({ ...draft, username: e.target.value })} />
               <input aria-label="初始密码" className={input} value={draft.password}
                 onChange={(e) => setDraft({ ...draft, password: e.target.value })} />
-              {template.post === "chief"
+              {isOrgFree(template.post)
                 ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">所级，不划部门与科室</span>
                 : <select aria-label="部门" className={input} value={draft.department}
                     onChange={(e) => setDraft({ ...draft, department: e.target.value, section: DEPARTMENTS.find((d) => d.id === e.target.value)!.sections[0][0] })}>
                     {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
                   </select>}
 
-              {template.post === "chief"
+              {isOrgFree(template.post)
                 ? null
                 : template.post === "leader"
                 ? <span className="rounded-md border border-[var(--hairline)] px-2 py-1 text-caption text-[var(--steel)]">部门级，不划科室</span>
@@ -641,7 +645,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
 
       {role === "aut" ? <section className="mx-auto mt-6 max-w-[1000px] space-y-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-body font-semibold">资料查阅授权清单</h2>
+          <h2 className="text-body font-semibold">查阅授权清单</h2>
           <span className="text-caption text-[var(--steel)]">谁在读哪份资料、还剩几天；可提前收回，收回即时生效</span>
         </div>
         <GrantLedger onNotice={setNotice} />

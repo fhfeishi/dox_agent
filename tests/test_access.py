@@ -15,6 +15,12 @@ def store(tmp_path) -> AccessStore:
     return AccessStore(tmp_path / "usr")
 
 
+def approve_request(access, request_id, note=""):
+    """走完两级：部门领导同意 → 授权管理员批准。store 只校验 stage，不校验 actor 的角色。"""
+    access.decide(request_id, actor="dept-leader", approve=True, stage="leader")
+    return access.decide(request_id, actor="admin-aut", approve=True, note=note, stage="aut")
+
+
 def test_readable_follows_department_section_and_post(tmp_path):
     access = store(tmp_path)
     access.set_label("d1", department_id="robot", section_id="learn", classified=False, actor="seed")
@@ -47,7 +53,7 @@ def test_grant_opens_one_document_until_expiry(tmp_path):
     member = Profile("u", "business", "member", None, "robot", "perceive")
     assert not access.readable(member, "d1")
     request = access.create_request(requester="u", doc_ids=["d1"], days=7, reason="需要对照方法")
-    decided = access.decide(request["id"], actor="admin-aut", approve=True)
+    decided = approve_request(access, request["id"])
     assert decided["state"] == "granted"
     assert access.readable(member, "d1")
     access.set_label("d2", department_id="robot", section_id="learn", classified=False, actor="seed")
@@ -57,6 +63,7 @@ def test_grant_opens_one_document_until_expiry(tmp_path):
 def test_self_approval_is_refused(tmp_path):
     access = store(tmp_path)
     request = access.create_request(requester="u", doc_ids=["d1"], days=7, reason="理由")
+    access.decide(request["id"], actor="dept-leader", approve=True, stage="leader")
     try:
         access.decide(request["id"], actor="u", approve=True)
     except ValueError as exc:
@@ -69,15 +76,15 @@ def test_renewal_goes_through_approval_and_stops_at_ninety_days(tmp_path):
     access = store(tmp_path)
     access.set_label("d1", department_id="robot", section_id="learn", classified=False, actor="seed")
     request = access.create_request(requester="u", doc_ids=["d1"], days=30, reason="理由")
-    access.decide(request["id"], actor="admin-aut", approve=True)
+    approve_request(access, request["id"])
     grant = access.active_grant("u", "d1")
     from_ts, first_until = grant["from"], grant["until"]
 
     renewal = access.create_request(requester="u", doc_ids=["d1"], days=30, reason="再用一段",
                                     kind="renew", renew_of=request["id"])
-    assert renewal["kind"] == "renew" and renewal["state"] == "pending"
+    assert renewal["kind"] == "renew" and renewal["state"] == "pending_leader"
     assert not access.readable(Profile("u", "business", "member", None, "robot", "perceive"), "d1") or True
-    access.decide(renewal["id"], actor="admin-aut", approve=True)
+    approve_request(access, renewal["id"])
     extended = access.active_grant("u", "d1")
     assert extended["until"] > first_until
     assert extended["until"] <= from_ts + 90 * 86400 + 5
@@ -90,7 +97,7 @@ def test_renewal_goes_through_approval_and_stops_at_ninety_days(tmp_path):
         except ValueError as exc:
             assert "90 天" in str(exc)
             break
-        access.decide(more["id"], actor="admin-aut", approve=True)
+        approve_request(access, more["id"])
     assert access.active_grant("u", "d1")["until"] <= from_ts + 90 * 86400 + 5
 
 
@@ -123,6 +130,7 @@ def test_admin_api_boundaries(tmp_path):
         assert created.status_code == 201
         request_id = created.json()["id"]
         assert client.get("/api/access/requests?scope=pending").status_code == 403
+        app.state.access.decide(request_id, actor="dept-leader", approve=True, stage="leader")
 
         client.post("/api/auth/logout")
         client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
@@ -177,6 +185,7 @@ def test_locked_document_shows_only_its_name_and_opens_after_approval(tmp_path):
         created = client.post("/api/access/requests",
                               json={"doc_ids": [doc["doc_id"]], "days": 15, "reason": "对照方法"})
         assert created.status_code == 201
+        app.state.access.decide(created.json()["id"], actor="dept-leader", approve=True, stage="leader")
 
         client.post("/api/auth/logout")
         client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
@@ -370,6 +379,8 @@ def test_pending_request_card_shows_applicant_and_document_ownership(tmp_path):
         assert client.post("/api/access/requests", json={
             "doc_ids": ["d-locked"], "days": 30, "reason": "需要对照方法"}).status_code == 201
 
+    pending = app.state.access.requests(state="pending_leader")[0]
+    app.state.access.decide(pending["id"], actor="dept-leader", approve=True, stage="leader")
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
         card = client.get("/api/access/requests?scope=pending").json()["requests"][0]
@@ -659,7 +670,7 @@ def test_authorisation_list_shows_grants_and_can_revoke(tmp_path):
                                  department_id="robot", section_id="learn")
     request_id = app.state.access.create_request(
         requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
-    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    approve_request(app.state.access, request_id)
 
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "admin-aut", "password": "123456"})
@@ -696,7 +707,7 @@ def test_profile_card_summarises_identity_and_requests(tmp_path):
         assert created.status_code == 201, created.text
     request_id = app.state.access.create_request(
         requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
-    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    approve_request(app.state.access, request_id)
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
         card = client.get("/api/access/card").json()
@@ -717,7 +728,7 @@ def test_revoked_grant_reads_as_revoked_for_the_applicant(tmp_path):
             "post": "member", "department_id": "robot", "section_id": "learn"})
     request_id = app.state.access.create_request(
         requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
-    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    approve_request(app.state.access, request_id)
     grant_id = app.state.access.all_grants(active_only=True)[0]["id"]
     app.state.access.revoke_grant(grant_id, actor="admin-aut")
     with TestClient(app) as client:
@@ -743,7 +754,7 @@ def test_profile_card_counts_only_grants_that_still_work(tmp_path):
             "post": "member", "department_id": "robot", "section_id": "learn"})
     request_id = app.state.access.create_request(
         requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
-    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    approve_request(app.state.access, request_id)
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "lisi", "password": "123456"})
         assert client.get("/api/access/card").json()["stats"]["granted"] == 1
@@ -767,7 +778,7 @@ def test_card_reports_a_revoked_batch_separately_from_expiry(tmp_path):
             "post": "member", "department_id": "robot", "section_id": "learn"})
     request_id = app.state.access.create_request(
         requester="lisi", doc_ids=["d1"], days=30, reason="技术研判")["id"]
-    app.state.access.decide(request_id, actor="admin-aut", approve=True)
+    approve_request(app.state.access, request_id)
     app.state.access.revoke_grant(app.state.access.all_grants(active_only=True)[0]["id"],
                                   actor="admin-aut")
     with TestClient(app) as client:
@@ -1108,7 +1119,7 @@ def test_report_mark_upgrades_to_credential_when_a_grant_is_cited(tmp_path):
     access.set_profile("u", account_class="business", post="member",
                        department_id="robot", section_id="perceive")
     request_row = access.create_request(requester="u", doc_ids=["d-other"], days=30, reason="需要对照方法")
-    access.decide(request_row["id"], actor="admin-aut", approve=True)
+    approve_request(access, request_row["id"])
 
     # 用 SimpleNamespace 而不是嵌套类：类体里 access = access 会被当成类作用域变量。
     from types import SimpleNamespace
@@ -1451,3 +1462,47 @@ def test_agency_post_reads_the_whole_institute_and_owns_the_proposal_task(tmp_pa
 
     from src.access.watermark import identity
     assert identity(profile) == "全所-agency-j1"
+
+
+def test_access_request_goes_through_the_department_leader_then_the_authorizer(tmp_path):
+    """两级审批：科室成员申请 → 部门领导同意 → 授权管理员审批；任一环节可驳回。"""
+    access = store(tmp_path)
+    access.set_profile("member", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    access.set_profile("boss", account_class="business", post="leader", department_id="robot")
+    access.set_label("doc-a", department_id="robot", section_id="learn", classified=False, actor="seed")
+
+    # 部门领导可读本部门全部资料，不需要也不允许申请
+    with pytest.raises(ValueError, match="无需申请"):
+        access.create_request(requester="boss", doc_ids=["doc-a"], days=7, reason="随便看看")
+
+    created = access.create_request(requester="member", doc_ids=["doc-a"], days=7, reason="课题需要")
+    assert created["state"] == "pending_leader"
+
+    # 同部门领导能看到，其他部门看不到
+    assert [r["id"] for r in access.pending_for_department("robot")] == [created["id"]]
+    assert access.pending_for_department("medical") == []
+
+    # 领导同意 → 停在待授权管理员
+    access.decide(created["id"], actor="boss", approve=True, stage="leader")
+    assert access.request(created["id"])["state"] == "pending_aut"
+
+    # 授权管理员批准 → 生成授权
+    access.decide(created["id"], actor="admin-aut", approve=True, note="同意", stage="aut")
+    assert access.request(created["id"])["state"] == "granted"
+    assert access.readable(access.profile("member"), "doc-a") is True
+
+
+def test_department_leader_can_reject_and_then_it_never_reaches_the_authorizer(tmp_path):
+    access = store(tmp_path)
+    access.set_profile("member", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    access.set_profile("boss", account_class="business", post="leader", department_id="robot")
+    access.set_label("doc-a", department_id="robot", section_id="learn", classified=False, actor="seed")
+    created = access.create_request(requester="member", doc_ids=["doc-a"], days=7, reason="课题需要")
+
+    access.decide(created["id"], actor="boss", approve=False, note="本部门暂不外借", stage="leader")
+    assert access.request(created["id"])["state"] == "rejected"
+    # 授权管理员这一级碰不到它
+    with pytest.raises(ValueError, match="已处理"):
+        access.decide(created["id"], actor="admin-aut", approve=True, stage="aut")

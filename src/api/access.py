@@ -147,7 +147,8 @@ def install(app, ctx):
             "admin_label": ADMIN_LABELS.get(profile.admin_role or "", ""),
             "admin_role": profile.admin_role,
             "stats": {
-                "pending": sum(1 for item in mine if item["state"] == "pending"),
+                "pending": sum(1 for item in mine
+                               if item["state"] in ("pending", "pending_leader", "pending_aut")),
                 "granted": sum(1 for item in mine if item["state"] == "granted"
                                and store.any_active_grant(item["requester"], item["doc_ids"])),
                 "rejected": sum(1 for item in mine if item["state"] == "rejected"),
@@ -464,9 +465,12 @@ def install(app, ctx):
     def list_requests(request: Request, scope: str = "mine"):
         profile = _profile(request)
         if scope == "pending":
-            if profile.admin_role != "aut":
-                raise HTTPException(403, "只有授权管理员可以查看待审批")
-            return {"requests": enrich(store.requests(state="pending"))}
+            if profile.admin_role == "aut":
+                return {"requests": enrich(store.requests(state="pending_aut")
+                                           + store.requests(state="pending"))}
+            if profile.post == "leader":
+                return {"requests": enrich(store.pending_for_department(profile.department_id or ""))}
+            raise HTTPException(403, "只有部门领导与授权管理员可以查看待审批")
         if scope == "all" and profile.admin_role == "aut":
             return {"requests": enrich(store.requests())}
         return {"requests": enrich(store.requests(requester=profile.username))}
@@ -474,10 +478,21 @@ def install(app, ctx):
     @router.post("/api/access/requests/{request_id}/decide")
     def decide(request_id: str, body: DecideBody, request: Request):
         profile = _profile(request)
-        if profile.admin_role != "aut":
-            raise HTTPException(403, "只有授权管理员可以审批")
+        if profile.admin_role == "aut":
+            stage = "aut"
+        elif profile.post == "leader":
+            try:
+                item = store.request(request_id)
+            except KeyError as exc:
+                raise HTTPException(404, "申请不存在") from exc
+            if store.profile(item["requester"]).department_id != profile.department_id:
+                raise HTTPException(403, "只能审核本部门的申请")
+            stage = "leader"
+        else:
+            raise HTTPException(403, "只有部门领导与授权管理员可以审批")
         try:
-            return store.decide(request_id, actor=profile.username, approve=body.approve, note=body.note)
+            return store.decide(request_id, actor=profile.username, approve=body.approve,
+                                note=body.note, stage=stage)
         except KeyError as exc:
             raise HTTPException(404, "申请不存在") from exc
         except ValueError as exc:

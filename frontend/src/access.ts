@@ -10,7 +10,7 @@ export type AccessDoc = { doc_id: string; department: string; section: string; c
 
 export type AccessRequest = {
   id: string; kind: string; doc_ids: string[]; days: number; reason?: string; requester: string;
-  state: "pending" | "granted" | "rejected"; created_at: number; decided_by: string | null;
+  state: "pending" | "pending_leader" | "pending_aut" | "granted" | "rejected"; created_at: number; decided_by: string | null;
   decided_at: number | null; expire_at: number | null; note: string;
   revoked?: boolean;
   requester_department?: string; requester_section?: string; requester_post?: string;

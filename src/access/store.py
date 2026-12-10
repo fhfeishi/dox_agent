@@ -532,6 +532,11 @@ class AccessStore:
             raise ValueError("期限只能是 7 / 15 / 30 天")
         if not reason.strip():
             raise ValueError("请填写申请事由")
+        post = self.profile(requester).post
+        if post == "leader":
+            raise ValueError("部门领导可读本部门全部资料，无需申请")
+        if post in ("chief", "agency"):
+            raise ValueError("该岗位可读全所资料，无需申请")
         now = _now()
         cap_from = None
         if kind == "renew":
@@ -551,7 +556,7 @@ class AccessStore:
                               "renew_of": renew_of, "cap_from": cap_from}, ensure_ascii=False)
         with self.connect() as db:
             db.execute("INSERT INTO access_requests VALUES (?,?,?,?,?,?,?,?,?,?)",
-                       (request_id, kind, payload, requester, "pending", now, None, None, None, ""))
+                       (request_id, kind, payload, requester, "pending_leader", now, None, None, None, ""))
         self.audit(requester, "access_request", "request", request_id, "create",
                    {"doc_ids": doc_ids, "days": days, "kind": kind, "reason": reason})
         return self.request(request_id)
@@ -591,13 +596,33 @@ class AccessStore:
             rows = db.execute(query, values).fetchall()
         return [self._request_dict(row) for row in rows]
 
-    def decide(self, request_id: str, *, actor: str, approve: bool, note: str = "") -> dict:
+    def pending_for_department(self, department_id: str) -> list[dict]:
+        """待本部门领导审核的申请：申请人属于该部门、状态停在 pending_leader。"""
+        return [item for item in self.requests(state="pending_leader")
+                if (self.profile(item["requester"]).department_id or "") == department_id]
+
+    def decide(self, request_id: str, *, actor: str, approve: bool, note: str = "",
+               stage: str = "aut") -> dict:
+        """两级审批：leader 推 pending_leader→pending_aut 或驳回；aut 落成授权。旧 pending 视为已在 aut 环节。"""
         item = self.request(request_id)
-        if item["state"] != "pending":
+        now = _now()
+        if stage == "leader":
+            if item["state"] != "pending_leader":
+                raise ValueError("该申请不在部门领导审核环节")
+            if not approve:
+                with self.connect() as db:
+                    db.execute("UPDATE access_requests SET state='rejected', decided_by=?, decided_at=?, note=? "
+                               "WHERE id=?", (actor, now, note, request_id))
+                self.audit(actor, "access_decide", "request", request_id, "rejected", {"note": note, "stage": "leader"})
+                return self.request(request_id)
+            with self.connect() as db:
+                db.execute("UPDATE access_requests SET state='pending_aut' WHERE id=?", (request_id,))
+            self.audit(actor, "access_decide", "request", request_id, "leader_approved", {"note": note})
+            return self.request(request_id)
+        if item["state"] not in ("pending", "pending_aut"):
             raise ValueError("该申请已处理")
         if item["requester"] == actor:
             raise ValueError("不能审批自己提交的申请")
-        now = _now()
         state = "granted" if approve else "rejected"
         until = None
         if approve and item["kind"] == "renew":

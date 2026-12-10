@@ -1,7 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { workCards } from "../navigation";
 import { useAuth } from "../auth";
+import { decideRequest, fetchRequests } from "../access";
+import { Button } from "./ui";
 import { RadarChart } from "./Charts";
 import { Icon } from "./Icons";
 import { MyWorkSection } from "./MyWorkSection";
@@ -119,6 +121,14 @@ function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
 
 export function LeaderHome() {
   const { capabilities } = useAuth();
+  const queries = useQueryClient();
+  const approvals = useQuery({ queryKey: ["leader-approvals"], queryFn: () => fetchRequests("pending") });
+  const decide = async (id: string, approve: boolean) => {
+    const note = approve ? "" : (window.prompt("驳回理由") ?? "");
+    if (!approve && !note.trim()) return;
+    await decideRequest(id, approve, note);
+    await queries.invalidateQueries({ queryKey: ["leader-approvals"] });
+  };
   const [preview, setPreview] = useState("");
   const [search, setSearch] = useSearchParams();
   const overview = useQuery({ ...libraryOverviewQuery() });
@@ -131,6 +141,23 @@ export function LeaderHome() {
     <div className="mx-auto max-w-[var(--page-max)] space-y-9 px-5 py-7 sm:px-8">
       {overview.data ? <HeroCarousel rows={rows} />
         : <div className="h-[300px] rounded-2xl bg-gradient-to-br from-[var(--banner-1)] via-[var(--banner-2)] to-[var(--banner-3)]" aria-hidden="true" />}
+
+      {approvals.data?.requests?.length ? <section aria-label="待我审核" className="@container">
+        <SectionHead index="00" title="待我审核" />
+        <ul className="space-y-3">
+          {approvals.data.requests.map((r) => <li key={r.id} className="rounded-2xl border border-[var(--line-cool)] bg-white p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <b className="text-body text-[var(--heading)]">{r.requester} · {r.requester_section || "未分科室"}</b>
+              <span className="text-caption text-[var(--steel)]">{r.docs?.length ?? r.doc_ids.length} 份 · {r.days} 天</span>
+            </div>
+            <p className="mt-1 text-body leading-6 text-[var(--steel)]">{r.reason}</p>
+            <div className="mt-3 flex gap-2">
+              <Button size="sm" variant="primary" onClick={() => void decide(r.id, true)}>同意</Button>
+              <Button size="sm" variant="ghost" onClick={() => void decide(r.id, false)}>驳回</Button>
+            </div>
+          </li>)}
+        </ul>
+      </section> : null}
 
       <section aria-label="工作台" className="@container">
         <SectionHead index="01" title="工作台" />

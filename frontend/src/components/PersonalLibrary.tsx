@@ -410,7 +410,7 @@ export function PersonalLibraryPage() {
           <span className="text-body text-[var(--steel)]">{data.refs.length} 份资料{corpusIds.some((id) => !id.startsWith(UPLOADS_PREFIX))
             ? ` · 引用 ${corpusIds.filter((id) => !id.startsWith(UPLOADS_PREFIX)).length} 个系统资料库` : ""}{data.refs.some(isUpload) ? ` · 上传 ${data.refs.filter(isUpload).length} 份` : ""}</span>
           <span className="flex-1" />
-          {/* Renaming and deleting are rare; they share one menu instead of a row of buttons. */}
+
           <div ref={menuBox} className="relative">
             <Button size="sm" variant="outline" onClick={() => setMenu(!menu)}>管理 ▾</Button>
             {menu ? <div role="menu" aria-label="管理个人资料库" className="absolute top-[calc(100%+6px)] right-0 z-[60] w-[200px] rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-1.5 shadow-xl">

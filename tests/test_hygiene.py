@@ -4,6 +4,7 @@ Based on the draft in Baha's 2026-10-18 review (section 6.4(e)). Every allow-lis
 says why it is there; remove an entry once its reason no longer holds.
 """
 
+import ast
 import importlib
 import pkgutil
 import re
@@ -79,3 +80,32 @@ def test_file_size_budget():
         if len(text.splitlines()) > SIZE_BUDGET
     }
     assert big <= OVERSIZE_ALLOWED, f"Files over {SIZE_BUDGET} lines: {sorted(big - OVERSIZE_ALLOWED)}"
+
+
+DIRECTIVE = re.compile(r"#\s*(?:noqa|type:\s*ignore|pragma|-\*-)", re.IGNORECASE)
+
+
+def test_source_carries_no_explanatory_comments():
+    """代码结构即说明：只允许工具指令，不写解释性注释。"""
+    offenders = []
+    for path, text in FILES.items():
+        for number, line in enumerate(text.splitlines(), 1):
+            if not line.lstrip().startswith("#") or DIRECTIVE.search(line):
+                continue
+            offenders.append(f"{path.relative_to(ROOT)}:{number}")
+    assert offenders == [], offenders[:12]
+
+
+def test_docstrings_stay_on_one_line():
+    """docstring 只写契约，一行；历史与排查过程不进代码。"""
+    offenders = []
+    for path, text in FILES.items():
+        for node in ast.walk(ast.parse(text)):
+            body = getattr(node, "body", None)
+            if not isinstance(body, list) or not body:
+                continue
+            head = body[0]
+            if isinstance(head, ast.Expr) and isinstance(head.value, ast.Constant) \
+                    and isinstance(head.value.value, str) and "\n" in head.value.value.strip():
+                offenders.append(f"{path.relative_to(ROOT)}:{head.lineno}")
+    assert offenders == [], offenders[:12]

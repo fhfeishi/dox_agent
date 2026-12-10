@@ -51,9 +51,9 @@ export function Overview() {
     </div> : <p role="status" className="text-body text-[var(--steel)]">{CORPORA_COPY.loading}</p>}
   </main>;
   return <main className="min-h-0 flex-1 overflow-y-auto">
-    {/* 全景 needs no toolbar (query 2026-1022): it covers every domain. One domain's views keep theirs. */}
+
     {area === "domains" && view !== "panorama" ? <div className="sticky top-0 z-10 border-b border-[var(--hairline)] bg-[var(--canvas)]/95 backdrop-blur">
-      {/* The toolbar sits on the page's content column, not the window edge (query 2026-1019 2021). */}
+
       <div className="mx-auto flex w-full max-w-[var(--page-max)] flex-wrap items-center gap-4 px-5 py-2.5 sm:px-8">
       <button type="button" onClick={() => setSearch({}, { replace: false })}
         className="rounded-lg px-2 py-1.5 text-body text-[var(--link)] hover:bg-[var(--surface)]">← 返回全景</button>
@@ -71,7 +71,7 @@ export function Overview() {
       </div>
     </div> : null}
     {area === "build" ? <>
-      {/* 概览只回答「家底是什么」（设计 §7.1 一屏一职）：待办与 KPI 在首页，这里不重复。 */}
+
       <LeaderConstruction onOpen={(id) => showInspector({ kind: "corpus", corpusId: id })} />
     </>
       : !current ? <p className="p-8 text-body text-[var(--steel)]">{CORPORA_COPY.emptyDomains}</p>

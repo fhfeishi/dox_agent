@@ -131,7 +131,7 @@ export function IntelligenceView() {
               </span>
             </label>)}
           </fieldset> : null}
-          {/* 整库对照只检索可读范围：跨科室的资料不在里面，界面必须先说清楚，别让人以为对照了整个库。 */}
+
           {allDocs ? <p className={`mt-2 rounded-lg border px-3 py-2 text-caption leading-6 ${readableDocs < allDocs ? "border-[var(--warn-line)] bg-[var(--warn-bg)] text-[var(--warn-fg)]" : "border-[var(--ok-line)] bg-[var(--ok-bg)] text-[var(--ok-fg)]"}`}>
             {readableDocs < allDocs
               ? <>本次只对照你<b>可读</b>的 {readableDocs} 份；另外 {allDocs - readableDocs} 份属于其他科室，检索不到。需要时先在资料库申请查阅。</>
@@ -151,7 +151,7 @@ export function IntelligenceView() {
         </div>
         <p className="my-3 text-caption text-[var(--steel)]">{templateInput ? templateInput.filename : templateName ?? (templateId ? templateId : "本次临时章节")} · {template.split("\n").filter((line) => line.startsWith("## ")).length} 节 · 正文与模版版本随本次结果保存。</p>
         <details><summary className="cursor-pointer text-body text-[var(--primary)]">预览和调整报告章节</summary><textarea aria-label="情报报告模版" disabled={Boolean(busy)} value={template} onChange={(e) => { setTemplate(e.target.value); setTemplateId(""); setTemplateVersion(undefined); }} className="mt-3 min-h-52 w-full rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] p-3 text-body" /></details>
-        {/* 情报分析's own template library, kept apart from 存量分析's (query 2026-1014 1820). */}
+
         <details className="mt-3" onToggle={() => void templates.refetch()}><summary className="cursor-pointer text-body text-[var(--primary)]">管理情报分析模版（新建、上传提取、修改、删除）</summary>
           <div className="mt-3"><TemplateLibrary area="intelligence" /></div></details>
       </section>

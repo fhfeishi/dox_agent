@@ -27,7 +27,7 @@ export function ReportPage() {
           <header className="mb-6 border-b border-[var(--hairline)] pb-4">
             <p className="text-caption text-[var(--steel)]">{[reportTag(item) || "报告", `第 ${item.version} 版`, (item.updated_at || item.created_at).slice(0, 10),
               item.corpus_ids.map((id) => corpora.find((c) => c.id === id)?.name ?? id).join("、")].filter(Boolean).join(" · ")}</p>
-            {/* Most reports open with their own title as a heading; the page names it only when they do not. */}
+
             {/^#\s/.test(item.markdown.trimStart()) ? null : <h1 className="mt-1 text-page font-semibold text-[var(--ink)]">{item.title}</h1>}
             <nav aria-label="导出" className="mt-3 flex flex-wrap items-center gap-4">
               <button type="button" className={link} onClick={() => void copy()}>

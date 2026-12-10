@@ -286,7 +286,7 @@ export function LineageRoadmap({ lineage, title, selected, onSelect }: { lineage
         <g transform={`translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${k.toFixed(4)})`}>
           <Roads nodes={nodes} edges={edges} level={level} lit={lit} />
         </g>
-        {/* Deeper levels first, so a larger node's hit area is on top; labels never take the click. */}
+
         {[...shown].sort((a, b) => nodes[b.i].level - nodes[a.i].level).map(({ i, sx, sy }) => {
           const n = nodes[i], on = i === chosen, lighted = lit?.has(i) ?? false;
           const events = { "data-node": i, onMouseEnter: (e: React.MouseEvent) => { if (!drag.current?.moved) setHover({ i, x: e.clientX, y: e.clientY }); },

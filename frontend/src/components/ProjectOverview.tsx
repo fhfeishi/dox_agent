@@ -29,15 +29,14 @@ export function ProjectOverview({ corpusId, corpusName }: { corpusId: string; co
   const years = [...new Set(identified.map((p) => p.start_year).filter((y): y is number => y !== null))].sort();
   return <div className="mt-5 space-y-5" aria-label="项目归纳">
     <IndexNotice state={data.index} />
-    {/* The library header switches views (query 2026-1013 2012); one is shown at a time. */}
+
     {!view ? <SceneHierarchy corpusId={corpusId} /> : null}
     {view === "timeline" ? <div aria-label="年度筛选" className="flex flex-wrap items-center gap-2">
       <select aria-label="立项年份" value={year} onChange={(e) => set("startYear", e.target.value)} className="rounded border border-[var(--hairline)] bg-[var(--canvas)] p-2 text-body"><option value="">全部立项年份</option>{years.map((y) => <option key={y}>{y}</option>)}</select>
       {year ? <Button size="sm" variant="ghost" onClick={() => setSearch((old) => { const next = new URLSearchParams(old); ["startYear", "project"].forEach((key) => next.delete(key)); return next; })}>清除筛选</Button> : null}
       <span className="text-caption text-[var(--stone)]">本库已识别项目 {data.coverage.identified_projects} 个；选择年份或点柱子，两图同时标出</span>
     </div> : null}
-    {/* query 2026-1013 1842 / 2026-1016 0919: projects per year beside funding, linked by year. Asking about
-        the library moved to the chat in 资料管理, and the related-project list was removed. */}
+
     {view === "timeline" ? <YearDistribution corpusId={corpusId} year={year} onYear={(value) => set("startYear", value)} /> : null}
     {view === "relations" ? <ProjectGraph corpusId={corpusId} projects={identified} title={corpusName ?? ""} onOpen={(id) => set("project", id)} /> : null}
     {view === "timeline" ? <>

@@ -42,9 +42,7 @@ export function ModelStatus({ usage, context }: { usage?: Usage; context?: Conte
       aria-label={modelName ? `模型与上下文：${modelName}` : "模型与上下文"}
       title={modelName ? `${modelName}${window ? ` · ${thousand(window)} 窗口` : " · 窗口未知"}` : "选择模型"}
       className="flex h-[30px] items-center gap-[6px] rounded-md px-[8px] text-body text-[var(--text-2)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--surface)]">
-      {/* 模型前面那个点是「当前用的是哪个模型」的标记，不是连通性灯（连通性是点开后的 Light）。
-          原来没用量时画一个空心圈，看起来像白点、像没选中——2026-12-04 实机反馈。
-          现在恒为实心绿；有用量时在它后面再加一圈比例环，两者不互相顶替。 */}
+
       <span aria-hidden="true" className="size-[8px] shrink-0 rounded-full bg-[var(--green)]" />
       {ratio !== null ? <Ring ratio={ratio} /> : null}
       <span className="max-w-[150px] truncate">{modelName || "选择模型"}</span>

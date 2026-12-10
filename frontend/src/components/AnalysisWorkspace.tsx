@@ -162,7 +162,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
         <PanelButton label="收起工作区" onClick={onClose}><Icon name="close" size={14} strokeWidth={2} /></PanelButton>
       </>} />
 
-    {/* The scope stays in view: every question and report below uses exactly this. */}
+
     <div aria-label="分析范围" className="border-b border-[var(--hairline)] bg-[var(--canvas)] px-[14px] py-[9px]">
       <div className="mb-[6px] flex items-center gap-2 text-caption text-[var(--steel)]">
         <span className="font-medium">范围 · {scope}</span>
@@ -172,8 +172,7 @@ export function AnalysisWorkspace({ corpusId, corpusName, documents, projects, t
           onClick={() => setSectionOpen(!sectionOpen)}
           className="text-[var(--link)] hover:underline">按科室 {sectionOpen ? "▴" : "▾"}</button> : null}
       </div>
-      {/* 按科室收窄，与对话工作台的「对话资料库」同一套语义：可读/共都写出来，
-          不可读的禁用并标红，勾了也不会把不可读的资料算进来。 */}
+
       {sectionOpen && sectionStats.length ? <div className="mb-[6px] rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-2 py-1.5">
         <ul className="grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
           {sectionStats.map((row) => <li key={row.id}>

@@ -24,7 +24,7 @@ export function RadarChart({ spec }: { spec: ChartSpec }) {
   };
   const ring = (f: number) => spec.labels.map((_, i) => point(i, f).join(",")).join(" ");
   return <figure className="m-0">
-    {/* Side margins leave room for the labels left and right of the web. */}
+
     <svg role="img" aria-label={spec.title} viewBox={`-90 -6 ${size + 180} ${size + 12}`} className="mx-auto w-full max-w-[460px]">
       {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={ring(f)} fill="none" stroke="var(--hairline)" />)}
       {spec.labels.map((_, i) => { const [x, y] = point(i, 1); return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--hairline)" />; })}

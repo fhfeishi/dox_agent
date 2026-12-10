@@ -249,13 +249,11 @@ export function ChatView() {
               >
                 导出会话为 PDF
               </button>
-              {/* 诊断 JSON 已并入上面的 PDF 附录（2026-12-04）：单独下 JSON 绕过服务端，
-                  既没有水印也不受导出清单管理，等于一个能随手转发的原件。 */}
+
             </div>
           ) : null}
         </div>
-        {/* 2026-12-07：删掉「本轮回答」按钮。它只用于打开右侧的引用清单面板，而引用
-            本身在正文里就能看、点一下就打开原文预览——多一个固定面板只是多一层遮挡。 */}
+
       </header>
 
       <div className="relative flex min-h-0 flex-1 flex-col">
@@ -432,7 +430,7 @@ export function ChatView() {
       </div>
 
       <Composer guideTarget={guided ? guideTarget : undefined} />
-      {/* Shown by itself once per task (前端审查 Q3: kept, quieter); 使用指引 beside the task opens it again. */}
+
       {guided && guideSteps.length ? (
         <CoachMarks label={`${guided.name}使用指引`} steps={guideSteps} onStepChange={setGuideTarget}
           onClose={() => { muteGuide(guided.id); setGuideTask(null); if (!guidesSeen.includes("chat")) seeGuide("chat"); }}

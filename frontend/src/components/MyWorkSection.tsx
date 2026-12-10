@@ -32,7 +32,7 @@ export function MyWorkSection({ bare = false }: { bare?: boolean } = {}) {
   const empty = (text: string) => <p className="px-3 py-2 text-body text-[var(--stone)]">{text}</p>;
 
   return <section aria-label="我的工作">
-    {/* bare: the page supplies the heading (leader 首页) and only the progress line remains. */}
+
     {bare ? (working ? <p className="mb-2 text-caption text-[var(--steel)]">{working} 项正在处理，完成后在这里打开</p> : null)
       : <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
       <h2 className="text-emphasis font-semibold text-[var(--heading)]">我的工作</h2>

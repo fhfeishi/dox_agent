@@ -87,8 +87,7 @@ export function YearDistribution({ corpusId, year, onYear }: { corpusId: string;
           <span className="flex-1" />
           <span className="rounded-md bg-[var(--surface-cool)] px-2 py-1 text-caption text-[var(--muted-cool)]">口径：总经费 / 批准资助</span></div>
         <p className="mt-1 min-h-[36px] text-caption leading-[18px] text-[var(--steel)]">{scopeName}（万元），按立项年归属。{known.length} 个项目给出金额，{dated.length - known.length} 个缺失或冲突；部分覆盖时合计不代表完整年度总额。{!known.length ? "现有资料既没有写总经费、也没有写批准资助金额；直接费用是组成项，不作总额替代。" : ""}</p>
-        {/* One chart (query 2026-1015 1142): the yearly total as bars with a line on the left axis, and
-            each project's amount as a point over its year's bar on the right axis. */}
+
         {known.length ? <svg role="img" aria-label="年度资助合计柱状图、总金额折线与各项目金额" viewBox={`0 0 ${W} ${H}`} className="mt-1 w-full">
           {band}
           {[0, 0.5, 1].map((r) => <g key={r}><line x1={L} x2={W - R} y1={yTotal(maxTotal * r)} y2={yTotal(maxTotal * r)} stroke="var(--hairline)" />

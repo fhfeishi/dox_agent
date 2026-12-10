@@ -81,10 +81,7 @@ function LibraryOverviewPanel({ rows, chosen, choose, open, previewing }: {
       </div>
     </div>
 
-    {/* One table, not a two-column card grid (query 2026-11-02 02布局返工): the header, the list and each
-        row share the same column tracks through subgrid, so names, counts, bars and 预览 line up down the
-        whole list. The maturity bar takes the spare width, so the wide row is a chart instead of a gap.
-        Narrow sections drop the technology count and 预览 › (the whole row still opens the preview). */}
+
     <div className="border-t border-[var(--line-cool-soft)] px-5 pt-4 pb-3">
       <h3 className="pb-2 text-body font-semibold text-[var(--heading)]">资料库预览</h3>
       <div className="grid grid-cols-[minmax(5.5em,1fr)_auto_minmax(4rem,1.4fr)_auto] gap-x-4 @2xl:grid-cols-[minmax(7em,10em)_auto_auto_minmax(8rem,1fr)_auto_auto] @2xl:gap-x-6">
@@ -132,7 +129,7 @@ export function LeaderHome() {
     <div className="mx-auto max-w-[var(--page-max)] space-y-9 px-5 py-7 sm:px-8">
       {overview.data ? <HeroCarousel rows={rows} />
         : <div className="h-[300px] rounded-2xl bg-gradient-to-br from-[var(--banner-1)] via-[var(--banner-2)] to-[var(--banner-3)]" aria-hidden="true" />}
-      {/* 工作台 (query 2026-1019 1458, formerly “开始今天的工作”): four large, square-ish entries. */}
+
       <section aria-label="工作台" className="@container">
         <SectionHead index="01" title="工作台" />
         <div className="grid grid-cols-2 gap-4 @5xl:grid-cols-4">
@@ -149,7 +146,7 @@ export function LeaderHome() {
         </div>
       </section>
 
-      {/* Columns follow the section's own width, so the layout holds when the right-hand panel is open. */}
+
       <section aria-label="资料库概览" className="@container">
         <SectionHead index="02" title="资料库概览" />
         {overview.error ? <IndexNotice error={overview.error} retry={() => { void overview.refetch(); }} />

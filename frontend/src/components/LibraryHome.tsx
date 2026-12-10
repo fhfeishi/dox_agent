@@ -78,7 +78,7 @@ export function LibraryHome() {
             <button type="button" className="text-body text-[var(--steel)]" onClick={() => setPersonalName(null)}>取消</button>
           </form> : <Button variant="outline" icon="plus" iconSize={13} onClick={() => setPersonalName("")}>新建个人资料库</Button>}
         </div>
-        {/* The page's search covers both kinds of library (前端复审 P2-1). */}
+
         {personalShown.length ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{personalShown.map((library) =>
           <button key={library.id} type="button" onClick={() => navigate(`/library/mine/${library.id}`)} aria-label={`打开个人资料库 ${library.name}`}
             className="group rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-4 text-left transition-[border-color,box-shadow] hover:border-[var(--primary)] hover:shadow-sm">

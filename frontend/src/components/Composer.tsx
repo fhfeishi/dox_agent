@@ -275,7 +275,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
 
   return (
     <div className="chat-composer shrink-0 bg-gradient-to-t from-[var(--canvas)] via-[var(--canvas)] to-transparent px-[24px] pb-[14px]">
-      {/* 点选提问 anchors to this column: it opens above the composer instead of pushing the page. */}
+
       <div className="relative mx-auto w-full max-w-[960px]">
         {!scopeReady ? (
           <div role="status" className="mb-[8px] flex items-center gap-[10px] rounded-lg border border-[var(--hairline)] bg-[var(--surface-soft)] px-[11px] py-[8px] text-caption text-[var(--slate)]">
@@ -386,7 +386,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
             <p className="mt-[2px] text-[var(--stone)]">预览有效至 {item.expires_at}</p>
             <div className="mt-[5px] flex flex-wrap items-center gap-[6px]">
               <button type="button" disabled={webBusy} onClick={() => void acceptWeb(item.preview_id, "run")} className="rounded border px-[7px] py-[3px]">仅用于本次运行</button>
-              {/* Adding to a system library is the administrator's (D-20261027-1). */}
+
               {can("manage_system") ? <>
               <select aria-label="网页目标资料库" value={webTarget} onChange={(event) => setWebTarget(event.target.value)} className="rounded border px-[5px] py-[3px]">
                 <option value="">选择目标库</option>{corpora.filter((corpus) => !corpus.missing).map((corpus) => <option key={corpus.id} value={corpus.id}>{corpus.name}</option>)}
@@ -410,8 +410,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
               <span className="flex-1" />
               <span>{autoCorpus ? "自动选库" : `已选 ${corpusIds.length}/6`}</span>
             </div>
-            {/* 资料库与科室范围合成一处（2026-12-07）：勾库 → 展开科室 → 选科室；
-                已申请的资料单独一组，与科室范围取并集。 */}
+
             <CorpusScopePicker
               corpora={corpora}
               selectedIds={corpusIds}
@@ -473,8 +472,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
         {uploadOpen ? <div className="my-2 rounded border p-3"><label>保存到：<select aria-label="上传目标资料库" value={uploadTarget} onChange={e => setUploadTarget(e.target.value)}><option value="">请选择目标资料库</option>{corpora.filter(c => !c.missing).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
           {uploadTarget && !corpusIds.includes(uploadTarget) && <p>此库未用于当前对话</p>}
           <button disabled={!uploadTarget} onClick={() => { openCorpus(uploadTarget, "files"); setUploadOpen(false); }}>前往添加资料</button><button onClick={() => setUploadOpen(false)}>取消</button></div> : null}
-        {/* P10b: while a follow-up is pending, the composer says which answer it is about, so the
-            question is not mistaken for a fresh one. */}
+
         {replyTarget ? <div className="mb-[6px] flex items-start gap-[8px] rounded-lg border border-[var(--primary)] bg-[var(--primary-soft)] px-[10px] py-[6px]">
           <div className="min-w-0 flex-1 text-caption text-[var(--text-2)]">
             <p className="font-semibold text-[var(--heading)]">
@@ -489,7 +487,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
           <button type="button" aria-label="取消追问" onClick={() => setReplyTarget(null)}
             className="shrink-0 rounded-md px-[6px] py-[2px] text-caption text-[var(--text-3)] hover:bg-[var(--canvas)]">×</button>
         </div> : null}
-        {/* input */}
+
         <div className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--canvas)] shadow-[0_1px_2px_rgba(15,15,15,0.04)] transition-[border-color,box-shadow] focus-within:border-[var(--primary)] focus-within:shadow-[0_0_0_3px_var(--primary-soft)]">
           <textarea
             data-guide="chat-input"
@@ -595,7 +593,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
                 ? `${shortName(corpusIds[0])}${corpusIds.length > 1 ? ` 等 ${corpusIds.length} 个` : ""}` : "选择资料库"}</span>
             </button>
 
-            {/* 范围不再是独立面板：点它打开资料库面板，那里同时有「用哪个库」和「找多宽」。 */}
+
             <button
               type="button"
               onClick={() => { setCorpusOpen((v) => !v); setPopOpen(false); }}
@@ -640,8 +638,7 @@ export function Composer({ guideTarget }: { guideTarget?: string }) {
 
             <span className="flex-1" />
 
-            {/* 2026-11-25: the context block sits between 点选提问 and the task name, as asked —
-                the task name is a run setting, this is a run reading, and they belong together. */}
+
             <ModelStatus usage={latest?.usage} context={latest?.context} />
 
             <span

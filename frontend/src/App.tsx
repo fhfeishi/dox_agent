@@ -37,10 +37,7 @@ export function App() {
       <div className="flex min-h-0 flex-1">
       <SidePanel />
 
-      {/*
-        检查器是浮层，不是 flex 兄弟节点：它从右边缘滑入，主区宽度不变，
-        只有内容区让出右侧空间，避免被盖住。1024 px 以下不让位，直接覆盖。
-      */}
+
       <div
         className={`relative flex min-w-0 flex-1 flex-col transition-[padding] duration-300 ease-[var(--ease-panel)] ${
           inspectorOpen && chatDocked ? "lg:pr-[calc(var(--dock-width)+18px)] xl:pr-[calc(var(--inspector-width)+var(--dock-width)+28px)]"
@@ -50,8 +47,7 @@ export function App() {
         <Suspense fallback={<div className="p-6 text-body text-[var(--muted)]">正在加载…</div>}>
           <Outlet />
         </Suspense>
-        {/* The 资料入库 workbench is a working screen with its own header and steps; the floating
-            "三步上手" guide only covered its controls (R8, 2026-11-04). Other pages keep it. */}
+
         {location.pathname.startsWith("/ingest") ? null : <Guide area={nav} />}
       </div>
 

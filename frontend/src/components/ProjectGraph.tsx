@@ -195,7 +195,7 @@ export function ProjectGraph({ corpusId, projects, title, onOpen }: {
               const r = layout.ring(y);
               return <g key={y} opacity={year !== null && year !== y ? 0.25 : 1}>
                 <circle cx={C} cy={C} r={r} fill="none" stroke="#d7dcea" strokeWidth={1.4} strokeDasharray="6 8" />
-                {/* Year tags sit on the top sector boundary, where no dots are drawn. */}
+
                 <rect x={C - 22} y={C - r - 9} width={44} height={18} rx={9} fill="#fff" stroke="#d7dcea" />
                 <text x={C} y={C - r + 4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill="#5a6278">{y}</text>
               </g>;

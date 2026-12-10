@@ -96,7 +96,7 @@ export function SidePanel() {
 
   return (
     <aside className="flex w-[240px] hidden lg:flex shrink-0 flex-col border-r border-[var(--hairline)] bg-[var(--surface-soft)]">
-      {/* Context action: a new conversation where conversations are the work. */}
+
       {nav === "chat" || nav === "tasks" ? <div className="px-[14px] pt-[14px] pb-[12px]">
         <button
           type="button"
@@ -117,9 +117,9 @@ export function SidePanel() {
         placeholder="搜索会话"
       /> : null}
 
-      {/* scrollable list */}
+
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-[8px] pb-[12px]">
-        {/* Chat chooses its libraries above the input box only; the library list lives on 资料库 (节点审查 D3). */}
+
         {nav === "chat" && (
           <>
             <div className="flex gap-[6px] px-[8px] pt-[4px]">
@@ -228,7 +228,7 @@ export function SidePanel() {
 
       </div>
 
-      {/* footer */}
+
       <div className="flex flex-col gap-[9px] border-t border-[var(--hairline)] px-[12px] py-[10px]">
         {progress && progress.total > 0 ? (
           <div className="flex flex-col gap-[5px]">

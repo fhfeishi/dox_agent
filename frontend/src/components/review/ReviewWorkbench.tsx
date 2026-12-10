@@ -421,7 +421,7 @@ export function ReviewWorkbench() {
         <Button size="sm" variant="ghost" disabled={testingModel} onClick={() => { setTestingModel(true);setError("");setNotice("");void testReviewModel()
           .catch((cause) => setError((cause as Error).message)).finally(() => setTestingModel(false)); }}>{testingModel ? "检测中…" : "重新测试"}</Button></div> : null}
 
-      {/* query 2026-1013 1133: three steps, details hidden until clicked. */}
+
       <div className="grid items-center gap-3 md:grid-cols-[1fr_1fr_auto]">
         <StepTile step={1} label={text.label} open={panel === "template"}
           value={template ? `${template.id === applied[reviewKind] ? "应用中 · " : ""}${template.name} · v${template.version}` : "尚无可用模版"}
@@ -436,8 +436,7 @@ export function ReviewWorkbench() {
       </div>
       <input ref={fileInput} aria-label="上传申请书文件" type="file" accept={ACCEPT} className="hidden"
         onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void upload(file); }} />
-      {/* Why it is disabled has to show before the application is uploaded too: the button is disabled
-          from the first visit, and “尚需：尚未上传申请书” is the answer the person is looking for. */}
+
       {blockers.length ? <p className="mt-2 text-caption text-[var(--stone)]">尚需：{blockers.join("；")}</p> : null}
 
       {panel === "template" ? (

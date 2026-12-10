@@ -138,7 +138,7 @@ export function ReviewTemplates() {
       : "模版规定一次审查检查什么。管理员维护的共享模版可直接选用或复制修改；你也可以上传规范或手动新建自己的模版，只有自己可见，审查时选用。"}>
       <Notice text={error} error />
       <Notice text={notice} />
-      {/* Everyone makes templates the same way (D-20261028-1): a user's are their own, an administrator's shared. */}
+
       <section aria-label="上传规范生成模版" className="mb-6 rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 className="text-emphasis font-semibold text-[var(--ink)]">上传规范，自动生成审查模版</h2>
@@ -388,7 +388,7 @@ export function ReviewTemplateDetail() {
         <div className="mt-4 flex flex-wrap gap-2">
           {editing ? <>
             <label className="flex items-center gap-2 text-body"><input type="checkbox" checked={enable} onChange={(e) => { setEnable(e.target.checked); if (!e.target.checked) setApplyOnSave(false); }} />保存后启用（可用于审查）</label>
-            {/* Only a shared template becomes everyone's default, and only the administrator sets it. */}
+
             {admin && !draft?.owner ? <label className={`flex items-center gap-2 text-body ${enable ? "" : "text-[var(--stone)]"}`}><input type="checkbox" disabled={!enable} checked={enable && applyOnSave} onChange={(e) => setApplyOnSave(e.target.checked)} />并应用（新的{REVIEW_KIND_LABEL[kind]}默认使用）</label> : null}
             <span className="flex-1" />
             <Button variant="primary" disabled={busy} onClick={() => void save()}>{busy ? "保存中…" : enable ? (applyOnSave ? "保存、启用并应用" : "保存并启用") : "保存为草稿"}</Button>

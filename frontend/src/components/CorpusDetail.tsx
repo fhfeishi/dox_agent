@@ -91,7 +91,7 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
 
   return (
     <section aria-label={`资料库 ${corpus.name}`} className="flex min-h-0 flex-1 flex-col bg-[var(--canvas)]">
-      {/* query 2026-1013 1522: the library list stays beside; everything about this library is here. */}
+
       <header className="shrink-0 border-b border-[var(--hairline)] px-5 pt-[14px] pb-[10px] sm:px-8">
         <div className="flex flex-wrap items-center gap-[10px]">
           {editing ? <form className="flex items-center gap-[6px]" onSubmit={(e) => {
@@ -103,7 +103,7 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
             <Button type="submit" size="sm" disabled={busy || !name.trim()}>保存</Button>
             <Button variant="ghost" size="sm" onClick={() => { setEditing(false); setName(corpus.name); }}>取消</Button>
           </form> : <>
-            {/* query 2026-1013 2012: back to the cards, or straight to another library, without a side list. */}
+
             <button type="button" onClick={onClose} className="text-body text-[var(--link)] hover:underline">← 全部资料库</button>
             <span className="text-[var(--stone)]">/</span>
             <h1 className="sr-only">{corpus.name}</h1>
@@ -114,18 +114,17 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
           </>}
           <Pill tone={status.tone}>{status.label}</Pill>
           <span className="text-caption text-[var(--stone)]">{KIND_LABEL[corpus.kind] ?? corpus.kind} · {corpus.docs_count} 份</span>
-          {/* One row of views, one shown at a time in this page (query 2026-1013 2012); views and the
-              menu stay together on the right, so a narrow page wraps them as one group. */}
+
           <div className="ml-auto flex items-center gap-[10px]">
           {!corpus.missing ? <nav aria-label="库内视图" className="flex items-center gap-[8px]">
-            {/* One label for every role (query 2026-1030); what each role may change is decided inside the view. */}
+
             <Segmented label="库内视图" value={view} onChange={showView} options={VIEWS} />
-            {/* 资料入库只属于“科室成员-资料管理”（设计 §2）：其余账户不渲染这个入口。 */}
+
             {profile?.post === "handler" ? <button type="button" onClick={() => void navigate(`/ingest?corpus=${encodeURIComponent(corpusId)}`)}
               title="打开资料入库工作台：上传、解析预览、人工校对后发布"
               className="rounded-md border border-[var(--hairline-strong)] px-3 py-1.5 text-body hover:bg-[var(--surface)]">资料入库</button> : null}
           </nav> : null}
-          {/* After reload the local flag resets, but a server-side import may still be running. */}
+
           {admin ? <ManageMenu corpus={corpus} busy={busy || ingestBusy || corpus.job?.status === "running"}
             onRename={() => setEditing(true)} onDescribe={() => setEditingDescription(true)} run={run} onClose={onClose} /> : null}
           </div>
@@ -160,7 +159,7 @@ export function CorpusDetail({ corpusId, onClose }: { corpusId: string; onClose:
       ) : (
         <>
           {error ? <p role="alert" className="text-body text-[var(--red)]">{error}</p> : null}
-          {/* The library's latest refresh, above the content: a cut-off or failed one needs a look, not a footnote. */}
+
           {corpus.job && ["interrupted", "error", "partial"].includes(corpus.job.status) ? (
             <div role="status" className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-[var(--tint-peach)] px-3 py-2 text-body text-[var(--charcoal)]">
               <b>{corpus.job.status === "interrupted" ? "上次刷新因服务重启中断" : corpus.job.status === "partial" ? `上次刷新部分完成：${corpus.job.errors.length} 项失败` : "上次刷新失败"}</b>

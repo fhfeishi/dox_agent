@@ -124,11 +124,8 @@ export function TopNav() {
     {folded ? <nav aria-label="工作导航" className="min-w-0 flex-1">
       <MenuTab label="工作导航" sections={foldedFor(role, capabilities)} active={false} current={current} />
     </nav> : null}
-    {/* 2026-11-25: every role picks its own model here. The name, address and connection test stay
-        the administrator's (节点审查 B2) — this button only chooses among the served catalogue. */}
-    {/* 2026-11-26: the model switch lives in the composer's context block now — one model surface
-        instead of two. Only an unavailable analysis service still shows here, because that is a
-        workspace-wide problem the person cannot fix from the menu. */}
+
+    
     {!admin && llmText !== "正常" ? <span title={`分析服务：${llmText}`} aria-label={`分析服务：${llmText}`}
       className="hidden shrink-0 items-center gap-1.5 px-2.5 py-1 text-caption text-[var(--text-2)] sm:flex">
       <span className={`size-2 rounded-full ${llmTone}`} />分析服务{llmText}</span> : null}

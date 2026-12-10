@@ -304,8 +304,7 @@ export function CorpusFiles({
       }}>
       {dragging ? <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 grid place-items-center rounded-xl bg-[var(--primary-soft)]/90 text-body font-medium text-[var(--primary-pressed)]">松开即上传到本资料库</div> : null}
       <aside aria-label="筛选资料" className="flex flex-col gap-5 lg:sticky lg:top-4">
-        {/* 资料入库只属于“科室成员-资料管理”（设计 §2）：系统资料库的写入不再向所有人开放，
-            个人资料库的上传与“从资料库加入”在个人资料库页完成。 */}
+
         {profile?.post === "handler" ? <section aria-label="资料入库" className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-soft)] p-3">
           <h3 className="mb-1 text-body font-semibold text-[var(--ink)]">资料入库</h3>
           <p className="mb-2 text-caption text-[var(--text-3)]">上传到本资料库；入库后自动带部门、科室与本账户水印。</p>
@@ -454,7 +453,7 @@ export function CorpusFiles({
                 </form>
               ) : (
                 <>
-                  {/* A row reads like a track: the project title first, its years, number and lead below. */}
+
                   {(() => {
                     const meta = fundMetaFromPath(file.rel_path);
                     const folder = file.rel_path.includes("/") ? file.rel_path.split("/").slice(0, -1).join("/") : "";
@@ -469,8 +468,7 @@ export function CorpusFiles({
                   <span className="shrink-0 text-[var(--stone)]">
                     {status === "error" ? "已保存，未入库 · 解析失败" : STATUS_LABEL[status] ?? status}
                   </span>
-                  {/* The one state a person reads (2026-11-09): 处理中 / 待核对 / 已入库 / 失败.
-                      The per-stage badges stay as the administrator's diagnostic detail. */}
+
                   {(() => {
                     const stages = stageRows.get(file.rel_path);
                     if (!stages?.lifecycle) return null;
@@ -479,8 +477,7 @@ export function CorpusFiles({
                     return <span className="shrink-0" title={(stages.lifecycle_reasons ?? []).join("；")}>
                       <Pill tone={tone}>{stages.lifecycle}</Pill></span>;
                   })()}
-                  {/* 解析 / 检索 / 提取: three independent stages, so one merged word cannot hide a
-                      parse that failed while its published text is still searchable. */}
+
                   {admin ? (() => {
                     const stages = stageRows.get(file.rel_path);
                     return stages ? <span className="flex shrink-0 gap-1 text-caption">
@@ -502,7 +499,7 @@ export function CorpusFiles({
                     </button>
                   </> : null}
                   {status === "indexed" && document && document.readable !== false && onPreview ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline" onClick={() => onPreview(document)}>预览</button> : null}
-                  {/* 报告资料问题（设计 §7.1.2）：成员发现标注错、解析错、内容不对时的入口。 */}
+
                   {document ? <button type="button" className="shrink-0 text-[var(--stone)] hover:text-[var(--link)] hover:underline"
                     title="标注错了 / 解析错了 / 内容不对——报给本科室的资料管理成员"
                     onClick={() => { setIssueFor(document.doc_id); setIssueKind("label"); setIssueNote(""); }}>报告问题</button> : null}
@@ -584,7 +581,7 @@ export function CorpusFiles({
           onRemove={(ids) => setSelectedIds((old) => old.filter((item) => !ids.includes(item)))} onClear={() => setSelectedIds([])} onClose={() => setChatOpen(false)} />
           : selectedDocs.length ? <div role="region" aria-label="已选资料"
             className="fixed bottom-6 left-1/2 z-[55] flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--hairline)] bg-[var(--canvas)] py-1.5 pr-1.5 pl-2 text-body shadow-[0_16px_40px_-16px_rgba(15,23,42,0.45)]">
-            {/* 不可读的资料只用于批量申请；对话只吃可读资料。 */}
+
             {lockedSelected.length ? <button type="button" onClick={() => setRequesting(lockedSelected)}
               className="whitespace-nowrap rounded-full px-3 py-1 text-body font-medium text-[var(--danger-fg)] hover:bg-[var(--danger-bg)]">
               申请查阅 {lockedSelected.length} 份

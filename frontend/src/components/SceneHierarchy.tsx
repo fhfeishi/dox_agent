@@ -129,7 +129,7 @@ function OutcomeAnalysis({ corpusId, scene }: { corpusId: string; scene: Scene }
     </div>}
     {scene.achievements.length ? <details className="text-body"><summary className="cursor-pointer text-caption text-[var(--primary)]">按标志性成果查看各方面完成度与原文</summary>
       <div className="mt-3"><AspectTable corpusId={corpusId} achievements={scene.achievements} /></div></details> : null}
-    {/* The full list is long; it opens on demand (query 2026-1015 1518). */}
+
     <details className="text-body"><summary className="cursor-pointer text-caption text-[var(--primary)]">展开成果清单 · {entries} 项（取自报告原文的“成果列表”）</summary>
       <div className="mt-3"><OutputsPanel corpusId={corpusId} projectIds={projects} label={scene.name} /></div></details>
   </div>;
@@ -193,9 +193,7 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
   const regenerate = !can("ingest_corpus") ? null : <Button size="sm" variant="ghost" disabled={busy} onClick={() => run.mutate(data.state !== "missing")}>
     {busy ? "生成中…" : data.state === "missing" ? "生成四维归纳" : "重新生成"}</Button>;
   return <section aria-label="场景层级" className="mt-5 space-y-4">
-    {/* One row of switches (前端审查 O3, V1): the five dimensions as tabs on a neutral track, each with its
-        chart colour as a dot, and the lineage's own views beside them, instead of five coloured cards
-        over a second row of tabs. */}
+
     <div className="flex flex-wrap items-center gap-2">
     <div role="tablist" aria-label="技术研判" className="flex max-w-full gap-[2px] overflow-x-auto rounded-lg bg-[var(--line-cool-soft)] p-[3px]">
       {DIMS.map((key) => <button key={key} role="tab" type="button" aria-selected={dim === key}
@@ -213,8 +211,7 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
     <p className="text-body text-[var(--steel)]">{PURPOSE[dim]}</p>
     {notice ? <p role="alert" className="text-body text-[var(--red)]">{notice}</p> : null}
     {data.process?.status === "未完成" ? <p role="alert" className="rounded-lg bg-[var(--canvas)] p-3 text-body">本次生成未完成：{data.process.error}{coverage.update_error ? "，下方为上一次成功生成的结果。" : ""}</p> : null}
-    {/* 总览, the five-level lineage and the road map one at a time, so the chosen one has the whole
-        page (query 2026-1013 2012); a technique picked in one is selected in the others. */}
+
     {dim === "技术谱系" ? <>
       {lineageView === "overview" ? <ReportBoard corpusId={corpusId} hierarchy={data} onTech={toDetail}
         onDim={(d, scene) => go({ dim: d, scene, node: "" })} /> : null}

@@ -63,7 +63,7 @@ export function IdentityMenu({ current, adminRole }: { current?: string; adminRo
       除当前身份外，其他账户都已在别的标签登录了。
     </p>}
 
-    {/* 已在线的账户：点一下跳到它那个标签，不再问「要不要顶掉」。当前身份单独标注，不混在里面。 */}
+
     {online.length ? <details className="mt-1" open>
       <summary className="cursor-pointer text-caption text-[var(--stone)]">已在另一个标签打开（{online.length}）</summary>
       <ul className="mt-1 max-h-[120px] space-y-0.5 overflow-y-auto">

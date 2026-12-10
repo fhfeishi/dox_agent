@@ -835,7 +835,7 @@ export function MessageView({
         </p>
       )}
 
-      {/* 对比分析的结论以表内 [n] 引用核对，不再追加整段引用来源列表（query 2026-1008 1547）。 */}
+
       {!compact && (attempt.runInfo?.task_id ?? attempt.options.task_id) !== "task2" ? <Sources attempt={attempt} onOpenSource={onOpenSource} /> : null}
       {!compact ? <ReportCard attempt={attempt} question={question} onReport={onReport} /> : null}
 

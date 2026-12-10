@@ -107,7 +107,7 @@ export function TasksView() {
       actions={<>
         {admin ? <Button variant="ghost" onClick={() => { setManage(!manage); setShowArchived(false); }}>{manage ? "结束任务管理" : "管理任务模版"}</Button> : null}
         {manage ? <Button variant="ghost" onClick={() => setShowArchived(!showArchived)}>{showArchived ? "隐藏已归档" : "已归档"}</Button> : null}
-        
+
       </>}
     >
       <input ref={upload} type="file" accept=".md,.markdown,.txt,.docx,.pdf" className="hidden" aria-label="上传模版文件"
@@ -130,7 +130,7 @@ export function TasksView() {
                   <span className="flex flex-wrap items-center gap-[8px] text-body font-semibold text-[var(--ink)]">
                     {task.name}
                     {task.id === taskId ? <Pill tone="lav">当前</Pill> : null}
-                    {/* Built-in is the usual case and says nothing; only an account's own task is marked. */}
+
                     {task.kind === "custom" ? <Pill tone="lav">{`我的任务 · ${statusLabel(task)}`}</Pill> : null}
                   </span>
                   <span className="text-body leading-[1.6] text-[var(--steel)]">{task.description}</span>
@@ -151,7 +151,7 @@ export function TasksView() {
               </article>
             );
           })}
-      {/* 存量分析's own report templates (query 2026-1014 1820); 情报分析's are on its page. */}
+
       <div className="col-span-full border-t border-[var(--hairline)] pt-[16px]"><TemplateLibrary area="analysis" /></div>
       {showArchived ? (
         <section aria-label="已归档" className="col-span-full rounded-lg border border-dashed border-[var(--hairline-strong)] p-[14px]">

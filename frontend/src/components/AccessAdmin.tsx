@@ -215,8 +215,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onChange={(e) => setDraft({ ...draft, department: e.target.value, section: DEPARTMENTS.find((d) => d.id === e.target.value)!.sections[0][0] })}>
                     {DEPARTMENTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
                   </select>}
-              {/* 部门领导是部门级，不划科室（设计 §9.0，2026-12-04）；宣传管理固定宣传科；
-                  其余岗位要选具体科室。大领导没有科室这一栏。 */}
+
               {template.post === "chief"
                 ? null
                 : template.post === "leader"
@@ -240,7 +239,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
               <td className="py-2">{row.username}</td>
               <td>{row.type_label || row.post_label || "—"}</td>
               <td>{row.department || "—"}</td>
-              {/* 部门领导不挂科室，这一格写「—」：他确实不属于任何科室。 */}
+
               <td>{row.section || "—"}</td>
               <td>{row.disabled ? <Pill tone="rose">已停用</Pill> : <Pill tone="mint">正常</Pill>}</td>
               <td className="space-x-2 whitespace-nowrap text-right">
@@ -289,8 +288,7 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onClick={() => setMark({ ...mark, template: "内部资料 · 禁止外传" })}>改成固定文字</button>
                 </div>
                 <p className="mt-2 text-caption text-[var(--stone)]">
-                  {/* 2026-12-04：这里原来把 {profile.username} 当成字面文本显示，界面上真的出现
-                      「{profile.username}」六个字符。现在按当前管理员的身份把模板展开一遍。 */}
+
                   例：<code>{"{部门}-{科室}-{账户}"}</code> →{" "}
                   <code>{mark.template
                     .replaceAll("{部门}", profile.department || "未分配部门")
@@ -478,14 +476,13 @@ export function AccessAdmin({ profile, onClose }: { profile: AccessProfile; onCl
                     onChange={(e) => setPreviewSecret(e.target.checked)} />
                   预览保密资料的「保密」大字效果
                 </label>
-                {/* 2026-12-07：三层各有自己的开关，想看哪层就勾哪层。 */}
+
                 <label className="mt-1 flex items-center gap-1.5 text-caption text-[var(--steel)]">
                   <input type="checkbox" checked={previewGrant}
                     onChange={(e) => setPreviewGrant(e.target.checked)} />
                   预览查阅水印（带 30 天示例授权期）
                 </label>
-                {/* 2026-12-04：预览默认用当前管理员本人，看到的就是「自己那份」水印；
-                    三员是「全所-账户」，想看部门科室的效果就勾这个换成示例成员。 */}
+
                 <label className="mt-1 flex items-center gap-1.5 text-caption text-[var(--steel)]">
                   <input type="checkbox" checked={previewSample}
                     onChange={(e) => setPreviewSample(e.target.checked)} />

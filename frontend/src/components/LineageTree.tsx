@@ -314,7 +314,7 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
       {data.error ? <p role="alert" className="mb-2 text-caption text-[var(--red)]">上次生成未完成：{data.error}{data.categories.length ? "，下方为之前的结果。" : ""}</p> : null}
       {data.state === "stale" && !running ? <p className="mb-2 text-caption text-[#9a6500]">{data.stale_reason || "四维技术条目已变化"}，谱系需要重新生成。</p> : null}
       {!data.categories.length ? <p className="text-body text-[var(--steel)]">{running ? "生成完成后显示。" : "尚未生成。生成时由模型把本库全部项目的技术条目归入“体系 › 方向 › 主题”，并依据各项目报告判定所述阶段；条目名称保持原样。"}</p> : <>
-        {/* Folded by default so the drawing keeps the pane's height (query 2026-1013 2012). */}
+
         <details aria-label="谱系筛选" open={filtered || undefined} className="mb-3 space-y-1.5 rounded-lg bg-[var(--canvas)] px-3 py-2">
           <summary className="cursor-pointer text-caption text-[var(--steel)]">按应用领域、业务环节筛选{filtered ? ` · 已筛选 ${[...fields, ...stages].join("、")}` : ""}</summary>
           {([["应用领域", [...resolve.names, UNDETERMINED_FIELD], fields, setFields, (v: string) => (id: string) => resolve.of(id) === v],

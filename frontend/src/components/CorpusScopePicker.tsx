@@ -76,7 +76,7 @@ export function CorpusScopePicker({
         勾选资料库 · 最多 6 个 · 仅影响后续提问
         {sectionIds === null ? "；当前按整个库里可读的资料检索" : `；当前只在 ${sectionIds.length} 个科室里检索`}
       </p>
-      {/* 勾了科室、但那些科室里一份都读不到：在发问之前就说清楚，别等到发送才报错。 */}
+
       {inScope === 0 && !(docIds?.length) ? <p role="alert" className="mt-[6px] text-caption text-[var(--danger-fg)]">
         所选科室里没有你可以查阅的资料。换一个科室，或到资料库申请查阅。
       </p> : null}
@@ -101,7 +101,7 @@ export function CorpusScopePicker({
               onClick={() => onUseOnly(c.id)} className="corpus-use-only">仅使用此库</button>
           </div>
 
-          {/* 选中这个库才展开科室：没选中的库列科室只是噪声。 */}
+
           {selected && ordered.length ? <ul aria-label={`${c.name} 的科室`} className="mb-[10px] ml-[30px] space-y-[2px]">
             {ordered.map(([id, row]) => {
               const usable = row.readable > 0;
@@ -126,7 +126,7 @@ export function CorpusScopePicker({
       {!visible.length && <li>没有匹配的资料库 <button type="button" onClick={() => setQuery("")}>清空搜索</button></li>}
     </ul>
 
-    {/* 已申请可查阅的资料：与上面的科室范围取并集，所以单独列一组。 */}
+
     {grantedBySection.size ? <div className="border-t border-[var(--hairline-soft)] px-[16px] py-[10px]">
       <p className="text-caption font-medium text-[var(--ink)]">
         申请查阅的资料
@@ -145,7 +145,7 @@ export function CorpusScopePicker({
       </div>)}
     </div> : null}
 
-    {/* 二期才做保密资料的申请；先留位置说明它还没有，免得让人以为漏了。 */}
+
     <div className="border-t border-[var(--hairline-soft)] px-[16px] py-[8px]">
       <p className="text-caption text-[var(--stone)]">申请查阅的保密资料：二期开放（一期还没有「保密」这一层筛选）。</p>
     </div>

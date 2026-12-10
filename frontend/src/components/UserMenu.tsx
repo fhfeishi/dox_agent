@@ -42,7 +42,7 @@ export function UserMenu() {
           footer={(card) => <IdentityMenu current={username} adminRole={card.admin_role} />} />
       </div>
       <button type="button" role="menuitem" className={item + " mt-1"} onClick={() => { setOpen(false); window.dispatchEvent(new Event(GUIDE_EVENT)); }}>本页操作指南</button>
-      {/* 模型配置（设计 §7.8）：每个用户自己定三类任务用哪个模型、开不开思考。 */}
+
       <button type="button" role="menuitem" className={item} onClick={() => setModels(!models)}>模型配置</button>
       {models ? <div className="px-3 pb-2"><ModelPanel compact /></div> : null}
       <button type="button" role="menuitem" className={item} onClick={() => setChanging(!changing)}>修改密码</button>

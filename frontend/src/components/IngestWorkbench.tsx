@@ -520,7 +520,7 @@ export function IngestWorkbench() {
 
   return (
     <div className="font-app flex h-full min-h-0 flex-col bg-[var(--surface-soft)] text-[var(--text-2)]">
-      {/* 顶栏：一行放下页名、资料库、模式与操作。 */}
+
       <header className="flex flex-wrap items-center gap-[12px] border-b border-[var(--hairline)] bg-[var(--canvas)] px-[20px] py-[10px]">
         <button type="button" onClick={() => void navigate(corpusId && !personal ? `/library/${encodeURIComponent(corpusId)}` : "/library")}
           className="text-body text-[var(--link)] hover:underline">‹ 资料库</button>
@@ -564,7 +564,7 @@ export function IngestWorkbench() {
 
       {mode === "stages" ? <StagesView stages={stages} name={libraryName} onOpen={(path) => { setRel(path); setMode("proof"); }} /> : (
         <div className="grid min-h-0 flex-1 grid-cols-[280px_minmax(0,1fr)]">
-          {/* 左：资料列表。 */}
+
           <aside className="flex min-h-0 flex-col border-r border-[var(--hairline)] bg-[var(--canvas)]">
             <div className="flex items-baseline justify-between px-[14px] pt-[12px] pb-[8px]">
               <h2 className="text-body font-semibold text-[var(--heading)]">资料</h2>
@@ -602,7 +602,7 @@ export function IngestWorkbench() {
             </ul>
           </aside>
 
-          {/* 右：当前资料。 */}
+
           <section className="flex min-h-0 min-w-0 flex-col">
             {!rel ? <EmptyState title="从左侧选一份资料"
               body="左边看原文页，右边是逐块的解析结果；双击任意一块即可就地改正，保存后原解析结果保留可对照。"
@@ -612,7 +612,7 @@ export function IngestWorkbench() {
               body={admin && !personal ? "点右上角“整库增量入库”解析新增资料，完成后即可在这里校对。" : "上传后后台会自动解析，完成后即可在这里校对。"} /> : null}
 
             {rel && archive?.exists ? <>
-              {/* 文档头：项目名 + 一句话质量 + 需要注意的问题。 */}
+
               <div className="border-b border-[var(--hairline)] bg-[var(--canvas)] px-[18px] py-[10px]">
                 <div className="flex items-start gap-[12px]">
                   <div className="min-w-0 flex-1">
@@ -634,7 +634,7 @@ export function IngestWorkbench() {
                 {showDetail ? <ParseDetail archive={archive} /> : null}
               </div>
 
-              {/* 对照区：两栏各自滚动，填满剩余高度。 */}
+
               <div ref={gridRef} className="grid min-h-0 flex-1" style={{ gridTemplateColumns: `${split}fr 6px ${100 - split}fr` }}>
                 <div className="flex min-h-0 min-w-0 flex-col bg-[var(--surface)]">
                   <PaneBar>
@@ -713,7 +713,7 @@ export function IngestWorkbench() {
                   </div>
                 </div>
 
-                {/* R11c #14: the divider is reachable by keyboard too: ←/→ move it 2 % per press. */}
+
                 <div role="separator" aria-orientation="vertical" aria-label="调整左右宽度（拖动或方向键）"
                   aria-valuemin={28} aria-valuemax={72} aria-valuenow={Math.round(split)}
                   tabIndex={0} onPointerDown={startDrag}
@@ -743,11 +743,7 @@ export function IngestWorkbench() {
                         onClick={() => { setLoadError(""); setReloadToken((token) => token + 1); }}>重试</Button>
                     </div> : null}
                     {blocks && !visible.length ? <p className="p-[16px] text-body text-[var(--text-3)]">这一页没有解析出文字。{canWrite && emptyCount ? "空块以 [NO TEXT] 列出，双击它即可补录。" : ""}</p> : null}
-                    {/* 2026-11-12 1036: the right pane is a flowing document, not a bbox canvas.
-                        MinerU's reader renders the parse as text a person can read at the pane's own
-                        width; absolute placement squeezed a table into its narrow column box and let
-                        a long paragraph overlap the block below. The left pane keeps the bboxes —
-                        they are what ties a block to its place on the page. */}
+
                     {view === "align" ? <div ref={canvasRef} className="px-[16px] py-[10px]">
                       {visible.map((block) => {
                         const corrected = correctedByBlock[block.id];
@@ -780,9 +776,7 @@ export function IngestWorkbench() {
                             ? "bg-[var(--surface)]"
                             : active ? "bg-[var(--primary-soft)]"
                               : "hover:bg-[var(--surface)]"}${canWrite && !isEditing ? " cursor-text" : ""}`}>
-                          {/* 2026-11-12 1036: a paragraph that runs across pages says which page it
-                              starts on, and clicking it goes there — the source-page control MinerU
-                              puts beside a merged paragraph. */}
+
                           {block.continues_prev ? <button type="button"
                             onClick={(event) => {
                               event.preventDefault();
@@ -797,9 +791,7 @@ export function IngestWorkbench() {
                               : "这一段从上一页接续过来"}>
                             ↖ 接上页{typeof block.continues_from === "number" ? ` · 第 ${block.continues_from + 1} 页` : ""}
                           </button> : null}
-                          {/* 2026-11-12 1036: the block's own way back to the page. Hovering only
-                              tints the frame; this button scrolls the source pane to that bbox and
-                              selects it, which is the "locate in original" MinerU offers per block. */}
+
                           {!isEditing && canWrite && block.bbox ? <button type="button"
                             onClick={(event) => { event.stopPropagation(); selectBlock(block.id, "page"); }}
                             className="absolute right-[4px] top-[4px] z-10 hidden rounded-sm border border-[var(--hairline)] bg-[var(--canvas)] px-[4px] text-caption text-[var(--text-3)] hover:border-[var(--primary)] hover:text-[var(--primary)] group-hover:block"
@@ -810,10 +802,7 @@ export function IngestWorkbench() {
                             {TYPE_LABEL[block.type] ?? block.type}</span> : null}
                           {isEditing ? renderEditor(block)
                             : block.images?.length ? <div>
-                              {/* 2026-11-12 1036: a figure keeps the share of the page it occupies —
-                                  a 12 %-wide logo must not be blown up to the pane's full width. The
-                                  width comes from the block's own bbox, so the picture sits where and
-                                  as large as the source shows it. */}
+
                               {block.images.map((name) => <img key={name} src={parseImageUrl(corpusId, rel, name)}
                                 alt={`解析图片 ${name}`} loading="lazy" draggable={false}
                                 style={figureSize(block.bbox)}

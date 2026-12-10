@@ -89,7 +89,7 @@ function WorkHome() {
       </section>}
       {totals.error || corporaError ? <p role="alert" className="text-body text-[var(--red)]">{totals.error?.message || corporaError}</p> : null}
 
-      {/* 岗位仪表盘（设计 §7.1.1）：最上面一块按身份变，下面的公共工作区所有人一样。 */}
+
       <Dashboard />
 
       <section aria-label="开始工作">

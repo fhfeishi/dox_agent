@@ -309,7 +309,7 @@ export function GapBoard({ data, onLocate, onReveal }: {
         {shown.slice(0, 60).map((o) => {
           const isOpen = open === o.key;
           return <li key={o.key} className={`${isOpen ? "is-open" : ""}${inPool.has(o.key) ? " is-in" : ""}`}>
-            {/* The row's own button is the drag handle: Chrome starts no drag on a draggable parent from inside a button. */}
+
             <button type="button" className="gap-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? "" : o.key)} draggable
               onDragStart={(e) => { e.dataTransfer.setData("text/plain", o.key); e.dataTransfer.effectAllowed = "copy"; setDragging(true); }}
               onDragEnd={() => setDragging(false)}>
@@ -370,7 +370,7 @@ export function GapBoard({ data, onLocate, onReveal }: {
     </section>
     {ghost && ghost.x > -999 ? <div className="opp-ghost" style={{ left: ghost.x + 12, top: ghost.y + 12 }} aria-hidden="true">
       {ghost.items.length > 1 ? `${ghost.items.length} 项` : ghost.items[0].title}</div> : null}
-    {/* While dragging, a drop bar stays at the bottom of the window: the pool itself may be scrolled out of view. */}
+
     {dragging ? <div className={`pool-dropbar${over ? " is-over" : ""}`} role="region" aria-label="拖到这里加入候选池" {...dropProps}>
       <b>拖到这里，加入候选池</b><span>已有 {pool.length} 项</span>
     </div> : null}

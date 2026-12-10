@@ -298,15 +298,15 @@ export function Inspector() {
           <PanelButton label={inspectorPinned ? "取消固定预览面板" : "固定预览面板"} active={inspectorPinned} onClick={toggleInspectorPinned}>
             <Icon name="pin" size={14} /></PanelButton>
           <PanelSizeSwitch value={inspectorSize} onChange={setInspectorSize} />
-          {/* A report can also be read on a page of its own, in a new browser tab (query 2026-1023 1044). */}
+
           {target?.kind === "artifact" ? <PanelButton label="在新页面中打开此报告"
             onClick={() => window.open(`/results/${encodeURIComponent(target.artifactId)}`, "_blank", "noopener")}><Icon name="external" size={14} /></PanelButton> : null}
           <PanelButton label="关闭预览面板" onClick={toggleInspector}><Icon name="close" size={14} strokeWidth={2} /></PanelButton>
         </>}
       />
 
-      {/* Tabs only for the 对话工作台's latest answer (query 2026-1015 1553); every other view is a single preview. */}
-      {/* 只有一栏时不画标签条：一个孤零零的「引用」标签没有信息量。 */}
+
+      
 
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-[18px] pt-[18px] pb-[20px]">
 
@@ -359,7 +359,7 @@ export function Inspector() {
                   {ARTIFACT_TYPE_LABEL[artifact.type] ?? artifact.type} · 版本 {artifact.version} · {artifact.status === "draft" ? "草稿" : artifact.status === "completed" ? "已完成" : artifact.status === "failed" ? "失败" : "生成中"}
                   {artifact.legacy ? " · 历史报告（只读兼容）" : ""}
                 </p>
-                {/* Traceability stays available but folded; readers see the result first (query 2026-1013 1520). */}
+
                 <details className="mt-[4px] text-caption text-[var(--stone)]">
                 <summary className="cursor-pointer">技术信息</summary>
                 <p className="mt-[4px] break-all">

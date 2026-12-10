@@ -138,7 +138,7 @@ const stamp = (iso: string) => {
     </header>
 
     {view === "period" ? <PeriodSummary scope={scope} /> : <>
-    {/* One line instead of four number cards: the counts per kind are on the tabs below (前端审查 R3). */}
+
     <p role="region" aria-label="报告统计" className="text-body text-[var(--steel)]">
       {totals.error ? <span role="alert" className="text-[var(--red)]">报告统计暂不可读</span> : totals.data ? <>
         已完成 <b className="tabular-nums text-[var(--ink)]">{totals.data.completed.total}</b> 份 · 一周内新完成 <span className="tabular-nums">{totals.data.recent_completed}</span> 份
@@ -158,7 +158,7 @@ const stamp = (iso: string) => {
     </section> : null}
 
     <section aria-label="报告列表" className="space-y-3">
-      {/* Categories and search stay in view while a long list scrolls. */}
+
       <div className="sticky top-0 z-10 -mx-1 flex flex-wrap items-center gap-2 bg-[var(--canvas)]/95 px-1 py-2 backdrop-blur">
         <Segmented tabs label="报告分类" value={group} onChange={(key) => filter({ group: key })}
           options={GROUPS.map(([key, label]) => [key, <>{label} <span className="tabular-nums text-caption text-[var(--muted-cool)]">{count(key) ?? "…"}</span></>] as const)} />
@@ -190,7 +190,7 @@ const stamp = (iso: string) => {
       {!loaded && error ? null : !loaded ? <p role="status" className="py-6 text-center text-body text-[var(--steel)]">正在读取报告…</p>
         : !shown.length ? <div className="rounded-xl border border-dashed border-[var(--line-cool-strong)] py-8 text-center text-body text-[var(--text-3)]">
           <p>{needle || library || state !== "all" ? "没有符合条件的报告。" : group === "trash" ? "回收站为空。" : "还没有报告。可在存量分析、资料审查或情报分析中生成，或把对话中的回答保存到报告中心。"}</p>
-          {/* An empty list says where the first report comes from, one click away (前端审查 V3). */}
+
           {!needle && !library && state === "all" && group !== "trash" ? <div className="mt-3 flex flex-wrap justify-center gap-2">
             <Button size="sm" onClick={() => navigate("/tasks")}>去存量分析</Button>
             <Button size="sm" onClick={() => navigate("/review/formal")}>去资料审查</Button>
@@ -199,7 +199,7 @@ const stamp = (iso: string) => {
         </div>
         : <ul className="divide-y divide-[var(--hairline)] overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--canvas)]">
           {shown.map((row) => <li key={row.key} className="px-4 py-3 hover:bg-[var(--surface)]">
-            {/* Two lines that fit any width: title and actions, then what it is and when (query 2026-1015 1639). */}
+
             <div className="flex items-start gap-3">
               <button type="button" onClick={() => open(row)} className="min-w-0 flex-1 truncate text-left text-body font-medium text-[var(--ink)] hover:text-[var(--primary)]" title={row.title}>{row.title}</button>
               <span className="flex shrink-0 gap-3">

@@ -105,6 +105,8 @@ def export_markdown(run: dict) -> str:
         lines += [finding["detail"], ""]
         if finding.get("page"):
             lines += [_location(run, finding["page"]), ""]
+        if finding.get("quote"):
+            lines += [f"> {finding['quote']}", ""]
         lines += [f"判断依据：{finding['source']}", ""]
         if finding.get("coverage") == "partial":
             lines += ["读取覆盖：部分内容（如图片文字）未读取，完整结果未能核对。", ""]

@@ -155,7 +155,13 @@ def markdown(facts: dict, text: dict, figures: list[dict]) -> str:
     lines += ["## 统计口径", "",
               f"- 时间段按真实日期计：{facts['start']} 至 {facts['end']}；报告 {len(facts['reports'])} 份（含保存的回答），审查任务 {len(facts['reviews'])} 项。",
               f"- 统计范围：{facts['owner']}。",
-              "- 图表数字由系统统计；文字部分由模型依据上述报告与任务撰写，需人工核对。", ""]
+              "- 图表与数字由系统统计；文字部分由模型依据下列来源撰写，每条结论应能回到其中一份；对不上来源的判断属于推断，不做为事实。", ""]
+    sources = [f"- 报告《{r['title']}》 · {r['kind']} · {r['date']} · {r.get('id', '')}"
+               for r in facts["reports"]] + \
+              [f"- 审查《{r['title']}》 · {r['kind']} · {r['date']} · {r.get('id', '')}"
+               for r in facts["reviews"]]
+    if sources:
+        lines += ["## 来源清单（系统记录）", ""] + sources + [""]
     return "\n".join(lines)
 
 

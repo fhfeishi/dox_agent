@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from .. import corrections as corrections_store
-from ..access.request import ensure_corpus_access
+from ..access.request import ensure_corpus_info_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
 from ..agent.corpora import PARSED_DIRNAME
@@ -171,7 +171,7 @@ def install(app, ctx):
             raise HTTPException(404, "资料库不存在")
         if info.missing:
             raise HTTPException(409, "资料库目录已缺失")
-        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
+        ensure_corpus_info_access(access_store_of(app), profile_of_request(app, request), info)
         return info
 
     def directory_for(info, rel: str) -> Path:

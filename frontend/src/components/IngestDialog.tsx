@@ -36,6 +36,7 @@ export function IngestDialog({ files, onClose, onConfirm }: {
       <label className="mt-4 block text-caption text-[var(--steel)]">所属科室</label>
       <select aria-label="所属科室" className="mt-1 w-full rounded-md border border-[var(--hairline-strong)] px-2 py-1.5 text-body"
         value={section} onChange={(e) => setSection(e.target.value)}>
+        <option value="">未分配</option>
         {sections.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select>
 
@@ -46,7 +47,7 @@ export function IngestDialog({ files, onClose, onConfirm }: {
 
       <div className="mt-5 flex justify-end gap-2">
         <Button size="sm" variant="ghost" onClick={onClose}>取消</Button>
-        <Button size="sm" variant="primary" disabled={!section} onClick={() => onConfirm({ section, classified })}>开始入库</Button>
+        <Button size="sm" variant="primary" onClick={() => onConfirm({ section, classified })}>开始入库</Button>
       </div>
     </div>
   </div>;

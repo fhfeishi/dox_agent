@@ -78,7 +78,7 @@ export const patchAccount = (username: string, body: {
   method: "PATCH", body: JSON.stringify(body),
 });
 
-export type DocLabel = { department_id: string; section_id: string; classified: boolean };
+export type DocLabel = { department_id: string | null; section_id: string | null; classified: boolean };
 
 export const fetchLabels = async (docIds: string[]) => {
   const labels: Record<string, DocLabel | null> = {};
@@ -90,7 +90,7 @@ export const fetchLabels = async (docIds: string[]) => {
   return labels;
 };
 
-export const saveLabel = (body: { doc_id: string; department_id: string; section_id: string; classified: boolean }) =>
+export const saveLabel = (body: { doc_id: string; department_id: string | null; section_id: string | null; classified: boolean }) =>
   json<DocLabel>("/api/access/labels", { method: "POST", body: JSON.stringify(body) });
 
 export const deleteAccount = (username: string) =>

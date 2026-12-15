@@ -33,6 +33,7 @@ def authenticated_client(request, tmp_path, monkeypatch):
         if hasattr(client.app.state, "accounts"):
             response = client.post("/api/auth/login", json={"username": "admin", "password": "123456"})
             assert response.status_code == 200, response.text
+            client.app.state.access.set_profile("admin", account_class="admin")
         return result
 
     monkeypatch.setattr(TestClient, "__enter__", logged_in)

@@ -453,6 +453,10 @@ def test_user_pdf_preview_preflight_distinguishes_stale_version_and_missing_sour
                              pages=[Page(number=1, text="page")]),
                     source_file=("report.pdf", stat.st_size, stat.st_mtime_ns, "sha"))
     doc_id, version = doc["doc_id"], doc["version"]
+    app.state.access.set_profile("user", account_class="business", post="member",
+                                 department_id="robot", section_id="perceive")
+    app.state.access.set_label(doc_id, department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
 
     with TestClient(app) as client:
         client.cookies.clear()
@@ -978,6 +982,12 @@ def test_preview_serves_only_the_corpus_manifest_file_not_the_stored_origin(tmp_
                                 pages=[Page(number=1, text="own file")]),
                        doc_id="listed-own-file",
                        source_file=("own.md", stat.st_size, stat.st_mtime_ns, "sha"))
+    app.state.access.set_profile("user", account_class="business", post="member",
+                                 department_id="robot", section_id="perceive")
+    app.state.access.set_label(listed["doc_id"], department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
+    app.state.access.set_label(forged["doc_id"], department_id="robot", section_id="perceive",
+                               classified=False, actor="seed")
     with TestClient(app) as client:
         client.cookies.clear()
         assert client.post("/api/auth/login", json={"username": username, "password": "123456"}).status_code == 200

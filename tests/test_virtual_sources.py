@@ -116,6 +116,11 @@ def test_preview_of_virtual_source_is_404(tmp_path, monkeypatch, username):
     with TestClient(app) as client:
         web = confirm(client, monkeypatch, web_page("网页 正文"))
         manual = client.post("/api/ingest/text", json={"title": "笔记", "text": "手工"}).json()
+        app.state.access.set_profile("user", account_class="business", post="member",
+                                     department_id="robot", section_id="perceive")
+        for doc in (web, manual):
+            app.state.access.set_label(doc["doc_id"], department_id="robot", section_id="perceive",
+                                       classified=False, actor="seed")
         client.cookies.clear()
         assert client.post("/api/auth/login", json={"username": username, "password": "123456"}).status_code == 200
         assert client.get("/api/auth/session").json()["role"] == username

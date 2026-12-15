@@ -36,6 +36,7 @@ def bench(tmp_path_factory):
     settings = Settings(_env_file=None, corpora_root=root / ".knowledge", state_dir=root / "state",
                         user_dir=root / "usr")
     app = create_app(settings)
+    app.state.access.set_profile("admin", account_class="admin")
     with TestClient(app) as client:
         # The shared client keeps its cookie jar across tests, and login() clears it. Sign in
         # once here so a test that lists corpora before its own login() is not order-dependent.
@@ -77,9 +78,8 @@ def make_corpus(client, settings, root, name, *, texts=None, blocks=None, with_c
         # The marker names the source's real bytes: a correction is judged against the file (B1).
         write_cache(parsed, rel=rel, source_sha=sha256_file(source), version="v1", profile="mineru",
                     pages=len(texts), quality=parse_quality(texts, len(texts)))
-    listing = client.get("/api/corpora").json()
-    corpus_id = next(item["id"] for item in listing if item["name"] == name)
-    return {"id": corpus_id, "name": name, "rel": rel, "parsed": parsed,
+    from src.agent.corpora import corpus_id_for
+    return {"id": corpus_id_for(name), "name": name, "rel": rel, "parsed": parsed,
             "source": source, "texts": texts, "root": corpus_root}
 
 

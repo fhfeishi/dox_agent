@@ -8,7 +8,7 @@ from collections import defaultdict
 from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage
-from ..access.request import ensure_corpus_access
+from ..access.request import ensure_corpus_info_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
@@ -299,7 +299,7 @@ def install(app, ctx):
         info = await asyncio.to_thread(ctx.find_corpus, corpus_id)
         if info is None or info.missing:
             raise HTTPException(404, "资料库不存在")
-        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
+        ensure_corpus_info_access(access_store_of(app), profile_of_request(app, request), info)
         library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
         tree = await lineage.read(info, library)
         return await asyncio.to_thread(lineage_tree, info, library, tree)

@@ -198,8 +198,9 @@ export function CorpusFiles({
                 const after = await fetchCorpusFiles(corpusId);
                 const docId = after.files.find((entry) => entry.rel_path === path)?.doc_id;
                 if (docId) {
-                  await saveLabel({ doc_id: docId, department_id: profile.department_id,
-                                    section_id: meta.section, classified: meta.classified });
+                  await saveLabel({ doc_id: docId,
+                                    department_id: meta.section ? profile.department_id : null,
+                                    section_id: meta.section || null, classified: meta.classified });
                   const parsed = fundMetaFromPath(path || file.name);
                   if (parsed) await patchMeta(docId, { title: parsed.title, pi: parsed.pi,
                                                        project_no: parsed.projectNo,
@@ -257,7 +258,7 @@ export function CorpusFiles({
     if (own) return SECTION_NAME[own] ?? own;
     const id = row.file.doc_id ?? row.document?.doc_id ?? "";
     const label = labelsResult.data?.[id];
-    return label ? (SECTION_NAME[label.section_id] ?? label.section_id) : "未标注科室";
+    return label ? (label.section_id ? SECTION_NAME[label.section_id] ?? label.section_id : "未分配") : "未标注科室";
   };
   const years = [...new Set(rows.flatMap((row) => { const year = yearOf(row); return year ? [year] : []; }))].sort((a, b) => b - a);
   const sections = [...new Set(rows.map(sectionOf))].sort((a, b) => a.localeCompare(b, "zh"));
@@ -411,7 +412,7 @@ export function CorpusFiles({
             const locked = document?.readable === false || file.readable === false;
             const sectionId = file.doc_id ?? document?.doc_id ?? "";
             const label = labelsResult.data?.[sectionId];
-            const section = label ? (SECTION_NAME[label.section_id] ?? label.section_id) : "未标注科室";
+            const section = label ? (label.section_id ? SECTION_NAME[label.section_id] ?? label.section_id : "未分配") : "未标注科室";
             return (
             <li key={key} onClick={(event) => { const id = file.doc_id ?? document?.doc_id; if (id) pickRow(id, event); }}
               onMouseDown={(event) => { if (event.shiftKey) event.preventDefault(); }}
@@ -503,7 +504,7 @@ export function CorpusFiles({
                   {document ? <button type="button" className="shrink-0 text-[var(--stone)] hover:text-[var(--link)] hover:underline"
                     title="标注错了 / 解析错了 / 内容不对——报给本科室的资料管理成员"
                     onClick={() => { setIssueFor(document.doc_id); setIssueKind("label"); setIssueNote(""); }}>报告问题</button> : null}
-                  {profile?.post === "handler" && document && !locked ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
+                  {profile?.post === "handler" && document ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"
                     onClick={() => setLabeling({ docId: document.doc_id, title: (file.rel_path || document.title).split("/").at(-1) || document.title })}>标注</button> : null}
                   {!locked && (status === "indexed" || status === "error")
                     ? <button type="button" className="shrink-0 text-[var(--link)] hover:underline"

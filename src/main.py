@@ -80,6 +80,10 @@ def create_app(settings=None, knowledge=None, graph_factory=build_graph):
         app.state.settings = settings
         app.state.corpus_groups = GroupStore(settings.state_dir / "workspace.sqlite3")
         app.state.personal_libraries = PersonalLibraries(settings.state_dir / "workspace.sqlite3")
+        for owner, doc_id in app.state.personal_libraries.uploaded_documents():
+            if app.state.access.label(doc_id) is None:
+                app.state.access.set_label(doc_id, department_id=None, section_id=None,
+                                           classified=False, actor=owner)
         app.state.workspace = Workspace(workspace_path(settings, app.state.knowledge))
         app.state.knowledge.workspace = app.state.workspace
         app.state.runs = RunStore(settings.state_dir / "runs.sqlite3")

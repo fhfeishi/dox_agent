@@ -66,6 +66,8 @@ def install(app, ctx):
     @router.head("/api/documents/{doc_id}/file")
     async def document_file_head(request: Request, doc_id: str, version: str | None = None,
                                  corpus: str | None = None):
+        if corpus is not None:
+            await ctx.knowledge_for_request(corpus)
         require_readable(app, request, doc_id)
         path, media_type = await resolve(request, doc_id, version, corpus)
         return Response(status_code=200, headers={"Content-Type": media_type,
@@ -75,6 +77,8 @@ def install(app, ctx):
     async def document_file(request: Request, doc_id: str, version: str | None = None,
                             corpus: str | None = None):
         """Always a watermarked copy; the stored bytes never leave the server (I13)."""
+        if corpus is not None:
+            await ctx.knowledge_for_request(corpus)
         require_readable(app, request, doc_id)
         path, media_type = await resolve(request, doc_id, version, corpus)
         current, profile = access_store(app), profile_of(app, request)
@@ -101,6 +105,8 @@ def install(app, ctx):
     @router.get("/api/documents/{doc_id}/pages/{page}.png")
     async def document_page(request: Request, doc_id: str, page: int, version: str | None = None,
                             corpus: str | None = None):
+        if corpus is not None:
+            await ctx.knowledge_for_request(corpus)
         require_readable(app, request, doc_id)
         path, media_type = await resolve(request, doc_id, version, corpus)
         if media_type != "application/pdf":

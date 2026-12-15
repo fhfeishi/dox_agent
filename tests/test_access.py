@@ -38,13 +38,39 @@ def test_readable_follows_department_section_and_post(tmp_path):
     assert access.downloadable(admin, "d1")  # 三员可下载，但文件带水印
 
 
-def test_unlabelled_document_stays_open_until_a_handler_labels_it(tmp_path):
-    """一期没有影子模式：未打标的资料对业务账户开放，打标之后才按科室隔离。"""
+def test_unlabelled_document_is_hidden_until_its_uploader_claims_it(tmp_path):
     access = store(tmp_path)
     member = Profile("u", "business", "member", None, "robot", "perceive")
+    assert not access.readable(member, "unknown")
+    access.set_label("unknown", department_id=None, section_id=None, classified=False, actor="u")
     assert access.readable(member, "unknown")
+    assert not access.readable(Profile("v", "business", "member", None, "robot", "perceive"), "unknown")
+    assert access.readable(Profile("chief1", "business", "chief", None, None, None), "unknown")
+    assert access.readable(Profile("admin-sys", "admin", None, "sys", None, None), "unknown")
     access.set_label("unknown", department_id="robot", section_id="learn", classified=False, actor="seed")
     assert not access.readable(member, "unknown")
+    assert access.label("unknown")["uploader"] == "u"
+
+
+def test_a_new_unbound_corpus_is_open_only_to_the_institute_level(tmp_path):
+    """新建但未绑定部门的库按未分配处理，不依赖 INSTITUTE_CORPORA 名单。"""
+    from src.access.request import corpus_visible, ensure_corpus_access
+
+    access = store(tmp_path)
+    access.set_profile("member", account_class="business", post="member",
+                       department_id="robot", section_id="perceive")
+    access.set_profile("boss", account_class="business", post="chief")
+    access.set_profile("agency", account_class="business", post="agency")
+    access.set_profile("admin-sys", account_class="admin", admin_role="sys")
+    member = access.profile("member")
+    assert corpus_visible(access, member, "临时未绑定库") is False
+    with pytest.raises(HTTPException) as refused:
+        ensure_corpus_access(access, member, "临时未绑定库")
+    assert refused.value.status_code == 403
+    assert corpus_visible(access, access.profile("boss"), "临时未绑定库") is True
+    assert corpus_visible(access, access.profile("agency"), "临时未绑定库") is True
+    assert corpus_visible(access, access.profile("admin-sys"), "临时未绑定库") is True
+    ensure_corpus_access(access, access.profile("boss"), "临时未绑定库")
 
 
 def test_grant_opens_one_document_until_expiry(tmp_path):
@@ -289,6 +315,16 @@ def test_handler_labels_only_own_department_and_members_cannot(tmp_path):
         foreign = client.post("/api/access/labels", json={
             "doc_id": "doc-2", "department_id": "medical", "section_id": "imaging", "classified": False})
         assert foreign.status_code == 403
+        app.state.access.set_label("doc-5", department_id="medical", section_id="imaging",
+                                   classified=False, actor="seed")
+        taken = client.post("/api/access/labels", json={
+            "doc_id": "doc-5", "department_id": "robot", "section_id": "learn", "classified": False})
+        assert taken.status_code == 403
+        unassigned = client.post("/api/access/labels", json={
+            "doc_id": "doc-4", "department_id": None, "section_id": None, "classified": False})
+        assert unassigned.status_code == 200 and unassigned.json()["department_id"] is None
+        assert app.state.access.readable(app.state.access.profile("handler"), "doc-4")
+        assert not app.state.access.readable(app.state.access.profile("member"), "doc-4")
 
         client.post("/api/auth/logout")
         client.post("/api/auth/login", json={"username": "member", "password": "123456"})
@@ -1438,6 +1474,9 @@ def test_org_counts_are_admin_only(tmp_path):
     app = _app(tmp_path)
     app.state.access.set_profile("member", account_class="business", post="member",
                                  department_id="robot", section_id="perceive")
+    with TestClient(app) as client:
+        assert client.post("/api/auth/accounts", json={
+            "username": "member", "password": "123456", "role": "user"}).status_code == 200
     with TestClient(app) as client:
         client.post("/api/auth/login", json={"username": "member", "password": "123456"})
         assert client.get("/api/access/org").status_code == 403

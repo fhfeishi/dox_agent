@@ -27,8 +27,8 @@ from ..agent.corpora import scan_corpora
 
 class LabelBody(BaseModel):
     doc_id: str = Field(min_length=4, max_length=80)
-    department_id: str
-    section_id: str
+    department_id: str | None = None
+    section_id: str | None = None
     classified: bool = False
     reason: str = Field(default="", max_length=200)
 
@@ -332,7 +332,10 @@ def install(app, ctx):
         profile = _profile(request)
         if profile.account_class != "business" or profile.post != "handler":
             raise HTTPException(403, "只有资料整理员可以设置标签")
-        if body.department_id != profile.department_id:
+        if body.department_id is not None and body.department_id != profile.department_id:
+            raise HTTPException(403, "只能处理本科室的资料")
+        existing = store.label(body.doc_id)
+        if existing is not None and existing["department_id"] not in (None, profile.department_id):
             raise HTTPException(403, "只能处理本科室的资料")
         try:
             label = store.set_label(body.doc_id, department_id=body.department_id,

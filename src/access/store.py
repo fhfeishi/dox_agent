@@ -16,6 +16,27 @@ def _drop_compression(db):
         db.execute("ALTER TABLE doc_labels DROP COLUMN compression")
 
 
+def _unassigned_labels(db):
+    """标签的部门/科室允许为空：NULL 表示未分配资料。"""
+    db.execute("""CREATE TABLE doc_labels_v2 (
+         doc_id TEXT PRIMARY KEY, department_id TEXT, section_id TEXT,
+         classified INTEGER NOT NULL DEFAULT 0,
+         uploader TEXT NOT NULL DEFAULT '', updated_by TEXT NOT NULL DEFAULT '', updated_at REAL NOT NULL)""")
+    db.execute("""INSERT INTO doc_labels_v2 SELECT doc_id, NULLIF(department_id, ''), NULLIF(section_id, ''),
+         classified, uploader, updated_by, updated_at FROM doc_labels""")
+    db.execute("DROP TABLE doc_labels")
+    db.execute("ALTER TABLE doc_labels_v2 RENAME TO doc_labels")
+    db.execute("""CREATE TABLE doc_label_history_v2 (
+         id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT NOT NULL,
+         from_department TEXT, from_section TEXT, to_department TEXT, to_section TEXT,
+         actor TEXT NOT NULL, reason TEXT NOT NULL DEFAULT '', at REAL NOT NULL)""")
+    db.execute("""INSERT INTO doc_label_history_v2 SELECT id, doc_id, from_department, from_section,
+         to_department, to_section, actor, reason, at FROM doc_label_history""")
+    db.execute("DROP TABLE doc_label_history")
+    db.execute("ALTER TABLE doc_label_history_v2 RENAME TO doc_label_history")
+    db.execute("CREATE INDEX IF NOT EXISTS doc_label_history_doc ON doc_label_history(doc_id)")
+
+
 SCHEMA = [
     """CREATE TABLE IF NOT EXISTS departments (id TEXT PRIMARY KEY, name TEXT NOT NULL);
        CREATE TABLE IF NOT EXISTS sections (
@@ -76,6 +97,7 @@ SCHEMA = [
          reporter TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'open',
          created_at REAL NOT NULL, resolved_at REAL, resolved_by TEXT);""",
     """CREATE INDEX IF NOT EXISTS doc_issues_open ON doc_issues(state, created_at);""",
+    _unassigned_labels,
 ]
 
 REQUEST_DAYS = (7, 15, 30)
@@ -365,16 +387,20 @@ class AccessStore:
         return {"department_id": row[0], "section_id": row[1], "classified": bool(row[2]),
                 "uploader": row[3], "updated_by": row[4], "updated_at": row[5]}
 
-    def set_label(self, doc_id: str, *, department_id: str, section_id: str, classified: bool,
+    def set_label(self, doc_id: str, *, department_id: str | None, section_id: str | None, classified: bool,
                   actor: str, reason: str = "") -> dict:
-        with self.connect() as db:
-            known_department = db.execute("SELECT 1 FROM departments WHERE id=?", (department_id,)).fetchone()
-            known_section = db.execute(
-                "SELECT 1 FROM sections WHERE id=? AND department_id=?", (section_id, department_id)).fetchone()
-        if known_department is None:
-            raise ValueError("未知部门")
-        if known_section is None:
-            raise ValueError("未知科室")
+        if department_id is None:
+            if section_id is not None:
+                raise ValueError("未分配资料不能指定科室")
+        else:
+            with self.connect() as db:
+                known_department = db.execute("SELECT 1 FROM departments WHERE id=?", (department_id,)).fetchone()
+                known_section = db.execute(
+                    "SELECT 1 FROM sections WHERE id=? AND department_id=?", (section_id, department_id)).fetchone()
+            if known_department is None:
+                raise ValueError("未知部门")
+            if known_section is None:
+                raise ValueError("未知科室")
         now = _now()
         with self.connect() as db:
             before = db.execute("SELECT department_id, section_id FROM doc_labels WHERE doc_id=?",
@@ -480,12 +506,14 @@ class AccessStore:
         return {"id": row[0], "from": row[1], "until": row[2], "form_kind": row[3]}
 
     def readable(self, profile: Profile, doc_id: str, now: float | None = None) -> bool:
-        """The one decision. An unlabelled document stays open until a handler labels it."""
+        """The one decision. Unlabelled or unassigned documents are visible only to their uploader."""
         if profile.is_admin or profile.post in ("chief", "agency"):
             return True
         label = self.label(doc_id)
         if label is None:
-            return True
+            return False
+        if label["department_id"] is None or label["section_id"] is None:
+            return label["uploader"] == profile.username
         if label["department_id"] != profile.department_id:
             return False
         if label["section_id"] == profile.section_id:

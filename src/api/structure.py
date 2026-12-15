@@ -6,7 +6,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 
 from .. import lineage, topic_summary
-from ..access.request import ensure_corpus_access
+from ..access.request import ensure_corpus_info_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
 from ..achievement_list import library_outputs
@@ -111,7 +111,7 @@ def install(app, ctx):
 
     def guard(request: Request, info) -> None:
         """整库越权拒绝：项目、谱系、场景树都是库内内容，跨部门连计数都不给（设计 §6.4）。"""
-        ensure_corpus_access(access_store_of(app), profile_of_request(app, request), info.name)
+        ensure_corpus_info_access(access_store_of(app), profile_of_request(app, request), info)
 
     async def project_library(corpus_id, request: Request | None = None):
         info = await asyncio.to_thread(find_corpus, corpus_id)

@@ -10,7 +10,7 @@ export function LabelDialog({ docId, title, onClose, onSaved }: {
   const [section, setSection] = useState("");
   const [classified, setClassified] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [current, setCurrent] = useState<{ section_id: string; classified: boolean } | null>(null);
+  const [current, setCurrent] = useState<{ section_id: string | null; classified: boolean } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -19,7 +19,7 @@ export function LabelDialog({ docId, title, onClose, onSaved }: {
     setSection(profile.section_id ?? "");
     void fetchLabels([docId]).then((labels) => {
       const label = labels[docId];
-      if (label) { setSection(label.section_id); setClassified(label.classified); setCurrent(label); }
+      if (label) { setSection(label.section_id ?? ""); setClassified(label.classified); setCurrent(label); }
     }, () => undefined);
   }, [docId, profile]);
 

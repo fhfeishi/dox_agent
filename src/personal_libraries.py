@@ -93,6 +93,16 @@ class PersonalLibraries:
             rows = db.execute("SELECT payload FROM personal_libraries WHERE owner=? ORDER BY rowid DESC", (owner,)).fetchall()
         return [json.loads(row[0]) for row in rows]
 
+    def uploaded_documents(self) -> "list[tuple[str, str]]":
+        with connect(self.path) as db:
+            rows = db.execute("SELECT owner, payload FROM personal_libraries").fetchall()
+        found = []
+        for owner, payload in rows:
+            library = json.loads(payload)
+            found.extend((owner, ref["doc_id"]) for ref in library["refs"]
+                         if ref["corpus_id"] == MINE + library["id"])
+        return found
+
     def get(self, owner: str, library_id: str) -> dict:
         with connect(self.path) as db:
             row = db.execute("SELECT payload FROM personal_libraries WHERE id=? AND owner=?", (library_id, owner)).fetchone()
@@ -350,6 +360,8 @@ def start_queue(app, owner_: str, library_id: str) -> None:
                 failed += 1
                 continue
             done += 1
+            await asyncio.to_thread(app.state.access.set_label, outcome["doc_id"],
+                                    department_id=None, section_id=None, classified=False, actor=owner_)
             await asyncio.to_thread(add_ref, store, owner_, library_id, Ref(corpus_id=current.id, doc_id=outcome["doc_id"], title=name))
 
     run_id = jobs.keys.get(("import", info.id))

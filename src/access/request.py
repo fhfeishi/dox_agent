@@ -4,7 +4,7 @@ import asyncio
 
 from fastapi import HTTPException, Request
 
-from .model import CORPUS_DEPARTMENTS, is_institute_corpus
+from .model import CORPUS_DEPARTMENTS
 
 
 def store(app):
@@ -49,21 +49,29 @@ def _corpus_department(current, corpus_name: str) -> str | None:
 
 
 def corpus_visible(current, actor, corpus_name: str) -> bool:
-    if is_institute_corpus(corpus_name) and not _reads_whole_institute(actor):
-        return False
-    department = _corpus_department(current, corpus_name)
-    if department is None or actor is None or _reads_whole_institute(actor) or actor.department_id is None:
+    if _reads_whole_institute(actor):
         return True
+    department = _corpus_department(current, corpus_name)
+    if department is None or actor is None or actor.department_id is None:
+        return False
     return department == actor.department_id
 
 
 def ensure_corpus_access(current, actor, corpus_name: str) -> None:
-    if is_institute_corpus(corpus_name) and actor is not None and not _reads_whole_institute(actor):
-        raise HTTPException(403, "该资料库归全所共用，只有全所级账户可以查阅")
+    if _reads_whole_institute(actor):
+        return
     department = _corpus_department(current, corpus_name)
-    if (actor is not None and not _reads_whole_institute(actor) and department
-            and department != actor.department_id):
+    if department is None:
+        raise HTTPException(403, "该资料库归全所共用，只有全所级账户可以查阅")
+    if actor is None or actor.department_id is None or department != actor.department_id:
         raise HTTPException(403, "无权访问其他部门的资料库")
+
+
+def ensure_corpus_info_access(current, actor, info) -> None:
+    """Personal uploads are already scoped by find_corpus; system corpora follow department visibility."""
+    if info.kind == "personal":
+        return
+    ensure_corpus_access(current, actor, info.name)
 
 
 def upload_rights_dependency(app, find_corpus):

@@ -3,7 +3,13 @@ import json
 from types import SimpleNamespace
 
 from src.agent.config import Settings
-from src.lineage_sections import FILENAME, synthesize_sections, write_record
+from src.lineage_sections import (
+    FILENAME,
+    section_view,
+    synthesize_sections,
+    unify_stages,
+    write_record,
+)
 
 
 class FakeModel:
@@ -52,3 +58,27 @@ def test_the_tree_is_built_per_section_and_merged_for_evaluation(tmp_path):
 
     write_record(info, record)
     assert json.loads((tmp_path / FILENAME).read_text(encoding="utf-8"))["corpus_id"] == "corpus"
+
+
+def test_stage_vocabulary_is_clustered_to_one_list_per_library():
+    records = [
+        {"section_id": "a", "name": "甲", "stages": [{"name": "感知与建模", "plain": "p1"}, {"name": "决策与规划", "plain": "p2"}],
+         "items": {"i1": {"stage": "感知与建模"}, "i2": {"stage": "决策与规划"}}},
+        {"section_id": "b", "name": "乙", "stages": [{"name": "感知建模", "plain": ""}, {"name": "决策规划", "plain": ""}],
+         "items": {"i3": {"stage": "感知建模"}, "i4": {"stage": "决策规划"}, "i5": {"stage": "无关"}}},
+    ]
+    stages = unify_stages(records)
+    names = [stage["name"] for stage in stages]
+    assert len(names) <= 6 and len(set(names)) == len(names)
+    assert records[0]["items"]["i1"]["stage"] == records[1]["items"]["i3"]["stage"]
+    assert records[0]["items"]["i2"]["stage"] == records[1]["items"]["i4"]["stage"]
+
+
+def test_section_view_counts_items_projects_and_high_share():
+    section = {"section_id": "learn", "name": "学习与决策",
+               "items": {"a": {"project_id": "P1", "maturity": 4}, "b": {"project_id": "P1", "maturity": 1},
+                         "c": {"project_id": "P2", "maturity": 5}, "d": {"project_id": "P2", "maturity": 0}}}
+    view = section_view(section)
+    assert view["items"] == 4 and view["projects"] == 2
+    assert view["levels"] == [1, 1, 0, 0, 1, 1]
+    assert view["high_share"] == 0.5

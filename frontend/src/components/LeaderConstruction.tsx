@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { libraryOverviewQuery } from "../libraryQueries";
-import type { LibraryOverview } from "../api";
 import { IndexNotice } from "./IndexNotice";
+import { SectionMaturity } from "./SectionMaturity";
 
 const short = (name: string) => name.replace(/^自然科学基金-/, "");
 const day = (value?: string | null) => value ? value.slice(0, 10) : "未生成";
-const wan = (yuan: string | number) => (Number(yuan) / 10000).toLocaleString("zh-CN", { maximumFractionDigits: 1 });
 
 export function LeaderConstruction({ onOpen }: { onOpen: (corpusId: string) => void }) {
   const result = useQuery({ ...libraryOverviewQuery() });
@@ -13,24 +12,13 @@ export function LeaderConstruction({ onOpen }: { onOpen: (corpusId: string) => v
   if (result.error) return <div className={column}><IndexNotice error={result.error} retry={() => { void result.refetch(); }} /></div>;
   if (!result.data) return <p role="status" className={`${column} text-[var(--steel)]`}>正在读取资料库概况…</p>;
   const rows = [...result.data].sort((a, b) => b.projects - a.projects);
-  const sum = (pick: (row: LibraryOverview) => number) => rows.reduce((n, row) => n + pick(row), 0);
-  const projects = sum((r) => r.projects);
-  const funded = sum((r) => r.funding.projects);
-  const kpis: [string, string, string][] = [
-    ["资料", `${sum((r) => r.files)} 份`, "当前文件，未跨库去重"],
-    ["经费记录", `${funded} 个项目`, `合计 ${wan(sum((r) => Number(r.funding.total_yuan)))} 万元；其余 ${projects - funded} 个项目报告未给出${rows[0]?.funding.label ?? "经费"}`],
-  ];
   return <div className="mx-auto max-w-[var(--page-max)] space-y-6 px-5 py-7 sm:px-8">
     <IndexNotice state={rows.find(row => row.index?.state === "refreshing")?.index} />
     <header>
       <p className="text-caption text-[var(--steel)]">资料覆盖与归纳状态</p>
       <h1 className="mt-2 text-page font-semibold">资料库建设情况</h1>
     </header>
-    <section aria-label="总体数字" className="grid gap-2 sm:grid-cols-2">
-      {kpis.map(([title, value, note]) => <div key={title} className="rounded-xl border border-[var(--hairline)] bg-[var(--surface)] p-4">
-        <p className="text-body text-[var(--steel)]">{title}</p><p className="my-1 text-page font-semibold">{value}</p><p className="text-caption leading-5 text-[var(--stone)]">{note}</p>
-      </div>)}
-    </section>
+    <SectionMaturity compact />
     <section aria-label="各资料库" className="overflow-x-auto rounded-xl border border-[var(--hairline)]">
       <table className="w-full min-w-[760px] text-left text-body">
         <thead className="bg-[var(--surface)] text-body text-[var(--steel)]"><tr>

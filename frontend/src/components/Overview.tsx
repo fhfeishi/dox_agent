@@ -13,6 +13,7 @@ import { ProjectGraph } from "./ProjectGraph";
 import { YearDistribution } from "./YearDistribution";
 import { useLayout } from "../layout";
 import { DomainAtlas } from "./atlas/DomainAtlas";
+import { SectionMaturity } from "./SectionMaturity";
 import { CORPORA_COPY } from "../copy";
 import { Button } from "./ui";
 
@@ -75,7 +76,7 @@ export function Overview() {
       <LeaderConstruction onOpen={(id) => showInspector({ kind: "corpus", corpusId: id })} />
     </>
       : !current ? <p className="p-8 text-body text-[var(--steel)]">{CORPORA_COPY.emptyDomains}</p>
-      : view === "panorama" ? <DomainAtlas />
+      : view === "panorama" ? <><div className="px-5 pt-5 sm:px-8"><SectionMaturity compact /></div><DomainAtlas /></>
       : view === "overview" ? <Domain key={current.id} corpusId={current.id} name={short(current.name)} />
       : view === "tech" ? <KeyTechnology key={current.id} corpusId={current.id} name={short(current.name)} />
       : <div className={view === "lineage" ? "px-5 py-4" : "mx-auto max-w-[var(--page-max)] px-5 py-7 sm:px-8"}><DomainView key={current.id + view} corpusId={current.id} name={short(current.name)} view={view} /></div>}

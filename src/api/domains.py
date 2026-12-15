@@ -7,7 +7,7 @@ from collections import defaultdict
 
 from fastapi import APIRouter, HTTPException, Request
 
-from .. import lineage
+from .. import lineage, lineage_sections
 from ..access.request import ensure_corpus_info_access
 from ..access.request import profile as profile_of_request
 from ..access.request import store as access_store_of
@@ -36,6 +36,11 @@ def judged_mean(counts: list[int]) -> float | None:
 
 def share(part: float, whole: float) -> float:
     return part / whole if whole else 0.0
+
+
+def high_share(levels: list[int]) -> float:
+    total = sum(levels)
+    return round(sum(levels[4:]) / total, 3) if total else 0.0
 
 
 def amount(project: dict, scope: str) -> float | None:
@@ -292,6 +297,45 @@ def install(app, ctx):
             raise HTTPException(409, "还没有可浏览的领域资料：请先导入资料并生成技术谱系。")
         return {"funding_label": FUNDING_LABELS["project_total"],
                 "years": sorted({p["year"] for d in domains for p in d["projects"] if p["year"]}), "domains": domains}
+
+    @router.get("/api/overview/sections")
+    async def overview_sections(request: Request):
+        """Each library's node maturity; section rows only where the account may drill (设计 §16.3)."""
+        profile = profile_of_request(app, request)
+        store = access_store_of(app)
+        libraries = []
+        for info in await asyncio.to_thread(scan_corpora, ctx.settings):
+            if info.missing or not info.docs_count:
+                continue
+            record = await asyncio.to_thread(lineage_sections.load, info)
+            if record:
+                items = record.get("items") or {}
+                levels = spread(item.get("maturity") for item in items.values())
+                department = await asyncio.to_thread(store.department_of_corpus, info.name) if store else None
+                detail = bool(profile and (profile.is_admin or profile.department_id == department))
+                sections = [lineage_sections.section_view(section) for section in record["sections"]] if detail else []
+                entry = {"id": info.id, "name": info.name.removeprefix(PREFIX), "department_id": department,
+                         "items": len(items), "projects": lineage_sections.project_count(items),
+                         "levels": levels, "high_share": high_share(levels), "sections": sections}
+            else:
+                library = await asyncio.to_thread(app.state.project_index.library, info, knowledge_for(info))
+                tree = await lineage.read(info, library)
+                items = tree.get("items") or {}
+                levels = spread(item.get("maturity") for item in items.values())
+                entry = {"id": info.id, "name": info.name.removeprefix(PREFIX), "department_id": None,
+                         "items": len(items), "projects": len({i.get("project_id") for i in items.values() if i.get("project_id")}),
+                         "levels": levels, "high_share": high_share(levels), "sections": []}
+            if entry["items"]:
+                libraries.append(entry)
+        if not libraries:
+            raise HTTPException(409, "还没有可浏览的技术谱系：请先导入资料并生成技术谱系。")
+        libraries.sort(key=lambda row: -row["items"])
+        depth = "section" if profile and (profile.is_admin or profile.post in ("leader", "member", "handler")
+                                          or profile.section_id) else "library"
+        totals = {"libraries": len(libraries), "items": sum(row["items"] for row in libraries),
+                  "projects": sum(row["projects"] for row in libraries),
+                  "high": sum(row["levels"][4] + row["levels"][5] for row in libraries)}
+        return {"maturity_levels": lineage.MATURITY, "depth": depth, "totals": totals, "libraries": libraries}
 
     @router.get("/api/domains/{corpus_id}/tree")
     async def domain_tree(corpus_id: str, request: Request):

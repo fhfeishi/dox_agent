@@ -9,6 +9,7 @@ import sys
 import tempfile
 from collections import Counter
 from datetime import UTC, datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -71,6 +72,45 @@ def _stats(record: dict) -> dict:
             "maturity": levels, "high_share": round(high / len(items), 3) if items else 0.0}
 
 
+def _weighted_stages(records: list[dict]) -> list[tuple[str, int, str]]:
+    weight, plain = Counter(), {}
+    for section in records:
+        for item in section["items"].values():
+            name = item.get("stage") or ""
+            if name:
+                weight[name] += 1
+        for stage in section.get("stages") or []:
+            plain.setdefault(stage.get("name", ""), stage.get("plain", ""))
+    return [(name, count, plain.get(name, "")) for name, count in weight.most_common()]
+
+
+def unify_stages(records: list[dict]) -> list[dict]:
+    """One stage vocabulary per library: cluster the per-section names and keep the busiest wording."""
+    ranked = _weighted_stages(records)
+    plain = {name: text for name, _, text in ranked}
+    clusters: list[list[tuple[str, int, str]]] = []
+    for entry in ranked:
+        for cluster in clusters:
+            if SequenceMatcher(None, entry[0], cluster[0][0]).ratio() >= 0.5:
+                cluster.append(entry)
+                break
+        else:
+            clusters.append([entry])
+    clusters.sort(key=lambda cluster: -cluster[0][1])
+    clusters = clusters[:6]
+    mapping = {name: cluster[0][0] for cluster in clusters for name, _, _ in cluster}
+    for section in records:
+        for item in section["items"].values():
+            item["stage"] = mapping.get(item.get("stage") or "", "")
+        kept = []
+        for stage in section.get("stages") or []:
+            name = mapping.get(stage.get("name", ""), "")
+            if name and name not in kept:
+                kept.append(name)
+        section["stages"] = [{"name": name, "plain": plain.get(name, "")} for name in kept]
+    return [{"name": cluster[0][0], "plain": plain.get(cluster[0][0], "")} for cluster in clusters]
+
+
 def _union(records: list[dict], key: str) -> list:
     seen, out = set(), []
     for record in records:
@@ -116,6 +156,7 @@ async def synthesize_sections(info, library: dict, labels: dict[str, dict], org:
                             "state": "error" if record.get("error") else "ready",
                             "error": record.get("error", ""),
                             "generated_at": record.get("generated_at", "")})
+    stages = unify_stages(records)
     evaluation = {"sections": [], "items": 0, "placed": 0, "unplaced": 0}
     merged = {}
     for section in records:
@@ -139,7 +180,7 @@ async def synthesize_sections(info, library: dict, labels: dict[str, dict], org:
         "generated_at": datetime.now(UTC).isoformat(),
         "sections": records,
         "fields": _union(records, "fields"),
-        "stages": _union(records, "stages"),
+        "stages": stages,
         "items": merged,
         "evaluation": evaluation,
         "gaps": [f"{section['name']}：{gap}" for section in records for gap in section["gaps"]],
@@ -156,6 +197,25 @@ def write_record(info, record: dict) -> None:
         os.replace(temporary, info.root / FILENAME)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def load(info) -> dict | None:
+    try:
+        record = json.loads((info.root / FILENAME).read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None
+    return record if isinstance(record, dict) and record.get("sections") else None
+
+
+def project_count(items: dict) -> int:
+    return len({item.get("project_id") for item in items.values() if item.get("project_id")})
+
+
+def section_view(section: dict) -> dict:
+    stats = _stats(section)
+    return {"section_id": section["section_id"], "name": section["name"],
+            "items": stats["items"], "projects": project_count(section["items"]),
+            "levels": stats["maturity"], "high_share": stats["high_share"]}
 
 
 async def run_corpus(name: str, settings) -> dict:

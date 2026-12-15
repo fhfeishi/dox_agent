@@ -387,6 +387,11 @@ class AccessStore:
         return {"department_id": row[0], "section_id": row[1], "classified": bool(row[2]),
                 "uploader": row[3], "updated_by": row[4], "updated_at": row[5]}
 
+    def labels(self) -> dict[str, dict]:
+        with self.connect() as db:
+            rows = db.execute("SELECT doc_id, department_id, section_id FROM doc_labels").fetchall()
+        return {row[0]: {"department_id": row[1], "section_id": row[2]} for row in rows}
+
     def set_label(self, doc_id: str, *, department_id: str | None, section_id: str | None, classified: bool,
                   actor: str, reason: str = "") -> dict:
         if department_id is None:

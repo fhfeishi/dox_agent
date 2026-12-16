@@ -3,6 +3,7 @@ import json
 from types import SimpleNamespace
 
 from src.agent.config import Settings
+from src import lineage
 from src.lineage_sections import (
     FILENAME,
     section_view,
@@ -82,3 +83,27 @@ def test_section_view_counts_items_projects_and_high_share():
     assert view["items"] == 4 and view["projects"] == 2
     assert view["levels"] == [1, 1, 0, 0, 1, 1]
     assert view["high_share"] == 0.5
+
+
+def test_read_returns_the_section_subtree_and_lists_the_sections(tmp_path):
+    info = SimpleNamespace(id="c1", name="测试库", root=tmp_path)
+    (tmp_path / "lineage.json").write_text(json.dumps({
+        "corpus_id": "c1", "branch": "旧", "fields": [], "stages": [], "gaps": [],
+        "categories": [{"name": "旧体系", "summary": "", "children": []}],
+        "items": {"i1": {"name": "旧条目", "project_id": "P1", "item_id": "k1", "maturity": 3, "basis": "", "desc": ""}},
+    }), encoding="utf-8")
+    (tmp_path / "lineage_sections.json").write_text(json.dumps({
+        "fields": [], "stages": [{"name": "环节", "plain": ""}], "items": {},
+        "sections": [{"section_id": "learn", "name": "学习与决策",
+                      "categories": [{"name": "新体系", "summary": "", "children": []}],
+                      "items": {"i2": {"name": "新条目", "project_id": "P2", "item_id": "k2", "maturity": 4, "basis": "", "desc": ""}},
+                      "fields": [], "stages": [], "gaps": []}],
+    }), encoding="utf-8")
+
+    whole = asyncio.run(lineage.read(info, {"projects": []}))
+    assert [section["name"] for section in whole["sections"]] == ["学习与决策"]
+    assert whole["categories"][0]["name"] == "旧体系"
+
+    one = asyncio.run(lineage.read(info, {"projects": []}, "learn"))
+    assert one["section"] == "learn" and one["branch"] == "学习与决策"
+    assert one["categories"][0]["name"] == "新体系" and list(one["items"]) == ["i2"]

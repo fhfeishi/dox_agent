@@ -14,6 +14,7 @@ import { YearDistribution } from "./YearDistribution";
 import { useLayout } from "../layout";
 import { DomainAtlas } from "./atlas/DomainAtlas";
 import { SectionMaturity } from "./SectionMaturity";
+import type { LineageSection } from "../projects";
 import { CORPORA_COPY } from "../copy";
 import { Button } from "./ui";
 
@@ -86,15 +87,35 @@ export function Overview() {
 function DomainView({ corpusId, name, view }: { corpusId: string; name: string; view: Exclude<View, "overview" | "tech"> }) {
   const { showInspector } = useLayout();
   const [node, setNode] = useState("");
-  const { data: lineage } = useQuery({ ...lineageQuery(corpusId), enabled: view === "roadmap" });
+  const [section, setSection] = useState("");
+  const { data: lineage } = useQuery({ ...lineageQuery(corpusId, section || undefined),
+    enabled: view === "roadmap" || view === "lineage" });
   const { data: library } = useQuery({ ...projectQuery(corpusId), enabled: view === "relations" });
-  if (view === "lineage") return <LineageTree corpusId={corpusId} focus={node} onFocus={setNode} onIssue={() => undefined} />;
+  const sections = lineage?.sections ?? [];
+  if (view === "lineage") return <div className="px-5 pt-3 sm:px-8">
+    <SectionPicker sections={sections} value={section} onChange={(id) => { setSection(id); setNode(""); }} />
+    <LineageTree corpusId={corpusId} section={section || undefined} focus={node} onFocus={setNode} onIssue={() => undefined} />
+  </div>;
   if (view === "years") return <YearDistribution corpusId={corpusId} />;
-  if (view === "roadmap") return lineage?.categories.length ? <LineageRoadmap lineage={lineage} title={name} selected={node} onSelect={setNode} />
-    : <p role="status" className="text-body text-[var(--steel)]">{lineage ? "该领域尚未生成技术谱系。" : "正在读取…"}</p>;
+  if (view === "roadmap") return <div>
+    <div className="px-5 pt-3 sm:px-8"><SectionPicker sections={sections} value={section} onChange={(id) => { setSection(id); setNode(""); }} /></div>
+    {lineage?.categories.length ? <LineageRoadmap lineage={lineage} title={name} selected={node} onSelect={setNode} />
+      : <p role="status" className="p-8 text-body text-[var(--steel)]">{lineage ? "该领域尚未生成技术谱系。" : "正在读取…"}</p>}
+  </div>;
   return library ? <ProjectGraph corpusId={corpusId} projects={library.projects.filter((p) => p.identity_status === "identified")} title={name}
     onOpen={(id) => showInspector({ kind: "project", corpusId, projectId: id, facet: "成果" })} />
     : <p role="status" className="text-body text-[var(--steel)]">正在读取…</p>;
+}
+
+function SectionPicker({ sections, value, onChange }: { sections: LineageSection[]; value: string; onChange: (id: string) => void }) {
+  if (sections.length < 2) return null;
+  return <label className="mb-2 flex items-center gap-2 text-body text-[var(--steel)]">科室
+    <select aria-label="选择科室" value={value} onChange={(e) => onChange(e.target.value)}
+      className="rounded-lg border border-[var(--hairline-strong)] bg-[var(--canvas)] px-2 py-1 text-body text-[var(--ink)]">
+      <option value="">全部科室（汇总）</option>
+      {sections.map((section) => <option key={section.section_id} value={section.section_id}>{section.name} · {section.items} 条</option>)}
+    </select>
+  </label>;
 }
 
 function Domain({ corpusId, name }: { corpusId: string; name: string }) {

@@ -201,8 +201,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   </section>;
 }
 
-export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
-  corpusId: string; focus: string; onFocus: (key: string) => void; onIssue: (scene: string) => void;
+export function LineageTree({ corpusId, section, focus, onFocus, onIssue }: {
+  corpusId: string; section?: string; focus: string; onFocus: (key: string) => void; onIssue: (scene: string) => void;
 }) {
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -219,7 +219,7 @@ export function LineageTree({ corpusId, focus, onFocus, onIssue }: {
   const [fields, setFields] = useState<string[]>([]);
   const [stages, setStages] = useState<string[]>([]);
   const { data, isPending, error } = useQuery({
-    ...lineageQuery(corpusId),
+    ...lineageQuery(corpusId, section),
     refetchInterval: (query) => query.state.data?.job ? 3000 : false,
   });
   const { data: library } = useQuery(projectQuery(corpusId));

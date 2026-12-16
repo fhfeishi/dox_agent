@@ -254,9 +254,9 @@ def install(app, ctx):
             raise HTTPException(409, str(exc)) from exc
 
     @router.get("/api/corpora/{corpus_id}/lineage")
-    async def read_lineage(corpus_id: str, request: Request):
+    async def read_lineage(corpus_id: str, request: Request, section: str | None = None):
         info, library = await project_library(corpus_id, request)
-        return await lineage.read(info, library)
+        return await lineage.read(info, library, section)
 
     @router.post("/api/corpora/{corpus_id}/lineage", dependencies=ADMIN_ONLY, status_code=202)
     async def generate_lineage(corpus_id: str, request: Request):

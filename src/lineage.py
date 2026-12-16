@@ -356,10 +356,25 @@ def start(info, library: dict, settings) -> None:
     asyncio.get_running_loop().create_task(synthesize(info, library, settings))
 
 
-async def read(info, library: dict) -> dict:
+def _sections(info) -> tuple[dict | None, list[dict]]:
+    from .lineage_sections import load, section_view
+    sectored = load(info)
+    return sectored, [section_view(section) for section in sectored["sections"]] if sectored else []
+
+
+async def read(info, library: dict, section: str | None = None) -> dict:
     record = await asyncio.to_thread(_load, info)
+    sectored, sections = await asyncio.to_thread(_sections, info)
     job = _jobs.get(info.id)
-    base = {"corpus_id": info.id, "maturity_levels": MATURITY, **({"job": job} if job else {})}
+    base = {"corpus_id": info.id, "maturity_levels": MATURITY, "sections": sections,
+            **({"job": job} if job else {})}
+    if sectored and section:
+        chosen = next((item for item in sectored["sections"] if item["section_id"] == section), None)
+        if chosen:
+            return {**(record or {}), **base, "state": "ready", "branch": chosen["name"],
+                    "categories": chosen["categories"], "items": chosen["items"],
+                    "fields": sectored.get("fields") or [], "stages": sectored.get("stages") or [],
+                    "gaps": chosen.get("gaps") or [], "section": section, "blanks": []}
     if not record:
         return {**base, "state": "missing", "branch": info.name, "categories": [], "items": {}, "gaps": []}
     scenes = await asyncio.to_thread(_scenes, info)

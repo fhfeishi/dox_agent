@@ -114,11 +114,13 @@ export type LineageTheme = { name: string; plain?: string; items: string[] } & B
 export type LineageCategory = { name: string; summary: string; plain?: string; unplaced?: boolean;
   children: ({ name: string; plain?: string; foundation?: boolean; themes: LineageTheme[] } & Blank)[] } & Blank;
 export type LineageBlank = { level: 3 | 4 | 5; parent: string[]; name: string; plain: string; reason: string; covered: number };
+export type LineageSection = { section_id: string; name: string; items: number; projects: number; levels: number[]; high_share: number };
 export type Lineage = {
   corpus_id: string; state: "missing" | "stale" | "ready"; branch: string; generated_at?: string; error?: string;
   categories: LineageCategory[]; items: Record<string, LineageItem>; gaps: string[]; blanks?: LineageBlank[];
   fields?: { name: string; plain: string }[]; stages?: { name: string; plain: string }[];
   maturity_levels: Record<string, string>; job?: { status: string; done: number; total: number }; stale_reason?: string;
+  sections?: LineageSection[]; section?: string;
 };
 export function withBlanks(lineage: Lineage): Lineage {
   if (!lineage.blanks?.length) return lineage;
@@ -133,10 +135,11 @@ export function withBlanks(lineage: Lineage): Lineage {
   return { ...lineage, categories };
 }
 
-export const lineageQuery = (corpus: string) => ({
-  queryKey: ["library", corpus, "lineage"],
+export const lineageQuery = (corpus: string, section?: string) => ({
+  queryKey: ["library", corpus, "lineage", section ?? ""],
   queryFn: async ({ signal }: { signal: AbortSignal }): Promise<Lineage> => {
-    const response = await fetch(`/api/corpora/${encodeURIComponent(corpus)}/lineage`, { signal });
+    const query = section ? `?section=${encodeURIComponent(section)}` : "";
+    const response = await fetch(`/api/corpora/${encodeURIComponent(corpus)}/lineage${query}`, { signal });
     if (!response.ok) throw new Error((await response.json().catch(() => null))?.detail ?? "无法读取技术谱系");
     return response.json();
   },

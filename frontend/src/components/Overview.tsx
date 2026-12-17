@@ -14,7 +14,7 @@ import { YearDistribution } from "./YearDistribution";
 import { useLayout } from "../layout";
 import { DomainAtlas } from "./atlas/DomainAtlas";
 import { SectionMaturity } from "./SectionMaturity";
-import type { LineageSection } from "../projects";
+import { SectionPicker } from "./SectionPicker";
 import { CORPORA_COPY } from "../copy";
 import { Button } from "./ui";
 
@@ -105,17 +105,6 @@ function DomainView({ corpusId, name, view }: { corpusId: string; name: string; 
   return library ? <ProjectGraph corpusId={corpusId} projects={library.projects.filter((p) => p.identity_status === "identified")} title={name}
     onOpen={(id) => showInspector({ kind: "project", corpusId, projectId: id, facet: "成果" })} />
     : <p role="status" className="text-body text-[var(--steel)]">正在读取…</p>;
-}
-
-function SectionPicker({ sections, value, onChange }: { sections: LineageSection[]; value: string; onChange: (id: string) => void }) {
-  if (sections.length < 2) return null;
-  return <label className="mb-2 flex items-center gap-2 text-body text-[var(--steel)]">科室
-    <select aria-label="选择科室" value={value} onChange={(e) => onChange(e.target.value)}
-      className="rounded-lg border border-[var(--hairline-strong)] bg-[var(--canvas)] px-2 py-1 text-body text-[var(--ink)]">
-      <option value="">全部科室（汇总）</option>
-      {sections.map((section) => <option key={section.section_id} value={section.section_id}>{section.name} · {section.items} 条</option>)}
-    </select>
-  </label>;
 }
 
 function Domain({ corpusId, name }: { corpusId: string; name: string }) {

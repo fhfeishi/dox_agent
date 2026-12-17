@@ -10,6 +10,7 @@ import { useApp } from "../store";
 import { LineageTree } from "./LineageTree";
 import { ReportBoard } from "./ReportBoard";
 import { LineageRoadmap } from "./LineageRoadmap";
+import { SectionPicker } from "./SectionPicker";
 import { Tier } from "./StageMarks";
 import { OutputsPanel } from "./OutputsPanel";
 import { SceneFlow } from "./SceneFlow";
@@ -151,7 +152,8 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
   const [notice, setNotice] = useState("");
   const client = useQueryClient();
   const { data, isPending, error } = useQuery(hierarchyQuery(corpusId));
-  const { data: lineage } = useQuery(lineageQuery(corpusId));
+  const section = search.get("section") ?? "";
+  const { data: lineage } = useQuery(lineageQuery(corpusId, section || undefined));
   const run = useMutation({
     mutationFn: (force: boolean) => buildHierarchy(corpusId, force),
     onSuccess: () => { setNotice(""); void client.invalidateQueries({ queryKey: ["library", corpusId, "hierarchy"] }); },
@@ -205,8 +207,10 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
           : data.scenes.length ? `${counts[key]} ${key === "场景" ? "类" : key === "问题" ? "个核心问题" : key === "技术" ? "条技术路线" : "项标志性成果"}` : "尚未归纳"}</span>
       </button>)}
     </div>
-    {dim === "技术谱系" ? <Segmented tabs label="技术谱系视图" value={lineageView} onChange={(key) => go({ lineage: key === "overview" ? "" : key })}
-      options={LINEAGE_VIEWS} className="ml-auto" /> : null}
+    {dim === "技术谱系" ? <div className="ml-auto flex flex-wrap items-center gap-2">
+      {lineageView === "overview" ? null : <SectionPicker sections={lineage?.sections ?? []} value={section} onChange={(id) => go({ section: id, node: "" })} />}
+      <Segmented tabs label="技术谱系视图" value={lineageView} onChange={(key) => go({ lineage: key === "overview" ? "" : key })} options={LINEAGE_VIEWS} />
+    </div> : null}
     </div>
     <p className="text-body text-[var(--steel)]">{PURPOSE[dim]}</p>
     {notice ? <p role="alert" className="text-body text-[var(--red)]">{notice}</p> : null}
@@ -215,7 +219,7 @@ export function SceneHierarchy({ corpusId }: { corpusId: string }) {
     {dim === "技术谱系" ? <>
       {lineageView === "overview" ? <ReportBoard corpusId={corpusId} hierarchy={data} onTech={toDetail}
         onDim={(d, scene) => go({ dim: d, scene, node: "" })} /> : null}
-      {lineageView === "tree" ? <LineageTree corpusId={corpusId} focus={node} onFocus={(key) => go({ node: key })}
+      {lineageView === "tree" ? <LineageTree corpusId={corpusId} section={section || undefined} focus={node} onFocus={(key) => go({ node: key })}
         onIssue={(scene) => go({ dim: "问题", scene, node: "" })} /> : null}
       {lineageView === "roadmap" ? lineage?.categories.length ? <LineageRoadmap lineage={lineage} title={libraryName} selected={node} onSelect={(key) => go({ node: key })} />
         : <p className="text-body text-[var(--steel)]">生成技术谱系后显示路网图。</p> : null}
